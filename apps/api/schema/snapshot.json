@@ -1,238 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-07T06:21:10.942Z",
+  "generatedAt": "2026-11-07T14:53:57.220Z",
   "tables": {
-    "clients": {
-      "collectionId": "clients",
-      "columns": {
-        "id": {
-          "type": "uuid",
-          "kind": "system",
-          "fieldType": "id"
-        },
-        "publish_status": {
-          "type": "text",
-          "kind": "system",
-          "fieldType": "publishStatus"
-        },
-        "created_at": {
-          "type": "timestamptz",
-          "kind": "system",
-          "fieldType": "createdAt"
-        },
-        "updated_at": {
-          "type": "timestamptz",
-          "kind": "system",
-          "fieldType": "modifiedAt"
-        },
-        "published_data": {
-          "type": "jsonb",
-          "kind": "system",
-          "fieldType": "liveValues"
-        },
-        "name": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "text",
-          "fieldKey": "name"
-        },
-        "website": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "link",
-          "fieldKey": "website"
-        }
-      },
-      "publishStatuses": [
-        "published",
-        "draft",
-        "queued_to_publish",
-        "not_published"
-      ]
-    },
-    "services": {
-      "collectionId": "services",
-      "columns": {
-        "id": {
-          "type": "uuid",
-          "kind": "system",
-          "fieldType": "id"
-        },
-        "publish_status": {
-          "type": "text",
-          "kind": "system",
-          "fieldType": "publishStatus"
-        },
-        "created_at": {
-          "type": "timestamptz",
-          "kind": "system",
-          "fieldType": "createdAt"
-        },
-        "updated_at": {
-          "type": "timestamptz",
-          "kind": "system",
-          "fieldType": "modifiedAt"
-        },
-        "published_data": {
-          "type": "jsonb",
-          "kind": "system",
-          "fieldType": "liveValues"
-        },
-        "name": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "text",
-          "fieldKey": "name"
-        },
-        "description": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "textarea",
-          "fieldKey": "description"
-        }
-      },
-      "publishStatuses": [
-        "published",
-        "draft",
-        "queued_to_publish",
-        "not_published"
-      ]
-    },
-    "case_studies": {
-      "collectionId": "case-studies",
-      "columns": {
-        "id": {
-          "type": "uuid",
-          "kind": "system",
-          "fieldType": "id"
-        },
-        "publish_status": {
-          "type": "text",
-          "kind": "system",
-          "fieldType": "publishStatus"
-        },
-        "created_at": {
-          "type": "timestamptz",
-          "kind": "system",
-          "fieldType": "createdAt"
-        },
-        "updated_at": {
-          "type": "timestamptz",
-          "kind": "system",
-          "fieldType": "modifiedAt"
-        },
-        "published_data": {
-          "type": "jsonb",
-          "kind": "system",
-          "fieldType": "liveValues"
-        },
-        "title": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "text",
-          "fieldKey": "title"
-        },
-        "slug": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "slug",
-          "fieldKey": "slug",
-          "unique": true
-        },
-        "story": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "markdown",
-          "fieldKey": "story"
-        },
-        "client": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "reference",
-          "fieldKey": "client"
-        },
-        "services": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "reference",
-          "fieldKey": "services",
-          "cardinality": "multiple"
-        },
-        "cover": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "image",
-          "fieldKey": "cover"
-        },
-        "films": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "video",
-          "fieldKey": "films",
-          "cardinality": "multiple"
-        },
-        "downloads": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "file",
-          "fieldKey": "downloads",
-          "cardinality": "multiple"
-        },
-        "launched_at": {
-          "type": "timestamptz",
-          "kind": "field",
-          "fieldType": "datetime",
-          "fieldKey": "launchedAt"
-        },
-        "duration": {
-          "type": "numeric",
-          "kind": "field",
-          "fieldType": "number",
-          "fieldKey": "duration"
-        },
-        "featured": {
-          "type": "boolean",
-          "kind": "field",
-          "fieldType": "boolean",
-          "fieldKey": "featured"
-        },
-        "sector": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "select",
-          "fieldKey": "sector",
-          "selectOptions": [
-            "hospitality",
-            "community"
-          ]
-        },
-        "website": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "link",
-          "fieldKey": "website"
-        },
-        "testimonial": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "object",
-          "fieldKey": "testimonial"
-        },
-        "results": {
-          "type": "text",
-          "kind": "field",
-          "fieldType": "object",
-          "fieldKey": "results",
-          "cardinality": "multiple"
-        }
-      },
-      "publishStatuses": [
-        "published",
-        "draft",
-        "queued_to_publish",
-        "not_published"
-      ]
-    },
     "articles": {
       "collectionId": "articles",
       "columns": {
@@ -663,6 +432,304 @@
           "kind": "field",
           "fieldType": "number",
           "fieldKey": "sortOrder"
+        }
+      },
+      "publishStatuses": [
+        "published",
+        "draft",
+        "queued_to_publish",
+        "not_published"
+      ]
+    },
+    "clients": {
+      "collectionId": "clients",
+      "columns": {
+        "id": {
+          "type": "uuid",
+          "kind": "system",
+          "fieldType": "id"
+        },
+        "publish_status": {
+          "type": "text",
+          "kind": "system",
+          "fieldType": "publishStatus"
+        },
+        "created_at": {
+          "type": "timestamptz",
+          "kind": "system",
+          "fieldType": "createdAt"
+        },
+        "updated_at": {
+          "type": "timestamptz",
+          "kind": "system",
+          "fieldType": "modifiedAt"
+        },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
+        "name": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "text",
+          "fieldKey": "name"
+        },
+        "website": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "link",
+          "fieldKey": "website"
+        }
+      },
+      "publishStatuses": [
+        "published",
+        "draft",
+        "queued_to_publish",
+        "not_published"
+      ]
+    },
+    "services": {
+      "collectionId": "services",
+      "columns": {
+        "id": {
+          "type": "uuid",
+          "kind": "system",
+          "fieldType": "id"
+        },
+        "publish_status": {
+          "type": "text",
+          "kind": "system",
+          "fieldType": "publishStatus"
+        },
+        "created_at": {
+          "type": "timestamptz",
+          "kind": "system",
+          "fieldType": "createdAt"
+        },
+        "updated_at": {
+          "type": "timestamptz",
+          "kind": "system",
+          "fieldType": "modifiedAt"
+        },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
+        "name": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "text",
+          "fieldKey": "name"
+        },
+        "description": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "textarea",
+          "fieldKey": "description"
+        }
+      },
+      "publishStatuses": [
+        "published",
+        "draft",
+        "queued_to_publish",
+        "not_published"
+      ]
+    },
+    "case_studies": {
+      "collectionId": "case-studies",
+      "columns": {
+        "id": {
+          "type": "uuid",
+          "kind": "system",
+          "fieldType": "id"
+        },
+        "publish_status": {
+          "type": "text",
+          "kind": "system",
+          "fieldType": "publishStatus"
+        },
+        "created_at": {
+          "type": "timestamptz",
+          "kind": "system",
+          "fieldType": "createdAt"
+        },
+        "updated_at": {
+          "type": "timestamptz",
+          "kind": "system",
+          "fieldType": "modifiedAt"
+        },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
+        "title": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "text",
+          "fieldKey": "title"
+        },
+        "slug": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "slug",
+          "fieldKey": "slug",
+          "unique": true
+        },
+        "story": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "markdown",
+          "fieldKey": "story"
+        },
+        "client": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "reference",
+          "fieldKey": "client"
+        },
+        "services": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "reference",
+          "fieldKey": "services",
+          "cardinality": "multiple"
+        },
+        "cover": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "image",
+          "fieldKey": "cover"
+        },
+        "films": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "video",
+          "fieldKey": "films",
+          "cardinality": "multiple"
+        },
+        "downloads": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "file",
+          "fieldKey": "downloads",
+          "cardinality": "multiple"
+        },
+        "launched_at": {
+          "type": "timestamptz",
+          "kind": "field",
+          "fieldType": "datetime",
+          "fieldKey": "launchedAt"
+        },
+        "duration": {
+          "type": "numeric",
+          "kind": "field",
+          "fieldType": "number",
+          "fieldKey": "duration"
+        },
+        "featured": {
+          "type": "boolean",
+          "kind": "field",
+          "fieldType": "boolean",
+          "fieldKey": "featured"
+        },
+        "sector": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "select",
+          "fieldKey": "sector",
+          "selectOptions": [
+            "hospitality",
+            "community"
+          ]
+        },
+        "website": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "link",
+          "fieldKey": "website"
+        },
+        "testimonial": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "object",
+          "fieldKey": "testimonial"
+        },
+        "results": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "object",
+          "fieldKey": "results",
+          "cardinality": "multiple"
+        }
+      },
+      "publishStatuses": [
+        "published",
+        "draft",
+        "queued_to_publish",
+        "not_published"
+      ]
+    },
+    "composer_examples": {
+      "collectionId": "composer-examples",
+      "columns": {
+        "id": {
+          "type": "uuid",
+          "kind": "system",
+          "fieldType": "id"
+        },
+        "publish_status": {
+          "type": "text",
+          "kind": "system",
+          "fieldType": "publishStatus"
+        },
+        "created_at": {
+          "type": "timestamptz",
+          "kind": "system",
+          "fieldType": "createdAt"
+        },
+        "updated_at": {
+          "type": "timestamptz",
+          "kind": "system",
+          "fieldType": "modifiedAt"
+        },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
+        "title": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "text",
+          "fieldKey": "title"
+        },
+        "summary": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "textarea",
+          "fieldKey": "summary"
+        },
+        "featured": {
+          "type": "boolean",
+          "kind": "field",
+          "fieldType": "boolean",
+          "fieldKey": "featured"
+        },
+        "testimonial": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "object",
+          "fieldKey": "testimonial"
+        },
+        "results": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "object",
+          "fieldKey": "results",
+          "cardinality": "multiple"
         }
       },
       "publishStatuses": [

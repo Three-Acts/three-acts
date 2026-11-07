@@ -37,5 +37,47 @@ export const studioCollections: CmsCollection[] = [
       { key: "value", label: "Measured improvement (%)", type: "number", required: true },
       { key: "detail", label: "Context", type: "textarea" }
     ] }
-  ], listColumns: [{ key: "title", label: "Project" }, { key: "publishStatus", label: "Status", valueType: "status" }, { key: "launchedAt", label: "Launched", valueType: "datetime" }] }
+  ], listColumns: [{ key: "title", label: "Project" }, { key: "publishStatus", label: "Status", valueType: "status" }, { key: "launchedAt", label: "Launched", valueType: "datetime" }] },
+  {
+    id: "composer-examples",
+    label: "Composer examples",
+    tableName: "composer_examples",
+    group: "Studio",
+    titleField: "title",
+    description: "A guided example of the generic composer: one nested object and a repeatable list of objects with ordinary fields. This is a CMS demo, not a published page or block builder.",
+    fields: [
+      { key: "title", label: "Example title", type: "text", required: true },
+      { key: "summary", label: "Summary", type: "textarea", required: true, helpText: "A normal primitive field alongside the nested examples." },
+      { key: "featured", label: "Featured example", type: "boolean" },
+      {
+        key: "testimonial",
+        label: "Nested testimonial object",
+        type: "object",
+        helpText: "One composed object. Add or edit its ordinary child fields below.",
+        fields: [
+          { key: "name", label: "Name", type: "text", required: true },
+          { key: "role", label: "Role", type: "text" },
+          { key: "quote", label: "Quote", type: "textarea", required: true },
+          { key: "rating", label: "Rating", type: "number" },
+          { key: "featured", label: "Feature this quote", type: "boolean" },
+          { key: "profile", label: "Profile link", type: "link" }
+        ]
+      },
+      {
+        key: "results",
+        label: "Repeatable result objects",
+        type: "object",
+        cardinality: "multiple",
+        maxItems: 5,
+        helpText: "Add several objects, each combining text, a number and context.",
+        fields: [
+          { key: "label", label: "Result label", type: "text", required: true },
+          { key: "value", label: "Change (%)", type: "number", required: true },
+          { key: "context", label: "Context", type: "textarea" },
+          { key: "verified", label: "Verified", type: "boolean" }
+        ]
+      }
+    ],
+    listColumns: [{ key: "title", label: "Example" }, { key: "featured", label: "Featured", valueType: "boolean" }]
+  }
 ];

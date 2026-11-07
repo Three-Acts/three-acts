@@ -25,5 +25,22 @@ export const studioSeed: SeedCollections = {
     title: "Helping neighbours find Open Table", slug: "open-table-community", client: "client-open-table", services: JSON.stringify(["service-strategy", "service-development"]),
     story: "# A kitchen open to everyone\n\nOpen Table needed reliable opening times, directions and a clear way to volunteer. The new site puts today's service information first.\n\n## Editorial handover\n\nKitchen coordinators update the menu each morning. Volunteers maintain the donation guide from the same CMS.",
     films: "[]", downloads: "[]", launchedAt: "2026-08-28T08:00:00.000Z", duration: 5, featured: false, sector: "community", website: "https://example.com/open-table", results: "[]", testimonial: ""
+  } })],
+  "composer-examples": [seedRecord({ id: "composer-example-nested-fields", createdAt: daysAgo(2), values: {
+    title: "Nested objects and repeatable results",
+    summary: "This record shows how ordinary fields compose into one nested object or an ordered list of objects. It is an editor demo, not a page made from interchangeable content blocks.",
+    featured: true,
+    testimonial: object("composer-example-testimonial", {
+      name: "Amara Stone",
+      role: "Studio director",
+      quote: "We can change this testimonial without asking a developer to reshape the page.",
+      rating: 5,
+      featured: true,
+      profile: "https://example.com/amara-stone"
+    }),
+    results: JSON.stringify([
+      object("composer-example-result-a", { label: "Faster content updates", value: 41, context: "Median time to update a campaign page after handover.", verified: true }),
+      object("composer-example-result-b", { label: "More complete briefs", value: 27, context: "Increase in briefs with every required detail on first review.", verified: false })
+    ])
   } })]
 };
