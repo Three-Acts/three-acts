@@ -4,7 +4,7 @@ import { LIVE_MARKER_HINT, showsLiveMarker, statusGlyphs, statusLabels, toneGlyp
 import { statusTextVariants, toneTextVariants } from "./styles";
 import { Tooltip } from "./tooltip";
 
-const liveMarkerClass = "absolute -right-0.5 -bottom-0.5 size-1.5 rounded-full border border-cms-surface bg-cms-success forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]";
+const liveMarkerClass = "absolute -right-0.5 bottom-0 size-1.5 rounded-full border border-cms-surface bg-cms-success forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]";
 
 type PublishStatusBadgeProps = {
   status: PublishStatus;
