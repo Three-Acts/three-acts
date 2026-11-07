@@ -5,6 +5,7 @@ import AccountLink from "../components/islands/account-link";
 import CartButton from "../components/islands/cart-button";
 import NewsletterForm from "../components/islands/newsletter-form";
 import { Button } from "../components/ui/button";
+import Wordmark from "../components/brand/wordmark.astro";
 import { loadSiteSettings } from "../content/loaders";
 import { resolveSeo } from "../lib/seo";
 import { formatMoney } from "../lib/format";
@@ -82,8 +83,8 @@ const resolvedAnnouncement =
 
       <header class="h-header border-b border-line-strong">
         <div class="mx-auto flex h-full w-full max-w-content items-center justify-between gap-4 px-gutter">
-          <a href="/" class="focus-ring text-body font-medium text-ink">
-            {resolved.siteName}
+          <a href="/" aria-label={resolved.siteName} class="focus-ring inline-flex shrink-0 items-center text-ink">
+            <Wordmark />
           </a>
 
           <div class="hidden items-center gap-8 landscape:flex">
