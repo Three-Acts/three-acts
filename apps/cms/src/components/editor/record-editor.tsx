@@ -905,6 +905,7 @@ function FieldSlot({ editable, error, field, fields }: { editable: boolean; erro
   const { actions } = useEditorSource();
   const key = field.key;
   const recordId = useEditor(selectRecordId);
+  const collectionId = useEditor(selectCollectionId);
   const value = useEditor(useCallback((view: RecordSessionView) => view.record?.values[key], [key]));
   const liveValue = useEditor(useCallback((view: RecordSessionView) => view.record?.liveValues?.[key], [key]));
   const uploading = useEditor(useCallback((view: RecordSessionView) => (view.uploadingField === key ? key : null), [key]));
@@ -921,6 +922,7 @@ function FieldSlot({ editable, error, field, fields }: { editable: boolean; erro
   if (!recordId) return null;
   return (
     <MemoFieldControl
+      collectionId={collectionId ?? undefined}
       error={error}
       field={field}
       fields={fields}

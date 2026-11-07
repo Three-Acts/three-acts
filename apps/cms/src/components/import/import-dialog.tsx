@@ -57,7 +57,7 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
 
   useEffect(() => {
     if (!open) return;
-    const referenceFields = fields.flatMap((field) => field.type === "text" && field.reference ? [{ key: field.key, ...field.reference }] : []);
+    const referenceFields = fields.flatMap((field) => field.type === "reference" ? [{ key: field.key, collectionId: field.collectionId, valueField: "$id" }] : field.type === "text" && field.reference ? [{ key: field.key, ...field.reference }] : []);
     if (!referenceFields.length) return;
     let current = true;
     data.listCollections()

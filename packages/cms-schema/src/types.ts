@@ -33,6 +33,9 @@ export type CollectionMode = "editorial" | "data" | "readonly";
 export type RecordSource = "editors" | "site";
 
 export type FieldType =
+  | "object"
+  | "reference"
+  | "markdown"
   | "text"
   | "slug"
   | "textarea"
@@ -73,6 +76,10 @@ type FieldBase<TType extends FieldType> = {
   key: string;
   label: string;
   type: TType;
+  cardinality?: "single" | "multiple";
+  minItems?: number;
+  maxItems?: number;
+  itemRequired?: boolean;
   required?: boolean;
   helpText?: string;
   /**
@@ -95,7 +102,7 @@ type FieldBase<TType extends FieldType> = {
   readOnly?: boolean;
 };
 
-export type PrimitiveField = FieldBase<Exclude<FieldType, "select" | "slug" | "asset" | "image" | "image-gallery" | "video" | "file" | "link">> & {
+export type PrimitiveField = FieldBase<Exclude<FieldType, "object" | "reference" | "select" | "slug" | "asset" | "image" | "image-gallery" | "video" | "file" | "link">> & {
   /**
    * Optional editor metadata for a text value that identifies a record in
    * another collection. The stored value remains the target field's string
@@ -228,7 +235,9 @@ export type LinkField = FieldBase<"link"> & {
   accept?: string;
 };
 
-export type CmsField = PrimitiveField | SelectField | SlugField | AssetField | ImageField | ImageGalleryField | VideoField | FileField | LinkField;
+export type ObjectField = FieldBase<"object"> & { fields: CmsField[] };
+export type ReferenceField = FieldBase<"reference"> & { collectionId: string };
+export type CmsField = ObjectField | ReferenceField | PrimitiveField | SelectField | SlugField | AssetField | ImageField | ImageGalleryField | VideoField | FileField | LinkField;
 
 /**
  * How a table column renders its value. Omitted means text; a `select`

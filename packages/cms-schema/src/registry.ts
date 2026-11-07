@@ -1,3 +1,4 @@
+import { studioCollections } from "./studio";
 import type { CmsCollection, SelectOption } from "./types";
 
 /**
@@ -12,7 +13,7 @@ import type { CmsCollection, SelectOption } from "./types";
  * Cross-collection references retain their string/slug storage contract.
  * Text fields can supply reference metadata so the editor offers named
  * choices instead of requiring editors to remember slugs. Sidebar groups
- * follow registry order: Content, Shop, Site.
+ * follow registry order: Content, Studio, Shop, Site.
  */
 
 const currencyOptions: SelectOption[] = [
@@ -175,6 +176,7 @@ export const collectionRegistry: CmsCollection[] = [
   },
 
   // --- Shop ------------------------------------------------------------------
+  ...studioCollections,
   {
     id: "products",
     label: "Products",

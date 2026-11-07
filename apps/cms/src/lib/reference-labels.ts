@@ -31,6 +31,9 @@ export function referenceColumns(collection: Pick<CmsCollectionSummary, "fields"
   const targets = new Map<string, ReferenceTarget>();
   const columnKeys = new Set(collection.listColumns.map((column: ListColumn) => column.key));
   for (const field of collection.fields) {
+    if (columnKeys.has(field.key) && field.type === "reference" && field.cardinality !== "multiple") {
+      targets.set(field.key, { collectionId: field.collectionId, valueField: "$id" });
+    }
     if (columnKeys.has(field.key) && field.type === "text" && "reference" in field && field.reference) {
       targets.set(field.key, { collectionId: field.reference.collectionId, valueField: field.reference.valueField });
     }

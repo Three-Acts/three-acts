@@ -12,3 +12,5 @@ export * from "./schema-markup";
 export { collectionRegistry } from "./registry";
 export * from "./title-template";
 export * from "./validation";
+
+export * from "./structured";

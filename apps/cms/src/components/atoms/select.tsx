@@ -7,6 +7,8 @@ import { inputVariants, popupClass } from "./styles";
 export type SelectOption = {
   label: string;
   value: string;
+  /** Keep option identity registered while excluding it from visible choices. */
+  hidden?: boolean;
   icon?: ReactNode;
   /** Optional right-aligned content, shown in both the trigger and open row. */
   trailing?: ReactNode;
@@ -53,7 +55,12 @@ export function Select({ className, disabled, onValueChange, options, popupHeade
           queueMicrotask(() => triggerRef.current?.focus({ preventScroll: true }));
         }
       }}
-      onValueChange={(next) => onValueChange((next as string) ?? "")}
+      onValueChange={(next) => {
+        // Reordering related fields can unmount the old selected option.
+        // Base UI reports null while reconciling that option list; it is not
+        // an editor clearing the field. Our explicit empty option uses "".
+        if (typeof next === "string") onValueChange(next);
+      }}
       value={value}
     >
       <BaseSelect.Trigger className={cn(inputVariants(), "flex items-center justify-between gap-2 text-left", className)} ref={triggerRef}>
@@ -95,6 +102,9 @@ export function Select({ className, disabled, onValueChange, options, popupHeade
                 // values (an ignore sentinel, a blank header), so `value` alone
                 // can't be trusted as a React key.
                 key={`${index}-${option.value}`}
+                disabled={option.hidden}
+                hidden={option.hidden}
+                style={option.hidden ? { display: "none" } : undefined}
                 label={option.label}
                 value={option.value}
               >

@@ -40,7 +40,8 @@ const fields = {
   video: { key: "video", label: "Video", type: "video", bucket: "demo", accept: "video/*", helpText: "An uploaded video with a playback link." },
   file: { key: "attachment", label: "File", type: "file", bucket: "demo", accept: ".txt,.pdf,.csv", helpText: "A downloadable document with file metadata." },
   readonly: { key: "recordId", label: "Read-only", type: "readonly", helpText: "A system value that editors can view." }
-} satisfies Record<FieldType, CmsField>;
+// Composite and relationship examples live in the Studio collections.
+} satisfies Partial<Record<FieldType, CmsField>>;
 
 export const fieldGroups: Array<{ id: string; title: string; description: string; fields: CmsField[] }> = [
   { id: "content", title: "Text & content", description: "Titles, URLs, and longer text.", fields: [fields.text, fields.slug, fields.textarea] },

@@ -1,0 +1,15 @@
+CEDAR HOUSE GUEST LODGE
+Fictional project press kit
+
+Project: A calmer booking journey for Cedar House
+Launch: 14 August 2026
+Services: Content strategy, website design and development, brand film
+
+The demonstration project puts room details, accessibility information and
+direct booking links within reach. Its CMS lets staff maintain seasonal copy.
+
+All names, quotes and performance figures are fictional sample content.
+Project and guest-guide links use example.com and are placeholders.
+The garden films use MDN's CC0 flower footage; they do not depict the lodge.
+
+This text file is a working CMS download fixture, not a client deliverable.

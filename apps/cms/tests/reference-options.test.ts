@@ -33,3 +33,11 @@ describe("reference choices", () => {
     }
   });
 });
+
+// Typed references use record identity, while existing article references keep slugs.
+it("uses stable record IDs for typed reference choices", () => {
+  const target = { ...record("Cedar House", "cedar-house"), id: "client-cedar" };
+  assert.deepEqual(referenceOptions(authors, [target]), [{ label: "Cedar House", value: "client-cedar" }]);
+  assert.deepEqual(referenceOptions(authors, [target], "$id"), [{ label: "Cedar House", value: "client-cedar" }]);
+  assert.equal(referenceOptions(authors, [target], "slug")[0].value, "cedar-house");
+});

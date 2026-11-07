@@ -21,14 +21,20 @@ import { formatDateTime, fromDateTimeLocal, toDateTimeLocal } from "../../lib/fo
 import { LinkControl } from "../atoms/link-control";
 import { RichTextSkeleton } from "../rich-text/rich-text-skeleton";
 import { ReferenceControl } from "./reference-control";
+import { StructuredControl } from "./structured-control";
 import { describeReferenceCount } from "../../lib/reference-uses";
+
+const MarkdownControl = lazy(() => import("./markdown-control").then(module => ({ default: module.MarkdownControl })));
 
 const READ_ONLY_FIELD_HINT = "Set by the site";
 const CodeEditor = lazy(() => import("../atoms/code-editor").then((module) => ({ default: module.CodeEditor })));
 // TipTap is its own chunk: only records with a rich-text field load it.
 const RichTextEditor = lazy(() => import("../rich-text/rich-text-editor"));
 
-type FieldControlProps = {
+export type FieldControlProps = {
+  collectionId?: string;
+  schemaPath?: string;
+  referenceExcludedIds?: string[];
   field: CmsField;
   /** The collection's fields, used to name the source of a computed field. Optional. */
   fields?: readonly CmsField[];
@@ -132,7 +138,8 @@ function toNumberValue(value: CmsRecordValue): number | null {
   return Number.isNaN(parsed) ? null : parsed;
 }
 
-export function FieldControl({ error, field, fields, liveValue, onAssetUpload, onGalleryUpload, onGalleryItemUpload, onOpenReference, onUpdateValue, readOnly, recordId, references, slugFromTitle, uploadingField, value: storedValue }: FieldControlProps) {
+export function FieldControl(props: FieldControlProps) {
+  const { error, field, fields, liveValue, onAssetUpload, onGalleryUpload, onGalleryItemUpload, onOpenReference, onUpdateValue, readOnly, recordId, references, slugFromTitle, uploadingField, value: storedValue } = props;
   const value = storedValue ?? "";
   // Non-Base UI controls (uploads and CodeMirror) need explicit associations.
   const uploadId = `${recordId}-${field.key}`;
@@ -141,6 +148,10 @@ export function FieldControl({ error, field, fields, liveValue, onAssetUpload, o
   // (`isReadOnlyField`, e.g. an order's total — editors may still change its
   // status even though the money fields are set by checkout).
   const fieldReadOnly = readOnly || isReadOnlyField(field);
+
+  if (field.cardinality === "multiple" || field.type === "object") return <StructuredControl {...props} readOnly={fieldReadOnly} />;
+  if (field.type === "reference") return <ReferenceControl error={error} excludedIds={props.referenceExcludedIds} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} />;
+  if (field.type === "markdown") return <Suspense fallback={<RichTextSkeleton />}><MarkdownControl error={error} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} /></Suspense>;
 
   if (field.type === "link") {
     return <LinkControl field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />;

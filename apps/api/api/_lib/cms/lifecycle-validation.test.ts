@@ -78,6 +78,20 @@ test("publication validates every selected field before mutation, and draft save
   assert.equal((await publishQueued(collection.id)).published, 0);
 });
 
+test("required Markdown fields block queueing while drafts can remain empty", async (t) => {
+  const collection: CmsCollection = { id: "required-markdown", label: "Notes", tableName: "required_markdown", fields: [
+    { key: "title", label: "Title", type: "text" },
+    { key: "story", label: "Story", type: "markdown", required: true }
+  ], listColumns: [{ key: "title", label: "Title" }] };
+  collectionRegistry.push(collection);
+  setDataStoreForTests(new MemoryDataStore());
+  t.after(() => { collectionRegistry.splice(collectionRegistry.indexOf(collection), 1); setDataStoreForTests(undefined); });
+  const draft = await createRecord(collection.id, { title: "Draft", story: "" });
+  assert.equal(draft.values.story, "");
+  await assert.rejects(setPublishStatus(collection.id, [draft.id], "queued_to_publish"), /Story is required/);
+  assert.equal((await getRecord(collection.id, draft.id)).publishStatus, "not_published");
+});
+
 test("unique slugs reject the complete import or conflicting write without partial mutation", async (t) => {
   const collection = fixture("lifecycle-uniqueness");
   collectionRegistry.push(collection);

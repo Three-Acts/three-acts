@@ -3,7 +3,6 @@ import {
   MAX_ASSET_UPLOAD_BYTES,
   applyComputedFields,
   assertReferencesKept,
-  assertRecordsValid,
   canCreateRecords,
   collectionRegistry,
   createValidationCollector,
@@ -13,6 +12,9 @@ import {
   defaultValueForField,
   validateFieldValue,
   validateUniqueFieldValues,
+  validateReferences,
+  preserveReadOnlyChildren,
+  resolveFieldPath,
   isUniqueField,
   type AssetUploadResult,
   type CmsCollection,
@@ -62,8 +64,23 @@ function assertCanCreate(collection: CmsCollection): CmsCollection {
 }
 
 /** Every publish entry point applies the same field rules before any batch mutation. */
-function validateForPublish(collection: CmsCollection, values: Record<string, CmsRecordValue>): void {
-  buildRecordValues(collection, values, values, { enforceRequired: true });
+async function validateForPublish(collection: CmsCollection, values: Record<string, CmsRecordValue>): Promise<void> {
+  await buildRecordValues(collection, values, values, { enforceRequired: true });
+}
+
+async function validatePublishRecords(collection: CmsCollection, records: CmsRecord[], action: string): Promise<void> {
+  const outcomes = await Promise.allSettled(records.map((record) => validateForPublish(collection, record.values)));
+  const refusals = outcomes.flatMap((outcome, index) => {
+    if (outcome.status !== "rejected" || !isCmsError(outcome.reason) || outcome.reason.code !== "validation") return [];
+    const record = records[index];
+    const title = String((collection.titleField ? record.values[collection.titleField] : "") || "Untitled");
+    const details = outcome.reason.details as { field?: string; fields?: Array<{ field?: string; message?: string }> } | undefined;
+    const fields = details?.fields?.filter((item) => typeof item.field === "string" && typeof item.message === "string") ?? (details?.field ? [{ field: details.field, message: outcome.reason.message }] : undefined);
+    return [{ id: record.id, title, message: outcome.reason.message, ...(fields?.length ? { fields } : {}) }];
+  });
+  const unexpected = outcomes.find((outcome) => outcome.status === "rejected" && (!isCmsError(outcome.reason) || outcome.reason.code !== "validation"));
+  if (unexpected?.status === "rejected") throw unexpected.reason;
+  if (refusals.length) throw new CmsError("validation", `${refusals.length} ${refusals.length === 1 ? "item" : "items"} can't be ${action}. ${refusals.map((item) => `${item.title}: ${item.message.replace(/\.$/, "")}`).join("; ")}.`, { details: { records: refusals } });
 }
 
 /**
@@ -78,12 +95,12 @@ function validateForPublish(collection: CmsCollection, values: Record<string, Cm
  * (`createSystemRecord`/`updateSystemRecord`), which is the only legitimate
  * way to set them.
  */
-function buildRecordValues(
+async function buildRecordValues(
   collection: CmsCollection,
   input: Partial<Record<string, CmsRecordValue>> | undefined,
   existingValues: Record<string, CmsRecordValue> | undefined,
   options: { enforceRequired?: boolean; allowReadOnlyInput?: boolean; liveValues?: Record<string, CmsRecordValue> | null } = {}
-): Record<string, CmsRecordValue> {
+): Promise<Record<string, CmsRecordValue>> {
   const { enforceRequired = false, allowReadOnlyInput = false, liveValues } = options;
   const values: Record<string, CmsRecordValue> = {};
   const issues = createValidationCollector();
@@ -105,10 +122,16 @@ function buildRecordValues(
       raw = defaultValueForField(field);
     }
 
-    values[field.key] = issues.attempt(() => validateFieldValue(field, raw, enforceRequired), raw);
+    const protectedRaw = allowReadOnlyInput ? raw : preserveReadOnlyChildren(field, raw, existingValues?.[field.key]);
+    values[field.key] = issues.attempt(() => validateFieldValue(field, protectedRaw, enforceRequired), protectedRaw);
   }
 
   issues.throwIfAny();
+  const store = getDataStore();
+  await validateReferences(collection.fields, values, async (targetCollectionId, id) => {
+    const target = collectionRegistry.find((item) => item.id === targetCollectionId);
+    return target ? Boolean(await store.getRecord(target, id)) : false;
+  });
   return applyComputedFields(collection, values, existingValues, liveValues);
 }
 
@@ -232,7 +255,7 @@ async function assertUniqueValues(collection: CmsCollection, candidates: Array<{
 export async function createRecord(collectionId: string, values?: Partial<Record<string, CmsRecordValue>>): Promise<CmsRecord> {
   const collection = assertCanCreate(assertWritable(getCollectionOrThrow(collectionId)));
   await assertSingletonCapacity(collection, 1);
-  const normalizedValues = buildRecordValues(collection, { ...collection.createDefaults, ...values }, undefined);
+  const normalizedValues = await buildRecordValues(collection, { ...collection.createDefaults, ...values }, undefined);
   await assertUniqueValues(collection, [{ values: normalizedValues }]);
   const [record] = await getDataStore().insertRecords(collection, [{ publishStatus: "not_published", values: normalizedValues }]);
   return record;
@@ -253,7 +276,7 @@ export async function createSystemRecord(
 ): Promise<CmsRecord> {
   const collection = getCollectionOrThrow(collectionId);
   await assertSingletonCapacity(collection, 1);
-  const normalizedValues = buildRecordValues(collection, values, undefined, { enforceRequired: true, allowReadOnlyInput: true });
+  const normalizedValues = await buildRecordValues(collection, values, undefined, { enforceRequired: true, allowReadOnlyInput: true });
   await assertUniqueValues(collection, [{ values: normalizedValues }]);
   const [record] = await getDataStore().insertRecords(collection, [{ publishStatus, values: normalizedValues }]);
   return record;
@@ -282,7 +305,7 @@ export async function updateSystemRecord(
     throw new CmsError("not_found", `Unknown record: ${recordId}`);
   }
 
-  const normalizedValues = buildRecordValues(collection, patch, existing.values, { enforceRequired: true, allowReadOnlyInput: true });
+  const normalizedValues = await buildRecordValues(collection, patch, existing.values, { enforceRequired: true, allowReadOnlyInput: true });
   const nextRecord: CmsRecord = {
     id: existing.id,
     publishStatus: existing.publishStatus,
@@ -329,7 +352,7 @@ export async function saveRecord(
   // Editorial drafts may be incomplete; data-mode records are live as soon as
   // they are saved, so their required fields must be complete on every save.
   const enforceRequired = !hasPublishWorkflow(collection) || publishStatus === "published" || publishStatus === "queued_to_publish";
-  const normalizedValues = buildRecordValues(collection, record.values, existing.values, { enforceRequired, liveValues: existing.liveValues });
+  const normalizedValues = await buildRecordValues(collection, record.values, existing.values, { enforceRequired, liveValues: existing.liveValues });
 
   const nextRecord: CmsRecord = {
     id: existing.id,
@@ -374,9 +397,9 @@ export async function importRecords(collectionId: string, rows: Array<Record<str
 
   await assertSingletonCapacity(collection, rows.length);
 
-  const prepared = rows.map((row, index) => {
+  const prepared = await Promise.all(rows.map(async (row, index) => {
     try {
-      return { publishStatus: "not_published" as const, values: buildRecordValues(collection, { ...collection.createDefaults, ...row }, undefined, { enforceRequired: !hasPublishWorkflow(collection) }) };
+      return { publishStatus: "not_published" as const, values: await buildRecordValues(collection, { ...collection.createDefaults, ...row }, undefined, { enforceRequired: !hasPublishWorkflow(collection) }) };
     } catch (error) {
       // Name the row so a long import can be fixed without guessing.
       if (isCmsError(error) && error.code === "validation") {
@@ -384,7 +407,7 @@ export async function importRecords(collectionId: string, rows: Array<Record<str
       }
       throw error;
     }
-  });
+  }));
 
   await assertUniqueValues(collection, prepared);
   return getDataStore().insertRecords(collection, prepared);
@@ -392,7 +415,7 @@ export async function importRecords(collectionId: string, rows: Array<Record<str
 
 export async function uploadAsset(collectionId: string, fieldKey: string, body: UploadAssetBody): Promise<AssetUploadResult> {
   const collection = assertCanCreate(assertWritable(getCollectionOrThrow(collectionId)));
-  const field = collection.fields.find((item) => item.key === fieldKey);
+  const field = resolveFieldPath(collection.fields, fieldKey);
 
   // Uploads serve generic files (`asset`) as well as typed singles:
   // `image`, `video`, `file`, and opted-in link fields, plus per-item gallery uploads
@@ -443,7 +466,7 @@ export async function uploadAsset(collectionId: string, fieldKey: string, body: 
   }
 
   const safeName = sanitizeFileName(body.fileName);
-  const path = `${collection.tableName}/${Date.now()}-${safeName}`;
+  const path = `${collection.tableName}/${fieldKey.replace(/[^a-zA-Z0-9._-]/g, "_")}/${Date.now()}-${safeName}`;
   const contentType = typeof body.contentType === "string" && body.contentType ? body.contentType : "application/octet-stream";
 
   const uploaded = await getBlobStore().upload({ bucket, path, contentType, data: buffer });
@@ -460,7 +483,7 @@ export async function publishQueued(collectionId?: string): Promise<{ published:
   for (const collection of collections) {
     if (!hasPublishWorkflow(collection)) continue;
     const { records } = await store.listRecords(collection, { publishStatus: "queued_to_publish" });
-    for (const record of records) validateForPublish(collection, record.values);
+    await validatePublishRecords(collection, records, "published");
     await assertUniqueValues(collection, records);
   }
 
@@ -511,7 +534,7 @@ export async function setPublishStatus(collectionId: string, recordIds: string[]
     selectedRecords.push(record);
   }
   if (status === "queued_to_publish") {
-    assertRecordsValid(collection, selectedRecords, (record) => validateForPublish(collection, record.values));
+    await validatePublishRecords(collection, selectedRecords, "queued");
     await assertUniqueValues(collection, selectedRecords);
   }
 

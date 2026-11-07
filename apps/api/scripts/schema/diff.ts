@@ -48,6 +48,7 @@ export type SnapshotColumn = {
    * the snapshot alone.
    */
   fieldType?: FieldType | SystemColumnRole;
+  cardinality?: "single" | "multiple";
   /** Registry key used inside published JSON snapshots. */
   fieldKey?: string;
   unique?: boolean;
@@ -87,6 +88,7 @@ export function snapshotOf(registry: readonly CmsCollection[], generatedAt: stri
     for (const field of collection.fields) {
       const column = columnForField(collection, field);
       const entry: SnapshotColumn = { type: sqlColumnType(field), kind: "field", fieldType: field.type, fieldKey: field.key };
+      if (field.cardinality) entry.cardinality = field.cardinality;
       if (isUniqueField(field)) {
         entry.unique = true;
       }
@@ -259,6 +261,10 @@ export function diffSnapshots(previous: SchemaSnapshot, next: SchemaSnapshot): S
       }
 
       if (!prevDef || !nextDef) continue; // unreachable, satisfies strict narrowing
+
+      if (prevDef.cardinality !== nextDef.cardinality) {
+        statements.push(`-- WARNING: cardinality changed for "${tableName}"."${column}"; review existing values before applying.`);
+      }
 
       if (prevDef.type !== nextDef.type) {
         statements.push(

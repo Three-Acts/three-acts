@@ -143,3 +143,16 @@ describe("data import completion", () => {
     assert.match(refusal.issues[0].message, /Status code is required/);
   });
 });
+
+it("imports multiple boolean and reference values as arrays without scalar conversion", () => {
+  const collection = { ...collectionRegistry.find(item => item.id === "clients")!, fields: [
+    { key: "flags", label: "Flags", type: "boolean" as const, cardinality: "multiple" as const },
+    { key: "clients", label: "Clients", type: "reference" as const, collectionId: "clients", cardinality: "multiple" as const }
+  ] };
+  const table = parseCsv('flags,clients\n"[true,false]","[""client-cedar""]"\n');
+  const targets = new Map([["clients", new Map([["client-cedar", "Cedar House"]])]]);
+  const result = previewImport(table, collection, autoMapColumns(table.headers, collection), [], targets);
+  assert.deepEqual(result.issues, []);
+  assert.equal(result.rows[0].flags, "[true,false]");
+  assert.equal(result.rows[0].clients, '["client-cedar"]');
+});

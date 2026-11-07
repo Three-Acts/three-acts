@@ -1,13 +1,15 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link2 } from "lucide-react";
-import type { CmsRecord, PrimitiveField } from "../../cms/types";
+import type { CmsRecord, PrimitiveField, ReferenceField } from "../../cms/types";
 import { useCmsBackend } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
 import { Button, FormField, Select, statusShortLabels, statusSummary, Tooltip } from "../atoms";
 import { referenceOptions } from "./reference-options";
 
 type ReferenceControlProps = {
-  field: PrimitiveField & { reference: NonNullable<PrimitiveField["reference"]> };
+  field: (PrimitiveField & { reference: NonNullable<PrimitiveField["reference"]> }) | ReferenceField;
+  excludedIds?: string[];
+  readOnly?: boolean;
   onChange: (value: string) => void;
   value: string;
   /** A message for this field from outside (e.g. the API refused to queue the record): shown inline, trigger marked invalid. */
@@ -22,10 +24,11 @@ type ChoiceState = {
 };
 
 /** A relationship picker backed by the injected CMS adapter, with string storage. */
-export function ReferenceControl({ error, field, onChange, value }: ReferenceControlProps) {
+export function ReferenceControl({ error, field, onChange, value, excludedIds = [], readOnly }: ReferenceControlProps) {
   const { data } = useCmsBackend();
-  const { collectionId, valueField } = field.reference;
-  const source = `${collectionId}:${valueField}`;
+  const collectionId = field.type === "reference" ? field.collectionId : field.reference.collectionId;
+  const valueField = field.type === "reference" ? undefined : field.reference.valueField;
+  const source = `${collectionId}:${valueField ?? "$id"}`;
   const [choices, setChoices] = useState<ChoiceState | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -39,7 +42,7 @@ export function ReferenceControl({ error, field, onChange, value }: ReferenceCon
         if (!collection) throw new Error("This related collection is unavailable.");
         const statuses = new Map<string, { status: CmsRecord["publishStatus"]; live: boolean }>();
         for (const record of records) {
-          const target = String(record.values[valueField] ?? "");
+          const target = String(valueField ? record.values[valueField] ?? "" : record.id);
           if (target && !statuses.has(target)) statuses.set(target, { status: record.publishStatus, live: Boolean(record.liveValues) });
         }
         const options = referenceOptions(collection, records, valueField).map((option) => {
@@ -76,7 +79,13 @@ export function ReferenceControl({ error, field, onChange, value }: ReferenceCon
   const missing = Boolean(state && !state.error && value && !state.options.some((option) => option.value === value));
   const options = [
     { label: loading ? "Loading choices…" : field.required ? `Select ${field.label.toLowerCase()}…` : "None", value: "" },
-    ...(state?.options ?? [])
+    // Keep every target registered with Select while hiding sibling selections.
+    // Removing/readding options during a reorder makes Base UI reconcile to
+    // the control's original value (often ""), overwriting the moved reference.
+    ...(state?.options ?? []).map(option => ({
+      ...option,
+      hidden: option.value !== value && excludedIds.includes(option.value)
+    }))
   ];
 
   // Preserve legacy/deleted values through loading and failure as well. An
@@ -97,10 +106,10 @@ export function ReferenceControl({ error, field, onChange, value }: ReferenceCon
   }
 
   return (
-    <FormField description={field.helpText} error={error} label={field.label} required={field.required}>
+    <FormField description={field.helpText} error={error} label={field.label} required={!readOnly && field.required}>
       <Select
         className="border-cms-connection-line bg-cms-connection-surface focus-visible:ring-cms-connection"
-        disabled={loading || Boolean(state?.error)}
+        disabled={readOnly || loading || Boolean(state?.error)}
         onValueChange={onChange}
         options={options}
         popupHeader={(

@@ -5,6 +5,7 @@ import { parseFileValue, parseVideoValue, serializeFileValue, serializeVideoValu
 import { parseImageGallery, parseImageValue, serializeImageGallery, serializeImageValue } from "./images";
 import { parseLinkValue, resolveLinkValue, serializeLinkValue, validateLinkValue } from "./links";
 import { parseSchemaMarkup } from "./schema-markup";
+import { parseMultipleValue, parseObjectValue } from "./structured";
 
 function validationError(field: CmsField, message: string): CmsError {
   return new CmsError("validation", message, { details: { field: field.key } });
@@ -79,6 +80,7 @@ export function assertRecordsValid(collection: CmsCollection, records: CmsRecord
 }
 
 export function defaultValueForField(field: CmsField): CmsRecordValue {
+  if (field.cardinality === "multiple") return "[]";
   if (field.type === "boolean") return false;
   if (field.type === "number") return 0;
   if (field.type === "image-gallery") return "[]";
@@ -95,8 +97,44 @@ export function defaultValueForField(field: CmsField): CmsRecordValue {
  * `enforceRequired` is set (saving as published / queued to publish).
  */
 export function validateFieldValue(field: CmsField, raw: CmsRecordValue, enforceRequired: boolean): CmsRecordValue {
+  if (field.cardinality === "multiple") {
+    const items = parseMultipleValue(raw);
+    if (enforceRequired && ((field.required && !items.length) || (field.minItems !== undefined && items.length < field.minItems) || (field.maxItems !== undefined && items.length > field.maxItems))) throw validationError(field, `${field.label} has an invalid item count.`);
+    const ids = field.type === "object" ? items.map(item => parseObjectValue(item)?.id) : [];
+    if (ids.some(id => !id) || new Set(ids).size !== ids.length) throw validationError(field, `${field.label} has duplicate item identities.`);
+    const single = { ...field, cardinality: "single" as const, required: field.itemRequired } as CmsField;
+    const normalized = items.map((item, index) => {
+      try {
+        const value = validateFieldValue(single, item, enforceRequired);
+        if (["image", "video", "file"].includes(field.type) && item && (!value || (typeof item === "string" && !item.trim().startsWith("{") && !/^(https?:\/\/|\/|blob:)/.test(item)))) throw validationError(field, `${field.label} contains invalid media.`);
+        return value;
+      }
+      catch (error) { throw validationError(field, `${field.label}, item ${index + 1}: ${error instanceof Error ? error.message : String(error)}`); }
+    });
+    if (field.type === "reference" && new Set(normalized).size !== normalized.length) throw validationError(field, `${field.label} cannot contain duplicate references.`);
+    return JSON.stringify(normalized);
+  }
+  if (field.type === "object") {
+    const item = parseObjectValue(raw);
+    if (!item) { if (enforceRequired && field.required) throw validationError(field, `${field.label} is required.`); return ""; }
+    const values: Record<string, CmsRecordValue> = {};
+    for (const child of field.fields) {
+      try { values[child.key] = validateFieldValue(child, item.values[child.key], enforceRequired); }
+      catch (error) {
+        if (isCmsError(error) && error.code === "validation") throw new CmsError("validation", error.message, { details: { field: field.key } });
+        throw error;
+      }
+    }
+    return JSON.stringify({ id: item.id, values });
+  }
+  if (field.type === "reference") {
+    if (raw === "" || raw === null || raw === undefined) { if (enforceRequired && field.required) throw validationError(field, `${field.label} is required.`); return ""; }
+    if (typeof raw !== "string" || !raw.trim()) throw validationError(field, `${field.label} must contain a record ID.`);
+    return raw;
+  }
   switch (field.type) {
     case "text":
+    case "markdown":
     case "textarea":
     case "slug":
     case "asset": {

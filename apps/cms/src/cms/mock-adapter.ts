@@ -1,6 +1,6 @@
 import { collectionRegistry } from "./registry";
 import { cloneSeedCollections } from "@three-acts/cms-schema/seed";
-import { CmsError, MAX_ASSET_UPLOAD_BYTES, applyComputedFields, assertRecordsValid, assertReferencesKept, canCreateRecords, createValidationCollector, hasPublishWorkflow, resolveSavedStatus, isReadOnlyField, validateFieldValue, validateUniqueFieldValues } from "./types";
+import { CmsError, MAX_ASSET_UPLOAD_BYTES, applyComputedFields, assertReferencesKept, canCreateRecords, createValidationCollector, hasPublishWorkflow, resolveSavedStatus, isReadOnlyField, validateFieldValue, validateUniqueFieldValues, preserveReadOnlyChildren, resolveFieldPath, validateReferences } from "./types";
 import type {
   AssetUploadResult,
   CmsBackend,
@@ -110,7 +110,8 @@ export const mockCmsBackend: CmsBackend = {
       // `format: "json"` fields must be "" or valid JSON on every save — check
       // the incoming values before a read-only field's are overwritten below,
       // so a malformed submission is rejected rather than silently discarded.
-      assertValidFormats(collection, values, !hasPublishWorkflow(collection) || record.publishStatus === "published" || record.publishStatus === "queued_to_publish");
+      for (const field of collection.fields) values[field.key] = preserveReadOnlyChildren(field, values[field.key], stored.values[field.key]);
+      await assertValidFormats(collection, values, !hasPublishWorkflow(collection) || record.publishStatus === "published" || record.publishStatus === "queued_to_publish");
 
       // The site's system write path is the only one allowed to set a
       // read-only field's value; an editor save keeps whatever is already stored.
@@ -139,11 +140,16 @@ export const mockCmsBackend: CmsBackend = {
       const collection = assertCreatable(getCollection(collectionId));
       assertSingletonCapacity(collection, 1);
       const record = createEmptyRecord(collection);
+      const defaultValues = { ...record.values };
 
       record.values = { ...record.values, ...collection.createDefaults, ...values };
+      for (const field of collection.fields) {
+        if (isReadOnlyField(field)) record.values[field.key] = defaultValues[field.key];
+        else record.values[field.key] = preserveReadOnlyChildren(field, record.values[field.key], undefined);
+      }
       applyComputedFields(collection, record.values);
 
-      assertValidFormats(collection, record.values);
+      await assertValidFormats(collection, record.values);
 
       validateUniqueFieldValues(collection, [record], records[collectionId] ?? []);
       records[collectionId] = [record, ...(records[collectionId] ?? [])];
@@ -161,7 +167,7 @@ export const mockCmsBackend: CmsBackend = {
     async importRecords(collectionId: string, rows: Array<Record<string, CmsRecordValue>>) {
       const collection = assertCreatable(getCollection(collectionId));
       assertSingletonCapacity(collection, rows.length);
-      const imported = rows.map((row) => {
+      const imported = await Promise.all(rows.map(async (row) => {
         const base = createEmptyRecord(collection, generateId(collection.id));
         const values = { ...base.values };
 
@@ -176,12 +182,13 @@ export const mockCmsBackend: CmsBackend = {
             values[field.key] = coerceValue(field, row[field.key]);
           }
         }
+        for (const field of collection.fields) values[field.key] = preserveReadOnlyChildren(field, values[field.key], undefined);
         applyComputedFields(collection, values);
 
-        assertValidFormats(collection, values, !hasPublishWorkflow(collection));
+        await assertValidFormats(collection, values, !hasPublishWorkflow(collection));
 
         return { ...base, values };
-      });
+      }));
 
       validateUniqueFieldValues(collection, imported, records[collectionId] ?? []);
       records[collectionId] = [...imported, ...(records[collectionId] ?? [])];
@@ -199,7 +206,7 @@ export const mockCmsBackend: CmsBackend = {
         for (const record of records[collection.id] ?? []) {
           if (record.publishStatus !== "queued_to_publish") continue;
           const values = { ...record.values };
-          assertValidFormats(collection, values, true);
+          await assertValidFormats(collection, values, true);
           normalizedById.set(record.id, values);
         }
         validateUniqueFieldValues(collection, (records[collection.id] ?? []).filter((record) => normalizedById.has(record.id)), records[collection.id] ?? []);
@@ -258,9 +265,10 @@ export const mockCmsBackend: CmsBackend = {
       if (status === "queued_to_publish") {
         // Validate the complete selection before mutating any record; a
         // refusal names every failing item.
-        assertRecordsValid(collection, (records[collectionId] ?? []).filter((record) => idSet.has(record.id)), (record) => {
+        const selected = (records[collectionId] ?? []).filter((record) => idSet.has(record.id));
+        await assertRecordsValidAsync(collection, selected, async (record) => {
           const values = { ...record.values };
-          assertValidFormats(collection, values, true);
+          await assertValidFormats(collection, values, true);
           normalizedById.set(record.id, values);
         });
       }
@@ -292,7 +300,7 @@ export const mockCmsBackend: CmsBackend = {
   storage: {
     async uploadAsset(collectionId: string, fieldKey: string, file: File) {
       const collection = assertWritable(getCollection(collectionId));
-      const field = collection.fields.find((item) => item.key === fieldKey);
+      const field = resolveFieldPath(collection.fields, fieldKey);
 
       if (!field || (field.type !== "asset" && field.type !== "image" && field.type !== "image-gallery" && field.type !== "video" && field.type !== "file" && (field.type !== "link" || !field.bucket))) {
         throw new CmsError("validation", `Field is not an asset field: ${fieldKey}`);
@@ -314,8 +322,8 @@ export const mockCmsBackend: CmsBackend = {
       const bucket = (field as { bucket: string }).bucket;
       const safeName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
       const result: AssetUploadResult = {
-        path: `${bucket}/${collection.tableName}/${Date.now()}-${safeName}`,
-        url: `/mock-storage/${bucket}/${collection.tableName}/${safeName}`,
+        path: `${bucket}/${collection.tableName}/${fieldKey}/${Date.now()}-${safeName}`,
+        url: `/mock-storage/${bucket}/${collection.tableName}/${fieldKey}/${safeName}`,
         fileName: file.name,
         size: file.size
       };
@@ -358,12 +366,26 @@ function assertCreatable(collection: CmsCollection): CmsCollection {
 }
 
 /** Shared field rules keep the mock and REST editing contracts aligned. */
-function assertValidFormats(collection: CmsCollection, values: Record<string, CmsRecordValue>, enforceRequired = false) {
+async function assertValidFormats(collection: CmsCollection, values: Record<string, CmsRecordValue>, enforceRequired = false) {
   const issues = createValidationCollector();
   for (const field of collection.fields) {
-    values[field.key] = issues.attempt(() => validateFieldValue(field, values[field.key], enforceRequired), values[field.key]);
+    values[field.key] = issues.attempt(() => validateFieldValue(field, preserveReadOnlyChildren(field, values[field.key], values[field.key]), enforceRequired), values[field.key]);
   }
   issues.throwIfAny();
+  await validateReferences(collection.fields, values, async (targetCollectionId, id) => (records[targetCollectionId] ?? []).some(record => record.id === id));
+}
+
+async function assertRecordsValidAsync(collection: CmsCollection, selected: CmsRecord[], validate: (record: CmsRecord) => Promise<void>) {
+  const results = await Promise.allSettled(selected.map(validate));
+  const refusals = results.flatMap((result, index) => {
+    if (result.status !== "rejected" || !(result.reason instanceof CmsError) || result.reason.code !== "validation") return [];
+    const record = selected[index];
+    const title = String((collection.titleField ? record.values[collection.titleField] : "") || "Untitled");
+    return [{ id: record.id, title, message: result.reason.message }];
+  });
+  const unexpected = results.find((result) => result.status === "rejected" && (!(result.reason instanceof CmsError) || result.reason.code !== "validation"));
+  if (unexpected?.status === "rejected") throw unexpected.reason;
+  if (refusals.length) throw new CmsError("validation", `${refusals.length} ${refusals.length === 1 ? "item" : "items"} can't be queued. ${refusals.map((item) => `${item.title}: ${item.message.replace(/\.$/, "")}`).join("; ")}.`, { details: { records: refusals } });
 }
 
 /** Mirrors the API: singleton collections (site settings) hold at most one record. */

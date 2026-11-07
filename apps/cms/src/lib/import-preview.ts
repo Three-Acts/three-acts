@@ -1,4 +1,4 @@
-import { defaultValueForField, hasPublishWorkflow, isReadOnlyField, validateFieldValue } from "@three-acts/cms-schema";
+import { defaultValueForField, hasPublishWorkflow, isReadOnlyField, parseMultipleValue, validateFieldValue } from "@three-acts/cms-schema";
 import type { CmsCollection, CmsField, CmsRecord, CmsRecordValue } from "../cms/types";
 import type { CsvTable } from "./csv";
 
@@ -67,7 +67,7 @@ export function unmappedTitleField(collection: CmsCollection, mapping: ImportMap
 export type ImportReferenceIndexes = ReadonlyMap<string, ReadonlyMap<string, string>>;
 
 function csvValue(field: CmsField, value: string): CmsRecordValue {
-  if (field.type !== "boolean") return value;
+  if (field.cardinality === "multiple" || field.type !== "boolean") return value;
   const normalized = value.trim().toLowerCase();
   if (["true", "yes", "1"].includes(normalized)) return true;
   if (["false", "no", "0", ""].includes(normalized)) return false;
@@ -115,17 +115,26 @@ export function previewImport(table: CsvTable, collection: CmsCollection, mappin
         issues.push({ row: rowNumber, field: field.label, message: error instanceof Error ? error.message : "Invalid value." });
       }
       const targets = references?.get(field.key);
-      const referenced = String(row[field.key] ?? "").trim();
-      if (targets && referenced && !targets.has(referenced)) {
-        const noun = field.label.toLowerCase();
-        const byTitle = [...targets].find(([, title]) => title.trim().toLowerCase() === referenced.toLowerCase())?.[0];
-        issues.push({
-          row: rowNumber,
-          field: field.label,
-          message: byTitle
-            ? `${field.label} “${referenced}” matches no ${noun} by its stored value. Use “${byTitle}”.`
-            : `${field.label} “${referenced}” matches no ${noun}.`
-        });
+      let referencedValues: string[] = [];
+      if (targets) {
+        try {
+          referencedValues = field.cardinality === "multiple"
+            ? parseMultipleValue(row[field.key]).map(String)
+            : [String(row[field.key] ?? "")];
+        } catch { /* Malformed arrays were reported by shared validation above. */ }
+      }
+      for (const referenced of referencedValues.filter(value => value.trim())) {
+        if (targets && !targets.has(referenced)) {
+          const noun = field.label.toLowerCase();
+          const byTitle = [...targets].find(([, title]) => title.trim().toLowerCase() === referenced.toLowerCase())?.[0];
+          issues.push({
+            row: rowNumber,
+            field: field.label,
+            message: byTitle
+              ? `${field.label} “${referenced}” matches no ${noun} by its stored value. Use “${byTitle}”.`
+              : `${field.label} “${referenced}” matches no ${noun}.`
+          });
+        }
       }
       if (field.unique === true || (field.type === "slug" && field.unique !== false)) {
         const value = String(row[field.key] ?? "").trim();
