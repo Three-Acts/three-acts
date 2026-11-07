@@ -1,4 +1,4 @@
-import { collectionRegistry, parseImageValue, parseSchemaMarkup, type CmsRecord, type CmsRecordValue } from "@three-acts/cms-schema";
+import { collectionRegistry, isPermanentRedirectCode, parseImageValue, parseSchemaMarkup, type CmsRecord, type CmsRecordValue } from "@three-acts/cms-schema";
 import type { Article, ArticleCategory, Author, Faq, ImageRef, PageSettings, RedirectRule, SiteSettings, Testimonial } from "./models";
 
 /**
@@ -322,10 +322,11 @@ export function toRedirectRule(record: CmsRecord): RedirectRule | null {
   if (!sourcePath) {
     return null;
   }
+  const statusCode = readRedirectStatusCode(record.values[REDIRECT_RULE_FIELD.statusCode]);
   return {
     sourcePath,
     targetUrl: readString(record.values[REDIRECT_RULE_FIELD.targetUrl]),
-    statusCode: readRedirectStatusCode(record.values[REDIRECT_RULE_FIELD.statusCode]),
-    permanent: readBoolean(record.values[REDIRECT_RULE_FIELD.permanent])
+    statusCode,
+    permanent: isPermanentRedirectCode(statusCode)
   };
 }

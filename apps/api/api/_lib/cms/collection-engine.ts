@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { hasPublishWorkflow } from "@three-acts/cms-schema";
+import { hasPublishWorkflow, resolveSavedStatus, validateUniqueFieldValues } from "@three-acts/cms-schema";
 import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 
 /** Field types whose values are matched against a free-text search term. */
@@ -10,14 +10,6 @@ const LIVE_STATUSES = new Set<PublishStatus>(["published", "draft", "queued_to_p
 
 export function cloneRecord(record: CmsRecord): CmsRecord {
   return { ...record, values: { ...record.values }, liveValues: record.liveValues ? { ...record.liveValues } : null };
-}
-
-function areValuesEqual(a: Record<string, CmsRecordValue>, b: Record<string, CmsRecordValue>): boolean {
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
-  for (const key of keys) {
-    if ((a[key] ?? "") !== (b[key] ?? "")) return false;
-  }
-  return true;
 }
 
 function getSortValue(record: CmsRecord, key: string): CmsRecordValue {
@@ -132,6 +124,7 @@ export class RecordCollectionEngine {
       })
     );
 
+    validateUniqueFieldValues(this.collection, inserted, this.records);
     this.records.unshift(...inserted);
     this.onChange?.();
     return inserted.map(cloneRecord);
@@ -158,31 +151,15 @@ export class RecordCollectionEngine {
       ...this.resolveSnapshot(base, record),
       modifiedAt: new Date().toISOString()
     };
+    validateUniqueFieldValues(this.collection, [updated], this.records);
     this.records[index] = updated;
     this.onChange?.();
     return cloneRecord(updated);
   }
 
-  /**
-   * Publish model on save: the stored snapshot is kept, `not_published` clears
-   * it, and a `published` record whose values no longer match its snapshot
-   * becomes a `draft`.
-   */
+  /** The shared publish model (`resolveSavedStatus` in the schema package). */
   private resolveSnapshot(stored: CmsRecord, next: CmsRecord): Pick<CmsRecord, "publishStatus" | "liveValues"> {
-    const liveValues = stored.liveValues ?? null;
-    if (!hasPublishWorkflow(this.collection)) {
-      return { publishStatus: stored.publishStatus, liveValues: null };
-    }
-    if (next.publishStatus === "not_published") {
-      return { publishStatus: "not_published", liveValues: null };
-    }
-    if (next.publishStatus === "published" && !(liveValues && areValuesEqual(next.values, liveValues))) {
-      return { publishStatus: "draft", liveValues };
-    }
-    if (next.publishStatus === "draft" && liveValues && areValuesEqual(next.values, liveValues)) {
-      return { publishStatus: "published", liveValues };
-    }
-    return { publishStatus: next.publishStatus, liveValues };
+    return resolveSavedStatus(this.collection, stored, next.publishStatus, next.values);
   }
 
   delete(recordId: string): boolean {

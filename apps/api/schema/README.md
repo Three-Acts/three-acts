@@ -33,3 +33,41 @@ Two things the differ can't do safely, so it flags them instead of acting:
   differently-named table/column. The differ cannot tell them apart; if you
   renamed something, fold the generated drop/add pair into a manual
   `alter ... rename to ...` yourself.
+
+## Published snapshots (Supabase)
+
+The Supabase adapter now uses the same working/live split as the memory and
+file stores. Before rolling out this adapter to an existing database, apply
+the reviewed `20261106185716_published-snapshots.sql` migration during a quiet
+editorial window, then deploy the API. No hosted migration is applied by this
+repository change.
+
+The migration adds the configured `published_data` JSONB column to editorial
+tables and backfills **only records currently marked published**. An existing
+draft or queued row without a prior snapshot stays private until explicitly
+queued and published; a historical live version cannot be reconstructed from
+working columns. Existing snapshots are never overwritten by a migration
+rerun. Standard CMS reads and writes require this migration; a public read
+fails rather than serving working values when snapshot storage is absent.
+
+Each editorial table also gets a `cms_publish_<table>()` function. It promotes
+queued statuses and captures their current field values in one SQL statement.
+Functions use `SECURITY INVOKER`, an empty search path, and qualified table names;
+execution is revoked from `PUBLIC` and granted to Supabase's `service_role` when
+that role exists. The API keeps that credential server-side. Database owners
+retain their usual execution rights on standalone Postgres.
+
+Draft saves retain the previous live snapshot. Explicit unpublish clears it.
+Operational site updates patch only their changed keys into the snapshot while
+retaining any unrelated editorial draft. Updates are conditioned on the last
+read modification timestamp to avoid overwriting a concurrent promotion/edit.
+Both editor and public record lists page through response caps, with an ID tie
+break, so queue preflight does not miss items beyond the server's response cap.
+
+Verification is split deliberately: the SDK transport contract and generated
+SQL have automated tests, and the migration was exercised in disposable local
+Postgres with the rollback assertions in `verify-published-snapshots.sql`.
+Hosted Supabase configuration, credentials, permissions and network behavior
+still require deployment-environment verification. See
+`docs/reviews/cms-workflow-audit/supabase-snapshot-evidence.md` for the exact
+local proof and its limits.

@@ -97,14 +97,41 @@ type FieldBase<TType extends FieldType> = {
 
 export type PrimitiveField = FieldBase<Exclude<FieldType, "select" | "slug" | "asset" | "image" | "image-gallery" | "video" | "file" | "link">> & {
   /**
+   * Optional editor metadata for a text value that identifies a record in
+   * another collection. The stored value remains the target field's string
+   * (usually a slug), so existing API, CSV and public content contracts stay
+   * unchanged. This is a choice source, not a database foreign key.
+   */
+  reference?: { collectionId: string; valueField: string };
+  /**
    * Structured-text format for `text`/`textarea` fields. `"json-ld"` marks a
    * schema markup field: the value must be empty or a JSON object / array of
    * objects (see `parseSchemaMarkup` in `./schema-markup`). `"json"` marks a
    * field holding any JSON value (e.g. an order's line items). The API rejects
    * invalid values on every save (draft included); editors render a
    * code-style input for both.
+   *
+   * `"rich-text"` marks long-form copy stored in the safe Markdown subset
+   * that `@three-acts/content` parses (`parseArticleBody`): editors get a
+   * formatting editor and the site renders it through `Prose`. Only mark
+   * fields the site renders that way. `"tags"` marks a comma-separated list
+   * that editors manage as tokens; the stored value stays plain text.
    */
-  format?: "json-ld" | "json";
+  format?: "json-ld" | "json" | "rich-text" | "tags";
+  /**
+   * A value derived on every save (API and mock adapter alike) from another
+   * field, never typed by editors — so it is always read-only in the editor
+   * and excluded from CSV import. `reading-time` stores whole minutes for
+   * the field named by `from`; `permanent-redirect` is true when the status
+   * code named by `from` is a permanent one (301/308). See
+   * `applyComputedFields` in `./computed`.
+   */
+  computed?: { kind: "reading-time" | "permanent-redirect"; from: string };
+  /**
+   * Editor height hint for `textarea` fields (plain or rich text): `"long"`
+   * for primary long-form copy such as an article body. Defaults to compact.
+   */
+  size?: "compact" | "long";
 };
 
 export type SelectField = FieldBase<"select"> & {
@@ -203,11 +230,34 @@ export type LinkField = FieldBase<"link"> & {
 
 export type CmsField = PrimitiveField | SelectField | SlugField | AssetField | ImageField | ImageGalleryField | VideoField | FileField | LinkField;
 
+/**
+ * How a table column renders its value. Omitted means text; a `select`
+ * field's value always shows its option label, and a reference field's value
+ * shows the target record's title.
+ * - "status": the record's publish status.
+ * - "number": grouped digits, right-aligned.
+ * - "currency": money, right-aligned, formatted with the currency named by
+ *   `currencyField` on the same record (e.g. an order's `currency`). Without
+ *   one it shows two decimals and no symbol, rather than guess a currency.
+ * - "badge": a select field's state (an order's fulfilment or payment
+ *   status) drawn like the publish status: option label plus a tone from `tones`.
+ * - "path": a site path shown with its leading "/" (a redirect source stored
+ *   as `old-page` reads `/old-page`, like the targets). Display only.
+ */
+export type ListColumnValueType = "text" | "status" | "datetime" | "boolean" | "number" | "currency" | "badge" | "path" | "asset" | "image" | "video" | "file";
+
+/** What a state means at a glance; values not listed in `tones` are neutral. */
+export type ListColumnTone = "success" | "pending" | "attention" | "danger" | "neutral";
+
 export type ListColumn = {
   key: string;
   label: string;
   width?: string;
-  valueType?: "text" | "status" | "datetime" | "boolean" | "asset" | "image" | "video" | "file";
+  valueType?: ListColumnValueType;
+  /** `currency` columns: the field holding the record's ISO 4217 code. */
+  currencyField?: string;
+  /** `badge` columns: the tone for each stored option value. */
+  tones?: Record<string, ListColumnTone>;
 };
 
 export type CmsCollection = {
@@ -218,6 +268,13 @@ export type CmsCollection = {
   mode?: CollectionMode;
   /** Defaults to "editors"; `readonly` mode always behaves as "site". See `RecordSource`. */
   recordSource?: RecordSource;
+  /**
+   * Site-sourced collections: one sentence on where records come from, for
+   * the CMS empty state and toolbar. Omitted: a generic sentence from the label.
+   */
+  sourceDescription?: string;
+  /** Values seeded when an editor creates a record in the CMS; keys that are not fields are ignored. */
+  createDefaults?: Record<string, CmsRecordValue>;
   group?: string;
   titleField?: string;
   description?: string;
@@ -234,6 +291,13 @@ export type CmsCollection = {
   singleton?: boolean;
   /** Rendered by a dedicated settings screen instead of the generic collection table; hidden from the Collections sidebar list. */
   settingsView?: "site" | "pages" | "redirects" | "media";
+  /**
+   * Field keys the editor's content preview reads (Write / Preview tabs).
+   * Omit for collections without a public detail view worth previewing.
+   * `body` must be a `format: "rich-text"` field; `image` may be an image or
+   * image-gallery field (its first image is shown).
+   */
+  preview?: { title: string; lede?: string; image?: string; body: string };
 };
 
 export type CmsCollectionSummary = CmsCollection & {

@@ -8,7 +8,7 @@
  * idempotently, and so a from-scratch full schema and a snapshot diff can
  * emit byte-identical constraint SQL for the same collection.
  */
-import { columnsForCollection, columnForField, isUniqueField, publishStatuses, systemColumnsFor, type CmsCollection, type CmsField } from "@three-acts/cms-schema";
+import { columnsForCollection, columnForField, hasPublishWorkflow, isUniqueField, publishStatuses, systemColumnsFor, type CmsCollection, type CmsField } from "@three-acts/cms-schema";
 
 export function sqlColumnType(field: CmsField): string {
   switch (field.type) {
@@ -34,12 +34,11 @@ export function sqlStringLiteral(value: string): string {
 }
 
 /**
- * The four system columns every table carries, in the fixed order they're
- * declared. `systemColumnsFor` always returns exactly these four keys (it
- * spreads `collection.systemColumns`, a `Partial` of the same shape, over
- * `defaultSystemColumns`), so this order is a safe, stable contract.
+ * System-column roles in declaration order. The first four are universal;
+ * liveValues is emitted only for editorial collections. Custom mappings
+ * still come from systemColumnsFor so the adapter and DDL stay aligned.
  */
-export const systemColumnOrder = ["id", "publishStatus", "createdAt", "modifiedAt"] as const;
+export const systemColumnOrder = ["id", "publishStatus", "createdAt", "modifiedAt", "liveValues"] as const;
 export type SystemColumnRole = (typeof systemColumnOrder)[number];
 
 /** Column definition line (ident + type + constraints) for a system column, by role. */
@@ -50,6 +49,8 @@ export function systemColumnLine(role: SystemColumnRole, columnName: string): st
       return `${col} uuid primary key default gen_random_uuid()`;
     case "publishStatus":
       return `${col} text not null default 'not_published'`;
+    case "liveValues":
+      return `${col} jsonb`;
     case "createdAt":
     case "modifiedAt":
       return `${col} timestamptz not null default now()`;
@@ -75,7 +76,7 @@ export function createTableSql(collection: CmsCollection): string {
   columnsForCollection(collection);
 
   const columnLines = [
-    ...systemColumnOrder.map((role) => systemColumnLine(role, sys[role])),
+    ...systemColumnOrder.filter((role) => role !== "liveValues" || hasPublishWorkflow(collection)).map((role) => systemColumnLine(role, sys[role])),
     ...collection.fields.map((field) => fieldColumnLine(collection, field))
   ];
   return renderCreateTableSql(collection.tableName, columnLines, `${collection.label} (${collection.id})`);
@@ -192,10 +193,59 @@ export function triggerSql(collection: CmsCollection): string {
   return triggerSqlForTable(collection.tableName, sys.modifiedAt);
 }
 
+// --- Published snapshots ---------------------------------------------------
+
+export function publishFunctionName(tableName: string): string {
+  return `cms_publish_${tableName}`;
+}
+
+export function snapshotObjectSql(fields: ReadonlyArray<{ key: string; column: string }>): string {
+  const groups: string[] = [];
+  // Keep well below PostgreSQL's function-argument limit for large registries.
+  for (let index = 0; index < fields.length; index += 20) {
+    groups.push(`jsonb_build_object(${fields.slice(index, index + 20).flatMap((field) => [sqlStringLiteral(field.key), quoteIdent(field.column)]).join(", ")})`);
+  }
+  return groups.join(" || ") || "'{}'::jsonb";
+}
+
+/** Additive, rerunnable setup. Backfill only existing live rows, never drafts. */
+export function snapshotSupportSql(tableName: string, statusColumn: string, snapshotColumn: string, fields: ReadonlyArray<{ key: string; column: string }>): string {
+  const table = `public.${quoteIdent(tableName)}`;
+  const status = quoteIdent(statusColumn);
+  const snapshot = quoteIdent(snapshotColumn);
+  const values = snapshotObjectSql(fields);
+  const fn = `public.${quoteIdent(publishFunctionName(tableName))}`;
+  return [
+    `alter table ${table} add column if not exists ${snapshot} jsonb;`,
+    `update ${table} set ${snapshot} = ${values} where ${status} = 'published' and ${snapshot} is null;`,
+    `create or replace function ${fn}()`,
+    `returns bigint language sql security invoker set search_path = '' as $$`,
+    `  with promoted as (`,
+    `    update ${table} set ${snapshot} = ${values}, ${status} = 'published'`,
+    `    where ${status} = 'queued_to_publish' returning 1`,
+    `  ) select count(*) from promoted;`,
+    `$$;`,
+    // The API's service role is the only hosted caller. Plain Postgres owners
+    // retain execution; no elevated/SECURITY DEFINER function is introduced.
+    `revoke all on function ${fn}() from public;`,
+    `do $$ begin`,
+    `  if exists (select 1 from pg_roles where rolname = 'service_role') then`,
+    `    grant execute on function ${fn}() to service_role;`,
+    `  end if;`,
+    `end $$;`
+  ].join("\n");
+}
+
+export function collectionSnapshotSql(collection: CmsCollection): string {
+  if (!hasPublishWorkflow(collection)) return "";
+  const sys = systemColumnsFor(collection);
+  return snapshotSupportSql(collection.tableName, sys.publishStatus, sys.liveValues, collection.fields.map((field) => ({ key: field.key, column: columnForField(collection, field) })));
+}
+
 // --- Full schema -----------------------------------------------------------
 
 function tableBlockSql(collection: CmsCollection): string {
-  return [createTableSql(collection), constraintSql(collection), triggerSql(collection)].join("\n\n");
+  return [createTableSql(collection), constraintSql(collection), triggerSql(collection), collectionSnapshotSql(collection)].filter(Boolean).join("\n\n");
 }
 
 const schemaHeader = [

@@ -9,10 +9,10 @@ import type { CmsCollection, SelectOption } from "./types";
  * storefront (products, categories, reviews, orders, customers, discount
  * codes), inbound form submissions and the site settings screens.
  *
- * There is no relation field type yet: cross-collection references are plain
- * text/slug fields whose helpText names the target (e.g. "matches
- * authors.slug"). Sidebar groups follow registry order: Content, Shop,
- * Site.
+ * Cross-collection references retain their string/slug storage contract.
+ * Text fields can supply reference metadata so the editor offers named
+ * choices instead of requiring editors to remember slugs. Sidebar groups
+ * follow registry order: Content, Shop, Site.
  */
 
 const currencyOptions: SelectOption[] = [
@@ -39,24 +39,25 @@ export const collectionRegistry: CmsCollection[] = [
     group: "Content",
     titleField: "title",
     description: "Blog articles rendered on the public site at /blog/:slug. Only published records reach the site.",
+    preview: { title: "title", lede: "excerpt", image: "coverImage", body: "body" },
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
       { key: "slug", label: "Slug", type: "slug", required: true, urlPrefix: "threeacts.dev/blog/" },
       { key: "excerpt", label: "Excerpt", type: "textarea", required: true, helpText: "One or two sentences shown in listings and as the fallback meta description." },
-      { key: "body", label: "Body", type: "textarea", required: true, helpText: "Article body. Blank lines separate paragraphs." },
+      { key: "body", label: "Body", type: "textarea", format: "rich-text", size: "long", required: true, helpText: "The article itself. Use the toolbar for headings, emphasis, links, lists and quotes." },
       { key: "coverImage", label: "Cover image", type: "image", bucket: "cms-assets", accept: "image/*", required: true, helpText: "Every article needs a cover: it is the card image in listings and the social preview." },
-      { key: "author", label: "Author", type: "text", required: true, helpText: "Author slug — matches authors.slug, e.g. amara-stone." },
-      { key: "category", label: "Category", type: "text", helpText: "Category slug — matches article-categories.slug, e.g. guides." },
-      { key: "tags", label: "Tags", type: "text", helpText: "Comma-separated, e.g. styling, care, sustainability." },
+      { key: "author", label: "Author", type: "text", required: true, reference: { collectionId: "authors", valueField: "slug" }, helpText: "Choose the author shown in the article byline." },
+      { key: "category", label: "Category", type: "text", reference: { collectionId: "article-categories", valueField: "slug" }, helpText: "Choose the category used in the blog navigation." },
+      { key: "tags", label: "Tags", type: "text", format: "tags", helpText: "Press Enter or comma to add a tag, e.g. styling, care, sustainability." },
       { key: "publishedAt", label: "Published at", type: "datetime", required: true, helpText: "Shown as the article date; drives ordering and the sitemap lastmod." },
-      { key: "readingTime", label: "Reading time (min)", type: "number", helpText: "Estimated minutes to read, e.g. 6." },
+      { key: "readingTime", label: "Reading time (min)", type: "number", computed: { kind: "reading-time", from: "body" }, helpText: "Calculated from the body when the article is saved." },
       { key: "featured", label: "Featured", type: "boolean", helpText: "Pin to the top of the blog index and the homepage." },
       { key: "seoTitle", label: "SEO title", type: "text", helpText: "Inserted into the site title template. Empty falls back to the title." },
       { key: "seoDescription", label: "SEO description", type: "textarea", helpText: "Meta description. Empty falls back to the excerpt." }
     ],
     listColumns: [
       { key: "title", label: "Name", width: "minmax(240px, 1.6fr)" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" },
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" },
       { key: "author", label: "Author", width: "140px" },
       { key: "category", label: "Category", width: "130px" },
       { key: "featured", label: "Featured", valueType: "boolean", width: "100px" },
@@ -86,7 +87,7 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "name", label: "Name", width: "minmax(200px, 1.3fr)" },
       { key: "role", label: "Role", width: "minmax(160px, 1fr)" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" },
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" },
       { key: "modifiedAt", label: "Modified", valueType: "datetime", width: "170px" }
     ]
   },
@@ -106,8 +107,8 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "name", label: "Name", width: "minmax(200px, 1.4fr)" },
       { key: "slug", label: "Slug", width: "minmax(160px, 1fr)" },
-      { key: "sortOrder", label: "Order", width: "90px" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" },
+      { key: "sortOrder", label: "Order", valueType: "number", width: "90px" },
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" },
       { key: "modifiedAt", label: "Modified", valueType: "datetime", width: "170px" }
     ]
   },
@@ -118,9 +119,10 @@ export const collectionRegistry: CmsCollection[] = [
     group: "Content",
     titleField: "question",
     description: "Frequently asked questions shown on /faq and product pages, grouped by topic.",
+    preview: { title: "question", body: "answer" },
     fields: [
       { key: "question", label: "Question", type: "text", required: true },
-      { key: "answer", label: "Answer", type: "textarea", required: true },
+      { key: "answer", label: "Answer", type: "textarea", format: "rich-text", required: true },
       {
         key: "topic",
         label: "Topic",
@@ -140,8 +142,8 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "question", label: "Question", width: "minmax(280px, 2fr)" },
       { key: "topic", label: "Topic", width: "150px" },
-      { key: "sortOrder", label: "Order", width: "90px" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" },
+      { key: "sortOrder", label: "Order", valueType: "number", width: "90px" },
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" },
       { key: "modifiedAt", label: "Modified", valueType: "datetime", width: "170px" }
     ]
   },
@@ -159,16 +161,16 @@ export const collectionRegistry: CmsCollection[] = [
       { key: "company", label: "Company", type: "text" },
       { key: "avatar", label: "Photo", type: "image", bucket: "cms-assets", accept: "image/*" },
       { key: "rating", label: "Rating", type: "select", options: ratingOptions },
-      { key: "product", label: "Product", type: "text", helpText: "Optional product slug — matches products.slug — to show the quote on that product page." },
+      { key: "product", label: "Product", type: "text", reference: { collectionId: "products", valueField: "slug" }, helpText: "Optional: show the quote on this product's page." },
       { key: "featured", label: "Featured", type: "boolean" },
       { key: "sortOrder", label: "Sort order", type: "number" }
     ],
     listColumns: [
       { key: "customerName", label: "Name", width: "minmax(180px, 1.1fr)" },
       { key: "quote", label: "Quote", width: "minmax(260px, 2fr)" },
-      { key: "rating", label: "Rating", width: "90px" },
+      { key: "rating", label: "Rating", width: "120px" },
       { key: "featured", label: "Featured", valueType: "boolean", width: "100px" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" }
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" }
     ]
   },
 
@@ -180,11 +182,12 @@ export const collectionRegistry: CmsCollection[] = [
     group: "Shop",
     titleField: "title",
     description: "Storefront products at /shop/:slug with pricing, stock and media. Only published products are listed in the shop.",
+    preview: { title: "title", lede: "shortDescription", image: "images", body: "description" },
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
       { key: "slug", label: "Slug", type: "slug", required: true, urlPrefix: "threeacts.dev/shop/" },
       { key: "sku", label: "SKU", type: "text", required: true, unique: true, helpText: "Stock-keeping unit, unique across the catalogue, e.g. TA-MUG-001." },
-      { key: "category", label: "Category", type: "text", required: true, helpText: "Category slug — matches product-categories.slug, e.g. ceramics." },
+      { key: "category", label: "Category", type: "text", required: true, reference: { collectionId: "product-categories", valueField: "slug" }, helpText: "Choose the category used in the shop navigation." },
       { key: "price", label: "Price", type: "number", required: true, helpText: "Selling price in the product currency, tax inclusive, e.g. 349.00." },
       { key: "compareAtPrice", label: "Compare-at price", type: "number", helpText: "Original price shown struck through when on sale. Leave 0 or empty when not on sale." },
       { key: "currency", label: "Currency", type: "select", required: true, options: currencyOptions },
@@ -203,7 +206,7 @@ export const collectionRegistry: CmsCollection[] = [
         ]
       },
       { key: "shortDescription", label: "Short description", type: "textarea", required: true, helpText: "One or two sentences for product cards and the meta description." },
-      { key: "description", label: "Description", type: "textarea", helpText: "Full product description: materials, dimensions, care. Blank lines separate paragraphs." },
+      { key: "description", label: "Description", type: "textarea", format: "rich-text", size: "long", helpText: "Full product description: materials, dimensions, care." },
       {
         key: "images",
         label: "Images",
@@ -223,10 +226,11 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "title", label: "Name", width: "minmax(220px, 1.5fr)" },
       { key: "sku", label: "SKU", width: "130px" },
-      { key: "price", label: "Price", width: "100px" },
-      { key: "inventory", label: "Stock", width: "90px" },
+      { key: "category", label: "Category", width: "140px" },
+      { key: "price", label: "Price", valueType: "currency", currencyField: "currency", width: "110px" },
+      { key: "inventory", label: "Stock", valueType: "number", width: "90px" },
       { key: "availability", label: "Availability", width: "130px" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" },
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" },
       { key: "modifiedAt", label: "Modified", valueType: "datetime", width: "170px" }
     ]
   },
@@ -247,8 +251,8 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "name", label: "Name", width: "minmax(200px, 1.4fr)" },
       { key: "slug", label: "Slug", width: "minmax(160px, 1fr)" },
-      { key: "sortOrder", label: "Order", width: "90px" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" }
+      { key: "sortOrder", label: "Order", valueType: "number", width: "90px" },
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" }
     ]
   },
   {
@@ -256,13 +260,15 @@ export const collectionRegistry: CmsCollection[] = [
     label: "Product reviews",
     tableName: "product_reviews",
     // Customer-submitted; moderated with the "approved" flag rather than a publish workflow.
+    // An editor-added review reads apart from ones the site's review flow submits.
+    createDefaults: { source: "manual" },
     mode: "data",
     group: "Shop",
     titleField: "title",
     description: "Customer reviews of products. Only approved reviews are shown on product pages.",
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
-      { key: "product", label: "Product", type: "text", required: true, helpText: "Product slug — matches products.slug." },
+      { key: "product", label: "Product", type: "text", required: true, reference: { collectionId: "products", valueField: "slug" }, helpText: "The product this review is about." },
       { key: "customerName", label: "Customer name", type: "text", required: true, helpText: "Display name, e.g. Nadia J." },
       { key: "customerEmail", label: "Customer email", type: "text", helpText: "Matches customers.email when the reviewer has an order. Not shown on the site." },
       { key: "rating", label: "Rating", type: "select", required: true, options: ratingOptions },
@@ -284,7 +290,7 @@ export const collectionRegistry: CmsCollection[] = [
       { key: "title", label: "Title", width: "minmax(200px, 1.4fr)" },
       { key: "product", label: "Product", width: "minmax(160px, 1fr)" },
       { key: "customerName", label: "Customer", width: "140px" },
-      { key: "rating", label: "Rating", width: "90px" },
+      { key: "rating", label: "Rating", width: "120px" },
       { key: "approved", label: "Approved", valueType: "boolean", width: "100px" },
       { key: "submittedAt", label: "Submitted", valueType: "datetime", width: "170px" }
     ]
@@ -294,6 +300,7 @@ export const collectionRegistry: CmsCollection[] = [
     label: "Orders",
     tableName: "orders",
     // Created by checkout; staff update status, tracking and notes — no publish workflow.
+    sourceDescription: "Orders are created when a shopper checks out on the site.",
     mode: "data",
     recordSource: "site",
     group: "Shop",
@@ -373,10 +380,21 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "orderNumber", label: "Order", width: "120px" },
       { key: "customerEmail", label: "Customer", width: "minmax(220px, 1.4fr)" },
-      { key: "status", label: "Status", width: "120px" },
-      { key: "paymentStatus", label: "Payment", width: "140px" },
-      { key: "total", label: "Total", width: "100px" },
-      { key: "currency", label: "Cur.", width: "70px" },
+      {
+        key: "status",
+        label: "Status",
+        valueType: "badge",
+        tones: { pending: "pending", paid: "attention", fulfilled: "success", shipped: "success", refunded: "neutral", cancelled: "neutral" },
+        width: "130px"
+      },
+      {
+        key: "paymentStatus",
+        label: "Payment",
+        valueType: "badge",
+        tones: { awaiting: "pending", authorized: "pending", paid: "success", partially_refunded: "attention", refunded: "neutral", failed: "danger" },
+        width: "170px"
+      },
+      { key: "total", label: "Total", valueType: "currency", currencyField: "currency", width: "120px" },
       { key: "placedAt", label: "Placed", valueType: "datetime", width: "170px" }
     ]
   },
@@ -385,6 +403,7 @@ export const collectionRegistry: CmsCollection[] = [
     label: "Customers",
     tableName: "customers",
     // Shopper accounts synced from checkout — editable, no publish workflow.
+    sourceDescription: "Customers appear when they sign up or check out on the site.",
     mode: "data",
     recordSource: "site",
     group: "Shop",
@@ -400,7 +419,7 @@ export const collectionRegistry: CmsCollection[] = [
       { key: "country", label: "Country", type: "text", helpText: "ISO country code, e.g. ZA." },
       { key: "marketingOptIn", label: "Marketing opt-in", type: "boolean", helpText: "Consented to marketing email." },
       { key: "totalOrders", label: "Total orders", type: "number", readOnly: true },
-      { key: "lifetimeValue", label: "Lifetime value", type: "number", readOnly: true, helpText: "Sum of paid order totals, in ZAR." },
+      { key: "lifetimeValue", label: "Lifetime value", type: "number", readOnly: true, helpText: "Sum of paid order totals, in the shop currency." },
       { key: "firstOrderAt", label: "First order at", type: "datetime", readOnly: true },
       { key: "lastOrderAt", label: "Last order at", type: "datetime", readOnly: true },
       { key: "notes", label: "Internal notes", type: "textarea" }
@@ -408,9 +427,9 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "name", label: "Name", width: "minmax(180px, 1.1fr)" },
       { key: "email", label: "Email", width: "minmax(220px, 1.4fr)" },
-      { key: "country", label: "Country", width: "90px" },
-      { key: "totalOrders", label: "Orders", width: "90px" },
-      { key: "lifetimeValue", label: "LTV", width: "110px" },
+      { key: "country", label: "Country", width: "110px" },
+      { key: "totalOrders", label: "Orders", valueType: "number", width: "90px" },
+      { key: "lifetimeValue", label: "Lifetime value", valueType: "currency", width: "150px" },
       { key: "marketingOptIn", label: "Opt-in", valueType: "boolean", width: "90px" },
       { key: "lastOrderAt", label: "Last order", valueType: "datetime", width: "170px" }
     ]
@@ -449,8 +468,8 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "code", label: "Code", width: "minmax(160px, 1fr)" },
       { key: "discountType", label: "Type", width: "130px" },
-      { key: "amount", label: "Amount", width: "90px" },
-      { key: "timesUsed", label: "Used", width: "80px" },
+      { key: "amount", label: "Amount", valueType: "number", width: "90px" },
+      { key: "timesUsed", label: "Used", valueType: "number", width: "80px" },
       { key: "active", label: "Active", valueType: "boolean", width: "90px" },
       { key: "endsAt", label: "Ends", valueType: "datetime", width: "170px" }
     ]
@@ -462,6 +481,7 @@ export const collectionRegistry: CmsCollection[] = [
     label: "Form Submissions",
     tableName: "form_submissions",
     // Submissions are created by the site, not editors — view, export, delete only.
+    sourceDescription: "Submissions arrive from the site's forms.",
     mode: "readonly",
     group: "Site",
     titleField: "submittedBy",
@@ -493,7 +513,7 @@ export const collectionRegistry: CmsCollection[] = [
       { key: "submittedBy", label: "Name", width: "minmax(180px, 1.2fr)" },
       { key: "email", label: "Email", width: "minmax(220px, 1.3fr)" },
       { key: "form", label: "Form", width: "120px" },
-      { key: "score", label: "Score", width: "80px" },
+      { key: "score", label: "Score", valueType: "number", width: "80px" },
       { key: "consent", label: "Consent", valueType: "boolean", width: "100px" },
       { key: "createdAt", label: "Created", valueType: "datetime", width: "170px" }
     ]
@@ -540,9 +560,10 @@ export const collectionRegistry: CmsCollection[] = [
   },
   {
     id: "redirect-rules",
-    label: "Redirect Rules",
+    label: "Redirects",
     tableName: "redirect_rules",
     // Operational config — editable, but no publish workflow.
+    createDefaults: { statusCode: "301" },
     mode: "data",
     group: "Site",
     titleField: "sourcePath",
@@ -556,6 +577,7 @@ export const collectionRegistry: CmsCollection[] = [
         key: "statusCode",
         label: "Status code",
         type: "select",
+        required: true,
         options: [
           { label: "301 Permanent", value: "301" },
           { label: "302 Temporary", value: "302" },
@@ -564,17 +586,17 @@ export const collectionRegistry: CmsCollection[] = [
         ]
       },
       { key: "hits", label: "Hits", type: "number" },
-      { key: "permanent", label: "Permanent", type: "boolean" },
+      { key: "permanent", label: "Permanent", type: "boolean", computed: { kind: "permanent-redirect", from: "statusCode" }, helpText: "Follows the status code: 301 and 308 are permanent." },
       { key: "evidence", label: "Evidence", type: "asset", bucket: "cms-documents", accept: ".csv,.pdf,.png" },
       { key: "lastHitAt", label: "Last hit at", type: "datetime" },
       { key: "ruleId", label: "Rule ID", type: "readonly" }
     ],
     listColumns: [
-      { key: "sourcePath", label: "Source", width: "minmax(210px, 1.2fr)" },
+      { key: "sourcePath", label: "Source", valueType: "path", width: "minmax(210px, 1.2fr)" },
       { key: "targetUrl", label: "Target", width: "minmax(260px, 1.6fr)" },
-      { key: "statusCode", label: "Code", width: "90px" },
-      { key: "hits", label: "Hits", width: "100px" },
-      { key: "permanent", label: "Permanent", valueType: "boolean", width: "110px" },
+      // The code's label already says permanent or temporary, so there is no separate Permanent column.
+      { key: "statusCode", label: "Code", width: "150px" },
+      { key: "hits", label: "Hits", valueType: "number", width: "90px" },
       { key: "modifiedAt", label: "Modified", valueType: "datetime", width: "170px" }
     ]
   },
@@ -625,7 +647,7 @@ export const collectionRegistry: CmsCollection[] = [
     ],
     listColumns: [
       { key: "siteName", label: "Name", width: "minmax(220px, 1.5fr)" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" },
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" },
       { key: "modifiedAt", label: "Modified", valueType: "datetime", width: "170px" }
     ]
   },
@@ -708,7 +730,7 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "pageName", label: "Name", width: "minmax(200px, 1.3fr)" },
       { key: "pagePath", label: "Path", width: "minmax(160px, 1fr)" },
-      { key: "publishStatus", label: "Status", valueType: "status", width: "160px" },
+      { key: "publishStatus", label: "Status", valueType: "status", width: "200px" },
       { key: "modifiedAt", label: "Modified", valueType: "datetime", width: "170px" }
     ]
   }

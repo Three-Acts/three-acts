@@ -50,9 +50,14 @@ export function canCreateRecords(collection: CmsCollection): boolean {
   return collection.mode !== "readonly" && recordSourceFor(collection) === "editors";
 }
 
-/** Whether editors see the field's value without being able to change it. `readonly`-type fields count too. */
+/** Whether editors see the field's value without being able to change it. `readonly`-type and computed fields count too. */
 export function isReadOnlyField(field: CmsField): boolean {
-  return field.readOnly === true || field.type === "readonly";
+  return field.readOnly === true || field.type === "readonly" || isComputedField(field);
+}
+
+/** Whether the field's value is derived on save (see `applyComputedFields`) rather than entered. */
+export function isComputedField(field: CmsField): boolean {
+  return "computed" in field && field.computed !== undefined;
 }
 
 /** Every publish status a record can hold, in the order the editor shows them. */

@@ -8,6 +8,7 @@ export type ApiEnvelope<TData> =
       error: {
         code: string;
         message: string;
+        details?: unknown;
       };
     };
 
@@ -32,13 +33,16 @@ export class ApiRequestError extends Error {
   readonly kind: ApiRequestErrorKind;
   readonly code: string;
   readonly status?: number;
+  /** The API envelope's `error.details`, e.g. `{ field }` on a validation error. */
+  readonly details?: unknown;
 
-  constructor(kind: ApiRequestErrorKind, code: string, message: string, status?: number) {
+  constructor(kind: ApiRequestErrorKind, code: string, message: string, status?: number, details?: unknown) {
     super(message);
     this.name = "ApiRequestError";
     this.kind = kind;
     this.code = code;
     this.status = status;
+    this.details = details;
   }
 }
 
@@ -134,7 +138,8 @@ export function createApiClient(options: ApiClientOptions = {}) {
     if (!response.ok || !payload.ok) {
       const code = payload.ok === false ? payload.error.code : "request_failed";
       const message = payload.ok === false ? payload.error.message : "API request failed.";
-      throw new ApiRequestError("api", code, message, response.status);
+      const details = payload.ok === false ? payload.error.details : undefined;
+      throw new ApiRequestError("api", code, message, response.status, details);
     }
 
     return payload.data;

@@ -1,4 +1,4 @@
-import type { Article, ArticleCategory, Author, Faq } from "@three-acts/content";
+import { bodyToPlainText, type Article, type ArticleCategory, type Author, type Faq } from "@three-acts/content";
 import type { Product, ProductCategory, ProductReview } from "@three-acts/ecommerce";
 import { loadPageSettings } from "../content/loaders";
 import { site } from "../site";
@@ -141,7 +141,8 @@ export async function faqMeta(faqs: readonly Faq[]): Promise<PageMeta> {
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer }
+      // Answers are rich text; structured data carries their plain text.
+      acceptedAnswer: { "@type": "Answer", text: bodyToPlainText(faq.answer) }
     }))
   };
   const existing = base.seo.structuredData;
@@ -179,7 +180,8 @@ const AVAILABILITY_SCHEMA: Record<Product["availability"], string> = {
 /** Product JSON-LD (offers, availability) with an `aggregateRating` when `reviews` is given and non-empty. */
 export function productMeta(product: Product, reviews?: readonly ProductReview[]): PageMeta {
   const path = `/shop/${product.slug}`;
-  const description = product.shortDescription || product.description;
+  // The full description is rich text; as a fallback it is used as plain text.
+  const description = product.shortDescription || bodyToPlainText(product.description).replace(/\s+/g, " ").trim();
 
   const structuredData: Record<string, unknown> = {
     "@type": "Product",

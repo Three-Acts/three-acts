@@ -13,6 +13,7 @@
 import { columnsForCollection,
   columnForField,
   isUniqueField,
+  hasPublishWorkflow,
   publishStatuses,
   systemColumnsFor,
   type CmsCollection,
@@ -27,6 +28,7 @@ import {
   sqlColumnType,
   systemColumnLine,
   systemColumnOrder,
+  snapshotSupportSql,
   triggerSqlForTable,
   uniqueIndexSql,
   type SystemColumnRole
@@ -40,12 +42,14 @@ export type SnapshotColumn = {
   kind: SnapshotColumnKind;
   /**
    * For `kind: "field"`, the CMS field type (drives select/unique handling).
-   * For `kind: "system"`, which of the four fixed system columns this is
-   * (`"id" | "publishStatus" | "createdAt" | "modifiedAt"`) — needed to
+   * For `kind: "system"`, which system-column role this is
+   * (`"id" | "publishStatus" | "createdAt" | "modifiedAt" | "liveValues"`) — needed to
    * regenerate the right default/constraint when a table is recreated from
    * the snapshot alone.
    */
   fieldType?: FieldType | SystemColumnRole;
+  /** Registry key used inside published JSON snapshots. */
+  fieldKey?: string;
   unique?: boolean;
   selectOptions?: string[];
 };
@@ -76,12 +80,13 @@ export function snapshotOf(registry: readonly CmsCollection[], generatedAt: stri
     const columns: Record<string, SnapshotColumn> = {};
 
     for (const role of systemColumnOrder) {
+      if (role === "liveValues" && !hasPublishWorkflow(collection)) continue;
       columns[sys[role]] = { type: systemColumnSqlType(role), kind: "system", fieldType: role };
     }
 
     for (const field of collection.fields) {
       const column = columnForField(collection, field);
-      const entry: SnapshotColumn = { type: sqlColumnType(field), kind: "field", fieldType: field.type };
+      const entry: SnapshotColumn = { type: sqlColumnType(field), kind: "field", fieldType: field.type, fieldKey: field.key };
       if (isUniqueField(field)) {
         entry.unique = true;
       }
@@ -105,6 +110,8 @@ function systemColumnSqlType(role: SystemColumnRole): string {
   switch (role) {
     case "id":
       return "uuid";
+    case "liveValues":
+      return "jsonb";
     case "publishStatus":
       return "text";
     case "createdAt":
@@ -152,7 +159,16 @@ function fullCreateSqlForTable(tableName: string, table: SnapshotTable): string 
   const constraints = constraintSqlForSnapshotTable(tableName, table);
   const modifiedAtColumn = findColumn(table, "modifiedAt") ?? "updated_at";
   const trigger = triggerSqlForTable(tableName, modifiedAtColumn);
-  return [create, constraints, trigger].join("\n\n");
+  return [create, constraints, trigger, snapshotSupportForTable(tableName, table)].filter(Boolean).join("\n\n");
+}
+
+function snapshotSupportForTable(tableName: string, table: SnapshotTable): string {
+  const status = findColumn(table, "publishStatus");
+  const snapshot = findColumn(table, "liveValues");
+  if (!status || !snapshot) return "";
+  return snapshotSupportSql(tableName, status, snapshot, Object.entries(table.columns)
+    .filter(([, def]) => def.kind === "field")
+    .map(([column, def]) => ({ key: def.fieldKey ?? column, column })));
 }
 
 function sameStringSet(a: readonly string[], b: readonly string[]): boolean {
@@ -267,6 +283,13 @@ export function diffSnapshots(previous: SchemaSnapshot, next: SchemaSnapshot): S
       if (wasUnique !== isUnique) {
         statements.push(isUnique ? uniqueIndexSql(tableName, column) : dropUniqueIndexSql(tableName, column));
       }
+    }
+
+    // A field/key change must update the promotion projection, even when it
+    // does not change the backing SQL column type.
+    if (JSON.stringify(previousColumns) !== JSON.stringify(nextColumns)) {
+      const support = snapshotSupportForTable(tableName, nextTable);
+      if (support) statements.push(support);
     }
 
     if (!sameStringSet(previousTable.publishStatuses, nextTable.publishStatuses)) {

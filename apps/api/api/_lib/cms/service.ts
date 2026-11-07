@@ -1,42 +1,34 @@
 import {
   CmsError,
   MAX_ASSET_UPLOAD_BYTES,
+  applyComputedFields,
+  assertReferencesKept,
+  assertRecordsValid,
   canCreateRecords,
   collectionRegistry,
+  createValidationCollector,
   hasPublishWorkflow,
+  isCmsError,
   isReadOnlyField,
-  parseLinkValue,
-  parseFileValue,
-  parseImageGallery,
-  parseImageValue,
-  parseSchemaMarkup,
-  parseVideoValue,
-  resolveLinkValue,
-  serializeFileValue,
-  serializeLinkValue,
-  serializeImageGallery,
-  serializeImageValue,
-  serializeVideoValue,
+  defaultValueForField,
+  validateFieldValue,
+  validateUniqueFieldValues,
+  isUniqueField,
   type AssetUploadResult,
   type CmsCollection,
   type CmsCollectionSummary,
-  type CmsField,
   type CmsRecord,
   type CmsRecordValue,
-  type ImageGalleryField,
-  type LinkField,
   type ListRecordsOptions,
   type ListRecordsResult,
-  validateLinkValue,
   type PublishStatus,
-  type SelectField,
   type UploadAssetBody
 } from "@three-acts/cms-schema";
 import { getBlobStore, getDataStore } from "./resolve-store";
 
 const MAX_IMPORT_ROWS = 1000;
 const MAX_STATUS_RECORD_IDS = 1000;
-const STATUS_TARGETS: ReadonlyArray<PublishStatus> = ["queued_to_publish", "not_published"];
+const STATUS_TARGETS: ReadonlyArray<PublishStatus> = ["queued_to_publish", "draft", "not_published"];
 
 function getCollectionOrThrow(collectionId: string): CmsCollection {
   const collection = collectionRegistry.find((item) => item.id === collectionId);
@@ -69,173 +61,9 @@ function assertCanCreate(collection: CmsCollection): CmsCollection {
   return collection;
 }
 
-function validationError(field: CmsField, message: string): CmsError {
-  return new CmsError("validation", message, { details: { field: field.key } });
-}
-
-function defaultValueForField(field: CmsField): CmsRecordValue {
-  if (field.type === "boolean") return false;
-  if (field.type === "number") return 0;
-  if (field.type === "image-gallery") return "[]";
-  return "";
-}
-
-/**
- * Validates and normalizes a single field's incoming value: select values
- * must be one of the configured options, numbers/booleans must coerce
- * cleanly, and datetimes are "" or a parseable value normalized to ISO UTC.
- *
- * `required` is a publish-time rule, not a draft-time one: editors create an
- * empty record and fill it in, so emptiness is only rejected when
- * `enforceRequired` is set (saving as published / queued to publish).
- */
-function validateFieldValue(field: CmsField, raw: CmsRecordValue, enforceRequired: boolean): CmsRecordValue {
-  switch (field.type) {
-    case "text":
-    case "textarea":
-    case "slug":
-    case "asset": {
-      const text = raw === null || raw === undefined ? "" : String(raw);
-      if (enforceRequired && field.required && !text.trim()) {
-        throw validationError(field, `${field.label} is required.`);
-      }
-      // Schema markup fields must hold valid JSON-LD on every save, drafts
-      // included: a malformed value is a format error, not a missing one.
-      if ((field.type === "text" || field.type === "textarea") && field.format === "json-ld") {
-        const markup = parseSchemaMarkup(text);
-        if (!markup.ok) {
-          throw validationError(field, markup.error);
-        }
-      }
-      // `format: "json"` fields (e.g. an order's line items) hold any JSON
-      // value, not just an object/array-of-objects like json-ld: "" is valid
-      // (nothing yet), anything else must parse.
-      if ((field.type === "text" || field.type === "textarea") && field.format === "json" && text.trim()) {
-        try {
-          JSON.parse(text);
-        } catch (parseError) {
-          const detail = parseError instanceof Error && parseError.message ? ` (${parseError.message})` : "";
-          throw validationError(field, `${field.label} is not valid JSON${detail}.`);
-        }
-      }
-      return text;
-    }
-    case "image": {
-      // Single typed image: stored as an ImageValue JSON string, read back
-      // leniently so legacy plain-URL rows keep validating.
-      const parsed = parseImageValue(raw);
-      if (enforceRequired && field.required && !parsed) {
-        throw validationError(field, `${field.label} is required.`);
-      }
-      return serializeImageValue(parsed);
-    }
-    case "video": {
-      // Single typed video: stored as a VideoValue JSON string, read back
-      // leniently so legacy plain-URL rows keep validating. Uploads only —
-      // there is no external-URL input, so a value without a src is empty.
-      const parsed = parseVideoValue(raw);
-      if (enforceRequired && field.required && !parsed) {
-        throw validationError(field, `${field.label} is required.`);
-      }
-      return serializeVideoValue(parsed);
-    }
-    case "file": {
-      // Single typed file: stored as a FileValue JSON string, read back
-      // leniently so legacy plain-URL rows keep validating.
-      const parsed = parseFileValue(raw);
-      if (enforceRequired && field.required && !parsed) {
-        throw validationError(field, `${field.label} is required.`);
-      }
-      return serializeFileValue(parsed);
-    }
-    case "link": {
-      const linkField = field as LinkField;
-      const error = validateLinkValue(raw, { field: linkField, required: enforceRequired && field.required });
-      if (error) throw validationError(field, error);
-      const parsed = parseLinkValue(raw);
-      return serializeLinkValue(parsed ? resolveLinkValue(parsed, linkField) : null);
-    }
-    case "image-gallery": {
-      // Ordered gallery: stored as an ImageValue[] JSON string. Like
-      // `required`, `minItems`/`maxItems` gate publishing, not drafting.
-      const items = parseImageGallery(raw);
-      if (enforceRequired) {
-        const galleryField = field as ImageGalleryField;
-        if (field.required && items.length === 0) {
-          throw validationError(field, `${field.label} is required.`);
-        }
-        if (galleryField.minItems !== undefined && items.length > 0 && items.length < galleryField.minItems) {
-          throw validationError(field, `${field.label} needs at least ${galleryField.minItems} image(s).`);
-        }
-        if (galleryField.maxItems !== undefined && items.length > galleryField.maxItems) {
-          throw validationError(field, `${field.label} accepts at most ${galleryField.maxItems} image(s).`);
-        }
-      }
-      return serializeImageGallery(items);
-    }
-    case "number": {
-      if (raw === "" || raw === null || raw === undefined) {
-        if (enforceRequired && field.required) {
-          throw validationError(field, `${field.label} is required.`);
-        }
-        return 0;
-      }
-      const num = typeof raw === "number" ? raw : Number(raw);
-      if (typeof raw === "boolean" || Number.isNaN(num)) {
-        throw validationError(field, `${field.label} must be a number.`);
-      }
-      return num;
-    }
-    case "boolean": {
-      if (typeof raw === "boolean") {
-        return raw;
-      }
-      if (raw === null || raw === undefined) {
-        return false;
-      }
-      throw validationError(field, `${field.label} must be true or false.`);
-    }
-    case "select": {
-      const text = raw === null || raw === undefined ? "" : String(raw);
-      if (!text) {
-        if (enforceRequired && field.required) {
-          throw validationError(field, `${field.label} is required.`);
-        }
-        return "";
-      }
-      const selectField = field as SelectField;
-      if (!selectField.options.some((option) => option.value === text)) {
-        throw validationError(field, `${field.label} must be one of the configured options.`);
-      }
-      return text;
-    }
-    case "datetime": {
-      const text = raw === null || raw === undefined ? "" : String(raw).trim();
-      if (!text) {
-        if (enforceRequired && field.required) {
-          throw validationError(field, `${field.label} is required.`);
-        }
-        return "";
-      }
-      const parsed = Date.parse(text);
-      if (Number.isNaN(parsed)) {
-        throw validationError(field, `${field.label} must be a valid date/time.`);
-      }
-      return new Date(parsed).toISOString();
-    }
-    default:
-      return raw ?? "";
-  }
-}
-
-/** Validate the shared Link field contract when records enter or leave the publish queue. */
-function validateLinksForPublish(collection: CmsCollection, rawValues: Record<string, CmsRecordValue>): void {
-  const values = { ...rawValues };
-  for (const field of collection.fields) {
-    if (field.type === "link") {
-      values[field.key] = validateFieldValue(field, values[field.key], true);
-    }
-  }
+/** Every publish entry point applies the same field rules before any batch mutation. */
+function validateForPublish(collection: CmsCollection, values: Record<string, CmsRecordValue>): void {
+  buildRecordValues(collection, values, values, { enforceRequired: true });
 }
 
 /**
@@ -254,10 +82,11 @@ function buildRecordValues(
   collection: CmsCollection,
   input: Partial<Record<string, CmsRecordValue>> | undefined,
   existingValues: Record<string, CmsRecordValue> | undefined,
-  options: { enforceRequired?: boolean; allowReadOnlyInput?: boolean } = {}
+  options: { enforceRequired?: boolean; allowReadOnlyInput?: boolean; liveValues?: Record<string, CmsRecordValue> | null } = {}
 ): Record<string, CmsRecordValue> {
-  const { enforceRequired = false, allowReadOnlyInput = false } = options;
+  const { enforceRequired = false, allowReadOnlyInput = false, liveValues } = options;
   const values: Record<string, CmsRecordValue> = {};
+  const issues = createValidationCollector();
 
   for (const field of collection.fields) {
     if (isReadOnlyField(field) && !allowReadOnlyInput) {
@@ -276,14 +105,15 @@ function buildRecordValues(
       raw = defaultValueForField(field);
     }
 
-    values[field.key] = validateFieldValue(field, raw, enforceRequired);
+    values[field.key] = issues.attempt(() => validateFieldValue(field, raw, enforceRequired), raw);
   }
 
-  return values;
+  issues.throwIfAny();
+  return applyComputedFields(collection, values, existingValues, liveValues);
 }
 
 function isPublishStatus(value: unknown): value is PublishStatus {
-  return value === "published" || value === "not_published" || value === "queued_to_publish";
+  return value === "published" || value === "draft" || value === "not_published" || value === "queued_to_publish";
 }
 
 function sanitizeFileName(fileName: string): string {
@@ -340,7 +170,10 @@ export async function listPublishedRecords(collectionId: string, options: ListRe
   // Stores that track live snapshots serve those (so an unpublished draft
   // edit never reaches the site); the rest serve `published` records as-is.
   if (store.listLiveRecords) {
-    return store.listLiveRecords(collection, { ...options, publishStatus: undefined });
+    const live = await store.listLiveRecords(collection, { ...options, publishStatus: undefined });
+    // The public view is the published version: never reveal that a draft or
+    // queued edit is waiting behind it.
+    return { ...live, records: live.records.map((record) => ({ ...record, publishStatus: "published" })) };
   }
   return store.listRecords(collection, { ...options, publishStatus: "published" });
 }
@@ -389,10 +222,18 @@ async function assertSingletonCapacity(collection: CmsCollection, incoming: numb
   }
 }
 
+/** Database indexes remain the concurrent-write authority; preflight supplies consistent editor errors. */
+async function assertUniqueValues(collection: CmsCollection, candidates: Array<{ id?: string; values: Record<string, CmsRecordValue> }>) {
+  if (!collection.fields.some(isUniqueField)) return;
+  const { records } = await getDataStore().listRecords(collection, {});
+  validateUniqueFieldValues(collection, candidates, records);
+}
+
 export async function createRecord(collectionId: string, values?: Partial<Record<string, CmsRecordValue>>): Promise<CmsRecord> {
   const collection = assertCanCreate(assertWritable(getCollectionOrThrow(collectionId)));
   await assertSingletonCapacity(collection, 1);
-  const normalizedValues = buildRecordValues(collection, values, undefined);
+  const normalizedValues = buildRecordValues(collection, { ...collection.createDefaults, ...values }, undefined);
+  await assertUniqueValues(collection, [{ values: normalizedValues }]);
   const [record] = await getDataStore().insertRecords(collection, [{ publishStatus: "not_published", values: normalizedValues }]);
   return record;
 }
@@ -413,6 +254,7 @@ export async function createSystemRecord(
   const collection = getCollectionOrThrow(collectionId);
   await assertSingletonCapacity(collection, 1);
   const normalizedValues = buildRecordValues(collection, values, undefined, { enforceRequired: true, allowReadOnlyInput: true });
+  await assertUniqueValues(collection, [{ values: normalizedValues }]);
   const [record] = await getDataStore().insertRecords(collection, [{ publishStatus, values: normalizedValues }]);
   return record;
 }
@@ -457,6 +299,7 @@ export async function updateSystemRecord(
     options.live && hasPublishWorkflow(collection)
       ? Object.fromEntries(Object.keys(patch).filter((key) => key in normalizedValues).map((key) => [key, normalizedValues[key]]))
       : undefined;
+  await assertUniqueValues(collection, [nextRecord]);
   const result = await store.updateRecord(collection, nextRecord, undefined, liveValuesPatch ? { liveValuesPatch } : undefined);
   if (result === "conflict" || result === null) {
     throw new CmsError("not_found", `Unknown record: ${recordId}`);
@@ -483,9 +326,10 @@ export async function saveRecord(
   }
 
   const publishStatus = isPublishStatus(record.publishStatus) ? record.publishStatus : existing.publishStatus;
-  // Required fields gate publishing, not drafting.
-  const enforceRequired = publishStatus === "published" || publishStatus === "queued_to_publish";
-  const normalizedValues = buildRecordValues(collection, record.values, existing.values, { enforceRequired });
+  // Editorial drafts may be incomplete; data-mode records are live as soon as
+  // they are saved, so their required fields must be complete on every save.
+  const enforceRequired = !hasPublishWorkflow(collection) || publishStatus === "published" || publishStatus === "queued_to_publish";
+  const normalizedValues = buildRecordValues(collection, record.values, existing.values, { enforceRequired, liveValues: existing.liveValues });
 
   const nextRecord: CmsRecord = {
     id: existing.id,
@@ -495,6 +339,8 @@ export async function saveRecord(
     values: normalizedValues
   };
 
+  await assertUniqueValues(collection, [nextRecord]);
+  await assertReferencesKept(collection, existing.values, normalizedValues, async (referencing) => (await store.listRecords(referencing, {})).records);
   const result = await store.updateRecord(collection, nextRecord, expectedModifiedAt);
 
   if (result === "conflict") {
@@ -528,11 +374,19 @@ export async function importRecords(collectionId: string, rows: Array<Record<str
 
   await assertSingletonCapacity(collection, rows.length);
 
-  const prepared = rows.map((row) => ({
-    publishStatus: "not_published" as const,
-    values: buildRecordValues(collection, row, undefined)
-  }));
+  const prepared = rows.map((row, index) => {
+    try {
+      return { publishStatus: "not_published" as const, values: buildRecordValues(collection, { ...collection.createDefaults, ...row }, undefined, { enforceRequired: !hasPublishWorkflow(collection) }) };
+    } catch (error) {
+      // Name the row so a long import can be fixed without guessing.
+      if (isCmsError(error) && error.code === "validation") {
+        throw new CmsError("validation", `Import row ${index + 1}: ${error.message}`, { details: { ...(error.details as object | undefined), row: index + 1 } });
+      }
+      throw error;
+    }
+  });
 
+  await assertUniqueValues(collection, prepared);
   return getDataStore().insertRecords(collection, prepared);
 }
 
@@ -602,11 +456,12 @@ export async function publishQueued(collectionId?: string): Promise<{ published:
   const store = getDataStore();
 
   // Preflight every collection before any store promotes records, keeping a
-  // multi-collection publish atomic with respect to Link validation failures.
+  // multi-collection publish free of partial promotions from preflight validation failures.
   for (const collection of collections) {
     if (!hasPublishWorkflow(collection)) continue;
     const { records } = await store.listRecords(collection, { publishStatus: "queued_to_publish" });
-    for (const record of records) validateLinksForPublish(collection, record.values);
+    for (const record of records) validateForPublish(collection, record.values);
+    await assertUniqueValues(collection, records);
   }
 
   let published = 0;
@@ -619,7 +474,7 @@ export async function publishQueued(collectionId?: string): Promise<{ published:
 
 /**
  * Bulk status override for the selection toolbar ("Update items"). Only
- * `queued_to_publish` and `not_published` are valid targets — `published` is
+ * `queued_to_publish`, `draft` and `not_published` are valid targets — `published` is
  * reached solely through `publishQueued` + a site deploy — and only
  * collections with a publish workflow can be queued at all.
  */
@@ -640,7 +495,7 @@ export async function setPublishStatus(collectionId: string, recordIds: string[]
     );
   }
   if (!STATUS_TARGETS.includes(status)) {
-    throw new CmsError("validation", "publishStatus must be 'queued_to_publish' or 'not_published'.");
+    throw new CmsError("validation", "publishStatus must be 'queued_to_publish', 'draft', or 'not_published'.");
   }
 
   if (!hasPublishWorkflow(collection)) {
@@ -648,12 +503,16 @@ export async function setPublishStatus(collectionId: string, recordIds: string[]
   }
 
   const store = getDataStore();
+  const selectedRecords: CmsRecord[] = [];
+  // Resolve every requested id before mutating any selection, including draft/unpublish actions.
+  for (const recordId of new Set(recordIds)) {
+    const record = await store.getRecord(collection, recordId);
+    if (!record) throw new CmsError("not_found", `Unknown record: ${recordId}`);
+    selectedRecords.push(record);
+  }
   if (status === "queued_to_publish") {
-    // Validate the whole selected set before the adapter changes any statuses.
-    for (const recordId of new Set(recordIds)) {
-      const record = await store.getRecord(collection, recordId);
-      if (record) validateLinksForPublish(collection, record.values);
-    }
+    assertRecordsValid(collection, selectedRecords, (record) => validateForPublish(collection, record.values));
+    await assertUniqueValues(collection, selectedRecords);
   }
 
   return store.setPublishStatus(collection, recordIds, status);

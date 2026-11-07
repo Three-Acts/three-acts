@@ -1,3 +1,4 @@
+import { isPermanentRedirectCode } from "@three-acts/cms-schema";
 import { ok, withApi } from "../_lib/http";
 import { findRecords } from "../_lib/cms/service";
 
@@ -32,7 +33,8 @@ export default withApi(["GET"], async (_request, response) => {
       sourcePath: String(record.values.sourcePath ?? ""),
       targetUrl: String(record.values.targetUrl ?? ""),
       statusCode,
-      permanent: Boolean(record.values.permanent)
+      // Derived from the code so a stored contradiction can never ship.
+      permanent: isPermanentRedirectCode(statusCode)
     };
   });
 

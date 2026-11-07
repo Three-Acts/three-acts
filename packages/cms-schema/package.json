@@ -12,6 +12,10 @@
     "./seed": {
       "types": "./src/seed/index.ts",
       "default": "./src/seed/index.ts"
+    },
+    "./rich-text": {
+      "types": "./src/rich-text.ts",
+      "default": "./src/rich-text.ts"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-09-25T12:11:26.543Z",
+  "generatedAt": "2026-11-06T18:57:16.999Z",
   "tables": {
     "articles": {
       "collectionId": "articles",
@@ -25,71 +25,89 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "title": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "title"
         },
         "slug": {
           "type": "text",
           "kind": "field",
           "fieldType": "slug",
+          "fieldKey": "slug",
           "unique": true
         },
         "excerpt": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "excerpt"
         },
         "body": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "body"
         },
         "cover_image": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image"
+          "fieldType": "image",
+          "fieldKey": "coverImage"
         },
         "author": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "author"
         },
         "category": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "category"
         },
         "tags": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "tags"
         },
         "published_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "publishedAt"
         },
         "reading_time": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "readingTime"
         },
         "featured": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "featured"
         },
         "seo_title": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "seoTitle"
         },
         "seo_description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "seoDescription"
         }
       },
       "publishStatuses": [
@@ -122,57 +140,72 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "name"
         },
         "slug": {
           "type": "text",
           "kind": "field",
           "fieldType": "slug",
+          "fieldKey": "slug",
           "unique": true
         },
         "role": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "role"
         },
         "bio": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "bio"
         },
         "avatar": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image"
+          "fieldType": "image",
+          "fieldKey": "avatar"
         },
         "email": {
           "type": "text",
           "kind": "field",
           "fieldType": "text",
+          "fieldKey": "email",
           "unique": true
         },
         "website_url": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "websiteUrl"
         },
         "x_handle": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "xHandle"
         },
         "instagram_handle": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "instagramHandle"
         },
         "linkedin_url": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "linkedinUrl"
         }
       },
       "publishStatuses": [
@@ -205,26 +238,35 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "name"
         },
         "slug": {
           "type": "text",
           "kind": "field",
           "fieldType": "slug",
+          "fieldKey": "slug",
           "unique": true
         },
         "description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "description"
         },
         "sort_order": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "sortOrder"
         }
       },
       "publishStatuses": [
@@ -257,20 +299,28 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "question": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "question"
         },
         "answer": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "answer"
         },
         "topic": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "topic",
           "selectOptions": [
             "general",
             "orders",
@@ -283,7 +333,8 @@
         "sort_order": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "sortOrder"
         }
       },
       "publishStatuses": [
@@ -316,35 +367,46 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "customer_name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "customerName"
         },
         "quote": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "quote"
         },
         "customer_title": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "customerTitle"
         },
         "company": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "company"
         },
         "avatar": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image"
+          "fieldType": "image",
+          "fieldKey": "avatar"
         },
         "rating": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "rating",
           "selectOptions": [
             "5",
             "4",
@@ -356,17 +418,20 @@
         "product": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "product"
         },
         "featured": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "featured"
         },
         "sort_order": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "sortOrder"
         }
       },
       "publishStatuses": [
@@ -399,42 +464,54 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "title": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "title"
         },
         "slug": {
           "type": "text",
           "kind": "field",
           "fieldType": "slug",
+          "fieldKey": "slug",
           "unique": true
         },
         "sku": {
           "type": "text",
           "kind": "field",
           "fieldType": "text",
+          "fieldKey": "sku",
           "unique": true
         },
         "category": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "category"
         },
         "price": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "price"
         },
         "compare_at_price": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "compareAtPrice"
         },
         "currency": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "currency",
           "selectOptions": [
             "ZAR",
             "USD",
@@ -445,12 +522,14 @@
         "inventory": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "inventory"
         },
         "availability": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "availability",
           "selectOptions": [
             "in_stock",
             "low_stock",
@@ -462,42 +541,50 @@
         "short_description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "shortDescription"
         },
         "description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "description"
         },
         "images": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image-gallery"
+          "fieldType": "image-gallery",
+          "fieldKey": "images"
         },
         "product_video": {
           "type": "text",
           "kind": "field",
-          "fieldType": "video"
+          "fieldType": "video",
+          "fieldKey": "productVideo"
         },
         "spec_sheet": {
           "type": "text",
           "kind": "field",
-          "fieldType": "file"
+          "fieldType": "file",
+          "fieldKey": "specSheet"
         },
         "weight_grams": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "weightGrams"
         },
         "tags": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "tags"
         },
         "featured": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "featured"
         }
       },
       "publishStatuses": [
@@ -530,31 +617,41 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "name"
         },
         "slug": {
           "type": "text",
           "kind": "field",
           "fieldType": "slug",
+          "fieldKey": "slug",
           "unique": true
         },
         "description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "description"
         },
         "image": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image"
+          "fieldType": "image",
+          "fieldKey": "image"
         },
         "sort_order": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "sortOrder"
         }
       },
       "publishStatuses": [
@@ -590,27 +687,32 @@
         "title": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "title"
         },
         "product": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "product"
         },
         "customer_name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "customerName"
         },
         "customer_email": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "customerEmail"
         },
         "rating": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "rating",
           "selectOptions": [
             "5",
             "4",
@@ -622,22 +724,26 @@
         "body": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "body"
         },
         "verified_purchase": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "verifiedPurchase"
         },
         "approved": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "approved"
         },
         "source": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "source",
           "selectOptions": [
             "site",
             "manual"
@@ -646,7 +752,8 @@
         "submitted_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "submittedAt"
         }
       },
       "publishStatuses": [
@@ -683,22 +790,26 @@
           "type": "text",
           "kind": "field",
           "fieldType": "text",
+          "fieldKey": "orderNumber",
           "unique": true
         },
         "customer_email": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "customerEmail"
         },
         "customer_name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "customerName"
         },
         "status": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "status",
           "selectOptions": [
             "pending",
             "paid",
@@ -712,6 +823,7 @@
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "paymentStatus",
           "selectOptions": [
             "awaiting",
             "authorized",
@@ -725,6 +837,7 @@
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "paymentMethod",
           "selectOptions": [
             "card",
             "eft",
@@ -736,47 +849,56 @@
         "item_count": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "itemCount"
         },
         "items": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "items"
         },
         "subtotal": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "subtotal"
         },
         "discount_total": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "discountTotal"
         },
         "discount_code": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "discountCode"
         },
         "tax_total": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "taxTotal"
         },
         "shipping_total": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "shippingTotal"
         },
         "total": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "total"
         },
         "currency": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "currency",
           "selectOptions": [
             "ZAR",
             "USD",
@@ -787,47 +909,56 @@
         "placed_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "placedAt"
         },
         "shipping_city": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "shippingCity"
         },
         "shipping_country": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "shippingCountry"
         },
         "tracking_number": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "trackingNumber"
         },
         "notes": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "notes"
         },
         "shipping_name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "shippingName"
         },
         "shipping_address": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "shippingAddress"
         },
         "shipping_postal_code": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "shippingPostalCode"
         },
         "customer_phone": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "customerPhone"
         }
       },
       "publishStatuses": [
@@ -863,68 +994,81 @@
         "name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "name"
         },
         "email": {
           "type": "text",
           "kind": "field",
           "fieldType": "text",
+          "fieldKey": "email",
           "unique": true
         },
         "phone": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "phone"
         },
         "address": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "address"
         },
         "city": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "city"
         },
         "postal_code": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "postalCode"
         },
         "country": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "country"
         },
         "marketing_opt_in": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "marketingOptIn"
         },
         "total_orders": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "totalOrders"
         },
         "lifetime_value": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "lifetimeValue"
         },
         "first_order_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "firstOrderAt"
         },
         "last_order_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "lastOrderAt"
         },
         "notes": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "notes"
         }
       },
       "publishStatuses": [
@@ -961,17 +1105,20 @@
           "type": "text",
           "kind": "field",
           "fieldType": "text",
+          "fieldKey": "code",
           "unique": true
         },
         "description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "description"
         },
         "discount_type": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "discountType",
           "selectOptions": [
             "percentage",
             "fixed_amount",
@@ -981,37 +1128,44 @@
         "amount": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "amount"
         },
         "minimum_subtotal": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "minimumSubtotal"
         },
         "usage_limit": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "usageLimit"
         },
         "times_used": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "timesUsed"
         },
         "starts_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "startsAt"
         },
         "ends_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "endsAt"
         },
         "active": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "active"
         }
       },
       "publishStatuses": [
@@ -1047,22 +1201,26 @@
         "submitted_by": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "submittedBy"
         },
         "email": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "email"
         },
         "message": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "message"
         },
         "form": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "form",
           "selectOptions": [
             "contact",
             "newsletter",
@@ -1072,37 +1230,44 @@
         "company": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "company"
         },
         "phone": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "phone"
         },
         "score": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "score"
         },
         "consent": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "consent"
         },
         "attachment": {
           "type": "text",
           "kind": "field",
-          "fieldType": "asset"
+          "fieldType": "asset",
+          "fieldKey": "attachment"
         },
         "submitted_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "submittedAt"
         },
         "submission_id": {
           "type": "text",
           "kind": "field",
-          "fieldType": "readonly"
+          "fieldType": "readonly",
+          "fieldKey": "submissionId"
         }
       },
       "publishStatuses": [
@@ -1138,17 +1303,20 @@
         "asset_name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "assetName"
         },
         "alt_text": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "altText"
         },
         "license": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "license",
           "selectOptions": [
             "owned",
             "licensed",
@@ -1159,32 +1327,38 @@
         "width": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "width"
         },
         "height": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "height"
         },
         "sensitive": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "sensitive"
         },
         "file": {
           "type": "text",
           "kind": "field",
-          "fieldType": "asset"
+          "fieldType": "asset",
+          "fieldKey": "file"
         },
         "uploaded_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "uploadedAt"
         },
         "asset_id": {
           "type": "text",
           "kind": "field",
-          "fieldType": "readonly"
+          "fieldType": "readonly",
+          "fieldKey": "assetId"
         }
       },
       "publishStatuses": [
@@ -1221,22 +1395,26 @@
           "type": "text",
           "kind": "field",
           "fieldType": "slug",
+          "fieldKey": "sourcePath",
           "unique": true
         },
         "target_url": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "targetUrl"
         },
         "notes": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "notes"
         },
         "status_code": {
           "type": "text",
           "kind": "field",
           "fieldType": "select",
+          "fieldKey": "statusCode",
           "selectOptions": [
             "301",
             "302",
@@ -1247,27 +1425,32 @@
         "hits": {
           "type": "numeric",
           "kind": "field",
-          "fieldType": "number"
+          "fieldType": "number",
+          "fieldKey": "hits"
         },
         "permanent": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "permanent"
         },
         "evidence": {
           "type": "text",
           "kind": "field",
-          "fieldType": "asset"
+          "fieldType": "asset",
+          "fieldKey": "evidence"
         },
         "last_hit_at": {
           "type": "timestamptz",
           "kind": "field",
-          "fieldType": "datetime"
+          "fieldType": "datetime",
+          "fieldKey": "lastHitAt"
         },
         "rule_id": {
           "type": "text",
           "kind": "field",
-          "fieldType": "readonly"
+          "fieldType": "readonly",
+          "fieldKey": "ruleId"
         }
       },
       "publishStatuses": [
@@ -1300,50 +1483,64 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "site_name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "siteName"
         },
         "title_template": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "titleTemplate"
         },
         "default_meta_description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "defaultMetaDescription"
         },
         "default_og_image": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image"
+          "fieldType": "image",
+          "fieldKey": "defaultOgImage"
         },
         "favicon": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image"
+          "fieldType": "image",
+          "fieldKey": "favicon"
         },
         "twitter_handle": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "twitterHandle"
         },
         "locale": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "locale"
         },
         "allow_indexing": {
           "type": "boolean",
           "kind": "field",
-          "fieldType": "boolean"
+          "fieldType": "boolean",
+          "fieldKey": "allowIndexing"
         },
         "schema_markup": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "schemaMarkup"
         }
       },
       "publishStatuses": [
@@ -1376,66 +1573,83 @@
           "kind": "system",
           "fieldType": "modifiedAt"
         },
+        "published_data": {
+          "type": "jsonb",
+          "kind": "system",
+          "fieldType": "liveValues"
+        },
         "page_name": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "pageName"
         },
         "page_path": {
           "type": "text",
           "kind": "field",
           "fieldType": "text",
+          "fieldKey": "pagePath",
           "unique": true
         },
         "meta_title": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "metaTitle"
         },
         "meta_description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "metaDescription"
         },
         "canonical_url": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "canonicalUrl"
         },
         "og_title": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "ogTitle"
         },
         "og_description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "ogDescription"
         },
         "og_image": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image"
+          "fieldType": "image",
+          "fieldKey": "ogImage"
         },
         "search_title": {
           "type": "text",
           "kind": "field",
-          "fieldType": "text"
+          "fieldType": "text",
+          "fieldKey": "searchTitle"
         },
         "search_description": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "searchDescription"
         },
         "search_image": {
           "type": "text",
           "kind": "field",
-          "fieldType": "image"
+          "fieldType": "image",
+          "fieldKey": "searchImage"
         },
         "schema_markup": {
           "type": "text",
           "kind": "field",
-          "fieldType": "textarea"
+          "fieldType": "textarea",
+          "fieldKey": "schemaMarkup"
         }
       },
       "publishStatuses": [
