@@ -1,13 +1,15 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AlertTriangle, Settings2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
+import { Field } from "@base-ui/react/field";
 import { useCmsBackend } from "../../cms/backend-context";
 import type { CmsField } from "../../cms/types";
 import { parseSchemaMarkup } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { useSettingsRecord } from "../../hooks/use-settings-record";
-import { Button, FormField, PanelHeader, ScrollArea, StatusPill, Textarea } from "../atoms";
+import { SettingsPublishActions } from "../editor/settings-actions";
+import { Button, ConfirmDialog, focusRing, forcedCurrentClass, FormField, PanelHeader, ScrollArea, Select, StatusBadge, Textarea } from "../atoms";
 import { DetailRow, EditorSection, FieldControl } from "../editor";
 import type { SettingsViewProps } from "./index";
 import { MediaSettingsView } from "./redirect-settings-view";
@@ -23,14 +25,58 @@ const SECTIONS: Array<{ title: string; keys: string[] }> = [
 
 const SCHEMA_KEY = "schemaMarkup";
 const HIDDEN_KEYS = new Set(["titleTemplate"]);
+type SiteSection = "general" | "redirects" | "media";
+const ignoreDirtyChange = () => {};
 
 export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectCollection, mediaCollection }: SettingsViewProps) {
   const { data } = useCmsBackend();
-  const { draft, isDirty, isSaving, load, reportError, save, updateValue, uploadAsset, uploadGallery, uploadGalleryItem, uploadingField } =
-    useSettingsRecord({ collection, onDirtyChange, onSaved });
+  const settingsRecord = useSettingsRecord({ collection, onDirtyChange: ignoreDirtyChange, onSaved });
+  const { draft, isDirty, lastSaved, load, reportError, save, updateValue, uploadAsset, uploadGallery, uploadGalleryItem, uploadingField } = settingsRecord;
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
-  const [activeSection, setActiveSection] = useState<"general" | "redirects" | "media">("general");
+  const [activeSection, setActiveSection] = useState<SiteSection>("general");
+  const [nestedDirty, setNestedDirty] = useState(false);
+  const [pendingSection, setPendingSection] = useState<SiteSection | null>(null);
+  // The structured-data field, shown (scrolled to and focused) when it blocks a save.
+  const schemaFieldRef = useRef<HTMLDivElement>(null);
+
+  // General's hook remains mounted while another section is visible. Aggregate
+  // its draft with the nested editor instead of letting two hooks overwrite the
+  // workspace guard's one dirty flag.
+  useEffect(() => onDirtyChange(isDirty || nestedDirty), [isDirty, nestedDirty, onDirtyChange]);
+  useEffect(() => () => onDirtyChange(false), [onDirtyChange]);
+
+  function handleSectionChange(section: SiteSection) {
+    if (section === activeSection) return;
+    if (isDirty || nestedDirty) {
+      setPendingSection(section);
+    } else {
+      setActiveSection(section);
+    }
+  }
+
+  const layoutProps = {
+    activeSection,
+    onSectionChange: handleSectionChange,
+    showMedia: Boolean(mediaCollection),
+    showRedirects: Boolean(redirectCollection),
+    navigationGuard: (
+      <ConfirmDialog
+        confirmLabel="Discard"
+        description="You have unsaved changes in this section. Discard them and switch sections?"
+        onConfirm={() => {
+          load(lastSaved);
+          setNestedDirty(false);
+          if (pendingSection) setActiveSection(pendingSection);
+        }}
+        onOpenChange={(open) => {
+          if (!open) setPendingSection(null);
+        }}
+        open={pendingSection !== null}
+        title="Discard unsaved settings?"
+      />
+    )
+  };
 
   // A singleton: whatever the collection holds first is the site's settings.
   useEffect(() => {
@@ -61,16 +107,16 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
 
   if (activeSection === "redirects" && redirectCollection) {
     return (
-      <SiteSettingsLayout activeSection={activeSection} onSectionChange={setActiveSection} showMedia={Boolean(mediaCollection)} showRedirects>
-        <RedirectSettingsView collection={redirectCollection} onDirtyChange={onDirtyChange} onSaved={onSaved} />
+      <SiteSettingsLayout {...layoutProps}>
+        <RedirectSettingsView collection={redirectCollection} onDirtyChange={setNestedDirty} onSaved={onSaved} />
       </SiteSettingsLayout>
     );
   }
 
   if (activeSection === "media" && mediaCollection) {
     return (
-      <SiteSettingsLayout activeSection={activeSection} onSectionChange={setActiveSection} showMedia showRedirects={Boolean(redirectCollection)}>
-        <MediaSettingsView collection={mediaCollection} onDirtyChange={onDirtyChange} onSaved={onSaved} />
+      <SiteSettingsLayout {...layoutProps}>
+        <MediaSettingsView collection={mediaCollection} onDirtyChange={setNestedDirty} onSaved={onSaved} />
       </SiteSettingsLayout>
     );
   }
@@ -90,7 +136,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
 
   if (isLoading) {
     return (
-      <SiteSettingsLayout activeSection={activeSection} onSectionChange={setActiveSection} showMedia={Boolean(mediaCollection)} showRedirects={Boolean(redirectCollection)}>
+      <SiteSettingsLayout {...layoutProps}>
         <SettingsShell title={collection.label}>
         <div aria-busy="true" className="grid flex-1 place-items-center p-8 text-center">
           <p className="m-0 text-ui text-cms-subtle">Loading site settings…</p>
@@ -102,7 +148,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
 
   if (!draft) {
     return (
-      <SiteSettingsLayout activeSection={activeSection} onSectionChange={setActiveSection} showMedia={Boolean(mediaCollection)} showRedirects={Boolean(redirectCollection)}>
+      <SiteSettingsLayout {...layoutProps}>
         <SettingsShell title={collection.label}>
         <div className="grid flex-1 place-items-center p-8">
           <div className="grid max-w-sm justify-items-center gap-3 text-center">
@@ -146,8 +192,10 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
           onGalleryItemUpload={uploadGalleryItem}
           onGalleryUpload={uploadGallery}
           onUpdateValue={updateValue}
-          record={draft}
+          liveValue={draft.liveValues ? draft.liveValues[field.key] : undefined}
+          recordId={draft.id}
           uploadingField={uploadingField}
+          value={draft.values[field.key]}
         />
       </Fragment>
     );
@@ -160,31 +208,37 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
     }
   }
 
-  // The API rejects invalid JSON-LD on every save, so block it here with the reason inline.
-  const saveBlocked = !schemaResult.ok;
+  // The API rejects invalid JSON-LD on every save, so block it here: the
+  // header names the reason, and Save / Queue / ⌘S take the editor to the field.
+  const saveBlock = schemaResult.ok
+    ? null
+    : {
+        reason: "Fix the structured data first",
+        show: () => {
+          const textarea = schemaFieldRef.current?.querySelector("textarea");
+          textarea?.scrollIntoView({ block: "center" });
+          textarea?.focus({ preventScroll: true });
+        }
+      };
 
   return (
-    <SiteSettingsLayout activeSection={activeSection} onSectionChange={setActiveSection} showMedia={Boolean(mediaCollection)} showRedirects={Boolean(redirectCollection)}>
+    <SiteSettingsLayout {...layoutProps}>
     <SettingsShell
-      actions={
-        <>
-          <div className="grid justify-items-end gap-0.5">
-            <StatusPill status={draft.publishStatus} />
-            {isDirty ? (
-              <span className="inline-flex items-center gap-1.5 px-1 text-ui text-cms-subtle">
-                <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-cms-pending" />
-                Unsaved
-              </span>
-            ) : null}
-          </div>
-          <Button disabled={isSaving || saveBlocked} onClick={() => void save("queued_to_publish")}>
-            {isSaving ? "Saving…" : "Save"}
-          </Button>
-        </>
+      // Save stores a draft; publishing is the explicit Queue to publish action (never a side effect of Save).
+      // ⌘S / Ctrl+S is handled by the header actions, from anywhere on the screen.
+      header={
+        <SettingsPublishActions
+          blocked={saveBlock}
+          collection={collection}
+          onSave={(status) => save(status)}
+          settings={settingsRecord}
+          title={<SettingsTitle>{collection.label}</SettingsTitle>}
+        />
       }
       title={collection.label}
     >
       <ScrollArea className="min-h-0 flex-1" viewportClassName="[overflow-anchor:none]">
+        {/* Same readable column as the record editor (RecordEditorLayout.Body). */}
         <div className="w-full">
           {SECTIONS.map((section) => {
             const fields = section.keys.flatMap((key) => {
@@ -201,6 +255,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
 
           {schemaField ? (
             <EditorSection title="Structured data">
+              <div ref={schemaFieldRef}>
               <FormField description={schemaField.helpText} label={schemaField.label} required={schemaField.required}>
                 <Textarea
                   aria-invalid={!schemaResult.ok || undefined}
@@ -213,7 +268,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
                   spellCheck={false}
                   value={schemaText}
                 />
-                <div className="flex min-h-6 items-center justify-between gap-3">
+                <div className="flex min-h-6 flex-wrap items-center justify-between gap-3">
                   {schemaResult.ok ? (
                     <span className="text-ui text-cms-subtle">
                       {schemaResult.value.length === 0
@@ -236,6 +291,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
                   </Button>
                 </div>
               </FormField>
+              </div>
             </EditorSection>
           ) : null}
 
@@ -244,7 +300,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
           <EditorSection title="Item details">
             <div className="grid grid-cols-2 gap-x-6 gap-y-4">
               <DetailRow label="Publish status">
-                <StatusPill status={draft.publishStatus} />
+                <StatusBadge live={Boolean(draft.liveValues)} status={draft.publishStatus} />
               </DetailRow>
               <DetailRow label="Modified">
                 <span className="tabular-nums">{formatDateTime(draft.modifiedAt)}</span>
@@ -261,26 +317,40 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
 function SiteSettingsLayout({
   activeSection,
   children,
+  navigationGuard,
   onSectionChange,
   showMedia,
   showRedirects
 }: {
-  activeSection: "general" | "redirects" | "media";
+  activeSection: SiteSection;
   children: ReactNode;
-  onSectionChange: (section: "general" | "redirects" | "media") => void;
+  navigationGuard: ReactNode;
+  onSectionChange: (section: SiteSection) => void;
   showMedia: boolean;
   showRedirects: boolean;
 }) {
   return (
-    <div className="flex min-h-0 min-w-0 flex-1">
-      <aside aria-label="Site settings sections" className="flex w-pane shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row">
+      <Field.Root className="grid shrink-0 gap-1.5 border-b border-cms-line-strong px-3 py-2 lg:hidden">
+        <Field.Label className="text-ui font-medium text-cms-muted">Site settings section</Field.Label>
+        <Select
+          onValueChange={(section) => onSectionChange(section as SiteSection)}
+          options={[
+            { label: "General", value: "general" },
+            ...(showRedirects ? [{ label: "Redirects", value: "redirects" }] : []),
+            ...(showMedia ? [{ label: "Media", value: "media" }] : [])
+          ]}
+          value={activeSection}
+        />
+      </Field.Root>
+      <aside aria-label="Site settings sections" className="hidden w-pane shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg lg:flex">
         <PanelHeader>
           <span className="text-ui-lg font-semibold text-cms-text">Site settings</span>
         </PanelHeader>
         <nav className="grid gap-0.5 p-2" aria-label="Site settings sections">
           <button
             aria-current={activeSection === "general" ? "page" : undefined}
-            className={cn("h-8 rounded-cms px-2 text-left text-ui", activeSection === "general" ? "bg-cms-raised font-medium text-cms-text" : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
+            className={cn("min-h-7 pointer-coarse:min-h-10 rounded-cms px-2 py-1 text-left text-ui", focusRing, activeSection === "general" ? cn("bg-cms-raised font-medium text-cms-text", forcedCurrentClass) : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
             onClick={() => onSectionChange("general")}
             type="button"
           >
@@ -289,7 +359,7 @@ function SiteSettingsLayout({
           {showRedirects ? (
             <button
               aria-current={activeSection === "redirects" ? "page" : undefined}
-              className={cn("h-8 rounded-cms px-2 text-left text-ui", activeSection === "redirects" ? "bg-cms-raised font-medium text-cms-text" : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
+              className={cn("min-h-7 pointer-coarse:min-h-10 rounded-cms px-2 py-1 text-left text-ui", focusRing, activeSection === "redirects" ? cn("bg-cms-raised font-medium text-cms-text", forcedCurrentClass) : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
               onClick={() => onSectionChange("redirects")}
               type="button"
             >
@@ -299,7 +369,7 @@ function SiteSettingsLayout({
           {showMedia ? (
             <button
               aria-current={activeSection === "media" ? "page" : undefined}
-              className={cn("h-8 rounded-cms px-2 text-left text-ui", activeSection === "media" ? "bg-cms-raised font-medium text-cms-text" : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
+              className={cn("min-h-7 pointer-coarse:min-h-10 rounded-cms px-2 py-1 text-left text-ui", focusRing, activeSection === "media" ? cn("bg-cms-raised font-medium text-cms-text", forcedCurrentClass) : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
               onClick={() => onSectionChange("media")}
               type="button"
             >
@@ -309,18 +379,23 @@ function SiteSettingsLayout({
         </nav>
       </aside>
       {children}
+      {navigationGuard}
     </div>
   );
 }
 
-function SettingsShell({ actions, children, title }: { actions?: ReactNode; children: ReactNode; title: string }) {
+/** The screen's frame. `header` replaces the plain title row (the publish header renders the title itself). */
+function SettingsShell({ children, header, title }: { children: ReactNode; header?: ReactNode; title: string }) {
   return (
     <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
-      <PanelHeader className="justify-between">
-        <h2 className="truncate text-ui-lg font-semibold text-cms-text">{title}</h2>
-        {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
+      <PanelHeader className="h-auto min-h-10 flex-wrap justify-between gap-y-2 py-1">
+        {header ?? <SettingsTitle>{title}</SettingsTitle>}
       </PanelHeader>
       {children}
     </section>
   );
+}
+
+function SettingsTitle({ children }: { children: ReactNode }) {
+  return <h1 className="m-0 min-w-0 truncate text-title font-semibold text-cms-text">{children}</h1>;
 }

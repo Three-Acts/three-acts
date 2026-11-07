@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { FileText, Film, Image as ImageIcon } from "lucide-react";
 import { getAssetMeta } from "./asset-meta";
-import { AssetTile } from "./asset-tile";
+import { AssetTile, rejectedNoteId } from "./asset-tile";
 import { FileDropZone } from "./file-drop-zone";
-import { fileNameFromMedia, formatFileSize } from "./file-utils";
+import { assetObjectName, fileNameFromMedia, formatFileSize } from "./file-utils";
 
 type AssetKind = "image" | "video" | "file";
 
@@ -72,6 +72,8 @@ type AssetControlProps = {
   /** Id of whichever file input is currently mounted, so `FormField`'s label stays wired to it. */
   inputId: string;
   isUploading: boolean;
+  /** The field's label, so Replace and Delete name their object ("Delete attachment file"). */
+  label?: string;
   onClear: () => void;
   onFile: (file: File) => void;
   value: string;
@@ -79,7 +81,7 @@ type AssetControlProps = {
 };
 
 /** Webflow-style asset picker: a drop zone when empty, a preview card with actions once a file is set. */
-export function AssetControl({ accept, inputId, isUploading, onClear, onFile, value, readOnly }: AssetControlProps) {
+export function AssetControl({ accept, inputId, isUploading, label, onClear, onFile, value, readOnly }: AssetControlProps) {
   const [hasRejectedFile, setHasRejectedFile] = useState(false);
   const [mediaFailed, setMediaFailed] = useState(false);
   const [naturalSize, setNaturalSize] = useState<{ width: number; height: number } | null>(null);
@@ -112,6 +114,7 @@ export function AssetControl({ accept, inputId, isUploading, onClear, onFile, va
         <FileDropZone
           accept={accept}
           icon={renderKindIcon(kind, 20)}
+          describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           inputId={inputId}
           isUploading={isUploading}
           onFiles={(files) => {
@@ -124,7 +127,7 @@ export function AssetControl({ accept, inputId, isUploading, onClear, onFile, va
           subtitle="or click to browse for a file"
           title={`Drag your ${kindNoun(kind)} here`}
         />
-        <AssetTile.RejectedNote visible={hasRejectedFile} />
+        <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />
       </div>
     );
   }
@@ -174,17 +177,19 @@ export function AssetControl({ accept, inputId, isUploading, onClear, onFile, va
             <AssetTile.Actions>
               <AssetTile.Replace
                 accept={accept}
+                describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
                 inputId={inputId}
                 isUploading={isUploading}
+                object={assetObjectName(label, kindNoun(kind))}
                 onFile={acceptFile}
                 onRejected={() => setHasRejectedFile(true)}
               />
-              <AssetTile.Delete onClick={onClear} />
+              <AssetTile.Delete object={assetObjectName(label, kindNoun(kind))} onClick={onClear} />
             </AssetTile.Actions>
           )}
         </AssetTile.Details>
       </AssetTile.Root>
-      <AssetTile.RejectedNote visible={hasRejectedFile} />
+      <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />
     </div>
   );
 }

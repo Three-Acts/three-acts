@@ -1,9 +1,10 @@
-import { ChevronRight, Plus } from "lucide-react";
+import { useId } from "react";
+import { Plus } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
 import { singularize } from "../../lib/format";
-import { canCreate, getRecordTitle } from "../../lib/records";
-import { BareIconButton, columnHeaderClass, focusRing, PanelHeader, ScrollArea, Tooltip } from "../atoms";
+import { canCreate, getRecordTitle, hasPublishWorkflow } from "../../lib/records";
+import { BareIconButton, columnHeaderClass, currentRowBarClass, insetFocusRing, PanelHeader, ScrollArea, StatusBadge, statusSummary, Tooltip } from "../atoms";
 
 type RecordListPaneProps = {
   collection: CmsCollectionSummary;
@@ -14,17 +15,23 @@ type RecordListPaneProps = {
 };
 
 // The narrow list pane a record's editor opens beside: the table "collapses"
-// to its first column, so the header (40px) and column-header (32px) bands
-// must land at the same heights as the full table view — see PanelHeader and
-// columnHeaderClass.
+// to its title column, so the header (40px) and column-header (32px) bands
+// land at the same heights as the full table view — see PanelHeader and
+// columnHeaderClass. Titles wrap to two lines instead of truncating, and
+// publish-workflow collections show each record's status the way the page
+// list does: the compact StatusBadge (shape + colour, plus the Live marker)
+// at the row's end, the full status in a tooltip on hover or focus, and an
+// accessible description, so the button's name stays the title.
 export function RecordListPane({ collection, onCreate, onSelectRecord, records, selectedRecordId }: RecordListPaneProps) {
   const columnLabel = collection.listColumns[0]?.label ?? "Name";
   const newLabel = `New ${singularize(collection.label)}`;
+  const publishable = hasPublishWorkflow(collection);
+  const idPrefix = useId();
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <PanelHeader className="justify-between">
-        <h1 className="min-w-0 flex-1 truncate text-ui-lg font-semibold text-cms-text">{collection.label}</h1>
+        <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-cms-text">{collection.label}</h1>
         {canCreate(collection) ? (
           <Tooltip content={newLabel}>
             <BareIconButton aria-label={newLabel} onClick={onCreate}>
@@ -33,28 +40,50 @@ export function RecordListPane({ collection, onCreate, onSelectRecord, records, 
           </Tooltip>
         ) : null}
       </PanelHeader>
-      <div className={cn(columnHeaderClass, "flex px-3")}>{columnLabel}</div>
+      <div className={cn(columnHeaderClass, "flex justify-between px-3")}>
+        <span>{columnLabel}</span>
+        {publishable ? <span>Status</span> : null}
+      </div>
       <ScrollArea className="min-h-0 flex-1">
-        {records.map((record) => {
-          const selected = record.id === selectedRecordId;
+        <ul aria-label={`${collection.label} records`} className="m-0 list-none p-0">
+          {records.map((record) => {
+            const selected = record.id === selectedRecordId;
+            const statusId = `${idPrefix}-${record.id}-status`;
+            const summary = publishable ? statusSummary(record.publishStatus, Boolean(record.liveValues)) : "";
+            const row = (
+              <button
+                aria-current={selected ? "true" : undefined}
+                aria-describedby={publishable ? statusId : undefined}
+                className={cn(
+                  "relative flex min-h-11 w-full items-start gap-2 border-b border-cms-line px-3 py-2 text-left text-ui leading-snug transition-colors xl:min-h-9",
+                  selected ? cn("bg-cms-raised font-medium text-cms-text", currentRowBarClass) : "text-cms-muted hover:bg-cms-surface hover:text-cms-text",
+                  insetFocusRing
+                )}
+                onClick={() => onSelectRecord(record.id)}
+                type="button"
+              >
+                <span className="line-clamp-2 min-w-0 flex-1 break-words">{getRecordTitle(collection, record)}</span>
+                {publishable ? (
+                  // One line-height tall, so the glyph centres on the title's first line.
+                  <span className="flex h-[1.375em] shrink-0 items-center">
+                    <StatusBadge compact live={Boolean(record.liveValues)} status={record.publishStatus} />
+                  </span>
+                ) : null}
+              </button>
+            );
 
-          return (
-            <button
-              aria-current={selected ? "true" : undefined}
-              className={cn(
-                "group grid h-8 w-full grid-cols-fill-auto items-center gap-2 border-b border-cms-line px-3 text-left text-ui transition-colors",
-                selected ? "bg-cms-raised font-medium text-cms-text" : "text-cms-muted hover:bg-cms-surface hover:text-cms-text",
-                focusRing
-              )}
-              key={record.id}
-              onClick={() => onSelectRecord(record.id)}
-              type="button"
-            >
-              <span className="truncate">{getRecordTitle(collection, record)}</span>
-              <ChevronRight className={cn("text-cms-subtle", selected ? "opacity-100" : "opacity-0 group-hover:opacity-100")} size={13} />
-            </button>
-          );
-        })}
+            return (
+              // `relative`: the sr-only status label is absolutely positioned and must
+              // stay inside the scroll viewport, or it stretches the workspace's
+              // scrollable area and focusing a field scrolls the whole page.
+              <li className="relative" key={record.id}>
+                {publishable ? <Tooltip content={summary} side="right">{row}</Tooltip> : row}
+                {/* Outside the button so it describes it without joining its name. */}
+                {publishable ? <span className="sr-only" id={statusId}>{summary}</span> : null}
+              </li>
+            );
+          })}
+        </ul>
       </ScrollArea>
     </div>
   );

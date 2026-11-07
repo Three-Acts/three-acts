@@ -2,7 +2,6 @@ import { useCallback, useRef, useState } from "react";
 import { useCmsBackend } from "../cms/backend-context";
 import { describeCmsError } from "../cms/errors";
 import { apiFetch } from "../lib/api-client";
-import { useToast } from "../components/atoms";
 
 type DeployTrigger = {
   triggered: boolean;
@@ -21,143 +20,116 @@ type DeployStatus = {
   message?: string;
 };
 
-// Only these end the poll. "pending" (no matching deployment discovered yet)
-// and "unknown" (a transient read failure) are not terminal — keep polling.
-const TERMINAL_STATES = new Set(["READY", "ERROR", "CANCELED"]);
-
-const PROGRESS_LABEL: Record<string, string> = {
-  QUEUED: "Queued…",
-  INITIALIZING: "Initializing…",
-  BUILDING: "Building…"
+type PublishProgress = {
+  phase: "publishing" | "deploying" | "ready" | "unconfigured" | "failed" | "pending";
+  title: string;
+  description: string;
+  canRetryDeployment: boolean;
 };
 
+// A missing/transient status is not a terminal deployment result.
+const TERMINAL_STATES = new Set(["READY", "ERROR", "CANCELED"]);
+const PROGRESS_LABEL: Record<string, string> = {
+  QUEUED: "Site rebuild queued",
+  INITIALIZING: "Preparing site rebuild",
+  BUILDING: "Building the site"
+};
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Drives the global "Publish" action: flips queued records to published,
- * triggers a Vercel deploy via the API, then polls deployment status and
- * reports progress through a single toast that moves from queued → building
- * → deployed (or failed).
- *
- * `onPublished` is an optional hook for callers whose record list goes stale
- * once queued records flip to published (nothing wires it up yet — see the
- * pluggable-backend refactor's follow-ups).
+ * Publishing saves queued content snapshots, then requests and observes a site
+ * rebuild. Keep its outcome in the workspace so a
+ * failed rebuild remains recoverable even when the publish queue is empty.
  */
-export function usePublish({ onPublished }: { onPublished?: () => void } = {}) {
+export function usePublish({ beforePublish, onPublished }: { beforePublish?: () => Promise<unknown>; onPublished?: () => void } = {}) {
   const backend = useCmsBackend();
-  const toast = useToast();
   const [isPublishing, setIsPublishing] = useState(false);
-  // A ref guard closes the double-click race that state alone can't: both
-  // clicks can read stale `isPublishing` state before either re-render lands.
+  const [progress, setProgress] = useState<PublishProgress | null>(null);
   const isPublishingRef = useRef(false);
 
-  const publish = useCallback(async () => {
-    if (isPublishingRef.current) {
-      return;
-    }
+  const run = useCallback(async (promoteQueue: boolean) => {
+    // State alone cannot prevent two clicks in the same render frame.
+    if (isPublishingRef.current) return;
     isPublishingRef.current = true;
     setIsPublishing(true);
 
-    const toastId = toast.push({ tone: "loading", title: "Publishing…", description: "Publishing queued records…" });
+    const initial = {
+      phase: promoteQueue ? "publishing" as const : "deploying" as const,
+      title: promoteQueue ? "Preparing queued content" : "Requesting site rebuild",
+      description: promoteQueue ? "Checking and saving queued items before rebuilding the site." : "Rebuilding with the current published content. Saved drafts stay private.",
+      canRetryDeployment: false
+    };
+    setProgress(initial);
+    let contentReady = !promoteQueue;
+
 
     try {
-      const { published } = await backend.data.publishQueued();
-      onPublished?.();
-
-      const requestDescription =
-        published > 0 ? `Published ${published} queued record${published === 1 ? "" : "s"}. Requesting a deploy.` : "Requesting a deploy.";
-      toast.update(toastId, { tone: "loading", title: "Publishing…", description: requestDescription });
+      if (promoteQueue) {
+        // The open record's pending edits are saved first, so the queue is
+        // read with them and no autosave races the publish (best effort: a
+        // failed save stays reported in the editor).
+        await beforePublish?.().catch(() => {});
+        const { published } = await backend.data.publishQueued();
+        contentReady = true;
+        onPublished?.();
+        setProgress({
+          phase: "deploying",
+          title: "Requesting site rebuild",
+          description: published > 0 ? `${published} queued item${published === 1 ? " is" : "s are"} saved for publication. The live site still needs a successful rebuild.` : "No items were queued. Rebuilding with the current published content.",
+          canRetryDeployment: false
+        });
+      }
 
       const trigger = await apiFetch<DeployTrigger>("/deploy", { method: "POST" });
-
       if (!trigger.triggered) {
-        toast.update(toastId, {
-          tone: "info",
-          title: "Publishing not configured",
-          description: trigger.message ?? "Set the Vercel deploy hook to enable publishing.",
-          duration: 8000
+        setProgress({
+          phase: "unconfigured",
+          title: "Site rebuild not configured",
+          description: `Content is saved, but a site rebuild was not started. ${trigger.message ?? "Configure publishing to update the live site, then retry."}`,
+          canRetryDeployment: true
         });
         return;
       }
 
-      toast.update(toastId, { tone: "loading", title: "Deployment queued", description: "Waiting for Vercel…" });
-
-      // Give Vercel a moment to register the new deployment before polling latest.
+      setProgress({ phase: "deploying", title: "Site rebuild queued", description: "Content is saved. Waiting for the live site rebuild to finish.", canRetryDeployment: false });
       await sleep(2500);
-
       const { baselineDeploymentId, triggeredAt } = trigger;
-      const maxAttempts = 80;
-
       let status: DeployStatus = { state: "pending" };
       let deploymentId: string | undefined;
 
-      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-        if (deploymentId) {
-          status = await apiFetch<DeployStatus>(`/deploy-status?id=${encodeURIComponent(deploymentId)}`);
-        } else if (baselineDeploymentId) {
-          status = await apiFetch<DeployStatus>(
-            `/deploy-status?after=${encodeURIComponent(baselineDeploymentId)}&since=${encodeURIComponent(triggeredAt)}`
-          );
-        } else {
-          status = await apiFetch<DeployStatus>(`/deploy-status?since=${encodeURIComponent(triggeredAt)}`);
-        }
-
-        if (status.state === "unconfigured") {
-          break;
-        }
-
-        if (!deploymentId && status.id) {
-          deploymentId = status.id;
-        }
-
-        if (deploymentId && TERMINAL_STATES.has(status.state)) {
-          break;
-        }
-
-        toast.update(toastId, {
-          tone: "loading",
-          title: PROGRESS_LABEL[status.state] ?? "Deploying…",
-          description: "Building your site with the latest content."
-        });
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        const query = deploymentId
+          ? `id=${encodeURIComponent(deploymentId)}`
+          : `${baselineDeploymentId ? `after=${encodeURIComponent(baselineDeploymentId)}&` : ""}since=${encodeURIComponent(triggeredAt)}`;
+        status = await apiFetch<DeployStatus>(`/deploy-status?${query}`);
+        if (status.state === "unconfigured") break;
+        if (!deploymentId && status.id) deploymentId = status.id;
+        if (deploymentId && TERMINAL_STATES.has(status.state)) break;
+        setProgress({ phase: "deploying", title: PROGRESS_LABEL[status.state] ?? "Waiting for site rebuild", description: "Content is saved. The live update is still in progress.", canRetryDeployment: false });
         await sleep(2500);
       }
 
       if (status.state === "READY") {
-        toast.update(toastId, { tone: "success", title: "Deployed", description: "Your site is live.", duration: 6000 });
-      } else if (status.state === "unconfigured") {
-        toast.update(toastId, {
-          tone: "info",
-          title: "Deploy triggered",
-          description: status.message ?? "Live status tracking is not configured.",
-          duration: 8000
-        });
+        setProgress({ phase: "ready", title: "Site updated", description: "The site rebuild finished successfully. Published content is live.", canRetryDeployment: false });
       } else if (status.state === "ERROR" || status.state === "CANCELED") {
-        toast.update(toastId, {
-          tone: "error",
-          title: "Deploy failed",
-          description: `Deployment ${status.state.toLowerCase()}.`
-        });
+        setProgress({ phase: "failed", title: "Site rebuild failed", description: `Content is saved, but the live update ${status.state === "CANCELED" ? "was canceled" : "failed"}. Retry the rebuild to publish the saved content.`, canRetryDeployment: true });
       } else {
-        // Attempts ran out while still queued/building/pending/unknown — the
-        // deploy is very likely still going, it just outlasted our poll budget.
-        toast.update(toastId, {
-          tone: "info",
-          title: "Still deploying",
-          description: "Still deploying — check the Vercel dashboard.",
-          duration: 8000
-        });
+        setProgress({ phase: "pending", title: "Live update not confirmed", description: status.state === "unconfigured" ? (status.message ?? "A site rebuild was started, but live status tracking is unavailable. Check the deployment before rebuilding again.") : "The site rebuild is taking longer than expected. Check the deployment for its final result.", canRetryDeployment: false });
       }
     } catch (error) {
-      toast.update(toastId, {
-        tone: "error",
-        title: "Publish failed",
-        description: describeCmsError(error)
+      setProgress({
+        phase: "failed",
+        title: contentReady ? "Site rebuild failed" : "Queued content could not be published",
+        description: `${contentReady ? "Content is saved. The live update has not been confirmed. " : "No site rebuild was requested. "}${describeCmsError(error)}`,
+        canRetryDeployment: contentReady
       });
     } finally {
       isPublishingRef.current = false;
       setIsPublishing(false);
     }
-  }, [backend, onPublished, toast]);
+  }, [backend, beforePublish, onPublished]);
 
-  return { publish, isPublishing };
+  const publish = useCallback(() => run(true), [run]);
+  const retryDeployment = useCallback(() => run(false), [run]);
+  return { publish, retryDeployment, isPublishing, progress };
 }

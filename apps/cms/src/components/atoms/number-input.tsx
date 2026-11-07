@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { NumberField } from "@base-ui-components/react/number-field";
+import { NumberField } from "@base-ui/react/number-field";
 import { cn } from "@three-acts/utils";
 import { controlShadow, focusRing, inputVariants } from "./styles";
 
@@ -11,7 +11,7 @@ type NumberInputProps = {
 };
 
 const stepper = cn(
-  "grid w-5 flex-1 place-items-center rounded-cms-sm bg-cms-surface text-cms-muted transition-colors",
+  "grid w-5 pointer-coarse:size-10 flex-1 place-items-center rounded-cms-sm bg-cms-surface text-cms-muted transition-colors",
   "hover:bg-cms-raised hover:text-cms-text",
   controlShadow,
   focusRing
@@ -33,7 +33,7 @@ export function NumberInput({ className, onValueChange, required, value }: Numbe
     >
       <NumberField.Group className="flex items-stretch gap-1">
         <NumberField.Input className={cn(inputVariants(), "flex-1 tabular-nums")} />
-        <div className="flex shrink-0 flex-col gap-0.5">
+        <div className="flex shrink-0 flex-col pointer-coarse:flex-row gap-0.5">
           <NumberField.Increment aria-label="Increase" className={stepper}>
             <ChevronUp size={11} />
           </NumberField.Increment>

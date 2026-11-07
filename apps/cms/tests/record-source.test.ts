@@ -114,4 +114,12 @@ describe("create defaults", () => {
     const record = await data.createRecord(collection.id, createDefaultsFor(collection));
     assert.equal(record.values.source, "manual");
   });
+
+  it("seeds a new redirect with a permanent 301 code", async () => {
+    const collection = getCollection("redirect-rules");
+    const record = await data.createRecord(collection.id, createDefaultsFor(collection));
+    assert.equal(record.values.statusCode, "301");
+    assert.equal(record.values.permanent, true);
+    await data.deleteRecord(collection.id, record.id);
+  });
 });

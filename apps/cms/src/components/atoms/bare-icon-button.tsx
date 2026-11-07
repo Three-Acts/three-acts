@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactElement } from "react";
-import { Button as BaseButton } from "@base-ui-components/react/button";
+import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "@three-acts/utils";
 import { iconButtonVariants } from "./styles";
 

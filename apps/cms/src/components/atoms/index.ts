@@ -1,13 +1,11 @@
+// Shell atoms: everything the first screen (login, table, top bar, dialogs)
+// can use. Controls only the record editor and settings screens render live
+// in "./editor", so their Base UI parts (NumberField, Switch) and the media
+// controls stay out of the initial bundle and load with the editor chunk.
 export { Button } from "./button";
 export { IconButton } from "./icon-button";
 export { BareIconButton } from "./bare-icon-button";
-export { AssetControl } from "./asset-field";
-export { AssetTile } from "./asset-tile";
 export { getAssetMeta, rememberAssetMeta } from "./asset-meta";
-export { FileDropZone } from "./file-drop-zone";
-export { ImageCard } from "./image-card";
-export { ImageControl, ImageGalleryControl } from "./image-controls";
-export { FileControl, VideoControl } from "./media-controls";
 export { Checkbox } from "./checkbox";
 export { ConfirmDialog } from "./confirm-dialog";
 export { FormField } from "./form-field";
@@ -16,29 +14,33 @@ export { PanelHeader } from "./panel-header";
 export { ScrollArea } from "./scroll-area";
 export { SplitButton, MenuButton, type SplitButtonOption, type MenuButtonOption } from "./split-button";
 export { Input } from "./input";
-export { NumberInput } from "./number-input";
 export { Textarea } from "./textarea";
 export { Select, type SelectOption } from "./select";
-export { Toggle } from "./toggle";
 export { SearchInput } from "./search-input";
-export { StatusDot, StatusPill } from "./status";
+export { StatusBadge, StatusGlyph, StatusPill } from "./status";
+export { LIVE_MARKER_HINT, showsLiveMarker, statusDescriptions, statusGlyphs, statusLabels, statusShortLabels, statusSummary, toneGlyphs } from "./status-meta";
 export { Logo } from "./logo";
 export { ToastProvider, useToast, type ToastOptions, type ToastTone } from "./toast";
 export { Tooltip, TooltipProvider } from "./tooltip";
 export {
   buttonVariants,
   columnHeaderClass,
+  controlFrameClass,
   controlShadow,
+  currentRowBarClass,
   eyebrowClass,
   fileLabelFocusRing,
   focusRing,
+  forcedCurrentClass,
   iconButtonVariants,
+  insetFocusRing,
   inputVariants,
   panelHeaderClass,
   popupClass,
+  popupSurfaceClass,
   rowClass,
-  statusDotVariants,
   statusTextVariants,
+  toneTextVariants,
   wellShadow,
   type ButtonSize,
   type ButtonVariant

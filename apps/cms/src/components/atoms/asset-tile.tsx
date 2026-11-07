@@ -9,6 +9,7 @@ import { buttonVariants, fileLabelFocusRing, focusRing, mediaActionClass, mediaD
 type RootProps = {
   children: ReactNode;
   label: string;
+  stackOnNarrow?: boolean;
   draggable?: boolean;
   isDragging?: boolean;
   isDropTarget?: boolean;
@@ -22,6 +23,7 @@ type RootProps = {
 function Root({
   children,
   label,
+  stackOnNarrow,
   draggable,
   isDragging,
   isDropTarget,
@@ -36,6 +38,7 @@ function Root({
       aria-label={label}
       className={cn(
         "grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-2 rounded-cms border border-cms-track bg-cms-surface p-2 transition-opacity",
+        stackOnNarrow && "max-[520px]:grid-cols-1",
         isDragging && "opacity-50",
         isDropTarget && "border-cms-accent"
       )}
@@ -52,7 +55,17 @@ function Root({
   );
 }
 
-function Preview({ children }: { children: ReactNode }) {
+function Preview({ children, aspectRatio }: { children: ReactNode; aspectRatio?: number }) {
+  if (aspectRatio) {
+    // The details column owns row height; the image's ratio sets the preview
+    // width from that height. A square avatar can therefore grow with a taller
+    // alt/action stack without leaving a strip under it.
+    // On narrow screens, bound both dimensions while keeping the same ratio;
+    // a fixed square frame would add an empty strip to landscape previews.
+    return <div className="relative aspect-[var(--asset-ratio)] h-full min-h-0 w-auto self-stretch overflow-hidden rounded-cms bg-cms-bg max-[520px]:mx-auto max-[520px]:h-auto max-[520px]:w-[min(10rem,calc(10rem*var(--asset-ratio)))] max-[520px]:self-start" style={{ "--asset-ratio": aspectRatio } as React.CSSProperties}>{children}</div>;
+  }
+
+  // File and video icon tiles keep their compact square frame.
   return <div className="aspect-square h-24 w-auto overflow-hidden rounded-cms bg-cms-bg">{children}</div>;
 }
 
@@ -82,13 +95,17 @@ function Actions({ children }: { children: ReactNode }) {
 
 type ReplaceProps = {
   accept?: string;
+  /** The `RejectedNote` id while a refused file is shown. */
+  describedBy?: string;
   inputId: string;
   isUploading?: boolean;
+  /** What is replaced, e.g. "cover image" (see `assetObjectName`); names the control "Replace cover image". */
+  object?: string;
   onFile: (file: File) => void;
   onRejected?: () => void;
 };
 
-function Replace({ accept, inputId, isUploading, onFile, onRejected }: ReplaceProps) {
+function Replace({ accept, describedBy, inputId, isUploading, object, onFile, onRejected }: ReplaceProps) {
   return (
     <label
       className={cn(buttonVariants({ variant: "normal" }), mediaActionClass, isUploading ? "cursor-not-allowed opacity-50" : "cursor-pointer", fileLabelFocusRing)}
@@ -97,6 +114,8 @@ function Replace({ accept, inputId, isUploading, onFile, onRejected }: ReplacePr
       Replace
       <input
         accept={accept}
+        aria-describedby={describedBy}
+        aria-label={object ? `Replace ${object}` : undefined}
         className="sr-only"
         disabled={isUploading}
         id={inputId}
@@ -117,12 +136,13 @@ function Replace({ accept, inputId, isUploading, onFile, onRejected }: ReplacePr
   );
 }
 
-function Delete({ onClick, label = "Delete" }: { onClick?: () => void; label?: string }) {
+/** `object` names what is deleted ("Delete cover image"); the visible text stays the short verb. */
+function Delete({ onClick, label = "Delete", object }: { onClick?: () => void; label?: string; object?: string }) {
   if (!onClick) {
     return null;
   }
   return (
-    <Button className={mediaDangerActionClass} onClick={onClick}>
+    <Button aria-label={object ? `${label} ${object}` : undefined} className={mediaDangerActionClass} onClick={onClick}>
       <Trash2 aria-hidden="true" size={13} />
       {label}
     </Button>
@@ -137,11 +157,25 @@ function OpenLink({ href, label, children }: { href: string; label: string; chil
   );
 }
 
-function RejectedNote({ visible }: { visible: boolean }) {
+/**
+ * The refusal for a file that fails `accept`. `role="alert"` announces it when
+ * it appears; controls also point their file input or Browse button at `id`
+ * (`aria-describedby`), so it is read again on return to the control.
+ */
+function RejectedNote({ id, visible }: { id?: string; visible: boolean }) {
   if (!visible) {
     return null;
   }
-  return <p className="m-0 text-ui text-cms-danger">That file type isn&apos;t accepted here.</p>;
+  return (
+    <p className="m-0 text-ui text-cms-danger" id={id} role="alert">
+      That file type isn&apos;t accepted here.
+    </p>
+  );
+}
+
+/** Id for a control's `RejectedNote`, derived from its file input id. */
+export function rejectedNoteId(inputId: string) {
+  return `${inputId}-rejected`;
 }
 
 /**

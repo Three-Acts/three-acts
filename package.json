@@ -18,6 +18,7 @@
     "build:cms": "npm run build -w @three-acts/cms",
     "build:api": "npm run build -w @three-acts/api",
     "lint": "npm run lint -w ./apps --if-present",
+    "test:browser": "node scripts/cms-browser-suite.mjs",
     "test": "tsx --test \"packages/*/src/**/*.test.ts\" \"apps/*/tests/**/*.test.ts\" \"apps/api/api/**/*.test.ts\"",
     "typecheck": "npm run typecheck -w ./apps --if-present"
   },
@@ -28,6 +29,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "playwright-core": "1.64.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.3"
   }

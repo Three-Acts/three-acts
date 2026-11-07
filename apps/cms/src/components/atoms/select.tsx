@@ -1,30 +1,68 @@
 import { Check, ChevronsUpDown } from "lucide-react";
-import type { ReactNode } from "react";
-import { Select as BaseSelect } from "@base-ui-components/react/select";
+import { useRef, type ReactNode } from "react";
+import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "@three-acts/utils";
 import { inputVariants, popupClass } from "./styles";
 
-export type SelectOption = { label: string; value: string; icon?: ReactNode };
+export type SelectOption = {
+  label: string;
+  value: string;
+  icon?: ReactNode;
+  /** Optional right-aligned content, shown in both the trigger and open row. */
+  trailing?: ReactNode;
+  /** One line under the label in the open list, e.g. what a status means. Not shown in the trigger. */
+  description?: string;
+};
 
 type SelectProps = {
   className?: string;
   disabled?: boolean;
   onValueChange: (value: string) => void;
   options: SelectOption[];
+  /** Optional contextual header inside the popup, above the options. */
+  popupHeader?: ReactNode;
   value: string;
 };
 
+/** Escape, or Enter/Space on an option (a click with `detail === 0`, i.e. not from a pointer). */
+function isKeyboardClose(event: Event | undefined) {
+  return event instanceof KeyboardEvent || (event instanceof MouseEvent && event.detail === 0);
+}
+
 // Base UI Select associates itself with a surrounding Field label automatically.
-export function Select({ className, disabled, onValueChange, options, value }: SelectProps) {
+export function Select({ className, disabled, onValueChange, options, popupHeader, value }: SelectProps) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const actionsRef = useRef<BaseSelect.Root.Actions>(null);
+  const described = options.some((option) => option.description);
+
   return (
-    <BaseSelect.Root disabled={disabled} items={options} onValueChange={(next) => onValueChange((next as string) ?? "")} value={value}>
-      <BaseSelect.Trigger className={cn(inputVariants(), "flex items-center justify-between gap-2 text-left", className)}>
-        <BaseSelect.Value className="truncate">
+    <BaseSelect.Root
+      disabled={disabled}
+      items={options}
+      actionsRef={actionsRef}
+      onOpenChange={(open, details) => {
+        // Base UI returns focus to the trigger only once the 150ms exit
+        // transition ends, and its focus trap holds focus in the fading popup
+        // until then. Someone who chooses with Enter (or presses Escape) and
+        // Tabs straight on would Tab from the popup and land on <body>. So a
+        // keyboard close skips the exit transition: the popup unmounts in the
+        // same commit and focus is back on the trigger before the next key.
+        // Pointer closes keep their motion.
+        if (!open && isKeyboardClose(details.event)) {
+          actionsRef.current?.unmount();
+          queueMicrotask(() => triggerRef.current?.focus({ preventScroll: true }));
+        }
+      }}
+      onValueChange={(next) => onValueChange((next as string) ?? "")}
+      value={value}
+    >
+      <BaseSelect.Trigger className={cn(inputVariants(), "flex items-center justify-between gap-2 text-left", className)} ref={triggerRef}>
+        <BaseSelect.Value className="min-w-0 flex-1">
           {(selected: string) => {
             const match = options.find((option) => option.value === selected);
 
             if (match) {
-              return <span className="inline-flex min-w-0 items-center gap-1.5">{match.icon}<span className="truncate">{match.label}</span></span>;
+              return <span className="flex min-w-0 items-center gap-1.5">{match.icon}<span className="min-w-0 flex-1 truncate">{match.label}</span>{match.trailing}</span>;
             }
 
             // A value the option list doesn't know about (e.g. imported data)
@@ -38,18 +76,36 @@ export function Select({ className, disabled, onValueChange, options, value }: S
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
         <BaseSelect.Positioner className="z-60 outline-none" sideOffset={4}>
-          <BaseSelect.Popup className={cn(popupClass, "max-h-(--available-height) min-w-(--anchor-width) overflow-auto p-1 text-field")}>
+          <BaseSelect.Popup
+            className={cn(
+              popupClass,
+              "max-h-(--available-height) min-w-(--anchor-width) overflow-auto p-1 text-field",
+              // Described options need room for their second line.
+              described && "w-max max-w-[min(22rem,calc(100vw-2rem))]"
+            )}
+          >
+            {popupHeader ? <div className="sticky top-0 z-1 border-b border-cms-line bg-cms-surface px-2 py-1.5">{popupHeader}</div> : null}
             {options.map((option, index) => (
               <BaseSelect.Item
-                className="flex cursor-default items-center justify-between gap-2 rounded-cms-sm px-2 py-1.5 outline-none data-highlighted:bg-cms-raised"
+                className={cn(
+                  "flex cursor-default justify-between gap-2 rounded-cms-sm px-2 outline-none data-highlighted:bg-cms-raised",
+                  option.description ? "items-start py-2" : "items-center py-1.5"
+                )}
                 // Index-qualified: callers can't always guarantee unique, non-empty
                 // values (an ignore sentinel, a blank header), so `value` alone
                 // can't be trusted as a React key.
                 key={`${index}-${option.value}`}
+                label={option.label}
                 value={option.value}
               >
-                <BaseSelect.ItemText className="inline-flex min-w-0 items-center gap-1.5">{option.icon}<span className="truncate">{option.label}</span></BaseSelect.ItemText>
-                <BaseSelect.ItemIndicator className="shrink-0 text-cms-accent">
+                <span className="flex min-w-0 flex-1 items-start justify-between gap-2">
+                  <span className="grid min-w-0 gap-0.5">
+                    <BaseSelect.ItemText className="inline-flex min-w-0 items-center gap-1.5">{option.icon}<span className="truncate">{option.label}</span></BaseSelect.ItemText>
+                  {option.description ? <span className="text-ui text-cms-subtle">{option.description}</span> : null}
+                  </span>
+                  {option.trailing}
+                </span>
+                <BaseSelect.ItemIndicator className={cn("shrink-0 text-cms-accent", option.description && "mt-0.5")}>
                   <Check size={13} />
                 </BaseSelect.ItemIndicator>
               </BaseSelect.Item>

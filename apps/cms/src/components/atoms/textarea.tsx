@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, TextareaHTMLAttributes } from "react";
-import { Field } from "@base-ui-components/react/field";
+import { Field } from "@base-ui/react/field";
 import { cn } from "@three-acts/utils";
 import { inputVariants } from "./styles";
 

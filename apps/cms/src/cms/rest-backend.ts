@@ -46,7 +46,9 @@ function toCmsError(error: unknown): CmsError {
 
   if (error instanceof ApiRequestError) {
     if (error.kind === "api") {
-      return new CmsError(toCmsErrorCode(error.code), error.message, { status: error.status });
+      // Keep the envelope's `details` (e.g. `{ field }` on a validation error).
+      const { details } = error;
+      return new CmsError(toCmsErrorCode(error.code), error.message, details === undefined ? { status: error.status } : { status: error.status, details });
     }
 
     // network / timeout / unreadable: the API never gave us a usable answer.

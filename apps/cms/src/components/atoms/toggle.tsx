@@ -1,4 +1,4 @@
-import { Switch } from "@base-ui-components/react/switch";
+import { Switch } from "@base-ui/react/switch";
 import { focusRing } from "./styles";
 
 type ToggleProps = {

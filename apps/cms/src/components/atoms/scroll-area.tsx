@@ -1,11 +1,12 @@
-import type { ReactNode } from "react";
-import { ScrollArea as BaseScrollArea } from "@base-ui-components/react/scroll-area";
+import type { ComponentPropsWithRef } from "react";
+import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import { cn } from "@three-acts/utils";
 
-type ScrollAreaProps = {
-  children: ReactNode;
+type ScrollAreaProps = Omit<ComponentPropsWithRef<typeof BaseScrollArea.Root>, "className"> & {
   className?: string;
   viewportClassName?: string;
+  /** Keyboard handlers, labels and refs belong to the actual scrolling viewport. */
+  viewportProps?: Omit<ComponentPropsWithRef<typeof BaseScrollArea.Viewport>, "className"> & { className?: string };
 };
 
 const scrollbar =
@@ -13,10 +14,10 @@ const scrollbar =
 
 // Base UI ScrollArea wrapper. Place inside a bounded flex/grid cell
 // (e.g. `flex-1 min-h-0`) so the viewport can scroll its overflow.
-export function ScrollArea({ children, className, viewportClassName }: ScrollAreaProps) {
+export function ScrollArea({ children, className, viewportClassName, viewportProps, ...props }: ScrollAreaProps) {
   return (
-    <BaseScrollArea.Root className={cn("min-h-0", className)}>
-      <BaseScrollArea.Viewport className={cn("size-full overscroll-contain", viewportClassName)}>{children}</BaseScrollArea.Viewport>
+    <BaseScrollArea.Root {...props} className={cn("min-h-0", className)}>
+      <BaseScrollArea.Viewport {...viewportProps} className={cn("size-full overscroll-contain", viewportClassName, viewportProps?.className)}>{children}</BaseScrollArea.Viewport>
       <BaseScrollArea.Scrollbar className={cn(scrollbar, "w-2 justify-center")} orientation="vertical">
         <BaseScrollArea.Thumb className="w-full rounded-full bg-cms-track" />
       </BaseScrollArea.Scrollbar>

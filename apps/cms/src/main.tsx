@@ -6,14 +6,27 @@ import { CmsBackendProvider } from "./cms/backend-context";
 import { resolveCmsBackend } from "./cms/resolve-backend";
 import "./styles.css";
 
-const { authClient, backend } = resolveCmsBackend();
+const root = createRoot(document.getElementById("root") as HTMLElement);
 
-createRoot(document.getElementById("root") as HTMLElement).render(
-  <StrictMode>
-    <AuthProvider client={authClient}>
-      <CmsBackendProvider backend={backend}>
-        <App />
-      </CmsBackendProvider>
-    </AuthProvider>
-  </StrictMode>
-);
+// Keep the local component workbench out of the production CMS bundle.
+if (import.meta.env.DEV && /^\/field-controls\/?$/.test(window.location.pathname)) {
+  void import("./screens/field-controls-page").then(({ FieldControlsPage }) => {
+    root.render(
+      <StrictMode>
+        <FieldControlsPage />
+      </StrictMode>
+    );
+  });
+} else {
+  const { authClient, backend } = resolveCmsBackend();
+
+  root.render(
+    <StrictMode>
+      <AuthProvider client={authClient}>
+        <CmsBackendProvider backend={backend}>
+          <App />
+        </CmsBackendProvider>
+      </AuthProvider>
+    </StrictMode>
+  );
+}

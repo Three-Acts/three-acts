@@ -3,6 +3,8 @@ import CodeMirror, { EditorView } from "@uiw/react-codemirror";
 import { json } from "@codemirror/lang-json";
 import { foldGutter, HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { tags } from "@lezer/highlight";
+import { cn } from "@three-acts/utils";
+import { controlFrameClass } from "./styles";
 
 // The same chevron geometry, size, and stroke treatment as the CMS Lucide icons.
 function foldMarker(open: boolean): HTMLElement {
@@ -92,7 +94,7 @@ export function CodeEditor({ id, labelledBy, describedBy, value, onChange, readO
   ], [id, labelledBy, describedBy, readOnly, required]);
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-cms border border-cms-line-strong shadow-cms-well focus-within:border-cms-accent focus-within:outline-3 focus-within:outline-solid focus-within:outline-cms-accent/20">
+    <div className={cn(controlFrameClass, "min-w-0 overflow-hidden rounded-cms border border-cms-line-strong shadow-cms-well focus-within:border-cms-accent focus-within:outline-3 focus-within:outline-solid focus-within:outline-cms-accent/20")}>
       <CodeMirror
         basicSetup={basicSetup}
         editable={!readOnly}

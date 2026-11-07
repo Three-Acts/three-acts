@@ -3,8 +3,10 @@ import { ExternalLink, FileText } from "lucide-react";
 import type { CmsField, ImageField, PublishStatus } from "../../cms/types";
 import { applyTitleTemplate, parseSchemaMarkup } from "../../cms/types";
 import { hasPublishWorkflow, isEditable } from "../../lib/records";
-import { Button, ConfirmDialog, PanelHeader, ScrollArea, StatusPill, useToast } from "../atoms";
+import { cn } from "@three-acts/utils";
+import { Button, ConfirmDialog, focusRing, PanelHeader, ScrollArea, useToast } from "../atoms";
 import { EditorSection, FieldControl } from "../editor";
+import { SettingsPublishActions } from "../editor/settings-actions";
 import { SchemaMarkupField, SeoTextField } from "./page-settings/fields";
 import { PageList } from "./page-settings/page-list";
 import { SearchResultPreview, SocialCardPreview } from "./page-settings/previews";
@@ -95,7 +97,7 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
   }
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row">
       <PageList
         isLoading={settings.isLoading}
         onSelect={selectPage}
@@ -106,55 +108,65 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
       />
 
       {draft ? (
-        <section aria-label={`${pageName || "Untitled page"} settings`} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
-          <PanelHeader className="justify-between">
-            <div className="flex min-w-0 items-baseline gap-2">
-              <h2 className="truncate text-ui-lg font-semibold text-cms-text">{pageName || "Untitled page"}</h2>
-              <span className="truncate font-mono text-ui text-cms-subtle">{pagePath}</span>
-            </div>
-            <div className="flex shrink-0 items-center gap-1.5">
-              <div className="grid justify-items-end gap-0.5">
-                {publishable ? <StatusPill status={draft.publishStatus} /> : null}
-                {isDirty ? (
-                  <span className="inline-flex items-center gap-1.5 px-1 text-ui text-cms-subtle">
-                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-cms-pending" />
-                    Unsaved
-                  </span>
-                ) : null}
-              </div>
-              {editable ? (
-                <Button disabled={isSaving || !isDirty} onClick={() => void handleSave()} variant={publishable ? "normal" : "primary"}>
-                  {isSaving ? "Saving…" : "Save"}
-                </Button>
-              ) : null}
-            </div>
+        <section
+          aria-label={`${pageName || "Untitled page"} settings`}
+          className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg"
+          onKeyDown={(event) => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
+              event.preventDefault();
+              if (editable && isDirty && !isSaving) void handleSave();
+            }
+          }}
+        >
+          <PanelHeader className="h-auto min-h-10 flex-wrap justify-between gap-y-2 py-1">
+            {/* Same header as a record: the page's name and save state, then the publish actions —
+                Save keeps a draft; Queue to publish / Move to draft / Unpublish / Revert to live are explicit. */}
+            <SettingsPublishActions
+              collection={collection}
+              onSave={handleSave}
+              settings={settings}
+              title={
+                // The page's name, then its route as a chip: a bare "Home /" read like a broken breadcrumb.
+                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                  <h2 className="m-0 min-w-0 truncate text-sm font-semibold text-cms-text">{pageName || "Untitled page"}</h2>
+                  {pagePath ? (
+                    <span className="inline-flex h-5 max-w-full items-center rounded-cms-sm border border-cms-line-strong bg-cms-surface px-1.5 font-mono text-ui text-cms-muted">
+                      <span className="sr-only">Path </span>
+                      <span className="truncate">{pagePath}</span>
+                    </span>
+                  ) : null}
+                </div>
+              }
+            />
           </PanelHeader>
 
           <div className="flex min-h-0 flex-1">
             <ScrollArea className="min-h-0 min-w-0 flex-1" viewportClassName="[overflow-anchor:none]">
-              {settings.hasConflict ? (
-                <div
-                  className="mx-3 mt-3 flex items-center justify-between gap-3 rounded-cms border border-cms-danger-line bg-cms-danger-surface px-3 py-2 text-ui text-cms-text"
-                  role="alert"
-                >
-                  <span className="min-w-0">This page was changed elsewhere. Reload it to get the latest version, then reapply your edits.</span>
-                  <Button onClick={() => void settings.discard()}>Reload latest</Button>
-                </div>
-              ) : null}
+              {/* Same readable column as the record editor (RecordEditorLayout.Body). */}
+              <div className="w-full">
+                {settings.hasConflict ? (
+                  <div
+                    className="mx-3 mt-3 flex flex-wrap items-center justify-between gap-3 rounded-cms border border-cms-danger-line bg-cms-danger-surface px-3 py-2 text-ui text-cms-text"
+                    role="alert"
+                  >
+                    <span className="min-w-0">This page was changed elsewhere. Reload it to get the latest version, then reapply your edits.</span>
+                    <Button onClick={() => void settings.discard()}>Reload latest</Button>
+                  </div>
+                ) : null}
 
-              <PageSettingsForm
-                canonicalError={canonicalError}
-                editable={editable}
-                fields={collection.fields}
-                nameError={nameError}
-                onUpdateValue={settings.updateValue}
-                onUpload={settings.uploadAsset}
-                pathError={pathError}
-                record={draft}
-                site={settings.site}
-                uploadingField={settings.uploadingField}
-              />
-
+                <PageSettingsForm
+                  canonicalError={canonicalError}
+                  editable={editable}
+                  fields={collection.fields}
+                  nameError={nameError}
+                  onUpdateValue={settings.updateValue}
+                  onUpload={settings.uploadAsset}
+                  pathError={pathError}
+                  record={draft}
+                  site={settings.site}
+                  uploadingField={settings.uploadingField}
+                />
+              </div>
             </ScrollArea>
           </div>
         </section>
@@ -250,9 +262,11 @@ function PageSettingsForm({
       onGalleryItemUpload={noop}
       onGalleryUpload={noop}
       onUpdateValue={(key, value) => onUpdateValue(key, typeof value === "string" ? value : "")}
+      liveValue={record.liveValues ? record.liveValues[field.key] : undefined}
       readOnly={!editable}
-      record={record}
+      recordId={record.id}
       uploadingField={uploadingField}
+      value={record.values[field.key]}
     />
   );
 
@@ -260,7 +274,7 @@ function PageSettingsForm({
 
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0" disabled={!editable}>
-      <EditorSection title="Page">
+      <EditorSection level={3} title="Page">
         <SeoTextField {...bind("pageName")} error={nameError} hint="Only shown in the CMS." label={label("pageName", "Page name")} required />
         <SeoTextField
           {...bind("pagePath")}
@@ -273,7 +287,10 @@ function PageSettingsForm({
         />
         {pagePath && !pathError ? (
           <a
-            className="-mt-2 mb-4 flex min-h-6 items-center gap-1.5 overflow-hidden rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle transition-colors hover:bg-cms-raised hover:text-cms-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-cms-focus last:mb-0"
+            className={cn(
+              "-mt-2 mb-4 flex min-h-6 items-center gap-1.5 overflow-hidden rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle transition-colors hover:bg-cms-raised hover:text-cms-text last:mb-0",
+              focusRing
+            )}
             href={canonicalFor(pagePath)}
             rel="noreferrer"
             target="_blank"
@@ -284,7 +301,7 @@ function PageSettingsForm({
         ) : null}
       </EditorSection>
 
-      <EditorSection title="SEO">
+      <EditorSection level={3} title="SEO">
         <SeoTextField
           {...bind("metaTitle")}
           countValue={renderedTitle}
@@ -312,7 +329,7 @@ function PageSettingsForm({
         />
       </EditorSection>
 
-      <EditorSection title="Open Graph">
+      <EditorSection level={3} title="Open Graph">
         <p className="-mt-1 mb-3 text-ui leading-5 text-cms-subtle">How this page looks when it’s shared on social platforms and in messages.</p>
         <SeoTextField
           {...bind("ogTitle")}
@@ -335,7 +352,7 @@ function PageSettingsForm({
         <SocialCardPreview description={socialDescription} imageSrc={socialImage} title={socialTitle} url={pageUrl} />
       </EditorSection>
 
-      <EditorSection title="Search">
+      <EditorSection level={3} title="Search">
         <p className="-mt-1 mb-3 text-ui leading-5 text-cms-subtle">Overrides for how this page is listed in search results.</p>
         <SeoTextField
           {...bind("searchTitle")}
@@ -360,7 +377,7 @@ function PageSettingsForm({
         />
       </EditorSection>
 
-      <EditorSection title="Schema markup">
+      <EditorSection level={3} title="Schema markup">
         <SchemaMarkupField {...bind("schemaMarkup")} />
       </EditorSection>
     </fieldset>

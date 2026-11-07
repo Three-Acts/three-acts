@@ -15,12 +15,41 @@ export const focusRing =
   "outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cms-accent";
 
 /**
+ * The focus ring for full-width rows inside a scroll viewport (table rows,
+ * record and page lists): drawn inset, so the viewport and sticky headers
+ * never clip it. `outline-none` rather than `outline-hidden` at rest, so
+ * forced-colors mode doesn't outline every row; focus still shows there.
+ */
+export const insetFocusRing =
+  "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-cms-accent";
+
+/**
+ * Forced-colors mode flattens the fill and weight that mark the current
+ * location (sidebar collection, workspace tab), so it opts out there and
+ * paints in the system Highlight pair. Apply with the active state only.
+ */
+export const forcedCurrentClass = "forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]";
+
+/**
+ * The accent bar that marks a list's current row. Forced-colors mode drops
+ * backgrounds, so the bar opts out and paints in the system Highlight colour.
+ */
+export const currentRowBarClass =
+  "before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-cms-accent before:forced-color-adjust-none forced-colors:before:bg-[Highlight]";
+
+/**
  * Same ring as `focusRing`, for a `<label>` standing in for a button around a
  * visually hidden file input (`sr-only`): the input is what receives focus,
  * not the label, so the ring keys off `:has(:focus-visible)` instead.
  */
 export const fileLabelFocusRing =
   "outline-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cms-accent";
+
+/**
+ * Marks a composite control's outer frame (tag input, code editor) so an
+ * invalid `FormField` can draw its danger border, as inputs do on their own.
+ */
+export const controlFrameClass = "cms-control-frame";
 
 /** Raised bevel for controls that sit above a panel (buttons, steppers). */
 export const controlShadow = "shadow-cms-control";
@@ -30,7 +59,7 @@ export const mediaActionClass =
   "border border-cms-action-line bg-cms-action-bg text-cms-text shadow-none hover:bg-cms-action-hover hover:text-cms-text";
 
 export const mediaDangerActionClass =
-  "border border-cms-danger-action-line bg-cms-danger-surface text-cms-danger shadow-none hover:bg-cms-danger-action-hover hover:text-cms-danger";
+  "bg-cms-danger-fill text-cms-accent-ink shadow-cms-control hover:bg-cms-danger-fill-hover hover:text-cms-accent-ink active:bg-cms-danger-fill-press";
 
 /** Recessed well for controls you type into (inputs, textareas, select triggers). */
 export const wellShadow = "shadow-cms-well";
@@ -39,7 +68,10 @@ export const wellShadow = "shadow-cms-well";
 export const panelHeaderClass = "flex h-10 shrink-0 items-center gap-2.5 border-b border-cms-line px-3";
 
 /** Floating surface shared by every Base UI popup (select, menu, tooltip, dialog, toast). */
-export const popupClass = "rounded-cms-lg border border-cms-line-strong bg-cms-surface text-cms-text shadow-cms-popup outline-none";
+export const popupSurfaceClass = "rounded-cms-lg border border-cms-line-strong bg-cms-surface text-cms-text shadow-cms-popup outline-none";
+
+/** The surface plus the shared 150ms opacity + scale enter/exit (`.cms-popup-motion` in styles.css). */
+export const popupClass = `cms-popup-motion ${popupSurfaceClass}`;
 
 /** Uppercase eyebrow used for collection groups and table headers. */
 export const eyebrowClass = "text-ui font-medium uppercase tracking-label text-cms-text";
@@ -58,23 +90,36 @@ export const rowClass = "h-8 w-full items-center border-b border-cms-line text-l
 export type ButtonVariant = "normal" | "primary" | "danger" | "ghost";
 export type ButtonSize = "sm" | "md";
 
+/**
+ * One disabled look for every filled button, whatever its variant: a flat
+ * surface with quiet text. A Save with nothing to save then reads the same in
+ * Site settings (normal) as in the Redirect editor (primary), instead of a
+ * dimmed accent that still looks half-actionable. Keyed on both the native
+ * attribute and Base UI's `data-disabled` (set by `focusableWhenDisabled`).
+ */
+const filledDisabled = [
+  "disabled:bg-cms-surface disabled:text-cms-subtle disabled:shadow-none",
+  "data-disabled:bg-cms-surface data-disabled:text-cms-subtle data-disabled:shadow-none"
+];
+
 export const buttonVariants = cv({
   base: [
-    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-cms font-medium leading-none transition-colors",
-    "disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-cms font-medium leading-none transition-colors pointer-coarse:min-h-10 pointer-coarse:min-w-10",
+    "disabled:cursor-not-allowed data-disabled:cursor-not-allowed",
     focusRing
   ],
   variants: {
     variant: {
-      normal: [`bg-cms-surface text-cms-text hover:bg-cms-raised ${controlShadow}`],
+      normal: [`bg-cms-surface text-cms-text hover:bg-cms-raised ${controlShadow}`, ...filledDisabled],
       // The signature: light text on the accent. The accent means "you can act here".
-      primary: [`bg-cms-accent text-cms-accent-ink hover:bg-cms-accent-hover active:bg-cms-accent-press ${controlShadow}`],
-      danger: [`bg-cms-danger text-cms-accent-ink hover:brightness-110 ${controlShadow}`],
-      ghost: ["bg-transparent text-cms-muted hover:bg-cms-raised hover:text-cms-text"]
+      primary: [`bg-cms-accent text-cms-accent-ink hover:bg-cms-accent-hover active:bg-cms-accent-press ${controlShadow}`, ...filledDisabled],
+      // A deeper red than the coral `text-cms-danger`, so white text clears AA (see theme.css).
+      danger: [`bg-cms-danger-fill text-cms-accent-ink hover:bg-cms-danger-fill-hover active:bg-cms-danger-fill-press ${controlShadow}`, ...filledDisabled],
+      ghost: ["bg-transparent text-cms-muted hover:bg-cms-raised hover:text-cms-text disabled:bg-transparent disabled:text-cms-subtle data-disabled:bg-transparent data-disabled:text-cms-subtle"]
     },
     size: {
       sm: ["h-6 px-2 text-ui"],
-      md: ["h-8 px-3 text-ui-lg"]
+      md: ["h-7 px-2.5 text-ui"]
     }
   },
   defaultVariants: { variant: "normal", size: "sm" }
@@ -85,14 +130,14 @@ export const iconButtonVariants = cv({
   base: ["grid shrink-0 place-items-center rounded-cms transition-colors disabled:cursor-not-allowed disabled:opacity-50", focusRing],
   variants: {
     tone: {
-      bare: ["size-6 text-cms-muted hover:bg-cms-raised hover:text-cms-text"],
-      raised: [`size-7 bg-cms-surface text-cms-text hover:bg-cms-raised ${controlShadow}`]
+      bare: ["size-6 pointer-coarse:size-10 text-cms-muted hover:bg-cms-raised hover:text-cms-text"],
+      raised: [`size-7 pointer-coarse:size-10 bg-cms-surface text-cms-text hover:bg-cms-raised ${controlShadow}`]
     }
   },
   defaultVariants: { tone: "bare" }
 });
 
-/** Field control surface. 28px tall, 13px text — larger than the chrome around it. */
+/** Dense field control: 28px tall with the shared 11.5px body scale. */
 export const inputVariants = cv({
   base: [
     "min-h-7 w-full rounded-cms border border-cms-line-strong bg-cms-surface px-2 py-1 text-field text-cms-text",
@@ -101,6 +146,9 @@ export const inputVariants = cv({
     "outline-cms-accent/20",
     // Inputs ring on their own edge rather than outside it, so dense rows stay aligned.
     "outline-hidden focus-visible:border-cms-accent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-0",
+    // An invalid control is marked on its own edge too, not only by the message under it.
+    // Base UI sets data-invalid inside an invalid Field; aria-invalid covers plain controls.
+    "data-invalid:border-cms-danger data-invalid:outline-cms-danger/25 aria-invalid:border-cms-danger aria-invalid:outline-cms-danger/25",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50"
   ],
   variants: {
@@ -113,27 +161,29 @@ export const inputVariants = cv({
   defaultVariants: { tone: "editable" }
 });
 
-/** Compact publish-status marker shared by tables, lists, and editor headers. */
-export const statusDotVariants = cv({
-  base: ["inline-block size-2 shrink-0 rounded-full border"],
-  variants: {
-    status: {
-      published: ["border-cms-success bg-cms-success"],
-      draft: ["border-solid border-cms-draft"],
-      not_published: ["border-cms-track"],
-      queued_to_publish: ["border-cms-pending"]
-    }
-  }
-});
-
+/** Publish-status colour, shared by `StatusBadge`, `StatusGlyph` and the page list. */
 export const statusTextVariants = cv({
-  base: ["inline-flex min-w-0 max-w-full items-center gap-2 text-ui"],
+  base: ["inline-flex min-w-0 max-w-full items-center gap-1.5 text-ui"],
   variants: {
     status: {
       published: ["text-cms-success"],
       draft: ["text-cms-draft"],
       not_published: ["text-cms-muted"],
       queued_to_publish: ["text-cms-pending"]
+    }
+  }
+});
+
+/** Colour for a tone-keyed state badge; mirrors the publish-status hues. */
+export const toneTextVariants = cv({
+  base: ["inline-flex min-w-0 max-w-full items-center gap-1.5 text-ui"],
+  variants: {
+    tone: {
+      success: ["text-cms-success"],
+      pending: ["text-cms-pending"],
+      attention: ["text-cms-draft"],
+      danger: ["text-cms-danger"],
+      neutral: ["text-cms-muted"]
     }
   }
 });

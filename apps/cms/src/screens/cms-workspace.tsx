@@ -1,17 +1,31 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Field } from "@base-ui/react/field";
 import { cn } from "@three-acts/utils";
 import type { AuthUser } from "@three-acts/auth";
 import { collectionRegistry } from "../cms/registry";
+import type { CmsCollectionSummary } from "../cms/types";
 import { singularize } from "../lib/format";
 import { canCreate, hasPublishWorkflow } from "../lib/records";
-import { BareIconButton, ConfirmDialog, PanelHeader, Tooltip, useToast } from "../components/atoms";
-import { useCmsWorkspace } from "../hooks/use-cms-workspace";
+import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
+import { useCmsBackend } from "../cms/backend-context";
+import { Button, ConfirmDialog, focusRing, Select, useToast } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable, TopBar } from "../components/workspace";
 import type { WorkspaceTab } from "../components/workspace";
-import { RecordEditor } from "../components/editor";
-import { ImportDialog } from "../components/import";
-import { PageSettingsView, SiteSettingsView } from "../components/settings";
+import { RecordFilters } from "../components/workspace/record-filters";
+// Not needed for the first paint: settings screens and the CSV import dialog load on demand.
+const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
+const PageSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.PageSettingsView })));
+const ImportDialog = lazy(() => import("../components/import").then((module) => ({ default: module.ImportDialog })));
+const EditorPane = lazy(() => import("./editor-pane"));
+
+const editorFallback = (
+  <div aria-busy="true" className="grid min-w-0 flex-1 place-items-center bg-cms-bg p-8 text-center">
+    <p className="m-0 text-ui text-cms-subtle" role="status">Loading record…</p>
+  </div>
+);
+import { useCollections, useRecordList, useRecordSession, useWorkspace, useWorkspaceActions, useWorkspaceState, WorkspaceProvider } from "../workspace";
+import type { BulkIssue, CollectionsView, RecordListView, RecordSessionView } from "../workspace";
+import { NavigationGuardProvider, useNavigationGuard } from "../workspace/navigation";
 
 // Tabs come from the static registry so they don't pop in once the
 // collection summaries finish loading.
@@ -21,75 +35,199 @@ const availableTabs: WorkspaceTab[] = [
   ...(collectionRegistry.some((collection) => collection.settingsView === "pages") ? (["page-settings"] as const) : [])
 ];
 
+/** Below `lg` an open record lets the top bar and collection picker scroll away (only the record header stays pinned). */
+const NARROW_QUERY = "(max-width: 1023px)";
+function subscribeNarrow(onChange: () => void) {
+  const query = window.matchMedia(NARROW_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+function useNarrowViewport() {
+  return useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW_QUERY).matches, () => false);
+}
+
+const settingsFallback = (
+  <main className="grid flex-1 place-items-center p-8 text-center" role="status">
+    <p className="m-0 text-ui text-cms-subtle">Loading settings…</p>
+  </main>
+);
+
+/**
+ * The CMS workspace. State lives in `WorkspaceProvider` (collections, record
+ * list, record session) and navigation safety in `NavigationGuardProvider`;
+ * this screen only composes the regions that read them.
+ */
 export function CmsWorkspace({ onSignOut, user }: { onSignOut: () => Promise<void>; user: AuthUser }) {
-  const {
-    activeCollection,
-    activeCollectionId,
-    clearError,
-    draftRecord,
-    error,
-    filteredRecords,
-    groups,
-    handleAssetUpload,
-    handleCreateRecord,
-    handleDeleteRecords,
-    handleDuplicateRecord,
-    handleExport,
-    handleGalleryItemUpload,
-    handleGalleryUpload,
-    handleImportRecords,
-    handleSaveRecord,
-    handleSelectCollection,
-    handleUpdateSelectedStatus,
-    isDirty,
-    isImportOpen,
-    isLoadingCollections,
-    isLoadingRecords,
-    isSaving,
-    queuedCount,
-    records,
-    refreshCollections,
-    refreshRecords,
-    search,
-    selectedIds,
-    selectedRecordId,
-    selectionMode,
-    setIsImportOpen,
-    setSearch,
-    setSelectedRecordId,
-    settingsCollections,
-    toggleRecordSelected,
-    toggleSelectAll,
-    toggleSelectionMode,
-    updateDraftValue,
-    uploadingField
-  } = useCmsWorkspace();
+  return (
+    <WorkspaceProvider>
+      <NavigationGuardProvider>
+        <WorkspaceScreen onSignOut={onSignOut} user={user} />
+      </NavigationGuardProvider>
+    </WorkspaceProvider>
+  );
+}
 
-  const toast = useToast();
+const selectActive = (view: CollectionsView) => view.active;
+const selectSettingsCollections = (view: CollectionsView) => view.settingsCollections;
+const selectSelectedId = (view: RecordSessionView) => view.selectedId;
+const selectHasRecord = (view: RecordSessionView) => view.record !== null;
 
-  // Any navigation that would blow away an in-progress edit (switching
-  // records/collections, going Back, signing out) routes through here so it
-  // can be paused behind a confirmation instead of discarding silently.
-  const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
-  const [pendingDeleteIds, setPendingDeleteIds] = useState<string[] | null>(null);
-  // Settings screens own their draft; they report dirtiness up here so the
-  // same guard covers them. Bumping the revision remounts a clean settings
-  // screen so it re-reads records the publish pipeline just changed.
-  const [isSettingsDirty, setIsSettingsDirty] = useState(false);
-  const [settingsRevision, setSettingsRevision] = useState(0);
+const skipLinkClass = cn(
+  "sr-only z-70 rounded-cms bg-cms-raised px-3 py-2 text-ui font-medium text-cms-text",
+  "focus:not-sr-only focus:absolute focus:left-2 focus:top-14 focus:px-3 focus:py-2",
+  focusRing
+);
+
+function skipTo(event: { preventDefault: () => void }, selector: string) {
+  event.preventDefault();
+  document.querySelector<HTMLElement>(selector)?.focus();
+}
+
+function WorkspaceScreen({ onSignOut, user }: { onSignOut: () => Promise<void>; user: AuthUser }) {
+  const { actions } = useWorkspace();
+  const { guard, isSettingsDirty, setSettingsDirty } = useNavigationGuard();
+  const activeCollection = useCollections(selectActive);
+  const settingsCollections = useCollections(selectSettingsCollections);
+  const selectedRecordId = useRecordSession(selectSelectedId);
+  const hasRecord = useRecordSession(selectHasRecord);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("cms");
+  const narrow = useNarrowViewport();
+  // Editing on a small screen: the page scrolls as one, so chrome above the record header scrolls away.
+  const scrollAway = narrow && activeTab === "cms" && Boolean(selectedRecordId);
+  // Bumping the revision remounts a clean settings screen so it re-reads
+  // records the publish pipeline just changed.
+  const [settingsRevision, setSettingsRevision] = useState(0);
   const siteSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "site");
   const redirectRulesCollection = settingsCollections.find((collection) => collection.settingsView === "redirects");
   const mediaCollection = settingsCollections.find((collection) => collection.settingsView === "media");
   const pageSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "pages");
-  const settingsCollection =
-    activeTab === "site-settings" ? siteSettingsCollection : activeTab === "page-settings" ? pageSettingsCollection : undefined;
+  const settingsCollection = activeTab === "site-settings" ? siteSettingsCollection : activeTab === "page-settings" ? pageSettingsCollection : undefined;
+
+  // The publish pipeline flips queued records to published server-side, so
+  // both the record list and the collection summaries (queued counts, the
+  // sidebar's per-collection totals) need a refetch once it settles.
+  // Pending edits in the open record are saved before the queue is published.
+  const handleBeforePublish = useCallback(() => actions.session.flush(), [actions]);
+  const handlePublished = useCallback(() => {
+    void actions.list.refresh();
+    void actions.collections.refresh();
+    if (!isSettingsDirty) setSettingsRevision((revision) => revision + 1);
+  }, [actions, isSettingsDirty]);
+
+  function handleTabChange(tab: WorkspaceTab) {
+    if (tab === activeTab) return;
+    guard(() => setActiveTab(tab));
+  }
+
+  function handleSignOutRequest(): Promise<void> {
+    guard(() => void onSignOut());
+    return Promise.resolve();
+  }
+
+  return (
+    // scroll-pt: caret and focus scrolling keep content clear of the pinned one-line record header.
+    <div className={cn("cms-workspace flex h-dvh flex-col bg-cms-bg text-ui text-cms-text", scrollAway && "scroll-pt-16 overflow-y-auto")}>
+      {selectedRecordId && hasRecord && activeTab === "cms" ? (
+        <a
+          className={skipLinkClass}
+          href="#record-editor"
+          onClick={(event) => {
+            event.preventDefault();
+            document.querySelector<HTMLElement>("#record-editor [data-record-heading]")?.focus();
+          }}
+        >
+          Skip to editor
+        </a>
+      ) : null}
+      {!selectedRecordId && activeTab === "cms" && activeCollection ? (
+        // The table view: past the top bar and the collection list, to the records and to New.
+        <nav aria-label="Skip links" className="contents">
+          <a className={skipLinkClass} href="#records" onClick={(event) => skipTo(event, '[role="grid"] [role="row"][tabindex="0"]')}>
+            Skip to records
+          </a>
+          {canCreate(activeCollection) ? (
+            <a className={skipLinkClass} href="#records" onClick={(event) => skipTo(event, '[data-toolbar-action="create"]')}>
+              Skip to New {singularize(activeCollection.label)}
+            </a>
+          ) : null}
+        </nav>
+      ) : null}
+      <ErrorToasts />
+      <NoticeToasts />
+      <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} user={user} />
+      {activeTab === "cms" ? <MobileCollectionPicker /> : null}
+      <div className={cn("flex min-h-0", scrollAway ? "flex-none" : "flex-1")}>
+        {activeTab === "cms" ? <Sidebar /> : null}
+
+        {activeTab !== "cms" && !settingsCollection ? (
+          <main className="grid flex-1 place-items-center p-8 text-center" role="status">
+            <p className="m-0 text-ui text-cms-subtle">Loading settings…</p>
+          </main>
+        ) : settingsCollection ? (
+          // Settings tabs take the whole workspace below the top bar; the
+          // collections sidebar belongs to the CMS tab only.
+          <main className="relative flex min-h-0 min-w-0 flex-1">
+            <Suspense fallback={settingsFallback}>
+            {activeTab === "page-settings" ? (
+              <PageSettingsView
+                collection={settingsCollection}
+                key={`${settingsCollection.id}-${settingsRevision}`}
+                onDirtyChange={setSettingsDirty}
+                onSaved={actions.collections.refresh}
+              />
+            ) : (
+              <SiteSettingsView
+                collection={settingsCollection}
+                key={`${settingsCollection.id}-${settingsRevision}`}
+                mediaCollection={mediaCollection}
+                onDirtyChange={setSettingsDirty}
+                onSaved={actions.collections.refresh}
+                redirectCollection={redirectRulesCollection}
+              />
+            )}
+            </Suspense>
+          </main>
+        ) : activeCollection ? (
+          // Clipped so the editor's enter motion (a few px of translate) never widens the page.
+          <main className={cn("relative flex min-w-0 flex-1", scrollAway ? "overflow-x-clip" : "min-h-0 overflow-hidden")}>
+            <section
+              aria-label={`${activeCollection.label} records`}
+              className={cn(
+                "flex min-h-0 flex-col border-r border-cms-line-strong",
+                // Beside an open record the list narrows to a title pane (wider
+                // than the sidebar so titles stay readable).
+                selectedRecordId ? "hidden w-72 shrink-0 xl:flex" : "min-w-0 flex-1"
+              )}
+            >
+              {selectedRecordId ? <ListPane collection={activeCollection} /> : <RecordsView collection={activeCollection} />}
+            </section>
+
+            {selectedRecordId ? (
+              <Suspense fallback={editorFallback}>
+                <EditorPane hasRecord={hasRecord} />
+              </Suspense>
+            ) : null}
+          </main>
+        ) : (
+          <main className="grid flex-1 place-items-center p-8 text-center">
+            <p className="m-0 text-ui text-cms-subtle">No collections are registered yet. Add one to the Collection Registry to start editing.</p>
+          </main>
+        )}
+      </div>
+
+      {activeCollection ? <ImportRecords collection={activeCollection} /> : null}
+    </div>
+  );
+}
+
+/** Surfaces each workspace error once as a toast, then clears it. */
+function ErrorToasts() {
+  const toast = useToast();
+  const { clearError } = useWorkspaceActions();
+  const error = useWorkspaceState(selectError);
 
   useEffect(() => {
-    if (!error) {
-      return;
-    }
-
+    if (!error) return;
     // Base UI's toast `add` flushes synchronously, which React rejects from
     // inside an effect body, so hand it to the next task. Deliberately not
     // cancelled in a cleanup: clearing the error below re-runs this effect,
@@ -103,256 +241,372 @@ export function CmsWorkspace({ onSignOut, user }: { onSignOut: () => Promise<voi
     clearError();
   }, [clearError, error, toast]);
 
-  const selectedRecords = filteredRecords.filter((record) => selectedIds.has(record.id));
-  const showUpdateItems = Boolean(activeCollection && hasPublishWorkflow(activeCollection));
-  const canQueueSelected = selectedRecords.some((record) => record.publishStatus !== "queued_to_publish");
-  const canUnpublishSelected = selectedRecords.some((record) => record.publishStatus === "published");
+  return null;
+}
 
-  // The publish pipeline flips queued records to published server-side, so
-  // both the record list and the collection summaries (queued counts, the
-  // sidebar's per-collection totals) need a refetch once it settles.
-  function handlePublished() {
-    refreshRecords();
-    refreshCollections();
+const selectError = (state: { error: string | null }) => state.error;
+const selectNotice = (state: { notice: string | null }) => state.notice;
 
-    if (!isSettingsDirty) {
-      setSettingsRevision((revision) => revision + 1);
-    }
-  }
+/** Confirms completed actions once ("Deleted “…”", "Exported 2 articles"), then clears. */
+function NoticeToasts() {
+  const toast = useToast();
+  const { clearNotice } = useWorkspaceActions();
+  const notice = useWorkspaceState(selectNotice);
 
-  function guardNavigation(action: () => void) {
-    if (isDirty || isSettingsDirty) {
-      setPendingAction(() => action);
-    } else {
-      action();
-    }
-  }
+  useEffect(() => {
+    if (!notice) return;
+    const message = notice;
+    window.setTimeout(() => {
+      toast.push({ tone: "success", title: message, duration: 4000 });
+    }, 0);
+    clearNotice();
+  }, [clearNotice, notice, toast]);
 
-  const handleGuardedBack = () => guardNavigation(() => setSelectedRecordId(null));
+  return null;
+}
 
-  function handleSelectRecordFromList(recordId: string) {
-    guardNavigation(() => setSelectedRecordId(recordId));
-  }
+const selectGroups = (view: CollectionsView) => view.groups;
+const selectActiveId = (view: CollectionsView) => view.activeId;
+const selectCollectionsLoading = (view: CollectionsView) => view.isLoading;
 
-  function handleSelectCollectionGuarded(collectionId: string) {
-    if (collectionId === activeCollection?.id) {
-      return;
-    }
+function MobileCollectionPicker() {
+  const { guard } = useNavigationGuard();
+  const { collections } = useWorkspaceActions();
+  const groups = useCollections(selectGroups);
+  const activeId = useCollections(selectActiveId);
+  return (
+    <nav aria-label="CMS collections" className="lg:hidden">
+      <Field.Root className="flex shrink-0 items-center gap-3 border-b border-cms-line px-3 py-2">
+        <Field.Label className="text-ui text-cms-muted">Collection</Field.Label>
+        <Select
+          className="min-w-0 flex-1"
+          onValueChange={(collectionId) => {
+            if (collectionId !== activeId) guard(() => collections.select(collectionId));
+          }}
+          options={groups.flatMap((group) => group.collections.map((collection) => ({ label: collection.label, value: collection.id })))}
+          value={activeId}
+        />
+      </Field.Root>
+    </nav>
+  );
+}
 
-    guardNavigation(() => handleSelectCollection(collectionId));
-  }
+function Sidebar() {
+  const { guard } = useNavigationGuard();
+  const { collections } = useWorkspaceActions();
+  const groups = useCollections(selectGroups);
+  const activeId = useCollections(selectActiveId);
+  const isLoading = useCollections(selectCollectionsLoading);
+  return (
+    <CollectionSidebar
+      activeCollectionId={activeId}
+      groups={groups}
+      isLoading={isLoading}
+      onSelectCollection={(collectionId) => {
+        if (collectionId !== activeId) guard(() => collections.select(collectionId));
+      }}
+    />
+  );
+}
 
-  // The CMS tab's draft lives in the workspace hook and survives a tab switch;
-  // a settings screen unmounts, so only its unsaved edits need the guard.
-  function handleTabChange(tab: WorkspaceTab) {
-    if (tab === activeTab) {
-      return;
-    }
+const selectFiltered = (view: RecordListView) => view.filteredRecords;
 
-    if (isSettingsDirty) {
-      setPendingAction(() => () => setActiveTab(tab));
-    } else {
-      setActiveTab(tab);
-    }
-  }
+/** The narrow title list beside an open record. */
+function ListPane({ collection }: { collection: CmsCollectionSummary }) {
+  const { guard } = useNavigationGuard();
+  const { session } = useWorkspaceActions();
+  const records = useRecordList(selectFiltered);
+  const selectedRecordId = useRecordSession(selectSelectedId);
+  if (!selectedRecordId) return null;
+  return (
+    <RecordListPane
+      collection={collection}
+      onCreate={() => guard(() => void session.create())}
+      onSelectRecord={(recordId) => {
+        if (recordId !== selectedRecordId) guard(() => session.select(recordId));
+      }}
+      records={records}
+      selectedRecordId={selectedRecordId}
+    />
+  );
+}
 
-  function handleSignOutRequest(): Promise<void> {
-    guardNavigation(() => {
-      void onSignOut();
+const selectListView = (view: RecordListView) => view;
+
+/** The full table: toolbar, filters, rows, count, and the bulk confirmations. */
+function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
+  const { guard } = useNavigationGuard();
+  const { list, session } = useWorkspaceActions();
+  const { bulkIssue, filteredRecords, isLoading, records, search, selectedIds, selectedRecords, selectionMode, sort, status } = useRecordList(selectListView);
+  const [pendingUnpublish, setPendingUnpublish] = useState<{ ids: string[]; selected: number; impact: string | null } | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{ ids: string[]; live: number; impact: string | null } | null>(null);
+  const { data } = useCmsBackend();
+  // Deleting a record others point at (an author) is announced with the count: load who points where.
+  useEffect(() => {
+    if (isReferencedCollection(collection.id)) void loadReferenceUses(data, collection.id);
+  }, [collection.id, data]);
+  const publishable = hasPublishWorkflow(collection);
+  const deleteCount = pendingDelete?.ids.length ?? 0;
+
+  // Back from a record (or after deleting one): RecordTable focuses its row, or its neighbour's,
+  // so keyboard users keep their place.
+  const [focusRecordId, setFocusRecordId] = useState(() => session.peekReturnFocus() ?? undefined);
+  useEffect(() => {
+    if (!focusRecordId) return;
+    session.consumeReturnFocus();
+    if (isLoading || filteredRecords.length === 0) return;
+    // The table (a child, so its effect ran first) has focused the row; clearing the
+    // prop afterwards re-arms it for the next return.
+    const frame = requestAnimationFrame(() => setFocusRecordId(undefined));
+    return () => cancelAnimationFrame(frame);
+  }, [filteredRecords, focusRecordId, isLoading, session]);
+
+  // Mode switches replace the control that was used: put focus where the task continues.
+  const toolbarRef = useRef<HTMLElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const pendingFocus = useRef<"rows" | "select" | "update-items" | null>(null);
+  useEffect(() => {
+    const pending = pendingFocus.current;
+    if (!pending) return;
+    pendingFocus.current = null;
+    const frame = requestAnimationFrame(() => {
+      const toolbar = toolbarRef.current;
+      const target =
+        pending === "rows"
+          ? viewRef.current?.querySelector<HTMLElement>('[role="grid"] [role="row"][tabindex="0"]')
+          : pending === "select"
+            ? toolbar?.querySelector<HTMLElement>('[data-toolbar-action="select"]')
+            : (toolbar?.querySelector<HTMLElement>('button[aria-haspopup="menu"]') ?? toolbar?.querySelector<HTMLElement>('[data-toolbar-action="cancel-selection"]'));
+      target?.focus();
     });
-    return Promise.resolve();
-  }
-
-  function handleDeleteSelectedRequest() {
-    if (selectedRecords.length === 0) {
-      return;
-    }
-
-    setPendingDeleteIds(selectedRecords.map((record) => record.id));
-  }
-
-  const deleteCount = pendingDeleteIds?.length ?? 0;
+    return () => cancelAnimationFrame(frame);
+  }, [selectionMode, bulkIssue]);
 
   return (
-    <div className="flex h-screen flex-col bg-cms-bg text-ui text-cms-text">
-      <TopBar
-        activeTab={activeTab}
-        availableTabs={availableTabs}
-        onPublished={handlePublished}
-        onSignOut={handleSignOutRequest}
-        onTabChange={handleTabChange}
-        queuedCount={queuedCount}
-        user={user}
-      />
-      <div className="flex min-h-0 flex-1">
-        {activeTab === "cms" ? (
-          <CollectionSidebar
-            activeCollectionId={activeCollectionId}
-            groups={groups}
-            isLoading={isLoadingCollections}
-            onSelectCollection={handleSelectCollectionGuarded}
-          />
-        ) : null}
-
-        {activeTab !== "cms" && !settingsCollection ? (
-          <main className="grid flex-1 place-items-center p-8 text-center" role="status">
-            <p className="m-0 text-ui text-cms-subtle">Loading settings…</p>
-          </main>
-        ) : settingsCollection ? (
-          // Settings tabs take the whole workspace below the top bar; the
-          // collections sidebar belongs to the CMS tab only.
-          <main className="relative flex min-h-0 min-w-0 flex-1">
-            {activeTab === "page-settings" ? (
-              <PageSettingsView
-                collection={settingsCollection}
-                key={`${settingsCollection.id}-${settingsRevision}`}
-                onDirtyChange={setIsSettingsDirty}
-                onSaved={refreshCollections}
-              />
-            ) : (
-              <SiteSettingsView
-                collection={settingsCollection}
-                key={`${settingsCollection.id}-${settingsRevision}`}
-                onDirtyChange={setIsSettingsDirty}
-                onSaved={refreshCollections}
-                mediaCollection={mediaCollection}
-                redirectCollection={redirectRulesCollection}
-              />
-            )}
-          </main>
-        ) : activeCollection ? (
-          <main className="relative flex min-h-0 min-w-0 flex-1">
-            <section
-              className={cn(
-                "flex min-h-0 flex-col border-r border-cms-line-strong",
-                selectedRecordId ? "w-pane shrink-0" : "min-w-0 flex-1"
-              )}
-              aria-label={`${activeCollection.label} records`}
-            >
-              {selectedRecordId ? (
-                <RecordListPane
-                  collection={activeCollection}
-                  onCreate={handleCreateRecord}
-                  onSelectRecord={handleSelectRecordFromList}
-                  records={filteredRecords}
-                  selectedRecordId={selectedRecordId}
-                />
-              ) : (
+    <div className="flex min-h-0 flex-1 flex-col transition-opacity duration-150 ease-out starting:opacity-0" ref={viewRef}>
+      <RecordsToolbar.Root ref={toolbarRef} title={collection.label}>
+        {selectionMode ? (
+          <>
+            <RecordsToolbar.SelectionTitle count={selectedRecords.length} />
+            <RecordsToolbar.SearchChip onClear={() => list.setSearch("")} query={search} />
+            <RecordsToolbar.Actions>
+              {selectedRecords.length > 0 ? (
                 <>
-                  <RecordsToolbar
-                    canQueueSelected={canQueueSelected}
-                    canCreate={canCreate(activeCollection)}
-                    canUnpublishSelected={canUnpublishSelected}
-                    hasPublishWorkflow={showUpdateItems}
-                    newLabel={singularize(activeCollection.label)}
-                    onCreate={handleCreateRecord}
-                    onDeleteSelected={handleDeleteSelectedRequest}
-                    onExportSelected={() => handleExport(selectedRecords)}
-                    onImport={() => setIsImportOpen(true)}
-                    onSearchChange={setSearch}
-                    onToggleSelectionMode={toggleSelectionMode}
-                    onUpdateSelectedStatus={handleUpdateSelectedStatus}
-                    search={search}
-                    selectedCount={selectedRecords.length}
-                    selectionMode={selectionMode}
-                    title={activeCollection.label}
+                  <RecordsToolbar.ExportSelected onClick={() => list.exportRecords(selectedRecords)} />
+                  <RecordsToolbar.DeleteSelected
+                    onClick={() => {
+                      const uses = selectedRecords.flatMap((record) => recordReferenceUses(data, collection.id, record) ?? []);
+                      // A record using two of the selected items is one record that loses references.
+                      const distinct = uses.filter((use, index) => uses.findIndex((other) => other.collectionId === use.collectionId && other.id === use.id) === index);
+                      setPendingDelete({
+                        ids: selectedRecords.map((record) => record.id),
+                        live: selectedRecords.filter((record) => Boolean(record.liveValues)).length,
+                        impact: describeDeleteImpact(collection.id, distinct)
+                      });
+                    }}
                   />
-                  <RecordTable
-                    collection={activeCollection}
-                    hasSearch={search.trim().length > 0}
-                    isLoading={isLoadingRecords}
-                    onSelectRecord={setSelectedRecordId}
-                    onToggleSelectAll={toggleSelectAll}
-                    onToggleSelected={toggleRecordSelected}
-                    records={filteredRecords}
-                    selectedIds={selectedIds}
-                    selectionMode={selectionMode}
-                  />
-                  <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3 text-ui tabular-nums text-cms-subtle">
-                    {filteredRecords.length === records.length
-                      ? `${records.length} records`
-                      : `${filteredRecords.length} of ${records.length} records`}
-                  </footer>
+                  {publishable ? (
+                    <RecordsToolbar.UpdateItems
+                      options={[
+                        { disabled: !selectedRecords.some((record) => record.publishStatus !== "queued_to_publish"), label: "Queue to publish", onSelect: () => void list.updateStatus("queued_to_publish") },
+                        { label: "Move to draft", onSelect: () => void list.updateStatus("draft") },
+                        {
+                          disabled: !selectedRecords.some((record) => Boolean(record.liveValues)),
+                          label: "Unpublish",
+                          // Only live items change; the dialog says how many.
+                          onSelect: () => {
+                            const liveRecords = selectedRecords.filter((record) => Boolean(record.liveValues));
+                            const uses = liveRecords.flatMap((record) => recordReferenceUses(data, collection.id, record) ?? []);
+                            const distinct = uses.filter((use, index) => uses.findIndex((other) => other.collectionId === use.collectionId && other.id === use.id) === index);
+                            setPendingUnpublish({
+                              ids: liveRecords.map((record) => record.id),
+                              selected: selectedRecords.length,
+                              impact: describeDeleteImpact(collection.id, distinct)
+                            });
+                          }
+                        }
+                      ]}
+                    />
+                  ) : null}
+                  <RecordsToolbar.Separator />
                 </>
-              )}
-            </section>
-
-            {selectedRecordId ? (
-              draftRecord ? (
-                <RecordEditor
-                  collection={activeCollection}
-                  draftRecord={draftRecord}
-                  isDirty={isDirty}
-                  isSaving={isSaving}
-                  onAssetUpload={handleAssetUpload}
-                  onGalleryItemUpload={handleGalleryItemUpload}
-                  onGalleryUpload={handleGalleryUpload}
-                  onBack={handleGuardedBack}
-                  onChangeStatus={(status) => handleSaveRecord(status)}
-                  onDelete={() => handleDeleteRecords([draftRecord.id])}
-                  onDuplicate={handleDuplicateRecord}
-                  onSave={() => handleSaveRecord()}
-                  onUpdateValue={updateDraftValue}
-                  uploadingField={uploadingField}
-                />
-              ) : (
-                <div aria-busy="true" className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
-                  <PanelHeader>
-                    <Tooltip content="Back to table">
-                      <BareIconButton aria-label="Back to table" onClick={handleGuardedBack}>
-                        <ArrowLeft size={15} />
-                      </BareIconButton>
-                    </Tooltip>
-                  </PanelHeader>
-                  <div className="grid flex-1 place-items-center p-8 text-center">
-                    <p className="m-0 text-ui text-cms-subtle">Loading record…</p>
-                  </div>
-                </div>
-              )
-            ) : null}
-          </main>
+              ) : null}
+              <RecordsToolbar.CancelSelection
+                onClick={() => {
+                  pendingFocus.current = "select";
+                  list.toggleSelectionMode();
+                }}
+              />
+            </RecordsToolbar.Actions>
+          </>
         ) : (
-          <main className="grid flex-1 place-items-center p-8 text-center">
-            <p className="m-0 text-ui text-cms-subtle">
-              No collections are registered yet. Add one to the Collection Registry to start editing.
-            </p>
-          </main>
+          <>
+            <RecordsToolbar.Title />
+            <RecordsToolbar.Actions>
+              <RecordsToolbar.Search onChange={list.setSearch} value={search} />
+              <RecordsToolbar.StartSelection
+                onClick={() => {
+                  pendingFocus.current = "rows";
+                  list.toggleSelectionMode();
+                }}
+              />
+              <RecordsToolbar.ExportView onClick={() => list.exportRecords(filteredRecords)} />
+              {canCreate(collection) ? (
+                <>
+                  <RecordsToolbar.Import onClick={() => list.setImportOpen(true)} />
+                  <RecordsToolbar.Create label={singularize(collection.label)} onClick={() => guard(() => void session.create())} />
+                </>
+              ) : null}
+            </RecordsToolbar.Actions>
+          </>
         )}
-      </div>
-
-      {activeCollection ? (
-        <ImportDialog collection={activeCollection} onImport={handleImportRecords} onOpenChange={setIsImportOpen} open={isImportOpen} />
+      </RecordsToolbar.Root>
+      {bulkIssue ? (
+        <BulkIssueBanner
+          issue={bulkIssue}
+          onDismiss={() => {
+            pendingFocus.current = "update-items";
+            list.dismissBulkIssue();
+          }}
+          onOpen={(recordId) => {
+            const refused = bulkIssue?.records.find((record) => record.id === recordId);
+            guard(() => {
+              if (refused && bulkIssue) {
+                session.setPendingStatusIssue(recordId, {
+                  action: bulkIssue.status,
+                  message: refused.message,
+                  fields: refused.fields ?? []
+                });
+              }
+              session.select(recordId);
+            });
+          }}
+        />
       ) : null}
+      <RecordFilters count={filteredRecords.length} onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} total={records.length} />
+      <RecordTable
+        collection={collection}
+        focusRecordId={focusRecordId}
+        hasSearch={search.trim().length > 0 || status !== "all"}
+        isLoading={isLoading}
+        onResetView={list.resetView}
+        onSelectRecord={(recordId) => guard(() => session.select(recordId))}
+        onToggleSelectAll={list.toggleSelectAll}
+        onToggleSelected={list.toggleSelected}
+        records={filteredRecords}
+        selectedIds={selectedIds}
+        selectionMode={selectionMode}
+      />
+      <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3 text-ui tabular-nums text-cms-subtle">
+        {filteredRecords.length === records.length ? `${records.length} records` : `${filteredRecords.length} of ${records.length} records`}
+      </footer>
 
+      <ConfirmDialog
+        confirmLabel="Unpublish"
+        description={unpublishDescription(pendingUnpublish)}
+        onConfirm={() => {
+          if (pendingUnpublish?.ids.length) void list.updateStatus("not_published", pendingUnpublish.ids);
+        }}
+        onOpenChange={(open) => {
+          if (!open) setPendingUnpublish(null);
+        }}
+        open={pendingUnpublish !== null}
+        title={`Unpublish ${pendingUnpublish?.ids.length ?? 0} live item${pendingUnpublish?.ids.length === 1 ? "" : "s"}?`}
+      />
       <ConfirmDialog
         confirmLabel="Delete"
-        description="This cannot be undone."
+        description={deleteDescription(pendingDelete)}
         onConfirm={() => {
-          if (pendingDeleteIds) {
-            handleDeleteRecords(pendingDeleteIds);
+          if (pendingDelete) {
+            pendingFocus.current = "select";
+            list.toggleSelectionMode();
+            void list.deleteRecords(pendingDelete.ids);
           }
         }}
         onOpenChange={(open) => {
-          if (!open) {
-            setPendingDeleteIds(null);
-          }
+          if (!open) setPendingDelete(null);
         }}
-        open={pendingDeleteIds !== null}
-        title={`Delete ${deleteCount} record${deleteCount === 1 ? "" : "s"}?`}
+        open={pendingDelete !== null}
+        title={`Delete ${deleteCount} ${deleteCount === 1 ? singularize(collection.label).toLowerCase() : collection.label.toLowerCase()}?`}
       />
+    </div>
+  );
+}
 
-      <ConfirmDialog
-        confirmLabel="Discard"
-        description="You have unsaved changes. Discard them?"
-        onConfirm={() => pendingAction?.()}
-        onOpenChange={(open) => {
-          if (!open) {
-            setPendingAction(null);
-          }
-        }}
-        open={pendingAction !== null}
-        title="Discard unsaved changes?"
-      />
+const selectImportOpen = (view: RecordListView) => view.isImportOpen;
+
+function ImportRecords({ collection }: { collection: CmsCollectionSummary }) {
+  const { list } = useWorkspaceActions();
+  const open = useRecordList(selectImportOpen);
+  // Loaded on first open, then kept mounted so its close transition can run.
+  const [requested, setRequested] = useState(false);
+  if (open && !requested) setRequested(true);
+  if (!requested) return null;
+  return (
+    <Suspense fallback={null}>
+      <ImportDialog collection={collection} onImport={list.importRecords} onOpenChange={list.setImportOpen} open={open} />
+    </Suspense>
+  );
+}
+
+function unpublishDescription(pending: { ids: string[]; selected: number; impact: string | null } | null) {
+  if (!pending) return "";
+  const live = pending.ids.length;
+  const scope = live < pending.selected ? `Only the ${live} live item${live === 1 ? "" : "s"} of the ${pending.selected} selected change; the others are left as they are. ` : "";
+  const impact = pending.impact ? `${pending.impact} ` : "";
+  return `${scope}${impact}Unpublished items leave the site at the next rebuild and keep their current values as drafts.`;
+}
+
+function deleteDescription(pending: { ids: string[]; live: number; impact: string | null } | null) {
+  if (!pending) return "";
+  const { ids, live, impact } = pending;
+  const prefix = impact ? `${impact} ` : "";
+  if (live === 0) return `${prefix}This cannot be undone.`;
+  const who = ids.length === 1 ? "This item is" : live === ids.length ? `All ${ids.length} are` : `${live} of the ${ids.length} selected are`;
+  return `${prefix}${who} live on the site. Deleting removes ${ids.length === 1 ? "it" : "them"} from the site at the next rebuild. To keep ${ids.length === 1 ? "the item" : "items"} but take ${ids.length === 1 ? "it" : "them"} off the site, Unpublish instead. This cannot be undone.`;
+}
+
+const bulkVerbs: Record<BulkIssue["status"], { cant: string; others: (count: number) => string }> = {
+  queued_to_publish: { cant: "Can't queue", others: (count) => `Queue the ${count} other${count === 1 ? "" : "s"}` },
+  draft: { cant: "Can't move to draft", others: (count) => `Move the ${count} other${count === 1 ? "" : "s"} to draft` },
+  not_published: { cant: "Can't unpublish", others: (count) => `Unpublish the ${count} other${count === 1 ? "" : "s"}` }
+};
+
+/** A refused bulk status change: which items failed and why, and the option to go ahead with the rest. */
+function BulkIssueBanner({ issue, onDismiss, onOpen }: { issue: BulkIssue; onDismiss: () => void; onOpen: (recordId: string) => void }) {
+  const { list } = useWorkspaceActions();
+  const verbs = bulkVerbs[issue.status];
+  const total = issue.records.length + issue.otherIds.length;
+  return (
+    <div className="grid shrink-0 gap-2 border-b border-cms-danger-line bg-cms-danger-surface px-3 py-2.5 text-ui text-cms-text" role="alert">
+      {issue.records.length ? (
+        <>
+          <p className="m-0 font-medium">
+            {verbs.cant} {issue.records.length} of {total}. Nothing was changed.
+          </p>
+          <ul className="m-0 grid list-disc gap-1 pl-5">
+            {issue.records.map((record) => (
+              <li key={record.id}>
+                {/* Each name opens the item, where its refused fields can be completed. */}
+                <button
+                  className={cn("rounded-cms-sm text-left font-medium underline decoration-cms-muted underline-offset-2 hover:decoration-cms-text", focusRing)}
+                  onClick={() => onOpen(record.id)}
+                  type="button"
+                >
+                  “{record.title}”
+                </button>
+                {record.message ? ` — ${record.message}` : ""}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="m-0">{verbs.cant} the selected items. {issue.message} Nothing was changed.</p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        {issue.otherIds.length ? <Button onClick={() => void list.updateStatus(issue.status, issue.otherIds)}>{verbs.others(issue.otherIds.length)}</Button> : null}
+        <Button onClick={onDismiss}>Dismiss</Button>
+      </div>
     </div>
   );
 }

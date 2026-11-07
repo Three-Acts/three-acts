@@ -1,6 +1,6 @@
-import type { ReactElement } from "react";
+import type { ComponentPropsWithRef, ReactElement } from "react";
 import { ChevronDown } from "lucide-react";
-import { Menu } from "@base-ui-components/react/menu";
+import { Menu } from "@base-ui/react/menu";
 import { cn } from "@three-acts/utils";
 import { buttonVariants, popupClass, type ButtonVariant } from "./styles";
 import { Button } from "./button";
@@ -33,7 +33,7 @@ export function SplitButton({ disabled, label, onClick, options, primaryDisabled
       <Menu.Root>
         <Menu.Trigger
           aria-label="More publish options"
-          className={cn(buttonVariants({ variant: "primary" }), "rounded-l-none border-l border-cms-accent-press px-1")}
+          className={cn(buttonVariants({ variant: "primary" }), "w-8 pointer-coarse:w-10 rounded-l-none border-l border-cms-accent-press px-1 pointer-coarse:min-h-10")}
           disabled={disabled}
         >
           <ChevronDown size={14} />
@@ -59,21 +59,21 @@ export function SplitButton({ disabled, label, onClick, options, primaryDisabled
   );
 }
 
-type MenuButtonProps = {
+type MenuButtonProps = Omit<ComponentPropsWithRef<typeof Menu.Trigger>, "children" | "className"> & {
   align?: "end" | "start";
+  className?: string;
   /** Compose the trigger with a Base UI part, e.g. `<Toolbar.Button />` for a toolbar-hosted menu. */
   render?: ReactElement<Record<string, unknown>>;
-  disabled?: boolean;
   label: string;
   options: MenuButtonOption[];
   variant?: ButtonVariant;
 };
 
 /** A single trigger that opens a menu of actions — `SplitButton`'s non-split sibling. */
-export function MenuButton({ align = "end", disabled, label, options, render, variant = "normal" }: MenuButtonProps) {
+export function MenuButton({ align = "end", className, disabled, label, options, render, variant = "normal", ...triggerProps }: MenuButtonProps) {
   return (
     <Menu.Root>
-      <Menu.Trigger className={cn(buttonVariants({ variant }), "gap-1.5")} disabled={disabled} render={render}>
+      <Menu.Trigger {...triggerProps} className={cn(buttonVariants({ variant }), "gap-1.5 pointer-coarse:min-h-10", className)} disabled={disabled} render={render}>
         {label}
         <ChevronDown size={13} />
       </Menu.Trigger>

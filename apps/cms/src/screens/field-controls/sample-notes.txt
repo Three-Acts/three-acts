@@ -1,0 +1,4 @@
+Three Acts CMS — sample attachment
+
+This small document is a fixture for the File control.
+Replace it with a local .txt, .pdf, or .csv file to try the upload control.

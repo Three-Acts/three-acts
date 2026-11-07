@@ -2,9 +2,9 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import { CheckCircle2, Info, Loader2, X, XCircle } from "lucide-react";
-import { Toast } from "@base-ui-components/react/toast";
+import { Toast } from "@base-ui/react/toast";
 import { cn } from "@three-acts/utils";
-import { focusRing, popupClass } from "./styles";
+import { focusRing, popupSurfaceClass } from "./styles";
 
 export type ToastTone = "loading" | "success" | "error" | "info";
 
@@ -75,9 +75,11 @@ function ToastList() {
         key={toast.id}
         toast={toast}
         className={cn(
-          popupClass,
+          // The surface without the popups' scale motion: toasts slide and fade.
+          popupSurfaceClass,
           "pointer-events-auto flex items-start gap-2.5 px-3 py-2.5 text-ui",
-          "transition-all duration-200 data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0"
+          // Opacity and translate only (compositor properties); never `transition-all`.
+          "transition-[opacity,translate] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0"
         )}
       >
         <span className={cn("mt-px shrink-0", toneStyles[tone].accent)}>{toneStyles[tone].icon}</span>

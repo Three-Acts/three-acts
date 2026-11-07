@@ -1,127 +1,179 @@
+import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from "react";
 import { CheckSquare, Download, Plus, Trash2, Upload, X } from "lucide-react";
-import { Toolbar } from "@base-ui-components/react/toolbar";
-import type { PublishStatus } from "../../cms/types";
-import { Button, MenuButton, PanelHeader, SearchInput } from "../atoms";
+import { cn } from "@three-acts/utils";
+import { Button, focusRing, MenuButton, PanelHeader, SearchInput } from "../atoms";
 
-type RecordsToolbarProps = {
-  /** At least one selected record isn't already queued — enables "Queue to publish". */
-  canQueueSelected: boolean;
-  /** Editors may create or import records in this collection — false hides New/Import (e.g. records come from the site). */
-  canCreate: boolean;
-  /** At least one selected record is published — enables "Unpublish". */
-  canUnpublishSelected: boolean;
-  /** Only editorial collections offer the bulk "Update items" status menu. */
-  hasPublishWorkflow: boolean;
-  newLabel: string;
-  onCreate: () => void;
-  onDeleteSelected: () => void;
-  onExportSelected: () => void;
-  onImport: () => void;
-  onSearchChange: (value: string) => void;
-  onToggleSelectionMode: () => void;
-  onUpdateSelectedStatus: (status: Exclude<PublishStatus, "published">) => void;
-  search: string;
-  selectedCount: number;
-  selectionMode: boolean;
-  title: string;
-};
+/**
+ * The records toolbar as composable parts. The screen decides which parts to
+ * render (selection mode, whether records can be created, whether bulk status
+ * updates apply) instead of passing flags; each part takes only its own
+ * value and handler.
+ *
+ *   <RecordsToolbar.Root title="Articles">
+ *     <RecordsToolbar.Title />
+ *     <RecordsToolbar.Actions>
+ *       <RecordsToolbar.Search value={…} onChange={…} />
+ *       <RecordsToolbar.StartSelection onClick={…} />
+ *       <RecordsToolbar.ExportView onClick={…} />
+ *       <RecordsToolbar.Import onClick={…} />
+ *       <RecordsToolbar.Create label="Article" onClick={…} />
+ *     </RecordsToolbar.Actions>
+ *   </RecordsToolbar.Root>
+ *
+ * Every control is an ordinary Tab stop, Search first: a text field inside a
+ * roving toolbar fights the caret keys, and the primary "New …" action must
+ * be reachable with Tab.
+ */
+const TitleContext = createContext<string>("");
 
-// Base UI Toolbar: one tab stop for the whole strip, with arrow keys moving
-// between the search field and the record actions.
-export function RecordsToolbar({
-  canQueueSelected,
-  canCreate,
-  canUnpublishSelected,
-  hasPublishWorkflow,
-  newLabel,
-  onCreate,
-  onDeleteSelected,
-  onExportSelected,
-  onImport,
-  onSearchChange,
-  onToggleSelectionMode,
-  onUpdateSelectedStatus,
-  search,
-  selectedCount,
-  selectionMode,
-  title
-}: RecordsToolbarProps) {
+/** The header row. Ordinary DOM props, `render` and the ref reach the `<header>`. */
+export function Root({ children, className, title, ...props }: ComponentPropsWithRef<typeof PanelHeader> & { children: ReactNode; title: string }) {
   return (
-    <PanelHeader className="gap-1.5" render={<Toolbar.Root aria-label={`${title} actions`} />}>
-      {selectionMode ? (
-        <>
-          <span className="mr-1 shrink-0 truncate text-ui-lg font-semibold text-cms-text">
-            {selectedCount > 0 ? `${selectedCount} ${title} selected` : `Select ${title}`}
-          </span>
-          <Toolbar.Group className="ml-auto flex items-center gap-1.5">
-            {selectedCount > 0 ? (
-              <>
-                <Button onClick={onExportSelected} render={<Toolbar.Button />}>
-                  <Download size={13} />
-                  Export
-                </Button>
-                <Button onClick={onDeleteSelected} render={<Toolbar.Button />}>
-                  <Trash2 size={13} />
-                  Delete
-                </Button>
-                {hasPublishWorkflow ? (
-                  <MenuButton
-                    label="Update items"
-                    options={[
-                      {
-                        disabled: !canQueueSelected,
-                        label: "Queue to publish",
-                        onSelect: () => onUpdateSelectedStatus("queued_to_publish")
-                      },
-                      { label: "Save as draft", onSelect: () => onUpdateSelectedStatus("not_published") },
-                      {
-                        disabled: !canUnpublishSelected,
-                        label: "Unpublish",
-                        onSelect: () => onUpdateSelectedStatus("not_published")
-                      }
-                    ]}
-                    render={<Toolbar.Button />}
-                  />
-                ) : null}
-                <Toolbar.Separator className="mx-0.5 h-4 w-px shrink-0 bg-cms-line-strong" />
-              </>
-            ) : null}
-            <Button onClick={onToggleSelectionMode} render={<Toolbar.Button />}>
-              <X size={13} />
-              Cancel
-            </Button>
-          </Toolbar.Group>
-        </>
-      ) : (
-        <>
-          <h1 className="mr-1 shrink-0 truncate text-ui-lg font-semibold text-cms-text">{title}</h1>
-          <Toolbar.Group className="ml-auto flex items-center gap-1.5">
-            <SearchInput
-              className="w-55 max-w-full"
-              inputRender={<Toolbar.Input />}
-              onChange={onSearchChange}
-              placeholder={`Search ${title.toLowerCase()}…`}
-              value={search}
-            />
-            <Button onClick={onToggleSelectionMode} render={<Toolbar.Button />}>
-              <CheckSquare size={13} />
-              Select
-            </Button>
-            {canCreate ? (
-              <>
-                <Button onClick={onImport} render={<Toolbar.Button />}>
-                  <Upload size={13} />
-                  Import
-                </Button>
-                <Button onClick={onCreate} render={<Toolbar.Button />} variant="primary">
-                  <Plus size={13} />
-                  New {newLabel}
-                </Button>
-              </>
-            ) : null}
-          </Toolbar.Group>
-        </>
-      )}
-    </PanelHeader>
+    <TitleContext.Provider value={title}>
+      <PanelHeader className={cn("h-auto min-h-10 flex-wrap gap-2 py-1", className)} {...props}>
+        {children}
+      </PanelHeader>
+    </TitleContext.Provider>
+  );
+}
+
+/** The collection heading (normal mode). */
+export function Title({ className, children, ...props }: ComponentPropsWithRef<"h1">) {
+  const title = useContext(TitleContext);
+  return <h1 {...props} className={cn("mr-1 shrink-0 truncate text-title font-semibold text-cms-text", className)}>{children ?? title}</h1>;
+}
+
+/** Selection mode keeps the page heading and adds a live "N selected" count. */
+export function SelectionTitle({ count, className, ...props }: ComponentPropsWithRef<"div"> & { count: number }) {
+  const title = useContext(TitleContext);
+  return (
+    <div {...props} className={cn("mr-1 flex min-w-0 shrink-0 items-baseline gap-2", className)}>
+      <h1 className="m-0 truncate text-title font-semibold text-cms-text">{title}</h1>
+      <span className="text-ui text-cms-muted" role="status">
+        {count > 0 ? `${count} selected` : "Select items"}
+      </span>
+    </div>
+  );
+}
+
+/** The right-aligned group of controls; each one is its own Tab stop. */
+export function Actions({ className, ...props }: ComponentPropsWithRef<"div">) {
+  const title = useContext(TitleContext);
+  return <div aria-label={`${title} actions`} className={cn("ml-auto flex max-w-full flex-wrap items-center gap-1.5", className)} role="group" {...props} />;
+}
+
+type SearchProps = Omit<ComponentPropsWithRef<"input">, "onChange" | "value" | "type"> & { onChange: (value: string) => void; value: string };
+
+/**
+ * The collection search. `className` sizes the field; other DOM props and the
+ * ref reach the `<input>` itself (e.g. to focus it), composed through
+ * SearchInput's `inputRender`.
+ */
+export function Search({ className, onChange, value, ...inputProps }: SearchProps) {
+  const title = useContext(TitleContext);
+  return (
+    <SearchInput
+      className={cn("w-55 max-w-full", className)}
+      inputRender={<input {...inputProps} />}
+      onChange={onChange}
+      placeholder={inputProps.placeholder ?? `Search ${title.toLowerCase()}…`}
+      value={value}
+    />
+  );
+}
+
+type ActionProps = Omit<ComponentPropsWithRef<typeof Button>, "children">;
+
+/** `data-toolbar-action` names each part, so the screen can return focus to it after a mode switch. */
+export function StartSelection(props: ActionProps) {
+  return (
+    <Button data-toolbar-action="select" {...props}>
+      <CheckSquare size={13} />
+      Select
+    </Button>
+  );
+}
+
+export function CancelSelection(props: ActionProps) {
+  return (
+    <Button data-toolbar-action="cancel-selection" {...props}>
+      <X size={13} />
+      Cancel
+    </Button>
+  );
+}
+
+/**
+ * Selection mode hides the search box; an active query still filters what
+ * can be selected, so it stays visible as a chip that clears it.
+ */
+export function SearchChip({ onClear, query }: { onClear: () => void; query: string }) {
+  if (!query.trim()) return null;
+  return (
+    <span className="inline-flex h-7 max-w-55 min-w-0 items-center gap-1 rounded-cms border border-cms-line-strong bg-cms-surface pl-2 text-ui text-cms-muted" data-search-chip="">
+      <span className="min-w-0 truncate">
+        Search: <span className="text-cms-text">{query}</span>
+      </span>
+      <button aria-label={`Clear search “${query}”`} className={cn("grid size-7 shrink-0 place-items-center rounded-cms-sm text-cms-subtle hover:text-cms-text", focusRing)} onClick={onClear} type="button">
+        <X aria-hidden="true" size={12} />
+      </button>
+    </span>
+  );
+}
+
+/** Export the records currently in view (search and filters applied). */
+export function ExportView(props: ActionProps) {
+  return (
+    <Button {...props}>
+      <Download size={13} />
+      Export view
+    </Button>
+  );
+}
+
+export function ExportSelected(props: ActionProps) {
+  return (
+    <Button {...props}>
+      <Download size={13} />
+      Export
+    </Button>
+  );
+}
+
+export function DeleteSelected(props: ActionProps) {
+  return (
+    <Button variant="danger" {...props}>
+      <Trash2 size={13} />
+      Delete
+    </Button>
+  );
+}
+
+/** The bulk "Update items" status menu; each option carries its own enabled state. */
+export function UpdateItems(props: Omit<ComponentPropsWithRef<typeof MenuButton>, "label"> & { label?: string }) {
+  return <MenuButton label="Update items" {...props} />;
+}
+
+/** A divider before Cancel; hidden on narrow screens, where the row wraps and it would dangle. */
+export function Separator({ className, ...props }: ComponentPropsWithRef<"span">) {
+  return <span aria-hidden="true" {...props} className={cn("mx-0.5 hidden h-4 w-px shrink-0 bg-cms-line-strong sm:block", className)} />;
+}
+
+export function Import(props: ActionProps) {
+  return (
+    <Button {...props}>
+      <Upload size={13} />
+      Import
+    </Button>
+  );
+}
+
+/** The primary "New …" action; `label` is the singular noun ("Article"). */
+export function Create({ label, ...props }: ActionProps & { label: string }) {
+  return (
+    <Button data-toolbar-action="create" variant="primary" {...props}>
+      <Plus size={13} />
+      New {label}
+    </Button>
   );
 }

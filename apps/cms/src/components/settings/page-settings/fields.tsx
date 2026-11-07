@@ -1,4 +1,4 @@
-import { Field } from "@base-ui-components/react/field";
+import { Field } from "@base-ui/react/field";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { parseSchemaMarkup } from "../../../cms/types";

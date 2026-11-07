@@ -1,0 +1,161 @@
+import { defaultValueForField, hasPublishWorkflow, isReadOnlyField, validateFieldValue } from "@three-acts/cms-schema";
+import type { CmsCollection, CmsField, CmsRecord, CmsRecordValue } from "../cms/types";
+import type { CsvTable } from "./csv";
+
+/** Map to column indexes, so even a CSV header named “Ignore” remains usable. */
+export const IGNORE_COLUMN = "-1";
+export type ImportMapping = Record<string, string>;
+export type ImportIssue = { row: number; field: string; message: string };
+
+export function importableFields(collection: CmsCollection): CmsField[] {
+  return collection.fields.filter((field) => !isReadOnlyField(field));
+}
+
+/** "Published at", "published_at" and "publishedAt" all compare as "publishedat". */
+function normalizeHeader(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Other names a column commonly arrives under. A Webflow export calls every
+ * collection's title "Name", so the title field also answers to "Name" (and a
+ * field named "name" to "Title").
+ */
+function aliasesFor(field: CmsField, collection: CmsCollection): string[] {
+  const names = [field.key, field.label];
+  const key = normalizeHeader(field.key);
+  if (field.key === collection.titleField || key === "title" || key === "name") names.push("name", "title");
+  return names.map(normalizeHeader);
+}
+
+/**
+ * Matches CSV headers to importable fields, ignoring case, spaces and
+ * punctuation: first by key or label, then by alias (Name ↔ Title). Each
+ * column maps to at most one field.
+ */
+export function autoMapColumns(headers: string[], collection: CmsCollection): ImportMapping {
+  const fields = importableFields(collection);
+  const normalized = headers.map(normalizeHeader);
+  const used = new Set<number>();
+  const mapping: ImportMapping = Object.fromEntries(fields.map((field) => [field.key, IGNORE_COLUMN]));
+  const claim = (field: CmsField, candidates: string[]) => {
+    if (mapping[field.key] !== IGNORE_COLUMN) return;
+    const index = normalized.findIndex((header, column) => !used.has(column) && candidates.includes(header));
+    if (index >= 0) {
+      used.add(index);
+      mapping[field.key] = String(index);
+    }
+  };
+  for (const field of fields) claim(field, [normalizeHeader(field.key), normalizeHeader(field.label)]);
+  for (const field of fields) claim(field, aliasesFor(field, collection));
+  return mapping;
+}
+
+/** The collection's title field when it is importable but not mapped to a column. */
+export function unmappedTitleField(collection: CmsCollection, mapping: ImportMapping, columnCount: number): CmsField | null {
+  const field = importableFields(collection).find((candidate) => candidate.key === collection.titleField);
+  if (!field) return null;
+  const index = Number(mapping[field.key] ?? IGNORE_COLUMN);
+  return Number.isInteger(index) && index >= 0 && index < columnCount ? null : field;
+}
+
+/**
+ * Reference fields' targets, keyed by field key: each target record's stored
+ * value (usually its slug) mapped to its title. Only targets that loaded are
+ * present, so a value is never called missing while its target is unknown.
+ */
+export type ImportReferenceIndexes = ReadonlyMap<string, ReadonlyMap<string, string>>;
+
+function csvValue(field: CmsField, value: string): CmsRecordValue {
+  if (field.type !== "boolean") return value;
+  const normalized = value.trim().toLowerCase();
+  if (["true", "yes", "1"].includes(normalized)) return true;
+  if (["false", "no", "0", ""].includes(normalized)) return false;
+  // Preserve an invalid value so shared validation reports it instead of
+  // silently treating misspelled “true” as false.
+  return value;
+}
+
+/**
+ * `existing` lists the collection's current records when known, so a unique
+ * value (usually the slug) already in use is flagged on its row before import
+ * instead of failing the whole request on the server. `references` does the
+ * same for reference fields: a value that matches no record in the target
+ * collection is flagged, with the right value suggested when the CSV used the
+ * target's title instead.
+ */
+export function previewImport(table: CsvTable, collection: CmsCollection, mapping: ImportMapping, existing: CmsRecord[] = [], references?: ImportReferenceIndexes): {
+  rows: Array<Record<string, CmsRecordValue>>;
+  issues: ImportIssue[];
+  mappedFields: CmsField[];
+  incompleteCount: number;
+} {
+  const fields = importableFields(collection);
+  const publishable = hasPublishWorkflow(collection);
+  const mappedFields = fields.filter((field) => {
+    const index = Number(mapping[field.key] ?? IGNORE_COLUMN);
+    return Number.isInteger(index) && index >= 0 && index < table.headers.length;
+  });
+  const issues: ImportIssue[] = [];
+  let incompleteCount = 0;
+  const uniqueValues = new Map<string, Map<string, number>>();
+  const rows = table.rows.map((source, index) => {
+    const rowNumber = table.rowNumbers[index] ?? index + 2;
+    const row: Record<string, CmsRecordValue> = Object.fromEntries(fields.flatMap((field) => {
+      const value = collection.createDefaults?.[field.key];
+      return value === undefined ? [] : [[field.key, value]];
+    }));
+    for (const field of mappedFields) {
+      const header = table.headers[Number(mapping[field.key])];
+      const raw = csvValue(field, source[header] ?? "");
+      try {
+        row[field.key] = validateFieldValue(field, raw, false);
+      } catch (error) {
+        row[field.key] = raw;
+        issues.push({ row: rowNumber, field: field.label, message: error instanceof Error ? error.message : "Invalid value." });
+      }
+      const targets = references?.get(field.key);
+      const referenced = String(row[field.key] ?? "").trim();
+      if (targets && referenced && !targets.has(referenced)) {
+        const noun = field.label.toLowerCase();
+        const byTitle = [...targets].find(([, title]) => title.trim().toLowerCase() === referenced.toLowerCase())?.[0];
+        issues.push({
+          row: rowNumber,
+          field: field.label,
+          message: byTitle
+            ? `${field.label} “${referenced}” matches no ${noun} by its stored value. Use “${byTitle}”.`
+            : `${field.label} “${referenced}” matches no ${noun}.`
+        });
+      }
+      if (field.unique === true || (field.type === "slug" && field.unique !== false)) {
+        const value = String(row[field.key] ?? "").trim();
+        if (!value) continue;
+        const seen = uniqueValues.get(field.key) ?? new Map<string, number>();
+        const priorRow = seen.get(value);
+        if (existing.some((record) => String(record.values[field.key] ?? "").trim() === value)) {
+          issues.push({ row: rowNumber, field: field.label, message: `${field.label} “${value}” is already used by an existing record. Each value must be unique.` });
+        } else if (priorRow !== undefined) {
+          issues.push({ row: rowNumber, field: field.label, message: `${field.label} duplicates row ${priorRow}. Each value must be unique.` });
+        } else {
+          seen.set(value, rowNumber);
+        }
+        uniqueValues.set(field.key, seen);
+      }
+    }
+    const missingRequired = fields.filter((field) => {
+      if (!field.required) return false;
+      try {
+        validateFieldValue(field, row[field.key] ?? defaultValueForField(field), true);
+        return false;
+      } catch (error) {
+        if (!publishable && !issues.some((issue) => issue.row === rowNumber && issue.field === field.label)) {
+          issues.push({ row: rowNumber, field: field.label, message: error instanceof Error ? error.message : "A required value is missing." });
+        }
+        return true;
+      }
+    });
+    if (publishable && missingRequired.length > 0) incompleteCount += 1;
+    return row;
+  });
+  return { rows, issues, mappedFields, incompleteCount };
+}

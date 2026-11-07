@@ -1,4 +1,4 @@
-import { AlertDialog } from "@base-ui-components/react/alert-dialog";
+import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { cn } from "@three-acts/utils";
 import { Button } from "./button";
 import { popupClass } from "./styles";
@@ -24,7 +24,7 @@ export function ConfirmDialog({ confirmLabel = "Delete", description, onConfirm,
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
-        <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-cms-scrim/70" />
+        <AlertDialog.Backdrop className="cms-backdrop-motion fixed inset-0 z-50 bg-cms-scrim/70" />
         <AlertDialog.Popup
           className={cn(
             popupClass,

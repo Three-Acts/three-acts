@@ -1,9 +1,9 @@
-import type { ButtonHTMLAttributes, ReactElement } from "react";
-import { Button as BaseButton } from "@base-ui-components/react/button";
+import type { ComponentPropsWithRef, ReactElement } from "react";
+import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "@three-acts/utils";
 import { buttonVariants, type ButtonSize, type ButtonVariant } from "./styles";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonProps = ComponentPropsWithRef<"button"> & {
   /** Compose the button with a Base UI part, e.g. `<Toolbar.Button />`. */
   render?: ReactElement<Record<string, unknown>>;
   size?: ButtonSize;

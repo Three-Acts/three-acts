@@ -3,7 +3,7 @@ import type { AuthClient } from "@three-acts/auth";
 import { apiFetch } from "../lib/api-client";
 import { mockAuthClient } from "../auth/mock-auth-client";
 import { sessionStore } from "../auth/session-store";
-import { mockCmsBackend } from "./mock-adapter";
+import { lazyMockCmsBackend } from "./lazy-mock-backend";
 import { createRestCmsBackend } from "./rest-backend";
 import type { CmsBackend } from "./types";
 
@@ -38,5 +38,5 @@ export function resolveCmsBackend(): ResolvedCmsBackend {
     console.warn(`Unknown VITE_CMS_BACKEND "${value}" — falling back to the mock backend.`);
   }
 
-  return { backend: mockCmsBackend, authClient: mockAuthClient };
+  return { backend: lazyMockCmsBackend, authClient: mockAuthClient };
 }

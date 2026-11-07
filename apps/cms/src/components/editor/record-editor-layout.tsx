@@ -1,0 +1,89 @@
+import { useEffect, useLayoutEffect, useRef, type ComponentPropsWithRef } from "react";
+import { useRender } from "@base-ui/react/use-render";
+import { cn } from "@three-acts/utils";
+import { ScrollArea } from "../atoms";
+
+/**
+ * The editor's frame is independent of its record state. Screens compose only
+ * the regions they need; normal DOM props and refs remain available on the
+ * semantic parts instead of becoming another configuration API.
+ */
+export function Root({ className, ...props }: ComponentPropsWithRef<"section">) {
+  return <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg", className)} {...props} />;
+}
+
+/**
+ * The record header. Publishes its height to the frame as
+ * `--cms-editor-header-h`, so parts that stick beneath it when the whole page
+ * scrolls (the formatting toolbar on compact layouts) sit just under it.
+ */
+export function Header({ className, ref, ...props }: ComponentPropsWithRef<"header">) {
+  const local = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const header = local.current;
+    const frame = header?.parentElement;
+    if (!header || !frame) return;
+    const publish = () => frame.style.setProperty("--cms-editor-header-h", `${header.offsetHeight}px`);
+    publish();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(publish);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      frame.style.removeProperty("--cms-editor-header-h");
+    };
+  }, []);
+  return useRender({
+    defaultTagName: "header",
+    ref: ref ? [ref, local] : local,
+    props: { ...props, className: cn("flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-cms-line px-3 py-2", className) }
+  });
+}
+
+/**
+ * The scrolling body. Its viewport is a Tab stop with a visible focus ring
+ * whenever it overflows, so long content (the Preview) scrolls by keyboard —
+ * PageDown, Space, End, arrows.
+ *
+ * In the workspace editor (`#record-editor`) below 1024px the whole page
+ * scrolls instead (`cms-workspace.tsx`, NARROW_QUERY) and this viewport grows
+ * with its content; it must then not be a scroll container at all (Base UI
+ * sets `overflow: scroll` inline), or sticky parts inside it — the formatting
+ * toolbar — would bind to a box that never scrolls.
+ */
+type BodyProps = ComponentPropsWithRef<typeof ScrollArea> & { contentClassName?: string };
+
+export function Body({ children, className, contentClassName, viewportClassName, ...props }: BodyProps) {
+  const content = useRef<HTMLDivElement>(null);
+  // Base UI decides whether the viewport overflows (and so whether it is a Tab
+  // stop) when the viewport itself resizes or scrolls — not when its content
+  // grows, e.g. a lazy-loaded preview after a tab switch. Re-measure then.
+  useEffect(() => {
+    const element = content.current;
+    const viewport = element?.parentElement;
+    if (!element || !viewport || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      const overflows = viewport.scrollHeight > viewport.clientHeight || viewport.scrollWidth > viewport.clientWidth;
+      if (overflows !== (viewport.tabIndex === 0)) viewport.dispatchEvent(new Event("scroll"));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <ScrollArea
+      {...props}
+      className={cn("min-h-0 flex-1", className)}
+      viewportClassName={cn("[overflow-anchor:none] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-cms-accent max-lg:[#record-editor_&]:overflow-visible!", viewportClassName)}
+    >
+      {/* `relative` keeps absolutely positioned sr-only parts of fields (hidden
+          inputs, labels) inside the scroll viewport; otherwise they extend the
+          workspace's scrollable area and focusing a field scrolls the page. */}
+      <div className={cn("relative w-full", contentClassName)} ref={content}>{children}</div>
+    </ScrollArea>
+  );
+}
+
+export function Footer({ className, ...props }: ComponentPropsWithRef<"footer">) {
+  return <footer className={cn("flex shrink-0 flex-wrap items-center gap-2 border-t border-cms-line px-3 py-2", className)} {...props} />;
+}
+

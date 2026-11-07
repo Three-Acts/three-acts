@@ -74,3 +74,19 @@ export function fileNameFromMedia(value: { src: string; fileName?: string }): st
     return segment || value.src;
   }
 }
+
+/**
+ * Names what a media card's Replace and Delete act on, so a record with a
+ * cover image doesn't expose two buttons both called "Delete": the field
+ * label plus the file noun when the label doesn't already say it.
+ * "Cover image" + "image" → "cover image"; "Spec sheet" + "file" → "spec sheet file".
+ * A leading acronym ("SEO image") keeps its case.
+ */
+export function assetObjectName(fieldLabel: string | undefined, noun: string): string {
+  const label = fieldLabel?.trim();
+  if (!label) {
+    return noun;
+  }
+  const phrase = /^[A-Z][a-z]/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label;
+  return phrase.toLowerCase().split(/\s+/).includes(noun) ? phrase : `${phrase} ${noun}`;
+}

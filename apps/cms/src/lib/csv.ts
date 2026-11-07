@@ -7,14 +7,19 @@ export type CsvTable = {
   headers: string[];
   rows: Array<Record<string, string>>;
   warnings: string[];
+  /** CSV record numbers, including the header and any skipped blank records. */
+  rowNumbers: number[];
+  errors: string[];
 };
 
-function parseRows(text: string): string[][] {
+function parseRows(text: string): { rows: string[][]; errors: string[] } {
   const source = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
   let inQuotes = false;
+  let afterQuote = false;
+  const errors: string[] = [];
 
   for (let i = 0; i < source.length; i++) {
     const char = source[i];
@@ -26,23 +31,37 @@ function parseRows(text: string): string[][] {
           i++;
         } else {
           inQuotes = false;
+          afterQuote = true;
         }
       } else {
         field += char;
       }
     } else if (char === '"') {
+      if (field.length > 0 || afterQuote) {
+        errors.push(`Row ${rows.length + 1} contains an unexpected quote. Quote the entire cell and escape inner quotes as two double quotes.`);
+      }
       inQuotes = true;
     } else if (char === ",") {
       row.push(field);
       field = "";
+      afterQuote = false;
     } else if (char === "\n") {
       row.push(field);
       rows.push(row);
       row = [];
       field = "";
+      afterQuote = false;
     } else {
+      if (afterQuote) {
+        errors.push(`Row ${rows.length + 1} contains text after a closing quote. Separate cells with a comma.`);
+        afterQuote = false;
+      }
       field += char;
     }
+  }
+
+  if (inQuotes) {
+    errors.push(`Row ${rows.length + 1} has an unclosed quoted cell.`);
   }
 
   row.push(field);
@@ -53,39 +72,45 @@ function parseRows(text: string): string[][] {
     rows.pop();
   }
 
-  return rows;
+  return { rows, errors: [...new Set(errors)] };
 }
 
 /** De-dupes and names headers so no two columns collide when built into a row object. */
 function normalizeHeaders(rawHeaders: string[]): string[] {
-  const seen = new Map<string, number>();
+  const seen = new Set<string>();
 
   return rawHeaders.map((rawHeader, index) => {
     const trimmed = rawHeader.trim();
     const base = trimmed || `Column ${index + 1}`;
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
-
-    return count === 0 ? base : `${base} (${count + 1})`;
+    let name = base;
+    let suffix = 2;
+    while (seen.has(name)) {
+      name = `${base} (${suffix++})`;
+    }
+    seen.add(name);
+    return name;
   });
 }
 
 export function parseCsv(text: string): CsvTable {
   const withoutBom = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
-  const records = parseRows(withoutBom);
+  const { rows: records, errors } = parseRows(withoutBom);
 
   if (records.length === 0) {
-    return { headers: [], rows: [], warnings: [] };
+    return { headers: [], rows: [], warnings: [], rowNumbers: [], errors };
   }
 
   const headers = normalizeHeaders(records[0]);
   const warnings: string[] = [];
+  const rowNumbers: number[] = [];
   const rows = records
     .slice(1)
-    .filter((cells) => cells.some((cell) => cell.trim() !== ""))
-    .map((cells, index) => {
+    .map((cells, index) => ({ cells, number: index + 2 }))
+    .filter(({ cells }) => cells.some((cell) => cell.trim() !== ""))
+    .map(({ cells, number }) => {
+      rowNumbers.push(number);
       if (cells.length > headers.length) {
-        warnings.push(`Row ${index + 2} has ${cells.length} cells but there are only ${headers.length} columns; extra cells were ignored.`);
+        warnings.push(`Row ${number} has ${cells.length} cells but there are only ${headers.length} columns; extra cells were ignored.`);
       }
 
       const row: Record<string, string> = {};
@@ -95,7 +120,7 @@ export function parseCsv(text: string): CsvTable {
       return row;
     });
 
-  return { headers, rows, warnings };
+  return { headers, rows, warnings, rowNumbers, errors };
 }
 
 const RISKY_PREFIX = /^[=+\-@\t\r]/;

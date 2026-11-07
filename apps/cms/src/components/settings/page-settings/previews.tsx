@@ -10,7 +10,7 @@ import { breadcrumbUrl, clip, DESCRIPTION_LIMIT, hostOf, TITLE_LIMIT } from "./s
 
 function PreviewFrame({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <figure className="m-0 grid max-w-2xl gap-2">
+    <figure className="m-0 grid w-full gap-2">
       <figcaption className={eyebrowClass}>{label}</figcaption>
       {children}
     </figure>

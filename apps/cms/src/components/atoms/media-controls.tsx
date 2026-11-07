@@ -2,9 +2,9 @@ import { useState } from "react";
 import { FileText, Film } from "lucide-react";
 import { parseFileValue, parseVideoValue } from "../../cms/types";
 import type { FileField, VideoField } from "../../cms/types";
-import { AssetTile } from "./asset-tile";
+import { AssetTile, rejectedNoteId } from "./asset-tile";
 import { FileDropZone } from "./file-drop-zone";
-import { fileNameFromMedia, formatFileSize } from "./file-utils";
+import { assetObjectName, fileNameFromMedia, formatFileSize } from "./file-utils";
 
 function metaLabel(size: number | undefined, contentType: string | undefined): string | null {
   const parts = [size !== undefined ? formatFileSize(size) : null, contentType ?? null].filter(Boolean);
@@ -37,6 +37,7 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
         <FileDropZone
           accept={field.accept}
           icon={<Film aria-hidden="true" className="text-cms-muted" size={20} />}
+          describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           inputId={inputId}
           isUploading={isUploading}
           onFiles={(files) => {
@@ -50,7 +51,7 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
           subtitle="or click to browse for a file"
           title="Drag your video here"
         />
-        <AssetTile.RejectedNote visible={hasRejectedFile} />
+        <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />
       </div>
     );
   }
@@ -82,8 +83,10 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
               {canReplace ? (
                 <AssetTile.Replace
                   accept={field.accept}
+                  describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
                   inputId={inputId}
                   isUploading={isUploading}
+                  object={assetObjectName(field.label, "video")}
                   onFile={(file) => {
                     setHasRejectedFile(false);
                     onFile(file);
@@ -91,12 +94,12 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
                   onRejected={() => setHasRejectedFile(true)}
                 />
               ) : null}
-              <AssetTile.Delete onClick={canDelete ? onClear : undefined} />
+              <AssetTile.Delete object={assetObjectName(field.label, "video")} onClick={canDelete ? onClear : undefined} />
             </AssetTile.Actions>
           ) : null}
         </AssetTile.Details>
       </AssetTile.Root>
-      <AssetTile.RejectedNote visible={hasRejectedFile} />
+      <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />
     </div>
   );
 }
@@ -127,6 +130,7 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
         <FileDropZone
           accept={field.accept}
           icon={<FileText aria-hidden="true" className="text-cms-muted" size={20} />}
+          describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           inputId={inputId}
           isUploading={isUploading}
           onFiles={(files) => {
@@ -140,7 +144,7 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
           subtitle="or click to browse for a file"
           title="Drag your file here"
         />
-        <AssetTile.RejectedNote visible={hasRejectedFile} />
+        <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />
       </div>
     );
   }
@@ -172,8 +176,10 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
               {canReplace ? (
                 <AssetTile.Replace
                   accept={field.accept}
+                  describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
                   inputId={inputId}
                   isUploading={isUploading}
+                  object={assetObjectName(field.label, "file")}
                   onFile={(next) => {
                     setHasRejectedFile(false);
                     onFile(next);
@@ -181,12 +187,12 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
                   onRejected={() => setHasRejectedFile(true)}
                 />
               ) : null}
-              <AssetTile.Delete onClick={canDelete ? onClear : undefined} />
+              <AssetTile.Delete object={assetObjectName(field.label, "file")} onClick={canDelete ? onClear : undefined} />
             </AssetTile.Actions>
           ) : null}
         </AssetTile.Details>
       </AssetTile.Root>
-      <AssetTile.RejectedNote visible={hasRejectedFile} />
+      <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />
     </div>
   );
 }

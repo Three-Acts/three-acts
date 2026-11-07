@@ -1,0 +1,38 @@
+import type { CmsBackend, CmsDataAdapter, CmsStorageAdapter } from "./types";
+
+// The mock adapter carries the whole seed dataset; loading it on first use
+// keeps it out of the main bundle whenever the REST backend is selected.
+let loaded: Promise<CmsBackend> | null = null;
+
+function loadMockBackend(): Promise<CmsBackend> {
+  loaded ??= import("./mock-adapter").then((module) => module.mockCmsBackend);
+  return loaded;
+}
+
+// One entry per adapter method; the `Record<keyof …>` type makes a method
+// added to the contract a compile error here until it is forwarded.
+function forward<TAdapter extends object>(pick: (backend: CmsBackend) => TAdapter, methods: Record<keyof TAdapter, true>): TAdapter {
+  return Object.fromEntries(
+    Object.keys(methods).map((method) => [method, async (...args: unknown[]) => {
+      const adapter = pick(await loadMockBackend());
+      return (adapter[method as keyof TAdapter] as (...methodArgs: unknown[]) => unknown)(...args);
+    }])
+  ) as TAdapter;
+}
+
+/** The in-memory mock backend, loaded on its first call. Same contract as `mockCmsBackend`. */
+export const lazyMockCmsBackend: CmsBackend = {
+  name: "mock",
+  data: forward<CmsDataAdapter>((backend) => backend.data, {
+    listCollections: true,
+    listRecords: true,
+    getRecord: true,
+    createRecord: true,
+    saveRecord: true,
+    deleteRecord: true,
+    importRecords: true,
+    publishQueued: true,
+    setPublishStatus: true
+  }),
+  storage: forward<CmsStorageAdapter>((backend) => backend.storage, { uploadAsset: true })
+};

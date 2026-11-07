@@ -14,3 +14,6 @@ coverage
 # state only, never committed content.
 apps/api/data/*
 !apps/api/data/.gitkeep
+
+# Ephemeral browser automation sessions (curated evidence is in output/playwright).
+.playwright-cli/

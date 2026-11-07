@@ -35,42 +35,28 @@ export function recordSource(collection: CmsCollection) {
 }
 
 /**
- * Per-collection copy explaining where a site-sourced collection's records
- * come from, keyed by collection id. Any site-sourced collection not listed
- * here falls back to a generic sentence built from its label.
- */
-const SITE_SOURCE_COPY: Record<string, string> = {
-  orders: "Orders are created when a shopper checks out on the site.",
-  customers: "Customers appear when they sign up or check out on the site.",
-  "form-submissions": "Submissions arrive from the site's forms."
-};
-
-/**
  * Explains where a collection's records come from, for the empty state and
- * toolbar copy of a collection editors can't create records in. `null` for
- * an editor-created collection — there's nothing to explain.
+ * toolbar copy of a collection editors can't create records in — the
+ * registry's `sourceDescription`, or a generic sentence from the label.
+ * `null` for an editor-created collection: there's nothing to explain.
  */
 export function sourceDescription(collection: CmsCollection): string | null {
   if (recordSourceFor(collection) !== "site") {
     return null;
   }
 
-  return SITE_SOURCE_COPY[collection.id] ?? `${collection.label} are created by the site, not in the CMS.`;
+  return collection.sourceDescription ?? `${collection.label} are created by the site, not in the CMS.`;
 }
 
 /**
- * Initial values seeded when an editor creates a record, keyed by collection
- * id — e.g. a product review added in the CMS defaults to "manual" so it
- * reads apart from ones the site's checkout/review flow submits. Only keys
- * that are actually fields on the collection are applied, so a registry
+ * Initial values seeded when an editor creates a record, from the registry's
+ * `createDefaults` — e.g. a product review added in the CMS defaults to
+ * "manual" so it reads apart from ones the site's review flow submits. Only
+ * keys that are actually fields on the collection are applied, so a registry
  * change can't silently seed an unknown key.
  */
-const CREATE_DEFAULTS: Record<string, Record<string, CmsRecordValue>> = {
-  "product-reviews": { source: "manual" }
-};
-
 export function createDefaultsFor(collection: CmsCollection): Record<string, CmsRecordValue> {
-  const defaults = CREATE_DEFAULTS[collection.id];
+  const defaults = collection.createDefaults;
 
   if (!defaults) {
     return {};

@@ -1,17 +1,52 @@
-import { useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { DragEvent, KeyboardEvent } from "react";
 import { Image as ImageIcon } from "lucide-react";
 import { parseImageGallery, parseImageValue } from "../../cms/types";
 import type { ImageGalleryField, ImageField, ImageValue } from "../../cms/types";
+import { AssetTile, rejectedNoteId } from "./asset-tile";
 import { FileDropZone } from "./file-drop-zone";
+import { assetObjectName } from "./file-utils";
 import { ImageCard } from "./image-card";
 
-function RejectedNote({ visible }: { visible: boolean }) {
-  if (!visible) {
-    return null;
+type RestoreTarget = "alt" | "browse";
+
+/** Restore focus only when the action had focus and it has not since moved elsewhere. */
+function useMediaActionFocus(value: string, isUploading: boolean) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const browseRef = useRef<HTMLButtonElement>(null);
+  const previousValue = useRef(value);
+  const pending = useRef<{ target: RestoreTarget; initiator: Element; value: string } | null>(null);
+  const setRootRef = useCallback((node: HTMLDivElement | null) => { rootRef.current = node; }, []);
+  const setBrowseRef = useCallback((node: HTMLButtonElement | null) => { browseRef.current = node; }, []);
+
+  function remember(target: RestoreTarget) {
+    const active = document.activeElement;
+    if (active instanceof Element && rootRef.current?.contains(active)) {
+      pending.current = { target, initiator: active, value };
+    }
   }
-  return <p className="m-0 text-ui text-cms-danger">That file type isn&apos;t accepted here.</p>;
+
+  useLayoutEffect(() => {
+    if (previousValue.current === value) return;
+    previousValue.current = value;
+    const action = pending.current;
+    pending.current = null;
+    if (!action) return;
+    const active = document.activeElement;
+    if (active !== action.initiator && active !== document.body && active !== document.documentElement) return;
+    if (action.target === "browse") browseRef.current?.focus();
+    else rootRef.current?.querySelector<HTMLInputElement>("[data-asset-alt-text]")?.focus();
+  }, [value]);
+
+  // A rejected or failed upload leaves the value alone; discard its pending
+  // restoration when the request settles so a later unrelated update can't steal focus.
+  useEffect(() => {
+    if (!isUploading && pending.current?.value === value) pending.current = null;
+  }, [isUploading, value]);
+
+  return [setRootRef, setBrowseRef, remember] as const;
 }
+
 
 type ImageControlProps = {
   field: ImageField;
@@ -28,6 +63,7 @@ type ImageControlProps = {
 /** Single image: an empty dropzone, or the populated full-width image card. */
 export function ImageControl({ field, value, inputId, isUploading, onFile, onClear, onAltChange, readOnly }: ImageControlProps) {
   const [hasRejectedFile, setHasRejectedFile] = useState(false);
+  const [setRootRef, setBrowseRef, rememberFocus] = useMediaActionFocus(value, isUploading);
   const image = parseImageValue(value);
 
   if (!image) {
@@ -36,16 +72,19 @@ export function ImageControl({ field, value, inputId, isUploading, onFile, onCle
     }
 
     return (
-      <div className="grid gap-1.5">
+      <div className="grid gap-1.5" ref={setRootRef}>
         <FileDropZone
           accept={field.accept}
+          describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           icon={<ImageIcon aria-hidden="true" className="text-cms-muted" size={20} />}
           inputId={inputId}
+          browseButtonRef={setBrowseRef}
           isUploading={isUploading}
           onFiles={(files) => {
             const file = files[0];
             if (file) {
               setHasRejectedFile(false);
+              rememberFocus("alt");
               onFile(file);
             }
           }}
@@ -53,29 +92,35 @@ export function ImageControl({ field, value, inputId, isUploading, onFile, onCle
           subtitle="or click to browse for a file"
           title="Drag your image here"
         />
-        <RejectedNote visible={hasRejectedFile} />
+        <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />
       </div>
     );
   }
 
   return (
-    <div className="grid gap-1.5">
+    <div className="grid gap-1.5" ref={setRootRef}>
       <ImageCard
         accept={field.accept}
         image={image}
         showAltText={field.altText !== false}
         isUploading={isUploading}
+        object={assetObjectName(field.label, "image")}
         onAltChange={onAltChange}
-        onDelete={onClear}
+        onDelete={() => {
+          rememberFocus("browse");
+          onClear();
+        }}
         onRejected={() => setHasRejectedFile(true)}
         onReplace={(file) => {
           setHasRejectedFile(false);
+          rememberFocus("alt");
           onFile(file);
         }}
         readOnly={readOnly}
+        rejectedNoteId={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
         replaceInputId={inputId}
       />
-      <RejectedNote visible={hasRejectedFile} />
+      <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />
     </div>
   );
 }
@@ -116,6 +161,7 @@ export function ImageGalleryControl({
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dropIndex, setDropIndex] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [setRootRef, setBrowseRef, rememberFocus] = useMediaActionFocus(value, isUploading);
 
   const items: ImageValue[] = parseImageGallery(value);
   const atMax = field.maxItems !== undefined && items.length >= field.maxItems;
@@ -177,7 +223,7 @@ export function ImageGalleryControl({
   }
 
   return (
-    <div className="grid gap-2">
+    <div className="grid gap-2" ref={setRootRef}>
       <div aria-live="polite" className="sr-only">
         {announcement}
       </div>
@@ -186,20 +232,23 @@ export function ImageGalleryControl({
         <div className="grid gap-1.5">
           <FileDropZone
             accept={field.accept}
+            describedBy={hasRejectedFile ? rejectedNoteId(inputIdBase) : undefined}
             icon={<ImageIcon aria-hidden="true" className="text-cms-muted" size={20} />}
             inputId={`${inputIdBase}-add`}
+            browseButtonRef={setBrowseRef}
             disabled={atMax}
             isUploading={isUploading}
             multiple
             onFiles={(files) => {
               setHasRejectedFile(false);
+              rememberFocus("alt");
               onAddFiles(files);
             }}
             onRejected={() => setHasRejectedFile(true)}
             subtitle="or click to browse for files"
             title={atMax ? `Maximum of ${field.maxItems} images reached` : items.length === 0 ? "Drag your images here" : "Drag more images here"}
           />
-          <RejectedNote visible={hasRejectedFile} />
+          <AssetTile.RejectedNote id={rejectedNoteId(inputIdBase)} visible={hasRejectedFile} />
         </div>
       )}
       {atMax && !readOnly ? (
@@ -223,16 +272,24 @@ export function ImageGalleryControl({
                   isDragging={dragIndex === index}
                   isDropTarget={dropIndex === index && dragIndex !== index}
                   isUploading={isUploading}
+                  object={`image ${index + 1} of ${items.length}`}
                   onAltChange={(alt) => onAltChange(index, alt)}
-                  onDelete={isUploading ? undefined : () => onRemoveItem(index)}
+                  onDelete={isUploading ? undefined : () => {
+                    rememberFocus("browse");
+                    onRemoveItem(index);
+                  }}
                   onDragEnd={handleDragEnd}
                   onDragOver={(event) => handleDragOver(index, event)}
                   onDragStart={(event) => handleDragStart(index, event)}
                   onDrop={(event) => handleDrop(index, event)}
                   onMoveKeyDown={(event) => handleKeyDown(index, event)}
                   onRejected={() => setHasRejectedFile(true)}
-                  onReplace={isUploading ? undefined : (file) => onReplaceItem(index, file)}
+                  onReplace={isUploading ? undefined : (file) => {
+                    rememberFocus("alt");
+                    onReplaceItem(index, file);
+                  }}
                   positionLabel={`Image ${index + 1} of ${items.length}`}
+                  rejectedNoteId={hasRejectedFile ? rejectedNoteId(inputIdBase) : undefined}
                   readOnly={readOnly}
                   replaceInputId={`${inputIdBase}-${index}`}
                 />

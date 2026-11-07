@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
-import { Dialog } from "@base-ui-components/react/dialog";
+import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "@three-acts/utils";
 import { BareIconButton } from "./bare-icon-button";
 import { ScrollArea } from "./scroll-area";
@@ -26,7 +26,7 @@ export function Modal({ children, className, footer, onClose, open, title }: Mod
       }}
     >
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-cms-scrim/70" />
+        <Dialog.Backdrop className="cms-backdrop-motion fixed inset-0 z-50 bg-cms-scrim/70" />
         <Dialog.Popup
           className={cn(
             popupClass,
@@ -40,7 +40,9 @@ export function Modal({ children, className, footer, onClose, open, title }: Mod
               <X size={15} />
             </BareIconButton>
           </header>
-          <ScrollArea className="flex-1" viewportClassName="p-3 text-ui">
+          {/* A flex viewport shrinks with the bounded dialog. A percentage height
+              resolves against intrinsic content here and can cover the footer. */}
+          <ScrollArea className="flex min-h-0 flex-1 flex-col overflow-hidden" viewportClassName="min-h-0 h-auto flex-1 p-3 text-ui">
             {children}
           </ScrollArea>
           {footer ? <footer className="flex shrink-0 justify-end gap-1.5 border-t border-cms-line px-3 py-2.5">{footer}</footer> : null}

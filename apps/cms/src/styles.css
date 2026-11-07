@@ -36,3 +36,78 @@
     }
   }
 }
+
+/* Base UI keeps overlays mounted through their ending state. Opacity and
+   scale transitions can reverse immediately when editors interrupt them.
+   `@starting-style` covers popups that mount already open (a lazily loaded
+   dialog, a conditionally rendered one), where Base UI sets no
+   data-starting-style frame and the popup would otherwise appear at full
+   opacity. Reduced motion collapses all of it (see the base layer). */
+.cms-popup-motion {
+  transition: opacity 150ms ease-out, scale 150ms ease-out;
+  transform-origin: var(--transform-origin, center);
+}
+.cms-popup-motion[data-starting-style],
+.cms-popup-motion[data-ending-style] {
+  opacity: 0;
+  scale: 0.98;
+}
+@starting-style {
+  .cms-popup-motion {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+/* Dialog scrims fade with their popup, never scale. */
+.cms-backdrop-motion {
+  transition: opacity 150ms ease-out;
+}
+.cms-backdrop-motion[data-starting-style],
+.cms-backdrop-motion[data-ending-style] {
+  opacity: 0;
+}
+@starting-style {
+  .cms-backdrop-motion {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .records-grid > [role="row"] {
+    grid-template-columns: minmax(0, 1fr) 130px !important;
+  }
+  .records-grid > [role="row"] > :nth-child(n+3) { display: none; }
+  .records-grid[data-selection-mode] > [role="row"] {
+    grid-template-columns: 36px minmax(0, 1fr) 130px !important;
+  }
+  .records-grid[data-selection-mode] > [role="row"] > :nth-child(3) { display: flex; }
+  .records-grid[data-selection-mode] > [role="row"] > :nth-child(n+4) { display: none; }
+  .records-grid > [role="row"] { min-height: 44px; }
+}
+
+/* Preserve selected and pressed meaning when Windows High Contrast replaces
+   authored fills. System Highlight colors remain distinct from Canvas. */
+@media (forced-colors: active) {
+  [role="tab"][aria-selected="true"],
+  [aria-pressed="true"],
+  [data-pressed] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+    outline: 2px solid Highlight !important;
+    outline-offset: 1px;
+  }
+}
+
+.cms-link-selection {
+  background: color-mix(in srgb, var(--color-cms-accent) 28%, transparent);
+  border-radius: 2px;
+  box-decoration-break: clone;
+}
+
+@media (pointer: coarse) {
+  /* Compact editor header overflow and split publish triggers are icon-only. */
+  [aria-label="More publish options"] { width: 40px; }
+  [aria-label="More actions"] { width: 40px; }
+}

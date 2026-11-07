@@ -1,4 +1,5 @@
-import type { CmsRecord, CmsRecordValue } from "../../../cms/types";
+import { collectionRegistry } from "../../../cms/registry";
+import type { CmsCollection, CmsRecord, CmsRecordValue } from "../../../cms/types";
 import { parseImageValue } from "../../../cms/types";
 
 /** Where search engines start truncating, roughly. Hints only — never enforced. */
@@ -24,11 +25,29 @@ export const EMPTY_SITE_DEFAULTS: SiteDefaults = {
 };
 
 /**
- * Origin the canonical URL defaults to. The CMS never builds the public site,
- * so this is only for previews; an unset `VITE_SITE_URL` shows a neutral host.
+ * The site origin the registry's slug fields already preview under
+ * (`urlPrefix: "threeacts.dev/blog/"` → `https://threeacts.dev`), so page
+ * URLs and slug URLs show the same host. Empty when no slug names one.
  */
-const configuredSiteUrl = typeof import.meta.env.VITE_SITE_URL === "string" ? import.meta.env.VITE_SITE_URL : "";
-export const SITE_URL = (configuredSiteUrl || "https://example.com").replace(/\/+$/, "");
+export function registrySiteOrigin(collections: readonly Pick<CmsCollection, "fields">[]): string {
+  for (const collection of collections) {
+    for (const field of collection.fields) {
+      const host = field.type === "slug" ? field.urlPrefix?.replace(/^https?:\/\//, "").split("/")[0] : undefined;
+      if (host) {
+        return `https://${host}`;
+      }
+    }
+  }
+  return "";
+}
+
+/**
+ * Origin the canonical URL defaults to. The CMS never builds the public site,
+ * so this is only for previews: an explicit `VITE_SITE_URL` wins, otherwise
+ * the host the slug previews use.
+ */
+const configuredSiteUrl = typeof import.meta.env?.VITE_SITE_URL === "string" ? import.meta.env.VITE_SITE_URL : "";
+export const SITE_URL = (configuredSiteUrl || registrySiteOrigin(collectionRegistry) || "https://example.com").replace(/\/+$/, "");
 
 export function text(values: Record<string, CmsRecordValue>, key: string): string {
   const value = values[key];

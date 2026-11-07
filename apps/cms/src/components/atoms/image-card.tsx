@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { DragEvent, KeyboardEvent } from "react";
+import { Field } from "@base-ui/react/field";
 import { Image as ImageIcon } from "lucide-react";
 import type { ImageValue } from "../../cms/types";
 import { AssetTile } from "./asset-tile";
@@ -33,12 +34,16 @@ type ImageCardProps = {
   onMoveKeyDown?: (event: KeyboardEvent<HTMLElement>) => void;
   /** Accessible position label, e.g. "Image 2 of 5". */
   positionLabel?: string;
+  /** What Replace and Delete act on, e.g. "cover image" or "image 2 of 5". */
+  object?: string;
+  /** The control's `RejectedNote` id while a refused file is shown; describes Replace. */
+  rejectedNoteId?: string;
 };
 
 /**
- * Single image / gallery item card, composed from `AssetTile` pieces: square
- * preview left, filename + resolution/size meta + alt caption + Replace and
- * quiet Delete right. Gallery drag/keyboard ride on `AssetTile.Root`.
+ * Single image / gallery item card, composed from `AssetTile` pieces: a
+ * proportion-preserving preview left, filename + resolution/size meta + alt
+ * caption + Replace and quiet Delete right. Gallery drag/keyboard ride on `AssetTile.Root`.
  */
 export function ImageCard({
   image,
@@ -59,13 +64,18 @@ export function ImageCard({
   onDrop,
   onDragEnd,
   onMoveKeyDown,
-  positionLabel
+  positionLabel,
+  object = "image",
+  rejectedNoteId
 }: ImageCardProps) {
   const [mediaFailed, setMediaFailed] = useState(false);
   const [naturalSize, setNaturalSize] = useState<{ width: number; height: number } | null>(null);
 
   const fileName = fileNameFromImage(image);
   const resolution = image.width && image.height ? `${image.width} × ${image.height}` : naturalSize ? `${naturalSize.width} × ${naturalSize.height}` : null;
+  const intrinsicWidth = image.width ?? naturalSize?.width;
+  const intrinsicHeight = image.height ?? naturalSize?.height;
+  const aspectRatio = intrinsicWidth && intrinsicHeight ? intrinsicWidth / intrinsicHeight : 1;
   const sizeLabel = image.size !== undefined ? formatFileSize(image.size) : null;
   const detailLabel = [resolution, sizeLabel].filter(Boolean).join(" • ");
   const canReplace = Boolean(onReplace && replaceInputId) && !readOnly;
@@ -74,6 +84,7 @@ export function ImageCard({
   return (
     <AssetTile.Root
       label={positionLabel ? `${positionLabel}: ${fileName}` : fileName}
+      stackOnNarrow
       draggable={draggable}
       isDragging={isDragging}
       isDropTarget={isDropTarget}
@@ -83,7 +94,7 @@ export function ImageCard({
       onDragEnd={onDragEnd}
       onMoveKeyDown={onMoveKeyDown}
     >
-      <AssetTile.Preview>
+      <AssetTile.Preview aspectRatio={aspectRatio}>
         {mediaFailed ? (
           <AssetTile.Icon>
             <ImageIcon aria-hidden="true" className="text-cms-muted" size={22} />
@@ -91,7 +102,7 @@ export function ImageCard({
         ) : (
           <img
             alt={image.alt ?? ""}
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain"
             draggable={false}
             onError={() => setMediaFailed(true)}
             onLoad={(event) => {
@@ -116,12 +127,15 @@ export function ImageCard({
                 <p className="m-0 truncate px-0.5 text-ui text-cms-subtle">Alt: {image.alt}</p>
               ) : null
             ) : (
-              <Input
-                aria-label={`Alt text for ${fileName}`}
-                onChange={(event) => onAltChange?.(event.target.value)}
-                placeholder="Alt text…"
-                value={image.alt ?? ""}
-              />
+              // Its own Field: inside the image field's Field the input would be
+              // labelled by "Cover image" (aria-labelledby beats aria-label).
+              // The label stays visible once the placeholder is replaced by text.
+              <Field.Root className="grid gap-1">
+                <Field.Label className="px-0.5 text-ui text-cms-muted">
+                  Alt text<span className="sr-only"> for {fileName}</span>
+                </Field.Label>
+                <Input data-asset-alt-text onChange={(event) => onAltChange?.(event.target.value)} placeholder="Describe the image for screen readers" value={image.alt ?? ""} />
+              </Field.Root>
             )}
           </AssetTile.Caption>
         ) : null}
@@ -131,13 +145,15 @@ export function ImageCard({
             {canReplace ? (
               <AssetTile.Replace
                 accept={accept}
+                describedBy={rejectedNoteId}
                 inputId={replaceInputId as string}
                 isUploading={isUploading}
+                object={object}
                 onFile={(file) => onReplace?.(file)}
                 onRejected={onRejected}
               />
             ) : null}
-            <AssetTile.Delete onClick={canDelete ? onDelete : undefined} />
+            <AssetTile.Delete object={object} onClick={canDelete ? onDelete : undefined} />
           </AssetTile.Actions>
         ) : null}
       </AssetTile.Details>

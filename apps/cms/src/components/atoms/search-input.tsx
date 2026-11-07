@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { Search } from "lucide-react";
-import { Input as BaseInput } from "@base-ui-components/react/input";
+import { Input as BaseInput } from "@base-ui/react/input";
 import { cn } from "@three-acts/utils";
 import { wellShadow } from "./styles";
 

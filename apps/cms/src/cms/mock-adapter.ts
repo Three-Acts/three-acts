@@ -1,6 +1,6 @@
 import { collectionRegistry } from "./registry";
 import { cloneSeedCollections } from "@three-acts/cms-schema/seed";
-import { CmsError, MAX_ASSET_UPLOAD_BYTES, canCreateRecords, hasPublishWorkflow, isReadOnlyField, parseLinkValue, resolveLinkValue, serializeLinkValue, validateLinkValue } from "./types";
+import { CmsError, MAX_ASSET_UPLOAD_BYTES, applyComputedFields, assertRecordsValid, assertReferencesKept, canCreateRecords, createValidationCollector, hasPublishWorkflow, resolveSavedStatus, isReadOnlyField, validateFieldValue, validateUniqueFieldValues } from "./types";
 import type {
   AssetUploadResult,
   CmsBackend,
@@ -9,7 +9,6 @@ import type {
   CmsRecord,
   CmsRecordValue,
   ListRecordsOptions,
-  LinkField,
   PublishStatus,
   SaveRecordOptions,
   SelectField
@@ -111,7 +110,7 @@ export const mockCmsBackend: CmsBackend = {
       // `format: "json"` fields must be "" or valid JSON on every save — check
       // the incoming values before a read-only field's are overwritten below,
       // so a malformed submission is rejected rather than silently discarded.
-      assertValidFormats(collection, values, record.publishStatus === "published" || record.publishStatus === "queued_to_publish");
+      assertValidFormats(collection, values, !hasPublishWorkflow(collection) || record.publishStatus === "published" || record.publishStatus === "queued_to_publish");
 
       // The site's system write path is the only one allowed to set a
       // read-only field's value; an editor save keeps whatever is already stored.
@@ -120,6 +119,7 @@ export const mockCmsBackend: CmsBackend = {
           values[field.key] = stored.values[field.key];
         }
       }
+      applyComputedFields(collection, values, stored.values, stored.liveValues);
 
       const nextRecord: CmsRecord = {
         ...cloneRecord(stored),
@@ -128,6 +128,8 @@ export const mockCmsBackend: CmsBackend = {
         modifiedAt: new Date().toISOString()
       };
 
+      validateUniqueFieldValues(collection, [nextRecord], collectionRecords);
+      await assertReferencesKept(collection, stored.values, values, (referencing) => records[referencing.id] ?? []);
       collectionRecords[index] = nextRecord;
       records[collectionId] = collectionRecords;
       return delay(cloneRecord(nextRecord), 220);
@@ -138,12 +140,12 @@ export const mockCmsBackend: CmsBackend = {
       assertSingletonCapacity(collection, 1);
       const record = createEmptyRecord(collection);
 
-      if (values) {
-        record.values = { ...record.values, ...values };
-      }
+      record.values = { ...record.values, ...collection.createDefaults, ...values };
+      applyComputedFields(collection, record.values);
 
       assertValidFormats(collection, record.values);
 
+      validateUniqueFieldValues(collection, [record], records[collectionId] ?? []);
       records[collectionId] = [record, ...(records[collectionId] ?? [])];
       return delay(cloneRecord(record), 160);
     },
@@ -170,16 +172,18 @@ export const mockCmsBackend: CmsBackend = {
             continue;
           }
 
-          if (field.key in row) {
+          if (field.key in row && !isReadOnlyField(field)) {
             values[field.key] = coerceValue(field, row[field.key]);
           }
         }
+        applyComputedFields(collection, values);
 
-        assertValidFormats(collection, values);
+        assertValidFormats(collection, values, !hasPublishWorkflow(collection));
 
         return { ...base, values };
       });
 
+      validateUniqueFieldValues(collection, imported, records[collectionId] ?? []);
       records[collectionId] = [...imported, ...(records[collectionId] ?? [])];
       return delay(imported.map(cloneRecord), 260);
     },
@@ -188,7 +192,7 @@ export const mockCmsBackend: CmsBackend = {
       const targets = collectionId ? [getCollection(collectionId)] : collectionRegistry;
       const normalizedByCollection = new Map<string, Map<string, Record<string, CmsRecordValue>>>();
       // Validate every queued record before promoting any of them, so a bad
-      // required link cannot leave a partially published batch behind.
+      // required or typed value cannot leave a partially published batch behind.
       for (const collection of targets) {
         if (!hasPublishWorkflow(collection)) continue;
         const normalizedById = new Map<string, Record<string, CmsRecordValue>>();
@@ -198,6 +202,7 @@ export const mockCmsBackend: CmsBackend = {
           assertValidFormats(collection, values, true);
           normalizedById.set(record.id, values);
         }
+        validateUniqueFieldValues(collection, (records[collection.id] ?? []).filter((record) => normalizedById.has(record.id)), records[collection.id] ?? []);
         normalizedByCollection.set(collection.id, normalizedById);
       }
 
@@ -238,23 +243,30 @@ export const mockCmsBackend: CmsBackend = {
         throw new CmsError("validation", `${collection.label} has no publish workflow.`);
       }
 
-      if (status !== "queued_to_publish" && status !== "not_published") {
-        throw new CmsError("validation", "publishStatus must be 'queued_to_publish' or 'not_published'.");
+      if (status !== "queued_to_publish" && status !== "draft" && status !== "not_published") {
+        throw new CmsError("validation", "publishStatus must be 'queued_to_publish', 'draft', or 'not_published'.");
       }
 
       const idSet = new Set(recordIds);
+      for (const id of idSet) {
+        if (!(records[collectionId] ?? []).some((record) => record.id === id)) throw new CmsError("not_found", `Unknown record: ${id}`);
+      }
       const now = new Date().toISOString();
       const updatedById = new Map<string, CmsRecord>();
       const normalizedById = new Map<string, Record<string, CmsRecordValue>>();
 
       if (status === "queued_to_publish") {
-        // Validate the complete selection before mutating any record.
-        for (const record of records[collectionId] ?? []) {
-          if (!idSet.has(record.id)) continue;
+        // Validate the complete selection before mutating any record; a
+        // refusal names every failing item.
+        assertRecordsValid(collection, (records[collectionId] ?? []).filter((record) => idSet.has(record.id)), (record) => {
           const values = { ...record.values };
           assertValidFormats(collection, values, true);
           normalizedById.set(record.id, values);
-        }
+        });
+      }
+
+      if (status === "queued_to_publish") {
+        validateUniqueFieldValues(collection, (records[collectionId] ?? []).filter((record) => idSet.has(record.id)), records[collectionId] ?? []);
       }
 
       records[collectionId] = (records[collectionId] ?? []).map((record) => {
@@ -317,54 +329,6 @@ function cloneRecord(record: CmsRecord): CmsRecord {
   return { ...record, values: { ...record.values }, liveValues: record.liveValues ? { ...record.liveValues } : (record.liveValues ?? null) };
 }
 
-function areValuesEqual(a: Record<string, CmsRecordValue>, b: Record<string, CmsRecordValue>): boolean {
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
-  for (const key of keys) {
-    if ((a[key] ?? "") !== (b[key] ?? "")) {
-      return false;
-    }
-  }
-  return true;
-}
-
-/**
- * Publish model on save (see `PublishStatus`). Clients never set `published`
- * or `liveValues` directly:
- * - no publish workflow: status and (null) snapshot stay as stored.
- * - "not_published": off the site, the snapshot is cleared.
- * - "queued_to_publish": stays queued; the snapshot is kept until publishQueued promotes.
- * - otherwise ("published" echoed back, or "draft"): "published" when the values
- *   match the live snapshot, else "draft" (the site keeps the old snapshot).
- */
-function resolveSavedStatus(
-  collection: CmsCollection,
-  stored: CmsRecord,
-  requested: PublishStatus | undefined,
-  values: Record<string, CmsRecordValue>
-): Pick<CmsRecord, "publishStatus" | "liveValues"> {
-  const liveValues = stored.liveValues ?? null;
-
-  if (!hasPublishWorkflow(collection)) {
-    return { publishStatus: stored.publishStatus, liveValues };
-  }
-
-  const status = requested ?? stored.publishStatus;
-
-  if (status === "not_published") {
-    return { publishStatus: "not_published", liveValues: null };
-  }
-
-  if (status === "queued_to_publish") {
-    return { publishStatus: "queued_to_publish", liveValues };
-  }
-
-  if (liveValues && areValuesEqual(values, liveValues)) {
-    return { publishStatus: "published", liveValues };
-  }
-
-  return { publishStatus: "draft", liveValues };
-}
-
 function getCollection(collectionId: string): CmsCollection {
   const collection = collectionRegistry.find((item) => item.id === collectionId);
 
@@ -393,36 +357,13 @@ function assertCreatable(collection: CmsCollection): CmsCollection {
   return collection;
 }
 
-/** `format: "json"` fields must be "" or hold a valid JSON value (any shape) — same rule as `json-ld`, minus the object-shape requirement. */
-function assertValidJsonFormat(field: CmsField, value: CmsRecordValue) {
-  if ((field.type !== "text" && field.type !== "textarea") || (field as { format?: string }).format !== "json") {
-    return;
-  }
-
-  const text = value === null || value === undefined ? "" : String(value);
-
-  if (!text.trim()) {
-    return;
-  }
-
-  try {
-    JSON.parse(text);
-  } catch (error) {
-    const detail = error instanceof Error && error.message ? ` (${error.message})` : "";
-    throw new CmsError("validation", `${field.label} is not valid JSON${detail}.`, { details: { field: field.key } });
-  }
-}
-
+/** Shared field rules keep the mock and REST editing contracts aligned. */
 function assertValidFormats(collection: CmsCollection, values: Record<string, CmsRecordValue>, enforceRequired = false) {
+  const issues = createValidationCollector();
   for (const field of collection.fields) {
-    assertValidJsonFormat(field, values[field.key]);
-    if (field.type === "link") {
-      const error = validateLinkValue(values[field.key], { field: field as LinkField, required: enforceRequired && field.required });
-      if (error) throw new CmsError("validation", error, { details: { field: field.key } });
-      const parsed = parseLinkValue(values[field.key]);
-      values[field.key] = serializeLinkValue(parsed ? resolveLinkValue(parsed, field) : null);
-    }
+    values[field.key] = issues.attempt(() => validateFieldValue(field, values[field.key], enforceRequired), values[field.key]);
   }
+  issues.throwIfAny();
 }
 
 /** Mirrors the API: singleton collections (site settings) hold at most one record. */
@@ -522,6 +463,8 @@ function createEmptyRecord(collection: CmsCollection, id = generateId(collection
       nextValues[field.key] = "";
     }
 
+    const defaultValue = collection.createDefaults?.[field.key];
+    if (!isReadOnlyField(field) && defaultValue !== undefined) nextValues[field.key] = defaultValue;
     return nextValues;
   }, {});
 

@@ -22,7 +22,7 @@
   --color-cms-action-line: #6F6F6A;
   --color-cms-text: #EFEFEE;
   --color-cms-muted: #A8A8A7;
-  --color-cms-subtle: #858585;
+  --color-cms-subtle: #9A9A98;
   /* Modal/dialog backdrop base; applied at partial opacity (bg-cms-scrim/70). */
   --color-cms-scrim: #171512;
 
@@ -41,25 +41,39 @@
   --color-cms-draft: #e7a15a;
   --color-cms-pending: #9cc2e8;
   --color-cms-danger: #e4715c;
+  /* Destructive actions mirror primary buttons: solid red with white ink. */
+  --color-cms-danger-fill: #C92E39;
+  --color-cms-danger-fill-hover: #D4313E;
+  --color-cms-danger-fill-press: #AD2430;
   --color-cms-danger-surface: #2e1d19;
   --color-cms-danger-line: #4a2a23;
   --color-cms-danger-action-line: #A35D4E;
   --color-cms-danger-action-hover: #3D2420;
 
-  /* Dense-tool type scale. Chrome is 11px; the values an editor types into are
-   * 13px — the content being edited outranks the interface around it. */
+  --color-cms-connection: #C5A5EF;
+  --color-cms-connection-surface: #2D2538;
+  --color-cms-connection-line: #70528F;
+  --color-cms-connection-hover: #392C49;
+
+  /* Dense-tool type scale: 11.5px navigation, labels and controls, as requested.
+   * Headings retain hierarchy; rich-text body matches other fields.
+   * Spacing stays on the compact grid. */
   --text-micro: 10px;
   --text-micro--line-height: 14px;
-  --text-ui: 11px;
+  --text-ui: 11.5px;
   --text-ui--line-height: 16px;
-  --text-ui-lg: 12px;
-  --text-ui-lg--line-height: 16px;
-  --text-field: 11px;
-  --text-field--line-height: 16px;
+  --text-ui-lg: 13px;
+  --text-ui-lg--line-height: 20px;
+  /* Page titles (a collection, a settings screen): one clear step above chrome,
+   * still inside the 40px header. Detail titles (a record, a page) sit at 14px. */
+  --text-title: 15px;
+  --text-title--line-height: 20px;
+  --text-field: 11.5px;
+  --text-field--line-height: 18px;
   --text-display: 26px;
   --text-display--line-height: 30px;
 
-  /* 4px grid: control 24/28, row 32, chrome header 40. */
+  /* 4px grid: button 24, field 28, row 32, chrome header 40. */
   --radius-cms-sm: 3px;
   --radius-cms: 4px;
   --radius-cms-lg: 8px;
