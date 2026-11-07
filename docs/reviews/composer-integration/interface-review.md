@@ -1,0 +1,20 @@
+# Composer integration and branding — independent interface review
+
+**Verdict: PASS for the rendered composer and branding.** I inspected the frozen CMS candidate at `http://127.0.0.1:5244` and web preview at `http://127.0.0.1:5242`. I opened the existing Cedar House case study read-only; I did not change or save seeded records, or publish anything.
+
+## Rendered evidence
+
+- At 1440×1000 and 390×844 (touch, DPR 2), the document width matched the viewport. The composer kept the compact 11.5px UI scale and full-width work area; service references and Markdown controls fit the 872px desktop and 358px mobile content areas without horizontal overflow.
+- The Markdown editor showed source and preview together. The preview rendered headings, paragraphs, bullets, a blockquote, bold text, and a link; source and preview stayed within the mobile content width. The source control measured 11.5px.
+- The Services relationship picker identified its target collection and showed the selected service with its publication status. It excluded IDs already selected in sibling fields. The selected value and remaining service rows fit on mobile; remove and reorder actions remained visible and had 40px touch targets. I inspected the Add, Remove, and reorder controls but did not activate them on seeded data; the functional verification owns those mutations.
+- Nested testimonial fields and repeated project results rendered at both sizes. After the density adjustment, repeated result groups are headed “Item 1”, “Item 2”, etc. under “Project results”, avoiding the previous repeated full label while retaining the fieldset grouping. The service list likewise no longer repeats its numbered fieldset legend above each child label.
+- The CMS logo rendered as a 24×24px inline SVG with three `currentColor` paths and an accessible “Three Acts CMS” name. At desktop and mobile, the web wordmark rendered at 95×36px with eight `currentColor` paths; computed SVG color matched the enclosing link color (`rgb(0, 0, 0)`). No web page overflow or browser errors occurred.
+
+## Evidence files
+
+- Composer: [desktop1440-composer-top.jpg](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/desktop1440-composer-top.jpg), [mobile390-composer-top.jpg](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/mobile390-composer-top.jpg), [desktop1440-nested-results.jpg](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/desktop1440-nested-results.jpg), [mobile390-nested-results.jpg](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/mobile390-nested-results.jpg), [mobile390-services-menu.jpg](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/mobile390-services-menu.jpg).
+- Branding: [brand-final.json](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/brand-final.json), [web-desktop1440-final.jpg](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/web-desktop1440-final.jpg), [web-mobile390-final.jpg](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/web-mobile390-final.jpg).
+
+## Collection order follow-up
+
+After the API restart, candidate3 shows the existing Content group first, followed by Studio, Shop, and Site. The 1440px sidebar screenshot and measured order are in [sidebar-order-final.jpg](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/sidebar-order-final.jpg) and [sidebar-order-final.json](/Users/Craig/Developer/Projects/three-acts/output/playwright/composer-integration/interface/sidebar-order-final.json). The page width remains 1440px with no overflow.
