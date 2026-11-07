@@ -43,7 +43,7 @@ The zero-configuration development defaults still use mock content in the web ap
 
 `packages/content`, `packages/ecommerce`, `packages/auth`, and `packages/forms` are the **domain packages**: reusable logic a client fork configures instead of rewrites. See [ADR 0005](docs/adr/0005-domain-packages-and-api-bridge.md).
 
-Base UI is installed per app through `@base-ui-components/react`, and web-specific template components live inside `apps/web`.
+Base UI is installed per app: the CMS uses `@base-ui/react`, while the public app retains `@base-ui-components/react`. Web-specific template components live inside `apps/web`.
 
 ## Architecture boundaries
 

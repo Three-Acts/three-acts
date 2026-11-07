@@ -1,0 +1,41 @@
+async (page) => {
+  const intercepted=[];
+  const errors=[];
+  const capture=message=>{if(message.type()==='error'&&!message.text().includes('503'))errors.push(message.text());};
+  page.on('console',capture);
+  await page.route(/\/api\/cms\/publish(?:\?|$)/,async route=>{intercepted.push({path:new URL(route.request().url()).pathname,mode:'simulated zero-promotion response'});await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,data:{published:0}})});});
+  await page.route(/\/api\/deploy(?:\?|$)/,async route=>{intercepted.push({path:new URL(route.request().url()).pathname,mode:'simulated deployment failure503'});await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({ok:false,error:{code:'unavailable',message:'Isolated retry-focus verification'}})});});
+  await page.setViewportSize({width:1440,height:900});
+  const publish=page.getByRole('button',{name:'Publish site',exact:true});
+  await publish.click();
+  const initial=page.getByRole('dialog',{name:'Publish site',exact:true});
+  await initial.getByRole('button',{name:/^(Publish \d+ items?|Rebuild site)$/}).click();
+  const retry=page.getByRole('button',{name:'Retry site rebuild',exact:true});
+  await retry.waitFor();
+  await retry.focus();
+  await page.keyboard.press('Enter');
+  const dialog=page.getByRole('dialog',{name:'Retry site rebuild',exact:true});
+  await dialog.waitFor();
+  await dialog.evaluate(async el=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);await Promise.allSettled(el.getAnimations().map(animation=>animation.finished));});
+  const geometry=await dialog.evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,right:el.getBoundingClientRect().right}));
+  const retryBox=await retry.boundingBox();
+  const publishBox=await publish.boundingBox();
+  if(Math.abs(geometry.top-(retryBox.y+retryBox.height+8))>1)throw new Error(`Retry anchored incorrectly: ${JSON.stringify({geometry,retryBox,publishBox})}`);
+  const activeExpanded=await retry.getAttribute('aria-expanded');
+  if(activeExpanded!=='true'||await publish.getAttribute('aria-expanded')!=='false')throw new Error('Wrong active trigger semantics');
+  await page.screenshot({path:'output/playwright/cms-workflow-audit/design-refinement/retry-origin-focus.png'});
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
+  await page.waitForFunction(()=>document.activeElement?.textContent?.trim()==='Retry site rebuild');
+  const restored=await retry.evaluate(el=>el===document.activeElement);
+  if(!restored)throw new Error('Escape did not restore Retry focus');
+  // The primary trigger must still select the normal publication panel afterward.
+  await publish.click();
+  await page.getByRole('dialog',{name:'Publish site',exact:true}).waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({state:'hidden'});
+  await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Publish site');
+  page.off('console',capture);
+  if(errors.length)throw new Error(errors.join('; '));
+  return {result:'PASS',environment:'Isolated local dev5204 with both publish/deploy responses intercepted',retryAnchor:geometry,retryTriggerBox:retryBox,primaryTriggerBox:publishBox,retryAriaExpanded:activeExpanded,escapeRestoresRetry:restored,primaryStillOpensNormalPanel:true,intercepted,applicationConsoleErrors:errors,limitation:'No content promotion or external deployment occurred; response stubs only establish retry UI state.'};
+}

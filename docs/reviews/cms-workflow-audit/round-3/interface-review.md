@@ -1,0 +1,72 @@
+# Round 3 interface review — candidate 4
+
+**Independent review, 7 November 2026.** This assessment covers areas 7 and 8 of the fixed [round-2 rubric](../round-2/contract.md), under the [round-3 contract](contract.md). The reviewed candidate is the immutable local build at `http://localhost:5220` (`index-CGAAn2zU.js`, rich-text chunk `richtext-DLIdLAYz`) with its isolated file API at `:5209`. The visual authority is the inherited neutral dark CMS direction and the user's binding request: **11.5 px UI, larger article content, dense spacing**.
+
+## Verdict
+
+| Area | Score | Pass bar | Verdict |
+| --- | ---: | ---: | --- |
+| 7. Visual design and craft | **10 / 10** | 9.0 | **PASS** |
+| 8. Interaction UX and accessibility | **10 / 10** | 9.0 | **PASS** |
+
+There are **0 open P1, 0 open P2, and 0 open P3 findings** in the inspected interface. Two candidate-3 residues were corrected and independently rechecked on candidate 4: the misleading generated-slug hint disappears after the slug is cleared and reloaded; the link popover now visibly preserves the selected rich-text range after the full heading/list/quote input-rule sequence.
+
+## Method and coverage
+
+- Read the frozen contracts, prior [round-2 interface review](../round-2/interface-review-r3.md), and Factory interface-review guidance.
+- Inspected desktop **1440×1000**, phone-emulated **390×844** (DPR 2, touch), and **720×500** (DPR 2, 200% zoom approximation). All runs used fresh browser contexts. The app/API were local and isolated in `/tmp/three-acts-cms-r3-interface`; temporary article fixtures were removed by API after each flow. No seed was edited and no site publish was triggered.
+- Candidate-4 captures: [`desktop-table.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/desktop-table.png), [`desktop-record.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/desktop-record.png), [`mobile-table.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/mobile-table.png), [`mobile-record.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/mobile-record.png), and [`zoom200-record.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/zoom200-record.png).
+- Browser-computed typography on candidate 3 and re-captured on candidate 4: navigation and fields are **11.5 px / 18 px**; collection `h1` is **15 px / 20 px**, record `h2` **14 px / 20 px**, and editor content **14 px / 24 px**. Record and settings forms use the same **712 px** desktop column.
+- Replayed a refused queue at 390×844 and 720×500. `Next 1/5` fits in a 61×40 px phone target and a 61×32 px 720 px target; its accessible name preserves “Next issue, 1 of 5”. Each activation moves focus through Excerpt → Body → Cover image → Author → Published at. Evidence: [`compact-refused-queue.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-3/issues/compact-refused-queue.png), [`compact-refused-queue.png` at 720×500](../../../../output/playwright/cms-audit-r3/interface/candidate-3/issues-zoom/compact-refused-queue.png), and [`cycle.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-3/issues/cycle.json). Candidate 4 changes only the separate link-range and slug-hint cases.
+- Checked the long compact header. The long record title wraps to two lines at 720×500; at 390×844 it clamps to two lines while status and actions remain visible. At 720×500 `documentElement.scrollWidth` equals the viewport width. Evidence: [`zoom200-long-title-header.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-3/zoom200-long-title-header.png) and [`mobile390-long-header.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-3/compact/mobile390-long-header.png).
+- Checked the long table title recovery on candidate 4. The 281×36 px title cell has `scrollHeight=72`; hovering sets the full 174-character title in its `title` attribute. Evidence: [`title-tooltip-hover.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/title-tooltip-hover.png).
+- Reproduced the slug hint flow on candidate 4 at 390 px: type title, verify generated slug and hint, clear slug, wait for Saved, reload/reopen. The slug stays empty and the helper hint is absent. Evidence: [`empty-slug-no-hint-390.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/slug/empty-slug-no-hint-390.png) and [`result.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/slug/result.json).
+- Replayed rich-text input rules through heading, two-item list and quote; keyboard-selected “Read the docs”; opened Ctrl/Cmd+K; rejected `javascript:`; then applied `https://threeacts.dev/docs`. The selection highlight remains visible before and after refusal, only the selected words become the link, the target URL is not inserted as visible text, and focus returns to the editor. Evidence: [`popover.png`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/link-range/popover.png) and [`result.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/link-range/result.json). The simple link/Escape selection case also passes in [`controls-results.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/controls/controls-results.json).
+- Ran axe-core **4.10.3** on desktop/mobile tables and editors. Tables had **0 violations**. Editor scans reported four `label-title-only` hits; manual ARIA/DOM inspection found visible `aria-labelledby` labels for Tags, Published at, SEO title and SEO description. Axe marked the Featured switch label and Excerpt contrast as incomplete; manual inspection found a visible “Featured” label and 13.66:1 Excerpt text/background contrast. Details: [`axe-summary.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/a11y/axe-summary.json) and [`axe-manual-triage.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/a11y/axe-manual-triage.json).
+- Verified forced-colours selected and pressed states after settling, coarse-pointer targets, upload focus, dialog Escape focus restoration, preview keyboard scrolling, and reduced motion. The Preview scroll viewport receives the first Tab after its lazy content loads; PageDown moves `scrollTop` from 0 to 354. Escape from Unpublish returns focus to More publish options; Back to table returns focus to the originating row. Evidence: [`controls-results.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-4/controls/controls-results.json), [`keyboard-results.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-2/keyboard/keyboard-results.json), and [`motion.json`](../../../../output/playwright/cms-audit-r3/interface/candidate-3/motion/motion.json).
+- Dialog motion is 150 ms opacity/scale and reverses smoothly when interrupted; `prefers-reduced-motion: reduce` reduces the duration to 0.00001 s. There are no active animations at rest after settling.
+
+## What works
+
+- **Hierarchy and type:** the requested compact UI size is present in the rendered page, with larger article content. A 15 px collection heading, 14 px record heading, form labels/fields and 14 px / 24 px editor content establish a clear task hierarchy.
+- **Dense composition:** the 712 px desktop editor/settings column, aligned table columns, two-line title wrapping and compact status/action headers preserve useful editorial density. Mobile tables retain Name and Status instead of reducing status to color alone.
+- **Coherent controls:** rich-text toolbar states match the rest of the control system. Forced colours uses system Highlight/HighlightText to distinguish selected tabs and pressed toolbar buttons.
+- **Responsive recovery:** `Next 1/5` stays visible in the pinned issue row at both narrow target sizes. The full count is in its accessible name, and each activation focuses the next invalid field. The error banner keeps its summary and Show field action available.
+- **Keyboard and focus:** upload, replace and delete return focus to the expected alt-text/Browse controls; applying a link returns focus to the editor; dialog Escape restores its trigger; Back restores the selected table row. Preview scrolls by keyboard after lazy load.
+- **Status and errors:** live effect and publish status remain distinct; queue refusal names each missing field, marks them inline and cycles through all five. The empty-slug helper now reflects the saved field state.
+- **Table recovery:** hovering a truncated long title exposes its full text. Opening the row also exposes the complete title in the editor.
+
+## Criterion scores
+
+Scoring follows the fixed 0 / 1 / 1.5 / 2 scale per criterion. Each score cites rendered evidence or an executed interaction.
+
+### Area 7 — Visual design and craft: 10 / 10
+
+| Criterion | Score | Evidence |
+| --- | ---: | --- |
+| a. Hierarchy and typography | **2** | Computed styles show UI 11.5/18 px, collection `h1` 15/20 px, record `h2` 14/20 px, and editor content 14/24 px. Form labels, controls, headings and article content keep distinct roles. |
+| b. Spacing, density, alignment and content widths | **2** | Record and settings editors share a 712 px column; title table cells wrap up to two lines and expose a full-title hover attribute; compact rows retain status text. See desktop and mobile captures above. |
+| c. Coherent controls and states, including rich-text toolbar | **2** | Toolbar pressed state, selected tab, link selection decoration and forced-colours Highlight/HighlightText are visible and consistent. Candidate-4 link-range test preserves the selection through invalid and safe URL handling. |
+| d. Responsive states at 390 px and 200% zoom | **2** | At 390 and 720×500, compact title/status/actions remain visible; the issue navigator fits and functions; document width equals the viewport at the zoom approximation. |
+| e. Purposeful, interruptible motion with reduced-motion handling | **2** | 150 ms dialog motion reverses smoothly; reduced motion is 0.00001 s; no animation remains after settling. |
+
+### Area 8 — Interaction UX and accessibility: 10 / 10
+
+| Criterion | Score | Evidence |
+| --- | ---: | --- |
+| a. Discoverable actions | **2** | Contextual publish actions, explicit live state, full validation summary, `Next 1/5`, Show field and dismiss control are visible; the issue action keeps its full count in the accessible name. |
+| b. Keyboard, focus and overlays | **2** | Keyboard range survives the popover; unsafe URL is refused; safe URL links only the selected words; focus returns to Body. Preview is keyboard-scrollable; dialog Escape and Back to table restore focus. Upload/replacement/deletion focus targets pass. |
+| c. Status, errors and recovery | **2** | A refused queue identifies all five missing fields and cycles through them. Empty slug remains empty after save/reload and no longer carries the generated-slug hint. Axe findings were manually triaged; visible labels and sufficient Excerpt contrast were confirmed. |
+| d. Responsive task completion | **2** | The compact editor completes queue-refusal recovery at 390×844 and 720×500; no document-level horizontal overflow was observed at the zoom approximation. |
+| e. Clear terminology and low friction vs. Webflow's documented flow | **2** | Draft/Queued/Published and live effects are distinct; validation names fields; the separate site-publish review matches this static rebuild workflow. Benchmark comparison is documentation-based, not a live Webflow session. |
+
+## Closed candidate-3 findings
+
+- **N13 stale slug helper — fixed.** At 390 px, clearing a generated slug, waiting for Saved, and reopening after reload preserves the empty value and hides the generated-slug hint.
+- **UXR3-02 link-selection visibility — fixed.** The full keyboard input-rule sequence keeps “Read the docs” visibly selected in the link popover. An unsafe target is rejected without losing selection; a safe target is applied only to the selected words.
+- **UXR3-12 truncated title recovery — fixed before candidate 3.** Hover adds the full title; candidate 4 replay confirms the behavior remains.
+- **Compact issue progress clipping — fixed before candidate 3.** The visible `Next 1/5` label fits at 390 and 720 while its accessible name includes the full status.
+
+## Limitations
+
+Phone and 200% zoom results are emulated; no physical phone, native browser zoom, VoiceOver/NVDA, Firefox or Safari testing was performed. Forced colours was emulated in Chromium. The axe contrast result is manually resolved for the inspected textarea; this is not a manual contrast audit of every field/state. Title recovery confirms the `title` attribute after hover, not native tooltip rendering in every browser engine. No hosted Supabase or deployment check was performed.

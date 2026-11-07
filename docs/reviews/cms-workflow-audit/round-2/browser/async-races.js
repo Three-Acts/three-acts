@@ -1,0 +1,227 @@
+// Round-1 async-race characterisation (docs/reviews/cms-workflow-audit/browser/async-races.js),
+// parameterised for round 2. Run with browser_run_code_unsafe({ filename }).
+// Configure first with a separate call (globals do not survive between calls; the shared page object does), e.g.
+//   async page => { page.cmsAuditEnv = { cms: "http://localhost:5194", api: "http://localhost:5195", tag: "after" }; }
+// Defaults target the original built preview (CMS 5186 / API 5185).
+// Always runs in an isolated browser context (the MCP browser is shared).
+// Semantics are unchanged from round 1 for explicit-save editors. It detects
+// the save model: on an autosaving collection there is no "Save" button, a
+// save is started with Ctrl+S (save now), leaving a record waits for its
+// in-flight save (flush) instead of offering Discard, and the dirty-guard
+// checks become "the edit reached the server" checks.
+async page => {
+  const env = Object.assign({
+    cms: 'http://localhost:5186',
+    api: 'http://localhost:5185',
+    out: '/Users/Craig/Developer/Projects/three-acts/output/playwright/cms-audit-r2/d-composition',
+    tag: 'baseline',
+    email: 'race-review@example.test',
+    password: 'audit-local'
+  }, globalThis.CMS_AUDIT_ENV || page.cmsAuditEnv || {});
+  const ctx = await page.context().browser().newContext({ viewport: { width: 1440, height: 1000 } });
+  page = await ctx.newPage();
+  const results = [];
+  const check = (condition, message) => { if (!condition) throw new Error(message); results.push(`PASS ${message}`); };
+  const statusText = () => page.evaluate(() => [...document.querySelectorAll('[role="status"]')].map(el => el.textContent));
+  const saved = () => page.waitForFunction(() => [...document.querySelectorAll('[role="status"]')].some(el => /^Saved/.test(el.textContent)));
+  const saveNow = async () => {
+    const button = page.getByRole('button', { name: 'Save', exact: true });
+    if (await button.count()) await button.click();
+    else await page.keyboard.press('Control+s');
+  };
+  page.on('dialog', dialog => dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss());
+  try {
+    await page.goto(`${env.cms}/`);
+    // The dev server boots slower than the built preview: wait for the login form or the workspace.
+    await Promise.race([
+      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
+      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
+    ]);
+    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
+      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
+      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
+      await page.getByRole('button', { name: 'Log in', exact: true }).click();
+    }
+    await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
+    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
+    const headers = { Authorization: `Bearer ${token}` };
+    const base = `${env.api}/api/cms/collections/articles/records`;
+    const createdIds = [];
+    const make = async suffix => {
+      const response = await page.request.post(base, { headers, data: { values: { title: `Async review ${suffix}`, slug: `async-review-${suffix.toLowerCase()}-${Date.now()}`, excerpt: 'Isolated async safety fixture.', body: 'Initial fixture body.' } } });
+      const body = await response.json();
+      if (!body.ok) throw new Error(JSON.stringify(body));
+      createdIds.push(body.data.id);
+      return body.data;
+    };
+    // Polls the API (autosave lands after its ~1 s debounce).
+    const serverEventually = async (id, predicate) => {
+      let record;
+      for (let attempt = 0; attempt < 40; attempt++) {
+        record = (await (await page.request.get(`${base}/${id}`, { headers })).json()).data;
+        if (predicate(record)) return record;
+        await page.waitForTimeout(250);
+      }
+      return record;
+    };
+    const a = await make('A');
+    const b = await make('B');
+    const routes = [];
+    const releases = [];
+    try {
+      await page.reload();
+      await page.getByRole('gridcell', { name: 'Async review A', exact: true }).click();
+      const autosaves = await page.getByRole('button', { name: 'Save', exact: true }).count() === 0;
+      let releaseSave;
+      const saveHold = new Promise(resolve => { releaseSave = resolve; releases.push(resolve); });
+      let saveIntercepted;
+      const saveStarted = new Promise(resolve => { saveIntercepted = resolve; });
+      const savePattern = `**/api/cms/collections/articles/records/${a.id}`;
+      let aPuts = 0;
+      const saveHandler = async route => {
+        try {
+          if (route.request().method() !== 'PUT') return await route.continue();
+          aPuts += 1;
+          const response = await route.fetch();
+          saveIntercepted();
+          await saveHold;
+          await route.fulfill({ response });
+        } catch {
+          // The route was released by unroute/cleanup; nothing to assert here.
+        }
+      };
+      await page.route(savePattern, saveHandler); routes.push([savePattern, saveHandler]);
+      await page.getByRole('textbox', { name: 'Title', exact: true }).fill('Async review A saved');
+      await saveNow();
+      await saveStarted;
+      await page.getByRole('button', { name: 'Async review B', exact: true }).click();
+      const openedB = () => page.waitForFunction(() => [...document.querySelectorAll('input')].some(el => el.value === 'Async review B'));
+      if (autosaves) {
+        // Autosave: leaving A waits for A's in-flight save (it is flushed, never
+        // discarded), so A's late response can only land while A is still open.
+        await page.waitForTimeout(400);
+        check(await page.getByRole('textbox', { name: 'Title', exact: true }).inputValue() === 'Async review A saved' && await page.getByRole('alertdialog').count() === 0, 'navigation waits for the in-flight A save instead of discarding it');
+        releaseSave();
+        await openedB();
+      } else {
+        // The explicit-save editor asks to discard; the late A response must not touch B.
+        await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
+        await openedB();
+      }
+      await page.getByRole('textbox', { name: 'Title', exact: true }).fill('Async review B unsaved');
+      if (!autosaves) releaseSave();
+      await page.waitForFunction(() => ![...document.querySelectorAll('button, [role="status"]')].some(el => el.textContent === 'Saving…'));
+      await page.waitForTimeout(150);
+      check(await page.getByRole('textbox', { name: 'Title', exact: true }).inputValue() === 'Async review B unsaved', 'late A save preserves B values');
+      if (autosaves) {
+        // Under autosave the guard is the flush: B's edit must reach the server, and A's held save must not land on B.
+        const serverB = await serverEventually(b.id, record => record.values.title === 'Async review B unsaved');
+        const serverA = (await (await page.request.get(`${base}/${a.id}`, { headers })).json()).data;
+        check(serverB.values.title === 'Async review B unsaved' && serverA.values.title === 'Async review A saved', 'late A save preserves B dirty baseline (autosave flushes B, A keeps its own value)');
+      } else {
+        await page.getByRole('button', { name: 'Back to table', exact: true }).click();
+        await page.getByRole('alertdialog').waitFor();
+        check(await page.getByRole('alertdialog').count() === 1, 'late A save preserves B dirty baseline and navigation guard');
+        await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel', exact: true }).click();
+      }
+      await page.screenshot({ path: `${env.out}/${env.tag}-race-save-baseline.png` });
+      await page.unroute(savePattern, saveHandler);
+      if (!autosaves) {
+        await page.getByRole('button', { name: 'Discard changes', exact: true }).click();
+        await page.getByRole('alertdialog').getByRole('button', { name: 'Discard changes', exact: true }).click();
+      }
+      await saved();
+
+      // Simulate only the promotion/deploy response to isolate the refresh race;
+      // no global queue or external deployment is mutated by this scenario.
+      let releaseRefresh;
+      const refreshHold = new Promise(resolve => { releaseRefresh = resolve; releases.push(resolve); });
+      let refreshIntercepted;
+      const refreshStarted = new Promise(resolve => { refreshIntercepted = resolve; });
+      let interceptRefresh = false;
+      const refreshPattern = `**/api/cms/collections/articles/records/${b.id}`;
+      const refreshHandler = async route => {
+        try {
+          if (!interceptRefresh || route.request().method() !== 'GET') return await route.continue();
+          const response = await route.fetch();
+          refreshIntercepted();
+          await refreshHold;
+          await route.fulfill({ response });
+        } catch {
+          // Released by cleanup.
+        }
+      };
+      const publishPattern = '**/api/cms/publish';
+      const publishHandler = route => route.fulfill({ json: { ok: true, data: { published: 0 } } });
+      const deployPattern = '**/api/deploy';
+      const deployHandler = route => route.fulfill({ json: { ok: true, data: { triggered: false, state: 'unconfigured', triggeredAt: new Date().toISOString(), message: 'Isolated async review; no deployment requested.' } } });
+      await page.route(refreshPattern, refreshHandler); routes.push([refreshPattern, refreshHandler]);
+      await page.route(publishPattern, publishHandler); routes.push([publishPattern, publishHandler]);
+      await page.route(deployPattern, deployHandler); routes.push([deployPattern, deployHandler]);
+      await page.getByRole('button', { name: /^Publish site/ }).click();
+      await page.getByRole('dialog', { name: 'Review publication', exact: true }).waitFor();
+      interceptRefresh = true;
+      await page.getByRole('dialog', { name: 'Review publication', exact: true }).getByRole('button', { name: /^(Publish \d+ items?|Rebuild site)$/ }).click();
+      await refreshStarted;
+      await page.getByRole('textbox', { name: 'Title', exact: true }).fill('Typed during publication refresh');
+      const refreshed = page.waitForResponse(response => response.url().endsWith(`/records/${b.id}`) && response.request().method() === 'GET');
+      releaseRefresh();
+      await refreshed;
+      await page.waitForTimeout(100);
+      // Explicit-save editor: dirty indicator. Autosave editor: either still dirty or already saving the typed value.
+      if (autosaves) await page.waitForFunction(() => [...document.querySelectorAll('[role="status"]')].some(el => /^(Unsaved changes|Saving…|Saved)/.test(el.textContent)));
+      else await page.waitForFunction(() => [...document.querySelectorAll('[role="status"]')].some(el => el.textContent === 'Unsaved changes'));
+      check(await page.getByRole('textbox', { name: 'Title', exact: true }).inputValue() === 'Typed during publication refresh', 'publication refresh preserves in-flight typing');
+      if (autosaves) {
+        const serverB = await serverEventually(b.id, record => record.values.title === 'Typed during publication refresh');
+        check(serverB.values.title === 'Typed during publication refresh', 'publication refresh retains the edit (autosave persisted it)');
+      } else {
+        await page.getByRole('button', { name: 'Back to table', exact: true }).click();
+        await page.getByRole('alertdialog').waitFor();
+        check(await page.getByRole('alertdialog').count() === 1, 'publication refresh retains dirty guard');
+        await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
+      }
+      await page.unroute(refreshPattern, refreshHandler);
+      await page.unroute(publishPattern, publishHandler);
+      await page.unroute(deployPattern, deployHandler);
+      if (autosaves) await page.getByRole('button', { name: 'Back to table', exact: true }).click();
+
+      let releaseCreate;
+      const createHold = new Promise(resolve => { releaseCreate = resolve; releases.push(resolve); });
+      let createIntercepted;
+      const createStarted = new Promise(resolve => { createIntercepted = resolve; });
+      const createPattern = '**/api/cms/collections/articles/records';
+      const createHandler = async route => {
+        try {
+          if (route.request().method() !== 'POST') return await route.continue();
+          const response = await route.fetch();
+          const body = await response.json();
+          if (body.ok) createdIds.push(body.data.id);
+          createIntercepted();
+          await createHold;
+          await route.fulfill({ response });
+        } catch {
+          // Released by cleanup.
+        }
+      };
+      await page.route(createPattern, createHandler); routes.push([createPattern, createHandler]);
+      await page.getByRole('button', { name: 'New Article', exact: true }).click();
+      await createStarted;
+      await page.getByRole('button', { name: /^Authors\s+\d+$/ }).click();
+      await page.getByRole('grid', { name: 'Authors table', exact: true }).waitFor();
+      releaseCreate();
+      await page.waitForTimeout(500);
+      check(await page.getByRole('grid', { name: 'Authors table', exact: true }).count() === 1, 'late article creation leaves Authors collection active');
+      check(await page.getByRole('textbox', { name: 'Title', exact: true }).count() === 0, 'late create cannot install article draft in Authors editor');
+      await page.screenshot({ path: `${env.out}/${env.tag}-race-create-navigation.png` });
+      return { env: { cms: env.cms, api: env.api, tag: env.tag }, saveModel: autosaves ? 'autosave' : 'explicit', results, putsForA: aPuts, finalStatus: await statusText() };
+    } finally {
+      for (const release of releases) release();
+      await page.waitForTimeout(200);
+      for (const [pattern, handler] of routes) await page.unroute(pattern, handler).catch(() => {});
+      for (const id of createdIds) await page.request.delete(`${base}/${id}`, { headers }).catch(() => {});
+    }
+  } finally {
+    await ctx.close();
+  }
+}
