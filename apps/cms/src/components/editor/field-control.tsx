@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Calculator, ExternalLink, Link2, Lock, TriangleAlert } from "lucide-react";
+import { Calculator, ExternalLink, Lock, TriangleAlert } from "lucide-react";
 import type { ReferenceUse } from "@three-acts/cms-schema";
 import { cn } from "@three-acts/utils";
 import type {
@@ -15,14 +15,14 @@ import type {
   VideoField
 } from "../../cms/types";
 import { isComputedField, isReadOnlyField, moveImageItem, parseImageGallery, parseImageValue, serializeImageGallery, serializeImageValue } from "../../cms/types";
-import { focusRing, FormField, Input, inputVariants, Select, Textarea, Tooltip } from "../atoms";
+import { FormField, Input, inputVariants, Select, Textarea, Tooltip } from "../atoms";
 import { AssetControl, FileControl, ImageControl, ImageGalleryControl, NumberInput, TagInput, Toggle, VideoControl } from "../atoms/editor";
 import { formatDateTime, fromDateTimeLocal, toDateTimeLocal } from "../../lib/format";
 import { LinkControl } from "../atoms/link-control";
 import { RichTextSkeleton } from "../rich-text/rich-text-skeleton";
 import { ReferenceControl } from "./reference-control";
 import { StructuredControl } from "./structured-control";
-import { describeReferenceCount } from "../../lib/reference-uses";
+import { MultiReferenceControl } from "./multi-reference-control";
 
 const MarkdownControl = lazy(() => import("./markdown-control").then(module => ({ default: module.MarkdownControl })));
 
@@ -57,8 +57,6 @@ export type FieldControlProps = {
   slugFromTitle?: boolean;
   /** Slug fields: records in other collections pointing at the saved slug — it can't change while they do. */
   references?: readonly ReferenceUse[];
-  /** Opens one of `references` (to point it elsewhere first). */
-  onOpenReference?: (use: ReferenceUse) => void;
 };
 
 function readOnlyDisplay(field: CmsField, value: CmsRecordValue): string {
@@ -139,7 +137,7 @@ function toNumberValue(value: CmsRecordValue): number | null {
 }
 
 export function FieldControl(props: FieldControlProps) {
-  const { error, field, fields, liveValue, onAssetUpload, onGalleryUpload, onGalleryItemUpload, onOpenReference, onUpdateValue, readOnly, recordId, references, slugFromTitle, uploadingField, value: storedValue } = props;
+  const { error, field, fields, liveValue, onAssetUpload, onGalleryUpload, onGalleryItemUpload, onUpdateValue, readOnly, recordId, references, slugFromTitle, uploadingField, value: storedValue } = props;
   const value = storedValue ?? "";
   // Non-Base UI controls (uploads and CodeMirror) need explicit associations.
   const uploadId = `${recordId}-${field.key}`;
@@ -149,6 +147,7 @@ export function FieldControl(props: FieldControlProps) {
   // status even though the money fields are set by checkout).
   const fieldReadOnly = readOnly || isReadOnlyField(field);
 
+  if (field.type === "reference" && field.cardinality === "multiple") return <MultiReferenceControl error={error} field={field} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} value={String(value)} />;
   if (field.cardinality === "multiple" || field.type === "object") return <StructuredControl {...props} readOnly={fieldReadOnly} />;
   if (field.type === "reference") return <ReferenceControl error={error} excludedIds={props.referenceExcludedIds} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} />;
   if (field.type === "markdown") return <Suspense fallback={<RichTextSkeleton />}><MarkdownControl error={error} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} /></Suspense>;
@@ -437,7 +436,7 @@ export function FieldControl(props: FieldControlProps) {
           value={String(value)}
         />
         {slugFromTitle && String(value) !== "" ? <p className="m-0 text-ui text-cms-subtle">Generated from the title — edit to override.</p> : null}
-        {references?.length ? <ReferenceUsesNote id={referenceUsesId} onOpen={onOpenReference} uses={references} /> : null}
+        {lockedByReferences ? <p className="m-0 text-ui text-cms-subtle" id={referenceUsesId}>This slug is in use. Manage its references in Relations below.</p> : null}
         {liveSlugChanged ? (
           // Static text (it names the live URL, not the one being typed) so it is announced once.
           <div className="flex items-start gap-2 rounded-cms border border-cms-line-strong bg-cms-raised px-2.5 py-2 text-ui text-cms-text" role="status">
@@ -472,38 +471,5 @@ export function FieldControl(props: FieldControlProps) {
         value={field.type === "datetime" ? toDateTimeLocal(String(value ?? "")) : String(value)}
       />
     </FormField>
-  );
-}
-
-const SHOWN_USES = 5;
-
-/** "Used by 4 articles — the slug can't change while they point at it", with the records to open. */
-function ReferenceUsesNote({ id, onOpen, uses }: { id: string; onOpen?: (use: ReferenceUse) => void; uses: readonly ReferenceUse[] }) {
-  const shown = uses.slice(0, SHOWN_USES);
-  return (
-    <div className="grid gap-1.5 rounded-cms border border-cms-line-strong bg-cms-raised px-2.5 py-2 text-ui text-cms-text" data-reference-uses="" id={id}>
-      <p className="m-0 flex items-start gap-2">
-        <Link2 aria-hidden="true" className="mt-0.5 shrink-0 text-cms-muted" size={13} />
-        <span className="min-w-0">Used by {describeReferenceCount([...uses])} — the slug can't change while they point at it.</span>
-      </p>
-      <ul aria-label="Records using this slug" className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 pl-5">
-        {shown.map((use) => (
-          <li className="min-w-0" key={`${use.collectionId}:${use.id}`}>
-            {onOpen ? (
-              <button
-                className={cn("max-w-full truncate rounded-cms-sm text-left font-medium underline decoration-cms-muted underline-offset-2 hover:decoration-cms-text", focusRing)}
-                onClick={() => onOpen(use)}
-                type="button"
-              >
-                {use.title}
-              </button>
-            ) : (
-              <span className="text-cms-muted">{use.title}</span>
-            )}
-          </li>
-        ))}
-        {uses.length > SHOWN_USES ? <li className="text-cms-subtle">and {uses.length - SHOWN_USES} more</li> : null}
-      </ul>
-    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link2 } from "lucide-react";
 import type { CmsRecord, PrimitiveField, ReferenceField } from "../../cms/types";
 import { useCmsBackend } from "../../cms/backend-context";
@@ -10,6 +10,10 @@ type ReferenceControlProps = {
   field: (PrimitiveField & { reference: NonNullable<PrimitiveField["reference"]> }) | ReferenceField;
   excludedIds?: string[];
   readOnly?: boolean;
+  /** The containing multi-reference field owns the one visible label. */
+  hideLabel?: boolean;
+  /** Focus the picker when its choices finish loading. */
+  autoFocus?: boolean;
   onChange: (value: string) => void;
   value: string;
   /** A message for this field from outside (e.g. the API refused to queue the record): shown inline, trigger marked invalid. */
@@ -24,13 +28,15 @@ type ChoiceState = {
 };
 
 /** A relationship picker backed by the injected CMS adapter, with string storage. */
-export function ReferenceControl({ error, field, onChange, value, excludedIds = [], readOnly }: ReferenceControlProps) {
+export function ReferenceControl({ error, field, onChange, value, excludedIds = [], readOnly, hideLabel = false, autoFocus = false }: ReferenceControlProps) {
   const { data } = useCmsBackend();
   const collectionId = field.type === "reference" ? field.collectionId : field.reference.collectionId;
   const valueField = field.type === "reference" ? undefined : field.reference.valueField;
   const source = `${collectionId}:${valueField ?? "$id"}`;
   const [choices, setChoices] = useState<ChoiceState | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const autoFocusPending = useRef(autoFocus);
 
   useEffect(() => {
     let current = true;
@@ -105,23 +111,38 @@ export function ReferenceControl({ error, field, onChange, value, excludedIds = 
     }
   }
 
+  useEffect(() => {
+    if (!autoFocusPending.current || loading || state?.error) return;
+    autoFocusPending.current = false;
+    const frame = requestAnimationFrame(() => pickerRef.current?.querySelector<HTMLButtonElement>("button:not([disabled])")?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(frame);
+  }, [loading, state?.error]);
+
   return (
-    <FormField description={field.helpText} error={error} label={field.label} required={!readOnly && field.required}>
-      <Select
-        className="border-cms-connection-line bg-cms-connection-surface focus-visible:ring-cms-connection"
-        disabled={readOnly || loading || Boolean(state?.error)}
-        onValueChange={onChange}
-        options={options}
-        popupHeader={(
-          <div className="flex min-w-0 items-center gap-1.5 text-ui font-medium text-cms-connection">
-            <Link2 aria-hidden="true" className="shrink-0" size={12} />
-            <span className="truncate">{state?.collectionLabel ?? "Related collection"}</span>
-            <span className="shrink-0 text-cms-connection/70">·</span>
-            <span className="shrink-0 text-cms-connection/80">Reference target</span>
-          </div>
-        )}
-        value={value}
-      />
+    <FormField
+      className={hideLabel ? "mb-0 gap-0" : undefined}
+      description={hideLabel ? undefined : field.helpText}
+      error={error}
+      label={hideLabel ? <span className="sr-only">{field.label}</span> : field.label}
+      required={!readOnly && field.required}
+    >
+      <div ref={pickerRef}>
+        <Select
+          className="border-cms-connection-line bg-cms-connection-surface focus-visible:ring-cms-connection"
+          disabled={readOnly || loading || Boolean(state?.error)}
+          onValueChange={onChange}
+          options={options}
+          popupHeader={(
+            <div className="flex min-w-0 items-center gap-1.5 text-ui font-medium text-cms-connection">
+              <Link2 aria-hidden="true" className="shrink-0" size={12} />
+              <span className="truncate">{state?.collectionLabel ?? "Related collection"}</span>
+              <span className="shrink-0 text-cms-connection/70">·</span>
+              <span className="shrink-0 text-cms-connection/80">Reference target</span>
+            </div>
+          )}
+          value={value}
+        />
+      </div>
       {loading ? <span className="text-ui text-cms-subtle" role="status">Loading related content…</span> : null}
       {state?.error ? (
         <div className="flex items-start justify-between gap-2">

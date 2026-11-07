@@ -4,7 +4,7 @@ import { RefreshCw, Trash2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { Button } from "./button";
 import { matchesAccept } from "./file-utils";
-import { buttonVariants, fileLabelFocusRing, focusRing, mediaActionClass, mediaDangerActionClass } from "./styles";
+import { buttonVariants, fileLabelFocusRing, focusRing } from "./styles";
 
 type RootProps = {
   children: ReactNode;
@@ -108,7 +108,7 @@ type ReplaceProps = {
 function Replace({ accept, describedBy, inputId, isUploading, object, onFile, onRejected }: ReplaceProps) {
   return (
     <label
-      className={cn(buttonVariants({ variant: "normal" }), mediaActionClass, isUploading ? "cursor-not-allowed opacity-50" : "cursor-pointer", fileLabelFocusRing)}
+      className={cn(buttonVariants({ variant: "normal" }), isUploading ? "cursor-not-allowed opacity-50" : "cursor-pointer", fileLabelFocusRing)}
     >
       <RefreshCw aria-hidden="true" size={13} />
       Replace
@@ -142,7 +142,7 @@ function Delete({ onClick, label = "Delete", object }: { onClick?: () => void; l
     return null;
   }
   return (
-    <Button aria-label={object ? `${label} ${object}` : undefined} className={mediaDangerActionClass} onClick={onClick}>
+    <Button aria-label={object ? `${label} ${object}` : undefined} onClick={onClick} variant="danger">
       <Trash2 aria-hidden="true" size={13} />
       {label}
     </Button>

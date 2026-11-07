@@ -21,6 +21,7 @@ import { groupEditorFields } from "./field-groups";
 import { describeSaveIssue, describeStatusIssue, planPublishActions, saveStateOf, type PublishActionKind } from "./save-state";
 import { isSlugLinked } from "../../workspace/slug";
 import { describeDeleteImpact, referencedValueFields } from "../../lib/reference-uses";
+import { RecordRelations } from "./record-relations";
 
 /** Whether other records point at the saved value of `key` (unknown counts as yes once a value is saved). */
 function slugInUse(view: RecordSessionView, key: string): boolean {
@@ -931,7 +932,6 @@ function FieldSlot({ editable, error, field, fields }: { editable: boolean; erro
       onGalleryUpload={actions.uploadGallery}
       onUpdateValue={actions.updateValue}
       liveValue={liveValue}
-      onOpenReference={actions.openReference}
       readOnly={!editable}
       recordId={recordId}
       references={references ?? undefined}
@@ -960,6 +960,16 @@ export function Details() {
       </div>
     </EditorSection>
   );
+}
+
+/** Incoming records, kept immediately above system metadata in the default layout. */
+export function Relations() {
+  const { actions } = useEditorSource();
+  const collectionId = useEditor(selectCollectionId);
+  const recordId = useEditor(selectRecordId);
+  const uses = useEditor(selectReferenceUses);
+  if (!collectionId || !recordId) return null;
+  return <RecordRelations collectionId={collectionId} onOpen={actions.openReference} recordId={recordId} uses={uses} />;
 }
 
 /** The draft through the site's renderer (registry `preview`). */
@@ -992,6 +1002,7 @@ export function Content({ children }: { children?: ReactNode }) {
   const body = children ?? (
     <>
       <Fields />
+      <Relations />
       <Details />
     </>
   );

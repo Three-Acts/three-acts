@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Plus } from "lucide-react";
+import { GripVertical, X, Plus } from "lucide-react";
 import {
   moveValue,
   parseImageGallery,
@@ -19,11 +19,16 @@ import {
 import { getImageDimensions } from "../../lib/image-dimensions";
 import { useCmsBackend } from "../../cms/backend-context";
 import { BareIconButton, Button, FormField, rememberAssetMeta } from "../atoms";
+import { SortableList } from "../atoms/sortable-list";
 import { FieldControl, type FieldControlProps } from "./field-control";
 
 function emptyValue(field: CmsField): CmsRecordValue {
   if (field.type === "object") return JSON.stringify({ id: crypto.randomUUID(), values: {} });
   return field.type === "boolean" ? false : "";
+}
+
+function objectIdentity(value: CmsRecordValue): string | undefined {
+  try { return parseObjectValue(value)?.id; } catch { return undefined; }
 }
 
 function hasValue(value: CmsRecordValue): boolean {
@@ -133,7 +138,7 @@ export function StructuredControl(props: FieldControlProps) {
       {parseError || error ? <p className="m-0 text-ui text-cms-danger" role="alert">{parseError || error}</p> : null}
       {busy ? <p className="m-0 text-ui text-cms-subtle" role="status">Uploading…</p> : null}
 
-      {items.map((raw, index) => {
+      <SortableList items={items} disabled={disabled} getKey={(raw, index) => { const id = isObject ? objectIdentity(raw) : undefined; return id ? `object:${id}` : `position:${index}`; }} onMove={(from, to) => change(moveValue(items, from, to))} renderItem={(raw, index, handleProps) => {
         let object = null;
         if (isObject) {
           try {
@@ -157,6 +162,18 @@ export function StructuredControl(props: FieldControlProps) {
         return (
           <fieldset aria-label={`${field.label}${multiple ? ` ${index + 1}` : ""}`} className="grid min-w-0 gap-2 border-0 border-t border-cms-line p-0 pt-2" disabled={Boolean(readOnly || busy)} key={identity}>
             <legend className={isObject && multiple ? "px-0 text-ui font-medium text-cms-muted" : "sr-only"}>{isObject && multiple ? `Item ${index + 1}` : field.label}</legend>
+            {!readOnly ? <div className="flex items-center justify-between gap-2">
+              {multiple ? <BareIconButton {...handleProps}><GripVertical aria-hidden="true" size={13} /></BareIconButton> : <span />}
+              <BareIconButton aria-label={`Remove ${field.label}${multiple ? ` item ${index + 1}` : ""}`} disabled={disabled} onClick={() => {
+                  const after = items.filter((_, itemIndex) => itemIndex !== index);
+                  const focusIndex = index < after.length ? index : after.length - 1;
+                  const focusIdentity = focusIndex >= 0
+                    ? (isObject ? objectIdentity(after[focusIndex]) : `${recordId}-${field.key}-${focusIndex}`) ?? "__add"
+                    : "__add";
+                  pendingFocus.current = focusIdentity;
+                  change(after);
+                }} ref={(node) => { actionRefs.current.set(identity, node); }}><X aria-hidden="true" size={13} /></BareIconButton>
+            </div> : null}
             {children.map(({ field: child, value: childValue, live: childLive }) => {
               const path = object ? `${schemaPath}.${child.key}` : schemaPath;
               const itemValue = childValue ?? "";
@@ -214,32 +231,10 @@ export function StructuredControl(props: FieldControlProps) {
               };
               return <FieldControl key={child.key} {...childProps} />;
             })}
-            {!readOnly ? (
-              <div className="flex items-center gap-1">
-                <Button disabled={disabled} onClick={() => {
-                  const after = items.filter((_, itemIndex) => itemIndex !== index);
-                  const focusIndex = index < after.length ? index : after.length - 1;
-                  const focusIdentity = focusIndex >= 0
-                    ? (isObject ? parseObjectValue(after[focusIndex])?.id : `${recordId}-${field.key}-${focusIndex}`) ?? "__add"
-                    : "__add";
-                  pendingFocus.current = focusIdentity;
-                  change(after);
-                }} ref={(node) => { actionRefs.current.set(identity, node); }} type="button" variant="danger">Remove {multiple ? `item ${index + 1}` : field.label}</Button>
-                {multiple ? (
-                  <>
-                    <BareIconButton aria-label={`Move ${field.label} item ${index + 1} up`} disabled={disabled || index === 0} onClick={() => { pendingFocus.current = object?.id ?? `${recordId}-${field.key}-${index - 1}`; change(moveValue(items, index, index - 1)); }}>
-                      <ArrowUp aria-hidden="true" size={13} />
-                    </BareIconButton>
-                    <BareIconButton aria-label={`Move ${field.label} item ${index + 1} down`} disabled={disabled || index === items.length - 1} onClick={() => { pendingFocus.current = object?.id ?? `${recordId}-${field.key}-${index + 1}`; change(moveValue(items, index, index + 1)); }}>
-                      <ArrowDown aria-hidden="true" size={13} />
-                    </BareIconButton>
-                  </>
-                ) : null}
-              </div>
-            ) : null}
+
           </fieldset>
         );
-      })}
+      }} />
 
       {!readOnly && !parseError && (multiple || !items.length) ? (
         <Button

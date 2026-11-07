@@ -1,9 +1,9 @@
-import type { ButtonHTMLAttributes, ReactElement } from "react";
+import type { ComponentPropsWithRef, ReactElement } from "react";
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cn } from "@three-acts/utils";
 import { iconButtonVariants } from "./styles";
 
-type BareIconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type BareIconButtonProps = ComponentPropsWithRef<"button"> & {
   /** Compose the button with a Base UI part, e.g. `<Tooltip.Trigger />`. */
   render?: ReactElement<Record<string, unknown>>;
   /** Set false when `render` is not a real <button> (e.g. an anchor) so Base UI adds the button semantics itself. */
