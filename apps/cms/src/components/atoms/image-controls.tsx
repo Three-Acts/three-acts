@@ -127,7 +127,7 @@ export function ImageControl({ field, value, inputId, isUploading, onFile, onCle
 
 type ImageGalleryControlProps = {
   field: ImageGalleryField;
-  /** Stored value: ImageValue[] JSON (or legacy single URL / empty). */
+  /** Stored value: ImageValue[] JSON (or empty); legacy plain URLs are supported only by ImageControl. */
   value: string;
   /** Base id; the dropzone and per-item replace inputs derive theirs from it. */
   inputIdBase: string;
