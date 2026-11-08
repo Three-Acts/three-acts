@@ -150,6 +150,7 @@ export function StructuredControl(props: FieldControlProps) {
         }
 
         const identity = object?.id ?? `${recordId}-${field.key}-${index}`;
+        const objectList = isObject && multiple;
         let liveObject = null;
         if (object) {
           try { liveObject = liveItems.map(parseObjectValue).find((candidate) => candidate?.id === object?.id) ?? null; }
@@ -159,21 +160,43 @@ export function StructuredControl(props: FieldControlProps) {
           ? field.type === "object" ? field.fields.map((child) => ({ field: child, value: object!.values[child.key], live: liveObject?.values[child.key] })) : []
           : [{ field: itemField, value: raw, live: liveItems[index] }];
 
+        const removeItem = () => {
+          const after = items.filter((_, itemIndex) => itemIndex !== index);
+          const focusIndex = index < after.length ? index : after.length - 1;
+          const focusIdentity = focusIndex >= 0
+            ? (isObject ? objectIdentity(after[focusIndex]) : `${recordId}-${field.key}-${focusIndex}`) ?? "__add"
+            : "__add";
+          pendingFocus.current = focusIdentity;
+          change(after);
+        };
+        const removeAction = (
+          <BareIconButton aria-label={`Remove ${field.label}${multiple ? ` item ${index + 1}` : ""}`} disabled={disabled} onClick={removeItem} ref={(node) => { actionRefs.current.set(identity, node); }}>
+            <X aria-hidden="true" size={13} />
+          </BareIconButton>
+        );
+
         return (
-          <fieldset aria-label={`${field.label}${multiple ? ` ${index + 1}` : ""}`} className="grid min-w-0 gap-2 border-0 border-t border-cms-line p-0 pt-2" disabled={Boolean(readOnly || busy)} key={identity}>
-            <legend className={isObject && multiple ? "px-0 text-ui font-medium text-cms-muted" : "sr-only"}>{isObject && multiple ? `Item ${index + 1}` : field.label}</legend>
-            {!readOnly ? <div className="flex items-center justify-between gap-2">
-              {multiple ? <BareIconButton {...handleProps}><GripVertical aria-hidden="true" size={13} /></BareIconButton> : <span />}
-              <BareIconButton aria-label={`Remove ${field.label}${multiple ? ` item ${index + 1}` : ""}`} disabled={disabled} onClick={() => {
-                  const after = items.filter((_, itemIndex) => itemIndex !== index);
-                  const focusIndex = index < after.length ? index : after.length - 1;
-                  const focusIdentity = focusIndex >= 0
-                    ? (isObject ? objectIdentity(after[focusIndex]) : `${recordId}-${field.key}-${focusIndex}`) ?? "__add"
-                    : "__add";
-                  pendingFocus.current = focusIdentity;
-                  change(after);
-                }} ref={(node) => { actionRefs.current.set(identity, node); }}><X aria-hidden="true" size={13} /></BareIconButton>
-            </div> : null}
+          <fieldset
+            aria-label={`${field.label}${multiple ? ` ${index + 1}` : ""}`}
+            className={objectList
+              ? "grid min-w-0 w-full gap-2 rounded-cms border border-cms-line-strong bg-cms-surface p-2"
+              : "grid min-w-0 gap-2 border-0 border-t border-cms-line p-0 pt-2"}
+            disabled={Boolean(readOnly || busy)}
+            key={identity}
+          >
+            <legend className="sr-only">{objectList ? `Item ${index + 1}` : field.label}</legend>
+            {objectList ? (
+              <div className="flex min-w-0 items-center gap-2 border-b border-cms-line pb-1.5">
+                {!readOnly ? <BareIconButton {...handleProps}><GripVertical aria-hidden="true" size={13} /></BareIconButton> : null}
+                <span className="min-w-0 flex-1 text-ui font-medium text-cms-text">Item {index + 1}</span>
+                {!readOnly ? removeAction : null}
+              </div>
+            ) : !readOnly ? (
+              <div className="flex items-center justify-between gap-2">
+                {multiple ? <BareIconButton {...handleProps}><GripVertical aria-hidden="true" size={13} /></BareIconButton> : <span />}
+                {removeAction}
+              </div>
+            ) : null}
             {children.map(({ field: child, value: childValue, live: childLive }) => {
               const path = object ? `${schemaPath}.${child.key}` : schemaPath;
               const itemValue = childValue ?? "";
