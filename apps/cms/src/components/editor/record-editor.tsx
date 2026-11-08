@@ -378,7 +378,7 @@ function useEditorUiController(rootRef: RefObject<HTMLElement | null>, compact: 
   return { ui, dialog };
 }
 
-function RootContent({ children, className, onBlur, ...props }: ComponentPropsWithRef<"section">) {
+function RootContent({ children, className, onBlur, ref: consumerRef, ...props }: ComponentPropsWithRef<"section">) {
   const source = useEditorSource();
   const title = useEditor(selectTitle);
   const editable = useEditor(selectEditable);
@@ -429,7 +429,7 @@ function RootContent({ children, className, onBlur, ...props }: ComponentPropsWi
     <EditorUiContext.Provider value={ui}>
       <Layout.Root
         aria-label={`${title} editor`}
-        ref={rootRef}
+        ref={consumerRef ? [rootRef, consumerRef] : rootRef}
         className={cn("transition-[opacity,translate] duration-200 ease-out starting:translate-x-1 starting:opacity-0", className)}
         {...props}
         // Leaving a field saves it right away (autosave sessions); a consumer's onBlur still runs.

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_root",
+  "role": "independent verifier",
+  "status": "PASS",
+  "startedAt": "2026-11-08T01:11:54.101Z",
+  "finishedAt": "2026-11-08T01:11:56.724Z",
+  "method": "Self-contained temporary Vite + Playwright Chrome harness mounted the real RecordEditor.Provider and RecordEditor.Root with selected-record source and heading focus intent.",
+  "sourceHashes": {
+    "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+    "apps/cms/src/components/editor/record-editor-layout.tsx": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c"
+  },
+  "checks": {
+    "objectRef": {
+      "attachedToRenderedSection": true,
+      "internalFocusIntentReachedChild": true,
+      "nativeAriaAndDataPropsPreserved": true,
+      "focusIntentConsumed": 1,
+      "detachedOnUnmount": true
+    },
+    "callbackRef": {
+      "attachedToRenderedSection": true,
+      "internalFocusIntentReachedChild": true,
+      "nativeAriaAndDataPropsPreserved": true,
+      "focusIntentConsumed": 2,
+      "callbackSequence": [
+        "section",
+        null
+      ],
+      "detachedOnUnmount": true
+    },
+    "pageErrors": []
+  },
+  "cleanup": {
+    "temporaryHarnessFilesRemoved": true,
+    "viteServerStopped": true
+  },
+  "runner": "docs/design-system/triads/record_editor_root/ref-composition-check.mjs"
+}

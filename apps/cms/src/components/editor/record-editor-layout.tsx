@@ -8,8 +8,16 @@ import { ScrollArea } from "../atoms";
  * the regions they need; normal DOM props and refs remain available on the
  * semantic parts instead of becoming another configuration API.
  */
-export function Root({ className, ...props }: ComponentPropsWithRef<"section">) {
-  return <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg", className)} {...props} />;
+type RootProps = Omit<ComponentPropsWithRef<"section">, "ref"> & {
+  ref?: ComponentPropsWithRef<"section">["ref"] | NonNullable<ComponentPropsWithRef<"section">["ref"]>[];
+};
+
+export function Root({ className, ref, ...props }: RootProps) {
+  return useRender({
+    defaultTagName: "section",
+    ref,
+    props: { ...props, className: cn("flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg", className) }
+  });
 }
 
 /**
