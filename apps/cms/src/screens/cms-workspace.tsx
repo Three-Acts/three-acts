@@ -235,7 +235,7 @@ function ErrorToasts() {
     // and a cleanup would cancel the toast before it ever showed.
     const message = error;
     window.setTimeout(() => {
-      toast.push({ tone: "error", title: "Something went wrong", description: message, duration: 8000 });
+      toast.push({ tone: "error", emphasis: "tinted", title: "Something went wrong", description: message, duration: 8000 });
     }, 0);
     // Reset back to null so the next error — even with identical text —
     // is a genuine state transition the toast effect will react to.
@@ -304,6 +304,7 @@ function BulkIssueToast() {
     };
     const options = {
       tone: "error" as const,
+      emphasis: "tinted" as const,
       title: issue.records.length ? `${verbs.cant} ${issue.records.length} of ${total}. Nothing was changed.` : `${verbs.cant} the selected items.`,
       description: issue.records.length ? undefined : `${issue.message} Nothing was changed.`,
       content: issue.records.length ? <RefusedRecords onOpen={openRecord} records={issue.records} /> : undefined,

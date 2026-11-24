@@ -52,6 +52,14 @@
   --color-cms-danger-line: #4a2a23;
   --color-cms-danger-action-line: #A35D4E;
   --color-cms-danger-action-hover: #3D2420;
+  /* Tinted surfaces for the other tones (tinted toasts), each over the bg in
+   * its status hue, with a line one step up — the danger pair's recipe. */
+  --color-cms-success-surface: #1A2A20;
+  --color-cms-success-line: #2D4A37;
+  --color-cms-pending-surface: #1B2532;
+  --color-cms-pending-line: #2F4259;
+  --color-cms-draft-surface: #2D2216;
+  --color-cms-draft-line: #4D3923;
 
   --color-cms-connection: #C5A5EF;
   --color-cms-connection-surface: #2D2538;

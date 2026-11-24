@@ -1,13 +1,20 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
-import { CheckCircle2, Info, Loader2, X, XCircle } from "lucide-react";
+import { CheckCircle2, Info, Loader2, TriangleAlert, X, XCircle } from "lucide-react";
 import { Toast } from "@base-ui/react/toast";
 import { cn } from "@three-acts/utils";
 import { Button } from "./button";
 import { focusRing, popupSurfaceClass } from "./styles";
 
-export type ToastTone = "loading" | "success" | "error" | "info";
+export type ToastTone = "loading" | "success" | "error" | "warning" | "info";
+
+/**
+ * `neutral` (the default) is the plain surface with a tone-coloured icon, for
+ * confirmations and progress. `tinted` fills the whole toast with the tone's
+ * surface and line, like an inline alert, for failures that need attention.
+ */
+export type ToastEmphasis = "neutral" | "tinted";
 
 export type ToastAction = { label: string; onClick: () => void };
 
@@ -23,9 +30,10 @@ export type ToastOptions = {
   actions?: ToastAction[];
   /** Runs when the toast closes: its close button, a swipe, or `dismiss`. */
   onClose?: () => void;
+  emphasis?: ToastEmphasis;
 };
 
-type ToastData = { content?: ReactNode; actions?: ToastAction[] };
+type ToastData = { content?: ReactNode; actions?: ToastAction[]; emphasis?: ToastEmphasis };
 
 type ToastApi = {
   push: (options: ToastOptions) => string;
@@ -33,11 +41,12 @@ type ToastApi = {
   dismiss: (id: string) => void;
 };
 
-const toneStyles: Record<ToastTone, { icon: ReactNode; accent: string }> = {
-  loading: { icon: <Loader2 size={14} className="animate-spin" />, accent: "text-cms-pending" },
-  success: { icon: <CheckCircle2 size={14} />, accent: "text-cms-success" },
-  error: { icon: <XCircle size={14} />, accent: "text-cms-danger" },
-  info: { icon: <Info size={14} />, accent: "text-cms-muted" }
+const toneStyles: Record<ToastTone, { icon: ReactNode; accent: string; tinted: string }> = {
+  loading: { icon: <Loader2 size={14} className="animate-spin" />, accent: "text-cms-pending", tinted: "border-cms-pending-line bg-cms-pending-surface" },
+  success: { icon: <CheckCircle2 size={14} />, accent: "text-cms-success", tinted: "border-cms-success-line bg-cms-success-surface" },
+  error: { icon: <XCircle size={14} />, accent: "text-cms-danger", tinted: "border-cms-danger-line bg-cms-danger-surface" },
+  warning: { icon: <TriangleAlert size={14} />, accent: "text-cms-draft", tinted: "border-cms-draft-line bg-cms-draft-surface" },
+  info: { icon: <Info size={14} />, accent: "text-cms-muted", tinted: "border-cms-pending-line bg-cms-pending-surface" }
 };
 
 function toneOf(type: string | undefined): ToastTone {
@@ -47,14 +56,14 @@ function toneOf(type: string | undefined): ToastTone {
 // Tone maps onto Base UI's `type`, which drives the icon and accent below.
 // `timeout: 0` keeps a toast up until it is updated or dismissed — the publish
 // flow relies on that to move one toast through queued → building → deployed.
-function toBaseOptions({ actions, content, description, duration, onClose, title, tone }: ToastOptions) {
+function toBaseOptions({ actions, content, description, duration, emphasis, onClose, title, tone }: ToastOptions) {
   return {
     title,
     description,
     type: tone ?? "info",
     timeout: duration ?? 0,
     priority: tone === "error" ? ("high" as const) : ("low" as const),
-    data: { content, actions } satisfies ToastData,
+    data: { content, actions, emphasis } satisfies ToastData,
     // Only set when given, so an update that omits it keeps the original.
     ...(onClose ? { onClose } : {})
   };
@@ -86,6 +95,7 @@ function ToastList() {
   return toasts.map((toast) => {
     const tone = toneOf(toast.type);
     const data = toast.data as ToastData | undefined;
+    const tinted = data?.emphasis === "tinted";
 
     return (
       <Toast.Root
@@ -96,13 +106,14 @@ function ToastList() {
           // The surface without the popups' scale motion: toasts slide and fade.
           popupSurfaceClass,
           "pointer-events-auto flex items-start gap-2.5 px-3 py-2.5 text-ui",
+          tinted && toneStyles[tone].tinted,
           // Opacity and translate only (compositor properties); never `transition-all`.
           "transition-[opacity,translate] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0"
         )}
       >
         <span className={cn("mt-px shrink-0", toneStyles[tone].accent)}>{toneStyles[tone].icon}</span>
         <div className="min-w-0 flex-1">
-          <Toast.Title className="m-0 font-semibold" />
+          <Toast.Title className={cn("m-0 font-semibold", tinted && toneStyles[tone].accent)} />
           {toast.description ? <Toast.Description className="m-0 mt-0.5 text-cms-muted" /> : null}
           {data?.content ? <div className="mt-1.5">{data.content}</div> : null}
           {data?.actions?.length ? (
