@@ -103,7 +103,8 @@ export const buttonVariants = cv({
   ],
   variants: {
     variant: {
-      normal: [`bg-cms-surface text-cms-text hover:bg-cms-raised ${controlShadow}`, ...filledDisabled],
+      // Raised, so a normal button still reads on a surface-filled card; hover lifts one step further.
+      normal: [`bg-cms-raised text-cms-text hover:bg-cms-elevated ${controlShadow}`, ...filledDisabled],
       // The signature: light text on the accent. The accent means "you can act here".
       primary: [`bg-cms-accent text-cms-accent-ink hover:bg-cms-accent-hover active:bg-cms-accent-press ${controlShadow}`, ...filledDisabled],
       // A deeper red than the coral `text-cms-danger`, so white text clears AA (see theme.css).
@@ -124,7 +125,7 @@ export const iconButtonVariants = cv({
   variants: {
     tone: {
       bare: ["size-6 pointer-coarse:size-10 text-cms-muted hover:bg-cms-raised hover:text-cms-text"],
-      raised: [`size-7 pointer-coarse:size-10 bg-cms-surface text-cms-text hover:bg-cms-raised ${controlShadow}`]
+      raised: [`size-7 pointer-coarse:size-10 bg-cms-raised text-cms-text hover:bg-cms-elevated ${controlShadow}`]
     }
   },
   defaultVariants: { tone: "bare" }

@@ -14,6 +14,9 @@
   --color-cms-bg: #1A1A19;
   --color-cms-surface: #232323;
   --color-cms-raised: #2E2E2D;
+  /* One step above raised: the hover fill for raised controls (normal buttons,
+   * raised icon buttons), so a button still reads on a surface-filled card. */
+  --color-cms-elevated: #393938;
   --color-cms-line: #2A2929;
   --color-cms-line-strong: #373736;
   --color-cms-track: #525252;
