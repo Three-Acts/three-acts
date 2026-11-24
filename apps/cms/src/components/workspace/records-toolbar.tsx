@@ -153,7 +153,7 @@ export function DeleteSelected(props: ActionProps) {
 
 /** The bulk "Update items" status menu; each option carries its own enabled state. */
 export function UpdateItems(props: Omit<ComponentPropsWithRef<typeof MenuButton>, "label"> & { label?: string }) {
-  return <MenuButton label="Update items" {...props} />;
+  return <MenuButton data-toolbar-action="update-items" label="Update items" {...props} />;
 }
 
 /** A divider before Cancel; hidden on narrow screens, where the row wraps and it would dangle. */

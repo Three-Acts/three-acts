@@ -4,9 +4,12 @@ import type { ReactNode } from "react";
 import { CheckCircle2, Info, Loader2, X, XCircle } from "lucide-react";
 import { Toast } from "@base-ui/react/toast";
 import { cn } from "@three-acts/utils";
+import { Button } from "./button";
 import { focusRing, popupSurfaceClass } from "./styles";
 
 export type ToastTone = "loading" | "success" | "error" | "info";
+
+export type ToastAction = { label: string; onClick: () => void };
 
 export type ToastOptions = {
   tone?: ToastTone;
@@ -14,7 +17,15 @@ export type ToastOptions = {
   description?: string;
   /** Auto-dismiss after this many ms. Omit to keep the toast until updated/dismissed. */
   duration?: number;
+  /** Content under the description, e.g. the records a bulk action refused. */
+  content?: ReactNode;
+  /** Buttons under the content. They don't close the toast on their own. */
+  actions?: ToastAction[];
+  /** Runs when the toast closes: its close button, a swipe, or `dismiss`. */
+  onClose?: () => void;
 };
+
+type ToastData = { content?: ReactNode; actions?: ToastAction[] };
 
 type ToastApi = {
   push: (options: ToastOptions) => string;
@@ -36,19 +47,24 @@ function toneOf(type: string | undefined): ToastTone {
 // Tone maps onto Base UI's `type`, which drives the icon and accent below.
 // `timeout: 0` keeps a toast up until it is updated or dismissed — the publish
 // flow relies on that to move one toast through queued → building → deployed.
-function toBaseOptions({ description, duration, title, tone }: ToastOptions) {
+function toBaseOptions({ actions, content, description, duration, onClose, title, tone }: ToastOptions) {
   return {
     title,
     description,
     type: tone ?? "info",
     timeout: duration ?? 0,
-    priority: tone === "error" ? ("high" as const) : ("low" as const)
+    priority: tone === "error" ? ("high" as const) : ("low" as const),
+    data: { content, actions } satisfies ToastData,
+    // Only set when given, so an update that omits it keeps the original.
+    ...(onClose ? { onClose } : {})
   };
 }
 
 /**
- * Base UI Toast, styled for the CMS. Toasts render bottom-right and can be
- * swiped away or dismissed with the close button. Base UI puts the newest toast
+ * Base UI Toast, styled for the CMS. Toasts render bottom-right, over the
+ * page rather than in its flow, so nothing shifts when one appears; they slide
+ * in to be noticed and can be swiped away or dismissed with the close button.
+ * Without a `duration` a toast stays until it is dismissed. Base UI puts the newest toast
  * first in the list, so the column is reversed to keep it nearest the corner.
  */
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -69,9 +85,11 @@ function ToastList() {
 
   return toasts.map((toast) => {
     const tone = toneOf(toast.type);
+    const data = toast.data as ToastData | undefined;
 
     return (
       <Toast.Root
+        data-cms-toast=""
         key={toast.id}
         toast={toast}
         className={cn(
@@ -86,6 +104,16 @@ function ToastList() {
         <div className="min-w-0 flex-1">
           <Toast.Title className="m-0 font-semibold" />
           {toast.description ? <Toast.Description className="m-0 mt-0.5 text-cms-muted" /> : null}
+          {data?.content ? <div className="mt-1.5">{data.content}</div> : null}
+          {data?.actions?.length ? (
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {data.actions.map((action) => (
+                <Button key={action.label} onClick={action.onClick}>
+                  {action.label}
+                </Button>
+              ))}
+            </div>
+          ) : null}
         </div>
         <Toast.Close
           aria-label="Dismiss notification"

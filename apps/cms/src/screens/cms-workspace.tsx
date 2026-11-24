@@ -8,7 +8,7 @@ import { singularize } from "../lib/format";
 import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
 import { useCmsBackend } from "../cms/backend-context";
-import { Button, ConfirmDialog, focusRing, Select, useToast } from "../components/atoms";
+import { ConfirmDialog, focusRing, Select, useToast } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable, TopBar } from "../components/workspace";
 import type { WorkspaceTab } from "../components/workspace";
 import { RecordResultCount, RecordViewOptions } from "../components/workspace/record-filters";
@@ -154,6 +154,7 @@ function WorkspaceScreen({ onSignOut, user }: { onSignOut: () => Promise<void>; 
       ) : null}
       <ErrorToasts />
       <NoticeToasts />
+      <BulkIssueToast />
       <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} user={user} />
       {activeTab === "cms" ? <MobileCollectionPicker /> : null}
       <div className={cn("flex min-h-0", scrollAway ? "flex-none" : "flex-1")}>
@@ -263,6 +264,93 @@ function NoticeToasts() {
   }, [clearNotice, notice, toast]);
 
   return null;
+}
+
+const selectBulkIssue = (view: RecordListView) => view.bulkIssue;
+
+/**
+ * A refused bulk status change, as a persistent error toast (bottom right, over
+ * the table rather than pushing it down): which items failed and why — each
+ * name opens the item, where its refused fields can be completed — and the
+ * option to go ahead with the others. It stays until dismissed; dismissing it,
+ * or starting another bulk change, clears the issue.
+ */
+function BulkIssueToast() {
+  const toast = useToast();
+  const { guard } = useNavigationGuard();
+  const { list, session } = useWorkspaceActions();
+  const issue = useRecordList(selectBulkIssue);
+  const toastId = useRef<string | null>(null);
+  const latest = useRef(issue);
+
+  useEffect(() => {
+    latest.current = issue;
+    // Base UI's toast calls flush synchronously, which React rejects inside an
+    // effect body, so they run on the next task (see ErrorToasts).
+    if (!issue) {
+      const id = toastId.current;
+      toastId.current = null;
+      if (id) window.setTimeout(() => toast.dismiss(id), 0);
+      return;
+    }
+    const verbs = bulkVerbs[issue.status];
+    const total = issue.records.length + issue.otherIds.length;
+    const openRecord = (recordId: string) => {
+      const refused = issue.records.find((record) => record.id === recordId);
+      guard(() => {
+        if (refused) session.setPendingStatusIssue(recordId, { action: issue.status, message: refused.message, fields: refused.fields ?? [] });
+        session.select(recordId);
+      });
+    };
+    const options = {
+      tone: "error" as const,
+      title: issue.records.length ? `${verbs.cant} ${issue.records.length} of ${total}. Nothing was changed.` : `${verbs.cant} the selected items.`,
+      description: issue.records.length ? undefined : `${issue.message} Nothing was changed.`,
+      content: issue.records.length ? <RefusedRecords onOpen={openRecord} records={issue.records} /> : undefined,
+      actions: issue.otherIds.length ? [{ label: verbs.others(issue.otherIds.length), onClick: () => void list.updateStatus(issue.status, issue.otherIds) }] : undefined,
+      onClose: () => {
+        toastId.current = null;
+        // Closed from the keyboard inside the toast: carry on from the toolbar's
+        // bulk menu (or Select once selection mode has ended), not from <body>.
+        const fromToast = document.activeElement instanceof HTMLElement && document.activeElement.closest("[data-cms-toast]");
+        list.dismissBulkIssue();
+        if (fromToast) {
+          window.setTimeout(() => {
+            const target = document.querySelector<HTMLElement>('[data-toolbar-action="update-items"]') ?? document.querySelector<HTMLElement>('[data-toolbar-action="select"]');
+            target?.focus();
+          }, 0);
+        }
+      }
+    };
+    window.setTimeout(() => {
+      // A newer issue (or none) replaced this one before the task ran.
+      if (latest.current !== issue) return;
+      if (toastId.current) toast.update(toastId.current, options);
+      else toastId.current = toast.push(options);
+    }, 0);
+  }, [guard, issue, list, session, toast]);
+
+  return null;
+}
+
+/** The records a bulk change refused, each opening the item to fix it. */
+function RefusedRecords({ onOpen, records }: { onOpen: (recordId: string) => void; records: BulkIssue["records"] }) {
+  return (
+    <ul className="m-0 grid max-h-40 list-disc gap-1 overflow-y-auto pl-4 text-cms-muted">
+      {records.map((record) => (
+        <li key={record.id}>
+          <button
+            className={cn("rounded-cms-sm text-left font-medium text-cms-text underline decoration-cms-muted underline-offset-2 hover:decoration-cms-text", focusRing)}
+            onClick={() => onOpen(record.id)}
+            type="button"
+          >
+            “{record.title}”
+          </button>
+          {record.message ? ` — ${record.message}` : ""}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 const selectGroups = (view: CollectionsView) => view.groups;
@@ -462,28 +550,6 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
           </>
         )}
       </RecordsToolbar.Root>
-      {bulkIssue ? (
-        <BulkIssueBanner
-          issue={bulkIssue}
-          onDismiss={() => {
-            pendingFocus.current = "update-items";
-            list.dismissBulkIssue();
-          }}
-          onOpen={(recordId) => {
-            const refused = bulkIssue?.records.find((record) => record.id === recordId);
-            guard(() => {
-              if (refused && bulkIssue) {
-                session.setPendingStatusIssue(recordId, {
-                  action: bulkIssue.status,
-                  message: refused.message,
-                  fields: refused.fields ?? []
-                });
-              }
-              session.select(recordId);
-            });
-          }}
-        />
-      ) : null}
       {/* The footer shows the count; this keeps search and filter results announced without repeating it on screen. */}
       <RecordResultCount className="sr-only" count={filteredRecords.length} total={records.length} />
       <RecordTable
@@ -574,41 +640,3 @@ const bulkVerbs: Record<BulkIssue["status"], { cant: string; others: (count: num
   not_published: { cant: "Can't unpublish", others: (count) => `Unpublish the ${count} other${count === 1 ? "" : "s"}` }
 };
 
-/** A refused bulk status change: which items failed and why, and the option to go ahead with the rest. */
-function BulkIssueBanner({ issue, onDismiss, onOpen }: { issue: BulkIssue; onDismiss: () => void; onOpen: (recordId: string) => void }) {
-  const { list } = useWorkspaceActions();
-  const verbs = bulkVerbs[issue.status];
-  const total = issue.records.length + issue.otherIds.length;
-  return (
-    <div className="grid shrink-0 gap-2 border-b border-cms-danger-line bg-cms-danger-surface px-3 py-2.5 text-ui text-cms-text" role="alert">
-      {issue.records.length ? (
-        <>
-          <p className="m-0 font-medium">
-            {verbs.cant} {issue.records.length} of {total}. Nothing was changed.
-          </p>
-          <ul className="m-0 grid list-disc gap-1 pl-5">
-            {issue.records.map((record) => (
-              <li key={record.id}>
-                {/* Each name opens the item, where its refused fields can be completed. */}
-                <button
-                  className={cn("rounded-cms-sm text-left font-medium underline decoration-cms-muted underline-offset-2 hover:decoration-cms-text", focusRing)}
-                  onClick={() => onOpen(record.id)}
-                  type="button"
-                >
-                  “{record.title}”
-                </button>
-                {record.message ? ` — ${record.message}` : ""}
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
-        <p className="m-0">{verbs.cant} the selected items. {issue.message} Nothing was changed.</p>
-      )}
-      <div className="flex flex-wrap gap-2">
-        {issue.otherIds.length ? <Button onClick={() => void list.updateStatus(issue.status, issue.otherIds)}>{verbs.others(issue.otherIds.length)}</Button> : null}
-        <Button onClick={onDismiss}>Dismiss</Button>
-      </div>
-    </div>
-  );
-}
