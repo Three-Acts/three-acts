@@ -1,0 +1,4625 @@
+{
+  "schemaVersion": 1,
+  "name": "Three Acts CMS design-system source inventory",
+  "researchDate": "2026-11-07",
+  "repositoryRoot": "/Users/Craig/Developer/Projects/three-acts",
+  "sourceRevision": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+  "evidence": {
+    "method": "Static source inspection; CSS/Tailwind definitions are authoritative, not browser measurements. Utility spacing assumes Tailwind default --spacing 0.25rem and root16px. Current working tree may include newer changes than HEAD.",
+    "browserCoverage": "none in this inventory task",
+    "sources": [
+      "apps/cms/index.html",
+      "apps/cms/src/theme.css",
+      "apps/cms/src/styles.css",
+      "apps/cms/src/components/atoms/styles.ts"
+    ],
+    "limitations": [
+      "Only Dark theme exists in implementation. Light values are intentionally unresolved in this manifest; Figma Light mode requires an explicitly authored palette, not a claimed source match.",
+      "Record editor header height is content driven. Shared chrome header40 must not be applied as fixed height to every editor header.",
+      "Source utility index is lexical evidence; comments, responsive variants and overridden classes can coexist. Component sizing rules explain precedence."
+    ]
+  },
+  "figmaCollections": [
+    {
+      "name": "Base",
+      "purpose": "Raw color, typography primitives and number scale. No responsive/layout semantics.",
+      "modes": [
+        "Default"
+      ],
+      "groups": {
+        "color": [
+          {
+            "name": "color/171512",
+            "type": "COLOR",
+            "value": "#171512"
+          },
+          {
+            "name": "color/1a1a19",
+            "type": "COLOR",
+            "value": "#1A1A19"
+          },
+          {
+            "name": "color/1e4faf",
+            "type": "COLOR",
+            "value": "#1E4FAF"
+          },
+          {
+            "name": "color/2064ec",
+            "type": "COLOR",
+            "value": "#2064EC"
+          },
+          {
+            "name": "color/232323",
+            "type": "COLOR",
+            "value": "#232323"
+          },
+          {
+            "name": "color/2a2929",
+            "type": "COLOR",
+            "value": "#2A2929"
+          },
+          {
+            "name": "color/2b6df0",
+            "type": "COLOR",
+            "value": "#2B6DF0"
+          },
+          {
+            "name": "color/2d2538",
+            "type": "COLOR",
+            "value": "#2D2538"
+          },
+          {
+            "name": "color/2e2e2d",
+            "type": "COLOR",
+            "value": "#2E2E2D"
+          },
+          {
+            "name": "color/2e1d19",
+            "type": "COLOR",
+            "value": "#2E1D19"
+          },
+          {
+            "name": "color/343432",
+            "type": "COLOR",
+            "value": "#343432"
+          },
+          {
+            "name": "color/373736",
+            "type": "COLOR",
+            "value": "#373736"
+          },
+          {
+            "name": "color/392c49",
+            "type": "COLOR",
+            "value": "#392C49"
+          },
+          {
+            "name": "color/3d2420",
+            "type": "COLOR",
+            "value": "#3D2420"
+          },
+          {
+            "name": "color/40403d",
+            "type": "COLOR",
+            "value": "#40403D"
+          },
+          {
+            "name": "color/4a2a23",
+            "type": "COLOR",
+            "value": "#4A2A23"
+          },
+          {
+            "name": "color/525252",
+            "type": "COLOR",
+            "value": "#525252"
+          },
+          {
+            "name": "color/6f6f6a",
+            "type": "COLOR",
+            "value": "#6F6F6A"
+          },
+          {
+            "name": "color/70528f",
+            "type": "COLOR",
+            "value": "#70528F"
+          },
+          {
+            "name": "color/7fd3a0",
+            "type": "COLOR",
+            "value": "#7FD3A0"
+          },
+          {
+            "name": "color/9a9a98",
+            "type": "COLOR",
+            "value": "#9A9A98"
+          },
+          {
+            "name": "color/9cc2e8",
+            "type": "COLOR",
+            "value": "#9CC2E8"
+          },
+          {
+            "name": "color/a35d4e",
+            "type": "COLOR",
+            "value": "#A35D4E"
+          },
+          {
+            "name": "color/a8a8a7",
+            "type": "COLOR",
+            "value": "#A8A8A7"
+          },
+          {
+            "name": "color/ad2430",
+            "type": "COLOR",
+            "value": "#AD2430"
+          },
+          {
+            "name": "color/c5a5ef",
+            "type": "COLOR",
+            "value": "#C5A5EF"
+          },
+          {
+            "name": "color/c92e39",
+            "type": "COLOR",
+            "value": "#C92E39"
+          },
+          {
+            "name": "color/d4313e",
+            "type": "COLOR",
+            "value": "#D4313E"
+          },
+          {
+            "name": "color/efefee",
+            "type": "COLOR",
+            "value": "#EFEFEE"
+          },
+          {
+            "name": "color/ffffff",
+            "type": "COLOR",
+            "value": "#FFFFFF"
+          },
+          {
+            "name": "color/e4715c",
+            "type": "COLOR",
+            "value": "#E4715C"
+          },
+          {
+            "name": "color/e7a15a",
+            "type": "COLOR",
+            "value": "#E7A15A"
+          }
+        ],
+        "typography": {
+          "families": [
+            {
+              "name": "sans",
+              "css": "--font-sans",
+              "family": "Inter",
+              "fallbacks": [
+                "Avenir Next",
+                "ui-sans-serif",
+                "system-ui",
+                "sans-serif"
+              ],
+              "loadedWeights": [
+                400,
+                500,
+                600
+              ],
+              "features": {
+                "cv05": 1,
+                "ss03": 1
+              }
+            },
+            {
+              "name": "serif",
+              "css": "--font-serif",
+              "family": "Fraunces",
+              "fallbacks": [
+                "Georgia",
+                "serif"
+              ],
+              "loadedWeights": [
+                600
+              ],
+              "opticalSize": "9..144",
+              "use": "login display"
+            },
+            {
+              "name": "mono",
+              "css": "--font-mono",
+              "family": "JetBrains Mono",
+              "fallbacks": [
+                "ui-monospace",
+                "SFMono-Regular",
+                "monospace"
+              ],
+              "loadedWeights": [
+                400,
+                500
+              ],
+              "use": "identifiers, code, source"
+            }
+          ],
+          "weights": [
+            {
+              "name": "regular",
+              "value": 400
+            },
+            {
+              "name": "medium",
+              "value": 500
+            },
+            {
+              "name": "semibold",
+              "value": 600
+            }
+          ],
+          "scale": [
+            {
+              "name": "micro",
+              "fontSize": 10,
+              "lineHeight": 14
+            },
+            {
+              "name": "ui",
+              "fontSize": 11.5,
+              "lineHeight": 16
+            },
+            {
+              "name": "ui-lg",
+              "fontSize": 13,
+              "lineHeight": 20
+            },
+            {
+              "name": "title",
+              "fontSize": 15,
+              "lineHeight": 20
+            },
+            {
+              "name": "field",
+              "fontSize": 11.5,
+              "lineHeight": 18
+            },
+            {
+              "name": "display",
+              "fontSize": 26,
+              "lineHeight": 30
+            }
+          ],
+          "source": "apps/cms/src/theme.css"
+        },
+        "numbers": [
+          {
+            "name": "number/0",
+            "type": "FLOAT",
+            "value": 0
+          },
+          {
+            "name": "number/1",
+            "type": "FLOAT",
+            "value": 1
+          },
+          {
+            "name": "number/2",
+            "type": "FLOAT",
+            "value": 2
+          },
+          {
+            "name": "number/3",
+            "type": "FLOAT",
+            "value": 3
+          },
+          {
+            "name": "number/4",
+            "type": "FLOAT",
+            "value": 4
+          },
+          {
+            "name": "number/6",
+            "type": "FLOAT",
+            "value": 6
+          },
+          {
+            "name": "number/8",
+            "type": "FLOAT",
+            "value": 8
+          },
+          {
+            "name": "number/10",
+            "type": "FLOAT",
+            "value": 10
+          },
+          {
+            "name": "number/11",
+            "type": "FLOAT",
+            "value": 11
+          },
+          {
+            "name": "number/11.5",
+            "type": "FLOAT",
+            "value": 11.5
+          },
+          {
+            "name": "number/12",
+            "type": "FLOAT",
+            "value": 12
+          },
+          {
+            "name": "number/13",
+            "type": "FLOAT",
+            "value": 13
+          },
+          {
+            "name": "number/14",
+            "type": "FLOAT",
+            "value": 14
+          },
+          {
+            "name": "number/15",
+            "type": "FLOAT",
+            "value": 15
+          },
+          {
+            "name": "number/16",
+            "type": "FLOAT",
+            "value": 16
+          },
+          {
+            "name": "number/18",
+            "type": "FLOAT",
+            "value": 18
+          },
+          {
+            "name": "number/20",
+            "type": "FLOAT",
+            "value": 20
+          },
+          {
+            "name": "number/22",
+            "type": "FLOAT",
+            "value": 22
+          },
+          {
+            "name": "number/24",
+            "type": "FLOAT",
+            "value": 24
+          },
+          {
+            "name": "number/26",
+            "type": "FLOAT",
+            "value": 26
+          },
+          {
+            "name": "number/28",
+            "type": "FLOAT",
+            "value": 28
+          },
+          {
+            "name": "number/30",
+            "type": "FLOAT",
+            "value": 30
+          },
+          {
+            "name": "number/32",
+            "type": "FLOAT",
+            "value": 32
+          },
+          {
+            "name": "number/36",
+            "type": "FLOAT",
+            "value": 36
+          },
+          {
+            "name": "number/40",
+            "type": "FLOAT",
+            "value": 40
+          },
+          {
+            "name": "number/44",
+            "type": "FLOAT",
+            "value": 44
+          },
+          {
+            "name": "number/48",
+            "type": "FLOAT",
+            "value": 48
+          },
+          {
+            "name": "number/52",
+            "type": "FLOAT",
+            "value": 52
+          },
+          {
+            "name": "number/64",
+            "type": "FLOAT",
+            "value": 64
+          },
+          {
+            "name": "number/72",
+            "type": "FLOAT",
+            "value": 72
+          },
+          {
+            "name": "number/88",
+            "type": "FLOAT",
+            "value": 88
+          },
+          {
+            "name": "number/96",
+            "type": "FLOAT",
+            "value": 96
+          },
+          {
+            "name": "number/112",
+            "type": "FLOAT",
+            "value": 112
+          },
+          {
+            "name": "number/120",
+            "type": "FLOAT",
+            "value": 120
+          },
+          {
+            "name": "number/128",
+            "type": "FLOAT",
+            "value": 128
+          },
+          {
+            "name": "number/140",
+            "type": "FLOAT",
+            "value": 140
+          },
+          {
+            "name": "number/144",
+            "type": "FLOAT",
+            "value": 144
+          },
+          {
+            "name": "number/160",
+            "type": "FLOAT",
+            "value": 160.0
+          },
+          {
+            "name": "number/168",
+            "type": "FLOAT",
+            "value": 168
+          },
+          {
+            "name": "number/176",
+            "type": "FLOAT",
+            "value": 176
+          },
+          {
+            "name": "number/180",
+            "type": "FLOAT",
+            "value": 180
+          },
+          {
+            "name": "number/184",
+            "type": "FLOAT",
+            "value": 184
+          },
+          {
+            "name": "number/192",
+            "type": "FLOAT",
+            "value": 192
+          },
+          {
+            "name": "number/200",
+            "type": "FLOAT",
+            "value": 200
+          },
+          {
+            "name": "number/208",
+            "type": "FLOAT",
+            "value": 208
+          },
+          {
+            "name": "number/220",
+            "type": "FLOAT",
+            "value": 220.0
+          },
+          {
+            "name": "number/240",
+            "type": "FLOAT",
+            "value": 240
+          },
+          {
+            "name": "number/248",
+            "type": "FLOAT",
+            "value": 248
+          },
+          {
+            "name": "number/256",
+            "type": "FLOAT",
+            "value": 256
+          },
+          {
+            "name": "number/288",
+            "type": "FLOAT",
+            "value": 288
+          },
+          {
+            "name": "number/320",
+            "type": "FLOAT",
+            "value": 320
+          },
+          {
+            "name": "number/352",
+            "type": "FLOAT",
+            "value": 352
+          },
+          {
+            "name": "number/360",
+            "type": "FLOAT",
+            "value": 360
+          },
+          {
+            "name": "number/380",
+            "type": "FLOAT",
+            "value": 380
+          },
+          {
+            "name": "number/384",
+            "type": "FLOAT",
+            "value": 384
+          },
+          {
+            "name": "number/560",
+            "type": "FLOAT",
+            "value": 560
+          },
+          {
+            "name": "number/576",
+            "type": "FLOAT",
+            "value": 576
+          },
+          {
+            "name": "number/720",
+            "type": "FLOAT",
+            "value": 720.0
+          },
+          {
+            "name": "number/980",
+            "type": "FLOAT",
+            "value": 980
+          },
+          {
+            "name": "number/1024",
+            "type": "FLOAT",
+            "value": 1024
+          },
+          {
+            "name": "number/1152",
+            "type": "FLOAT",
+            "value": 1152
+          },
+          {
+            "name": "number/1280",
+            "type": "FLOAT",
+            "value": 1280
+          }
+        ]
+      }
+    },
+    {
+      "name": "Theme",
+      "purpose": "Semantic color aliases; exactly Light and Dark modes.",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "sourceImplementedModes": [
+        "Dark"
+      ],
+      "unresolvedModes": [
+        "Light"
+      ],
+      "variables": [
+        {
+          "name": "color/bg",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/1a1a19"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-bg"
+        },
+        {
+          "name": "color/surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/232323"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-surface"
+        },
+        {
+          "name": "color/raised",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/2e2e2d"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-raised"
+        },
+        {
+          "name": "color/line",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/2a2929"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-line"
+        },
+        {
+          "name": "color/line-strong",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/373736"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-line-strong"
+        },
+        {
+          "name": "color/track",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/525252"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-track"
+        },
+        {
+          "name": "color/action-bg",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/343432"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-action-bg"
+        },
+        {
+          "name": "color/action-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/40403d"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-action-hover"
+        },
+        {
+          "name": "color/action-line",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/6f6f6a"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-action-line"
+        },
+        {
+          "name": "color/text",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/efefee"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-text"
+        },
+        {
+          "name": "color/muted",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/a8a8a7"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-muted"
+        },
+        {
+          "name": "color/subtle",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/9a9a98"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-subtle"
+        },
+        {
+          "name": "color/scrim",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/171512"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-scrim"
+        },
+        {
+          "name": "color/accent",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/2064ec"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-accent"
+        },
+        {
+          "name": "color/accent-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/2b6df0"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-accent-hover"
+        },
+        {
+          "name": "color/accent-press",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/1e4faf"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-accent-press"
+        },
+        {
+          "name": "color/accent-ink",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/ffffff"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-accent-ink"
+        },
+        {
+          "name": "color/success",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/7fd3a0"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-success"
+        },
+        {
+          "name": "color/draft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/e7a15a"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-draft"
+        },
+        {
+          "name": "color/pending",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/9cc2e8"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-pending"
+        },
+        {
+          "name": "color/danger",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/e4715c"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-danger"
+        },
+        {
+          "name": "color/danger-fill",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/c92e39"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-danger-fill"
+        },
+        {
+          "name": "color/danger-fill-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/d4313e"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-danger-fill-hover"
+        },
+        {
+          "name": "color/danger-fill-press",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/ad2430"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-danger-fill-press"
+        },
+        {
+          "name": "color/danger-surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/2e1d19"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-danger-surface"
+        },
+        {
+          "name": "color/danger-line",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/4a2a23"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-danger-line"
+        },
+        {
+          "name": "color/danger-action-line",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/a35d4e"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-danger-action-line"
+        },
+        {
+          "name": "color/danger-action-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/3d2420"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-danger-action-hover"
+        },
+        {
+          "name": "color/connection",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/c5a5ef"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-connection"
+        },
+        {
+          "name": "color/connection-surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/2d2538"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-connection-surface"
+        },
+        {
+          "name": "color/connection-line",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/70528f"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-connection-line"
+        },
+        {
+          "name": "color/connection-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Dark": {
+              "alias": "Base/color/392c49"
+            },
+            "Light": null
+          },
+          "css": "--color-cms-connection-hover"
+        }
+      ]
+    },
+    {
+      "name": "Layout",
+      "purpose": "Component geometry, region dimensions and size constraints.",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "chrome/headerHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/40"
+        },
+        {
+          "name": "button/smHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/24"
+        },
+        {
+          "name": "button/mdHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/28"
+        },
+        {
+          "name": "button/coarseMinTarget",
+          "type": "FLOAT",
+          "alias": "Base/number/40"
+        },
+        {
+          "name": "field/minHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/28"
+        },
+        {
+          "name": "row/sidebarHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/28"
+        },
+        {
+          "name": "row/tableMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/40"
+        },
+        {
+          "name": "row/narrowTableMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/44"
+        },
+        {
+          "name": "row/tableHeaderHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/32"
+        },
+        {
+          "name": "row/recordListMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/44"
+        },
+        {
+          "name": "row/recordListXlMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/36"
+        },
+        {
+          "name": "row/pageListMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/36"
+        },
+        {
+          "name": "region/sidebarWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/248"
+        },
+        {
+          "name": "region/openRecordListWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/288"
+        },
+        {
+          "name": "table/selectionColumnWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/36"
+        },
+        {
+          "name": "table/defaultColumnMinWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/140"
+        },
+        {
+          "name": "table/desktopMinWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/980"
+        },
+        {
+          "name": "dialog/preferredWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/560"
+        },
+        {
+          "name": "dialog/confirmWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/380"
+        },
+        {
+          "name": "popover/publishWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/384"
+        },
+        {
+          "name": "tooltip/maxWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/240"
+        },
+        {
+          "name": "toast/preferredWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/320"
+        },
+        {
+          "name": "media/previewSquare",
+          "type": "FLOAT",
+          "alias": "Base/number/96"
+        },
+        {
+          "name": "media/dropzoneMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/112"
+        },
+        {
+          "name": "field/textareaCompactMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/88"
+        },
+        {
+          "name": "field/textareaLongMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/288"
+        },
+        {
+          "name": "field/richTextCompactMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/120"
+        },
+        {
+          "name": "field/richTextLongMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/288"
+        },
+        {
+          "name": "field/markdownSourceMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/144"
+        },
+        {
+          "name": "field/codeMinHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/180"
+        },
+        {
+          "name": "field/codeMaxHeight",
+          "type": "FLOAT",
+          "alias": "Base/number/360"
+        },
+        {
+          "name": "field/filterSelectWidth",
+          "type": "FLOAT",
+          "alias": "Base/number/168"
+        },
+        {
+          "name": "icon/logo",
+          "type": "FLOAT",
+          "alias": "Base/number/24"
+        },
+        {
+          "name": "icon/action",
+          "type": "FLOAT",
+          "alias": "Base/number/13"
+        },
+        {
+          "name": "icon/toolbar",
+          "type": "FLOAT",
+          "alias": "Base/number/15"
+        },
+        {
+          "name": "checkbox/size",
+          "type": "FLOAT",
+          "alias": "Base/number/16"
+        },
+        {
+          "name": "switch/width",
+          "type": "FLOAT",
+          "alias": "Base/number/32"
+        },
+        {
+          "name": "switch/height",
+          "type": "FLOAT",
+          "alias": "Base/number/18"
+        },
+        {
+          "name": "switch/thumb",
+          "type": "FLOAT",
+          "alias": "Base/number/12"
+        },
+        {
+          "name": "scrollbar/thickness",
+          "type": "FLOAT",
+          "alias": "Base/number/8"
+        },
+        {
+          "name": "radius/small",
+          "type": "FLOAT",
+          "alias": "Base/number/3"
+        },
+        {
+          "name": "radius/control",
+          "type": "FLOAT",
+          "alias": "Base/number/4"
+        },
+        {
+          "name": "radius/popup",
+          "type": "FLOAT",
+          "alias": "Base/number/8"
+        }
+      ],
+      "nonScalarConstraints": {
+        "dialog/maxHeight": "85vh",
+        "dialog/maxWidth": "100vw - 48px",
+        "toast/maxWidth": "100vw - 28px",
+        "select/maxHeight": "available overlay height",
+        "socialImage/aspectRatio": "1200/630",
+        "breakpoints": {
+          "sm": 640,
+          "md": 768,
+          "lg": 1024,
+          "xl": 1280
+        },
+        "mappingColumns": "minmax(0,1fr) minmax(0,1.4fr)",
+        "fillAutoColumns": "minmax(0,1fr) auto"
+      }
+    },
+    {
+      "name": "Spacing",
+      "purpose": "Gaps and internal/external spacing aliases on compact grid. Keep separate from Layout dimensions.",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "space/0",
+          "type": "FLOAT",
+          "alias": "Base/number/0",
+          "pixels": 0.0
+        },
+        {
+          "name": "space/2",
+          "type": "FLOAT",
+          "alias": "Base/number/2",
+          "pixels": 2.0
+        },
+        {
+          "name": "space/3",
+          "type": "FLOAT",
+          "alias": "Base/number/3",
+          "pixels": 3.0
+        },
+        {
+          "name": "space/4",
+          "type": "FLOAT",
+          "alias": "Base/number/4",
+          "pixels": 4.0
+        },
+        {
+          "name": "space/6",
+          "type": "FLOAT",
+          "alias": "Base/number/6",
+          "pixels": 6.0
+        },
+        {
+          "name": "space/8",
+          "type": "FLOAT",
+          "alias": "Base/number/8",
+          "pixels": 8.0
+        },
+        {
+          "name": "space/10",
+          "type": "FLOAT",
+          "alias": "Base/number/10",
+          "pixels": 10.0
+        },
+        {
+          "name": "space/12",
+          "type": "FLOAT",
+          "alias": "Base/number/12",
+          "pixels": 12.0
+        },
+        {
+          "name": "space/14",
+          "type": "FLOAT",
+          "alias": "Base/number/14",
+          "pixels": 14.0
+        },
+        {
+          "name": "space/16",
+          "type": "FLOAT",
+          "alias": "Base/number/16",
+          "pixels": 16.0
+        },
+        {
+          "name": "space/20",
+          "type": "FLOAT",
+          "alias": "Base/number/20",
+          "pixels": 20.0
+        },
+        {
+          "name": "space/24",
+          "type": "FLOAT",
+          "alias": "Base/number/24",
+          "pixels": 24.0
+        },
+        {
+          "name": "space/28",
+          "type": "FLOAT",
+          "alias": "Base/number/28",
+          "pixels": 28.0
+        },
+        {
+          "name": "space/32",
+          "type": "FLOAT",
+          "alias": "Base/number/32",
+          "pixels": 32.0
+        },
+        {
+          "name": "space/40",
+          "type": "FLOAT",
+          "alias": "Base/number/40",
+          "pixels": 40.0
+        },
+        {
+          "name": "space/64",
+          "type": "FLOAT",
+          "alias": "Base/number/64",
+          "pixels": 64.0
+        }
+      ],
+      "coreUsage": {
+        "iconTextGap": 6,
+        "controlPaddingX": 8,
+        "chromePaddingX": 12,
+        "sectionPadding": 16,
+        "formFieldGap": 6,
+        "formFieldMarginBottom": 16,
+        "sidebarPaddingX": 8,
+        "sidebarGroupGap": 12,
+        "popoverPadding": 12,
+        "popupPadding": 4
+      },
+      "notes": [
+        "Source uses4px base grid plus half/quarter steps such as2,3,6,10,14,18. Do not round11.5px typography to12."
+      ]
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "UI/Body",
+      "family": "Inter",
+      "weight": 400,
+      "fontSize": 11.5,
+      "lineHeight": 16
+    },
+    {
+      "name": "UI/Label",
+      "family": "Inter",
+      "weight": 500,
+      "fontSize": 11.5,
+      "lineHeight": 16
+    },
+    {
+      "name": "UI/Section eyebrow",
+      "family": "Inter",
+      "weight": 500,
+      "fontSize": 11.5,
+      "lineHeight": 16,
+      "letterSpacingEm": 0.09,
+      "case": "UPPER"
+    },
+    {
+      "name": "UI/Panel heading",
+      "family": "Inter",
+      "weight": 600,
+      "fontSize": 13,
+      "lineHeight": 20
+    },
+    {
+      "name": "UI/Page title",
+      "family": "Inter",
+      "weight": 600,
+      "fontSize": 15,
+      "lineHeight": 20
+    },
+    {
+      "name": "UI/Record title",
+      "family": "Inter",
+      "weight": 600,
+      "fontSize": 14,
+      "lineHeight": 20
+    },
+    {
+      "name": "UI/Field value",
+      "family": "Inter",
+      "weight": 400,
+      "fontSize": 11.5,
+      "lineHeight": 18
+    },
+    {
+      "name": "UI/Micro",
+      "family": "Inter",
+      "weight": 400,
+      "fontSize": 10,
+      "lineHeight": 14
+    },
+    {
+      "name": "UI/Identifier",
+      "family": "JetBrains Mono",
+      "weight": 400,
+      "fontSize": 11.5,
+      "lineHeight": 16,
+      "tabularNumbers": true
+    },
+    {
+      "name": "UI/Code",
+      "family": "JetBrains Mono",
+      "weight": 400,
+      "fontSize": 11.5,
+      "lineHeight": 20
+    },
+    {
+      "name": "Login/Display",
+      "family": "Fraunces",
+      "weight": 600,
+      "fontSize": 26,
+      "lineHeight": 30,
+      "letterSpacingEm": -0.025
+    },
+    {
+      "name": "Prose/Body",
+      "family": "Inter",
+      "weight": 400,
+      "fontSize": 11.5,
+      "lineHeight": 18
+    },
+    {
+      "name": "Prose/H2",
+      "family": "Inter",
+      "weight": 600,
+      "fontSize": 15,
+      "lineHeight": 22,
+      "letterSpacingEm": -0.01
+    },
+    {
+      "name": "Prose/H3",
+      "family": "Inter",
+      "weight": 600,
+      "fontSize": 13,
+      "lineHeight": 20
+    },
+    {
+      "name": "Markdown/Preview",
+      "family": "Inter",
+      "weight": 400,
+      "fontSize": 11.5,
+      "lineHeight": 20
+    },
+    {
+      "name": "Preview/Title narrow",
+      "family": "Inter",
+      "weight": 600,
+      "fontSize": 24,
+      "lineHeight": 30
+    },
+    {
+      "name": "Preview/Title sm+",
+      "family": "Inter",
+      "weight": 600,
+      "fontSize": 30,
+      "lineHeight": 37.5
+    },
+    {
+      "name": "Preview/Lede",
+      "family": "Inter",
+      "weight": 400,
+      "fontSize": 16,
+      "lineHeight": 28
+    }
+  ],
+  "effects": {
+    "controlShadow": "inset 0 0.5px 0.5px rgb(255 255 255 / 0.1), 0 0.5px 1px rgb(0 0 0 / 0.8)",
+    "wellShadow": "inset 0px 2px 6px rgb(0 0 0 / 0.15)",
+    "popupShadow": "0 16px 40px rgb(0 0 0 / 0.55)",
+    "scrim": {
+      "colorRole": "scrim",
+      "opacity": 0.7
+    },
+    "focus": {
+      "genericOutline": 2,
+      "genericOffset": 2,
+      "rowInsetOutline": 2,
+      "rowOffset": -2,
+      "inputOutline": 3,
+      "inputOutlineOpacity": 0.2,
+      "inputBorderRole": "accent"
+    }
+  },
+  "motion": {
+    "popup": {
+      "properties": [
+        "opacity",
+        "scale"
+      ],
+      "durationMs": 150,
+      "easing": "ease-out",
+      "closedOpacity": 0,
+      "closedScale": 0.98
+    },
+    "backdrop": {
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 150
+    },
+    "toast": {
+      "properties": [
+        "opacity",
+        "translate"
+      ],
+      "durationMs": 200,
+      "startTranslateY": 8
+    },
+    "scrollbarHideDelayMs": 300,
+    "reducedMotion": {
+      "durationMs": 0.01,
+      "iterations": 1
+    },
+    "source": "apps/cms/src/styles.css"
+  },
+  "autoLayoutRules": {
+    "Fill": [
+      "screen workspace width/height",
+      "table region remaining width",
+      "record editor remaining width",
+      "field control width",
+      "field groups and sections width",
+      "textarea/code/rich text width",
+      "dialog body width",
+      "row main label width with minWidth0",
+      "scroll viewport inside bounded parent"
+    ],
+    "Hug": [
+      "text button width",
+      "icon-text cluster width",
+      "labels/help/errors height",
+      "field shell height",
+      "editor header content height",
+      "editor sections content height",
+      "status badges",
+      "popups content height up to max",
+      "menus width at least min",
+      "toast content height"
+    ],
+    "Fixed": [
+      "button heights24/28 fine pointer",
+      "icon buttons24/28",
+      "chrome header40",
+      "sidebar248",
+      "open record list288",
+      "checkbox16",
+      "switch32x18",
+      "asset preview96 square",
+      "scrollbar8"
+    ],
+    "constraints": [
+      "FILL children must have minWidth0/minHeight0 where needed.",
+      "Wide viewport root is height100vh and bounded overflow; narrow open-editor becomes page scrolling.",
+      "Shared chrome40 can grow on narrow/coarse wrap overrides.",
+      "Use max-width clamps for overlays rather than changing their preferred widths.",
+      "Source comments mention generic row32 but current record table row is min40, sidebar row28, record-list min44 or36xl."
+    ]
+  },
+  "componentFamilies": [
+    {
+      "name": "Actions",
+      "sources": [
+        "apps/cms/src/components/atoms/button.tsx",
+        "apps/cms/src/components/atoms/bare-icon-button.tsx",
+        "apps/cms/src/components/atoms/icon-button.tsx",
+        "apps/cms/src/components/atoms/split-button.tsx",
+        "apps/cms/src/components/atoms/styles.ts"
+      ],
+      "components": [
+        "Button",
+        "BareIconButton",
+        "IconButton",
+        "SplitButton",
+        "MenuButton"
+      ],
+      "variants": {
+        "Button.variant": [
+          "normal",
+          "primary",
+          "danger",
+          "ghost"
+        ],
+        "Button.size": [
+          "sm",
+          "md"
+        ],
+        "IconButton.tone": [
+          "bare",
+          "raised"
+        ],
+        "SplitButton": [
+          "primary action + dropdown",
+          "primary disabled only",
+          "whole control disabled"
+        ],
+        "content": [
+          "text",
+          "leading icon + text",
+          "icon only"
+        ]
+      },
+      "states": [
+        "rest",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "menu-open",
+        "menu-highlighted-item",
+        "menu-disabled-item"
+      ],
+      "sizing": {
+        "width": "HUG content; square icon buttons FIXED",
+        "height": {
+          "sm": 24,
+          "md": 28,
+          "iconBare": 24,
+          "iconRaised": 28,
+          "coarsePointerMin": 40
+        },
+        "splitDropdownWidth": 32,
+        "splitDropdownCoarseWidth": 40,
+        "paddingX": {
+          "sm": 8,
+          "md": 10
+        },
+        "iconTextGap": 6
+      },
+      "notes": [
+        "Do not impose fixed widths on text buttons. Disabled filled variants share flat surface/subtle text/no shadow."
+      ]
+    },
+    {
+      "name": "Field shell and scalar input",
+      "sources": [
+        "apps/cms/src/components/atoms/form-field.tsx",
+        "apps/cms/src/components/atoms/input.tsx",
+        "apps/cms/src/components/atoms/textarea.tsx",
+        "apps/cms/src/components/atoms/search-input.tsx",
+        "apps/cms/src/components/atoms/styles.ts"
+      ],
+      "components": [
+        "FormField",
+        "Input",
+        "Textarea",
+        "SearchInput"
+      ],
+      "variants": {
+        "Input": [
+          "text",
+          "email",
+          "password",
+          "datetime-local",
+          "mono identifier",
+          "read-only display"
+        ],
+        "FormField": [
+          "optional",
+          "required",
+          "description",
+          "external error",
+          "constraint error"
+        ],
+        "Textarea": [
+          "compact",
+          "long",
+          "read-only"
+        ],
+        "SearchInput": [
+          "empty",
+          "populated"
+        ]
+      },
+      "states": [
+        "empty",
+        "filled",
+        "hover",
+        "focus-visible",
+        "invalid",
+        "disabled",
+        "read-only"
+      ],
+      "sizing": {
+        "width": "FILL available parent; label/help/error HUG height",
+        "inputMinHeight": 28,
+        "inputPaddingX": 8,
+        "inputPaddingY": 4,
+        "fieldGap": 6,
+        "fieldMarginBottom": 16,
+        "searchHeight": 28,
+        "textareaMinHeight": {
+          "compact": 88,
+          "long": 288,
+          "readOnly": 52
+        }
+      },
+      "notes": [
+        "Native textarea height grows/resizes; 28 is not its fixed height."
+      ]
+    },
+    {
+      "name": "Selection controls",
+      "sources": [
+        "apps/cms/src/components/atoms/checkbox.tsx",
+        "apps/cms/src/components/atoms/toggle.tsx",
+        "apps/cms/src/components/atoms/select.tsx",
+        "apps/cms/src/components/atoms/number-input.tsx"
+      ],
+      "components": [
+        "Checkbox",
+        "Toggle",
+        "Select",
+        "NumberInput"
+      ],
+      "variants": {
+        "Checkbox": [
+          "unchecked",
+          "checked",
+          "indeterminate"
+        ],
+        "Toggle": [
+          "off",
+          "on"
+        ],
+        "Select.option": [
+          "plain",
+          "icon",
+          "trailing content",
+          "description",
+          "context header",
+          "retained unavailable value"
+        ],
+        "NumberInput": [
+          "empty",
+          "numeric",
+          "increase/decrease"
+        ]
+      },
+      "states": [
+        "rest",
+        "focus",
+        "disabled",
+        "invalid",
+        "popup-open",
+        "highlighted-option",
+        "selected-option"
+      ],
+      "sizing": {
+        "width": "Checkbox/Switch FIXED; Select/NumberInput FILL, unless scoped width override",
+        "checkbox": 16,
+        "checkboxGlyph": 11,
+        "switch": {
+          "width": 32,
+          "height": 18,
+          "thumb": 12,
+          "padding": 3,
+          "travel": 14
+        },
+        "selectMinHeight": 28,
+        "numberStepperWidth": 20,
+        "numberStepperCoarseSize": 40,
+        "popupMinWidth": "anchor width",
+        "popupSideOffset": 4,
+        "describedPopupMaxWidth": "min(352px, viewport - 32px)"
+      },
+      "notes": [
+        "Select keyboard close returns focus immediately; pointer close preserves exit motion."
+      ]
+    },
+    {
+      "name": "Tag input",
+      "sources": [
+        "apps/cms/src/components/atoms/tag-input.tsx"
+      ],
+      "components": [
+        "TagInput",
+        "TagToken"
+      ],
+      "variants": {
+        "mode": [
+          "editable",
+          "read-only"
+        ],
+        "token": [
+          "normal",
+          "duplicate-highlight"
+        ]
+      },
+      "states": [
+        "empty",
+        "adding",
+        "filled",
+        "token-remove-focus",
+        "duplicate notice",
+        "invalid",
+        "read-only"
+      ],
+      "sizing": {
+        "width": "FILL, wrap tokens; token HUG label",
+        "frameMinHeight": 28,
+        "tokenHeight": 20,
+        "tokenCoarseHeight": 40,
+        "tokenGap": 4,
+        "tokenRadius": 3,
+        "inputMinWidth": 96,
+        "removeButtonSize": 20
+      },
+      "notes": [
+        "Comma/Enter add; Backspace removes last; duplicate highlight lasts 2000ms."
+      ]
+    },
+    {
+      "name": "Code editor",
+      "sources": [
+        "apps/cms/src/components/atoms/code-editor.tsx"
+      ],
+      "components": [
+        "CodeEditor",
+        "JSONLineNumber",
+        "FoldMarker",
+        "SearchPanel"
+      ],
+      "variants": {
+        "format": [
+          "JSON",
+          "JSON-LD"
+        ],
+        "mode": [
+          "editable",
+          "read-only"
+        ]
+      },
+      "states": [
+        "empty",
+        "filled",
+        "focused",
+        "invalid",
+        "active-line",
+        "selection",
+        "folded",
+        "search-match",
+        "search-current-match"
+      ],
+      "sizing": {
+        "width": "FILL",
+        "minHeight": 180,
+        "maxHeight": 360,
+        "fontSize": 11.5,
+        "lineHeight": 20,
+        "contentPaddingY": 8,
+        "linePaddingX": 10,
+        "foldIcon": 12
+      },
+      "notes": [
+        "Monospace; gutter uses bg token, content surface token."
+      ]
+    },
+    {
+      "name": "Media foundation",
+      "sources": [
+        "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "apps/cms/src/components/atoms/asset-tile.tsx",
+        "apps/cms/src/components/atoms/asset-field.tsx",
+        "apps/cms/src/components/atoms/image-card.tsx",
+        "apps/cms/src/components/atoms/image-controls.tsx",
+        "apps/cms/src/components/atoms/media-controls.tsx"
+      ],
+      "components": [
+        "FileDropZone",
+        "AssetTile.Root",
+        "AssetTile.Preview",
+        "AssetTile.Icon",
+        "AssetTile.Details",
+        "AssetTile.Title",
+        "AssetTile.Meta",
+        "AssetTile.Caption",
+        "AssetTile.Actions",
+        "AssetTile.Replace",
+        "AssetTile.Delete",
+        "AssetTile.OpenLink",
+        "AssetTile.RejectedNote",
+        "AssetControl",
+        "ImageCard",
+        "ImageControl",
+        "ImageGalleryControl",
+        "FileControl",
+        "VideoControl"
+      ],
+      "variants": {
+        "media": [
+          "generic asset",
+          "image",
+          "image gallery",
+          "video",
+          "file"
+        ],
+        "mode": [
+          "empty dropzone",
+          "populated tile",
+          "read-only"
+        ],
+        "gallery": [
+          "normal",
+          "dragging",
+          "drop-target"
+        ]
+      },
+      "states": [
+        "empty",
+        "drag-over",
+        "uploading",
+        "loaded",
+        "media-failed fallback",
+        "rejected file",
+        "disabled",
+        "read-only",
+        "replacing",
+        "deleting",
+        "keyboard reorder"
+      ],
+      "sizing": {
+        "width": "FILL field; details FILL; preview FIXED 96px square; actions HUG and wrap",
+        "dropzoneMinHeight": 112,
+        "dropzonePadding": 16,
+        "tilePreviewSize": 96,
+        "tileGap": 12,
+        "tileRadius": 4,
+        "iconSizes": [
+          20,
+          22
+        ],
+        "gallery": "vertical list, content HUG height"
+      },
+      "notes": [
+        "Typed media metadata/alt text must remain represented. Media preview uses contain or cover according to component, not arbitrary crop."
+      ]
+    },
+    {
+      "name": "Link editor",
+      "sources": [
+        "apps/cms/src/components/atoms/link-control.tsx"
+      ],
+      "components": [
+        "LinkControl",
+        "LinkTypePicker",
+        "LinkDestinationPicker",
+        "LinkTargetToggle"
+      ],
+      "variants": {
+        "destination": [
+          "url",
+          "page",
+          "collection",
+          "section",
+          "email",
+          "phone",
+          "file"
+        ],
+        "mode": [
+          "editable",
+          "read-only",
+          "upload enabled"
+        ]
+      },
+      "states": [
+        "empty",
+        "filled",
+        "invalid scheme",
+        "destination unavailable",
+        "uploading",
+        "read-only",
+        "focus"
+      ],
+      "sizing": {
+        "width": "FILL, nested controls FILL; action/target controls HUG",
+        "controlHeight": 28,
+        "spacing": "shared field/control grid"
+      },
+      "notes": [
+        "Use configured catalogs; no inferred routes."
+      ]
+    },
+    {
+      "name": "Relationships",
+      "sources": [
+        "apps/cms/src/components/editor/reference-control.tsx",
+        "apps/cms/src/components/editor/multi-reference-control.tsx",
+        "apps/cms/src/components/editor/record-relations.tsx",
+        "apps/cms/src/components/editor/reference-options.ts"
+      ],
+      "components": [
+        "ReferenceControl",
+        "MultiReferenceControl",
+        "RecordRelations",
+        "RelationsList",
+        "ReferenceUse"
+      ],
+      "variants": {
+        "storage": [
+          "legacy value/slug",
+          "typed record ID"
+        ],
+        "cardinality": [
+          "single",
+          "multiple"
+        ],
+        "display": [
+          "picker",
+          "ordered linked rows",
+          "incoming relations"
+        ]
+      },
+      "states": [
+        "loading",
+        "loaded",
+        "empty",
+        "load-error",
+        "retry",
+        "missing target retained",
+        "add",
+        "remove",
+        "drag reorder",
+        "keyboard reorder",
+        "read-only",
+        "expand relations"
+      ],
+      "sizing": {
+        "width": "FILL; inner selected-row label FILL; handles/remove HUG fixed icon buttons",
+        "rowPadding": 4,
+        "rowGap": 4,
+        "rowRadius": 4,
+        "selectedRowColorRole": "connection",
+        "handleSize": 24
+      },
+      "notes": [
+        "Purple semantic connection tokens; retain unseen values while loading."
+      ]
+    },
+    {
+      "name": "Structured fields",
+      "sources": [
+        "apps/cms/src/components/editor/structured-control.tsx",
+        "apps/cms/src/components/atoms/sortable-list.tsx"
+      ],
+      "components": [
+        "StructuredControl",
+        "ObjectItem",
+        "RepeatedPrimitiveItem",
+        "SortableList",
+        "SortHandle"
+      ],
+      "variants": {
+        "kind": [
+          "object",
+          "multiple primitive",
+          "multiple object"
+        ],
+        "primitiveKinds": [
+          "text",
+          "textarea",
+          "number",
+          "boolean",
+          "select",
+          "datetime",
+          "image",
+          "video",
+          "file",
+          "link",
+          "markdown",
+          "reference"
+        ],
+        "mode": [
+          "editable",
+          "read-only"
+        ]
+      },
+      "states": [
+        "empty",
+        "add",
+        "populated",
+        "remove",
+        "dragging",
+        "drop-target",
+        "keyboard reorder",
+        "uploading",
+        "parse-error",
+        "validation-error",
+        "limit-reached"
+      ],
+      "sizing": {
+        "width": "FILL; item HUG height; nested scalar controls FILL",
+        "itemTopBorder": 1,
+        "itemPaddingTop": 8,
+        "itemGap": 8,
+        "actionSize": 24
+      },
+      "notes": [
+        "Composition is recursive; preserve stable object identities."
+      ]
+    },
+    {
+      "name": "Rich text",
+      "sources": [
+        "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+        "apps/cms/src/components/rich-text/body-content.tsx",
+        "apps/cms/src/components/rich-text/prose.css"
+      ],
+      "components": [
+        "RichTextEditor",
+        "RichTextToolbar",
+        "ToolbarToggle",
+        "LinkPopover",
+        "BodyContent",
+        "RichTextSkeleton"
+      ],
+      "variants": {
+        "height": [
+          "compact",
+          "long"
+        ],
+        "block": [
+          "paragraph",
+          "h2",
+          "h3",
+          "bullet list",
+          "ordered list",
+          "blockquote"
+        ],
+        "mark": [
+          "bold",
+          "italic",
+          "inline code",
+          "link"
+        ],
+        "mode": [
+          "editable",
+          "read-only"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty placeholder",
+        "editing",
+        "format-active",
+        "button-disabled",
+        "link-add",
+        "link-edit",
+        "unsafe-link error",
+        "selection highlight",
+        "paste/drop refusal",
+        "invalid",
+        "read-only"
+      ],
+      "sizing": {
+        "width": "FILL; toolbar wraps on fine pointer, one horizontally scrolling row on coarse pointer",
+        "bodyMinHeight": {
+          "compact": 120,
+          "long": 288
+        },
+        "bodyPadding": 8,
+        "toolbarPadding": 4,
+        "toolbarGap": 2,
+        "toolbarIcon": 15,
+        "linkPopoverWidth": "min(352px, viewport - 32px)"
+      },
+      "notes": [
+        "Toolbar sticks at top of scroller or below compact record header. Rich body uses exact safe subset shared with public renderer."
+      ]
+    },
+    {
+      "name": "Markdown source and preview",
+      "sources": [
+        "apps/cms/src/components/editor/markdown-control.tsx",
+        "apps/cms/src/components/editor/markdown-preview.tsx"
+      ],
+      "components": [
+        "MarkdownControl",
+        "MarkdownPreview"
+      ],
+      "variants": {
+        "mode": [
+          "editable source + preview",
+          "read-only preview"
+        ],
+        "content": [
+          "headings",
+          "paragraphs",
+          "lists",
+          "quote",
+          "fenced code",
+          "GFM table",
+          "task list",
+          "strikethrough",
+          "links"
+        ]
+      },
+      "states": [
+        "empty",
+        "filled",
+        "read-only",
+        "source-focused",
+        "unsafe HTML skipped"
+      ],
+      "sizing": {
+        "width": "FILL",
+        "sourceMinHeight": 144,
+        "sourceFont": "JetBrains Mono",
+        "sourceLineHeight": 20,
+        "previewGap": 12,
+        "previewFontSize": 11.5,
+        "previewLineHeight": 20
+      },
+      "notes": [
+        "Full GFM field is separate from the article rich-text subset."
+      ]
+    },
+    {
+      "name": "Status and feedback",
+      "sources": [
+        "apps/cms/src/components/atoms/status.tsx",
+        "apps/cms/src/components/atoms/status-meta.ts",
+        "apps/cms/src/components/atoms/toast.tsx"
+      ],
+      "components": [
+        "StatusBadge",
+        "StatusPill alias",
+        "StatusGlyph",
+        "LiveMarker",
+        "ToneBadge",
+        "ToastProvider",
+        "Toast"
+      ],
+      "variants": {
+        "publishStatus": [
+          "published",
+          "draft",
+          "not_published",
+          "queued_to_publish"
+        ],
+        "tone": [
+          "success",
+          "pending",
+          "attention",
+          "danger",
+          "neutral"
+        ],
+        "badge": [
+          "labelled",
+          "compact glyph"
+        ],
+        "toastTone": [
+          "loading",
+          "success",
+          "error",
+          "info"
+        ]
+      },
+      "states": [
+        "live snapshot dot",
+        "no live snapshot",
+        "loading spinner",
+        "visible",
+        "dismissed",
+        "swiping",
+        "exit"
+      ],
+      "sizing": {
+        "width": "Badge HUG and truncate; toast FIXED 320 max viewport-28",
+        "statusGlyph": 13,
+        "statusGlyphFrame": 16,
+        "liveDot": 6,
+        "toastWidth": 320,
+        "toastBottomRightInset": 14,
+        "toastGap": 8,
+        "toastPaddingX": 12,
+        "toastPaddingY": 10
+      },
+      "notes": [
+        "Status uses shape plus color; not action blue. Toast limit 4."
+      ]
+    },
+    {
+      "name": "Overlays",
+      "sources": [
+        "apps/cms/src/components/atoms/modal.tsx",
+        "apps/cms/src/components/atoms/confirm-dialog.tsx",
+        "apps/cms/src/components/atoms/tooltip.tsx",
+        "apps/cms/src/components/atoms/split-button.tsx",
+        "apps/cms/src/components/workspace/publish-review.tsx"
+      ],
+      "components": [
+        "Modal",
+        "ConfirmDialog",
+        "Tooltip",
+        "MenuPopup",
+        "PublishReview"
+      ],
+      "variants": {
+        "Modal": [
+          "body only",
+          "body + footer"
+        ],
+        "ConfirmDialog": [
+          "delete",
+          "other destructive confirmation"
+        ],
+        "Tooltip.side": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ],
+        "PublishReview": [
+          "publish",
+          "retry deployment"
+        ]
+      },
+      "states": [
+        "closed",
+        "entering",
+        "open",
+        "exiting",
+        "focus trap",
+        "loading",
+        "empty queue",
+        "populated queue",
+        "error/retry",
+        "disabled confirm"
+      ],
+      "sizing": {
+        "modalWidth": 560,
+        "confirmWidth": 380,
+        "publishReviewWidth": 384,
+        "modalMaxHeight": "85vh",
+        "modalMaxWidth": "viewport - 48px",
+        "publishReviewMaxWidth": "viewport - 16px",
+        "publishReviewMaxHeight": "min(576px, available height)",
+        "tooltipMaxWidth": 240,
+        "tooltipOffset": 6,
+        "tooltipDelayMs": 400,
+        "menuMinWidth": 184,
+        "menuPadding": 4,
+        "headerHeight": 40,
+        "widthPolicy": "fixed preferred widths + responsive max; contents FILL and HUG height"
+      },
+      "notes": [
+        "Confirmation starts on Cancel; backdrop scrim70%; overlay radius8 except Tooltip4."
+      ]
+    },
+    {
+      "name": "Scroll and chrome",
+      "sources": [
+        "apps/cms/src/components/atoms/panel-header.tsx",
+        "apps/cms/src/components/atoms/scroll-area.tsx",
+        "apps/cms/src/components/atoms/logo.tsx",
+        "apps/cms/src/components/atoms/styles.ts"
+      ],
+      "components": [
+        "PanelHeader",
+        "ScrollArea.Root",
+        "ScrollArea.Viewport",
+        "Scrollbar",
+        "Scrollbar.Thumb",
+        "Logo"
+      ],
+      "variants": {
+        "scrollbar": [
+          "vertical",
+          "horizontal"
+        ],
+        "header": [
+          "fixed chrome",
+          "wrap-height override"
+        ]
+      },
+      "states": [
+        "rest",
+        "hover",
+        "scrolling",
+        "overflow focus",
+        "reduced motion"
+      ],
+      "sizing": {
+        "headerHeight": 40,
+        "headerPaddingX": 12,
+        "headerGap": 10,
+        "scrollbarThickness": 8,
+        "scrollbarMargin": 2,
+        "logoSize": 24,
+        "widthPolicy": "headers/viewport FILL; scrollbar thickness FIXED; Logo FIXED"
+      },
+      "notes": [
+        "ScrollArea height fills bounded parent. Do not Hug an overflowing viewport."
+      ]
+    },
+    {
+      "name": "Workspace navigation",
+      "sources": [
+        "apps/cms/src/components/workspace/top-bar.tsx",
+        "apps/cms/src/components/workspace/workspace-tabs.tsx",
+        "apps/cms/src/components/workspace/collection-sidebar.tsx",
+        "apps/cms/src/components/workspace/record-list-pane.tsx",
+        "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "apps/cms/src/components/workspace/record-filters.tsx",
+        "apps/cms/src/components/workspace/record-table.tsx"
+      ],
+      "components": [
+        "TopBar",
+        "WorkspaceTabs",
+        "WorkspaceTab",
+        "AccountMenu",
+        "CollectionSidebar",
+        "CollectionGroup",
+        "CollectionRow",
+        "RecordsToolbar",
+        "RecordFilters.Root",
+        "RecordStatusFilter",
+        "RecordSort",
+        "RecordResultCount",
+        "RecordTable",
+        "TableHeader",
+        "TableRow",
+        "TableCell",
+        "RecordListPane",
+        "RecordListRow"
+      ],
+      "variants": {
+        "workspaceTab": [
+          "CMS",
+          "Site",
+          "Page"
+        ],
+        "recordsToolbar": [
+          "normal",
+          "selection mode"
+        ],
+        "table": [
+          "editorial",
+          "operational",
+          "readonly",
+          "selection"
+        ],
+        "listRow": [
+          "normal",
+          "current"
+        ],
+        "filter": [
+          "all",
+          "status selected"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no results",
+        "default",
+        "hover",
+        "current",
+        "selected",
+        "keyboard-focused",
+        "sorting",
+        "filter-active",
+        "bulk-error",
+        "reference-label-loading",
+        "missing-reference",
+        "publishing progress"
+      ],
+      "sizing": {
+        "sidebarWidth": 248,
+        "collectionRowHeight": 28,
+        "sidebarPaddingX": 8,
+        "groupGap": 12,
+        "groupLabelBottomPadding": 6,
+        "collectionRowGap": 2,
+        "workspaceTabHeight": 24,
+        "recordListPaneWidth": 288,
+        "recordListRowMinHeight": {
+          "base": 44,
+          "xl": 36
+        },
+        "columnHeaderHeight": 32,
+        "tableRowMinHeight": 40,
+        "narrowTableRowMinHeight": 44,
+        "tableMinWidthDesktop": 980,
+        "selectionColumnWidth": 36,
+        "defaultColumnMinWidth": 140,
+        "filterSelectWidth": 168,
+        "widthPolicy": "sidebar/list pane FIXED desktop; main table/editor FILL; table columns registry; labels FILL/truncate; actions HUG"
+      },
+      "notes": [
+        "Sidebar hidden below1024; open-record list pane appears only>=1280; narrow table exposes first2 fields plus selection."
+      ]
+    },
+    {
+      "name": "Record editor composition",
+      "sources": [
+        "apps/cms/src/components/editor/record-editor.tsx",
+        "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "apps/cms/src/components/editor/editor-section.tsx",
+        "apps/cms/src/components/editor/detail-row.tsx",
+        "apps/cms/src/components/editor/field-control.tsx",
+        "apps/cms/src/components/editor/record-preview.tsx",
+        "apps/cms/src/components/editor/settings-actions.tsx",
+        "apps/cms/src/screens/editor-pane.tsx"
+      ],
+      "components": [
+        "RecordEditor.Provider",
+        "Root",
+        "Scope",
+        "Header",
+        "Footer",
+        "Heading",
+        "Actions",
+        "MoreActions",
+        "Back",
+        "Title",
+        "StatusLine",
+        "SaveState",
+        "LiveState",
+        "Status",
+        "PublishActions",
+        "SaveButton",
+        "Alerts",
+        "CompactIssueNavigation",
+        "Fields",
+        "FieldSlot",
+        "Relations",
+        "Details",
+        "Preview",
+        "Content",
+        "Duplicate",
+        "Discard",
+        "Delete",
+        "Loading",
+        "DefaultLayout",
+        "EditorLayout.Root",
+        "EditorLayout.Header",
+        "EditorLayout.Body",
+        "EditorLayout.Footer",
+        "EditorSection",
+        "DetailRow",
+        "FieldControl",
+        "RecordPreview",
+        "SettingsActions"
+      ],
+      "variants": {
+        "content": [
+          "Write",
+          "Preview if registry preview exists"
+        ],
+        "mode": [
+          "editable",
+          "read-only",
+          "compact",
+          "wide"
+        ],
+        "fieldGroups": [
+          "Content",
+          "Media",
+          "Publishing",
+          "Search and sharing"
+        ],
+        "saveMode": [
+          "autosave",
+          "explicit save"
+        ]
+      },
+      "states": [
+        "loading",
+        "editing",
+        "unsaved",
+        "saving",
+        "saved",
+        "save-error",
+        "conflict",
+        "missing record",
+        "queue-error",
+        "live",
+        "unpublished",
+        "preview",
+        "confirm-delete",
+        "confirm-unpublish",
+        "discard"
+      ],
+      "sizing": {
+        "width": "FILL remaining workspace; Header title FILL; action cluster HUG; section/body FILL; contents HUG height",
+        "recordHeaderHeight": "HUG actual content, wraps; do not force40",
+        "recordHeaderPaddingX": 12,
+        "recordHeaderPaddingY": 8,
+        "recordTitleSize": 14,
+        "recordTitleLineHeight": 20,
+        "sectionPadding": 16,
+        "sectionHeadingBottomGap": 16,
+        "detailsColumns": 2,
+        "detailsColumnGap": 24,
+        "detailsRowGap": 16,
+        "footerPaddingX": 12,
+        "footerPaddingY": 8,
+        "footerGap": 8,
+        "previewPaddingX": {
+          "base": 16,
+          "sm": 24
+        },
+        "previewPaddingY": 24
+      },
+      "notes": [
+        "On narrow view record header sticks; title gets its own line, up to2 lines. Footer actions move into More actions. Header40 applies shared chrome, not a forced record-editor height."
+      ]
+    },
+    {
+      "name": "Settings surfaces",
+      "sources": [
+        "apps/cms/src/components/settings/site-settings-view.tsx",
+        "apps/cms/src/components/settings/page-settings-view.tsx",
+        "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "apps/cms/src/components/settings/page-settings/page-list.tsx",
+        "apps/cms/src/components/settings/page-settings/fields.tsx",
+        "apps/cms/src/components/settings/page-settings/previews.tsx"
+      ],
+      "components": [
+        "SiteSettingsView",
+        "SiteSettingsSectionNav",
+        "PageSettingsView",
+        "PageList",
+        "PageListRow",
+        "RedirectSettingsView",
+        "SettingsField",
+        "SearchPreview",
+        "SocialPreview",
+        "PreviewFrame"
+      ],
+      "variants": {
+        "siteSection": [
+          "General",
+          "Redirects",
+          "Media"
+        ],
+        "pageSection": [
+          "Content/general",
+          "Search",
+          "Sharing",
+          "Structured metadata"
+        ],
+        "preview": [
+          "Search",
+          "Open Graph/social"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "selected-page",
+        "editable",
+        "read-only",
+        "dirty",
+        "saving",
+        "saved",
+        "conflict",
+        "invalid schema",
+        "preview-image-failed",
+        "favicon-failed",
+        "retry"
+      ],
+      "sizing": {
+        "width": "nav FIXED248 desktop; main/fields FILL, preview cards FILL their column; narrow nav switches to select",
+        "sidebarWidth": 248,
+        "pageRowMinHeight": 36,
+        "settingsTitleSize": 15,
+        "pageTitleSize": 14,
+        "previewPadding": 12,
+        "previewRadius": 8,
+        "faviconFrame": 24,
+        "faviconImage": 16,
+        "socialImageAspectRatio": "1200:630",
+        "redirectFooterHeight": 28
+      },
+      "notes": [
+        "Do not fix settings fields to arbitrary desktop widths."
+      ]
+    },
+    {
+      "name": "Import workflow",
+      "sources": [
+        "apps/cms/src/components/import/import-dialog.tsx"
+      ],
+      "components": [
+        "ImportDialog",
+        "FilePicker",
+        "ColumnMappingRow",
+        "ImportPreviewTable",
+        "ImportIssueRow",
+        "ImportSummary"
+      ],
+      "variants": {
+        "step": [
+          "choose CSV",
+          "map and inspect",
+          "importing"
+        ],
+        "row": [
+          "valid",
+          "incomplete draft",
+          "invalid",
+          "duplicate"
+        ]
+      },
+      "states": [
+        "empty",
+        "file-reading",
+        "parse-error",
+        "mapping",
+        "loading references",
+        "preview warning",
+        "partial-errors",
+        "importing",
+        "import-error",
+        "complete"
+      ],
+      "sizing": {
+        "width": "Modal preferred560; mapping columns FILL ratio1:1.4; preview table scrolls",
+        "mappingColumns": "minmax(0,1fr) minmax(0,1.4fr)"
+      },
+      "notes": [
+        "Use existing Modal/Select/Button/feedback families; no independent visual skin."
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "Sign in",
+      "source": "apps/cms/src/screens/login-screen.tsx",
+      "entry": "/ when signed out",
+      "regions": [
+        "brand header",
+        "left introduction",
+        "right sign-in form"
+      ],
+      "layout": {
+        "maxWidth": 1152,
+        "horizontalPadding": {
+          "base": 24,
+          "lg": 64
+        },
+        "columnGap": {
+          "base": 40,
+          "lg": 64
+        },
+        "formMaxWidth": 380,
+        "columns": {
+          "base": 1,
+          "lg": 2
+        }
+      },
+      "states": [
+        "default",
+        "validation errors",
+        "signing in",
+        "authentication error"
+      ]
+    },
+    {
+      "name": "Collections table",
+      "source": "apps/cms/src/screens/cms-workspace.tsx",
+      "entry": "CMS tab, no selected record",
+      "regions": [
+        "TopBar",
+        "CollectionSidebar desktop or collection picker narrow",
+        "RecordsToolbar",
+        "RecordFilters",
+        "RecordTable",
+        "footer count"
+      ],
+      "states": [
+        "loading",
+        "empty collection",
+        "no results",
+        "filtered",
+        "sorted",
+        "selection",
+        "bulk error",
+        "readonly/system collection"
+      ]
+    },
+    {
+      "name": "Record editor",
+      "source": "apps/cms/src/screens/editor-pane.tsx",
+      "entry": "open a CMS record",
+      "regions": [
+        "TopBar",
+        "CollectionSidebar>=1024",
+        "RecordListPane>=1280",
+        "RecordEditor"
+      ],
+      "states": [
+        "write",
+        "preview",
+        "autosaving",
+        "explicit save",
+        "validation",
+        "conflict",
+        "missing",
+        "read-only",
+        "delete/unpublish confirmations"
+      ],
+      "responsive": "Below1024 sticky editor header with whole-page scrolling. Below1280 record list hidden."
+    },
+    {
+      "name": "Studio composed record",
+      "source": "packages/cms-schema/src/studio.ts",
+      "entry": "CMS → Studio → Case studies",
+      "regions": [
+        "common record editor",
+        "Markdown story",
+        "client reference",
+        "ordered services",
+        "typed media",
+        "testimonial object",
+        "repeated results"
+      ],
+      "states": [
+        "seeded Cedar House",
+        "seeded Open Table empty optionals",
+        "adding",
+        "reordering",
+        "nested uploading",
+        "missing reference"
+      ]
+    },
+    {
+      "name": "Site settings",
+      "source": "apps/cms/src/components/settings/site-settings-view.tsx",
+      "entry": "Site tab",
+      "regions": [
+        "TopBar",
+        "section nav248 desktop or select narrow",
+        "General/Redirects/Media content"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "editing",
+        "saving",
+        "saved",
+        "conflict",
+        "invalid schema"
+      ]
+    },
+    {
+      "name": "Page settings",
+      "source": "apps/cms/src/components/settings/page-settings-view.tsx",
+      "entry": "Page tab",
+      "regions": [
+        "TopBar",
+        "page list248 desktop or select narrow",
+        "page editor",
+        "SearchPreview",
+        "SocialPreview"
+      ],
+      "states": [
+        "none selected",
+        "loading",
+        "editing",
+        "read-only",
+        "dirty",
+        "save error/conflict",
+        "image unavailable"
+      ]
+    },
+    {
+      "name": "CSV import modal",
+      "source": "apps/cms/src/components/import/import-dialog.tsx",
+      "entry": "CMS table → Import",
+      "regions": [
+        "modal header",
+        "CSV picker or mapping/preview",
+        "footer actions"
+      ],
+      "states": [
+        "pick",
+        "mapping",
+        "warnings",
+        "errors",
+        "importing"
+      ]
+    },
+    {
+      "name": "Publish review popover",
+      "source": "apps/cms/src/components/workspace/publish-review.tsx",
+      "entry": "TopBar → Publish",
+      "regions": [
+        "header",
+        "destination",
+        "queued collection groups",
+        "footer actions"
+      ],
+      "states": [
+        "loading",
+        "no queued items",
+        "queue populated",
+        "error retry",
+        "retry deploy"
+      ]
+    },
+    {
+      "name": "Field controls workbench",
+      "source": "apps/cms/src/screens/field-controls-page.tsx",
+      "entry": "/field-controls (DEV only)",
+      "regions": [
+        "header",
+        "title/tools",
+        "group links",
+        "two-column specimen cards at md+"
+      ],
+      "states": [
+        "empty",
+        "sample values",
+        "upload simulation",
+        "error"
+      ],
+      "layout": {
+        "maxWidth": 1152,
+        "cardPadding": 16,
+        "gridGap": 16,
+        "headerMinHeight": 48
+      }
+    }
+  ],
+  "sourceModuleInventory": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "exports": [
+        "AssetControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "exports": [
+        "rejectedNoteId",
+        "AssetTile"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/bare-icon-button.tsx",
+      "exports": [
+        "BareIconButton"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/button.tsx",
+      "exports": [
+        "Button"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/checkbox.tsx",
+      "exports": [
+        "Checkbox"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/code-editor.tsx",
+      "exports": [
+        "CodeEditor"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/confirm-dialog.tsx",
+      "exports": [
+        "ConfirmDialog"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "exports": [
+        "FileDropZone"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/form-field.tsx",
+      "exports": [
+        "FormField"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/icon-button.tsx",
+      "exports": [
+        "IconButton"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "exports": [
+        "ImageCard"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "exports": [
+        "ImageControl",
+        "ImageGalleryControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/input.tsx",
+      "exports": [
+        "Input"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/link-control.tsx",
+      "exports": [
+        "LinkControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/logo.tsx",
+      "exports": [
+        "Logo"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "exports": [
+        "VideoControl",
+        "FileControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/modal.tsx",
+      "exports": [
+        "Modal"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/number-input.tsx",
+      "exports": [
+        "NumberInput"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/panel-header.tsx",
+      "exports": [
+        "PanelHeader"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/scroll-area.tsx",
+      "exports": [
+        "ScrollArea"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/search-input.tsx",
+      "exports": [
+        "SearchInput"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/select.tsx",
+      "exports": [
+        "Select"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/sortable-list.tsx",
+      "exports": [
+        "SortableList"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/split-button.tsx",
+      "exports": [
+        "SplitButton",
+        "MenuButton"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "exports": [
+        "StatusGlyph",
+        "StatusBadge",
+        "StatusPill"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/tag-input.tsx",
+      "exports": [
+        "TagInput"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/textarea.tsx",
+      "exports": [
+        "Textarea"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/toast.tsx",
+      "exports": [
+        "ToastProvider",
+        "useToast"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/toggle.tsx",
+      "exports": [
+        "Toggle"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/atoms/tooltip.tsx",
+      "exports": [
+        "TooltipProvider",
+        "Tooltip"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/detail-row.tsx",
+      "exports": [
+        "DetailRow"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/editor-section.tsx",
+      "exports": [
+        "EditorSection"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "exports": [
+        "FieldControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/markdown-control.tsx",
+      "exports": [
+        "MarkdownControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/markdown-preview.tsx",
+      "exports": [
+        "MarkdownPreview"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+      "exports": [
+        "MultiReferenceControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "exports": [
+        "Root",
+        "Header",
+        "Body",
+        "Footer"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "exports": [
+        "Provider",
+        "useCompactEditor",
+        "Root",
+        "Scope",
+        "Header",
+        "Footer",
+        "Heading",
+        "Actions",
+        "MoreActions",
+        "Back",
+        "Title",
+        "StatusLine",
+        "SaveState",
+        "LiveState",
+        "Status",
+        "PublishActions",
+        "SaveButton",
+        "Alerts",
+        "CompactIssueNavigation",
+        "Fields",
+        "Details",
+        "Relations",
+        "Preview",
+        "Content",
+        "Duplicate",
+        "Discard",
+        "Delete",
+        "Loading",
+        "DefaultLayout"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-preview.tsx",
+      "exports": [
+        "RecordPreview"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-relations.tsx",
+      "exports": [
+        "ReferenceUsesNote",
+        "RecordRelations"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/reference-control.tsx",
+      "exports": [
+        "ReferenceControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/settings-actions.tsx",
+      "exports": [
+        "SettingsPublishActions"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/editor/structured-control.tsx",
+      "exports": [
+        "StructuredControl"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/import/import-dialog.tsx",
+      "exports": [
+        "ImportDialog"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/body-content.tsx",
+      "exports": [
+        "BodyContent"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "exports": [
+        "RichTextEditor"
+      ],
+      "defaultExport": true
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+      "exports": [
+        "RichTextSkeleton"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+      "exports": [
+        "SeoTextField",
+        "SchemaMarkupField"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+      "exports": [
+        "PageList"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/previews.tsx",
+      "exports": [
+        "SearchResultPreview",
+        "SocialCardPreview"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings-view.tsx",
+      "exports": [
+        "PageSettingsView"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "exports": [
+        "CollectionSettingsView",
+        "RedirectSettingsView",
+        "MediaSettingsView"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+      "exports": [
+        "SiteSettingsView"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/workspace/collection-sidebar.tsx",
+      "exports": [
+        "CollectionSidebar"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/workspace/publish-review.tsx",
+      "exports": [
+        "PublishReview"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-filters.tsx",
+      "exports": [
+        "RecordFilterBar",
+        "RecordStatusControl",
+        "RecordSortControl",
+        "RecordResultCount",
+        "RecordFilters"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+      "exports": [
+        "RecordListPane"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx",
+      "exports": [
+        "RecordTable"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "exports": [
+        "Root",
+        "Title",
+        "SelectionTitle",
+        "Actions",
+        "Search",
+        "StartSelection",
+        "CancelSelection",
+        "SearchChip",
+        "ExportView",
+        "ExportSelected",
+        "DeleteSelected",
+        "UpdateItems",
+        "Separator",
+        "Import",
+        "Create"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "exports": [
+        "TopBar"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "exports": [
+        "WorkspaceTabs"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "exports": [
+        "CmsWorkspace"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx",
+      "exports": [
+        "EditorPane"
+      ],
+      "defaultExport": true
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls-page.tsx",
+      "exports": [
+        "FieldControlsPage"
+      ],
+      "defaultExport": false
+    },
+    {
+      "path": "apps/cms/src/screens/login-screen.tsx",
+      "exports": [
+        "LoginScreen"
+      ],
+      "defaultExport": false
+    }
+  ],
+  "sourceDimensionClasses": [
+    {
+      "class": "min-h-0",
+      "pixels": 0.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+          "line": 65
+        },
+        {
+          "path": "apps/cms/src/components/atoms/modal.tsx",
+          "line": 45
+        },
+        {
+          "path": "apps/cms/src/components/atoms/modal.tsx",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "class": "min-w-0",
+      "pixels": 0.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/asset-field.tsx",
+          "line": 171
+        },
+        {
+          "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+          "line": 77
+        },
+        {
+          "path": "apps/cms/src/components/atoms/code-editor.tsx",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "class": "w-0.5",
+      "pixels": 2.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "class": "size-1.5",
+      "pixels": 6.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/status.tsx",
+          "line": 7
+        },
+        {
+          "path": "apps/cms/src/components/editor/record-editor.tsx",
+          "line": 613
+        },
+        {
+          "path": "apps/cms/src/components/editor/reference-control.tsx",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "class": "h-2",
+      "pixels": 8.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/scroll-area.tsx",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "class": "w-2",
+      "pixels": 8.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/scroll-area.tsx",
+          "line": 21
+        },
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "class": "h-2.5",
+      "pixels": 10.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/record-table.tsx",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "class": "h-3",
+      "pixels": 12.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 24
+        },
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 25
+        },
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "class": "size-3",
+      "pixels": 12.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/toggle.tsx",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "class": "w-3",
+      "pixels": 12.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "class": "size-3.5",
+      "pixels": 14.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "class": "h-4",
+      "pixels": 16.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/record-table.tsx",
+          "line": 302
+        },
+        {
+          "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "class": "size-4",
+      "pixels": 16.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/checkbox.tsx",
+          "line": 20
+        },
+        {
+          "path": "apps/cms/src/components/atoms/status.tsx",
+          "line": 68
+        },
+        {
+          "path": "apps/cms/src/components/atoms/status.tsx",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "class": "h-4.5",
+      "pixels": 18.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/toggle.tsx",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "class": "h-5",
+      "pixels": 20.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/tag-input.tsx",
+          "line": 82
+        },
+        {
+          "path": "apps/cms/src/components/atoms/tag-input.tsx",
+          "line": 104
+        },
+        {
+          "path": "apps/cms/src/components/atoms/tag-input.tsx",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "class": "size-5",
+      "pixels": 20.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/tag-input.tsx",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "class": "w-5",
+      "pixels": 20.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/number-input.tsx",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "class": "h-6",
+      "pixels": 24.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 114
+        },
+        {
+          "path": "apps/cms/src/components/editor/record-editor.tsx",
+          "line": 988
+        },
+        {
+          "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "class": "min-h-6",
+      "pixels": 24.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/link-control.tsx",
+          "line": 181
+        },
+        {
+          "path": "apps/cms/src/components/editor/field-control.tsx",
+          "line": 450
+        },
+        {
+          "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "class": "size-6",
+      "pixels": 24.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/logo.tsx",
+          "line": 11
+        },
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 126
+        },
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "class": "h-7",
+      "pixels": 28.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/search-input.tsx",
+          "line": 22
+        },
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 115
+        },
+        {
+          "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+          "line": 370
+        }
+      ]
+    },
+    {
+      "class": "min-h-7",
+      "pixels": 28.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 136
+        },
+        {
+          "path": "apps/cms/src/components/atoms/tag-input.tsx",
+          "line": 92
+        },
+        {
+          "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+          "line": 353
+        }
+      ]
+    },
+    {
+      "class": "size-7",
+      "pixels": 28.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 127
+        },
+        {
+          "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "class": "h-8",
+      "pixels": 32.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 78
+        },
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "class": "size-8",
+      "pixels": 32.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "class": "w-8",
+      "pixels": 32.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/split-button.tsx",
+          "line": 36
+        },
+        {
+          "path": "apps/cms/src/components/atoms/toggle.tsx",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "class": "min-h-9",
+      "pixels": 36.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+          "line": 64
+        },
+        {
+          "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "class": "size-9",
+      "pixels": 36.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "class": "h-10",
+      "pixels": 40.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 61
+        },
+        {
+          "path": "apps/cms/src/components/atoms/tag-input.tsx",
+          "line": 104
+        },
+        {
+          "path": "apps/cms/src/components/workspace/top-bar.tsx",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "class": "min-h-10",
+      "pixels": 40.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/split-button.tsx",
+          "line": 36
+        },
+        {
+          "path": "apps/cms/src/components/atoms/split-button.tsx",
+          "line": 76
+        },
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "class": "min-w-10",
+      "pixels": 40.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "class": "size-10",
+      "pixels": 40.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/number-input.tsx",
+          "line": 14
+        },
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 126
+        },
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "class": "w-10",
+      "pixels": 40.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/split-button.tsx",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "class": "min-h-11",
+      "pixels": 44.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "class": "min-h-12",
+      "pixels": 48.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/screens/field-controls-page.tsx",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "class": "min-h-13",
+      "pixels": 52.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/field-control.tsx",
+          "line": 353
+        }
+      ]
+    },
+    {
+      "class": "min-h-16",
+      "pixels": 64.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "class": "min-h-22",
+      "pixels": 88.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/field-control.tsx",
+          "line": 381
+        }
+      ]
+    },
+    {
+      "class": "h-24",
+      "pixels": 96.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "class": "min-w-24",
+      "pixels": 96.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/tag-input.tsx",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "class": "w-24",
+      "pixels": 96.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/record-table.tsx",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "class": "min-h-28",
+      "pixels": 112.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "class": "min-h-30",
+      "pixels": 120.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "class": "min-h-32",
+      "pixels": 128.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/record-preview.tsx",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "class": "min-w-32",
+      "pixels": 128.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/import/import-dialog.tsx",
+          "line": 249
+        }
+      ]
+    },
+    {
+      "class": "min-h-36",
+      "pixels": 144.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/markdown-control.tsx",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "class": "min-h-40",
+      "pixels": 160.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "class": "min-w-40",
+      "pixels": 160.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/record-editor.tsx",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "class": "w-42",
+      "pixels": 168.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/record-filters.tsx",
+          "line": 42
+        },
+        {
+          "path": "apps/cms/src/components/workspace/record-filters.tsx",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "class": "min-h-44",
+      "pixels": 176.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+          "line": 263
+        }
+      ]
+    },
+    {
+      "class": "min-h-45",
+      "pixels": 180.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/field-control.tsx",
+          "line": 288
+        }
+      ]
+    },
+    {
+      "class": "min-w-46",
+      "pixels": 184.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/split-button.tsx",
+          "line": 43
+        },
+        {
+          "path": "apps/cms/src/components/atoms/split-button.tsx",
+          "line": 82
+        },
+        {
+          "path": "apps/cms/src/components/editor/record-editor.tsx",
+          "line": 756
+        }
+      ]
+    },
+    {
+      "class": "max-w-50",
+      "pixels": 200.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/top-bar.tsx",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "class": "min-w-52",
+      "pixels": 208.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/top-bar.tsx",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "class": "max-w-55",
+      "pixels": 220.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "class": "w-55",
+      "pixels": 220.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "class": "max-w-60",
+      "pixels": 240.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/tooltip.tsx",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "class": "max-w-64",
+      "pixels": 256.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/import/import-dialog.tsx",
+          "line": 250
+        }
+      ]
+    },
+    {
+      "class": "min-h-72",
+      "pixels": 288.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/field-control.tsx",
+          "line": 381
+        },
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "class": "w-72",
+      "pixels": 288.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/screens/cms-workspace.tsx",
+          "line": 199
+        }
+      ]
+    },
+    {
+      "class": "min-w-80",
+      "pixels": 320.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/styles.css",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "class": "w-80",
+      "pixels": 320.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/toast.tsx",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "class": "max-w-90",
+      "pixels": 360.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/import/import-dialog.tsx",
+          "line": 259
+        }
+      ]
+    },
+    {
+      "class": "max-w-95",
+      "pixels": 380.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/screens/login-screen.tsx",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "class": "w-95",
+      "pixels": 380.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/confirm-dialog.tsx",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "class": "max-h-96",
+      "pixels": 384.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/record-preview.tsx",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "class": "w-96",
+      "pixels": 384.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/publish-review.tsx",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "class": "w-140",
+      "pixels": 560.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/modal.tsx",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "class": "w-180",
+      "pixels": 720.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/import/import-dialog.tsx",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "class": "min-w-245",
+      "pixels": 980.0,
+      "sources": [
+        {
+          "path": "apps/cms/src/components/workspace/record-table.tsx",
+          "line": 118
+        }
+      ]
+    }
+  ],
+  "sourceSpacingClasses": [
+    {
+      "pixels": 0.0,
+      "exampleClasses": [
+        "m-0",
+        "mb-0",
+        "p-0",
+        "mt-0"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/asset-field.tsx",
+          "line": 108
+        },
+        {
+          "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "pixels": 2.0,
+      "exampleClasses": [
+        "px-0.5",
+        "gap-0.5",
+        "p-0.5",
+        "mt-0.5"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/asset-field.tsx",
+          "line": 171
+        },
+        {
+          "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "pixels": 3.0,
+      "exampleClasses": [
+        "p-0.75"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/toggle.tsx",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "pixels": 4.0,
+      "exampleClasses": [
+        "gap-1",
+        "mt-1",
+        "p-1",
+        "px-1"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+          "line": 99
+        },
+        {
+          "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "pixels": 6.0,
+      "exampleClasses": [
+        "gap-1.5",
+        "mb-1.5",
+        "py-1.5",
+        "px-1.5"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/asset-field.tsx",
+          "line": 113
+        },
+        {
+          "path": "apps/cms/src/components/atoms/asset-field.tsx",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "pixels": 8.0,
+      "exampleClasses": [
+        "gap-2",
+        "p-2",
+        "mt-2",
+        "mb-2"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+          "line": 40
+        },
+        {
+          "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "pixels": 10.0,
+      "exampleClasses": [
+        "py-2.5",
+        "gap-2.5",
+        "px-2.5",
+        "p-2.5"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/modal.tsx",
+          "line": 48
+        },
+        {
+          "path": "apps/cms/src/components/atoms/styles.ts",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "pixels": 12.0,
+      "exampleClasses": [
+        "gap-3",
+        "p-3",
+        "px-3",
+        "pl-3"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/link-control.tsx",
+          "line": 88
+        },
+        {
+          "path": "apps/cms/src/components/atoms/link-control.tsx",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "pixels": 14.0,
+      "exampleClasses": [
+        "px-3.5"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "pixels": 16.0,
+      "exampleClasses": [
+        "p-4",
+        "mb-4",
+        "px-4",
+        "py-4"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/atoms/confirm-dialog.tsx",
+          "line": 31
+        },
+        {
+          "path": "apps/cms/src/components/atoms/confirm-dialog.tsx",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "pixels": 20.0,
+      "exampleClasses": [
+        "pl-5",
+        "gap-5"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/screens/cms-workspace.tsx",
+          "line": 587
+        },
+        {
+          "path": "apps/cms/src/screens/field-controls-page.tsx",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "pixels": 24.0,
+      "exampleClasses": [
+        "pl-6",
+        "gap-x-6",
+        "px-6",
+        "py-6"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/markdown-preview.tsx",
+          "line": 6
+        },
+        {
+          "path": "apps/cms/src/components/editor/markdown-preview.tsx",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "pixels": 28.0,
+      "exampleClasses": [
+        "mb-7"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/record-preview.tsx",
+          "line": 38
+        },
+        {
+          "path": "apps/cms/src/components/editor/record-preview.tsx",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "pixels": 32.0,
+      "exampleClasses": [
+        "pr-8",
+        "p-8",
+        "px-8",
+        "py-8"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/editor/field-control.tsx",
+          "line": 352
+        },
+        {
+          "path": "apps/cms/src/components/editor/record-editor.tsx",
+          "line": 1069
+        }
+      ]
+    },
+    {
+      "pixels": 40.0,
+      "exampleClasses": [
+        "py-10",
+        "gap-10"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/components/import/import-dialog.tsx",
+          "line": 258
+        },
+        {
+          "path": "apps/cms/src/screens/field-controls-page.tsx",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "pixels": 64.0,
+      "exampleClasses": [
+        "pb-16",
+        "px-16",
+        "gap-16"
+      ],
+      "sources": [
+        {
+          "path": "apps/cms/src/screens/login-screen.tsx",
+          "line": 26
+        },
+        {
+          "path": "apps/cms/src/screens/login-screen.tsx",
+          "line": 26
+        }
+      ]
+    }
+  ],
+  "lightModeProposal": {
+    "status": "Design proposal only; not implemented or visually/contrast tested in the CMS",
+    "purpose": "Complete a usable Light mode when a writable Figma connection is available. Do not describe this as source-matched.",
+    "colors": {
+      "bg": "#F7F7F5",
+      "surface": "#FFFFFF",
+      "raised": "#EEEEEB",
+      "line": "#E6E6E2",
+      "line-strong": "#CBCBC5",
+      "track": "#888883",
+      "action-bg": "#F1F1ED",
+      "action-hover": "#E5E5DF",
+      "action-line": "#AAA99F",
+      "text": "#242421",
+      "muted": "#62625C",
+      "subtle": "#6E6E68",
+      "scrim": "#171512",
+      "accent": "#2064EC",
+      "accent-hover": "#2B6DF0",
+      "accent-press": "#1E4FAF",
+      "accent-ink": "#FFFFFF",
+      "success": "#247548",
+      "draft": "#93550C",
+      "pending": "#245F93",
+      "danger": "#B43125",
+      "danger-fill": "#C92E39",
+      "danger-fill-hover": "#D4313E",
+      "danger-fill-press": "#AD2430",
+      "danger-surface": "#FFF0EC",
+      "danger-line": "#E8B9AC",
+      "danger-action-line": "#B8624F",
+      "danger-action-hover": "#FFE3DB",
+      "connection": "#714798",
+      "connection-surface": "#F3ECFB",
+      "connection-line": "#B89BD4",
+      "connection-hover": "#EADCF7"
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "Dark": [
+    {
+      "foreground": "text",
+      "background": "bg",
+      "ratio": 15.14
+    },
+    {
+      "foreground": "muted",
+      "background": "bg",
+      "ratio": 7.32
+    },
+    {
+      "foreground": "subtle",
+      "background": "bg",
+      "ratio": 6.18
+    },
+    {
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 13.66
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "accent",
+      "ratio": 5.13
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "accent-hover",
+      "ratio": 4.62
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "accent-press",
+      "ratio": 7.52
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "danger-fill",
+      "ratio": 5.34
+    },
+    {
+      "foreground": "connection",
+      "background": "connection-surface",
+      "ratio": 6.98
+    },
+    {
+      "foreground": "success",
+      "background": "bg",
+      "ratio": 9.73
+    },
+    {
+      "foreground": "draft",
+      "background": "bg",
+      "ratio": 8.0
+    },
+    {
+      "foreground": "pending",
+      "background": "bg",
+      "ratio": 9.37
+    }
+  ],
+  "Light": [
+    {
+      "foreground": "text",
+      "background": "bg",
+      "ratio": 15.97
+    },
+    {
+      "foreground": "muted",
+      "background": "bg",
+      "ratio": 5.98
+    },
+    {
+      "foreground": "subtle",
+      "background": "bg",
+      "ratio": 5.14
+    },
+    {
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 17.42
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "accent",
+      "ratio": 5.13
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "accent-hover",
+      "ratio": 4.62
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "accent-press",
+      "ratio": 7.52
+    },
+    {
+      "foreground": "accent-ink",
+      "background": "danger-fill",
+      "ratio": 5.34
+    },
+    {
+      "foreground": "connection",
+      "background": "connection-surface",
+      "ratio": 6.18
+    },
+    {
+      "foreground": "success",
+      "background": "bg",
+      "ratio": 4.89
+    },
+    {
+      "foreground": "draft",
+      "background": "bg",
+      "ratio": 5.59
+    },
+    {
+      "foreground": "pending",
+      "background": "bg",
+      "ratio": 6.06
+    }
+  ]
+}

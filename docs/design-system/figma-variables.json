@@ -1,0 +1,3979 @@
+{
+  "collections": {
+    "Base": {
+      "id": "VariableCollectionId:6:96",
+      "modes": [
+        {
+          "name": "Value",
+          "modeId": "6:5"
+        }
+      ]
+    },
+    "Theme": {
+      "id": "VariableCollectionId:6:97",
+      "modes": [
+        {
+          "name": "Dark",
+          "modeId": "6:6"
+        },
+        {
+          "name": "Light",
+          "modeId": "6:7"
+        }
+      ]
+    },
+    "Layout": {
+      "id": "VariableCollectionId:6:98",
+      "modes": [
+        {
+          "name": "Value",
+          "modeId": "6:8"
+        }
+      ]
+    },
+    "Spacing": {
+      "id": "VariableCollectionId:6:99",
+      "modes": [
+        {
+          "name": "Value",
+          "modeId": "6:9"
+        }
+      ]
+    }
+  },
+  "variables": [
+    {
+      "name": "Base/color/neutral/1a1a19",
+      "id": "VariableID:6:100",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.10196078568696976,
+          "g": 0.10196078568696976,
+          "b": 0.09803921729326248,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-1a1a19)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/232323",
+      "id": "VariableID:6:101",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.13725490868091583,
+          "g": 0.13725490868091583,
+          "b": 0.13725490868091583,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-232323)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/2e2e2d",
+      "id": "VariableID:6:102",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.18039216101169586,
+          "g": 0.18039216101169586,
+          "b": 0.1764705926179886,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-2e2e2d)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/2a2929",
+      "id": "VariableID:6:103",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.16470588743686676,
+          "g": 0.16078431904315948,
+          "b": 0.16078431904315948,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-2a2929)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/373736",
+      "id": "VariableID:6:104",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.21568627655506134,
+          "g": 0.21568627655506134,
+          "b": 0.21176470816135406,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-373736)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/525252",
+      "id": "VariableID:6:105",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.32156863808631897,
+          "g": 0.32156863808631897,
+          "b": 0.32156863808631897,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-525252)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/343432",
+      "id": "VariableID:6:106",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.20392157137393951,
+          "g": 0.20392157137393951,
+          "b": 0.19607843458652496,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-343432)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/40403d",
+      "id": "VariableID:6:107",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.250980406999588,
+          "g": 0.250980406999588,
+          "b": 0.239215686917305,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-40403d)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/6f6f6a",
+      "id": "VariableID:6:108",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.43529412150382996,
+          "g": 0.43529412150382996,
+          "b": 0.4156862795352936,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-6f6f6a)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/efefee",
+      "id": "VariableID:6:109",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.9372549057006836,
+          "g": 0.9372549057006836,
+          "b": 0.9333333373069763,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-efefee)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/a8a8a7",
+      "id": "VariableID:6:110",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.658823549747467,
+          "g": 0.658823549747467,
+          "b": 0.6549019813537598,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-a8a8a7)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/9a9a98",
+      "id": "VariableID:6:111",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.6039215922355652,
+          "g": 0.6039215922355652,
+          "b": 0.5960784554481506,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-9a9a98)"
+      }
+    },
+    {
+      "name": "Base/color/orange/171512",
+      "id": "VariableID:6:112",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.09019608050584793,
+          "g": 0.08235294371843338,
+          "b": 0.07058823853731155,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-orange-171512)"
+      }
+    },
+    {
+      "name": "Base/color/blue/2064ec",
+      "id": "VariableID:6:113",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.125490203499794,
+          "g": 0.3921568691730499,
+          "b": 0.9254902005195618,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-blue-2064ec)"
+      }
+    },
+    {
+      "name": "Base/color/blue/2b6df0",
+      "id": "VariableID:6:114",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.16862745583057404,
+          "g": 0.4274509847164154,
+          "b": 0.9411764740943909,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-blue-2b6df0)"
+      }
+    },
+    {
+      "name": "Base/color/blue/1e4faf",
+      "id": "VariableID:6:115",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.11764705926179886,
+          "g": 0.30980393290519714,
+          "b": 0.686274528503418,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-blue-1e4faf)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/ffffff",
+      "id": "VariableID:6:116",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-ffffff)"
+      }
+    },
+    {
+      "name": "Base/color/green/7fd3a0",
+      "id": "VariableID:6:117",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.49803921580314636,
+          "g": 0.8274509906768799,
+          "b": 0.6274510025978088,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-green-7fd3a0)"
+      }
+    },
+    {
+      "name": "Base/color/orange/e7a15a",
+      "id": "VariableID:6:118",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.9058823585510254,
+          "g": 0.6313725709915161,
+          "b": 0.3529411852359772,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-orange-e7a15a)"
+      }
+    },
+    {
+      "name": "Base/color/blue/9cc2e8",
+      "id": "VariableID:6:119",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.6117647290229797,
+          "g": 0.7607843279838562,
+          "b": 0.9098039269447327,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-blue-9cc2e8)"
+      }
+    },
+    {
+      "name": "Base/color/red/e4715c",
+      "id": "VariableID:6:120",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.8941176533699036,
+          "g": 0.4431372582912445,
+          "b": 0.3607843220233917,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-e4715c)"
+      }
+    },
+    {
+      "name": "Base/color/red/c92e39",
+      "id": "VariableID:6:121",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.7882353067398071,
+          "g": 0.18039216101169586,
+          "b": 0.2235294133424759,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-c92e39)"
+      }
+    },
+    {
+      "name": "Base/color/red/d4313e",
+      "id": "VariableID:6:122",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.8313725590705872,
+          "g": 0.1921568661928177,
+          "b": 0.24313725531101227,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-d4313e)"
+      }
+    },
+    {
+      "name": "Base/color/red/ad2430",
+      "id": "VariableID:6:123",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.6784313917160034,
+          "g": 0.1411764770746231,
+          "b": 0.1882352977991104,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-ad2430)"
+      }
+    },
+    {
+      "name": "Base/color/orange/2e1d19",
+      "id": "VariableID:6:124",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.18039216101169586,
+          "g": 0.11372549086809158,
+          "b": 0.09803921729326248,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-orange-2e1d19)"
+      }
+    },
+    {
+      "name": "Base/color/red/4a2a23",
+      "id": "VariableID:6:125",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.29019609093666077,
+          "g": 0.16470588743686676,
+          "b": 0.13725490868091583,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-4a2a23)"
+      }
+    },
+    {
+      "name": "Base/color/red/a35d4e",
+      "id": "VariableID:6:126",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.6392157077789307,
+          "g": 0.364705890417099,
+          "b": 0.30588236451148987,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-a35d4e)"
+      }
+    },
+    {
+      "name": "Base/color/red/3d2420",
+      "id": "VariableID:6:127",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.239215686917305,
+          "g": 0.1411764770746231,
+          "b": 0.125490203499794,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-3d2420)"
+      }
+    },
+    {
+      "name": "Base/color/purple/c5a5ef",
+      "id": "VariableID:6:128",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.772549033164978,
+          "g": 0.6470588445663452,
+          "b": 0.9372549057006836,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-purple-c5a5ef)"
+      }
+    },
+    {
+      "name": "Base/color/purple/2d2538",
+      "id": "VariableID:6:129",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.1764705926179886,
+          "g": 0.14509804546833038,
+          "b": 0.21960784494876862,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-purple-2d2538)"
+      }
+    },
+    {
+      "name": "Base/color/purple/70528f",
+      "id": "VariableID:6:130",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.43921568989753723,
+          "g": 0.32156863808631897,
+          "b": 0.5607843399047852,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-purple-70528f)"
+      }
+    },
+    {
+      "name": "Base/color/purple/392c49",
+      "id": "VariableID:6:131",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.2235294133424759,
+          "g": 0.1725490242242813,
+          "b": 0.2862745225429535,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-purple-392c49)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/f5f5f4",
+      "id": "VariableID:6:132",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.9607843160629272,
+          "g": 0.9607843160629272,
+          "b": 0.95686274766922,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-f5f5f4)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/eaeae8",
+      "id": "VariableID:6:133",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.9176470637321472,
+          "g": 0.9176470637321472,
+          "b": 0.9098039269447327,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-eaeae8)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/e4e4e2",
+      "id": "VariableID:6:134",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.8941176533699036,
+          "g": 0.8941176533699036,
+          "b": 0.886274516582489,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-e4e4e2)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/d2d2cf",
+      "id": "VariableID:6:135",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.8235294222831726,
+          "g": 0.8235294222831726,
+          "b": 0.8117647171020508,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-d2d2cf)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/b8b8b4",
+      "id": "VariableID:6:136",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.7215686440467834,
+          "g": 0.7215686440467834,
+          "b": 0.7058823704719543,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-b8b8b4)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/ddddd9",
+      "id": "VariableID:6:137",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.8666666746139526,
+          "g": 0.8666666746139526,
+          "b": 0.8509804010391235,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-ddddd9)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/999993",
+      "id": "VariableID:6:138",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.6000000238418579,
+          "g": 0.6000000238418579,
+          "b": 0.5764706134796143,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-999993)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/5e5e59",
+      "id": "VariableID:6:139",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.3686274588108063,
+          "g": 0.3686274588108063,
+          "b": 0.3490196168422699,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-5e5e59)"
+      }
+    },
+    {
+      "name": "Base/color/neutral/686862",
+      "id": "VariableID:6:140",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.40784314274787903,
+          "g": 0.40784314274787903,
+          "b": 0.3843137323856354,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-neutral-686862)"
+      }
+    },
+    {
+      "name": "Base/color/green/217a47",
+      "id": "VariableID:6:141",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.12941177189350128,
+          "g": 0.47843137383461,
+          "b": 0.27843138575553894,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-green-217a47)"
+      }
+    },
+    {
+      "name": "Base/color/orange/925217",
+      "id": "VariableID:6:142",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.572549045085907,
+          "g": 0.32156863808631897,
+          "b": 0.09019608050584793,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-orange-925217)"
+      }
+    },
+    {
+      "name": "Base/color/blue/275f98",
+      "id": "VariableID:6:143",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.15294118225574493,
+          "g": 0.37254902720451355,
+          "b": 0.5960784554481506,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-blue-275f98)"
+      }
+    },
+    {
+      "name": "Base/color/red/a83c2b",
+      "id": "VariableID:6:144",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.658823549747467,
+          "g": 0.23529411852359772,
+          "b": 0.16862745583057404,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-a83c2b)"
+      }
+    },
+    {
+      "name": "Base/color/red/fff0ed",
+      "id": "VariableID:6:145",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 1,
+          "g": 0.9411764740943909,
+          "b": 0.929411768913269,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-fff0ed)"
+      }
+    },
+    {
+      "name": "Base/color/red/e2aa9e",
+      "id": "VariableID:6:146",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.886274516582489,
+          "g": 0.6666666865348816,
+          "b": 0.6196078658103943,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-red-e2aa9e)"
+      }
+    },
+    {
+      "name": "Base/color/orange/fbe2da",
+      "id": "VariableID:6:147",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.9843137264251709,
+          "g": 0.886274516582489,
+          "b": 0.8549019694328308,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-orange-fbe2da)"
+      }
+    },
+    {
+      "name": "Base/color/purple/7040a0",
+      "id": "VariableID:6:148",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.43921568989753723,
+          "g": 0.250980406999588,
+          "b": 0.6274510025978088,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-purple-7040a0)"
+      }
+    },
+    {
+      "name": "Base/color/purple/f3ebfc",
+      "id": "VariableID:6:149",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.9529411792755127,
+          "g": 0.9215686321258545,
+          "b": 0.9882352948188782,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-purple-f3ebfc)"
+      }
+    },
+    {
+      "name": "Base/color/purple/b89bd4",
+      "id": "VariableID:6:150",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.7215686440467834,
+          "g": 0.6078431606292725,
+          "b": 0.8313725590705872,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-purple-b89bd4)"
+      }
+    },
+    {
+      "name": "Base/color/purple/e9dbf7",
+      "id": "VariableID:6:151",
+      "type": "COLOR",
+      "values": {
+        "6:5": {
+          "r": 0.9137254953384399,
+          "g": 0.8588235378265381,
+          "b": 0.9686274528503418,
+          "a": 1
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-color-purple-e9dbf7)"
+      }
+    },
+    {
+      "name": "Base/number/0",
+      "id": "VariableID:6:152",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 0
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-0)"
+      }
+    },
+    {
+      "name": "Base/number/1",
+      "id": "VariableID:6:153",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 1
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-1)"
+      }
+    },
+    {
+      "name": "Base/number/2",
+      "id": "VariableID:6:154",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 2
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-2)"
+      }
+    },
+    {
+      "name": "Base/number/3",
+      "id": "VariableID:6:155",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 3
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-3)"
+      }
+    },
+    {
+      "name": "Base/number/4",
+      "id": "VariableID:6:156",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 4
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-4)"
+      }
+    },
+    {
+      "name": "Base/number/8",
+      "id": "VariableID:6:157",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 8
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-8)"
+      }
+    },
+    {
+      "name": "Base/number/12",
+      "id": "VariableID:6:158",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 12
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-12)"
+      }
+    },
+    {
+      "name": "Base/number/13",
+      "id": "VariableID:7:2",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 13
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-13)"
+      }
+    },
+    {
+      "name": "Base/number/14",
+      "id": "VariableID:7:3",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 14
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-14)"
+      }
+    },
+    {
+      "name": "Base/number/16",
+      "id": "VariableID:6:159",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 16
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-16)"
+      }
+    },
+    {
+      "name": "Base/number/18",
+      "id": "VariableID:7:4",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 18
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-18)"
+      }
+    },
+    {
+      "name": "Base/number/20",
+      "id": "VariableID:6:160",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 20
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-20)"
+      }
+    },
+    {
+      "name": "Base/number/24",
+      "id": "VariableID:6:161",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 24
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-24)"
+      }
+    },
+    {
+      "name": "Base/number/28",
+      "id": "VariableID:6:162",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 28
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-28)"
+      }
+    },
+    {
+      "name": "Base/number/32",
+      "id": "VariableID:6:163",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 32
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-32)"
+      }
+    },
+    {
+      "name": "Base/number/40",
+      "id": "VariableID:6:164",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 40
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-40)"
+      }
+    },
+    {
+      "name": "Base/number/48",
+      "id": "VariableID:6:165",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 48
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-48)"
+      }
+    },
+    {
+      "name": "Base/number/56",
+      "id": "VariableID:6:166",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 56
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-56)"
+      }
+    },
+    {
+      "name": "Base/number/64",
+      "id": "VariableID:6:167",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 64
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-64)"
+      }
+    },
+    {
+      "name": "Base/number/80",
+      "id": "VariableID:6:168",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 80
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-80)"
+      }
+    },
+    {
+      "name": "Base/number/96",
+      "id": "VariableID:6:169",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 96
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-96)"
+      }
+    },
+    {
+      "name": "Base/number/128",
+      "id": "VariableID:6:170",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 128
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-128)"
+      }
+    },
+    {
+      "name": "Base/number/160",
+      "id": "VariableID:6:171",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 160
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-160)"
+      }
+    },
+    {
+      "name": "Base/number/192",
+      "id": "VariableID:6:172",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 192
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-192)"
+      }
+    },
+    {
+      "name": "Base/number/224",
+      "id": "VariableID:6:173",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 224
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-224)"
+      }
+    },
+    {
+      "name": "Base/number/248",
+      "id": "VariableID:6:174",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 248
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-248)"
+      }
+    },
+    {
+      "name": "Base/number/256",
+      "id": "VariableID:6:175",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 256
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-256)"
+      }
+    },
+    {
+      "name": "Base/number/288",
+      "id": "VariableID:6:176",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 288
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-288)"
+      }
+    },
+    {
+      "name": "Base/number/320",
+      "id": "VariableID:6:177",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 320
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-320)"
+      }
+    },
+    {
+      "name": "Base/number/384",
+      "id": "VariableID:6:178",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 384
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-384)"
+      }
+    },
+    {
+      "name": "Base/number/448",
+      "id": "VariableID:6:179",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 448
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-448)"
+      }
+    },
+    {
+      "name": "Base/number/512",
+      "id": "VariableID:6:180",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 512
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-512)"
+      }
+    },
+    {
+      "name": "Base/number/640",
+      "id": "VariableID:6:181",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 640
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-640)"
+      }
+    },
+    {
+      "name": "Base/number/768",
+      "id": "VariableID:6:182",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 768
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-768)"
+      }
+    },
+    {
+      "name": "Base/number/1024",
+      "id": "VariableID:6:183",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 1024
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-1024)"
+      }
+    },
+    {
+      "name": "Base/number/1280",
+      "id": "VariableID:6:184",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 1280
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-1280)"
+      }
+    },
+    {
+      "name": "Base/number/1440",
+      "id": "VariableID:6:185",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 1440
+      },
+      "scopes": [
+        "CORNER_RADIUS",
+        "WIDTH_HEIGHT",
+        "GAP",
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-1440)"
+      }
+    },
+    {
+      "name": "Base/typography/family/sans",
+      "id": "VariableID:6:186",
+      "type": "STRING",
+      "values": {
+        "6:5": "Inter"
+      },
+      "scopes": [
+        "FONT_FAMILY"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-family-sans)"
+      }
+    },
+    {
+      "name": "Base/typography/family/mono",
+      "id": "VariableID:6:187",
+      "type": "STRING",
+      "values": {
+        "6:5": "JetBrains Mono"
+      },
+      "scopes": [
+        "FONT_FAMILY"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-family-mono)"
+      }
+    },
+    {
+      "name": "Base/typography/family/display",
+      "id": "VariableID:6:188",
+      "type": "STRING",
+      "values": {
+        "6:5": "Fraunces"
+      },
+      "scopes": [
+        "FONT_FAMILY"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-family-display)"
+      }
+    },
+    {
+      "name": "Base/typography/size/10",
+      "id": "VariableID:6:189",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 10
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-10)"
+      }
+    },
+    {
+      "name": "Base/typography/size/11_5",
+      "id": "VariableID:6:190",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 11.5
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-11_5)"
+      }
+    },
+    {
+      "name": "Base/typography/size/13",
+      "id": "VariableID:6:191",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 13
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-13)"
+      }
+    },
+    {
+      "name": "Base/typography/size/14",
+      "id": "VariableID:6:192",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 14
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-14)"
+      }
+    },
+    {
+      "name": "Base/typography/size/15",
+      "id": "VariableID:6:193",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 15
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-15)"
+      }
+    },
+    {
+      "name": "Base/typography/size/18",
+      "id": "VariableID:6:194",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 18
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-18)"
+      }
+    },
+    {
+      "name": "Base/typography/size/26",
+      "id": "VariableID:6:195",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 26
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-26)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/14",
+      "id": "VariableID:6:196",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 14
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-14)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/16",
+      "id": "VariableID:6:197",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 16
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-16)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/18",
+      "id": "VariableID:6:198",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 18
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-18)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/20",
+      "id": "VariableID:6:199",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 20
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-20)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/22",
+      "id": "VariableID:6:200",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 22
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-22)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/24",
+      "id": "VariableID:6:201",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 24
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-24)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/30",
+      "id": "VariableID:6:202",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 30
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-30)"
+      }
+    },
+    {
+      "name": "Base/typography/weight/400",
+      "id": "VariableID:6:203",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 400
+      },
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-weight-400)"
+      }
+    },
+    {
+      "name": "Base/typography/weight/500",
+      "id": "VariableID:6:204",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 500
+      },
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-weight-500)"
+      }
+    },
+    {
+      "name": "Base/typography/weight/600",
+      "id": "VariableID:6:205",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 600
+      },
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-weight-600)"
+      }
+    },
+    {
+      "name": "Base/typography/weight/700",
+      "id": "VariableID:6:206",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 700
+      },
+      "scopes": [
+        "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-weight-700)"
+      }
+    },
+    {
+      "name": "Base/number/6",
+      "id": "VariableID:8:2",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 6
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-6)"
+      }
+    },
+    {
+      "name": "Base/number/10",
+      "id": "VariableID:8:3",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 10
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-10)"
+      }
+    },
+    {
+      "name": "Base/number/88",
+      "id": "VariableID:11:146",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 88
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-88)"
+      }
+    },
+    {
+      "name": "Base/number/140",
+      "id": "VariableID:16:61",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 140
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-140)"
+      }
+    },
+    {
+      "name": "Base/typography/size/24",
+      "id": "VariableID:18:18",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 24
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-24)"
+      }
+    },
+    {
+      "name": "Base/typography/size/30",
+      "id": "VariableID:18:20",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 30
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-30)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/37_5",
+      "id": "VariableID:18:21",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 37.5
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-37_5)"
+      }
+    },
+    {
+      "name": "Base/typography/size/16",
+      "id": "VariableID:18:23",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 16
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-size-16)"
+      }
+    },
+    {
+      "name": "Base/typography/line-height/28",
+      "id": "VariableID:18:24",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 28
+      },
+      "scopes": [
+        "LINE_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-typography-line-height-28)"
+      }
+    },
+    {
+      "name": "Base/number/168",
+      "id": "VariableID:20:2461",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 168
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-168)"
+      }
+    },
+    {
+      "name": "Base/number/240",
+      "id": "VariableID:23:110",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 240
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-240)"
+      }
+    },
+    {
+      "name": "Base/number/200",
+      "id": "VariableID:23:112",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 200
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-200)"
+      }
+    },
+    {
+      "name": "Base/number/130",
+      "id": "VariableID:23:115",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 130
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-130)"
+      }
+    },
+    {
+      "name": "Base/number/100",
+      "id": "VariableID:23:117",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 100
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-100)"
+      }
+    },
+    {
+      "name": "Base/number/170",
+      "id": "VariableID:23:119",
+      "type": "FLOAT",
+      "values": {
+        "6:5": 170
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--base-number-170)"
+      }
+    },
+    {
+      "name": "Theme/color/bg",
+      "id": "VariableID:6:207",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:100"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:132"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-bg)"
+      }
+    },
+    {
+      "name": "Theme/color/surface",
+      "id": "VariableID:6:208",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:101"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:116"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-surface)"
+      }
+    },
+    {
+      "name": "Theme/color/raised",
+      "id": "VariableID:6:209",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:102"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:133"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-raised)"
+      }
+    },
+    {
+      "name": "Theme/color/line",
+      "id": "VariableID:6:210",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:103"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:134"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-line)"
+      }
+    },
+    {
+      "name": "Theme/color/line-strong",
+      "id": "VariableID:6:211",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:104"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:135"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-line-strong)"
+      }
+    },
+    {
+      "name": "Theme/color/track",
+      "id": "VariableID:6:212",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:105"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:136"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-track)"
+      }
+    },
+    {
+      "name": "Theme/color/action-bg",
+      "id": "VariableID:6:213",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:106"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:133"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-action-bg)"
+      }
+    },
+    {
+      "name": "Theme/color/action-hover",
+      "id": "VariableID:6:214",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:107"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:137"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-action-hover)"
+      }
+    },
+    {
+      "name": "Theme/color/action-line",
+      "id": "VariableID:6:215",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:108"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:138"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-action-line)"
+      }
+    },
+    {
+      "name": "Theme/color/text",
+      "id": "VariableID:6:216",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:109"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:100"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-text)"
+      }
+    },
+    {
+      "name": "Theme/color/muted",
+      "id": "VariableID:6:217",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:110"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:139"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-muted)"
+      }
+    },
+    {
+      "name": "Theme/color/subtle",
+      "id": "VariableID:6:218",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:111"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:140"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-subtle)"
+      }
+    },
+    {
+      "name": "Theme/color/scrim",
+      "id": "VariableID:6:219",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:112"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:112"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-scrim)"
+      }
+    },
+    {
+      "name": "Theme/color/accent",
+      "id": "VariableID:6:220",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:113"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:113"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-accent)"
+      }
+    },
+    {
+      "name": "Theme/color/accent-hover",
+      "id": "VariableID:6:221",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:114"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:114"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-accent-hover)"
+      }
+    },
+    {
+      "name": "Theme/color/accent-press",
+      "id": "VariableID:6:222",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:115"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:115"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-accent-press)"
+      }
+    },
+    {
+      "name": "Theme/color/accent-ink",
+      "id": "VariableID:6:223",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:116"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:116"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-accent-ink)"
+      }
+    },
+    {
+      "name": "Theme/color/success",
+      "id": "VariableID:6:224",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:117"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:141"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-success)"
+      }
+    },
+    {
+      "name": "Theme/color/draft",
+      "id": "VariableID:6:225",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:118"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:142"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-draft)"
+      }
+    },
+    {
+      "name": "Theme/color/pending",
+      "id": "VariableID:6:226",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:119"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:143"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-pending)"
+      }
+    },
+    {
+      "name": "Theme/color/danger",
+      "id": "VariableID:6:227",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:120"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:144"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-danger)"
+      }
+    },
+    {
+      "name": "Theme/color/danger-fill",
+      "id": "VariableID:6:228",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:121"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:121"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-danger-fill)"
+      }
+    },
+    {
+      "name": "Theme/color/danger-fill-hover",
+      "id": "VariableID:6:229",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:122"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:122"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-danger-fill-hover)"
+      }
+    },
+    {
+      "name": "Theme/color/danger-fill-press",
+      "id": "VariableID:6:230",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:123"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:123"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-danger-fill-press)"
+      }
+    },
+    {
+      "name": "Theme/color/danger-surface",
+      "id": "VariableID:6:231",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:124"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:145"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-danger-surface)"
+      }
+    },
+    {
+      "name": "Theme/color/danger-line",
+      "id": "VariableID:6:232",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:125"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:146"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-danger-line)"
+      }
+    },
+    {
+      "name": "Theme/color/danger-action-line",
+      "id": "VariableID:6:233",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:126"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:126"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-danger-action-line)"
+      }
+    },
+    {
+      "name": "Theme/color/danger-action-hover",
+      "id": "VariableID:6:234",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:127"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:147"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-danger-action-hover)"
+      }
+    },
+    {
+      "name": "Theme/color/connection",
+      "id": "VariableID:6:235",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:128"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:148"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-connection)"
+      }
+    },
+    {
+      "name": "Theme/color/connection-surface",
+      "id": "VariableID:6:236",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:129"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:149"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-connection-surface)"
+      }
+    },
+    {
+      "name": "Theme/color/connection-line",
+      "id": "VariableID:6:237",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:130"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:150"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-connection-line)"
+      }
+    },
+    {
+      "name": "Theme/color/connection-hover",
+      "id": "VariableID:6:238",
+      "type": "COLOR",
+      "values": {
+        "6:6": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:131"
+        },
+        "6:7": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:151"
+        }
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--color-cms-connection-hover)"
+      }
+    },
+    {
+      "name": "Layout/button/small/height",
+      "id": "VariableID:6:239",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:161"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-button-small-height)"
+      }
+    },
+    {
+      "name": "Layout/button/medium/height",
+      "id": "VariableID:6:240",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:162"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-button-medium-height)"
+      }
+    },
+    {
+      "name": "Layout/button/touch/height",
+      "id": "VariableID:6:241",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:164"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-button-touch-height)"
+      }
+    },
+    {
+      "name": "Layout/input/min-height",
+      "id": "VariableID:6:242",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:162"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-input-min-height)"
+      }
+    },
+    {
+      "name": "Layout/chrome/height",
+      "id": "VariableID:6:243",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:164"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-chrome-height)"
+      }
+    },
+    {
+      "name": "Layout/sidebar/item-height",
+      "id": "VariableID:6:244",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:162"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-sidebar-item-height)"
+      }
+    },
+    {
+      "name": "Layout/sidebar/width",
+      "id": "VariableID:6:245",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:174"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-sidebar-width)"
+      }
+    },
+    {
+      "name": "Layout/record-list/width",
+      "id": "VariableID:6:246",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:176"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-record-list-width)"
+      }
+    },
+    {
+      "name": "Layout/table/row-min-height",
+      "id": "VariableID:6:247",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:164"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-row-min-height)"
+      }
+    },
+    {
+      "name": "Layout/table/header-height",
+      "id": "VariableID:6:248",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:163"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-header-height)"
+      }
+    },
+    {
+      "name": "Layout/popup/publish-width",
+      "id": "VariableID:6:249",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:178"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-popup-publish-width)"
+      }
+    },
+    {
+      "name": "Layout/icon/control",
+      "id": "VariableID:6:250",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:158"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-icon-control)"
+      }
+    },
+    {
+      "name": "Layout/icon/field",
+      "id": "VariableID:6:251",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:159"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-icon-field)"
+      }
+    },
+    {
+      "name": "Layout/radius/small",
+      "id": "VariableID:6:252",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:155"
+        }
+      },
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-radius-small)"
+      }
+    },
+    {
+      "name": "Layout/radius/default",
+      "id": "VariableID:6:253",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:156"
+        }
+      },
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-radius-default)"
+      }
+    },
+    {
+      "name": "Layout/radius/large",
+      "id": "VariableID:6:254",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:157"
+        }
+      },
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-radius-large)"
+      }
+    },
+    {
+      "name": "Layout/border/default",
+      "id": "VariableID:6:255",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:153"
+        }
+      },
+      "scopes": [
+        "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-border-default)"
+      }
+    },
+    {
+      "name": "Layout/editor/padding",
+      "id": "VariableID:6:256",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:159"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-editor-padding)"
+      }
+    },
+    {
+      "name": "Layout/card/padding",
+      "id": "VariableID:6:257",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:158"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-card-padding)"
+      }
+    },
+    {
+      "name": "Layout/checkbox/size",
+      "id": "VariableID:7:5",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:159"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-checkbox-size)"
+      }
+    },
+    {
+      "name": "Layout/switch/width",
+      "id": "VariableID:7:6",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:163"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-switch-width)"
+      }
+    },
+    {
+      "name": "Layout/switch/height",
+      "id": "VariableID:7:7",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:7:4"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-switch-height)"
+      }
+    },
+    {
+      "name": "Layout/switch/thumb",
+      "id": "VariableID:7:8",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:158"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-switch-thumb)"
+      }
+    },
+    {
+      "name": "Layout/card/object/padding",
+      "id": "VariableID:7:9",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:157"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-card-object-padding)"
+      }
+    },
+    {
+      "name": "Layout/card/link/padding",
+      "id": "VariableID:7:10",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:158"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-card-link-padding)"
+      }
+    },
+    {
+      "name": "Spacing/none",
+      "id": "VariableID:6:258",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:152"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-none)"
+      }
+    },
+    {
+      "name": "Spacing/2xs",
+      "id": "VariableID:6:259",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:154"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-2xs)"
+      }
+    },
+    {
+      "name": "Spacing/xs",
+      "id": "VariableID:6:260",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:156"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-xs)"
+      }
+    },
+    {
+      "name": "Spacing/sm",
+      "id": "VariableID:6:261",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:157"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-sm)"
+      }
+    },
+    {
+      "name": "Spacing/md",
+      "id": "VariableID:6:262",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:158"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-md)"
+      }
+    },
+    {
+      "name": "Spacing/lg",
+      "id": "VariableID:6:263",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:159"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-lg)"
+      }
+    },
+    {
+      "name": "Spacing/xl",
+      "id": "VariableID:6:264",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:161"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-xl)"
+      }
+    },
+    {
+      "name": "Spacing/2xl",
+      "id": "VariableID:6:265",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:163"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-2xl)"
+      }
+    },
+    {
+      "name": "Spacing/3xl",
+      "id": "VariableID:6:266",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:165"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-3xl)"
+      }
+    },
+    {
+      "name": "Spacing/4xl",
+      "id": "VariableID:6:267",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:167"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-4xl)"
+      }
+    },
+    {
+      "name": "Spacing/5xl",
+      "id": "VariableID:6:268",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:169"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-5xl)"
+      }
+    },
+    {
+      "name": "Spacing/6xl",
+      "id": "VariableID:6:269",
+      "type": "FLOAT",
+      "values": {
+        "6:9": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:170"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--spacing-6xl)"
+      }
+    },
+    {
+      "name": "Layout/button/gap",
+      "id": "VariableID:8:4",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:8:2"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-button-gap)"
+      }
+    },
+    {
+      "name": "Layout/button/small/padding-x",
+      "id": "VariableID:8:5",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:157"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-button-small-padding-x)"
+      }
+    },
+    {
+      "name": "Layout/button/medium/padding-x",
+      "id": "VariableID:8:6",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:8:3"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-button-medium-padding-x)"
+      }
+    },
+    {
+      "name": "Layout/textarea/min-height",
+      "id": "VariableID:11:147",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:11:146"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-textarea-min-height)"
+      }
+    },
+    {
+      "name": "Layout/table/column-min-width",
+      "id": "VariableID:16:62",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:16:61"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-column-min-width)"
+      }
+    },
+    {
+      "name": "Layout/filter/width",
+      "id": "VariableID:20:2462",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:20:2461"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-filter-width)"
+      }
+    },
+    {
+      "name": "Layout/table/title-min-width",
+      "id": "VariableID:23:111",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:23:110"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-title-min-width)"
+      }
+    },
+    {
+      "name": "Layout/table/status-width",
+      "id": "VariableID:23:113",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:23:112"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-status-width)"
+      }
+    },
+    {
+      "name": "Layout/table/author-width",
+      "id": "VariableID:23:114",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:16:61"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-author-width)"
+      }
+    },
+    {
+      "name": "Layout/table/category-width",
+      "id": "VariableID:23:116",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:23:115"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-category-width)"
+      }
+    },
+    {
+      "name": "Layout/table/featured-width",
+      "id": "VariableID:23:118",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:23:117"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-featured-width)"
+      }
+    },
+    {
+      "name": "Layout/table/published-width",
+      "id": "VariableID:23:120",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:23:119"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-published-width)"
+      }
+    },
+    {
+      "name": "Layout/table/modified-width",
+      "id": "VariableID:23:121",
+      "type": "FLOAT",
+      "values": {
+        "6:8": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:23:119"
+        }
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+        "WEB": "var(--layout-table-modified-width)"
+      }
+    }
+  ]
+}
