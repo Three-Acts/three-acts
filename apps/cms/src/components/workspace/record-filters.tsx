@@ -101,7 +101,7 @@ export function RecordViewOptions({ publishable, status, sort, onStatusChange, o
       <Popover.Trigger
         aria-label={applied ? `${label}, ${applied} applied` : label}
         data-toolbar-action="view-options"
-        render={<Button />}
+        render={<Button size="md" />}
       >
         {publishable ? <Filter aria-hidden="true" size={13} /> : <ArrowUpDown aria-hidden="true" size={13} />}
         {label}

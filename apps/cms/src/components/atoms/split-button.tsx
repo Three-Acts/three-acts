@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef, ReactElement } from "react";
 import { ChevronDown } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
 import { cn } from "@three-acts/utils";
-import { buttonVariants, popupClass, type ButtonVariant } from "./styles";
+import { buttonVariants, popupClass, type ButtonSize, type ButtonVariant } from "./styles";
 import { Button } from "./button";
 
 export type SplitButtonOption = {
@@ -66,14 +66,16 @@ type MenuButtonProps = Omit<ComponentPropsWithRef<typeof Menu.Trigger>, "childre
   render?: ReactElement<Record<string, unknown>>;
   label: string;
   options: MenuButtonOption[];
+  /** `md` when it shares a row with a text field (the records toolbar). */
+  size?: ButtonSize;
   variant?: ButtonVariant;
 };
 
 /** A single trigger that opens a menu of actions — `SplitButton`'s non-split sibling. */
-export function MenuButton({ align = "end", className, disabled, label, options, render, variant = "normal", ...triggerProps }: MenuButtonProps) {
+export function MenuButton({ align = "end", className, disabled, label, options, render, size, variant = "normal", ...triggerProps }: MenuButtonProps) {
   return (
     <Menu.Root>
-      <Menu.Trigger {...triggerProps} className={cn(buttonVariants({ variant }), "gap-1.5 pointer-coarse:min-h-10", className)} disabled={disabled} render={render}>
+      <Menu.Trigger {...triggerProps} className={cn(buttonVariants({ variant, size }), "gap-1.5 pointer-coarse:min-h-10", className)} disabled={disabled} render={render}>
         {label}
         <ChevronDown size={13} />
       </Menu.Trigger>

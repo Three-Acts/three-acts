@@ -89,7 +89,7 @@ export function TagInput({ value, onChange, placeholder = "Add a tag…", readOn
       className={cn(
         inputVariants(),
         controlFrameClass,
-        "flex h-auto min-h-7 cursor-text flex-wrap items-center gap-1 py-0.5",
+        "flex h-auto min-h-control cursor-text flex-wrap items-center gap-1 py-0.5",
         "has-[input:focus-visible]:border-cms-accent has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-0"
       )}
       onClick={(event) => {

@@ -54,7 +54,7 @@ function InputControl({ className, frameClassName, invalid, leading, mono, trail
   const start = leading ?? (props.type === "search" ? <Search aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /> : null);
 
   if (!start && !trailing) {
-    return <BaseInput aria-invalid={invalid || undefined} className={cn(inputVariants(), mono && "font-mono tabular-nums", className)} {...props} />;
+    return <BaseInput aria-invalid={invalid || undefined} className={cn(inputVariants(), "h-control", mono && "font-mono tabular-nums", className)} {...props} />;
   }
 
   return (

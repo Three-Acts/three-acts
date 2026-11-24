@@ -87,8 +87,8 @@ export function Select({ ariaLabel, bare, className, disabled, onValueChange, op
         aria-label={ariaLabel}
         className={cn(
           inputVariants(),
-          "flex items-center justify-between gap-2 text-left",
-          bare && "min-h-6.5 w-auto min-w-0 flex-1 self-stretch rounded-none border-0 bg-transparent shadow-none focus-visible:outline-none",
+          "flex h-control items-center justify-between gap-2 text-left",
+          bare && "h-auto min-h-6.5 w-auto min-w-0 flex-1 self-stretch rounded-none border-0 bg-transparent shadow-none focus-visible:outline-none",
           className
         )}
         data-frame-focus={bare ? "" : undefined}

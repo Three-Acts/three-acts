@@ -76,7 +76,7 @@
   --text-display: 26px;
   --text-display--line-height: 30px;
 
-  /* 4px grid: button 24, field 28, row 32, chrome header 40. */
+  /* 4px grid: control 28 (compact control 24), row 32, chrome header 40. */
   --radius-cms-sm: 3px;
   --radius-cms: 4px;
   --radius-cms-lg: 8px;
@@ -84,6 +84,13 @@
   /* Layout dimensions. Everything else on the page uses the numeric spacing
    * scale (4px grid); these are the few widths that name a region. */
   --spacing-header: 2.5rem; /* chrome header: top bar, panel headers, record and settings headers (40px) */
+  /* Controls have exact heights, so a field and a button in one row line up:
+   * every text field and select trigger is a control, and so is any button
+   * that shares a row with one (the records toolbar). Compact buttons that
+   * stand alone — editor header, tiles, popover headers — and bare icon
+   * buttons use control-sm. */
+  --spacing-control: 1.75rem; /* 28px */
+  --spacing-control-sm: 1.5rem; /* 24px */
   --spacing-pane: 15.5rem; /* collection sidebar + record list pane (248px) */
   --spacing-select-col: 2.25rem; /* table selection checkbox column (36px) */
   --spacing-col-min: 8.75rem; /* default table column minimum (140px) */

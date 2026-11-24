@@ -15,7 +15,7 @@ const merge = extendTailwindMerge({
   extend: {
     theme: {
       text: ["micro", "ui", "ui-lg", "title", "field", "display", "h2", "h3", "lede", "body", "small"],
-      spacing: ["header", "pane", "select-col", "col-min", "modal-max-h", "hero"],
+      spacing: ["header", "control", "control-sm", "pane", "select-col", "col-min", "modal-max-h", "hero"],
       container: ["viewport", "viewport-tight"],
       tracking: ["label", "eyebrow"],
       leading: ["display"]
