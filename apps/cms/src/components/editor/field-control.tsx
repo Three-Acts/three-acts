@@ -19,7 +19,7 @@ import { FormField, Input, inputVariants, Select, Textarea, Tooltip } from "../a
 import { AssetControl, FileControl, ImageControl, ImageGalleryControl, NumberInput, TagInput, Toggle, VideoControl } from "../atoms/editor";
 import { formatDateTime, fromDateTimeLocal, toDateTimeLocal } from "../../lib/format";
 import { LinkControl } from "../atoms/link-control";
-import { useOptionalCmsBackend } from "../../cms/backend-context";
+import { useCmsBackend } from "../../cms/backend-context";
 import { listMediaFiles } from "../../lib/media-files";
 import { RichTextSkeleton } from "../rich-text/rich-text-skeleton";
 import { ReferenceControl } from "./reference-control";
@@ -33,10 +33,10 @@ const CodeEditor = lazy(() => import("../atoms/code-editor").then((module) => ({
 // TipTap is its own chunk: only records with a rich-text field load it.
 const RichTextEditor = lazy(() => import("../rich-text/rich-text-editor"));
 
-/** The link control with the Media Library's files, when a backend is mounted, for its File picker. */
+/** The link control with the Media Library's files for its File picker. */
 function LinkFieldControl(props: Omit<ComponentProps<typeof LinkControl>, "loadFiles">) {
-  const backend = useOptionalCmsBackend();
-  const loadFiles = useMemo(() => (backend ? () => listMediaFiles(backend.data) : undefined), [backend]);
+  const { data } = useCmsBackend();
+  const loadFiles = useMemo(() => () => listMediaFiles(data), [data]);
   return <LinkControl {...props} loadFiles={loadFiles} />;
 }
 
