@@ -1,15 +1,22 @@
-import type { ReactNode } from "react";
-import { Field } from "@base-ui/react/field";
+import { useId, useState, type ReactNode } from "react";
+import { Popover } from "@base-ui/react/popover";
+import { Tabs } from "@base-ui/react/tabs";
+import { ArrowUpDown, Check, Filter } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import type { PublishStatus } from "../../cms/types";
 import type { RecordSort, RecordStatusFilter } from "../../lib/record-query";
-import { Button, Select, StatusGlyph, statusDescriptions, statusLabels, type SelectOption } from "../atoms";
+import { Button, focusRing, popupClass, StatusGlyph, statusDescriptions, statusLabels } from "../atoms";
 
 const filterStatuses: PublishStatus[] = ["published", "draft", "queued_to_publish", "not_published"];
 
+/** The view a collection opens with; anything else counts as an applied filter or sort. */
+export const DEFAULT_RECORD_SORT: RecordSort = "modified-desc";
+
+type ViewOption<T extends string> = { label: string; value: T; icon?: ReactNode; description?: string };
+
 // Each status says what it means for the live site, in the shared vocabulary
 // the table and editor use; the glyphs match the table's badges.
-const statusOptions: SelectOption[] = [
+const statusOptions: Array<ViewOption<RecordStatusFilter>> = [
   { label: "All statuses", value: "all" },
   ...filterStatuses.map((status) => ({
     label: statusLabels[status],
@@ -19,51 +26,50 @@ const statusOptions: SelectOption[] = [
   }))
 ];
 
-const sortOptions: Array<{ label: string; value: RecordSort }> = [
+const sortOptions: Array<ViewOption<RecordSort>> = [
   { label: "Recently modified", value: "modified-desc" },
   { label: "Name A–Z", value: "name-asc" },
   { label: "Name Z–A", value: "name-desc" },
   { label: "Newest created", value: "created-desc" }
 ];
 
-/** Layout is separate from the controls so other record views can reuse them. */
-export function RecordFilterBar({ children, className }: { children: ReactNode; className?: string }) {
+type ViewTab = "filter" | "sort";
+
+const segmentTabClass = cn(
+  "flex h-6 pointer-coarse:min-h-10 items-center justify-center rounded-cms-sm px-2 text-ui text-cms-muted transition-colors hover:text-cms-text data-active:bg-cms-raised data-active:text-cms-text",
+  focusRing
+);
+
+/** One radio list (status filter or sort order) inside the view options popover. */
+function OptionList<T extends string>({ label, name, onChange, options, value }: { label: string; name: string; onChange: (value: T) => void; options: Array<ViewOption<T>>; value: T }) {
   return (
-    <div aria-label="Filter and sort records" className={cn("flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-cms-line px-3 py-1.5", className)} role="group">
-      {children}
+    <div aria-label={label} className="grid gap-0.5 p-1" role="radiogroup">
+      {options.map((option) => (
+        <label className="min-w-0 cursor-default" key={option.value}>
+          <input checked={value === option.value} className="peer sr-only" name={name} onChange={() => onChange(option.value)} type="radio" value={option.value} />
+          <span
+            className={cn(
+              "flex gap-2 rounded-cms-sm px-2 text-field text-cms-text hover:bg-cms-raised peer-checked:bg-cms-raised",
+              "peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-solid peer-focus-visible:outline-cms-accent",
+              option.description ? "items-start py-2" : "items-center py-1.5"
+            )}
+          >
+            <span className="grid min-w-0 flex-1 gap-0.5">
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                {option.icon}
+                <span className="truncate">{option.label}</span>
+              </span>
+              {option.description ? <span className="text-ui text-cms-subtle">{option.description}</span> : null}
+            </span>
+            <Check aria-hidden="true" className={cn("shrink-0 text-cms-accent", value === option.value ? "visible" : "invisible", option.description && "mt-0.5")} size={13} />
+          </span>
+        </label>
+      ))}
     </div>
   );
 }
 
-export function RecordStatusControl({ onChange, value }: { onChange: (status: RecordStatusFilter) => void; value: RecordStatusFilter }) {
-  return (
-    <Field.Root className="flex min-w-0 items-center gap-2">
-      <Field.Label className="text-ui text-cms-muted">Status</Field.Label>
-      <Select className="w-42" onValueChange={(next) => onChange(next as RecordStatusFilter)} options={statusOptions} value={value} />
-    </Field.Root>
-  );
-}
-
-export function RecordSortControl({ onChange, value }: { onChange: (sort: RecordSort) => void; value: RecordSort }) {
-  return (
-    <Field.Root className="flex min-w-0 items-center gap-2">
-      <Field.Label className="text-ui text-cms-muted">Sort</Field.Label>
-      <Select className="w-42" onValueChange={(next) => onChange(next as RecordSort)} options={sortOptions} value={value} />
-    </Field.Root>
-  );
-}
-
-export function RecordResultCount({ className, count, total }: { className?: string; count: number; total: number }) {
-  return (
-    <span aria-atomic="true" aria-live="polite" className={cn("text-ui tabular-nums text-cms-muted", className)} role="status">
-      {count === total ? `${total} record${total === 1 ? "" : "s"}` : `${count} of ${total} records`}
-    </span>
-  );
-}
-
-type RecordFiltersProps = {
-  count: number;
-  total: number;
+type RecordViewOptionsProps = {
   publishable: boolean;
   status: RecordStatusFilter;
   sort: RecordSort;
@@ -71,28 +77,79 @@ type RecordFiltersProps = {
   onSortChange: (sort: RecordSort) => void;
 };
 
-/** Default composition; individual parts remain available to other views. */
-export function RecordFilters({ count, total, publishable, status, sort, onStatusChange, onSortChange }: RecordFiltersProps) {
-  const canReset = status !== "all" || sort !== "modified-desc";
+/**
+ * Filter & sort in one toolbar button. The popover has a Filter / Sort switch
+ * at the top (collections without a publish workflow have nothing to filter,
+ * so they get Sort alone) and Reset beside it. The trigger counts what is
+ * applied, so a filtered view is never mistaken for the whole collection.
+ */
+export function RecordViewOptions({ publishable, status, sort, onStatusChange, onSortChange }: RecordViewOptionsProps) {
+  const id = useId();
+  const [tab, setTab] = useState<ViewTab>("filter");
+  const activeTab: ViewTab = publishable ? tab : "sort";
+  const applied = (publishable && status !== "all" ? 1 : 0) + (sort !== DEFAULT_RECORD_SORT ? 1 : 0);
+  const label = publishable ? "Filter & sort" : "Sort";
+  const reset = () => {
+    onStatusChange("all");
+    onSortChange(DEFAULT_RECORD_SORT);
+  };
+
+  const sortList = <OptionList<RecordSort> label="Sort by" name={`${id}-sort`} onChange={onSortChange} options={sortOptions} value={sort} />;
 
   return (
-    <RecordFilterBar>
-      {publishable ? <RecordStatusControl onChange={onStatusChange} value={status} /> : null}
-      <RecordSortControl onChange={onSortChange} value={sort} />
-      {canReset ? (
-        <Button
-          onClick={() => {
-            onStatusChange("all");
-            onSortChange("modified-desc");
-          }}
-          title="Reset status and sort"
-          variant="ghost"
-        >
-          Reset view
-        </Button>
-      ) : null}
-      {/* The table footer shows the count; this keeps filter results announced without repeating it on screen. */}
-      <RecordResultCount className="sr-only" count={count} total={total} />
-    </RecordFilterBar>
+    <Popover.Root>
+      <Popover.Trigger
+        aria-label={applied ? `${label}, ${applied} applied` : label}
+        data-toolbar-action="view-options"
+        render={<Button />}
+      >
+        {publishable ? <Filter aria-hidden="true" size={13} /> : <ArrowUpDown aria-hidden="true" size={13} />}
+        {label}
+        {applied ? (
+          <span aria-hidden="true" className="grid h-4 min-w-4 place-items-center rounded-full bg-cms-accent px-1 text-micro font-medium tabular-nums text-cms-accent-ink">
+            {applied}
+          </span>
+        ) : null}
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner align="end" className="z-60 outline-none" collisionPadding={8} side="bottom" sideOffset={4}>
+          <Popover.Popup className={cn(popupClass, "w-80 max-w-[calc(100vw-1rem)] overflow-hidden text-ui")}>
+            <Popover.Title className="sr-only">{label}</Popover.Title>
+            {publishable ? (
+              <Tabs.Root onValueChange={(value) => setTab(value as ViewTab)} value={activeTab}>
+                <div className="flex items-center gap-2 border-b border-cms-line p-2">
+                  <Tabs.List aria-label="Filter or sort" className="grid flex-1 grid-cols-2 gap-0.5 rounded-cms border border-cms-line-strong bg-cms-bg p-0.5">
+                    <Tabs.Tab className={segmentTabClass} value="filter">Filter</Tabs.Tab>
+                    <Tabs.Tab className={segmentTabClass} value="sort">Sort</Tabs.Tab>
+                  </Tabs.List>
+                  <Button disabled={!applied} onClick={reset} title="Reset filter and sort" variant="ghost">Reset</Button>
+                </div>
+                <Tabs.Panel className="outline-none" value="filter">
+                  <OptionList<RecordStatusFilter> label="Status" name={`${id}-status`} onChange={onStatusChange} options={statusOptions} value={status} />
+                </Tabs.Panel>
+                <Tabs.Panel className="outline-none" value="sort">{sortList}</Tabs.Panel>
+              </Tabs.Root>
+            ) : (
+              <>
+                <div className="flex items-center gap-2 border-b border-cms-line p-2">
+                  <span className="flex-1 px-1 font-medium text-cms-text">Sort by</span>
+                  <Button disabled={!applied} onClick={reset} title="Reset sort" variant="ghost">Reset</Button>
+                </div>
+                {sortList}
+              </>
+            )}
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+/** Announces how many records the current search and filter leave (the footer shows the same count). */
+export function RecordResultCount({ className, count, total }: { className?: string; count: number; total: number }) {
+  return (
+    <span aria-atomic="true" aria-live="polite" className={cn("text-ui tabular-nums text-cms-muted", className)} role="status">
+      {count === total ? `${total} record${total === 1 ? "" : "s"}` : `${count} of ${total} records`}
+    </span>
   );
 }

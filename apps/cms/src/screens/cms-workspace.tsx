@@ -11,7 +11,7 @@ import { useCmsBackend } from "../cms/backend-context";
 import { Button, ConfirmDialog, focusRing, Select, useToast } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable, TopBar } from "../components/workspace";
 import type { WorkspaceTab } from "../components/workspace";
-import { RecordFilters } from "../components/workspace/record-filters";
+import { RecordResultCount, RecordViewOptions } from "../components/workspace/record-filters";
 // Not needed for the first paint: settings screens and the CSV import dialog load on demand.
 const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
 const PageSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.PageSettingsView })));
@@ -444,6 +444,7 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
             <RecordsToolbar.Title />
             <RecordsToolbar.Actions>
               <RecordsToolbar.Search onChange={list.setSearch} value={search} />
+              <RecordViewOptions onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} />
               <RecordsToolbar.StartSelection
                 onClick={() => {
                   pendingFocus.current = "rows";
@@ -483,7 +484,8 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
           }}
         />
       ) : null}
-      <RecordFilters count={filteredRecords.length} onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} total={records.length} />
+      {/* The footer shows the count; this keeps search and filter results announced without repeating it on screen. */}
+      <RecordResultCount className="sr-only" count={filteredRecords.length} total={records.length} />
       <RecordTable
         collection={collection}
         focusRecordId={focusRecordId}
