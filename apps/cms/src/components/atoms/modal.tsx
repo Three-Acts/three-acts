@@ -9,13 +9,18 @@ import { panelHeaderClass, popupClass } from "./styles";
 type ModalProps = {
   children: ReactNode;
   className?: string;
+  /**
+   * The body scrolls as one padded area by default. `false` hands the body to
+   * the children unpadded (a split view whose panes scroll on their own).
+   */
+  scroll?: boolean;
   footer?: ReactNode;
   onClose: () => void;
   open: boolean;
   title: string;
 };
 
-export function Modal({ children, className, footer, onClose, open, title }: ModalProps) {
+export function Modal({ children, className, footer, onClose, open, scroll = true, title }: ModalProps) {
   return (
     <Dialog.Root
       open={open}
@@ -42,10 +47,14 @@ export function Modal({ children, className, footer, onClose, open, title }: Mod
           </header>
           {/* A flex viewport shrinks with the bounded dialog. A percentage height
               resolves against intrinsic content here and can cover the footer. */}
-          <ScrollArea className="flex min-h-0 flex-1 flex-col overflow-hidden" viewportClassName="min-h-0 h-auto flex-1 p-3 text-ui">
-            {children}
-          </ScrollArea>
-          {footer ? <footer className="flex shrink-0 justify-end gap-1.5 border-t border-cms-line px-3 py-2.5">{footer}</footer> : null}
+          {scroll ? (
+            <ScrollArea className="flex min-h-0 flex-1 flex-col overflow-hidden" viewportClassName="min-h-0 h-auto flex-1 p-3 text-ui">
+              {children}
+            </ScrollArea>
+          ) : (
+            <div className="flex min-h-0 flex-1 flex-col text-ui">{children}</div>
+          )}
+          {footer ? <footer className="flex shrink-0 items-center justify-end gap-1.5 border-t border-cms-line px-3 py-2.5">{footer}</footer> : null}
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
