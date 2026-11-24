@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo, type ComponentProps } from "react";
 import { Calculator, ExternalLink, Lock, TriangleAlert } from "lucide-react";
 import type { ReferenceUse } from "@three-acts/cms-schema";
 import { cn } from "@three-acts/utils";
@@ -19,6 +19,8 @@ import { FormField, Input, inputVariants, Select, Textarea, Tooltip } from "../a
 import { AssetControl, FileControl, ImageControl, ImageGalleryControl, NumberInput, TagInput, Toggle, VideoControl } from "../atoms/editor";
 import { formatDateTime, fromDateTimeLocal, toDateTimeLocal } from "../../lib/format";
 import { LinkControl } from "../atoms/link-control";
+import { useOptionalCmsBackend } from "../../cms/backend-context";
+import { listMediaFiles } from "../../lib/media-files";
 import { RichTextSkeleton } from "../rich-text/rich-text-skeleton";
 import { ReferenceControl } from "./reference-control";
 import { StructuredControl } from "./structured-control";
@@ -30,6 +32,13 @@ const READ_ONLY_FIELD_HINT = "Set by the site";
 const CodeEditor = lazy(() => import("../atoms/code-editor").then((module) => ({ default: module.CodeEditor })));
 // TipTap is its own chunk: only records with a rich-text field load it.
 const RichTextEditor = lazy(() => import("../rich-text/rich-text-editor"));
+
+/** The link control with the Media Library's files, when a backend is mounted, for its File picker. */
+function LinkFieldControl(props: Omit<ComponentProps<typeof LinkControl>, "loadFiles">) {
+  const backend = useOptionalCmsBackend();
+  const loadFiles = useMemo(() => (backend ? () => listMediaFiles(backend.data) : undefined), [backend]);
+  return <LinkControl {...props} loadFiles={loadFiles} />;
+}
 
 export type FieldControlProps = {
   collectionId?: string;
@@ -153,7 +162,7 @@ export function FieldControl(props: FieldControlProps) {
   if (field.type === "markdown") return <Suspense fallback={<RichTextSkeleton />}><MarkdownControl error={error} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} /></Suspense>;
 
   if (field.type === "link") {
-    return <LinkControl field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />;
+    return <LinkFieldControl error={error} field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />;
   }
 
   if (field.type === "image" || field.type === "image-gallery") {
