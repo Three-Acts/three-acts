@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cms-mock",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "-w", "@three-acts/cms"],
+      "port": 5174
+    }
+  ]
+}
