@@ -70,7 +70,7 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
     <Popover.Portal>
       <Popover.Positioner align="end" className="z-60 outline-none" collisionPadding={8} side="bottom" sideOffset={8}>
         <Popover.Popup className={cn(popupClass, "flex max-h-[min(36rem,var(--available-height))] w-96 max-w-[calc(100vw-1rem)] flex-col overflow-hidden text-ui")}>
-          <header className="flex min-h-10 shrink-0 items-center justify-between gap-3 border-b border-cms-line px-3 py-1">
+          <header className="flex min-h-header shrink-0 items-center justify-between gap-3 border-b border-cms-line px-3 py-1">
             <Popover.Title className="m-0 text-ui-lg font-semibold">{mode === "deployment" ? "Retry site rebuild" : "Publish site"}</Popover.Title>
             <BareIconButton aria-label="Close publication options" onClick={onClose}>
               <X aria-hidden="true" size={13} />

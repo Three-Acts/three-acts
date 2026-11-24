@@ -126,13 +126,13 @@ export function SettingsPublishActions({
       {/* Compact screens: a status glyph, the live line for screen readers, Revert in the publish menu — like the record editor. */}
       <RecordEditor.Scope compact={compact} saveShortcut>
         {title ? (
-          // The record editor's header: the title with its save state under it, the actions on the right.
+          // The record editor's header: the title on the left; save state, status and actions on the right.
           <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <div className="grid min-w-0 flex-1 basis-48 gap-1">
-              {title}
+            <div className="min-w-0 flex-1 basis-48">{title}</div>
+            <div className="flex min-w-0 shrink-0 flex-wrap items-center justify-end gap-x-3 gap-y-1.5">
               {statusLine}
+              {actions}
             </div>
-            {actions}
           </div>
         ) : (
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1.5">

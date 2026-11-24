@@ -118,7 +118,7 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
             }
           }}
         >
-          <PanelHeader className="h-auto min-h-10 flex-wrap justify-between gap-y-2 py-1">
+          <PanelHeader className="h-auto min-h-header flex-wrap justify-between gap-y-2 py-1">
             {/* Same header as a record: the page's name and save state, then the publish actions —
                 Save keeps a draft; Queue to publish / Move to draft / Unpublish / Revert to live are explicit. */}
             <SettingsPublishActions

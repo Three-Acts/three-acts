@@ -58,7 +58,7 @@ export const controlShadow = "shadow-cms-control";
 export const wellShadow = "shadow-cms-well";
 
 /** Chrome header: 40px, shared by the top bar, sidebar, records toolbar, list pane, and editor. */
-export const panelHeaderClass = "flex h-10 shrink-0 items-center gap-2.5 border-b border-cms-line px-3";
+export const panelHeaderClass = "flex h-header shrink-0 items-center gap-2.5 border-b border-cms-line px-3";
 
 /** Floating surface shared by every Base UI popup (select, menu, tooltip, dialog, toast). */
 export const popupSurfaceClass = "rounded-cms-lg border border-cms-line-strong bg-cms-surface text-cms-text shadow-cms-popup outline-none";

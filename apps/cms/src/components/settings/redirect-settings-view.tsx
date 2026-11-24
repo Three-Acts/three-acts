@@ -300,13 +300,12 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
             <RecordEditor.Header>
               <RecordEditor.Heading>
                 <RecordEditor.Back />
-                <RecordEditor.Title>
-                  <RecordEditor.StatusLine>
-                    <RecordEditor.SaveState />
-                  </RecordEditor.StatusLine>
-                </RecordEditor.Title>
+                <RecordEditor.Title />
               </RecordEditor.Heading>
               <RecordEditor.Actions>
+                <RecordEditor.StatusLine>
+                  <RecordEditor.SaveState />
+                </RecordEditor.StatusLine>
                 <RecordEditor.SaveButton />
                 <RecordEditor.MoreActions />
               </RecordEditor.Actions>

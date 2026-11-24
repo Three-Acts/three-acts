@@ -7,7 +7,7 @@ import { cn } from "@three-acts/utils";
 import type { CmsField, CmsRecordValue, ImageGalleryField, PublishStatus } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { canCreate, getRecordTitle, hasPublishWorkflow, isEditable } from "../../lib/records";
-import { BareIconButton, Button, buttonVariants, ConfirmDialog, focusRing, PanelHeader, popupClass, SplitButton, StatusPill, statusShortLabels, statusSummary, Tooltip } from "../atoms";
+import { BareIconButton, Button, buttonVariants, ConfirmDialog, focusRing, PanelHeader, popupClass, showsLiveMarker, SplitButton, StatusPill, statusShortLabels, statusSummary, Tooltip } from "../atoms";
 import { WorkspaceContext } from "../../workspace/controller";
 import type { RecordSessionView } from "../../workspace/controller";
 import { useNavigationGuard, useOptionalNavigationGuard } from "../../workspace/navigation";
@@ -482,13 +482,21 @@ export function Scope({ children, compact = false, saveShortcut = false }: { chi
 }
 
 /**
- * The record header. On compact viewports it is pinned and has two rows:
- * back, save state, status and actions; then the title on a row of its own
- * (up to two lines), so neither squeezes the other.
+ * The record header. On wide viewports it is one 40px row (`h-header`):
+ * back and title on the left; save state, status and actions on the right.
+ * On compact viewports it is pinned and has two rows: back, save state,
+ * status and actions; then the title on a row of its own (up to two lines),
+ * so neither squeezes the other.
  */
 export function Header({ className, ...props }: ComponentPropsWithRef<"header">) {
   const { compact } = useEditorUi();
-  return <Layout.Header className={cn(compact && "sticky top-0 z-20 flex-wrap gap-x-2 gap-y-1 bg-cms-bg py-2", className)} data-compact={compact ? "" : undefined} {...props} />;
+  return (
+    <Layout.Header
+      className={cn(compact ? "sticky top-0 z-20 flex-wrap gap-x-2 gap-y-1 bg-cms-bg py-2" : "h-header flex-nowrap py-0", className)}
+      data-compact={compact ? "" : undefined}
+      {...props}
+    />
+  );
 }
 
 /** Duplicate/Delete row; on compact viewports these live in the header's More actions menu instead. */
@@ -498,17 +506,18 @@ export function Footer(props: ComponentPropsWithRef<"footer">) {
   return <Layout.Footer {...props} />;
 }
 
-/** Left cluster of the header: back, title, save state. */
+/** Left cluster of the header: back and title. */
 export function Heading({ className, ...props }: ComponentPropsWithRef<"div">) {
   const { compact } = useEditorUi();
   // Compact: its parts join the header's rows directly (see Header).
-  return <div className={cn(compact ? "contents" : "flex min-w-0 w-full basis-full items-center gap-2.5 sm:w-auto sm:basis-auto sm:flex-1", className)} {...props} />;
+  return <div className={cn(compact ? "contents" : "flex min-w-0 flex-1 items-center gap-2.5", className)} {...props} />;
 }
 
-/** Right cluster of the header: status and actions. */
+/** Right cluster of the header: save state, status and actions. */
 export function Actions({ className, ...props }: ComponentPropsWithRef<"div">) {
   const { compact } = useEditorUi();
-  return <div className={cn("flex items-center gap-2", compact ? "shrink-0 flex-nowrap" : "flex-wrap", className)} {...props} />;
+  // Compact: fills the first row beside Back; the save state takes the slack and truncates.
+  return <div className={cn("flex items-center gap-2 flex-nowrap", compact ? "min-w-0 flex-1 justify-end" : "shrink-0 gap-3", className)} {...props} />;
 }
 
 /**
@@ -585,10 +594,13 @@ export function Title({ children, className, ...props }: ComponentPropsWithRef<"
   );
 }
 
-/** The line under the title: save state, then what it means for the live site (inline on compact viewports). */
+/**
+ * Save state (and, on compact viewports, a short live-site note) at the start
+ * of the header's right cluster.
+ */
 export function StatusLine({ className, ...props }: ComponentPropsWithRef<"div">) {
   const { compact } = useEditorUi();
-  return <div className={cn("flex min-w-0 items-center gap-x-2 text-ui text-cms-muted", compact ? "flex-1 flex-nowrap overflow-hidden whitespace-nowrap" : "mt-1 flex-wrap gap-y-1", className)} {...props} />;
+  return <div className={cn("flex min-w-0 items-center gap-x-2 whitespace-nowrap text-ui text-cms-muted", compact ? "flex-1 flex-nowrap overflow-hidden" : "shrink-0", className)} {...props} />;
 }
 
 /**
@@ -637,40 +649,31 @@ const selectLiveState = (view: RecordSessionView) => {
 };
 const sameLiveState = (a: ReturnType<typeof selectLiveState>, b: ReturnType<typeof selectLiveState>) => a?.text === b?.text && a?.canRevert === b?.canRevert;
 
-/** What the current working values mean for the live site, with Revert to live version when they differ. */
+/**
+ * A short note on what the working values mean for the live site, on compact
+ * viewports only. Wide headers keep one row: the full note is the status
+ * badge's tooltip and Revert to live version is in the publish menu.
+ */
 export function LiveState() {
-  const { actions } = useEditorSource();
-  const { compact, confirm } = useEditorUi();
+  const { compact } = useEditorUi();
   const live = useEditor(selectLiveState, sameLiveState);
   const status = useEditor(selectPublishStatus);
-  if (!live) return null;
+  if (!live || !compact) return null;
   // The pinned compact header keeps this concise so a phone user can see what
   // happens to the live site without opening a menu.
-  if (compact) {
-    const shortText = status === "queued_to_publish"
-      ? "Queued · next publish"
-      : status === "published"
-        ? "Live site is current"
-        : live.canRevert
-          ? "Draft · live unchanged"
-          : "Not on live site";
-    return <span className="min-w-0 truncate text-cms-muted" title={live.text}>{shortText}</span>;
-  }
-  return (
-    <>
-      <span aria-hidden="true" className="text-cms-subtle">·</span>
-      <span>{live.text}</span>
-      {live.canRevert && actions.revertToLive ? (
-        <button className={cn("rounded-cms-sm font-medium text-cms-text underline decoration-cms-muted underline-offset-2 hover:decoration-cms-text", focusRing)} onClick={() => confirm("revert")} type="button">
-          Revert to live version
-        </button>
-      ) : null}
-    </>
-  );
+  const shortText = status === "queued_to_publish"
+    ? "Queued · next publish"
+    : status === "published"
+      ? "Live site is current"
+      : live.canRevert
+        ? "Draft · live unchanged"
+        : "Not on live site";
+  return <span className="min-w-0 truncate text-cms-muted" title={live.text}>{shortText}</span>;
 }
 
 export function Status() {
   const { compact } = useEditorUi();
+  const live = useEditor(selectLiveState, sameLiveState);
   const publishable = useEditor(selectPublishable);
   const status = useEditor(selectPublishStatus);
   const hasLive = useEditor(selectHasLive);
@@ -686,7 +689,16 @@ export function Status() {
       </span>
     );
   }
-  return <StatusPill live={hasLive} status={status} />;
+  // Wide headers drop the live-site line. Screen readers get it beside the badge; sighted
+  // users get it as the badge's tooltip, unless the live marker already explains (its own tooltip).
+  if (!live) return <StatusPill live={hasLive} status={status} />;
+  const badge = (
+    <span className="inline-flex shrink-0 items-center">
+      <StatusPill live={hasLive} status={status} />
+      <span className="sr-only">, {live.text}</span>
+    </span>
+  );
+  return showsLiveMarker(status, hasLive) ? badge : <Tooltip content={live.text}>{badge}</Tooltip>;
 }
 
 const actionLabels: Record<PublishActionKind, string> = {
@@ -702,7 +714,7 @@ const actionLabels: Record<PublishActionKind, string> = {
  */
 export function PublishActions() {
   const { actions } = useEditorSource();
-  const { compact, confirm } = useEditorUi();
+  const { confirm } = useEditorUi();
   const publishable = useEditor(selectPublishable);
   const editable = useEditor(selectEditable);
   const hasConflict = useEditor(selectHasConflict);
@@ -730,8 +742,8 @@ export function PublishActions() {
   };
   const disabled = hasConflict;
   const options = plan.secondary.map((kind) => ({ label: actionLabels[kind], onSelect: () => run(kind) }));
-  // Compact headers have no room for the live-state line and its inline Revert: it joins this menu.
-  if (compact && hasLive && differs && actions.revertToLive) options.push({ label: "Revert to live version", onSelect: () => confirm("revert") });
+  // The header has no live-state line, so Revert to live version lives in this menu.
+  if (hasLive && differs && actions.revertToLive) options.push({ label: "Revert to live version", onSelect: () => confirm("revert") });
 
   if (plan.primary) {
     return (
@@ -1011,7 +1023,7 @@ export function Content({ children }: { children?: ReactNode }) {
 
   return (
     <Tabs.Root className="flex min-h-0 flex-1 flex-col" onValueChange={(value) => setView(String(value))} value={view}>
-      <Tabs.List aria-label="Editor view" className="flex min-h-10 shrink-0 items-center gap-1 border-b border-cms-line px-3 py-1">
+      <Tabs.List aria-label="Editor view" className="flex min-h-header shrink-0 items-center gap-1 border-b border-cms-line px-3 py-1">
         <Tabs.Tab className={tabClass} value="write"><PenLine aria-hidden="true" size={13} />Write</Tabs.Tab>
         <Tabs.Tab className={tabClass} value="preview"><Eye aria-hidden="true" size={13} />Preview</Tabs.Tab>
       </Tabs.List>
@@ -1090,15 +1102,14 @@ export function DefaultLayout() {
       <Header>
         <Heading>
           <Back />
-          <Title>
-            <StatusLine>
-              <SaveState />
-              <LiveState />
-              <CompactIssueNavigation />
-            </StatusLine>
-          </Title>
+          <Title />
         </Heading>
         <Actions>
+          <StatusLine>
+            <SaveState />
+            <LiveState />
+            <CompactIssueNavigation />
+          </StatusLine>
           <Status />
           <PublishActions />
           <SaveButton />

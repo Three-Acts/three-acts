@@ -388,7 +388,7 @@ function SiteSettingsLayout({
 function SettingsShell({ children, header, title }: { children: ReactNode; header?: ReactNode; title: string }) {
   return (
     <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
-      <PanelHeader className="h-auto min-h-10 flex-wrap justify-between gap-y-2 py-1">
+      <PanelHeader className="h-auto min-h-header flex-wrap justify-between gap-y-2 py-1">
         {header ?? <SettingsTitle>{title}</SettingsTitle>}
       </PanelHeader>
       {children}

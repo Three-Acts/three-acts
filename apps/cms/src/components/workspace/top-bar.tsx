@@ -40,7 +40,7 @@ export function TopBar({ activeTab, availableTabs, onBeforePublish, onPublished,
       onOpenChange={(open) => setPublishReview((current) => ({ ...current, open }))}
       triggerId={publishReview.mode === "deployment" ? retryTriggerId : publishTriggerId}
     >
-      <PanelHeader className="h-auto min-h-10 flex-wrap justify-between gap-y-1 border-cms-line-strong bg-cms-bg py-1 sm:pointer-fine:h-10 sm:flex-nowrap">
+      <PanelHeader className="h-auto min-h-header flex-wrap justify-between gap-y-1 border-cms-line-strong bg-cms-bg py-1 sm:pointer-fine:h-header sm:flex-nowrap">
         <div className="flex min-w-0 items-center gap-3">
           <Logo />
           <WorkspaceTabs activeTab={activeTab} available={availableTabs} onChange={onTabChange} />

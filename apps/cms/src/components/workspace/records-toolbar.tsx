@@ -30,7 +30,7 @@ const TitleContext = createContext<string>("");
 export function Root({ children, className, title, ...props }: ComponentPropsWithRef<typeof PanelHeader> & { children: ReactNode; title: string }) {
   return (
     <TitleContext.Provider value={title}>
-      <PanelHeader className={cn("h-auto min-h-10 flex-wrap gap-2 py-1", className)} {...props}>
+      <PanelHeader className={cn("h-auto min-h-header flex-wrap gap-2 py-1", className)} {...props}>
         {children}
       </PanelHeader>
     </TitleContext.Provider>

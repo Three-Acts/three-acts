@@ -83,6 +83,7 @@
 
   /* Layout dimensions. Everything else on the page uses the numeric spacing
    * scale (4px grid); these are the few widths that name a region. */
+  --spacing-header: 2.5rem; /* chrome header: top bar, panel headers, record and settings headers (40px) */
   --spacing-pane: 15.5rem; /* collection sidebar + record list pane (248px) */
   --spacing-select-col: 2.25rem; /* table selection checkbox column (36px) */
   --spacing-col-min: 8.75rem; /* default table column minimum (140px) */
