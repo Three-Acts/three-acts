@@ -1,5 +1,5 @@
 import { Check, ChevronsUpDown } from "lucide-react";
-import { useRef, type ReactNode } from "react";
+import { Fragment, useRef, type ReactNode } from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "@three-acts/utils";
 import { inputVariants, popupClass } from "./styles";
@@ -14,9 +14,18 @@ export type SelectOption = {
   trailing?: ReactNode;
   /** One line under the label in the open list, e.g. what a status means. Not shown in the trigger. */
   description?: string;
+  /** Heading for a run of options (e.g. the collection an item belongs to). Consecutive options sharing it form one group. */
+  group?: string;
 };
 
 type SelectProps = {
+  /** Accessible name when no surrounding `FormField` label names the trigger. */
+  ariaLabel?: string;
+  /**
+   * Borderless trigger for use inside `inputFrameClass` beside adornments
+   * (the link control): the frame draws the border, fill and focus ring.
+   */
+  bare?: boolean;
   className?: string;
   disabled?: boolean;
   onValueChange: (value: string) => void;
@@ -31,8 +40,19 @@ function isKeyboardClose(event: Event | undefined) {
   return event instanceof KeyboardEvent || (event instanceof MouseEvent && event.detail === 0);
 }
 
+/** Consecutive options that share a `group` heading, in their original order. */
+function groupRuns(options: SelectOption[]) {
+  const runs: Array<{ group?: string; items: Array<{ option: SelectOption; index: number }> }> = [];
+  options.forEach((option, index) => {
+    const last = runs.at(-1);
+    if (last && last.group === option.group) last.items.push({ option, index });
+    else runs.push({ group: option.group, items: [{ option, index }] });
+  });
+  return runs;
+}
+
 // Base UI Select associates itself with a surrounding Field label automatically.
-export function Select({ className, disabled, onValueChange, options, popupHeader, value }: SelectProps) {
+export function Select({ ariaLabel, bare, className, disabled, onValueChange, options, popupHeader, value }: SelectProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const actionsRef = useRef<BaseSelect.Root.Actions>(null);
   const described = options.some((option) => option.description);
@@ -63,7 +83,17 @@ export function Select({ className, disabled, onValueChange, options, popupHeade
       }}
       value={value}
     >
-      <BaseSelect.Trigger className={cn(inputVariants(), "flex items-center justify-between gap-2 text-left", className)} ref={triggerRef}>
+      <BaseSelect.Trigger
+        aria-label={ariaLabel}
+        className={cn(
+          inputVariants(),
+          "flex items-center justify-between gap-2 text-left",
+          bare && "min-h-6.5 w-auto min-w-0 flex-1 self-stretch rounded-none border-0 bg-transparent shadow-none focus-visible:outline-none",
+          className
+        )}
+        data-frame-focus={bare ? "" : undefined}
+        ref={triggerRef}
+      >
         <BaseSelect.Value className="min-w-0 flex-1">
           {(selected: string) => {
             const match = options.find((option) => option.value === selected);
@@ -92,34 +122,42 @@ export function Select({ className, disabled, onValueChange, options, popupHeade
             )}
           >
             {popupHeader ? <div className="sticky top-0 z-1 border-b border-cms-line bg-cms-surface px-2 py-1.5">{popupHeader}</div> : null}
-            {options.map((option, index) => (
-              <BaseSelect.Item
-                className={cn(
-                  "flex cursor-default justify-between gap-2 rounded-cms-sm px-2 outline-none data-highlighted:bg-cms-raised",
-                  option.description ? "items-start py-2" : "items-center py-1.5"
-                )}
-                // Index-qualified: callers can't always guarantee unique, non-empty
-                // values (an ignore sentinel, a blank header), so `value` alone
-                // can't be trusted as a React key.
-                key={`${index}-${option.value}`}
-                disabled={option.hidden}
-                hidden={option.hidden}
-                style={option.hidden ? { display: "none" } : undefined}
-                label={option.label}
-                value={option.value}
-              >
-                <span className="flex min-w-0 flex-1 items-start justify-between gap-2">
-                  <span className="grid min-w-0 gap-0.5">
-                    <BaseSelect.ItemText className="inline-flex min-w-0 items-center gap-1.5">{option.icon}<span className="truncate">{option.label}</span></BaseSelect.ItemText>
-                  {option.description ? <span className="text-ui text-cms-subtle">{option.description}</span> : null}
+            {groupRuns(options).map((run) => {
+              const items = run.items.map(({ option, index }) => (
+                <BaseSelect.Item
+                  className={cn(
+                    "flex cursor-default justify-between gap-2 rounded-cms-sm px-2 outline-none data-highlighted:bg-cms-raised",
+                    option.description ? "items-start py-2" : "items-center py-1.5"
+                  )}
+                  // Index-qualified: callers can't always guarantee unique, non-empty
+                  // values (an ignore sentinel, a blank header), so `value` alone
+                  // can't be trusted as a React key.
+                  key={`${index}-${option.value}`}
+                  disabled={option.hidden}
+                  hidden={option.hidden}
+                  style={option.hidden ? { display: "none" } : undefined}
+                  label={option.label}
+                  value={option.value}
+                >
+                  <span className="flex min-w-0 flex-1 items-start justify-between gap-2">
+                    <span className="grid min-w-0 gap-0.5">
+                      <BaseSelect.ItemText className="inline-flex min-w-0 items-center gap-1.5">{option.icon}<span className="truncate">{option.label}</span></BaseSelect.ItemText>
+                      {option.description ? <span className="text-ui text-cms-subtle">{option.description}</span> : null}
+                    </span>
+                    {option.trailing}
                   </span>
-                  {option.trailing}
-                </span>
-                <BaseSelect.ItemIndicator className={cn("shrink-0 text-cms-accent", option.description && "mt-0.5")}>
-                  <Check size={13} />
-                </BaseSelect.ItemIndicator>
-              </BaseSelect.Item>
-            ))}
+                  <BaseSelect.ItemIndicator className={cn("shrink-0 text-cms-accent", option.description && "mt-0.5")}>
+                    <Check size={13} />
+                  </BaseSelect.ItemIndicator>
+                </BaseSelect.Item>
+              ));
+              return run.group === undefined ? <Fragment key={`run-${run.items[0]?.index}`}>{items}</Fragment> : (
+                <BaseSelect.Group className="not-first:mt-1 not-first:border-t not-first:border-cms-line not-first:pt-1" key={`group-${run.items[0]?.index}`}>
+                  <BaseSelect.GroupLabel className="px-2 pb-1 pt-1.5 text-micro font-medium uppercase tracking-label text-cms-subtle">{run.group}</BaseSelect.GroupLabel>
+                  {items}
+                </BaseSelect.Group>
+              );
+            })}
           </BaseSelect.Popup>
         </BaseSelect.Positioner>
       </BaseSelect.Portal>
