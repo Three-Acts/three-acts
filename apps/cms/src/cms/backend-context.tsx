@@ -10,6 +10,11 @@ export function CmsBackendProvider({ backend, children }: { backend: CmsBackend;
   return <CmsBackendContext.Provider value={backend}>{children}</CmsBackendContext.Provider>;
 }
 
+/** The backend when one is provided, else null (the standalone field-controls workbench). */
+export function useOptionalCmsBackend(): CmsBackend | null {
+  return useContext(CmsBackendContext);
+}
+
 export function useCmsBackend(): CmsBackend {
   const backend = useContext(CmsBackendContext);
 

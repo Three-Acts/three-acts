@@ -4,7 +4,7 @@ const BYTE_UNITS = ["B", "kB", "MB", "GB", "TB"];
 const IMAGE_FILE_PATTERN = /\.(avif|gif|jpe?g|png|webp)$/i;
 const VIDEO_FILE_PATTERN = /\.(mp4|webm|mov|m4v)$/i;
 
-export function matchesAccept(file: File, accept?: string): boolean {
+export function matchesAccept(file: Pick<File, "name" | "type">, accept?: string): boolean {
   const patterns = accept
     ? accept
         .split(",")
