@@ -1,0 +1,7 @@
+const page=await figma.getNodeByIdAsync(state.pages['Components — Core']);await figma.setCurrentPageAsync(page);
+const host=await section('Icons and brand','Exact Lucide and supplied Three Acts SVG geometry. Icons use instance swap and inherit semantic colors.',page,2600,0);
+for(const name of Object.keys(ICONS_DATA)){const row=auto(name,'HORIZONTAL',host);fillWidth(row);row.counterAxisAlignItems='CENTER';const c=component(`Icon/${name}`,row,'HORIZONTAL',name==='Brand'?'Exact supplied SVG mark, color bound to Theme/text.':'Lucide '+name+' · icon geometry reused from lucide-react.');await icon(name,c,name==='Brand'?24:13,'text');state.components[`Icon/${name}`]=c.id;await text(name,row,'UI','muted');}
+const bare=await source('IconButton/Bare'),set=bare.parent,key=set.addComponentProperty('Icon','INSTANCE_SWAP',state.components['Icon/X']);for(const c of set.children){const old=c.children[0];const i=instance(await source('Icon/X'),c);i.componentPropertyReferences={mainComponent:key};if(old)old.remove();}
+const sw=await source('Switch/On'),ss=sw.parent;for(const c of ss.children){const t=c.children.find(n=>n.type==='TEXT');if(t){t.componentPropertyReferences={};t.characters=c.name.includes('Checked=true')?'On':'Off';}}
+const labelKey=Object.keys(ss.componentPropertyDefinitions).find(k=>k.startsWith('Label#'));if(labelKey)ss.deleteComponentProperty(labelKey);
+return{created,components:state.components,icons:Object.keys(ICONS_DATA).length};

@@ -1,0 +1,7 @@
+const page=await figma.getNodeByIdAsync(state.pages.Screens);await figma.setCurrentPageAsync(page);const updated=[];
+for(const f of page.children){if(f.name.includes('Mobile')){const top=f.children.find(n=>n.type==='INSTANCE');top.swapComponent(await source('TopBar/Touch'));updated.push(top.id);const multi=f.findOne(n=>n.type==='INSTANCE'&&n.name==='MultiReferenceControl');if(multi){multi.swapComponent(await source('MultiReferenceControl/Touch'));updated.push(multi.id);}}
+if(f.name.includes('settings')||f.name.includes('Redirects')){const nav=f.findOne(n=>n.type==='INSTANCE'&&n.name==='CollectionSidebar');if(nav){nav.swapComponent(await source(f.name.includes('Page settings')?'PageSettingsSidebar':'SiteSettingsSidebar'));nav.layoutSizingVertical='FILL';updated.push(nav.id);if(f.name.includes('Redirects'))for(const row of nav.children.filter(n=>n.type==='INSTANCE')){const key=Object.keys(row.componentProperties).find(k=>k.startsWith('Label#'));const label=row.componentProperties[key]?.value;row.swapComponent(await source(`SidebarItem/${label==='Redirects'?'Active':'Default'}`));updated.push(row.id);}}
+const top=f.children[0];for(const tab of top.children.filter(n=>n.type==='INSTANCE'&&['Active','Default'].includes(n.name))){const key=Object.keys(tab.componentProperties).find(k=>k.startsWith('Label#'));const label=tab.componentProperties[key]?.value;tab.swapComponent(await source(`Tab/${label===(f.name.includes('Page settings')?'Page':'Site')?'Active':'Default'}`));updated.push(tab.id);}
+}
+}
+return{updated,created};
