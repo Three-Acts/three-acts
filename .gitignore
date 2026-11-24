@@ -17,3 +17,7 @@ apps/api/data/*
 
 # Ephemeral browser automation sessions (curated evidence is in output/playwright).
 .playwright-cli/
+
+# Figma triad agent runtime (queues, logs, screenshots); curated evidence lives in
+# docs/design-system/triads and output/figma/triads.
+output/figma/.triad-runtime/
