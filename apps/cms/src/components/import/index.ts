@@ -1,1 +1,1 @@
-export { ImportDialog } from "./import-dialog";
+export { ImportScreen } from "./import-screen";

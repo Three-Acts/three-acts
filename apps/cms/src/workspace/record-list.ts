@@ -157,8 +157,8 @@ export function createRecordList(deps: WorkspaceDeps, session: RecordSession, wr
       const collection = activeCollection();
       if (!collection) return;
       const collectionId = collection.id;
-      setError(null);
 
+      // A refusal is thrown to the import screen, which shows it as a toast.
       try {
         const imported = await data.importRecords(collectionId, rows);
         invalidateReferenceLabels(collectionId);
@@ -172,8 +172,7 @@ export function createRecordList(deps: WorkspaceDeps, session: RecordSession, wr
           setNotice(`Imported ${imported.length} ${noun(imported.length)}${draftNote}.`);
         }
       } catch (error) {
-        setError(describeCmsError(error));
-        throw error;
+        throw new Error(describeCmsError(error));
       }
     },
 

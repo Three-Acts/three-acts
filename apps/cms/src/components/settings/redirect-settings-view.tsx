@@ -9,7 +9,7 @@ import { getImageDimensions } from "../../lib/image-dimensions";
 import { Button, ConfirmDialog, rememberAssetMeta } from "../atoms";
 import { RecordEditor } from "../editor";
 import { fieldsOfError } from "../../workspace/record-session";
-import { ImportDialog } from "../import";
+import { ImportScreen } from "../import";
 import * as RecordsToolbar from "../workspace/records-toolbar";
 import { RecordTable } from "../workspace/record-table";
 import type { SettingsViewProps } from "./index";
@@ -245,7 +245,10 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
       setIsImportOpen(false);
       setNotice(`Imported ${imported.length} ${imported.length === 1 ? "record" : "records"}.`);
       onSaved();
-    } catch (cause) { reportError(cause); throw cause; }
+    } catch (cause) {
+      // The import screen shows the refusal as a toast.
+      throw new Error(describeCmsError(cause));
+    }
   }
 
   function toggleSelected(id: string) {
@@ -319,6 +322,8 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
             </RecordEditor.Footer>
           </RecordEditor.Root>
         </RecordEditor.Provider>
+      ) : isImportOpen ? (
+        <ImportScreen collection={collection} onClose={() => setIsImportOpen(false)} onImport={importRecords} />
       ) : (
         <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
           <RecordsToolbar.Root title={title}>
@@ -369,7 +374,6 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
           <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3 text-ui tabular-nums text-cms-subtle">
             {filteredRecords.length === records.length ? `${records.length} records` : `${filteredRecords.length} of ${records.length} records`}
           </footer>
-          <ImportDialog collection={collection} onImport={importRecords} onOpenChange={setIsImportOpen} open={isImportOpen} />
         </section>
       )}
       <ConfirmDialog confirmLabel="Discard" description="Discard your unsaved changes and continue?" onConfirm={() => pendingAction?.()} onOpenChange={(next) => { if (!next) setPendingAction(null); }} open={pendingAction !== null} title="Discard unsaved changes?" />

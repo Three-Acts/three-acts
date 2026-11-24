@@ -1,6 +1,6 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
-import { AlertCircle, ArrowLeft, ArrowRight, Ban, ChevronLeft, ChevronRight, FileText, TriangleAlert, Upload } from "lucide-react";
+import { ArrowLeft, ArrowRight, Ban, ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import type { CmsCollectionSummary, CmsField, CmsRecord, CmsRecordValue } from "../../cms/types";
 import { useCmsBackend } from "../../cms/backend-context";
 import { readCsvRecords, tableFromRecords, type CsvRecords } from "../../lib/csv";
@@ -20,14 +20,15 @@ import {
 import { buildReferenceLabelIndex } from "../../lib/reference-labels";
 import { hasPublishWorkflow } from "../../lib/records";
 import { cn } from "@three-acts/utils";
-import { BareIconButton, Button, buttonVariants, fileLabelFocusRing, inputVariants, Modal, panelHeaderClass, ScrollArea, Select } from "../atoms";
-import { Toggle } from "../atoms/editor";
+import { BareIconButton, Button, buttonVariants, fileLabelFocusRing, inputVariants, PanelHeader, panelHeaderClass, ScrollArea, Select, useToast, type ToastOptions } from "../atoms";
+import { FileDropZone, Toggle } from "../atoms/editor";
 
-type ImportDialogProps = {
+type ImportScreenProps = {
   collection: CmsCollectionSummary;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onImport: (rows: Array<Record<string, CmsRecordValue>>) => void | Promise<void>;
+  /** Creates the records; rejects with the reason when the import is refused. */
+  onImport: (rows: Array<Record<string, CmsRecordValue>>) => Promise<void>;
+  /** Leaves the import (Cancel, the back arrow) for the collection. */
+  onClose: () => void;
 };
 
 type Step = "choose" | "header" | "map";
@@ -66,14 +67,52 @@ function displayValue(value: CmsRecordValue): string {
 
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
+type ToastKey = "file" | "format" | "extra-cells" | "untitled" | "problems" | "failed";
+
 /**
- * CSV import in three steps: choose a file; confirm whether its first row is
- * the header (so columns can be matched to fields by name); then map and
- * review side by side — columns and the fields they feed on the left, the
- * current row as it will be imported on the right, one row at a time, where a
- * row can be skipped.
+ * Toasts the screen owns, one per kind of message: pushing a kind again
+ * updates its toast rather than stacking another, and `clear` dismisses it.
+ * Base UI flushes toast changes synchronously, which React rejects inside an
+ * effect, so every call runs on the next task.
  */
-export function ImportDialog({ collection, open, onOpenChange, onImport }: ImportDialogProps) {
+function useScreenToasts() {
+  const toast = useToast();
+  const ids = useRef(new Map<ToastKey, string>());
+  const notify = useCallback((key: ToastKey, options: ToastOptions) => {
+    window.setTimeout(() => {
+      const existing = ids.current.get(key);
+      const withClose: ToastOptions = { ...options, onClose: () => { if (ids.current.get(key) === id) ids.current.delete(key); options.onClose?.(); } };
+      let id = existing ?? "";
+      if (existing) toast.update(existing, withClose);
+      else {
+        id = toast.push(withClose);
+        ids.current.set(key, id);
+      }
+    }, 0);
+  }, [toast]);
+  const clear = useCallback((...keys: ToastKey[]) => {
+    window.setTimeout(() => {
+      for (const key of keys) {
+        const id = ids.current.get(key);
+        ids.current.delete(key);
+        if (id) toast.dismiss(id);
+      }
+    }, 0);
+  }, [toast]);
+  const clearAll = useCallback(() => clear(...ids.current.keys()), [clear]);
+  return useMemo(() => ({ notify, clear, clearAll }), [clear, clearAll, notify]);
+}
+
+/**
+ * CSV import as a screen in place of the collection's table. Three steps:
+ * choose a file; confirm whether its first row is the header (so columns can
+ * be matched to fields by name); then map and review side by side — columns
+ * and the fields they feed on the left, the current row as it will import on
+ * the right, one row at a time, where a row can be skipped. Nothing here
+ * pushes the layout around: every failure is a toast that stays until it is
+ * dismissed or no longer applies, and a bad value is marked on its own field.
+ */
+export function ImportScreen({ collection, onImport, onClose }: ImportScreenProps) {
   const id = useId();
   const [step, setStep] = useState<Step>("choose");
   const [records, setRecords] = useState<CsvRecords | null>(null);
@@ -82,52 +121,39 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
   const [mapping, setMapping] = useState<ImportMapping>({});
   const [skipped, setSkipped] = useState<ReadonlySet<number>>(new Set());
   const [rowIndex, setRowIndex] = useState(0);
-  const [error, setError] = useState<string | null>(null);
   const [isImporting, setIsImporting] = useState(false);
-  const [prevOpen, setPrevOpen] = useState(open);
   const fileRead = useRef(0);
   const importInFlight = useRef(false);
   const fields = useMemo(() => importableFields(collection), [collection]);
   const publishable = hasPublishWorkflow(collection);
   const { data } = useCmsBackend();
+  const toasts = useScreenToasts();
+  const { clearAll } = toasts;
   // Current records, so the preview can flag unique values (slugs) already in
   // use. Best effort: if they can't be loaded the server still refuses them.
-  const [existing, setExisting] = useState<{ collectionId: string; records: CmsRecord[] } | null>(null);
-  const existingRecords = existing?.collectionId === collection.id ? existing.records : undefined;
+  const [existing, setExisting] = useState<CmsRecord[] | undefined>(undefined);
   // Reference targets (authors, categories, …), so the preview flags a value
   // that matches no record. Also best effort: targets that fail to load are skipped.
-  const [references, setReferences] = useState<{ collectionId: string; indexes: ImportReferenceIndexes } | null>(null);
-  const referenceIndexes = references?.collectionId === collection.id ? references.indexes : undefined;
+  const [referenceIndexes, setReferenceIndexes] = useState<ImportReferenceIndexes | undefined>(undefined);
 
   const guess = useMemo(() => (records ? guessHeaderRow(records.records, collection) : null), [records, collection]);
   const hasHeader = headerChoice === "yes" || (headerChoice === "unsure" && Boolean(guess?.isHeader));
   const table = useMemo(() => (records ? tableFromRecords(records, { header: hasHeader }) : null), [records, hasHeader]);
   // Every row as it would import (for the row preview), and the rows that will
   // import (skips removed: their values, the issues that block, the count).
-  const shown = useMemo(
-    () => (table ? previewImport(table, collection, mapping, existingRecords, referenceIndexes) : null),
-    [table, collection, mapping, existingRecords, referenceIndexes]
-  );
+  const shown = useMemo(() => (table ? previewImport(table, collection, mapping, existing, referenceIndexes) : null), [table, collection, mapping, existing, referenceIndexes]);
   const preview = useMemo(
-    () => (table ? previewImport(withoutSkippedRows(table, skipped), collection, mapping, existingRecords, referenceIndexes) : null),
-    [table, skipped, collection, mapping, existingRecords, referenceIndexes]
+    () => (table ? previewImport(withoutSkippedRows(table, skipped), collection, mapping, existing, referenceIndexes) : null),
+    [table, skipped, collection, mapping, existing, referenceIndexes]
   );
 
   useEffect(() => {
-    if (!open) fileRead.current += 1;
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
     let current = true;
-    data.listRecords(collection.id)
-      .then(({ records: loaded }) => { if (current) setExisting({ collectionId: collection.id, records: loaded }); })
-      .catch(() => undefined);
+    data.listRecords(collection.id).then(({ records: loaded }) => { if (current) setExisting(loaded); }).catch(() => undefined);
     return () => { current = false; };
-  }, [collection.id, data, open]);
+  }, [collection.id, data]);
 
   useEffect(() => {
-    if (!open) return;
     const referenceFields = fields.flatMap((field) => field.type === "reference" ? [{ key: field.key, collectionId: field.collectionId, valueField: "$id" }] : field.type === "text" && field.reference ? [{ key: field.key, ...field.reference }] : []);
     if (!referenceFields.length) return;
     let current = true;
@@ -142,46 +168,90 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
           return null;
         }
       })))
-      .then((entries) => {
-        if (current) setReferences({ collectionId: collection.id, indexes: new Map(entries.filter((entry) => entry !== null)) });
-      })
+      .then((entries) => { if (current) setReferenceIndexes(new Map(entries.filter((entry) => entry !== null))); })
       .catch(() => undefined);
     return () => { current = false; };
-  }, [collection.id, data, fields, open]);
+  }, [data, fields]);
 
-  // The dialog stays mounted between opens, so its own state has to be reset
-  // by hand each time it's reopened. Adjusting state during render (rather
-  // than in an effect) avoids an extra render pass.
-  if (open !== prevOpen) {
-    setPrevOpen(open);
-    if (open) {
-      setStep("choose");
-      setRecords(null);
-      setFileName("");
-      setMapping({});
-      setSkipped(new Set());
-      setRowIndex(0);
-      setError(null);
-      setIsImporting(false);
+  // The screen's messages belong to it: leaving dismisses them.
+  useEffect(() => () => clearAll(), [clearAll]);
+
+  const rowCount = table?.rows.length ?? 0;
+  const importCount = preview?.rows.length ?? 0;
+  const mappedCount = preview?.mappedFields.length ?? 0;
+  const formatErrors = table?.errors ?? [];
+  // Row indexes with problems (skipped rows never block), in file order.
+  const problemRows = useMemo(() => {
+    if (!table || !preview) return [];
+    const numbers = new Set(preview.issues.map((issue) => issue.row));
+    return table.rowNumbers.flatMap((number, index) => (numbers.has(number) ? [index] : []));
+  }, [preview, table]);
+  const unmappedTitle = step === "map" && table ? unmappedTitleField(collection, mapping, table.headers.length) : null;
+  const current = Math.min(rowIndex, Math.max(rowCount - 1, 0));
+  const nextProblem = problemRows.find((index) => index > current) ?? problemRows[0];
+
+  // A file that doesn't parse cleanly says so once, and again only when the file changes.
+  const firstFormatError = formatErrors[0];
+  const formatErrorCount = formatErrors.length;
+  useEffect(() => {
+    if (!firstFormatError) {
+      toasts.clear("format");
+      return;
     }
-  }
+    toasts.notify("format", {
+      tone: "error",
+      emphasis: "tinted",
+      title: "This file’s format needs fixing",
+      description: formatErrorCount > 1 ? `${firstFormatError} (and ${plural(formatErrorCount - 1, "more problem")})` : firstFormatError
+    });
+  }, [firstFormatError, formatErrorCount, toasts]);
 
-  function handleFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
+  const firstWarning = table?.warnings[0];
+  const warningCount = table?.warnings.length ?? 0;
+  useEffect(() => {
+    if (!firstWarning || step !== "map") return;
+    toasts.notify("extra-cells", {
+      tone: "warning",
+      title: warningCount > 1 ? `${plural(warningCount, "row has", "rows have")} extra cells` : "A row has extra cells",
+      description: firstWarning,
+      duration: 8000
+    });
+  }, [firstWarning, step, toasts, warningCount]);
+
+  // A warning, not a blocker: untitled drafts can be named after import.
+  const untitledLabel = unmappedTitle?.label;
+  useEffect(() => {
+    if (!untitledLabel) {
+      toasts.clear("untitled");
+      return;
+    }
+    toasts.notify("untitled", {
+      tone: "warning",
+      title: `No column feeds ${untitledLabel}`,
+      description: `Rows will import as “Untitled”. Map a column to ${untitledLabel}, or name them after import.`
+    });
+  }, [toasts, untitledLabel]);
+
+  // Problems found when Import was pressed clear themselves once fixed or skipped.
+  useEffect(() => {
+    if (problemRows.length === 0 && formatErrorCount === 0) toasts.clear("problems");
+  }, [formatErrorCount, problemRows.length, toasts]);
+
+  function handleFile(file: File | undefined) {
     if (!file) return;
     const readId = ++fileRead.current;
     const reader = new FileReader();
     reader.onerror = () => {
-      if (fileRead.current === readId) setError("Could not read that file. Choose it again or try another CSV.");
+      if (fileRead.current === readId) toasts.notify("file", { tone: "error", emphasis: "tinted", title: "Couldn’t read that file", description: "Choose it again or try another CSV." });
     };
     reader.onload = () => {
       if (fileRead.current !== readId) return;
       const parsed = readCsvRecords(String(reader.result ?? ""));
       if (!parsed.records.some((cells) => cells.some((cell) => cell.trim()))) {
-        setError("That file has no columns.");
+        toasts.notify("file", { tone: "error", emphasis: "tinted", title: "That file has no columns", description: `“${file.name}” is empty. Choose a CSV with a row of values.` });
         return;
       }
-      setError(null);
+      toasts.clear("file", "problems", "failed", "untitled", "extra-cells");
       setRecords(parsed);
       setFileName(file.name);
       // Start from the likelier answer; the editor confirms it on the next step.
@@ -192,6 +262,10 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
       setStep("header");
     };
     reader.readAsText(file);
+  }
+
+  function chooseFile(event: ChangeEvent<HTMLInputElement>) {
+    handleFile(event.target.files?.[0]);
     event.target.value = "";
   }
 
@@ -205,99 +279,116 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
   }
 
   async function handleImport() {
-    if (!table || !preview || preview.issues.length || table.errors.length || importInFlight.current) return;
+    if (!table || !preview || importInFlight.current) return;
+    if (formatErrorCount) {
+      toasts.notify("problems", { tone: "error", emphasis: "tinted", title: "Fix the file before importing", description: firstFormatError });
+      return;
+    }
+    if (problemRows.length) {
+      const first = problemRows.find((index) => index >= current) ?? problemRows[0];
+      toasts.notify("problems", {
+        tone: "error",
+        emphasis: "tinted",
+        title: `${plural(problemRows.length, "row has", "rows have")} problems`,
+        description: `Fix the mapping or skip ${problemRows.length === 1 ? "it" : "them"}, then import. Nothing was imported.`,
+        actions: [{ label: problemRows.length === 1 ? "Show the row" : "Show next problem", onClick: () => setRowIndex(first) }]
+      });
+      setRowIndex(first);
+      return;
+    }
     importInFlight.current = true;
     setIsImporting(true);
-    setError(null);
+    toasts.clear("failed", "problems");
     try {
       await onImport(preview.rows);
-    } catch (importError) {
-      setError(importError instanceof Error ? importError.message : "Import failed. Check the mapped values and try again.");
+    } catch (error) {
+      toasts.notify("failed", {
+        tone: "error",
+        emphasis: "tinted",
+        title: "Import failed",
+        description: error instanceof Error ? error.message : "Check the mapped values and try again.",
+        actions: [{ label: "Try again", onClick: () => void handleImport() }]
+      });
     } finally {
       importInFlight.current = false;
       setIsImporting(false);
     }
   }
 
-  const canClose = () => {
-    if (!importInFlight.current) onOpenChange(false);
+  const close = () => {
+    if (!importInFlight.current) onClose();
   };
-
-  const rowCount = table?.rows.length ?? 0;
-  const importCount = preview?.rows.length ?? 0;
-  const mappedCount = preview?.mappedFields.length ?? 0;
-  const blockingIssues = (preview?.issues.length ?? 0) + (table?.errors.length ?? 0);
-  // CSV row numbers with problems (skipped rows never block), and the next one after the row on screen.
-  const problemRows = useMemo(() => {
-    if (!table || !preview) return [];
-    const numbers = new Set(preview.issues.map((issue) => issue.row));
-    return table.rowNumbers.flatMap((number, index) => (numbers.has(number) ? [index] : []));
-  }, [preview, table]);
-  const nextProblem = problemRows.find((index) => index > rowIndex) ?? problemRows[0];
-
-  const errorBanner = error ? (
-    <p className="m-0 rounded-cms border border-cms-danger-line bg-cms-danger-surface px-2 py-1.5 text-cms-danger" role="alert">{error}</p>
-  ) : null;
 
   const replaceFile = (
     <label className={cn(buttonVariants({ variant: "ghost" }), "cursor-pointer", fileLabelFocusRing)}>
       Replace file
-      <input accept=".csv,text/csv" aria-label="Replace CSV file" className="sr-only" disabled={isImporting} onChange={handleFile} type="file" />
+      <input accept=".csv,text/csv" aria-label="Replace CSV file" className="sr-only" disabled={isImporting} onChange={chooseFile} type="file" />
     </label>
+  );
+
+  const header = (actions: ReactNode, middle?: ReactNode) => (
+    <PanelHeader className="gap-2">
+      <BareIconButton aria-label={`Back to ${collection.label}`} disabled={isImporting} onClick={close}>
+        <ArrowLeft size={14} />
+      </BareIconButton>
+      <h2 className="m-0 shrink-0 text-title font-semibold text-cms-text">Import into {collection.label}</h2>
+      {records && table ? (
+        <span className="flex min-w-0 items-center gap-1.5 text-ui text-cms-subtle">
+          <FileText aria-hidden="true" className="shrink-0" size={13} />
+          <span className="truncate font-medium text-cms-muted">{fileName}</span>
+          <span className="shrink-0 tabular-nums">{plural(rowCount, "row")} · {plural(table.headers.length, "column")}</span>
+        </span>
+      ) : null}
+      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+        {middle}
+        {actions}
+      </span>
+    </PanelHeader>
   );
 
   if (step === "choose" || !records || !table) {
     return (
-      <Modal className="w-180" footer={<Button onClick={canClose} type="button">Cancel</Button>} onClose={canClose} open={open} title={`Import into ${collection.label}`}>
-        {errorBanner}
-        <div className="grid place-items-center gap-3 py-10 text-center">
-          <p className="m-0 max-w-90 text-cms-subtle">Choose a CSV, confirm its header row, map its columns to fields, and review the rows before creating new {publishable ? "unpublished " : ""}records.</p>
-          <label className={cn(buttonVariants({ size: "md", variant: "primary" }), "cursor-pointer", fileLabelFocusRing)}>
-            <Upload size={14} />
-            Choose CSV file
-            <input accept=".csv,text/csv" aria-label="Choose CSV file" className="sr-only" onChange={handleFile} type="file" />
-          </label>
+      <section aria-label={`Import into ${collection.label}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
+        {header(<Button onClick={close}>Cancel</Button>)}
+        <div className="grid flex-1 place-items-center overflow-auto p-6">
+          <div className="grid w-full max-w-xl gap-4 text-center">
+            <p className="m-0 text-ui text-cms-muted">Choose a CSV, confirm its header row, map its columns to fields, and review the rows before creating new {publishable ? "unpublished " : ""}records. Existing records are never updated.</p>
+            <FileDropZone
+              accept=".csv,text/csv"
+              icon={<FileText aria-hidden="true" className="text-cms-muted" size={20} />}
+              inputId={`${id}-file`}
+              onFiles={(files) => handleFile(files[0])}
+              onRejected={() => toasts.notify("file", { tone: "error", emphasis: "tinted", title: "That isn’t a CSV file", description: "Choose a .csv file exported from a spreadsheet or another CMS." })}
+              subtitle="or click to browse for a file"
+              title="Drag a CSV here"
+            />
+          </div>
         </div>
-      </Modal>
+      </section>
     );
   }
-
-  const fileLine = (
-    <div className="flex flex-wrap items-center gap-2 text-cms-muted">
-      <FileText aria-hidden="true" size={14} />
-      <span className="min-w-0 truncate font-medium text-cms-text">{fileName}</span>
-      <span className="tabular-nums text-cms-subtle">{plural(rowCount, "row")} · {plural(table.headers.length, "column")}</span>
-      <span className="ml-auto">{replaceFile}</span>
-    </div>
-  );
 
   if (step === "header") {
     const width = Math.max(...records.records.slice(0, 6).map((cells) => cells.length));
     const columns = Array.from({ length: width }, (_, index) => index);
     return (
-      <Modal
-        className="w-200"
-        footer={(
+      <section aria-label={`Import into ${collection.label}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
+        {header(
           <>
-            <Button onClick={canClose} type="button">Cancel</Button>
-            <Button onClick={continueToMapping} type="button" variant="primary">
+            {replaceFile}
+            <Button onClick={close}>Cancel</Button>
+            <Button onClick={continueToMapping} variant="primary">
               Continue
               <ArrowRight aria-hidden="true" size={13} />
             </Button>
           </>
         )}
-        onClose={canClose}
-        open={open}
-        title={`Import into ${collection.label}`}
-      >
-        <div className="grid gap-4">
-          {errorBanner}
-          {fileLine}
-          <div className="grid items-start gap-4 md:grid-cols-[15rem_minmax(0,1fr)]">
+        <ScrollArea className="flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1">
+          <div className="mx-auto grid w-full max-w-5xl items-start gap-6 p-6 text-ui md:grid-cols-[16rem_minmax(0,1fr)]">
             <fieldset className="m-0 grid min-w-0 gap-3 border-0 p-0">
               <legend className="mb-1 text-ui-lg font-semibold text-cms-text">Is the first row the header?</legend>
               <p className="m-0 text-cms-muted">A header row names the columns, so they can be matched to fields for you.</p>
-              <div className="grid gap-0.5" role="radiogroup" aria-label="First row">
+              <div aria-label="First row" className="grid gap-0.5" role="radiogroup">
                 <RadioOption checked={headerChoice === "yes"} label="Yes, it names the columns" name={`${id}-header`} onSelect={() => setHeaderChoice("yes")} />
                 <RadioOption checked={headerChoice === "no"} label="No, it’s the first item" name={`${id}-header`} onSelect={() => setHeaderChoice("no")} />
                 <RadioOption checked={headerChoice === "unsure"} label="I’m not sure" name={`${id}-header`} onSelect={() => setHeaderChoice("unsure")} />
@@ -320,12 +411,12 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
                   </thead>
                 )}
                 <tbody>
-                  {records.records.slice(0, 6).map((cells, index) => {
+                  {records.records.slice(0, 8).map((cells, index) => {
                     const isHeaderRow = hasHeader && index === 0;
                     return (
                       <tr className={cn("border-t border-cms-line first:border-t-0", isHeaderRow ? "bg-cms-raised font-medium text-cms-text" : "text-cms-muted")} key={index}>
                         {columns.map((column) => (
-                          <td className={cn("max-w-44 truncate px-3 py-2", isHeaderRow && "border-b border-cms-line-strong")} key={column} title={cells[column] ?? ""}>{cells[column] ?? ""}</td>
+                          <td className={cn("max-w-48 truncate px-3 py-2", isHeaderRow && "border-b border-cms-line-strong")} key={column} title={cells[column] ?? ""}>{cells[column] ?? ""}</td>
                         ))}
                       </tr>
                     );
@@ -334,13 +425,12 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
               </table>
             </div>
           </div>
-        </div>
-      </Modal>
+        </ScrollArea>
+      </section>
     );
   }
 
   // --- Map and review ---------------------------------------------------------
-  const current = Math.min(rowIndex, Math.max(rowCount - 1, 0));
   const shownRow = shown?.rows[current];
   const rowNumber = table.rowNumbers[current];
   const isSkipped = skipped.has(current);
@@ -350,9 +440,6 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
     const index = Number(mapping[key] ?? -1);
     return index >= 0 ? table.headers[index] : undefined;
   };
-  const unmappedTitle = unmappedTitleField(collection, mapping, table.headers.length);
-  const titleField = collection.titleField;
-  const blankTitles = !unmappedTitle && titleField && preview ? preview.rows.filter((row) => !String(row[titleField] ?? "").trim()).length : 0;
   const setSkip = (skip: boolean) => setSkipped((previous) => {
     const next = new Set(previous);
     if (skip) next.add(current);
@@ -360,93 +447,69 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
     return next;
   });
 
+  const pager = (
+    <span className="mr-1.5 flex items-center gap-0.5 border-r border-cms-line pr-2">
+      <span aria-live="polite" className="mr-1 text-ui tabular-nums text-cms-muted">Row {current + 1} of {rowCount}</span>
+      <BareIconButton aria-label="Previous row" disabled={current === 0} onClick={() => setRowIndex(current - 1)}>
+        <ChevronLeft size={14} />
+      </BareIconButton>
+      <BareIconButton aria-label="Next row" disabled={current >= rowCount - 1} onClick={() => setRowIndex(current + 1)}>
+        <ChevronRight size={14} />
+      </BareIconButton>
+      {problemRows.length && nextProblem !== undefined ? (
+        <Button aria-label={`Show the next row with problems (${plural(problemRows.length, "row")})`} onClick={() => setRowIndex(nextProblem)} variant="ghost">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-cms-danger" />
+          {plural(problemRows.length, "problem row")}
+        </Button>
+      ) : null}
+    </span>
+  );
+
   return (
-    <Modal
-      className="h-modal-max-h w-288"
-      footer={(
+    <section aria-label={`Import into ${collection.label}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
+      {header(
         <>
-          <p className="m-0 mr-auto flex min-w-0 items-center gap-2 text-ui" role="status">
-            {blockingIssues > 0 ? (
-              <>
-                <AlertCircle aria-hidden="true" className="shrink-0 text-cms-danger" size={13} />
-                <span className="truncate text-cms-danger">
-                  {table.errors.length ? "Fix the file’s format before importing." : `${plural(problemRows.length, "row has", "rows have")} problems. Fix the mapping or skip ${problemRows.length === 1 ? "it" : "them"}.`}
-                </span>
-                {problemRows.length && nextProblem !== undefined ? <Button onClick={() => setRowIndex(nextProblem)} type="button" variant="ghost">Show next problem</Button> : null}
-              </>
-            ) : (
-              <span className="truncate text-cms-subtle">
-                {mappedCount === 0 ? "Map at least one column to a field." : `Creates ${plural(importCount, publishable ? "unpublished record" : "record")}${skipped.size ? `, skipping ${skipped.size}` : ""}. Existing records are never updated.`}
-              </span>
-            )}
-          </p>
-          <Button disabled={isImporting} onClick={() => setStep("header")} type="button" variant="ghost">
+          <Button disabled={isImporting} onClick={() => setStep("header")} variant="ghost">
             <ArrowLeft aria-hidden="true" size={13} />
             Back
           </Button>
-          <Button disabled={isImporting} onClick={canClose} type="button">Cancel</Button>
-          <Button disabled={isImporting || mappedCount === 0 || importCount === 0 || blockingIssues > 0} onClick={handleImport} type="button" variant="primary">
+          <Button disabled={isImporting} onClick={close}>Cancel</Button>
+          <Button disabled={isImporting || mappedCount === 0 || importCount === 0} onClick={() => void handleImport()} variant="primary">
             {isImporting ? "Importing…" : `Import ${plural(importCount, "row")}`}
           </Button>
-        </>
+        </>,
+        pager
       )}
-      onClose={canClose}
-      open={open}
-      scroll={false}
-      title={`Import into ${collection.label}`}
-    >
-      <div className="grid min-h-0 flex-1 grid-rows-2 md:grid-cols-2 md:grid-rows-1">
+      <div className="grid min-h-0 flex-1 grid-rows-2 text-ui md:grid-cols-2 md:grid-rows-1">
         <section aria-labelledby={`${id}-mapping`} className="flex min-h-0 flex-col border-b border-cms-line md:border-b-0 md:border-r">
           <header className={cn(panelHeaderClass, "gap-2")}>
             <h3 className="m-0 text-ui font-semibold" id={`${id}-mapping`}>Field mapping</h3>
             <span className="tabular-nums text-cms-subtle">{mappedCount} of {plural(table.headers.length, "column")} imported</span>
             <span className="ml-auto flex items-center gap-1">
-              {hasHeader ? <Button disabled={isImporting} onClick={() => setMapping(autoMapColumns(table.headers, collection))} type="button" variant="ghost">Match by name</Button> : null}
-              <Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} type="button" variant="ghost">Clear all</Button>
+              {hasHeader ? <Button disabled={isImporting} onClick={() => setMapping(autoMapColumns(table.headers, collection))} variant="ghost">Match by name</Button> : null}
+              {replaceFile}
+              <Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} variant="ghost">Clear all</Button>
             </span>
           </header>
           <ScrollArea className="flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1">
-            <div className="grid gap-2 border-b border-cms-line px-3 py-2.5 empty:hidden">
-              {errorBanner}
-              {fileLine}
-              {table.errors.length ? (
-                <ul className="m-0 grid gap-1 rounded-cms border border-cms-danger-line bg-cms-danger-surface p-2.5 pl-6 text-cms-danger" role="alert">
-                  {table.errors.map((message, index) => <li key={`csv-${index}`}>{message}</li>)}
-                </ul>
-              ) : null}
-              {unmappedTitle || blankTitles > 0 ? (
-                // A warning, not a blocker: untitled drafts can be named after import.
-                <p className="m-0 flex items-start gap-2 text-cms-text">
-                  <TriangleAlert aria-hidden="true" className="mt-0.5 shrink-0 text-cms-draft" size={13} />
-                  <span>
-                    {unmappedTitle
-                      ? `No column feeds ${unmappedTitle.label}, so ${importCount === 1 ? "this row" : `all ${importCount} rows`} will import as “Untitled”.`
-                      : `${plural(blankTitles, "row has", "rows have")} no ${fields.find((field) => field.key === titleField)?.label ?? "title"} and will import as “Untitled”.`}
-                  </span>
-                </p>
-              ) : null}
-              {table.warnings.length ? (
-                <ul className="m-0 grid gap-0.5 pl-4 text-cms-subtle">{table.warnings.map((warning, index) => <li key={`${index}-${warning}`}>{warning}</li>)}</ul>
-              ) : null}
-            </div>
             <ul aria-label="Columns" className="m-0 list-none p-0">
-              {table.headers.map((header, column) => {
+              {table.headers.map((name, column) => {
                 const fieldKey = fieldForColumn(mapping, column);
-                const sample = table.rows[current]?.[header] ?? "";
+                const sample = table.rows[current]?.[name] ?? "";
                 const fieldLabel = fields.find((field) => field.key === fieldKey)?.label;
                 const issue = fieldLabel ? rowIssues.find((item) => item.field === fieldLabel) : undefined;
                 return (
-                  <li className="grid gap-1.5 border-b border-cms-line px-3 py-2.5" key={header}>
+                  <li className="grid gap-1.5 border-b border-cms-line px-3 py-2.5" key={name}>
                     <span className="flex min-w-0 items-center gap-1.5">
                       <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", issue ? "bg-cms-danger" : fieldKey ? "bg-cms-success" : "bg-cms-track")} />
-                      <span className="truncate font-medium text-cms-text">{header}</span>
+                      <span className="truncate font-medium text-cms-text">{name}</span>
                     </span>
                     <span className="grid grid-cols-2 gap-1.5">
-                      <span className={cn(inputVariants({ tone: "display" }), "h-control min-w-0", issue && "border-cms-danger")} title={sample}>
+                      <span className={cn(inputVariants({ tone: "display" }), "h-control min-w-0", issue && "border-cms-danger")} title={issue ? issue.message : sample}>
                         <span className={cn("truncate", !sample && "text-cms-subtle")}>{sample || "Empty"}</span>
                       </span>
                       <Select
-                        ariaLabel={`Field for the ${header} column`}
+                        ariaLabel={`Field for the ${name} column`}
                         disabled={isImporting}
                         onValueChange={(next) => setMapping((previous) => mapColumn(previous, column, next || null))}
                         options={[
@@ -456,14 +519,13 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
                             return {
                               label: field.label,
                               value: field.key,
-                              trailing: from && from !== header ? <span className="shrink-0 truncate text-ui text-cms-subtle">from {from}</span> : undefined
+                              trailing: from && from !== name ? <span className="shrink-0 truncate text-ui text-cms-subtle">from {from}</span> : undefined
                             };
                           })
                         ]}
                         value={fieldKey ?? ""}
                       />
                     </span>
-                    {issue ? <span className="text-cms-danger">{issue.message}</span> : null}
                   </li>
                 );
               })}
@@ -472,30 +534,12 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
         </section>
 
         <section aria-labelledby={`${id}-row`} className="flex min-h-0 flex-col">
-          <header className={cn(panelHeaderClass, "gap-1")}>
+          <header className={cn(panelHeaderClass, "gap-3")}>
             <h3 className="m-0 mr-auto text-ui font-semibold" id={`${id}-row`}>Row preview</h3>
-            <span aria-live="polite" className="mr-1 tabular-nums text-cms-muted">Row {current + 1} of {rowCount}</span>
-            <BareIconButton aria-label="Previous row" disabled={current === 0} onClick={() => setRowIndex(current - 1)}>
-              <ChevronLeft size={14} />
-            </BareIconButton>
-            <BareIconButton aria-label="Next row" disabled={current >= rowCount - 1} onClick={() => setRowIndex(current + 1)}>
-              <ChevronRight size={14} />
-            </BareIconButton>
+            <span className="tabular-nums text-cms-subtle">CSV row {rowNumber}</span>
+            <Toggle checked={isSkipped} disabled={isImporting} label="Skip this row" onChange={setSkip} />
           </header>
           <ScrollArea className="flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1">
-            <div className="flex items-center justify-between gap-3 border-b border-cms-line px-3 py-2.5">
-              <Toggle checked={isSkipped} disabled={isImporting} label="Skip this row" onChange={setSkip} />
-              <span className="tabular-nums text-cms-subtle">CSV row {rowNumber}</span>
-            </div>
-            {isSkipped ? <p className="m-0 border-b border-cms-line px-3 py-2.5 text-cms-muted">This row won’t be imported.</p> : null}
-            {rowIssues.length ? (
-              <div className="grid gap-1 border-b border-cms-danger-line bg-cms-danger-surface px-3 py-2.5 text-cms-danger" role="alert">
-                <p className="m-0 font-medium">{plural(rowIssues.length, "problem")} in this row. Change the mapping or skip the row.</p>
-                <ul className="m-0 grid gap-0.5 pl-4">
-                  {rowIssues.map((issue, index) => <li key={`${issue.field}-${index}`}>{issue.message}</li>)}
-                </ul>
-              </div>
-            ) : null}
             <dl className={cn("m-0", isSkipped && "opacity-50")}>
               {fields.map((field) => {
                 const mapped = mappedKeys.has(field.key);
@@ -520,7 +564,7 @@ export function ImportDialog({ collection, open, onOpenChange, onImport }: Impor
           </ScrollArea>
         </section>
       </div>
-    </Modal>
+    </section>
   );
 }
 

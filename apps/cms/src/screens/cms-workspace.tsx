@@ -15,7 +15,7 @@ import { RecordResultCount, RecordViewOptions } from "../components/workspace/re
 // Not needed for the first paint: settings screens and the CSV import dialog load on demand.
 const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
 const PageSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.PageSettingsView })));
-const ImportDialog = lazy(() => import("../components/import").then((module) => ({ default: module.ImportDialog })));
+const ImportScreen = lazy(() => import("../components/import").then((module) => ({ default: module.ImportScreen })));
 const EditorPane = lazy(() => import("./editor-pane"));
 
 const editorFallback = (
@@ -200,7 +200,7 @@ function WorkspaceScreen({ onSignOut, user }: { onSignOut: () => Promise<void>; 
                 selectedRecordId ? "hidden w-72 shrink-0 xl:flex" : "min-w-0 flex-1"
               )}
             >
-              {selectedRecordId ? <ListPane collection={activeCollection} /> : <RecordsView collection={activeCollection} />}
+              {selectedRecordId ? <ListPane collection={activeCollection} /> : <CollectionView collection={activeCollection} />}
             </section>
 
             {selectedRecordId ? (
@@ -216,7 +216,6 @@ function WorkspaceScreen({ onSignOut, user }: { onSignOut: () => Promise<void>; 
         )}
       </div>
 
-      {activeCollection ? <ImportRecords collection={activeCollection} /> : null}
     </div>
   );
 }
@@ -604,16 +603,14 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
 
 const selectImportOpen = (view: RecordListView) => view.isImportOpen;
 
-function ImportRecords({ collection }: { collection: CmsCollectionSummary }) {
+/** The collection's table, or the import screen in its place while an import is open. */
+function CollectionView({ collection }: { collection: CmsCollectionSummary }) {
   const { list } = useWorkspaceActions();
-  const open = useRecordList(selectImportOpen);
-  // Loaded on first open, then kept mounted so its close transition can run.
-  const [requested, setRequested] = useState(false);
-  if (open && !requested) setRequested(true);
-  if (!requested) return null;
+  const importing = useRecordList(selectImportOpen);
+  if (!importing) return <RecordsView collection={collection} />;
   return (
-    <Suspense fallback={null}>
-      <ImportDialog collection={collection} onImport={list.importRecords} onOpenChange={list.setImportOpen} open={open} />
+    <Suspense fallback={<div className="flex-1" />}>
+      <ImportScreen collection={collection} key={collection.id} onClose={() => list.setImportOpen(false)} onImport={list.importRecords} />
     </Suspense>
   );
 }
