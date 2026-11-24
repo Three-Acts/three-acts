@@ -90,11 +90,11 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
                   <span className="sr-only">Current destination</span>
                 </div>
               </section>
-              <Popover.Description className="m-0 leading-relaxed text-cms-muted">
-                {mode === "deployment"
-                  ? "Retry the site rebuild using content already published. Newly queued items and saved drafts will stay as they are."
-                  : "Queued items become the live versions, then the site is rebuilt. The site changes after a successful rebuild. Drafts that are not queued stay as they are."}
-              </Popover.Description>
+              {mode === "deployment" ? (
+                <Popover.Description className="m-0 leading-relaxed text-cms-muted">
+                  Retry the site rebuild using content already published. Newly queued items and saved drafts will stay as they are.
+                </Popover.Description>
+              ) : null}
               {mode === "publish" ? (
                 review.state === "loading" ? (
                   <p className="m-0 flex items-center gap-2 py-2 text-cms-muted" role="status"><Loader2 aria-hidden="true" className="animate-spin" size={13} />Checking the publish queue…</p>
