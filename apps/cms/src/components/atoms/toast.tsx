@@ -5,7 +5,7 @@ import { CheckCircle2, Info, Loader2, TriangleAlert, X, XCircle } from "lucide-r
 import { Toast } from "@base-ui/react/toast";
 import { cn } from "@three-acts/utils";
 import { Button } from "./button";
-import { focusRing, popupSurfaceClass } from "./styles";
+import { focusRing, popupSurfaceClass, type ButtonVariant } from "./styles";
 
 export type ToastTone = "loading" | "success" | "error" | "warning" | "info";
 
@@ -16,7 +16,16 @@ export type ToastTone = "loading" | "success" | "error" | "warning" | "info";
  */
 export type ToastEmphasis = "neutral" | "tinted";
 
-export type ToastAction = { label: string; onClick: () => void };
+export type ToastAction = {
+  label: string;
+  onClick: () => void;
+  /**
+   * The button's look. By default it matches the toast: a tinted error toast
+   * gets the danger button (a neutral button reads as out of place on a red
+   * toast); every other toast gets the normal one.
+   */
+  variant?: ButtonVariant;
+};
 
 export type ToastOptions = {
   tone?: ToastTone;
@@ -119,7 +128,7 @@ function ToastList() {
           {data?.actions?.length ? (
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {data.actions.map((action) => (
-                <Button key={action.label} onClick={action.onClick}>
+                <Button key={action.label} onClick={action.onClick} variant={action.variant ?? (tinted && tone === "error" ? "danger" : "normal")}>
                   {action.label}
                 </Button>
               ))}
