@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "task": "status",
+  "role": "verify",
+  "verdict": "PASS",
+  "sourceArtifact": "/tmp/three-acts-figma-triads/status/code.json",
+  "designArtifact": "/tmp/three-acts-figma-triads/status/design.json",
+  "scope": {
+    "component": "StatusBadge / StatusGlyph",
+    "nativeDocument": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "inspectedNodes": [
+      "7:280",
+      "7:285",
+      "7:290",
+      "7:295",
+      "25:30",
+      "25:36",
+      "45:158",
+      "45:160",
+      "45:165",
+      "45:166",
+      "57:100",
+      "105:3312",
+      "105:3344"
+    ],
+    "designAuthority": "Triad coordination and the Preflight property-list reference; source contract from status.tsx, status-meta.ts, styles.ts, atoms/index.ts, and PublishStatus schema.",
+    "actualPageAncestry": {
+      "statusMasters": {
+        "pageId": "60:2",
+        "pageName": "Masters",
+        "nodeIds": [
+          "73:332",
+          "7:280",
+          "7:285",
+          "7:290",
+          "7:295",
+          "25:30",
+          "25:36"
+        ],
+        "representativePath": [
+          "7:280 Published (COMPONENT)",
+          "73:332 StatusBadge / Master (FRAME)",
+          "60:2 Masters (PAGE)"
+        ]
+      },
+      "documentation": {
+        "pageId": "6:271",
+        "pageName": "Components — Core",
+        "nodeIds": [
+          "45:158",
+          "45:166",
+          "57:100",
+          "105:3312",
+          "105:3344"
+        ],
+        "representativePath": [
+          "105:3312 StatusGlyph / caller-owned text (FRAME)",
+          "45:158 StatusBadge (FRAME)",
+          "6:271 Components — Core (PAGE)"
+        ]
+      }
+    },
+    "pageScopeAssertions": [
+      {
+        "requestedLockScope": "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+        "result": "PASS",
+        "nodeIds": [
+          "7:280",
+          "7:285",
+          "7:290",
+          "7:295",
+          "25:30",
+          "25:36"
+        ],
+        "currentPageSet": "60:2"
+      },
+      {
+        "requestedLockScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:271",
+        "result": "PASS",
+        "nodeIds": [
+          "45:158",
+          "45:166",
+          "57:100",
+          "105:3312",
+          "105:3344"
+        ],
+        "currentPageSet": "6:271"
+      }
+    ]
+  },
+  "coverage": {
+    "sourceApi": "Verified StatusBadge publish-status and tone/label branches, StatusGlyph status/size API, StatusPill alias context, semantic labels, icon mapping, live-marker rule, accessibility ownership, and responsive Queued label from source.",
+    "nativeComponents": "All six registered status masters, labels, icon slots, source-owned vector artwork, color bindings, live dots, component sizing, and glyph sizes were inspected through official Figma MCP.",
+    "documentation": "Verified title, source path, Synced indicator, editable code instance/text property, StatusGlyph caller-label example, all six status examples, generic tone branch, separate record composition, color bindings, HUG sizing, and grid usage.",
+    "render": "Current Figma screenshot independently captured and visually reviewed against the submitted design screenshot and Preflight reference.",
+    "pageAncestry": "Resolved from actual native node parent chains, then repeated read-only under separate matching page locks with current page asserted; Masters roots are on 60:2 and documentation is on 6:271."
+  },
+  "apiParity": {
+    "registeredCases": [
+      "Published",
+      "Draft",
+      "Queued",
+      "Unpublished",
+      "Draft/Live",
+      "Queued/Live"
+    ],
+    "sourceLabels": [
+      "Published",
+      "Draft",
+      "Queued to publish",
+      "Unpublished"
+    ],
+    "glyphs": {
+      "published": "CircleCheck",
+      "draft": "PencilLine",
+      "queued_to_publish": "Clock",
+      "not_published": "EyeOff"
+    },
+    "liveMarkerRule": "Only Draft and Queued with a live snapshot show the dot; Published and Unpublished never do.",
+    "liveMarker": "6×6px; success fill VariableID:6:224 and surface border VariableID:6:208.",
+    "toneBranch": "Documented as a generic {tone, label} badge branch outside PublishStatus; no extra Figma status keys were introduced."
+  },
+  "structuralEvidence": {
+    "statusMasters": "All six roots are HORIZONTAL Auto Layout with AUTO primary/counter sizing, HUG width/height, and a 6px gap. Each is 16px high with a 16×16px icon slot and 13×13px Lucide artwork.",
+    "statusLabels": "Each master has an editable text label at 11.5px / 16px with the expected semantic variable binding: success 6:224, draft 6:225, pending 6:226, muted 6:217.",
+    "liveVariants": "Only the Draft/Live and Queued/Live slots contain a 6×6px ellipse; the fill and border bind to success and surface variables.",
+    "pencilShape": "Draft artwork is source-matched PencilLine and preserves the `M13 21h8` underline. The shared Icon/Pencil catalog master remains unchanged; the documentation names this shape difference.",
+    "documentation": "StatusBadge doc frame is VERTICAL Auto Layout, 1048×1212px, with AUTO primary sizing and HUG height. StatusGlyph and record-composition specimens are also HUG. No descendant uses GRID or layout grids.",
+    "editableExample": "CodeExample is an INSTANCE with a Code TEXT component property; its editable text shows StatusGlyph caller labeling, the six real StatusBadge cases, and the generic tone branch.",
+    "sync": "The manual source-sync instance reads Synced and names status.tsx plus status-meta.ts; the displayed API and artwork match the inspected source."
+  },
+  "tokenBindings": {
+    "statusText": "Theme/color/success, draft, pending, muted",
+    "glyphStrokes": "Bound to each status semantic color variable.",
+    "documentationText": "New specimen text binds to Theme/color/text VariableID:6:216; overview uses muted VariableID:6:217.",
+    "liveDot": "Theme/color/success fill and Theme/color/surface border."
+  },
+  "visualReview": {
+    "craftVerdict": "PASS",
+    "observations": "The dark CMS specimen is readable at its intended density. Title, sync state, source path, concise behavior notes, editable code, six color-and-shape states, StatusGlyph caller example, and composed record example have a clear hierarchy. The live dot is visible without displacing the label. No clipping, overlap, dark-on-dark text, or layout-grid pattern is present.",
+    "currentScreenshot": "/tmp/three-acts-figma-triads/status/verify-live.png",
+    "designScreenshot": "/tmp/three-acts-figma-triads/status/status-documentation.png"
+  },
+  "functionalEvidence": {
+    "apiMapping": "PASS; documented examples use actual exported names and props, and compact/status accessibility ownership is described accurately.",
+    "interactiveRuntime": "Not exercised; this review covers native Figma components and documentation, not a running CMS interaction session.",
+    "tests": "Not run."
+  },
+  "repairedBaselineFindings": [
+    "4px label gaps were corrected to the source 6px gap.",
+    "Public StatusGlyph API and caller-owned accessible text were added to the section.",
+    "Live-dot copy now matches the Draft/Queued-only rule.",
+    "PencilLine artwork and its distinction from the shared Pencil catalog icon are documented.",
+    "New specimen text now uses a bound readable theme text color."
+  ],
+  "remainingFindings": [],
+  "limitations": [
+    "The native specimen represents the current Dark CMS theme; the React source does not define a separate Light-mode behavior.",
+    "Tooltip interaction and forced-colors rendering were source-checked but not simulated in the static Figma document."
+  ]
+}

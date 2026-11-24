@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "task": "link_control",
+  "role": "design",
+  "status": "complete",
+  "authority": "Figma design implementation based on the read-only LinkControl source contract. Product source and the shared Figma state ledger were not edited.",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/link_control/code.json",
+    "sha256": "d4a14eb109bba17cea7fe1d1397191ab32abf83023f17184d5d1b33bb85b1b07"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": {
+      "documentation": {
+        "name": "Components — Fields",
+        "id": "6:272"
+      },
+      "masters": {
+        "name": "Masters",
+        "id": "60:2"
+      }
+    },
+    "inspectedIds": [
+      "67:865",
+      "67:868",
+      "I67:868;56:20",
+      "67:872",
+      "67:873",
+      "67:877",
+      "67:878",
+      "67:895",
+      "67:896",
+      "67:875",
+      "132:1686",
+      "10:384",
+      "132:1655",
+      "10:275",
+      "10:395",
+      "62:644",
+      "62:649",
+      "127:2881",
+      "127:2886",
+      "127:2887",
+      "127:2888",
+      "127:2889",
+      "127:2890",
+      "132:3667",
+      "132:3668",
+      "133:3478",
+      "133:3479",
+      "133:3480",
+      "133:3388",
+      "133:3389",
+      "133:3403",
+      "133:3417",
+      "133:3447",
+      "133:3452",
+      "133:3457",
+      "133:3420",
+      "133:3421",
+      "133:3434",
+      "133:3477"
+    ],
+    "changedIds": [
+      "67:865",
+      "67:868",
+      "I67:868;56:20",
+      "67:872",
+      "67:873",
+      "67:877",
+      "67:878",
+      "67:895",
+      "67:896",
+      "67:875",
+      "10:384",
+      "10:275",
+      "10:395",
+      "62:644",
+      "62:649",
+      "132:1686",
+      "132:1655",
+      "132:1656",
+      "132:1657",
+      "132:1658",
+      "132:1660",
+      "132:1661",
+      "132:1676",
+      "132:1677",
+      "132:1678",
+      "132:1683",
+      "132:1684",
+      "132:1685",
+      "132:1854",
+      "127:2881",
+      "127:2882",
+      "127:2883",
+      "127:2884",
+      "127:2885",
+      "127:2886",
+      "127:2887",
+      "127:2888",
+      "127:2889",
+      "127:2890",
+      "127:2891",
+      "127:2892",
+      "127:2893",
+      "132:3667",
+      "132:3668",
+      "133:3478",
+      "133:3479",
+      "133:3480",
+      "133:3388",
+      "133:3389",
+      "133:3390",
+      "133:3391",
+      "133:3392",
+      "133:3403",
+      "133:3404",
+      "133:3405",
+      "133:3406",
+      "133:3417",
+      "133:3418",
+      "133:3419",
+      "133:3420",
+      "133:3421",
+      "133:3422",
+      "133:3423",
+      "133:3434",
+      "133:3435",
+      "133:3436",
+      "133:3447",
+      "133:3448",
+      "133:3449",
+      "133:3450",
+      "133:3452",
+      "133:3453",
+      "133:3454",
+      "133:3455",
+      "133:3457",
+      "133:3458",
+      "133:3459",
+      "133:3460",
+      "133:3477"
+    ],
+    "createdIds": [
+      "132:1686",
+      "132:1655",
+      "132:1656",
+      "132:1657",
+      "132:1658",
+      "132:1660",
+      "132:1661",
+      "132:1676",
+      "132:1677",
+      "132:1678",
+      "132:1683",
+      "132:1684",
+      "132:1685",
+      "132:1854",
+      "127:2881",
+      "127:2882",
+      "127:2883",
+      "127:2884",
+      "127:2885",
+      "127:2886",
+      "127:2887",
+      "127:2888",
+      "127:2889",
+      "127:2890",
+      "127:2891",
+      "127:2892",
+      "127:2893",
+      "132:3667",
+      "132:3668",
+      "133:3478",
+      "133:3479",
+      "133:3480",
+      "133:3388",
+      "133:3389",
+      "133:3390",
+      "133:3391",
+      "133:3392",
+      "133:3403",
+      "133:3404",
+      "133:3405",
+      "133:3406",
+      "133:3417",
+      "133:3418",
+      "133:3419",
+      "133:3420",
+      "133:3421",
+      "133:3422",
+      "133:3423",
+      "133:3434",
+      "133:3435",
+      "133:3436",
+      "133:3447",
+      "133:3448",
+      "133:3449",
+      "133:3450",
+      "133:3452",
+      "133:3453",
+      "133:3454",
+      "133:3455",
+      "133:3457",
+      "133:3458",
+      "133:3459",
+      "133:3460",
+      "133:3477"
+    ],
+    "removedIds": [
+      "133:3462",
+      "133:3463",
+      "133:3464",
+      "133:3465",
+      "I133:3465;132:3860",
+      "I133:3465;10:414",
+      "I133:3465;10:415",
+      "I133:3465;132:3866",
+      "I133:3465;10:416",
+      "I133:3465;10:416;41:366",
+      "I133:3465;10:416;41:366;17:90",
+      "I133:3465;10:416;41:366;17:91",
+      "I133:3465;10:416;41:366;17:92",
+      "I133:3465;10:416;41:366;17:93",
+      "I133:3465;10:416;41:370"
+    ],
+    "pageAncestryChecks": [
+      {
+        "root": "67:865",
+        "page": "6:272",
+        "result": "PASS"
+      },
+      {
+        "root": "67:875",
+        "page": "60:2",
+        "result": "PASS"
+      }
+    ]
+  },
+  "componentSet": {
+    "id": "132:1686",
+    "key": "a8f17ab22db17d13eb004ad5d6cb5969bd67028e",
+    "name": "LinkControl",
+    "bounds": [
+      1000,
+      429
+    ],
+    "layoutMode": "NONE",
+    "variantAxis": {
+      "Mode": [
+        "Edit",
+        "Read only"
+      ]
+    },
+    "sharedAuthoringProperties": {
+      "Field label": {
+        "type": "TEXT",
+        "defaultValue": "Link"
+      },
+      "Help text": {
+        "type": "TEXT",
+        "defaultValue": "Choose where this link goes and how it opens."
+      },
+      "Required": {
+        "type": "BOOLEAN",
+        "defaultValue": false
+      }
+    },
+    "authoringPropertyNote": "Field label, Help text and Required are Figma authoring aliases for LinkField metadata. They are not React props.",
+    "variants": [
+      {
+        "name": "Mode=Edit",
+        "nodeId": "10:384",
+        "bounds": [
+          1000,
+          287
+        ],
+        "layout": "VERTICAL Auto Layout; width fills the set, height HUG",
+        "content": "Field legend/help; Type Select; URL destination Input; internal Open in target radiogroup; resolved-href preview."
+      },
+      {
+        "name": "Mode=Read only",
+        "nodeId": "132:1655",
+        "bounds": [
+          1000,
+          118
+        ],
+        "layout": "VERTICAL Auto Layout; width fills the set, height HUG",
+        "content": "Field label/help and a compact destination summary. No editor controls or required marker; this sample resolves to URL and New tab."
+      }
+    ]
+  },
+  "internalPart": {
+    "manifestKey": "SegmentedSwitch",
+    "nodeId": "10:275",
+    "key": "eefecc8bdc8011a2a9d7a8a951b273125c4858b6",
+    "description": "Internal Open in target radiogroup used by LinkControl. Stores only _self (This tab) or _blank (New tab); email and phone omit it.",
+    "publicExport": false,
+    "props": false,
+    "states": [
+      "_self / This tab",
+      "_blank / New tab"
+    ],
+    "notAnAnchor": "LinkControl edits target metadata and displays a preview; it does not render an anchor and LinkValue has no rel field."
+  },
+  "documentation": {
+    "board": {
+      "id": "67:865",
+      "pageId": "6:272",
+      "bounds": [
+        1048,
+        619
+      ],
+      "height": "HUG",
+      "maxHeightBeforeNextBoard": 658,
+      "nextBoard": {
+        "id": "67:919",
+        "name": "FileDropZone",
+        "y": 3014
+      },
+      "remainingVerticalGap": 47
+    },
+    "sync": {
+      "nodeId": "67:868",
+      "source": "apps/cms/src/components/atoms/link-control.tsx",
+      "status": "Code ahead",
+      "sourcePathLayer": {
+        "id": "I67:868;56:20",
+        "name": "Source path"
+      }
+    },
+    "codeExample": {
+      "nodeId": "67:873",
+      "jsx": "<LinkControl field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />",
+      "fidelity": "Editable code-sync sample copied from the actual FieldControl caller."
+    },
+    "composition": {
+      "labelNode": "67:877",
+      "editableInstance": "67:878",
+      "targetGroupLabel": "67:895",
+      "targetGroupInstance": "67:896",
+      "fidelity": "The composed sample uses Link / URL / https://example.com / _self. Open in is separately labeled as internal anatomy."
+    },
+    "destinationExamples": {
+      "panel": "132:3667",
+      "rows": "133:3388",
+      "layout": "Two bounded 480px columns with a 24px gap inside a 984px comparison row. All frame heights HUG; rows use FILL width within their bounded column.",
+      "fixtures": {
+        "page": "Home",
+        "section": "FAQ · General",
+        "collection": "Articles",
+        "item": "Ship a client site in an afternoon",
+        "email": "hello@example.com",
+        "phone": "+27 21 555 0123",
+        "fileWithoutBucket": "https://example.com/document.pdf"
+      },
+      "fileNote": "Bucket present: FileControl upload. No bucket: File URL input.",
+      "exception": "A FileDropZone upload instance is not drawn in this compact branch panel; the conditional bucket/upload contract and the no-bucket File URL control are stated explicitly."
+    },
+    "truthfulScopeNotes": [
+      "The external FieldControl error prop is not forwarded to LinkControl. The atom only shows its own validateLinkValue message under its touched/missing-destination gate.",
+      "The type Select specimen shows the current URL value with the shared Link2 icon. Per-option Lucide icons and the open menu are not represented by the shared Select master.",
+      "Static examples do not imply a LinkControl-wide disabled prop. Uploading disables the type selector and target radios; FileControl receives the upload state."
+    ]
+  },
+  "tokenAndStyleUsage": {
+    "masterFillsAndGeometry": {
+      "surface": {
+        "token": "Theme/color/surface",
+        "variableId": "VariableID:6:208"
+      },
+      "borderAndDivider": {
+        "token": "Theme/color/line-strong",
+        "variableId": "VariableID:6:211"
+      },
+      "fieldLabel": {
+        "textStyle": "CMS/Label",
+        "size": "11.5px / 16px",
+        "token": "Theme/color/muted",
+        "variableId": "VariableID:6:217"
+      },
+      "helpText": {
+        "textStyle": "shared help style sourced from 98:3204",
+        "token": "Theme/color/subtle",
+        "variableId": "VariableID:6:218"
+      },
+      "requiredMarker": {
+        "token": "Theme/color/danger",
+        "variableId": "VariableID:6:227"
+      },
+      "cardRadius": {
+        "token": "Layout/radius/default",
+        "variableId": "VariableID:6:253",
+        "valuePx": 4
+      },
+      "cardBorderWidth": {
+        "token": "Layout/border/default",
+        "variableId": "VariableID:6:255",
+        "valuePx": 1
+      },
+      "cardPaddingAndGap": {
+        "token": "Spacing/md",
+        "variableId": "VariableID:6:262",
+        "valuePx": 12
+      },
+      "microPreview": {
+        "font": "JetBrains Mono Regular",
+        "size": "10px / 14px"
+      }
+    },
+    "sharedInstances": [
+      {
+        "nodeId": "62:644",
+        "master": "Select",
+        "urlLabelProperty": "Label#61:20 = URL",
+        "selectedIcon": "Icon/Link2 17:51",
+        "iconDisplayProperty": "Show selected option icon = true"
+      },
+      {
+        "nodeId": "62:649",
+        "master": "Input",
+        "sample": "https://example.com"
+      },
+      {
+        "nodeId": "10:395",
+        "master": "internal SegmentedSwitch 10:275"
+      }
+    ],
+    "notes": [
+      "Reused shared Input, Select, Link2 icon and target-radio masters; no shared master was detached or modified.",
+      "Text fill bindings retain their matching dark-theme fallback color (#A8A8A7 muted, #9A9A98 subtle) for legible live renders."
+    ]
+  },
+  "layout": {
+    "masterBoard": {
+      "id": "67:875",
+      "bounds": [
+        1048,
+        627
+      ],
+      "mode": "VERTICAL Auto Layout",
+      "height": "HUG"
+    },
+    "variantMembers": "Edit (10:384) is 1000×287 HUG; Read only (132:1655) is 1000×118 HUG.",
+    "variantSetBounds": "1000×429 canvas bounds with layoutMode NONE to position the two HUG variants; this is the component-set canvas, not a content frame.",
+    "masterCard": {
+      "id": "127:2886",
+      "bounds": [
+        1000,
+        241
+      ],
+      "height": "HUG",
+      "paddingPx": 12,
+      "gapPx": 12
+    },
+    "documentationComparison": {
+      "id": "133:3478",
+      "bounds": [
+        984,
+        311
+      ],
+      "mode": "HORIZONTAL Auto Layout",
+      "height": "HUG",
+      "gapPx": 24
+    },
+    "collectionItemPair": {
+      "id": "133:3420",
+      "bounds": [
+        392,
+        48
+      ],
+      "mode": "HORIZONTAL Auto Layout",
+      "height": "HUG",
+      "fields": [
+        "133:3421",
+        "133:3434"
+      ],
+      "fieldHeight": "HUG"
+    },
+    "gridUsed": false,
+    "fixedIntrinsicGeometry": [
+      "28px shared controls",
+      "34px internal radio group",
+      "1px divider",
+      "12–13px icon instances"
+    ],
+    "fillingRule": "FILL is limited to bounded card, column and control widths; field, row, variant, and documentation content heights HUG."
+  },
+  "sourceParity": {
+    "status": "Code ahead",
+    "exceptions": [
+      "The source has interactive, conditional URL/catalog/email/phone/file controls, validation timing, upload behavior, and read-only display. Figma documents the branch structure and representative edit/read-only states, not every transient validation/upload state.",
+      "The source chooses Lucide icons per destination option; the shared Select master exposes only its selected icon instance property. The URL sample shows Link2, with no claim that the other menu options have matching icon swaps.",
+      "FieldControl's external error is not in LinkControlProps and is not forwarded at its call site."
+    ]
+  },
+  "statePatch": {
+    "components": {
+      "LinkControl": "10:384",
+      "SegmentedSwitch": "10:275"
+    },
+    "componentSets": {
+      "LinkControl": "132:1686"
+    },
+    "documentation": {
+      "LinkControl": "67:865"
+    },
+    "masters": {
+      "LinkControl": "67:875"
+    },
+    "componentVariantInfo": {
+      "LinkControl": {
+        "setId": "132:1686",
+        "axis": "Mode",
+        "values": [
+          "Edit",
+          "Read only"
+        ],
+        "variants": {
+          "Edit": "10:384",
+          "Read only": "132:1655"
+        }
+      }
+    },
+    "note": "Merge these scoped LinkControl mappings into the global ledger. SegmentedSwitch remains an internal target-radio master, not a standalone product export."
+  },
+  "checks": {
+    "passed": [
+      "Live ancestor checks confirm the master board is on Masters (60:2) and the documentation board is on Components — Fields (6:272).",
+      "The named LinkControl set has exactly Edit and Read only variants and exposes only the three Figma metadata authoring properties plus Mode.",
+      "The code-sync sample uses the actual named LinkControl export and exact FieldControl call; SegmentedSwitch is labeled internal.",
+      "Configured destination examples cover page, section, collection/item, email, phone, and file URL; bucket upload is described conditionally.",
+      "The live documentation tree has no GRID nodes. Master variants, documentation board, comparison row, destination panel, rows, and collection/item wrappers use HUG height.",
+      "Documentation board is 619px high in a 658px slot and retains 47px before the next board; screenshot shows no visible clipping or overlap.",
+      "Final 1048×619 documentation and 1048×627 master renders were reviewed at original resolution."
+    ],
+    "productSourceChanged": false,
+    "testsRun": false,
+    "globalLedgerChanged": false
+  },
+  "evidence": {
+    "documentationScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/link_control/doc-render-final.png",
+      "capturedNode": "67:865",
+      "size": [
+        1048,
+        619
+      ],
+      "sha256": "537e408d4bca1a35cbb44ac4bd381d7ee7c5d82bc8cfa1a4a6e023b241423f61",
+      "capturedWith": "mcp__codex_apps__figma_get_screenshot"
+    },
+    "masterScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/link_control/master-render-final.png",
+      "capturedNode": "67:875",
+      "size": [
+        1048,
+        627
+      ],
+      "sha256": "1236fe2eb60880723ce85708f4a748d7d843803a254abb97397524177b21055f",
+      "capturedWith": "mcp__codex_apps__figma_get_screenshot"
+    },
+    "visualReview": "Both final dark-theme renders are readable and unclipped. The documentation shows the exact caller JSX, editable URL / _self instance, six destination branch controls plus the bucket/File URL note, and the internal two-choice target group. The master board shows the editable field and separate read-only variant with its New tab marker."
+  }
+}

@@ -1,0 +1,4773 @@
+{
+  "objective": "Three Luna xhigh agents for every component/public part/internal composition and each concrete glyph; code -> design -> independent verification. Preserve shared scope; no new product exports invented.",
+  "firstWave": [
+    "foundations",
+    "icons",
+    "code_sync",
+    "button",
+    "icon_button",
+    "checkbox",
+    "toggle",
+    "input",
+    "textarea",
+    "select",
+    "search_input",
+    "number_input",
+    "tag_input",
+    "code_editor",
+    "status",
+    "form_field"
+  ],
+  "buttonAlreadyDispatched": true,
+  "tasks": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "sourcePaths": [
+        "apps/cms/src/theme.css"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/foundations",
+      "figmaNodes": {},
+      "docPageName": "Foundations",
+      "docPageId": "6:270",
+      "docBoardId": null,
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "icons",
+      "title": "Icon catalog",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "apps/cms/src/components/atoms/styles.ts"
+      ],
+      "figmaKeys": [
+        "Icon/Plus",
+        "Icon/X",
+        "Icon/ChevronDown",
+        "Icon/ChevronsUpDown",
+        "Icon/ArrowLeft",
+        "Icon/GripVertical",
+        "Icon/Search",
+        "Icon/Link2",
+        "Icon/Database",
+        "Icon/FileText",
+        "Icon/Settings2",
+        "Icon/Image",
+        "Icon/Upload",
+        "Icon/RefreshCw",
+        "Icon/Trash2",
+        "Icon/Check",
+        "Icon/CircleCheck",
+        "Icon/Clock",
+        "Icon/Pencil",
+        "Icon/EyeOff",
+        "Icon/Ellipsis",
+        "Icon/Globe",
+        "Icon/Bold",
+        "Icon/Italic",
+        "Icon/List",
+        "Icon/Code",
+        "Icon/Quote",
+        "Icon/Undo",
+        "Icon/Redo",
+        "Icon/Type",
+        "Icon/ExternalLink",
+        "Icon/Lock",
+        "Icon/Copy",
+        "Icon/LogOut",
+        "Icon/Menu",
+        "Icon/CheckSquare",
+        "Icon/Circle",
+        "Icon/AlertCircle",
+        "Icon/Loader2"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icons",
+      "figmaNodes": {
+        "Icon/Plus": "17:6",
+        "Icon/X": "17:12",
+        "Icon/ChevronDown": "17:18",
+        "Icon/ChevronsUpDown": "17:23",
+        "Icon/ArrowLeft": "17:29",
+        "Icon/GripVertical": "17:35",
+        "Icon/Search": "17:45",
+        "Icon/Link2": "17:51",
+        "Icon/Database": "17:58",
+        "Icon/FileText": "17:65",
+        "Icon/Settings2": "17:74",
+        "Icon/Image": "17:82",
+        "Icon/Upload": "17:89",
+        "Icon/RefreshCw": "17:96",
+        "Icon/Trash2": "17:104",
+        "Icon/Check": "17:113",
+        "Icon/CircleCheck": "17:118",
+        "Icon/Clock": "17:124",
+        "Icon/Pencil": "17:130",
+        "Icon/EyeOff": "17:136",
+        "Icon/Ellipsis": "17:144",
+        "Icon/Globe": "17:151",
+        "Icon/Bold": "17:158",
+        "Icon/Italic": "17:163",
+        "Icon/List": "17:170",
+        "Icon/Code": "17:180",
+        "Icon/Quote": "17:186",
+        "Icon/Undo": "17:192",
+        "Icon/Redo": "17:198",
+        "Icon/Type": "17:204",
+        "Icon/ExternalLink": "17:211",
+        "Icon/Lock": "17:218",
+        "Icon/Copy": "17:224",
+        "Icon/LogOut": "17:230",
+        "Icon/Menu": "17:237",
+        "Icon/CheckSquare": "17:244",
+        "Icon/Circle": "17:250",
+        "Icon/AlertCircle": "17:255",
+        "Icon/Loader2": "17:262"
+      },
+      "docPageName": "Icons",
+      "docPageId": "46:79",
+      "docBoardId": "47:2",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "code_sync",
+      "title": "Doc / Code sync",
+      "sourcePaths": [
+        "docs/design-system/rebuild-contract.md"
+      ],
+      "figmaKeys": [
+        "Doc/CodeSync/Synced",
+        "Doc/CodeSync/Design ahead",
+        "Doc/CodeSync/Code ahead",
+        "Doc/CodeSync/Not in code"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_sync",
+      "figmaNodes": {
+        "Doc/CodeSync/Synced": "56:9",
+        "Doc/CodeSync/Design ahead": "56:13",
+        "Doc/CodeSync/Code ahead": "56:17",
+        "Doc/CodeSync/Not in code": "38:51"
+      },
+      "docPageName": "Documentation",
+      "docPageId": "46:80",
+      "docBoardId": "48:2",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "button",
+      "title": "Button",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/button.tsx",
+        "apps/cms/src/components/atoms/styles.ts"
+      ],
+      "figmaKeys": [
+        "Button/Normal",
+        "Button/Primary",
+        "Button/Danger",
+        "Button/Ghost"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/button",
+      "figmaNodes": {
+        "Button/Normal": "41:365",
+        "Button/Primary": "41:404",
+        "Button/Danger": "41:443",
+        "Button/Ghost": "41:482"
+      },
+      "docPageName": "Components — Core",
+      "docPageId": "6:271",
+      "docBoardId": "41:355",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "icon_button",
+      "title": "IconButton / BareIconButton",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/icon-button.tsx",
+        "apps/cms/src/components/atoms/bare-icon-button.tsx",
+        "apps/cms/src/components/atoms/styles.ts"
+      ],
+      "figmaKeys": [
+        "IconButton/Bare",
+        "IconButton/Raised"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icon_button",
+      "figmaNodes": {
+        "IconButton/Bare": "61:82",
+        "IconButton/Raised": "61:87"
+      },
+      "docPageName": "Components — Core",
+      "docPageId": "6:271",
+      "docBoardId": "61:72",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "checkbox",
+      "title": "Checkbox",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/checkbox.tsx"
+      ],
+      "figmaKeys": [
+        "Checkbox/Off",
+        "Checkbox/On"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/checkbox",
+      "figmaNodes": {
+        "Checkbox/Off": "60:67",
+        "Checkbox/On": "60:69"
+      },
+      "docPageName": "Components — Core",
+      "docPageId": "6:271",
+      "docBoardId": "60:57",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "toggle",
+      "title": "Toggle / Switch",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/toggle.tsx"
+      ],
+      "figmaKeys": [
+        "Switch/Off",
+        "Switch/On"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toggle",
+      "figmaNodes": {
+        "Switch/Off": "61:196",
+        "Switch/On": "61:200"
+      },
+      "docPageName": "Components — Core",
+      "docPageId": "6:271",
+      "docBoardId": "61:186",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "input",
+      "title": "Input",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/input.tsx",
+        "apps/cms/src/components/atoms/styles.ts"
+      ],
+      "figmaKeys": [
+        "Input/Default",
+        "Input/Focus",
+        "Input/Error",
+        "Input/Disabled",
+        "Input/ReadOnly"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/input",
+      "figmaNodes": {
+        "Input/Default": "61:274",
+        "Input/Focus": "61:276",
+        "Input/Error": "61:278",
+        "Input/Disabled": "61:280",
+        "Input/ReadOnly": "61:282"
+      },
+      "docPageName": "Components — Core",
+      "docPageId": "6:271",
+      "docBoardId": "61:264",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "textarea",
+      "title": "Textarea",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/textarea.tsx"
+      ],
+      "figmaKeys": [
+        "Textarea"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/textarea",
+      "figmaNodes": {
+        "Textarea": "10:265"
+      },
+      "docPageName": "Components — Fields",
+      "docPageId": "6:272",
+      "docBoardId": "67:572",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "select",
+      "title": "Select",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/select.tsx"
+      ],
+      "figmaKeys": [
+        "Select/Default",
+        "Select/Focus",
+        "Select/Error",
+        "Select/Disabled",
+        "Select/ReadOnly"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/select",
+      "figmaNodes": {
+        "Select/Default": "61:326",
+        "Select/Focus": "61:331",
+        "Select/Error": "61:336",
+        "Select/Disabled": "61:341",
+        "Select/ReadOnly": "61:346"
+      },
+      "docPageName": "Components — Core",
+      "docPageId": "6:271",
+      "docBoardId": "61:316",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "search_input",
+      "title": "SearchInput",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/search-input.tsx"
+      ],
+      "figmaKeys": [
+        "Search/Default",
+        "Search/Focus",
+        "Search/Error",
+        "Search/Disabled",
+        "Search/ReadOnly"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/search_input",
+      "figmaNodes": {
+        "Search/Default": "7:251",
+        "Search/Focus": "54:165",
+        "Search/Error": "54:170",
+        "Search/Disabled": "54:175",
+        "Search/ReadOnly": "7:271"
+      },
+      "docPageName": "Components — Core",
+      "docPageId": "6:271",
+      "docBoardId": "45:140",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "number_input",
+      "title": "NumberInput",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/number-input.tsx"
+      ],
+      "figmaKeys": [
+        "NumberInput"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/number_input",
+      "figmaNodes": {
+        "NumberInput": "10:269"
+      },
+      "docPageName": "Components — Fields",
+      "docPageId": "6:272",
+      "docBoardId": "67:588",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "tag_input",
+      "title": "TagInput",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/tag-input.tsx"
+      ],
+      "figmaKeys": [
+        "TagInput",
+        "Tag"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tag_input",
+      "figmaNodes": {
+        "TagInput": "21:205",
+        "Tag": "7:306"
+      },
+      "docPageName": "Components — Fields",
+      "docPageId": "6:272",
+      "docBoardId": "67:1387",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "code_editor",
+      "title": "CodeEditor",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/code-editor.tsx"
+      ],
+      "figmaKeys": [
+        "CodeEditor"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_editor",
+      "figmaNodes": {
+        "CodeEditor": "21:217"
+      },
+      "docPageName": "Components — Fields",
+      "docPageId": "6:272",
+      "docBoardId": "67:1412",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "status",
+      "title": "StatusBadge / StatusGlyph",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/status.tsx",
+        "apps/cms/src/components/atoms/status-meta.ts"
+      ],
+      "figmaKeys": [
+        "Status/Published",
+        "Status/Draft",
+        "Status/Queued",
+        "Status/Unpublished",
+        "Status/Draft/Live",
+        "Status/Queued/Live"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/status",
+      "figmaNodes": {
+        "Status/Published": "7:280",
+        "Status/Draft": "7:285",
+        "Status/Queued": "7:290",
+        "Status/Unpublished": "7:295",
+        "Status/Draft/Live": "25:30",
+        "Status/Queued/Live": "25:36"
+      },
+      "docPageName": "Components — Core",
+      "docPageId": "6:271",
+      "docBoardId": "45:158",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "form_field",
+      "title": "FormField",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/form-field.tsx"
+      ],
+      "figmaKeys": [
+        "Field/Default",
+        "Field/Required",
+        "Field/Error",
+        "Field/ReadOnly"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/form_field",
+      "figmaNodes": {
+        "Field/Default": "10:247",
+        "Field/Required": "10:251",
+        "Field/Error": "10:255",
+        "Field/ReadOnly": "10:260"
+      },
+      "docPageName": "Components — Fields",
+      "docPageId": "6:272",
+      "docBoardId": "67:539",
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_control",
+      "title": "AssetControl",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-field.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [
+        "file_drop_zone",
+        "asset_tile_root"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "referenceNodes": {
+        "FileDropZone": "10:409"
+      },
+      "ownershipNote": "AssetControl is the asset-field.tsx export. FileDropZone10:409 is a reusable dependency owned by file_drop_zone, never the AssetControl master. Derive AssetControl anatomy from its code contract; no preexisting AssetControl mapping is asserted. Own only its scoped docs/composition and any source-justified new native assets."
+    },
+    {
+      "id": "asset_tile",
+      "title": "AssetTile",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [
+        "AssetTile/Root",
+        "AssetTile/Preview",
+        "AssetTile/Details",
+        "AssetTile/Title",
+        "AssetTile/Meta",
+        "AssetTile/Caption",
+        "AssetTile/Actions"
+      ],
+      "kind": "composition",
+      "dependsOn": [
+        "asset_tile_root",
+        "asset_tile_preview",
+        "asset_tile_icon",
+        "asset_tile_details",
+        "asset_tile_title",
+        "asset_tile_meta",
+        "asset_tile_caption",
+        "asset_tile_actions",
+        "asset_tile_replace",
+        "asset_tile_delete",
+        "asset_tile_open_link",
+        "asset_tile_rejected_note"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile",
+      "figmaNodes": {
+        "AssetTile/Root": "62:3313",
+        "AssetTile/Preview": "62:3340",
+        "AssetTile/Details": "62:3317",
+        "AssetTile/Title": "62:3336",
+        "AssetTile/Meta": "62:3338",
+        "AssetTile/Caption": "62:3321",
+        "AssetTile/Actions": "62:3325"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "FAMILY COMPOSITION ONLY: AssetTile namespace triad owns composed examples/section and family intro. Each public AssetTile part triad owns only its unique part/master and own docs; reuse parts as instances and never rewrite child masters."
+    },
+    {
+      "id": "confirm_dialog",
+      "title": "ConfirmDialog",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/confirm-dialog.tsx"
+      ],
+      "figmaKeys": [
+        "ConfirmDialog"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/confirm_dialog",
+      "figmaNodes": {
+        "ConfirmDialog": "13:82"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "file_drop_zone",
+      "title": "FileDropZone",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/file-drop-zone.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "SINGLE MASTER OWNER: this leaf triad owns reusable FileDropZone master10:409 and its scoped docs/composition. Consumer families reuse it; do not duplicate its master."
+    },
+    {
+      "id": "image_card",
+      "title": "ImageCard",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/image-card.tsx"
+      ],
+      "figmaKeys": [
+        "ImageCard",
+        "ImageCard/Narrow",
+        "ImageCard/NoAlt"
+      ],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card",
+      "figmaNodes": {
+        "ImageCard": "10:418",
+        "ImageCard/Narrow": "21:249",
+        "ImageCard/NoAlt": "36:413"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "SINGLE MASTER OWNER: this ImageCard triad owns component10:418 and its ImageCard/Narrow/NoAlt variants plus its scoped docs. ImageControl only reuses linked ImageCard instances and owns its own composition/docs; it must not edit this master."
+    },
+    {
+      "id": "image_control",
+      "title": "ImageControl",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/image-controls.tsx"
+      ],
+      "figmaKeys": [
+        "ImageCard",
+        "FileDropZone"
+      ],
+      "kind": "composition",
+      "dependsOn": [
+        "image_card",
+        "file_drop_zone"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_control",
+      "figmaNodes": {
+        "ImageCard": "10:418",
+        "FileDropZone": "10:409"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "COMPOSITION ONLY: depends on image_card (owner of component10:418) and file_drop_zone (owner of component10:409). Reuse/link those public parts as instances; own only ImageControl docs/composed example and source-justified composition. Do not edit either child master."
+    },
+    {
+      "id": "image_gallery_control",
+      "title": "ImageGalleryControl",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/image-controls.tsx"
+      ],
+      "figmaKeys": [
+        "ImageGalleryControl"
+      ],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control",
+      "figmaNodes": {
+        "ImageGalleryControl": "21:222"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "link_control",
+      "title": "LinkControl",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/link-control.tsx"
+      ],
+      "figmaKeys": [
+        "LinkControl",
+        "SegmentedSwitch"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/link_control",
+      "figmaNodes": {
+        "LinkControl": "10:384",
+        "SegmentedSwitch": "10:275"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "logo",
+      "title": "Logo",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/logo.tsx"
+      ],
+      "figmaKeys": [
+        "Icon/Brand",
+        "Brand/Wordmark"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/logo",
+      "figmaNodes": {
+        "Icon/Brand": "17:267",
+        "Brand/Wordmark": "29:435"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "video_control",
+      "title": "VideoControl",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/media-controls.tsx"
+      ],
+      "figmaKeys": [
+        "VideoCard"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/video_control",
+      "figmaNodes": {
+        "VideoCard": "10:435"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "file_control",
+      "title": "FileControl",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/media-controls.tsx"
+      ],
+      "figmaKeys": [
+        "FileCard"
+      ],
+      "kind": "component",
+      "dependsOn": [
+        "file_drop_zone",
+        "asset_tile_root",
+        "asset_tile_preview",
+        "asset_tile_icon",
+        "asset_tile_details",
+        "asset_tile_title",
+        "asset_tile_meta",
+        "asset_tile_caption",
+        "asset_tile_actions",
+        "asset_tile_replace",
+        "asset_tile_delete",
+        "asset_tile_open_link",
+        "asset_tile_rejected_note"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control",
+      "figmaNodes": {
+        "FileCard": "10:448"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "SAME TRIAD MAY OWN legacy10:448 ONLY as a private Figma representation of FileControl’s source-actual populated branch, if needed for its real composed example. Do not invent a public React FileCard export/API. Preserve the node ID and existing links; reuse linked AssetTile/FileDropZone child parts. If10:448 is unnecessary, leave it read-only and flag it for final-catalog quarantine from the public library."
+    },
+    {
+      "id": "modal",
+      "title": "Modal",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/modal.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/modal",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "panel_header",
+      "title": "PanelHeader",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/panel-header.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/panel_header",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "scroll_area",
+      "title": "ScrollArea",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/scroll-area.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/scroll_area",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "sortable_list",
+      "title": "SortableList",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/sortable-list.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/sortable_list",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "split_button",
+      "title": "SplitButton",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/split-button.tsx"
+      ],
+      "figmaKeys": [
+        "SplitButton"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/split_button",
+      "figmaNodes": {
+        "SplitButton": "22:36"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "menu_button",
+      "title": "MenuButton",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/split-button.tsx"
+      ],
+      "figmaKeys": [
+        "MenuButton"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button",
+      "figmaNodes": {
+        "MenuButton": "22:42"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "toast_provider",
+      "title": "ToastProvider",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/toast.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_provider",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "tooltip_provider",
+      "title": "TooltipProvider",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/tooltip.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip_provider",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/tooltip.tsx"
+      ],
+      "figmaKeys": [
+        "Tooltip"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip",
+      "figmaNodes": {
+        "Tooltip": "22:46"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "detail_row",
+      "title": "DetailRow",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/detail-row.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/detail_row",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "editor_section",
+      "title": "EditorSection",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/editor-section.tsx"
+      ],
+      "figmaKeys": [
+        "EditorSection"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_section",
+      "figmaNodes": {
+        "EditorSection": "12:146"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "field_control",
+      "title": "FieldControl",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/field-control.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "markdown_control",
+      "title": "MarkdownControl",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/markdown-control.tsx"
+      ],
+      "figmaKeys": [
+        "MarkdownControl"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_control",
+      "figmaNodes": {
+        "MarkdownControl": "10:579"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "markdown_preview",
+      "title": "MarkdownPreview",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/markdown-preview.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_preview",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "multi_reference_control",
+      "title": "MultiReferenceControl",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/multi-reference-control.tsx"
+      ],
+      "figmaKeys": [
+        "MultiReferenceControl",
+        "ReferenceRow",
+        "MultiReferenceControl/Touch",
+        "ReferenceRow/Touch"
+      ],
+      "kind": "composition",
+      "dependsOn": [
+        "reference_row"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/multi_reference_control",
+      "figmaNodes": {
+        "MultiReferenceControl": "10:314",
+        "ReferenceRow": "10:293",
+        "MultiReferenceControl/Touch": "22:312",
+        "ReferenceRow/Touch": "22:287"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "COMPOSITION ONLY: depends on reference_row (owner of10:293 and22:287 Touch). Reuse linked rows as instances; own only MultiReferenceControl docs/composition. Do not rewrite the child master."
+    },
+    {
+      "id": "editor_layout_root",
+      "title": "EditorLayout.Root",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor-layout.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_root",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "editor_layout_header",
+      "title": "EditorLayout.Header",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor-layout.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_header",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "editor_layout_body",
+      "title": "EditorLayout.Body",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor-layout.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_body",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "editor_layout_footer",
+      "title": "EditorLayout.Footer",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor-layout.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_provider",
+      "title": "RecordEditor.Provider",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_provider",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_root",
+      "title": "RecordEditor.Root",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [
+        "RecordEditor/Root"
+      ],
+      "kind": "public part",
+      "dependsOn": [
+        "editor_layout_root"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root",
+      "figmaNodes": {
+        "RecordEditor/Root": "63:1659"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "PUBLIC WRAPPER OWNER: RecordEditor.Root documents/owns its own public wrapper behavior but consumes the linked EditorLayout.Root primitive; do not rewrite the EditorLayout.Root master."
+    },
+    {
+      "id": "record_editor_scope",
+      "title": "RecordEditor.Scope",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_scope",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_header",
+      "title": "RecordEditor.Header",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [
+        "EditorHeader"
+      ],
+      "kind": "public part",
+      "dependsOn": [
+        "editor_layout_header"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header",
+      "figmaNodes": {
+        "EditorHeader": "12:99"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "PUBLIC WRAPPER OWNER: RecordEditor.Header owns its own public API/docs/example and consumes linked EditorLayout.Header; preserve that child master and its IDs."
+    },
+    {
+      "id": "record_editor_footer",
+      "title": "RecordEditor.Footer",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [
+        "EditorFooter"
+      ],
+      "kind": "public part",
+      "dependsOn": [
+        "editor_layout_footer"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_footer",
+      "figmaNodes": {
+        "EditorFooter": "12:108"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "PUBLIC WRAPPER OWNER: RecordEditor.Footer owns its own public API/docs/example and consumes linked EditorLayout.Footer; preserve that child master and its IDs."
+    },
+    {
+      "id": "record_editor_heading",
+      "title": "RecordEditor.Heading",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_heading",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_actions",
+      "title": "RecordEditor.Actions",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_actions",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_more_actions",
+      "title": "RecordEditor.MoreActions",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [
+        "glyph_ellipsis_vertical"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_back",
+      "title": "RecordEditor.Back",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_back",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_title",
+      "title": "RecordEditor.Title",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_title",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_status_line",
+      "title": "RecordEditor.StatusLine",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_status_line",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_save_state",
+      "title": "RecordEditor.SaveState",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_save_state",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_live_state",
+      "title": "RecordEditor.LiveState",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_live_state",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_status",
+      "title": "RecordEditor.Status",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_status",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_publish_actions",
+      "title": "RecordEditor.PublishActions",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_publish_actions",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_save_button",
+      "title": "RecordEditor.SaveButton",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_save_button",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_alerts",
+      "title": "RecordEditor.Alerts",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_alerts",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_compact_issue_navigation",
+      "title": "RecordEditor.CompactIssueNavigation",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_compact_issue_navigation",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_fields",
+      "title": "RecordEditor.Fields",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_fields",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_details",
+      "title": "RecordEditor.Details",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [
+        "ItemDetails"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_details",
+      "figmaNodes": {
+        "ItemDetails": "12:153"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_relations",
+      "title": "RecordEditor.Relations",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_relations",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_preview",
+      "title": "RecordEditor.Preview",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_preview",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_content",
+      "title": "RecordEditor.Content",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [
+        "editor_layout_body",
+        "record_editor_fields",
+        "record_editor_relations",
+        "record_editor_details",
+        "record_editor_preview"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_content",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "PUBLIC COMPOSITION OWNER: RecordEditor.Content owns its own public API/docs and the source-accurate composition of linked EditorLayout.Body, Fields, Relations, Details, and optional Preview. Reuse each child master; no child rewrites."
+    },
+    {
+      "id": "record_editor_duplicate",
+      "title": "RecordEditor.Duplicate",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_duplicate",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_discard",
+      "title": "RecordEditor.Discard",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_discard",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_delete",
+      "title": "RecordEditor.Delete",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_delete",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_loading",
+      "title": "RecordEditor.Loading",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_loading",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_editor_default_layout",
+      "title": "RecordEditor.DefaultLayout",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [
+        "record_editor_root",
+        "record_editor_header",
+        "record_editor_heading",
+        "record_editor_back",
+        "record_editor_title",
+        "record_editor_status_line",
+        "record_editor_save_state",
+        "record_editor_live_state",
+        "record_editor_compact_issue_navigation",
+        "record_editor_actions",
+        "record_editor_status",
+        "record_editor_publish_actions",
+        "record_editor_save_button",
+        "record_editor_more_actions",
+        "record_editor_alerts",
+        "record_editor_content",
+        "record_editor_fields",
+        "record_editor_relations",
+        "record_editor_details",
+        "record_editor_preview",
+        "editor_layout_body",
+        "record_editor_footer",
+        "record_editor_duplicate",
+        "record_editor_discard",
+        "record_editor_delete",
+        "editor_layout_root",
+        "editor_layout_header",
+        "editor_layout_footer"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_default_layout",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "FAMILY COMPOSITION OWNER: this triad owns only the real RecordEditor.DefaultLayout assembly and its own documentation/composed example. It depends on every source child part in dependsOn; reuse linked instances and preserve their masters. Build an actual nested assembly matching DefaultLayout JSX, including Header/Status/Content/Body/Fields/Relations/Details/Preview/Actions/Footer as source dictates, never a generic text placeholder or fake public API. Final mutation waits until all child design handoffs are complete."
+    },
+    {
+      "id": "record_preview",
+      "title": "RecordPreview",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-preview.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_preview",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "reference_uses_note",
+      "title": "ReferenceUsesNote",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-relations.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/reference_uses_note",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_relations",
+      "title": "RecordRelations",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-relations.tsx"
+      ],
+      "figmaKeys": [
+        "Relations"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_relations",
+      "figmaNodes": {
+        "Relations": "10:586"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "reference_control",
+      "title": "ReferenceControl",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/reference-control.tsx"
+      ],
+      "figmaKeys": [
+        "ReferenceControl"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/reference_control",
+      "figmaNodes": {
+        "ReferenceControl": "10:283"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "settings_publish_actions",
+      "title": "SettingsPublishActions",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/settings-actions.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/settings_publish_actions",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "structured_control",
+      "title": "StructuredControl",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/structured-control.tsx"
+      ],
+      "figmaKeys": [
+        "ObjectCard",
+        "RepeatedObjects"
+      ],
+      "kind": "composition",
+      "dependsOn": [
+        "object_card",
+        "repeatable_objects"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/structured_control",
+      "figmaNodes": {
+        "ObjectCard": "10:466",
+        "RepeatedObjects": "10:489"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "COMPOSITION ONLY: depends on object_card (owner of10:466) and repeatable_objects (owner of10:489). Reuse both child parts as instances; own only StructuredControl docs/composition. Do not rewrite either child master."
+    },
+    {
+      "id": "import_dialog",
+      "title": "ImportDialog",
+      "sourcePaths": [
+        "apps/cms/src/components/import/import-dialog.tsx"
+      ],
+      "figmaKeys": [
+        "ImportDialog"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/import_dialog",
+      "figmaNodes": {
+        "ImportDialog": "13:94"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "body_content",
+      "title": "BodyContent",
+      "sourcePaths": [
+        "apps/cms/src/components/rich-text/body-content.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/body_content",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "rich_text_editor",
+      "title": "RichTextEditor",
+      "sourcePaths": [
+        "apps/cms/src/components/rich-text/rich-text-editor.tsx"
+      ],
+      "figmaKeys": [
+        "RichTextEditor"
+      ],
+      "kind": "component",
+      "dependsOn": [
+        "glyph_undo2",
+        "glyph_redo2"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/rich_text_editor",
+      "figmaNodes": {
+        "RichTextEditor": "10:542"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "rich_text_skeleton",
+      "title": "RichTextSkeleton",
+      "sourcePaths": [
+        "apps/cms/src/components/rich-text/rich-text-skeleton.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/rich_text_skeleton",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "seo_text_field",
+      "title": "SeoTextField",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/page-settings/fields.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/seo_text_field",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "schema_markup_field",
+      "title": "SchemaMarkupField",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/page-settings/fields.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/schema_markup_field",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "page_list",
+      "title": "PageList",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/page-settings/page-list.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/page_list",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "search_result_preview",
+      "title": "SearchResultPreview",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/page-settings/previews.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/search_result_preview",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "social_card_preview",
+      "title": "SocialCardPreview",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/page-settings/previews.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/social_card_preview",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "page_settings_view",
+      "title": "PageSettingsView",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/page-settings-view.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/page_settings_view",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "collection_settings_view",
+      "title": "CollectionSettingsView",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/redirect-settings-view.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/collection_settings_view",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "redirect_settings_view",
+      "title": "RedirectSettingsView",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/redirect-settings-view.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/redirect_settings_view",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "media_settings_view",
+      "title": "MediaSettingsView",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/redirect-settings-view.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/media_settings_view",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "site_settings_view",
+      "title": "SiteSettingsView",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/site-settings-view.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/site_settings_view",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "collection_sidebar",
+      "title": "CollectionSidebar",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/collection-sidebar.tsx"
+      ],
+      "figmaKeys": [
+        "CollectionSidebar",
+        "SidebarItem/Default",
+        "SidebarItem/Hover",
+        "SidebarItem/Active"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/collection_sidebar",
+      "figmaNodes": {
+        "CollectionSidebar": "12:15",
+        "SidebarItem/Default": "12:5",
+        "SidebarItem/Hover": "12:8",
+        "SidebarItem/Active": "12:11"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "publish_review",
+      "title": "PublishReview",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/publish-review.tsx"
+      ],
+      "figmaKeys": [
+        "PublishReview"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/publish_review",
+      "figmaNodes": {
+        "PublishReview": "13:50"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_filter_bar",
+      "title": "RecordFilterBar",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/record-filters.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_filter_bar",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_status_control",
+      "title": "RecordStatusControl",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/record-filters.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_status_control",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_sort_control",
+      "title": "RecordSortControl",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/record-filters.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_sort_control",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_result_count",
+      "title": "RecordResultCount",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/record-filters.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_result_count",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_filters",
+      "title": "RecordFilters",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/record-filters.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_filters",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_list_pane",
+      "title": "RecordListPane",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/record-list-pane.tsx"
+      ],
+      "figmaKeys": [
+        "RecordListHeader",
+        "RecordListRow"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_list_pane",
+      "figmaNodes": {
+        "RecordListHeader": "16:821",
+        "RecordListRow": "12:141"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "record_table",
+      "title": "RecordTable",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/record-table.tsx"
+      ],
+      "figmaKeys": [
+        "TableHeader",
+        "TableRow/Default",
+        "TableRow/Hover",
+        "TableRow/Selected"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_table",
+      "figmaNodes": {
+        "TableHeader": "12:117",
+        "TableRow/Default": "12:120",
+        "TableRow/Hover": "12:127",
+        "TableRow/Selected": "12:134"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_root",
+      "title": "RecordsToolbar.Root",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [
+        "RecordsToolbar"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_root",
+      "figmaNodes": {
+        "RecordsToolbar": "12:89"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_title",
+      "title": "RecordsToolbar.Title",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_title",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_selection_title",
+      "title": "RecordsToolbar.SelectionTitle",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_selection_title",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_actions",
+      "title": "RecordsToolbar.Actions",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_actions",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_search",
+      "title": "RecordsToolbar.Search",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_search",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_start_selection",
+      "title": "RecordsToolbar.StartSelection",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_start_selection",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_cancel_selection",
+      "title": "RecordsToolbar.CancelSelection",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_cancel_selection",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_search_chip",
+      "title": "RecordsToolbar.SearchChip",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_search_chip",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_export_view",
+      "title": "RecordsToolbar.ExportView",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_export_view",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_export_selected",
+      "title": "RecordsToolbar.ExportSelected",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_export_selected",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_delete_selected",
+      "title": "RecordsToolbar.DeleteSelected",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_delete_selected",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_update_items",
+      "title": "RecordsToolbar.UpdateItems",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_update_items",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_separator",
+      "title": "RecordsToolbar.Separator",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_separator",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_import",
+      "title": "RecordsToolbar.Import",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_import",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "records_toolbar_create",
+      "title": "RecordsToolbar.Create",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/records-toolbar.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_create",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "top_bar",
+      "title": "TopBar",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/top-bar.tsx"
+      ],
+      "figmaKeys": [
+        "TopBar",
+        "TopBar/Touch"
+      ],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/top_bar",
+      "figmaNodes": {
+        "TopBar": "12:73",
+        "TopBar/Touch": "23:129"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "workspace_tabs",
+      "title": "WorkspaceTabs",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/workspace-tabs.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "component",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/workspace_tabs",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "cms_workspace",
+      "title": "CmsWorkspace",
+      "sourcePaths": [
+        "apps/cms/src/screens/cms-workspace.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/cms_workspace",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "editor_pane",
+      "title": "EditorPane",
+      "sourcePaths": [
+        "apps/cms/src/screens/editor-pane.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_pane",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "field_controls_page",
+      "title": "FieldControlsPage",
+      "sourcePaths": [
+        "apps/cms/src/screens/field-controls-page.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_controls_page",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "login_screen",
+      "title": "LoginScreen",
+      "sourcePaths": [
+        "apps/cms/src/screens/login-screen.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/login_screen",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_root",
+      "title": "AssetTile.Root",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [
+        "AssetTile/Root"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_root",
+      "figmaNodes": {
+        "AssetTile/Root": "62:3313"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "SINGLE MASTER OWNER: this public-part triad owns AssetTile.Root master62:3313 and its own part docs. AssetTile family composition and consumer compositions reuse it as an instance; they do not rewrite it."
+    },
+    {
+      "id": "asset_tile_preview",
+      "title": "AssetTile.Preview",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [
+        "AssetTile/Preview"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_preview",
+      "figmaNodes": {
+        "AssetTile/Preview": "62:3340"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_icon",
+      "title": "AssetTile.Icon",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_icon",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_details",
+      "title": "AssetTile.Details",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [
+        "AssetTile/Details"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_details",
+      "figmaNodes": {
+        "AssetTile/Details": "62:3317"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_title",
+      "title": "AssetTile.Title",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [
+        "AssetTile/Title"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_title",
+      "figmaNodes": {
+        "AssetTile/Title": "62:3336"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_meta",
+      "title": "AssetTile.Meta",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [
+        "AssetTile/Meta"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_meta",
+      "figmaNodes": {
+        "AssetTile/Meta": "62:3338"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_caption",
+      "title": "AssetTile.Caption",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [
+        "AssetTile/Caption"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_caption",
+      "figmaNodes": {
+        "AssetTile/Caption": "62:3321"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_actions",
+      "title": "AssetTile.Actions",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [
+        "AssetTile/Actions"
+      ],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_actions",
+      "figmaNodes": {
+        "AssetTile/Actions": "62:3325"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_replace",
+      "title": "AssetTile.Replace",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_replace",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_delete",
+      "title": "AssetTile.Delete",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_delete",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_open_link",
+      "title": "AssetTile.OpenLink",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_open_link",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "asset_tile_rejected_note",
+      "title": "AssetTile.RejectedNote",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/asset-tile.tsx"
+      ],
+      "figmaKeys": [],
+      "kind": "public part",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_rejected_note",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "doc_code_example",
+      "title": "Doc / Code example",
+      "sourcePaths": [
+        "docs/design-system/rebuild-contract.md"
+      ],
+      "figmaKeys": [
+        "Doc/CodeExample"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/doc_code_example",
+      "figmaNodes": {
+        "Doc/CodeExample": "38:56"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "slug_field",
+      "title": "Slug field",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/field-control.tsx"
+      ],
+      "figmaKeys": [
+        "SlugField"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/slug_field",
+      "figmaNodes": {
+        "SlugField": "10:401"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "link_target_toggle",
+      "title": "Link target toggle",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/link-control.tsx"
+      ],
+      "figmaKeys": [
+        "SegmentedSwitch"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/link_target_toggle",
+      "figmaNodes": {
+        "SegmentedSwitch": "10:275"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "reference_row",
+      "title": "Reference row",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/multi-reference-control.tsx"
+      ],
+      "figmaKeys": [
+        "ReferenceRow",
+        "ReferenceRow/Touch"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/reference_row",
+      "figmaNodes": {
+        "ReferenceRow": "10:293",
+        "ReferenceRow/Touch": "22:287"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "SINGLE MASTER OWNER: this leaf triad owns ReferenceRow masters10:293 and22:287 (Touch) and its own part docs. MultiReferenceControl composition reuses them as instances; it must not rewrite them."
+    },
+    {
+      "id": "object_card",
+      "title": "Object card",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/structured-control.tsx"
+      ],
+      "figmaKeys": [
+        "ObjectCard"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card",
+      "figmaNodes": {
+        "ObjectCard": "10:466"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "SINGLE MASTER OWNER: this leaf triad owns ObjectCard master10:466 and its own part docs. StructuredControl composition reuses it as an instance; it must not rewrite this master."
+    },
+    {
+      "id": "repeatable_objects",
+      "title": "Repeatable objects",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/structured-control.tsx"
+      ],
+      "figmaKeys": [
+        "RepeatedObjects"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects",
+      "figmaNodes": {
+        "RepeatedObjects": "10:489"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "SINGLE MASTER OWNER: this leaf triad owns RepeatableObjects master10:489 and its own part docs. StructuredControl composition reuses it as an instance; it must not rewrite this master."
+    },
+    {
+      "id": "settings_navigation",
+      "title": "Settings navigation",
+      "sourcePaths": [
+        "apps/cms/src/components/settings/site-settings-view.tsx"
+      ],
+      "figmaKeys": [
+        "SiteSettingsSidebar",
+        "PageSettingsSidebar"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/settings_navigation",
+      "figmaNodes": {
+        "SiteSettingsSidebar": "23:1030",
+        "PageSettingsSidebar": "23:1041"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "settings_header",
+      "title": "Settings header",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/settings-actions.tsx"
+      ],
+      "figmaKeys": [
+        "SettingsHeader"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/settings_header",
+      "figmaNodes": {
+        "SettingsHeader": "35:85"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "menu_composition",
+      "title": "Menu composition",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/split-button.tsx"
+      ],
+      "figmaKeys": [
+        "ContextMenu",
+        "MenuItem/Default",
+        "MenuItem/Hover",
+        "MenuItem/Danger",
+        "MenuItem/Disabled"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_composition",
+      "figmaNodes": {
+        "ContextMenu": "13:28",
+        "MenuItem/Default": "13:5",
+        "MenuItem/Hover": "13:10",
+        "MenuItem/Danger": "13:15",
+        "MenuItem/Disabled": "13:23"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "empty_state",
+      "title": "Empty state",
+      "sourcePaths": [
+        "apps/cms/src/components/workspace/record-table.tsx"
+      ],
+      "figmaKeys": [
+        "EmptyState"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/empty_state",
+      "figmaNodes": {
+        "EmptyState": "13:130"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "loading_state",
+      "title": "Loading state",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [
+        "LoadingState"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/loading_state",
+      "figmaNodes": {
+        "LoadingState": "13:136"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "editor_alerts",
+      "title": "Editor alerts",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/record-editor.tsx"
+      ],
+      "figmaKeys": [
+        "Notice"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_alerts",
+      "figmaNodes": {
+        "Notice": "13:118"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "toast_composition",
+      "title": "Toast composition",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/toast.tsx"
+      ],
+      "figmaKeys": [
+        "Toast"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_composition",
+      "figmaNodes": {
+        "Toast": "13:124"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_plus",
+      "title": "Icon/Plus",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Plus"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_plus",
+      "figmaNodes": {
+        "Icon/Plus": "17:6"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_x",
+      "title": "Icon/X",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/X"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_x",
+      "figmaNodes": {
+        "Icon/X": "17:12"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_chevron_down",
+      "title": "Icon/ChevronDown",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/ChevronDown"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevron_down",
+      "figmaNodes": {
+        "Icon/ChevronDown": "17:18"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_chevrons_up_down",
+      "title": "Icon/ChevronsUpDown",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/ChevronsUpDown"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevrons_up_down",
+      "figmaNodes": {
+        "Icon/ChevronsUpDown": "17:23"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_arrow_left",
+      "title": "Icon/ArrowLeft",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/ArrowLeft"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_arrow_left",
+      "figmaNodes": {
+        "Icon/ArrowLeft": "17:29"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_grip_vertical",
+      "title": "Icon/GripVertical",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/GripVertical"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_grip_vertical",
+      "figmaNodes": {
+        "Icon/GripVertical": "17:35"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_search",
+      "title": "Icon/Search",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Search"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_search",
+      "figmaNodes": {
+        "Icon/Search": "17:45"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_link2",
+      "title": "Icon/Link2",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Link2"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_link2",
+      "figmaNodes": {
+        "Icon/Link2": "17:51"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_database",
+      "title": "Icon/Database",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Database"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_database",
+      "figmaNodes": {
+        "Icon/Database": "17:58"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_file_text",
+      "title": "Icon/FileText",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/FileText"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_file_text",
+      "figmaNodes": {
+        "Icon/FileText": "17:65"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_settings2",
+      "title": "Icon/Settings2",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Settings2"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_settings2",
+      "figmaNodes": {
+        "Icon/Settings2": "17:74"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_image",
+      "title": "Icon/Image",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Image"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image",
+      "figmaNodes": {
+        "Icon/Image": "17:82"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_upload",
+      "title": "Icon/Upload",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Upload"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_upload",
+      "figmaNodes": {
+        "Icon/Upload": "17:89"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_refresh_cw",
+      "title": "Icon/RefreshCw",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/RefreshCw"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_refresh_cw",
+      "figmaNodes": {
+        "Icon/RefreshCw": "17:96"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_trash2",
+      "title": "Icon/Trash2",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Trash2"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_trash2",
+      "figmaNodes": {
+        "Icon/Trash2": "17:104"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_check",
+      "title": "Icon/Check",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Check"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_check",
+      "figmaNodes": {
+        "Icon/Check": "17:113"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_circle_check",
+      "title": "Icon/CircleCheck",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/CircleCheck"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_circle_check",
+      "figmaNodes": {
+        "Icon/CircleCheck": "17:118"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_clock",
+      "title": "Icon/Clock",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Clock"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_clock",
+      "figmaNodes": {
+        "Icon/Clock": "17:124"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_pencil",
+      "title": "Icon/Pencil",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Pencil"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_pencil",
+      "figmaNodes": {
+        "Icon/Pencil": "17:130"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_eye_off",
+      "title": "Icon/EyeOff",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/EyeOff"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_eye_off",
+      "figmaNodes": {
+        "Icon/EyeOff": "17:136"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_ellipsis",
+      "title": "Icon/Ellipsis",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Ellipsis"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_ellipsis",
+      "figmaNodes": {
+        "Icon/Ellipsis": "17:144"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_globe",
+      "title": "Icon/Globe",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Globe"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_globe",
+      "figmaNodes": {
+        "Icon/Globe": "17:151"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_bold",
+      "title": "Icon/Bold",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Bold"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_bold",
+      "figmaNodes": {
+        "Icon/Bold": "17:158"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_italic",
+      "title": "Icon/Italic",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Italic"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_italic",
+      "figmaNodes": {
+        "Icon/Italic": "17:163"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_list",
+      "title": "Icon/List",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/List"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_list",
+      "figmaNodes": {
+        "Icon/List": "17:170"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_code",
+      "title": "Icon/Code",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Code"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_code",
+      "figmaNodes": {
+        "Icon/Code": "17:180"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_quote",
+      "title": "Icon/Quote",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Quote"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_quote",
+      "figmaNodes": {
+        "Icon/Quote": "17:186"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_undo",
+      "title": "Icon/Undo",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Undo"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo",
+      "figmaNodes": {
+        "Icon/Undo": "17:192"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_redo",
+      "title": "Icon/Redo",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Redo"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo",
+      "figmaNodes": {
+        "Icon/Redo": "17:198"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_type",
+      "title": "Icon/Type",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Type"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_type",
+      "figmaNodes": {
+        "Icon/Type": "17:204"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_external_link",
+      "title": "Icon/ExternalLink",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/ExternalLink"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_external_link",
+      "figmaNodes": {
+        "Icon/ExternalLink": "17:211"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_lock",
+      "title": "Icon/Lock",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Lock"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_lock",
+      "figmaNodes": {
+        "Icon/Lock": "17:218"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_copy",
+      "title": "Icon/Copy",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Copy"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_copy",
+      "figmaNodes": {
+        "Icon/Copy": "17:224"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_log_out",
+      "title": "Icon/LogOut",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/LogOut"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_log_out",
+      "figmaNodes": {
+        "Icon/LogOut": "17:230"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_menu",
+      "title": "Icon/Menu",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Menu"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_menu",
+      "figmaNodes": {
+        "Icon/Menu": "17:237"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_check_square",
+      "title": "Icon/CheckSquare",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/CheckSquare"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_check_square",
+      "figmaNodes": {
+        "Icon/CheckSquare": "17:244"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_circle",
+      "title": "Icon/Circle",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Circle"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_circle",
+      "figmaNodes": {
+        "Icon/Circle": "17:250"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_alert_circle",
+      "title": "Icon/AlertCircle",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/AlertCircle"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_alert_circle",
+      "figmaNodes": {
+        "Icon/AlertCircle": "17:255"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_loader2",
+      "title": "Icon/Loader2",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Loader2"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_loader2",
+      "figmaNodes": {
+        "Icon/Loader2": "17:262"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2."
+    },
+    {
+      "id": "glyph_ellipsis_vertical",
+      "title": "Icon/EllipsisVertical",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "apps/cms/src/components/editor/record-editor.tsx",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/EllipsisVertical"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_ellipsis_vertical",
+      "figmaNodes": {},
+      "lookupRule": "Resolve current native IDs and actual PAGE ancestry before deciding whether a new master is needed. Preserve distinct existing Figma-only icon masters; do not rename or overwrite them.",
+      "ownershipNote": "Source-used vertical record-actions icon; distinct geometry from horizontal Icon/Ellipsis. Preserve Icon/Ellipsis; own new Icon/EllipsisVertical master and docs."
+    },
+    {
+      "id": "glyph_redo2",
+      "title": "Icon/Redo2",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Redo2"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo2",
+      "figmaNodes": {},
+      "lookupRule": "Resolve current native IDs and actual PAGE ancestry before deciding whether a new master is needed. Preserve distinct existing Figma-only icon masters; do not rename or overwrite them.",
+      "ownershipNote": "Source-used RichTextEditor icon; distinct geometry from Figma-only Icon/Redo. Preserve Icon/Redo; own new Icon/Redo2 master and docs."
+    },
+    {
+      "id": "glyph_undo2",
+      "title": "Icon/Undo2",
+      "sourcePaths": [
+        "node_modules/lucide-react/package.json",
+        "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "scripts/figma/icons.json"
+      ],
+      "figmaKeys": [
+        "Icon/Undo2"
+      ],
+      "kind": "glyph",
+      "dependsOn": [
+        "icons"
+      ],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo2",
+      "figmaNodes": {},
+      "lookupRule": "Resolve current native IDs and actual PAGE ancestry before deciding whether a new master is needed. Preserve distinct existing Figma-only icon masters; do not rename or overwrite them.",
+      "ownershipNote": "Source-used RichTextEditor icon; distinct geometry from Figma-only Icon/Undo. Preserve Icon/Undo; own new Icon/Undo2 master and docs."
+    },
+    {
+      "id": "catalog_layout",
+      "title": "Catalog / component-section compositions",
+      "sourcePaths": [
+        "docs/design-system/rebuild-contract.md"
+      ],
+      "figmaKeys": [],
+      "kind": "catalog composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/catalog_layout",
+      "figmaNodes": {},
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "FINAL PAGE-REFLOW OWNER, last after scoped task changes: own only native catalog page layout/reflow and final rubric evidence. Independently audit readable section renders plus page overview, links/aliases, overlap, actual PAGE ancestry, no GRID/content FIXED and all reusable visual quality areas. Cross-cutting slot audit: inspect each SLOT node’s default fill and nonempty linked instance renders; accept only source-backed semantic fills, route accidental/unbound white tile findings to the slot master’s owner, and never clear all SLOT fills globally. Include current 228-variable alias/binding catalog and keep historical exports distinct."
+    }
+  ],
+  "concurrencyLimit": 50,
+  "rootSessionId": "e025212e-331e-42eb-b799-b1bce12fb252"
+}

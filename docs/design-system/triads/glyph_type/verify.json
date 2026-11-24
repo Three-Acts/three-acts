@@ -1,0 +1,335 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_type",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-08",
+  "status": "PASS",
+  "summary": "Icon/Type passes independent review. The preserved master maps the three Lucide Type paths to a 16×16, 1px, token-bound decorative glyph; the owned documentation is editable, source-truthful, H/V Auto Layout with HUG content and no GRID. One unrelated stale instance sublayer prevents a fully exhaustive page-wide GRID scan; the owned section itself was fully traversed.",
+  "evidence": {
+    "source": {
+      "package": "lucide-react 1.43.0",
+      "packagePath": "node_modules/lucide-react/package.json",
+      "implementationPath": "node_modules/lucide-react/dist/esm/icons/type.mjs",
+      "implementationSha256": "5222a8c3532ffd309ab305ac3c796c79724d9f688c921b3b8e98c43b9eeaaeaf",
+      "implementationFacts": "Lucide Type has a 24-unit viewBox and three source path primitives. The named export Type points to icons/type.mjs; public aliases TypeIcon and LucideType refer to the same implementation.",
+      "donorPath": "scripts/figma/icons.json Type entry",
+      "donorSvgSha256": "35d8e075ed30664004ac4e4e9034f1db436171d77538c2abeef33dd00f0f78b2",
+      "expectedPaths": [
+        "M12 4v16",
+        "M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2",
+        "M9 20h6"
+      ],
+      "sourceCallsite": "No Type, TypeIcon, or <Type /> product import/render was found under apps/cms/src; code.json records the repository scan. The nearby rich-text toolbar uses other icons.",
+      "canonicalTarget": "16×16 with 1px optical stroke, recorded as Design ahead of the 24×24 / 2-unit Lucide default.",
+      "codeArtifact": {
+        "path": "output/figma/.triad-runtime/glyph_type/code.json",
+        "sha256": "28d9fe83ca04ff8fe19af1aad500357b88234b37ad3f006754065c1d958dba67"
+      }
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "liveResponse": "output/figma/.triad-runtime/glyph_type/evidence/verify-live-inspect.response.json",
+      "nativeSummary": "output/figma/.triad-runtime/glyph_type/evidence/native-summary.json",
+      "nativeSuccess": true,
+      "verificationOwner": "/root/component_triads/glyph_type_verify",
+      "currentPageAtInspection": {
+        "id": "6:272",
+        "name": "Components — Fields"
+      },
+      "mappedTarget": {
+        "id": "17:204",
+        "name": "Icon/Type",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+      },
+      "ancestry": [
+        {
+          "id": "17:204",
+          "name": "Icon/Type",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "47:71",
+          "name": "Icon/Type",
+          "type": "FRAME"
+        },
+        {
+          "id": "102:913",
+          "name": "Icon row 4",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:12",
+          "name": "Icon catalog",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:2",
+          "name": "Icons",
+          "type": "FRAME"
+        },
+        {
+          "id": "46:79",
+          "name": "Icons",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ],
+      "vectorEvidence": [
+        {
+          "id": "17:206",
+          "sourcePath": "M12 4v16",
+          "livePath": "M 0 0 L 0 10.666666984558105",
+          "pathComparison": "direct normalized line match",
+          "expectedScaledPositionAndBounds": {
+            "x": 8,
+            "y": 2.666654109954834,
+            "width": 0,
+            "height": 10.666666984558105
+          },
+          "actualPositionAndBounds": {
+            "x": 8,
+            "y": 2.666654109954834,
+            "width": 0,
+            "height": 10.666666984558105
+          },
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeAlign": "CENTER",
+          "fills": [],
+          "strokeBoundVariableId": "VariableID:6:216",
+          "visible": true
+        },
+        {
+          "id": "17:207",
+          "sourcePath": "M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2",
+          "livePath": "M 0 2 L 0 0.6666666666666666 C 0 0.4898556669553121 0.07023802608960938 0.32028652230898536 0.19526227897193849 0.19526227315266925 C 0.3202865318542676 0.07023802399635315 0.4898556815541486 -5.921189464667501e-16 0.6666666865348816 0 L 10.000000298023224 0 C 10.176811303003957 0 10.346381088486734 0.07023802399635315 10.471405341369064 0.19526227315266925 C 10.596429594251394 0.32028652230898536 10.666666984558105 0.4898556669553121 10.666666984558105 0.6666666666666666 L 10.666666984558105 2",
+          "pathComparison": "same rounded open path; SVG arc commands are represented by cubic Bézier segments",
+          "expectedScaledPositionAndBounds": {
+            "x": 2.666691780090332,
+            "y": 2.666654109954834,
+            "width": 10.666666984558105,
+            "height": 2
+          },
+          "actualPositionAndBounds": {
+            "x": 2.666691780090332,
+            "y": 2.666654109954834,
+            "width": 10.666666984558105,
+            "height": 2
+          },
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeAlign": "CENTER",
+          "fills": [],
+          "strokeBoundVariableId": "VariableID:6:216",
+          "visible": true
+        },
+        {
+          "id": "17:208",
+          "sourcePath": "M9 20h6",
+          "livePath": "M 0 0 L 4 0",
+          "pathComparison": "direct normalized line match",
+          "expectedScaledPositionAndBounds": {
+            "x": 6,
+            "y": 13.333345413208008,
+            "width": 4,
+            "height": 0
+          },
+          "actualPositionAndBounds": {
+            "x": 6,
+            "y": 13.333345413208008,
+            "width": 4,
+            "height": 0
+          },
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeAlign": "CENTER",
+          "fills": [],
+          "strokeBoundVariableId": "VariableID:6:216",
+          "visible": true
+        }
+      ],
+      "sharedColorVariable": {
+        "id": "VariableID:6:216",
+        "name": "Theme/color/text",
+        "type": "COLOR",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": {
+          "WEB": "var(--color-cms-text)"
+        },
+        "darkResolved": {
+          "r": 0.9372549057006836,
+          "g": 0.9372549057006836,
+          "b": 0.9333333373069763,
+          "a": 1
+        },
+        "lightResolved": {
+          "r": 0.10196078568696976,
+          "g": 0.10196078568696976,
+          "b": 0.09803921729326248,
+          "a": 1
+        },
+        "nativePaintBindings": "All three live strokes bind to VariableID:6:216; live Figma paints resolve in the current Dark mode to RGB 0.9373, 0.9373, 0.9333."
+      },
+      "pageAudit": {
+        "pageId": "46:79",
+        "name": "Icons",
+        "scannedNodes": 710,
+        "actualGridFrames": [],
+        "errors": [
+          {
+            "id": "I152:6536;17:83",
+            "error": "Error: in get_layoutMode: The node (instance sublayer or table cell) with id \"I152:6536;17:83\" does not exist"
+          }
+        ]
+      },
+      "ownedSection": {
+        "id": "170:7429",
+        "name": "Glyph documentation · Icon/Type",
+        "bounds": {
+          "width": 1216,
+          "height": 212
+        },
+        "treeNodeCount": 23,
+        "gridFrames": [],
+        "traversalErrors": [],
+        "rootLayout": {
+          "mode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+        },
+        "textMetrics": {
+          "title": {
+            "id": "170:7431",
+            "name": "Icon/Type",
+            "fontSize": 20,
+            "lineHeight": {
+              "unit": "PIXELS",
+              "value": 28
+            },
+            "characters": "Icon/Type"
+          },
+          "body": {
+            "id": "170:7436",
+            "name": "Type source and sizing note",
+            "fontSize": 12,
+            "lineHeight": {
+              "unit": "PIXELS",
+              "value": 16
+            },
+            "characters": "Lucide Type uses three path primitives in a 24×24 viewBox with a 2-unit round stroke inheriting currentColor. The catalog preserves the same shape at 16×16 with a 1px optical stroke bound to Theme/color/text. This canonical master is Design ahead of the source default. No Type import or render callsite was found in the scanned product source. Type is decorative, with no state, action, or curated child slot."
+          },
+          "code": {
+            "id": "I170:7450;38:57",
+            "name": "Code example",
+            "fontSize": 11.5,
+            "lineHeight": {
+              "unit": "PIXELS",
+              "value": 18
+            },
+            "characters": "import { Type } from \"lucide-react\";\n\n<Type aria-hidden=\"true\" size={13} />"
+          }
+        },
+        "linkedSpecimen": {
+          "id": "170:7441",
+          "name": "Icon/Type · linked individual specimen",
+          "type": "INSTANCE",
+          "mainComponentId": "17:204",
+          "width": 16,
+          "height": 16,
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingHorizontal": "HUG",
+          "layoutSizingVertical": "HUG"
+        },
+        "documentation": {
+          "syncInstance": {
+            "id": "170:7432",
+            "mainComponentId": "56:13",
+            "componentProperties": {
+              "Source#38:4": {
+                "type": "TEXT",
+                "value": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/type.mjs · scripts/figma/icons.json"
+              },
+              "Status": {
+                "value": "Design ahead",
+                "type": "VARIANT",
+                "boundVariables": {}
+              }
+            },
+            "sourceTextId": "I170:7432;56:16",
+            "sourceText": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/type.mjs · scripts/figma/icons.json"
+          },
+          "codeInstance": {
+            "id": "170:7450",
+            "mainComponentId": "38:56",
+            "codeTextId": "I170:7450;38:57",
+            "codeText": "import { Type } from \"lucide-react\";\n\n<Type aria-hidden=\"true\" size={13} />"
+          }
+        }
+      },
+      "designArtifact": {
+        "path": "output/figma/.triad-runtime/glyph_type/design.json",
+        "sha256": "09e8115bb85d416040e2636532fcbca773ef3aadd3d06f95f7240ba6ee1b5a24"
+      }
+    },
+    "render": {
+      "master": {
+        "image": "output/figma/.triad-runtime/glyph_type/evidence/designer-live-master-reviewed.png",
+        "nodeId": "47:71",
+        "result": "PASS — Type glyph and label visible without clipping."
+      },
+      "section": {
+        "image": "output/figma/.triad-runtime/glyph_type/evidence/designer-live-docs-reviewed.png",
+        "nodeId": "170:7429",
+        "nativeBounds": {
+          "width": 1216,
+          "height": 212
+        },
+        "scale": 1.2894736842105263,
+        "result": "PASS — title, Design ahead status, editable source text, body note, linked individual specimen, API-only caveat, and code example are visible and legible without overlap or clipping."
+      },
+      "renderMetadata": "output/figma/.triad-runtime/glyph_type/evidence/designer-live-doc-screenshot.response.json",
+      "visualReview": "Reviewed both current designer PNGs. Current live readback confirms the section text, node IDs, paths and instance links match the handoff."
+    }
+  },
+  "checks": {
+    "SourcePathsAndPrimitiveParity": "PASS — all three Lucide path primitives match in order and mapped geometry; the rounded top bar’s SVG arcs are represented as equivalent cubic Béziers.",
+    "PreservedMasterIdAndAncestry": "PASS — live node 17:204 remains COMPONENT Icon/Type and resolves through catalog row 102:913 / board 47:2 to registered Icons page 46:79.",
+    "16px1pxStrokeAndPaint": "PASS — master is 16×16; every vector is 1px, ROUND cap, ROUND join, CENTER aligned, has no fill, and binds its stroke to Theme/color/text VariableID:6:216.",
+    "LinkedIndividualExample": "PASS — 170:7441 is an INSTANCE whose async main component resolves to 17:204.",
+    "EditableDocsAndSourceTruth": "PASS — Doc/CodeSync instance resolves to 56:13 with editable source property and Design ahead status; Doc/CodeExample resolves to 38:56 and contains a clearly illustrative snippet, not a claimed product callsite.",
+    "TypeAPIAndBehavior": "PASS — content correctly describes a static, decorative SVG with no Type-specific state, action, variants, or curated child slot.",
+    "RecursiveSizingAndNoGrid": "PASS — all 23 nodes in the owned documentation subtree were traversed; no GRID nodes or traversal errors. Containers use H/V Auto Layout with HUG height; the 16×16 glyph and vector geometry retain intrinsic fixed dimensions.",
+    "DocumentationTypography": "PASS — title 20/28; body 12/16; code 11.5/18; label/source/status content remains HUG.",
+    "RenderedDocumentation": "PASS — reviewed current native export of the full owned 1216×212 section and the master cell; no clipping or overlap observed.",
+    "PageWideGridAudit": "INCONCLUSIVE — no GRID was found among 710 accessible live nodes on the Icons page, but the recursive traversal hit unrelated stale sublayer I152:6536;17:83 and could not inspect that subtree."
+  },
+  "findings": [],
+  "limitations": [
+    "The owned Glyph documentation · Icon/Type subtree is fully audited with no GRID or sizing errors. The broader Icons page scan could not inspect unrelated stale instance sublayer I152:6536;17:83; no GRID nodes were returned from the other 710 accessible nodes. This does not block the Icon/Type verdict."
+  ],
+  "proceduralNotes": [
+    "An initial read-only verifier request failed because it used the deprecated synchronous instance mainComponent getter. The full native failure response was saved; no mutation occurred. Current state was checked before rerun, and the corrected request passed offline preflight and completed with nativeSuccess=true.",
+    "No product source or native Figma nodes were mutated by the verifier; no tests were run."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_provider",
+  "role": "verify",
+  "status": "PASS",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/record_editor_provider/code.json",
+    "sha256": "be0f8e87ba864f3cee6c97b8a12d84e3cdafa850421416d06cf7774e44c4cc34"
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/record_editor_provider/design.json",
+    "status": "ready_for_independent_verification"
+  },
+  "verdict": "The headless Provider API description matches source. The existing RecordEditor example remains a valid workspace composition; screen-owned state is correctly documented as requiring an explicit Provider source. No Provider visual master/specimen is claimed or present.",
+  "evidence": {
+    "source": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "63-99",
+        "finding": "EditorSource and EditorActions are exported types; Provider requires source: EditorSource and children: ReactNode and returns only EditorSourceContext.Provider."
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "101-152",
+        "finding": "Workspace-derived source is the fallback; explicit context source takes precedence; missing both sources throws."
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "238-260, 390-489",
+        "finding": "Root and Scope establish EditorUiContext separately from Provider."
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1",
+        "finding": "Module namespace export exposes the public API as RecordEditor.Provider."
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "266-322",
+        "finding": "Real screen-owned record use wraps Root with Provider(source)."
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "lines": "9-37",
+        "finding": "Real workspace composition omits Provider and uses the workspace fallback."
+      }
+    ],
+    "nativeFigma": {
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "pageId": "6:271",
+      "familyBoardId": "69:404",
+      "changedTextNodeId": "69:411",
+      "descriptionText": "Workspace source is the default; screen-owned records pass an EditorSource through <RecordEditor.Provider source={source}>. Provider requires source: EditorSource and children: ReactNode; explicit source wins. It adds no DOM, visual props, or editor UI context. Root/Scope supply that separately. Header/Footer and Details map exported parts; Header wraps without fixed height. Content includes Fields, Relations, and Details by default.",
+      "descriptionNodeBounds": {
+        "width": 984,
+        "height": 48
+      },
+      "codeExampleNodeId": "69:412",
+      "codeExampleFinding": "The unchanged Root/Header/parts/Content/Footer JSX uses exported parts. It is valid in the documented workspace context; the description states when a screen-owned source needs Provider.",
+      "boardChildren": [
+        "title row",
+        "description",
+        "Doc / Code example",
+        "RecordEditor/Root label + instance",
+        "EditorHeader label + instance",
+        "EditorFooter label + instance",
+        "ItemDetails label + instance"
+      ],
+      "providerNamedNodesWithinFamilyBoard": [],
+      "screenshot": "/tmp/record_editor_provider_verify.png",
+      "screenshotFinding": "At 1048 × 1316, all updated description text fits the existing area; existing code sample and specimens remain visible."
+    },
+    "requirements": {
+      "apiTruthfulness": "PASS",
+      "exampleTruthfulness": "PASS",
+      "contextContract": "PASS",
+      "noDomOrVisualPropsClaim": "PASS",
+      "noFalseVisualMasterClaim": "PASS",
+      "editableSyncMetadata": "PASS; existing Doc / Code sync control remains visible with Design ahead and source path text."
+    }
+  },
+  "limitations": [
+    "Provider has no figmaKeys by manifest design; no standalone visual rendering or interaction behavior can be verified or should be represented.",
+    "No Figma mutations were made during verification; the description was independently read and the family board screenshot was inspected."
+  ],
+  "defects": []
+}

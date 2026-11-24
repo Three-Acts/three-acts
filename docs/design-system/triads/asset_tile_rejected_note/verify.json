@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "agent": "asset_tile_rejected_note_verify",
+  "task": "asset_tile_rejected_note",
+  "component": "AssetTile.RejectedNote",
+  "status": "PASS",
+  "independent": true,
+  "reviewedAt": "2026-11-07 20:17:56 UTC",
+  "summary": "The live part documentation matches the private RejectedNote implementation exposed through the AssetTile compound object. Its page ancestry, editable code examples, alert rendering, token binding, truthful family-level status, HUG sizing, and no-GRID structure all pass.",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_rejected_note/code.json",
+      "sha256": "435a135b230c5592bbef0719363687aa2b7affaf7a7236b4f19a67a21faac761"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_rejected_note/design.json",
+      "sha256": "8478d80fa0efa7642f7cffe2bb75f494c61a60ebf5cd4f2844b474c22e996399"
+    },
+    "liveScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_rejected_note/verify-live.png",
+      "sha256": "b8e0234e1e79780c72ea99d295ee248735a8b854bab5f284a840d2fd324ee840",
+      "dimensions": "984×568"
+    }
+  },
+  "manifest": {
+    "kind": "public part",
+    "figmaKeys": [],
+    "assessment": "No dedicated Figma master is mapped or required for this compound member; the design correctly documents AssetTile.RejectedNote without inventing a standalone component master, export, props type, or variant."
+  },
+  "sourceContract": {
+    "status": "PASS",
+    "findings": [
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "lines": "165-179, 188-201",
+        "detail": "RejectedNote is a private function with optional id and required visible props; false returns null, true mounts one <p className=\"m-0 text-ui text-cms-danger\" id={id} role=\"alert\">, and the exported AssetTile compound object exposes it as AssetTile.RejectedNote. The separate rejectedNoteId helper returns `${inputId}-rejected`."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/editor.ts",
+        "lines": "5-10",
+        "detail": "The editor barrel exports AssetTile, not a standalone RejectedNote component or a RejectedNote props type."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "lines": "23-24, 118, 124-130",
+        "detail": "FileDropZone maps describedBy to aria-describedby on Browse and the hidden file input. The caller owns rejection state and validation."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "113-130",
+        "detail": "The documented dropzone composition is a real caller: its conditional describedBy points to the same id supplied to AssetTile.RejectedNote, and its callback owns the visible state."
+      }
+    ],
+    "copyCorrection": "The first code.json draft had a curly apostrophe in renderContract.visibleText. Before final review, the code owner changed it to the ASCII apostrophe produced by the source JSX entity &apos;; the current code hash matches design.json and the live rendered sentence."
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "officialTools": [
+      "figma_use_figma read-only",
+      "figma_get_screenshot"
+    ],
+    "readScopes": {
+      "documentation": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+      "sharedVariable": "*"
+    },
+    "actualPage": {
+      "id": "6:272",
+      "name": "Components — Fields",
+      "type": "PAGE"
+    },
+    "documentationBoard": {
+      "id": "62:3303",
+      "name": "AssetTile",
+      "type": "FRAME",
+      "actualPageId": "6:272",
+      "layout": "VERTICAL Auto Layout; primary axis AUTO; height HUG"
+    },
+    "ownedRoot": {
+      "id": "134:3949",
+      "name": "AssetTile.RejectedNote / Part docs",
+      "type": "FRAME",
+      "parentId": "62:3303",
+      "actualPageId": "6:272",
+      "size": "984×568",
+      "layout": "VERTICAL Auto Layout; primary axis AUTO; width FILL; height HUG"
+    },
+    "structuralAudit": {
+      "ownedNodeCount": 21,
+      "gridNodes": [],
+      "fixedVerticalSizingNodes": [],
+      "componentMastersOrSets": [],
+      "details": "All owned text/frame/instance nodes are unlocked; text nodes and code examples are editable. The source sample contains the literal CSS class `grid gap-1.5`, but no Figma node uses GRID layout. Some horizontal rows use FIXED primary-axis sizing for width while their vertical sizing remains HUG."
+    },
+    "sourceAndCallerExamples": {
+      "sourceInstance": {
+        "id": "134:3957",
+        "editableTextNodeId": "I134:3957;38:57",
+        "editable": true,
+        "detail": "Live Doc / Code example instance has editable Code#38:5 text. Its text is the exact RejectedNote function, including class, id passthrough, role=alert, null branch, and JSX apostrophe entity."
+      },
+      "callerInstance": {
+        "id": "134:3960",
+        "editableTextNodeId": "I134:3960;38:57",
+        "editable": true,
+        "detail": "Live caller snippet uses FileDropZone.describedBy and AssetTile.RejectedNote with the matching rejectedNoteId(inputId), keeping state and validation in the caller."
+      }
+    },
+    "render": {
+      "visibleState": {
+        "textNodeId": "134:3967",
+        "text": "That file type isn't accepted here.",
+        "roleMetadataNodeId": "134:3966",
+        "typography": "11.5px / 16px",
+        "colorBinding": "Theme/color/danger (VariableID:6:227)"
+      },
+      "hiddenState": {
+        "textNodeId": "134:3969",
+        "detail": "States that visible=false returns null, leaving no paragraph in the DOM or accessibility tree."
+      },
+      "visualReview": "Fresh official live screenshot is legible and unclipped. It shows the component signature, behavior explanation, visible alert sentence, hidden-state result, and editable source/caller snippets. The alert is represented as unboxed text without an added icon or surface."
+    },
+    "tokenBinding": {
+      "variableId": "VariableID:6:227",
+      "variableName": "Theme/color/danger",
+      "collection": "Theme",
+      "resolvedConsumerColor": "#E4715C",
+      "sourceColor": "#E4715C",
+      "status": "PASS"
+    },
+    "familyStatus": {
+      "instanceId": "62:3306",
+      "sourceTextProperty": {
+        "name": "Source#38:4",
+        "value": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "editable": true
+      },
+      "statusVariant": {
+        "value": "Design ahead",
+        "editable": true
+      },
+      "assessment": "The existing family-level Doc / Code sync instance is editable and uses a conservative Design ahead state; the new part subtree adds no part-level Synced claim."
+    },
+    "locks": {
+      "pageScopeAcquiredAndReleased": true,
+      "globalVariableScopeAcquiredAndReleased": true
+    }
+  },
+  "checks": [
+    {
+      "name": "Public compound API and source parity",
+      "status": "PASS"
+    },
+    {
+      "name": "Visible/hidden alert semantics and accessible id association",
+      "status": "PASS"
+    },
+    {
+      "name": "Editable source and real caller example",
+      "status": "PASS"
+    },
+    {
+      "name": "Danger variable binding and resolved source color",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual PAGE ancestry and owned subtree",
+      "status": "PASS"
+    },
+    {
+      "name": "HUG height and no Figma GRID/fixed vertical sizing",
+      "status": "PASS"
+    },
+    {
+      "name": "Truthful, editable family-level Doc / Code status",
+      "status": "PASS"
+    },
+    {
+      "name": "No fake standalone master requirement",
+      "status": "PASS"
+    }
+  ],
+  "tests": "Not run; verification used read-only source inspection and official live Figma inspection."
+}

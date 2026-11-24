@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_delete",
+  "role": "verify",
+  "status": "PASS",
+  "summary": "Independent source and live Figma verification passed. AssetTile.Delete is accurately documented as a member of the AssetTile compound API, with exact source and caller snippets, editable code properties, HUG sizing, no GRID, no fixed vertical content containers, and no standalone Delete master.",
+  "verificationScope": {
+    "readOnly": true,
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+    "figmaTools": [
+      "official figma_use_figma read-only structure/property query",
+      "official figma_get_screenshot for the Delete docs section",
+      "official figma_use_figma read-only query of the existing composed AssetTile.Root example",
+      "official figma_get_screenshot for the existing composed AssetTile.Root example"
+    ],
+    "lockOwner": "/root/component_triads/asset_tile_delete_verify",
+    "lockScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+    "lockReleasedAfterEachCall": true,
+    "skillLoaded": "figma-use"
+  },
+  "sourceParity": {
+    "codeArtifact": "/tmp/three-acts-figma-triads/asset_tile_delete/code.json",
+    "codeArtifactSha256": "40f34472b467c61758055bb5ccaa805c2663e50f91c1af55c7289dae2fbe5559",
+    "designArtifactSha256ClaimMatches": true,
+    "sourceFilesReviewed": [
+      "apps/cms/src/components/atoms/asset-tile.tsx:139-150,188-201",
+      "apps/cms/src/components/atoms/image-card.tsx:143-157",
+      "apps/cms/src/components/atoms/asset-field.tsx:176-188",
+      "apps/cms/src/components/atoms/media-controls.tsx:81-99,174-192",
+      "apps/cms/src/components/atoms/file-utils.ts:85-95"
+    ],
+    "verifiedContract": [
+      "The public entry is AssetTile.Delete through the exported AssetTile compound object. Delete and its inline props type are module-private; there is no separate named Delete export or DeleteProps type.",
+      "Props are onClick?: () => void, label?: string with default Delete, and object?: string. There is no children prop.",
+      "A missing onClick returns null. A rendered control is Button variant=danger with an aria-hidden 13px Trash2 icon and visible label text.",
+      "A truthy object sets aria-label to label plus object; otherwise aria-label is undefined. Delete does not own permission policy, state, confirmation, loading, or deletion logic.",
+      "The VideoControl call uses assetObjectName(field.label, video) and passes canDelete ? onClear : undefined, matching the real caller.",
+      "ImageCard, FileControl, and AssetControl callers also delegate visibility and callbacks; the new section does not claim those caller policies as Delete behavior."
+    ],
+    "editableSourceInstances": [
+      {
+        "instanceId": "134:3255",
+        "pageId": "6:272",
+        "property": "Code#38:5",
+        "propertyType": "TEXT",
+        "matchesSourceImplementation": true,
+        "implementationTextNodeId": "I134:3255;38:57",
+        "textStyleId": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,"
+      },
+      {
+        "instanceId": "134:3258",
+        "pageId": "6:272",
+        "property": "Code#38:5",
+        "propertyType": "TEXT",
+        "matchesActualVideoControlCall": true,
+        "callerTextNodeId": "I134:3258;38:57",
+        "textStyleId": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,"
+      }
+    ],
+    "standaloneMaster": {
+      "createdOrChanged": false,
+      "ownedSubtreeContainsComponentOrComponentSet": false,
+      "evidence": "The owned section is a FRAME. Its 14 nodes comprise frames, text, and two editable Code component instances; there is no AssetTile.Delete master or separate visual control invented in this section."
+    }
+  },
+  "liveFigma": {
+    "actualPageAssertions": [
+      {
+        "nodeId": "62:3303",
+        "name": "AssetTile",
+        "actualAncestorPageId": "6:272"
+      },
+      {
+        "nodeId": "133:3035",
+        "name": "AssetTile.Meta / Part docs",
+        "actualAncestorPageId": "6:272"
+      },
+      {
+        "nodeId": "134:3247",
+        "name": "AssetTile.Delete / Part docs",
+        "actualAncestorPageId": "6:272"
+      },
+      {
+        "nodeId": "134:3255",
+        "name": "AssetTile.Delete internal source",
+        "actualAncestorPageId": "6:272"
+      },
+      {
+        "nodeId": "134:3258",
+        "name": "AssetTile.Delete caller source",
+        "actualAncestorPageId": "6:272"
+      },
+      {
+        "nodeId": "62:3306",
+        "name": "Doc / Code sync",
+        "actualAncestorPageId": "6:272"
+      },
+      {
+        "nodeId": "71:1300",
+        "name": "AssetTile.Root",
+        "actualAncestorPageId": "6:272"
+      }
+    ],
+    "ownedSection": {
+      "id": "134:3247",
+      "parentBoardId": "62:3303",
+      "type": "FRAME",
+      "name": "AssetTile.Delete / Part docs",
+      "size": "984x392",
+      "recursiveNodeCount": 14,
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "primaryAxisSizingMode": "AUTO",
+      "gridNodeIds": [],
+      "verticalFixedContainerIds": []
+    },
+    "codeSyncMarker": {
+      "id": "62:3306",
+      "isExistingFamilyHeaderInstance": true,
+      "sourceProperty": "components/atoms/asset-tile.tsx",
+      "statusVariant": "Synced",
+      "changedByDeleteTask": false,
+      "truthfulness": "The Delete implementation and caller shown in the new section match source; the artifact does not claim that a Delete Figma master exists."
+    },
+    "existingComposedExample": {
+      "id": "71:1300",
+      "type": "INSTANCE",
+      "size": "984x134",
+      "actualPageId": "6:272",
+      "containsExistingAssetTileActions": true,
+      "deleteButton": {
+        "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315",
+        "label": "Delete",
+        "variant": "Danger",
+        "size": "sm",
+        "showIcon": true,
+        "state": "Default"
+      },
+      "evidence": "The current composed family example contains the existing AssetTile.Actions instance with Replace and an actual Button instance set to Danger, including its trash icon and Delete label. This is the family composition, not a Delete-specific master."
+    },
+    "boardChildren": {
+      "id": "62:3303",
+      "heightAtDesignMutation": 5392,
+      "childCountAtDesignMutation": 17,
+      "currentHeight": 5984,
+      "currentChildCount": 18,
+      "note": "The current page also contains sibling section AssetTile.RejectedNote / Part docs (134:3949), which is outside this task's created/changed IDs. All expected family and sibling sections remain in the current board; the Delete-owned subtree itself still has 14 nodes."
+    }
+  },
+  "styleAndTokenBindings": {
+    "actualTextStyleIds": [
+      "S:85b2374fe0b70084c187261882dfb96e63335c17,",
+      "S:9dcd9d7195a8f9d4d5e695376590f358c5ef91ba,",
+      "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+      "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,"
+    ],
+    "matchDesignClaimedStyles": true,
+    "directlyObservedThemeVariableIds": [
+      "VariableID:6:216",
+      "VariableID:6:217",
+      "VariableID:6:208"
+    ],
+    "additionalObservedCodePanelVariables": [
+      "VariableID:6:260",
+      "VariableID:6:262",
+      "VariableID:6:253",
+      "VariableID:6:255",
+      "VariableID:6:210"
+    ],
+    "assessment": "Text style IDs and the Theme text, muted, and surface aliases match the design artifact. Additional existing spacing, radius, border, and panel-fill bindings are on the reused Code instances; no shared style or variable was edited."
+  },
+  "renderReview": {
+    "preflightReference": "/tmp/preflight-property-list-reference.png",
+    "sectionDesignScreenshot": "/tmp/three-acts-figma-triads/asset_tile_delete/design.png",
+    "sectionLiveScreenshot": "/tmp/three-acts-figma-triads/asset_tile_delete/verify-live.png",
+    "sectionScreenshotSize": "984x392",
+    "sectionScreenshotsByteIdentical": true,
+    "familyExampleLiveScreenshot": "/tmp/three-acts-figma-triads/asset_tile_delete/verify-family-example-live.png",
+    "familyExampleSize": "984x134",
+    "observations": [
+      "The title and API summary fit on a single line at the captured scale.",
+      "The behavior copy distinguishes null rendering from a disabled control and is fully visible.",
+      "The implementation and actual caller source panels are legible on the reused dark code surface, with no overlap or clipping.",
+      "The existing composed example displays the Delete button in the Danger variant beside Replace, with a visible trash icon and label.",
+      "The section follows the Preflight documentation visual language and does not add a fake Delete master or standalone UI preview."
+    ]
+  },
+  "exceptions": [],
+  "productSourceChanged": false,
+  "figmaContentChangedByVerifier": false,
+  "testsRun": false
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "task": "doc_code_example",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source/contract research for the internal Doc/CodeExample documentation composition. No product export or runtime API is defined by the assigned source.",
+  "manifest": {
+    "path": "/tmp/three-acts-figma-triads/manifest.json",
+    "id": "doc_code_example",
+    "kind": "internal composition",
+    "figmaKeys": [
+      "Doc/CodeExample"
+    ],
+    "figmaNode": "38:56",
+    "sourcePaths": [
+      "docs/design-system/rebuild-contract.md"
+    ],
+    "dependsOn": []
+  },
+  "source": {
+    "primary": {
+      "path": "docs/design-system/rebuild-contract.md",
+      "lines": "1-47",
+      "facts": [
+        "The file defines a Figma documentation/library rebuild contract; it does not implement Doc/CodeExample in application code.",
+        "Lines 18-20 require each component document, below its description, to show an exact JSX assembly and matching named nested parts. Public compound APIs represent children with native Figma slots; simple wrappers must not gain invented exported compound parts.",
+        "Lines 26-28 require grid-like example arrangements to use nested horizontal/vertical Auto Layout, never actual GRID. Variant sets may be positioned on canvas, but this exception does not apply to example compositions.",
+        "Lines 33-37 set documentation title typography to 20px/28px and body typography to 12px/16px, preserve product UI at 11.5px/dense, require content/card heights to hug, and allow FILL only in bounded viewports.",
+        "Lines 39-42 require code snippets to be checked against current exports and representative documentation boards to be rendered and independently reviewed.",
+        "Lines 46-47 state native Code Connect is unavailable on the current Figma plan and must not be conflated with manual documentation."
+      ]
+    },
+    "related": [
+      {
+        "path": "docs/design-system/component-docs.json",
+        "lines": "1-293",
+        "facts": [
+          "The repository documentation data uses a `code` string per family for source-shaped JSX examples and `syncNotes` to prevent false API claims. It is documentation content, not a Doc/CodeExample React component implementation.",
+          "The RecordsToolbar example demonstrates a true public compound assembly, while simple wrappers are represented with one wrapper call and no invented nested exports."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "lines": "12-21, 27-44",
+        "facts": [
+          "The source module comment gives a JSX composition of RecordsToolbar.Root, Title, and Actions children.",
+          "Root requires `children` and a string `title`, provides the title through private context, and renders the children inside PanelHeader. Title renders an h1 and accepts optional h1 children/props; this is a valid example source for the documentation utility, not an API of Doc/CodeExample."
+        ]
+      },
+      {
+        "path": "docs/design-system/figma-state.json",
+        "lines": "466, 593, 1349-1393",
+        "facts": [
+          "The repository ledger maps the native Doc/CodeExample master to 38:56 and the Doc / Code example documentation board to 48:20; these are lookup records, not source API evidence.",
+          "The RecordsToolbar.Title documentation example is recorded as a Doc/CodeExample instance with exact JSX `<RecordsToolbar.Root title=\"Articles\">\\n  <RecordsToolbar.Title />\\n</RecordsToolbar.Root>` and is grounded by the source family module."
+        ]
+      }
+    ]
+  },
+  "contract": {
+    "kind": "Internal Figma documentation composition; not a product React component, export, runtime widget, or Code Connect mapping.",
+    "productExports": null,
+    "productProps": null,
+    "productSlots": null,
+    "sourceFinding": "The only assigned product-facing contract is the documentation rebuild instruction. It defines what a component board must document, but gives Doc/CodeExample no React implementation, public props, runtime state, exported child parts, concrete slot names, dimensions, colors, or tokens. Do not infer or document those as source-backed API. The designer/verifier must inspect the live native component for its editable Figma property/slot surface.",
+    "supportedDocumentationContent": [
+      "A source-validated, exact JSX assembly associated with the documented public component or family.",
+      "Nested JSX children when the represented source API is a public compound API; the Figma documentation composition must use native slots for those child instances.",
+      "One or more separate examples on a family board where needed to show individual public parts and the composed usage; do not imply private/internal anatomy is independently exported.",
+      "Readable code text with real source syntax and source path/context supplied by the containing component documentation; do not invent props, named exports, states, or interactions."
+    ],
+    "unsupportedClaims": [
+      "No `<CodeExample>` JSX component or product import path is supported by the assigned source.",
+      "No named Figma/React slots, component props, language selector, line-number mode, copy interaction, syntax-highlighting guarantee, or status behavior is specified by the assigned source.",
+      "The code panel is not an automatic source/GitHub synchronizer and is not native Code Connect."
+    ],
+    "visualAndLayoutConstraints": {
+      "source": "docs/design-system/rebuild-contract.md:26-37; /tmp/three-acts-figma-triads/coordination.md design authority",
+      "codeTypography": "11.5px font / 18px line-height per the triad design authority; not specified by the assigned product source.",
+      "documentationTypography": "Title 20px / 28px; body 12px / 16px.",
+      "height": "Content/code text and surrounding documentation composition HUG vertically. Do not introduce a fixed content height.",
+      "width": "FILL is permitted only if the code is inside an explicitly bounded viewport; no source-backed max-width is specified.",
+      "examples": "Use nested HORIZONTAL/VERTICAL Auto Layout for example patterns; actual GRID is disallowed."
+    }
+  },
+  "truthfulExamples": [
+    {
+      "kind": "Public compound assembly; exact supported JSX from component source documentation",
+      "source": "apps/cms/src/components/workspace/records-toolbar.tsx:12-21; docs/design-system/component-docs.json (RecordsToolbar family)",
+      "jsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+      "notes": "Root is a public compound wrapper that requires children and title; Title is a public child part rendered in Root context. This is sample content for Doc/CodeExample, not a prop/API declaration for Doc/CodeExample."
+    },
+    {
+      "kind": "Simple wrapper example; do not invent a compound child export",
+      "source": "docs/design-system/component-docs.json (Textarea family)",
+      "jsx": "<Textarea value={value} onChange={event => setValue(event.target.value)} className=\"min-h-22 w-full\" />",
+      "notes": "The documentation data describes Textarea as one exported wrapper accepting native textarea props and className; its size classes are caller-provided. The example is a stored documentation example, not proof of a standalone Doc/CodeExample API."
+    }
+  ],
+  "acceptanceChecks": [
+    "Keep Doc/CodeExample identified as an internal Figma documentation composition; do not claim a product export or React API.",
+    "Place a source-validated exact JSX assembly below its description in each component/family document and show matching nested parts only when they are actually public.",
+    "Use native Figma slots to represent children for public compound component examples; do not invent exported subcomponents for simple wrappers.",
+    "Preserve editable code content through the live Figma representation, but report the specific editable property/slot surface only after native inspection; the repository contract does not name it.",
+    "Keep code and example height content-hugging, use a bounded FILL viewport only when there is a real viewport, and arrange multi-example patterns with nested horizontal/vertical Auto Layout rather than GRID.",
+    "Do not imply automated Figma/GitHub synchronization or native Code Connect."
+  ],
+  "evidence": [
+    {
+      "path": "docs/design-system/rebuild-contract.md",
+      "lines": "18-20",
+      "supports": "Exact JSX and nested named parts, native slots for public compound children, and no invented parts for simple wrappers."
+    },
+    {
+      "path": "docs/design-system/rebuild-contract.md",
+      "lines": "26-37",
+      "supports": "Nested H/V Auto Layout, no actual GRID, documentation/product type hierarchy, HUG and bounded-pane FILL requirements."
+    },
+    {
+      "path": "docs/design-system/rebuild-contract.md",
+      "lines": "39-47",
+      "supports": "Source validation, rendered board review, and Code Connect plan boundary."
+    },
+    {
+      "path": "docs/design-system/component-docs.json",
+      "lines": "1-293",
+      "supports": "Repository-authored JSX code strings and API caveats for component/family documentation."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "12-21, 27-44",
+      "supports": "Valid compound JSX example and actual Root/Title child contract."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "lines": "466, 593, 1349-1393",
+      "supports": "Manifest-aligned native node/documentation board lookup and existing RecordsToolbar.Title code-example usage."
+    }
+  ],
+  "verification": "Read-only inspection of coordination/role instructions, manifest entry, assigned rebuild contract, repository component-doc examples, exact RecordsToolbar source and existing documentation ledger. No product code, Figma, tests, builds, or Git operations were changed or run."
+}

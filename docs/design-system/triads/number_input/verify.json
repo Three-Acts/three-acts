@@ -1,0 +1,108 @@
+{
+  "agent": "number_input_verify",
+  "status": "PASS",
+  "reviewedAt": "2026-11-07 19:45:17 UTC",
+  "scope": "Independent comparison of NumberInput source, live Figma master, documentation section, and current render.",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/number_input/code.json",
+      "sha256": "fe7eca803b44c4775250b6689ccd2232ddb37c6e8d3f322ad51aa0721b65f365"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/number_input/design.json",
+      "sha256": "af0756205ef25df4fcfbbad00fdd3754fa2a510fd02bed548cd6773b5187d5b7"
+    },
+    "finalDesignRender": "/tmp/three-acts-figma-triads/number_input/final-section.png",
+    "finalLiveScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/number_input/verify-live-section.png",
+      "sha256": "31dcefba579717c89551d0a709e7aa13167c86ebe04e15ac2dbc718eeff1f9a7",
+      "dimensions": "1048×584"
+    }
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "actualNodePages": {
+      "documentation": {
+        "nodeId": "67:588",
+        "pageId": "6:272",
+        "pageName": "Components — Fields"
+      },
+      "master": {
+        "nodeId": "10:269",
+        "pageId": "60:2",
+        "pageName": "Masters"
+      },
+      "iconMaster": {
+        "nodeId": "17:18",
+        "pageId": "46:79",
+        "pageName": "Icons"
+      }
+    },
+    "readScopes": {
+      "documentation": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+      "master": "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+      "sharedTokensStylesAndIcon": "*"
+    },
+    "evidence": [
+      "Official figma_use_figma reads asserted actual PAGE IDs before inspecting page-scoped nodes.",
+      "Live documentation screenshot was exported at 1048×584 and visually inspected after the final wording update.",
+      "Shared variable aliases, effect styles, and chevron master were inspected using the same Figma session."
+    ]
+  },
+  "checks": {
+    "sourceApi": {
+      "status": "PASS",
+      "evidence": "NumberInput is a named editor-only export. The wrapper requires controlled value:number|null and onValueChange(number|null), and optionally accepts required and outer className. It does not expose min/max/step, disabled/readOnly, locale/format, name/id, children, or its internal NumberField parts."
+    },
+    "sourceAssemblyAndSemantics": {
+      "status": "PASS",
+      "evidence": "The live editable internal-anatomy snippet matches number-input.tsx: format is ungrouped with maximumFractionDigits 20; required/value/onValueChange are forwarded; the flex group contains internal input plus accessible Increase and Decrease buttons with 11px chevrons. Installed Base UI defaults are step=1, smallStep=0.1, largeStep=10, allowWheelScrub=false, snapOnStep=false, and no explicit min/max; its internal stepper boundary defaults are ±Number.MAX_SAFE_INTEGER. Display parsing follows the runtime locale."
+    },
+    "callerAndComposition": {
+      "status": "PASS",
+      "evidence": "The editable production caller matches FieldControl's NumberInput composition and value normalization. The required example is a FormField instance with the NumberInput master, Quantity label, visible required marker, and description. The error example is a separate FormField instance with the NumberInput master, nested Input State=Error, red border, and the message 'The value could not be saved.'"
+    },
+    "focusErrorAndAccessibility": {
+      "status": "PASS",
+      "evidence": "Focus is documented as internal input focus-visible styling, not a public focus prop. Source inputVariants draws a 3px focus-visible outline with zero offset; stepper buttons use the shared 2px focus ring with 2px offset. FormField context supplies invalid state, required marker, associated label/description, and error text. Figma shows those states without inventing public disabled/readOnly props."
+    },
+    "tokenBindingsAndGeometry": {
+      "status": "PASS",
+      "evidence": "Master 10:269 is 1000×28 horizontal Auto Layout with HUG height and 4px gap. Gap binds to VariableID:6:260 Layout/xs (4px), aliasing Base/number/4 VariableID:6:156. Input 62:580 is 976×28 with 28px minimum, 3px radius bound to Layout/radius/small VariableID:6:252, 1px border, and Theme/surface fill. It reuses shared CMS/Well effect style S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c, matching the source 2px offset/6px blur/15% black shadow. Fine-pointer steppers are two 20×13 buttons in a 20×28 vertical group with 2px gap; coarse-pointer specimen is a horizontal 480×40 row with two 40×40 buttons."
+    },
+    "iconParityAndStatus": {
+      "status": "PASS",
+      "evidence": "The shared Icon/ChevronDown master is 16×16 with a 1px vector stroke; NumberInput uses 11×11 instances and rotates one for Increase. Lucide source size=11/stroke=2 from a 24px viewBox renders about 0.92px versus the catalog icon scaled from 16px/1px at about 0.69px. The live Design ahead badge and its visible note accurately record this visual delta; the shared icon was not changed."
+    },
+    "documentationAndLayout": {
+      "status": "PASS",
+      "evidence": "The source path is editable and the live description now says no explicit min/max are configured or exposed by this wrapper, while preserving the Base UI step defaults and focus/error behavior. The doc root is 1048×584 vertical Auto Layout with HUG height. Recursive inspection found no GRID nodes. Content, source, caller, and example containers use HUG height where appropriate; only source-backed controls have fixed 28px/40px geometry."
+    },
+    "visualRender": {
+      "status": "PASS",
+      "evidence": "Fresh live screenshot shows readable two-column source/examples, complete standalone control, visible focus and hover examples, 40px coarse-pointer buttons, separate required FormField with asterisk/description, and separate red error composition. No clipping or overflow is visible."
+    }
+  },
+  "repairReReviews": [
+    {
+      "defect": "The initial artifact misidentified VariableID:6:260 as Base/number/4.",
+      "repair": "Updated design.json to identify 6:260 as Layout/xs, a 4px alias of Base/number/4 VariableID:6:156.",
+      "reReview": "PASS: the live variable registry and master itemSpacing binding confirm the alias and value."
+    },
+    {
+      "defect": "The initial artifact described the input well shadow as a local override and claimed no matching shared effect style existed.",
+      "repair": "Updated design.json to record reuse of the shared CMS/Well effect style.",
+      "reReview": "PASS: live input 62:580 effectStyleId resolves to CMS/Well with 2px offset, 6px blur, and 15% black."
+    },
+    {
+      "defect": "The initial documentation said 'No bounds,' which could overstate the absence of Base UI's internal stepper boundary.",
+      "repair": "Changed live copy to 'No explicit min/max are configured or exposed by this wrapper'; design metadata records the inherited ±Number.MAX_SAFE_INTEGER step boundary.",
+      "reReview": "PASS: live text matches; wrapper passes no min/max and installed Base UI source confirms its internal boundary defaults."
+    }
+  ],
+  "limitations": [
+    "No product source files were changed.",
+    "No tests or builds were run; source behavior and installed Base UI defaults were inspected directly. Figma specimens are static rather than a runtime interaction test."
+  ]
+}

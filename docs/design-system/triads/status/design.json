@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "task": "status",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "scope": "StatusBadge / StatusGlyph masters and documentation section",
+  "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+  "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+  "sourceArtifact": "/tmp/three-acts-figma-triads/status/code.json",
+  "sourcePaths": [
+    "apps/cms/src/components/atoms/status.tsx",
+    "apps/cms/src/components/atoms/status-meta.ts",
+    "apps/cms/src/components/atoms/styles.ts",
+    "apps/cms/src/components/atoms/index.ts"
+  ],
+  "inspectedNodeIds": [
+    "73:332",
+    "7:280",
+    "7:285",
+    "7:290",
+    "7:295",
+    "25:30",
+    "25:36",
+    "45:158",
+    "45:159",
+    "45:160",
+    "45:165",
+    "45:166",
+    "57:100",
+    "7:281",
+    "7:286",
+    "7:291",
+    "7:296",
+    "25:31",
+    "25:37"
+  ],
+  "changes": {
+    "masters": [
+      {
+        "key": "Status/Published",
+        "id": "7:280",
+        "slotId": "7:281",
+        "artworkId": "98:2301",
+        "icon": "CircleCheck",
+        "slot": "16×16",
+        "svg": "13×13",
+        "gap": 6,
+        "gapVariable": "VariableID:8:2"
+      },
+      {
+        "key": "Status/Draft",
+        "id": "7:285",
+        "slotId": "7:286",
+        "artworkId": "98:2304",
+        "icon": "PencilLine",
+        "slot": "16×16",
+        "svg": "13×13",
+        "gap": 6,
+        "gapVariable": "VariableID:8:2"
+      },
+      {
+        "key": "Status/Queued",
+        "id": "7:290",
+        "slotId": "7:291",
+        "artworkId": "98:2308",
+        "icon": "Clock",
+        "slot": "16×16",
+        "svg": "13×13",
+        "gap": 6,
+        "gapVariable": "VariableID:8:2"
+      },
+      {
+        "key": "Status/Unpublished",
+        "id": "7:295",
+        "slotId": "7:296",
+        "artworkId": "98:2311",
+        "icon": "EyeOff",
+        "slot": "16×16",
+        "svg": "13×13",
+        "gap": 6,
+        "gapVariable": "VariableID:8:2"
+      },
+      {
+        "key": "Status/Draft/Live",
+        "id": "25:30",
+        "slotId": "25:31",
+        "artworkId": "98:2316",
+        "icon": "PencilLine",
+        "slot": "16×16",
+        "svg": "13×13",
+        "gap": 6,
+        "gapVariable": "VariableID:8:2"
+      },
+      {
+        "key": "Status/Queued/Live",
+        "id": "25:36",
+        "slotId": "25:37",
+        "artworkId": "98:2320",
+        "icon": "Clock",
+        "slot": "16×16",
+        "svg": "13×13",
+        "gap": 6,
+        "gapVariable": "VariableID:8:2"
+      }
+    ],
+    "iconColors": {
+      "CircleCheck": "Theme/color/success (VariableID:6:224)",
+      "PencilLine": "Theme/color/draft (VariableID:6:225)",
+      "Clock": "Theme/color/pending (VariableID:6:226)",
+      "EyeOff": "Theme/color/muted (VariableID:6:217)",
+      "liveDotFill": "Theme/color/success (VariableID:6:224)",
+      "liveDotBorder": "Theme/color/surface (VariableID:6:208)"
+    },
+    "pencilLineDifference": "Source StatusBadge uses Lucide PencilLine, whose first path is M13 21h8. Figma's 13px export scales that path to M7.04167 11.375H11.375 (13/24 scale); the remaining two PencilLine paths are preserved. The canonical shared Icon/Pencil catalog master remains read-only and does not gain this underline.",
+    "pencilLineEvidence": {
+      "artFrameId": "98:2304",
+      "slotId": "7:286",
+      "slotSize": "16×16",
+      "artSize": "13×13",
+      "exportedViewBox": "0 0 13 13",
+      "stroke": "#E7A15A",
+      "strokeWidth": "1.08333px (2×13/24)",
+      "lineCap": "round",
+      "lineJoin": "round",
+      "vectorPaths": [
+        "M 0 0 L 4.333333492279053 0",
+        "M 0 0 L 2.1666667461395264 2.1666667461395264",
+        "M 10.385882033478753 2.6067063763735296 C 10.672266121199112 2.3203940965867407 10.833183998899939 1.9320429668886507 10.833234786987305 1.5270854807527525 C 10.83328557507467 1.1221279946168543 10.672464969756334 0.7337363784620187 10.38615271805478 0.4473522949433295 C 10.099840466353225 0.16096821142464035 9.711488911241396 0.00005080614913462496 9.306531419164184 1.2028623219949742e-8 C 8.901573927086972 -0.00005078209188818506 8.513182111518761 0.1607692337269337 8.226798023798402 0.44708148122787217 L 0.9977146128241674 7.677790185007325 C 0.8719501081979255 7.803186136731507 0.7789428241108496 7.957578172375671 0.7268812635961166 8.12737349680396 L 0.011339483051158847 10.484707578583281 C -0.002659729605173142 10.531552374439292 -0.0037170039575831638 10.581312530146697 0.008279688870614263 10.628709704621897 C 0.020276381698811692 10.676106879097098 0.04487964556999554 10.719372836834621 0.07947916134737633 10.753916816405486 C 0.11407867712475711 10.78846079597635 0.15738392334217083 10.81299415607966 0.20480030859418924 10.824914693472637 C 0.25221669384620765 10.836835230865615 0.3019756557071754 10.835698567135307 0.34879790058344023 10.821624119571897 L 2.7066732246710665 10.106624253403487 C 2.876306525046513 10.055031173453052 3.030683695321377 9.962589954514671 3.156256543063741 9.83741501558128 L 10.385882033478753 2.6067063763735296 Z"
+      ],
+      "svg": "<svg width=\"13\" height=\"13\" viewBox=\"0 0 13 13\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M7.04167 11.375H11.375\" stroke=\"#E7A15A\" stroke-width=\"1.08333\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M8.125 2.70834L10.2917 4.875\" stroke=\"#E7A15A\" stroke-width=\"1.08333\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M11.4693 3.68984C11.7556 3.40352 11.9166 3.01517 11.9166 2.61022C11.9167 2.20526 11.7558 1.81687 11.4695 1.53048C11.1832 1.2441 10.7949 1.08318 10.3899 1.08313C9.98494 1.08308 9.59655 1.2439 9.31017 1.53021L2.08108 8.76092C1.95532 8.88632 1.86231 9.04071 1.81025 9.2105L1.09471 11.5678C1.08071 11.6147 1.07965 11.6644 1.09165 11.7118C1.10364 11.7592 1.12825 11.8025 1.16285 11.837C1.19745 11.8716 1.24075 11.8961 1.28817 11.908C1.33558 11.92 1.38534 11.9188 1.43217 11.9048L3.79004 11.1898C3.95967 11.1382 4.11405 11.0457 4.23962 10.9205L11.4693 3.68984Z\" stroke=\"#E7A15A\" stroke-width=\"1.08333\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    "glyphMasterEvidence": [
+      {
+        "id": "7:280",
+        "name": "Published",
+        "gap": 6,
+        "slot": {
+          "id": "7:281",
+          "width": 16,
+          "height": 16
+        },
+        "art": {
+          "id": "98:2301",
+          "name": "Lucide/CircleCheck / 13px",
+          "width": 13,
+          "height": 13
+        }
+      },
+      {
+        "id": "7:285",
+        "name": "Draft",
+        "gap": 6,
+        "slot": {
+          "id": "7:286",
+          "width": 16,
+          "height": 16
+        },
+        "art": {
+          "id": "98:2304",
+          "name": "Lucide/PencilLine / 13px",
+          "width": 13,
+          "height": 13
+        }
+      },
+      {
+        "id": "7:290",
+        "name": "Queued",
+        "gap": 6,
+        "slot": {
+          "id": "7:291",
+          "width": 16,
+          "height": 16
+        },
+        "art": {
+          "id": "98:2308",
+          "name": "Lucide/Clock / 13px",
+          "width": 13,
+          "height": 13
+        }
+      },
+      {
+        "id": "7:295",
+        "name": "Unpublished",
+        "gap": 6,
+        "slot": {
+          "id": "7:296",
+          "width": 16,
+          "height": 16
+        },
+        "art": {
+          "id": "98:2311",
+          "name": "Lucide/EyeOff / 13px",
+          "width": 13,
+          "height": 13
+        }
+      },
+      {
+        "id": "25:30",
+        "name": "Status / Draft / Live",
+        "gap": 6,
+        "slot": {
+          "id": "25:31",
+          "width": 16,
+          "height": 16
+        },
+        "art": {
+          "id": "98:2316",
+          "name": "Lucide/PencilLine / 13px",
+          "width": 13,
+          "height": 13
+        }
+      },
+      {
+        "id": "25:36",
+        "name": "Status / Queued / Live",
+        "gap": 6,
+        "slot": {
+          "id": "25:37",
+          "width": 16,
+          "height": 16
+        },
+        "art": {
+          "id": "98:2320",
+          "name": "Lucide/Clock / 13px",
+          "width": 13,
+          "height": 13
+        }
+      }
+    ]
+  },
+  "documentation": {
+    "boardId": "45:158",
+    "pageId": "6:271",
+    "title": "StatusBadge / StatusGlyph",
+    "sourcePath": "apps/cms/src/components/atoms/status.tsx · apps/cms/src/components/atoms/status-meta.ts",
+    "sync": "Synced",
+    "editableCodeInstanceId": "45:166",
+    "sourceSyncInstanceId": "57:100",
+    "newStatusGlyphSpecimenId": "105:3312",
+    "composedRecordSpecimenId": "105:3344",
+    "addedContent": [
+      "Public StatusGlyph icon-only API, status required, default size 13px",
+      "Caller-owned accessible label example using statusDescriptions.draft",
+      "All six registered publish-status cases and generic tone/label branch",
+      "Exact live rule: Draft and Queued with a live snapshot show a 6px dot; Published and Unpublished never do",
+      "Separate illustrative caller composition with an editorial record and Draft/Live badge"
+    ],
+    "geometry": {
+      "width": 1048,
+      "height": 1212,
+      "layout": "VERTICAL",
+      "heightSizing": "HUG"
+    },
+    "newSpecimensUse": "HORIZONTAL/VERTICAL Auto Layout only; no GRID and no fixed content heights.",
+    "textColorBinding": "Theme/color/text (VariableID:6:216), resolves to #efefee in the current Dark mode",
+    "titleNodeId": "45:160",
+    "introNodeId": "45:165",
+    "syncedProperty": {
+      "status": "Synced",
+      "source": "apps/cms/src/components/atoms/status.tsx · apps/cms/src/components/atoms/status-meta.ts",
+      "codeId": "45:166",
+      "sourceSyncId": "57:100"
+    },
+    "statusGlyphTextNodes": [
+      {
+        "id": "105:3313",
+        "name": "StatusGlyph section title",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3314",
+        "name": "StatusGlyph section description",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3321",
+        "name": "Published caller label",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3328",
+        "name": "Draft caller label",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3334",
+        "name": "Queued to publish caller label",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3342",
+        "name": "Unpublished caller label",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3343",
+        "name": "StatusGlyph accessible code",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3345",
+        "name": "Status composition title",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3346",
+        "name": "Status composition note",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3349",
+        "name": "Editorial record title",
+        "colorBinding": "VariableID:6:216"
+      },
+      {
+        "id": "105:3350",
+        "name": "Editorial record accessible description",
+        "colorBinding": "VariableID:6:216"
+      }
+    ]
+  },
+  "currentStatusKeys": {
+    "Status/Published": "7:280",
+    "Status/Draft": "7:285",
+    "Status/Queued": "7:290",
+    "Status/Unpublished": "7:295",
+    "Status/Draft/Live": "25:30",
+    "Status/Queued/Live": "25:36"
+  },
+  "sourceParity": {
+    "layout": "13px Lucide glyph within 16px centered slot, 6px gap, 11.5px / 16px UI text, content-hugging wrapper without pill fill/border/padding or fixed overall height.",
+    "labels": [
+      "Published",
+      "Draft",
+      "Queued to publish",
+      "Unpublished"
+    ],
+    "liveMarkerRule": "Boolean(live) && (status === 'draft' || status === 'queued_to_publish'); Published and Unpublished never show it.",
+    "accessibility": "Standard badge label is readable. Glyph SVG is aria-hidden. Compact badge is aria-hidden and caller supplies tooltip/description. StatusGlyph exposes no text and caller owns accessible meaning. Dot has role=img and aria-label.",
+    "glyphMapping": {
+      "published": "CircleCheck",
+      "draft": "PencilLine",
+      "queued_to_publish": "Clock",
+      "not_published": "EyeOff"
+    },
+    "genericToneBranch": "Documented as a separate {tone,label} StatusBadge branch, not a PublishStatus or extra Figma key."
+  },
+  "visualReview": {
+    "screenshotPath": "/tmp/three-acts-figma-triads/status/status-documentation.png",
+    "capture": "Figma frame screenshot at scale 0.75 after Theme/color/text binding",
+    "result": "PASS. Final image shows all six status cases, readable editable StatusGlyph/caller-label sample, exact live-dot copy, and the separate Draft/Live record composition without clipping or dark-on-dark text.",
+    "dimensions": "1048×1212 board; screenshot PNG exported inline from Figma"
+  },
+  "createdNodeIds": [
+    "98:2301",
+    "98:2304",
+    "98:2308",
+    "98:2311",
+    "98:2316",
+    "98:2320",
+    "105:3312",
+    "105:3344",
+    "105:3313",
+    "105:3314",
+    "105:3321",
+    "105:3328",
+    "105:3334",
+    "105:3342",
+    "105:3343",
+    "105:3345",
+    "105:3346",
+    "105:3349",
+    "105:3350"
+  ],
+  "modifiedNodeIds": [
+    "7:280",
+    "7:285",
+    "7:290",
+    "7:295",
+    "25:30",
+    "25:36",
+    "45:158",
+    "45:160",
+    "45:165",
+    "45:166",
+    "57:100"
+  ]
+}

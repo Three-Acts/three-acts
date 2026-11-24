@@ -1,0 +1,129 @@
+{
+  "artifact": "independent-verification",
+  "task": "tooltip",
+  "revision": 2,
+  "verifiedAt": "2026-11-08",
+  "status": "PASS",
+  "summary": "Tooltip master, source contract, editable documentation, composed example, bindings, recursive sizing and current render pass. The CodeSync claim is correctly scoped to apps/cms/src/components/atoms/tooltip.tsx. A linked ArrowLeft dependency has its own separately documented Design ahead icon difference.",
+  "evidence": {
+    "codeArtifact": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/code.json",
+      "revision": 2,
+      "sha256": "b38f8a18b1bb7315716c651a8e17d839626d988bbb3c1725e08bd3731c053e0c",
+      "independentlyInspected": true,
+      "sourceHashCheckPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/source-hash-check.json",
+      "sourceHashResult": "PASS: all 16 listed files match current SHA-256 values."
+    },
+    "designArtifact": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/design.json",
+      "revision": 1,
+      "sha256": "aba678d14abb55307c0aaecfa72b0ed4e7e030f0ea05b76136f66c4af958be47",
+      "statusAtHandoff": "ready_for_independent_verification"
+    },
+    "liveFigma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "route": "Shared Desktop Broker via scripts/figma/triads/desktop-call.mjs; no direct MCP call or manual lease.",
+      "nativeFileName": "Three Acts",
+      "targetMaster": "22:46",
+      "masterAncestry": [
+        "22:46 COMPONENT Tooltip",
+        "73:393 FRAME Tooltip / Master",
+        "60:2 PAGE Masters"
+      ],
+      "documentationAncestry": [
+        "45:208 FRAME Tooltip",
+        "6:271 PAGE Components — Core"
+      ],
+      "ancestryResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/verify-ancestry.native-response.json",
+      "masterResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/verify-master.native-response.json",
+      "masterStyleResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/verify-master-style.native-response.json",
+      "documentationResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/verify-docs.native-response.json"
+    },
+    "currentRender": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/verify-screenshot.png",
+      "nativeResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/verify-screenshot.native-response.json",
+      "sha256": "ad7f4f6bd4f459046e7db733de0189dc20cb728a4734f572e9c4ba2d54074f20",
+      "matchesDesignFinalScreenshotExactly": true,
+      "sourceDesignScreenshot": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/tooltip-final.png",
+      "bounds": {
+        "x": 3360,
+        "y": 1882,
+        "width": 1048,
+        "height": 872
+      },
+      "exportScale": 1.4961832061068703,
+      "visualReview": "Readable hierarchy and code, no clipping, no overlap, accurate popup and composed example. The page follows the Preflight title/source/description/nested example structure."
+    },
+    "source": {
+      "implementation": "apps/cms/src/components/atoms/tooltip.tsx:1-33",
+      "sharedPopupStyles": "apps/cms/src/components/atoms/styles.ts:63-67",
+      "tokens": "apps/cms/src/theme.css:9-25,58-80,98-100",
+      "motion": "apps/cms/src/styles.css:4-10,46-59",
+      "classMerge": "packages/utils/src/class-names.ts:14-27"
+    }
+  },
+  "checks": {
+    "sourcePublicApi": {
+      "result": "PASS",
+      "details": "Tooltip exposes required children: ReactElement<Record<string, unknown>>, required content: ReactNode and optional side top|bottom|left|right (default bottom). TooltipProvider is a separate export with fixed delay=400 and no visible UI. BaseTooltip Root/Trigger/Portal/Positioner/Popup are private implementation anatomy; no public Label, Trigger, className or controlled state API is invented."
+    },
+    "sourceBehaviorAndAssembly": {
+      "result": "PASS",
+      "details": "The private Base UI JSX is exact. The Back-to-table example matches record-editor.tsx:553-561; the rich ReactNode sample matches rich-text-editor.tsx:130-132. The real composition uses linked BareIconButton, Icon/ArrowLeft and Tooltip instances with Back to table content, bottom placement and a 6px gap."
+    },
+    "masterIdentityAndAncestry": {
+      "result": "PASS",
+      "details": "Fresh brokered ancestry resolves 22:46 as COMPONENT Tooltip under Masters 60:2; identity is preserved. The docs frame is 45:208 on Components — Core page 6:271."
+    },
+    "masterApiBoundary": {
+      "result": "PASS",
+      "details": "The only master text property is Label#22:1 (a Figma editing slot). The master description calls this the Tooltip popup visual and the documentation uses the actual React content prop. The Figma-only Label property is not misreported as a React prop; no Trigger/Content compound exports are invented."
+    },
+    "masterGeometryAndSizing": {
+      "result": "PASS",
+      "details": "Master 22:46 is horizontal Auto Layout with AUTO axis sizing and HUG width/height. Its current 134×26 size is content-derived; maxWidth is 240px, with no min/max height. Padding is 8px horizontal and 4px vertical, effective radius 4px, border 1px, and the text child is 11.5/16, FILL width capped at 222px, HUG height with textAutoResize HEIGHT."
+    },
+    "masterTokensAndEffect": {
+      "result": "PASS",
+      "details": "Fresh paint and variable reads show Theme/color/surface (#232323), Theme/color/muted (#A8A8A7), Theme/color/line-strong (#373736), Base typography Inter 11.5/16/400, Spacing/sm 8px and xs 4px, Layout/radius/default 4px and border/default 1px. The linked CMS/Popup effect style resolves to a 0,16,40px shadow at 55% black, matching --shadow-cms-popup."
+    },
+    "documentationContentAndSync": {
+      "result": "PASS",
+      "details": "The title row has an editable Doc / Code sync instance with exact editable path apps/cms/src/components/atoms/tooltip.tsx and Status=Synced. The board contains the exact private assembly, real caller JSX, rich ReactNode JSX, a separate linked composition, and a clearly labeled internal popup specimen. The Synced status is scoped to Tooltip's source file and popup styling; it is not a claim of automatic Figma/Git sync."
+    },
+    "typographyAndBindings": {
+      "result": "PASS",
+      "details": "The doc uses title 20/28, body 12/16 and code 11.5/18; these text values bind to existing variable aliases. The tooltip master typography and color/padding/border/radius bindings resolve to the existing Base, Theme, Layout and Spacing collections."
+    },
+    "recursiveLayout": {
+      "result": "PASS",
+      "details": "Fresh recursive traversal found zero GRID nodes in the master and documentation board. The board and its content sections use vertical or horizontal Auto Layout; all content-height containers HUG. No fixed-height popup, text, card, row or composition containers were found. The composed BareIconButton is source-backed at 24×24 and its linked ArrowLeft SVG frame is intrinsic at 16×16."
+    },
+    "pageOverlap": {
+      "result": "PASS",
+      "details": "The documentation frame has no bounding-box overlap with any of its 19 page-level siblings."
+    },
+    "visualRender": {
+      "result": "PASS",
+      "details": "A fresh current-runtime screenshot of 45:208 was captured through the broker and visually reviewed. Its SHA-256 exactly matches tooltip-final.png; the composition and popup specimen are clear and readable with no clipping or overlap."
+    },
+    "composedIconDependency": {
+      "result": "PASS_WITH_KNOWN_SEPARATE_DESIGN_AHEAD",
+      "details": "The linked Icon/ArrowLeft master is currently 16×16 with 1px round vectors, while the actual record-editor source call uses lucide-react ArrowLeft size={16} with the default 2-unit stroke (nominal 1.33px). The Icon/ArrowLeft triad independently records this as Design ahead. Tooltip's Synced status is correctly scoped to tooltip.tsx; it does not mean the external icon's source stroke is identical."
+    },
+    "runtimeInteractions": {
+      "result": "NOT_EXERCISED",
+      "details": "The static native design verifies the documented API and visual state, not Base UI keyboard/pointer/touch activation, browser collision behavior or motion. No tests/builds were requested or run."
+    }
+  },
+  "observations": [
+    "Tooltip's composition links the shared ArrowLeft master. The source stroke difference is recorded in the separate Icon/ArrowLeft documentation; the Tooltip source status remains scoped to the Tooltip popup component.",
+    "The initial read-only master request used an unavailable text-style getter and failed with TypeError: not a function. It made no changes. A guarded retry and all subsequent reads completed successfully."
+  ],
+  "changesByVerifier": {
+    "figmaMutations": 0,
+    "productSourceEdits": 0,
+    "testsOrBuilds": 0
+  },
+  "component": "Tooltip"
+}

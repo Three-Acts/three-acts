@@ -1,0 +1,196 @@
+{
+  "artifact": "code",
+  "task": "glyph_image",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/Image",
+    "figmaNodeId": "17:82",
+    "kind": "glyph"
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 10, 20-21, 38-39, 59-60: package identity/version/license, module/types entries, React peer support"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/image.mjs",
+      "evidence": "lines 10-22: Image icon data, 24-unit base size, rect/circle/path geometry, and generated forward-ref export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 1001: public named exports Image, ImageIcon and LucideImage point to the same implementation"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 34-42, 11404: Image is LucideIcon; LucideProps extends SVG attributes and exposes size, absoluteStrokeWidth and nonScalingStroke"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: runtime SVG defaults including 24x24, currentColor stroke and width 2"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-23, 24-50, 55-58: viewBox, size/width/height and stroke-width calculations, class and aria behavior, and geometry generation"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26: generated Image is React.forwardRef and forwards SVG props and SVGSVGElement ref"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65: runtime props/context resolution, accessibility-attribute handling, SVG rendering and forwarded ref"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 JSON property Image: 24x24 static Lucide SVG donor with rect, circle and path; black stroke is an export placeholder, unlike runtime currentColor"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "evidence": "lines 4, 97-106: imports Lucide Image and uses it as the decorative fallback glyph inside AssetTile.Icon when image media fails"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "evidence": "lines 3, 74-90, 231-244: uses decorative Image glyph at 20px in single-image and gallery drop zones"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "evidence": "lines 1-2, 41-55, 112-129, 142-169: chooses the Image glyph for image asset kind, at 20px in empty dropzone and 22px in fallback preview"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "evidence": "lines 8-28, 96-123: public icon prop accepts ReactNode and renders it in the dropzone; no Image-specific behavior"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "evidence": "lines 58-74: Preview and Icon are internal composition wrappers; Icon centers caller-provided children in the preview"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "lines 14-25: CMS dark palette defines --color-cms-muted as #A8A8A7, consumed by text-cms-muted on the SVG"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "component": {
+    "publicExport": "Image",
+    "additionalPublicAliases": [
+      "ImageIcon",
+      "LucideImage"
+    ],
+    "implementationExport": "Image",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "image",
+    "exportForm": "Named React.forwardRef SVG component; ref points to SVGSVGElement.",
+    "signature": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "props": "Accepts size, width, height, strokeWidth, color and all SVG props (including className, style, aria-label, aria-hidden, role, title and event handlers); ref is forwarded. Children are accepted through SVGProps. The icon has no product-specific slot or composition API.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-image"
+      ]
+    },
+    "sizing": "size sets both SVG width and height. Explicit width and height each override size independently; viewBox stays 0 0 24 24. strokeWidth is measured in viewBox units, so the default 2 renders at 2*renderedSize/24 CSS px for a square SVG when absoluteStrokeWidth is false. At sizes 20 and 22 used by CMS callers, that is approximately 1.67px and 1.83px. absoluteStrokeWidth compensates for rendered size (deprecated in favor of nonScalingStroke); nonScalingStroke applies vector-effect=non-scaling-stroke.",
+    "accessibility": "All inspected CMS usages explicitly pass aria-hidden=true because the glyph is decorative. Without an aria-* prop, role, title or children, Lucide supplies aria-hidden=true by default. The owning dropzone/control supplies its own accessible labeling.",
+    "stateAndInteraction": "The SVG glyph has no state, variants or interaction. File selection, upload/rejection and media-failure states belong to FileDropZone, AssetControl, ImageControl, ImageGalleryControl or ImageCard; this icon is only passed/rendered as a decorative child."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "tag": "rect",
+        "attributes": {
+          "width": "18",
+          "height": "18",
+          "x": "3",
+          "y": "3",
+          "rx": "2",
+          "ry": "2"
+        }
+      },
+      {
+        "tag": "circle",
+        "attributes": {
+          "cx": "9",
+          "cy": "9",
+          "r": "2"
+        }
+      },
+      {
+        "tag": "path",
+        "attributes": {
+          "d": "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
+        }
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-image\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect><circle cx=\"9\" cy=\"9\" r=\"2\"></circle><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path></svg>",
+    "rawVectorColorNote": "scripts/figma/icons.json stores stroke=#000000 as a static vector-donor placeholder. The React component default is stroke=currentColor and caller CSS provides its visible color."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "4, 97-106",
+      "jsx": "import { Image as ImageIcon } from \"lucide-react\";\n\n<AssetTile.Preview aspectRatio={aspectRatio}>\n  {mediaFailed ? (\n    <AssetTile.Icon>\n      <ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n    </AssetTile.Icon>\n  ) : (\n    <img\n      alt={image.alt ?? \"\"}\n      className=\"absolute inset-0 h-full w-full object-contain\"\n      draggable={false}\n      onError={() => setMediaFailed(true)}\n      onLoad={(event) => {\n        const target = event.currentTarget;\n        setNaturalSize({ width: target.naturalWidth, height: target.naturalHeight });\n      }}\n      src={image.src}\n    />\n  )}\n</AssetTile.Preview>",
+      "compositionBehavior": "When the image preview fails, the Image glyph is centered in the preview by the internal AssetTile.Icon wrapper and represents an unavailable image. It is decorative; no icon action or label is added."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "lines": "3, 74-90",
+      "jsx": "import { Image as ImageIcon } from \"lucide-react\";\n\n<FileDropZone\n  accept={field.accept}\n  describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n  icon={<ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={20} />}\n  inputId={inputId}\n  browseButtonRef={setBrowseRef}\n  isUploading={isUploading}\n  onFiles={(files) => {\n    const file = files[0];\n    if (file) {\n      setHasRejectedFile(false);\n      rememberFocus(\"alt\");\n      onFile(file);\n    }\n  }}\n  onRejected={() => setHasRejectedFile(true)}\n  subtitle=\"or click to browse for a file\"\n  title=\"Drag your image here\"\n/>",
+      "compositionBehavior": "For an empty editable single-image field, FileDropZone renders the decorative Image glyph above its title and browse button. File filtering, interaction and accessible naming are on FileDropZone/ImageControl. The image-gallery variant uses the same 20px glyph and FileDropZone composition."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "1-2, 41-55, 112-129, 142-169",
+      "jsx": "function renderKindIcon(kind: AssetKind, size: number) {\n  if (kind === \"image\") {\n    return <ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={size} />;\n  }\n\n  if (kind === \"video\") {\n    return <Film aria-hidden=\"true\" className=\"text-cms-muted\" size={size} />;\n  }\n\n  return <FileText aria-hidden=\"true\" className=\"text-cms-muted\" size={size} />;\n}\n\n<FileDropZone\n  accept={accept}\n  icon={renderKindIcon(kind, 20)}\n  describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n  inputId={inputId}\n  isUploading={isUploading}\n  onFiles={(files) => {\n    const file = files[0];\n    if (file) {\n      acceptFile(file);\n    }\n  }}\n  onRejected={() => setHasRejectedFile(true)}\n  subtitle=\"or click to browse for a file\"\n  title={`Drag your ${kindNoun(kind)} here`}\n/>\n\n<AssetTile.Preview>\n  {kind === \"image\" && !mediaFailed ? (\n    <img\n      alt=\"\"\n      className=\"size-full object-cover\"\n      onError={() => setMediaFailed(true)}\n      onLoad={(event) => {\n        const target = event.currentTarget;\n        setNaturalSize({ width: target.naturalWidth, height: target.naturalHeight });\n      }}\n      src={value}\n    />\n  ) : kind === \"video\" && !mediaFailed ? (\n    <video\n      className=\"size-full object-contain\"\n      muted\n      onError={() => setMediaFailed(true)}\n      playsInline\n      preload=\"metadata\"\n      src={value}\n    />\n  ) : (\n    <AssetTile.Icon>{renderKindIcon(kind, 22)}</AssetTile.Icon>\n  )}\n</AssetTile.Preview>",
+      "compositionBehavior": "AssetControl selects the Image glyph only when the current asset kind is image. It appears at 20px in the empty dropzone and 22px in a preview fallback; the same helper selects Film or FileText for other kinds."
+    }
+  ],
+  "callerStyleAndTokens": {
+    "wrapperExports": "Image is not a Three Acts component. It is passed as ReactNode to the public FileDropZone icon prop or rendered as child content inside the internal AssetTile.Icon wrapper. Those wrappers own layout; the glyph owns no padding, gap, text or font.",
+    "cssClass": "text-cms-muted",
+    "colorToken": "--color-cms-muted",
+    "darkValue": "#A8A8A7",
+    "sourcePath": "apps/cms/src/theme.css",
+    "sourceLine": 24,
+    "colorBehavior": "The React SVG stroke uses currentColor and inherits the text-cms-muted class. The static black stroke in icons.json is not a product color token.",
+    "fontAndSpacing": "None on the SVG. The empty FileDropZone owns its layout: flex column, gap-1 (4px), padding 16px, min-height 112px, centered. AssetTile.Icon centers its child in the preview box. These are parent properties, not Image glyph padding/spacing."
+  },
+  "sizingReconciliation": {
+    "actualCallerSizesCssPx": [
+      20,
+      22
+    ],
+    "renderedStrokeAtDefaultStrokeWidthCssPx": [
+      1.666667,
+      1.833333
+    ],
+    "designSystemCatalogTarget": {
+      "widthCssPx": 16,
+      "heightCssPx": 16,
+      "opticalStrokeCssPx": 1
+    },
+    "status": "The canonical catalog design target is 16x16 with a 1px optical stroke. Current source callers explicitly render 20px and 22px with Lucide's default 2-unit stroke (about 1.67px and 1.83px on screen). The Figma target is intentionally catalog-scaled and should not be described as literal caller sizing/stroke parity."
+  },
+  "designAcceptanceChecks": [
+    "Render the exact Image geometry in a 24x24 viewBox: rounded-square frame, small upper-left circle, and lower-right landscape path from the installed Lucide 1.43.0 vector.",
+    "Represent this standalone catalog glyph at 16x16 with 1px optical stroke per the icon-catalog design target; explicitly retain the mismatch from actual 20px/22px CMS callsites and their default 2-unit stroke.",
+    "Use the source semantics of an inherited currentColor stroke. Do not substitute the black placeholder from scripts/figma/icons.json as a product color.",
+    "Show only source-backed decorative contexts: the Image glyph in a FileDropZone or the missing-media fallback in an AssetTile preview. It has no own variants, state, event behavior, accessible name or extra wrapper API.",
+    "Keep caller-specific dimensions (20px for dropzones, 22px for preview fallback) and text-cms-muted styling truthful in the composition/example; do not imply the 16px catalog master is exact code-parity."
+  ]
+}

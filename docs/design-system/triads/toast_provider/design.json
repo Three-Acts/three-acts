@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "task": "toast_provider",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "authority": "Scoped ToastProvider documentation update on Components — Overlays; no product-source edits, no new ToastProvider master, and no shared documentation-master edits.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/toast_provider/code.json",
+    "sha256": "d5b0b93fab956b7943117cf9e4de52315ea3e70209a30c44abb31ee846c50055",
+    "sourceRevision": "current workspace source inspected 2026-11-07"
+  },
+  "manifest": {
+    "kind": "component",
+    "figmaKeys": [],
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/toast.tsx"
+    ]
+  },
+  "summary": "Updated the existing Toast documentation board rather than inventing a visual provider component. The public provider/hook contract and a real useToast consumer now appear in the editable Doc / Code example. The existing internal Toast specimen remains linked to its Toast master. The sync badge is Code ahead while that specimen still differs from source.",
+  "inspectedIds": {
+    "page": "6:274",
+    "toastBoard": "70:225",
+    "titleRow": "70:226",
+    "title": "70:227",
+    "docCodeSyncInstance": "70:228",
+    "summary": "70:232",
+    "codeExampleInstance": "70:233",
+    "codeExampleMaster": "38:56",
+    "codeExampleText": "I70:233;38:57",
+    "toastSpecimenLabel": "70:237",
+    "toastSpecimen": "70:238",
+    "toastMaster": "13:124",
+    "codeAheadVariant": "56:17"
+  },
+  "changedIds": [
+    "70:232",
+    "I70:233;38:57",
+    "70:228"
+  ],
+  "createdIds": [],
+  "removedIds": [],
+  "documentationPatch": {
+    "summaryNodeId": "70:232",
+    "summaryBefore": "CMS toast provider and hook for push/update/dismiss transient feedback. ToastProvider owns the viewport/list; individual Toast is not exported. ToastTone is loading|success|error|info. ToastOptions includes title, optional description and duration; omitted duration stays until updated/dismissed. Update/dismiss by returned ID.",
+    "summaryAfter": "CMS ToastProvider wraps the app and mounts a portal viewport fixed bottom-right (14px offsets, 320px preferred width, up to four cards; newest nearest the corner). Public API: useToast().push/update/dismiss; tones are loading, success, error, and info. Title is required; description is optional. Omitted or zero duration stays open; positive duration auto-dismisses. Toast cards are internal and not exported.",
+    "codeTextNodeId": "I70:233;38:57",
+    "codeBefore": "<ToastProvider>\n  <App />\n</ToastProvider>\n\n// inside a descendant:\nconst toast = useToast();\nconst id = toast.push({ tone: \"success\", title: \"Saved\", duration: 3000 });",
+    "codeAfter": "<ToastProvider>{children}</ToastProvider>\n\n// NoticeToasts excerpt (cms-workspace.tsx)\nconst toast = useToast();\nconst message = notice;\nwindow.setTimeout(() => {\n  toast.push({ tone: \"success\", title: message, duration: 4000 });\n}, 0);",
+    "sourceEvidence": "Provider setup reflects apps/cms/src/components/atoms/toast.tsx:54-65. Consumer excerpt is a source-backed portion of NoticeToasts in apps/cms/src/screens/cms-workspace.tsx:251-265; it shows useToast and the actual success push/duration."
+  },
+  "syncStatus": {
+    "instanceId": "70:228",
+    "before": "Synced",
+    "after": "Code ahead",
+    "beforeVariantId": "56:9",
+    "afterVariantId": "56:17",
+    "reason": "The linked Toast specimen still shows only icon and title; source Toast.Root also contains an optional Description and a labeled Close control. The badge now avoids claiming complete parity while toast-card work is outstanding.",
+    "sourcePathOverridePreserved": "components/atoms/toast.tsx",
+    "sharedCodeSyncMasterModified": false
+  },
+  "runtimeSurface": {
+    "specimenId": "70:238",
+    "mainComponentId": "13:124",
+    "relationship": "Existing internal Toast card instance; not a public exported Toast API and not changed by this task.",
+    "providerSummary": "The provider mounts the bottom-right portal viewport and internal ToastList; the public callable contract is useToast().push/update/dismiss."
+  },
+  "sourceParity": {
+    "provider": "ToastProvider wraps children and owns Toast.Provider timeout=0 / limit=4 plus portal viewport; description states bottom-right 14px offsets, 320px preferred width and four-item cap.",
+    "hook": "The editable code example demonstrates the exported useToast hook and a real source caller pattern, with the source duration of 4000ms.",
+    "publicApi": "No standalone Toast card, trigger, or action slot is claimed. Cards are explicitly labeled internal.",
+    "syncBadge": "Code ahead accurately describes remaining card-level parity work; this task did not edit Toast master 13:124 or specimen 70:238."
+  },
+  "styleAndTokens": {
+    "newBindings": [],
+    "newTokens": [],
+    "newStyles": [],
+    "reused": "Existing Doc / Code example instance 70:233 linked to master 38:56; existing typography, surfaces, and Toast specimen/master remain in use.",
+    "sharedMastersModified": []
+  },
+  "layout": {
+    "boardId": "70:225",
+    "before": {
+      "width": 1048,
+      "height": 430
+    },
+    "after": {
+      "width": 1048,
+      "height": 464,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED"
+    },
+    "summaryText": {
+      "id": "70:232",
+      "textAutoResize": "HEIGHT",
+      "beforeHeight": 32,
+      "afterHeight": 48,
+      "width": 984
+    },
+    "codeExample": {
+      "instanceId": "70:233",
+      "beforeHeight": 152,
+      "afterHeight": 170,
+      "textNodeId": "I70:233;38:57",
+      "textAutoResize": "HEIGHT",
+      "beforeTextHeight": 126,
+      "afterTextHeight": 144,
+      "textWidth": 958
+    },
+    "grid": "No actual GRID layout added or changed.",
+    "heightRules": "The documentation board hugs content on its vertical axis; summary and code text auto-resize vertically. No fixed height was added."
+  },
+  "screenshots": [
+    {
+      "path": "/tmp/three-acts-figma-triads/toast_provider/toast-board.png",
+      "role": "Before-update live reference render",
+      "nodeId": "70:225",
+      "dimensions": "1048x430"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/toast_provider/toast-provider-board.png",
+      "role": "Post-update live render, final screenshot",
+      "nodeId": "70:225",
+      "dimensions": "1048x464"
+    }
+  ],
+  "behaviorChecks": [
+    "The code example remains an editable instance override; shared Doc / Code example master 38:56 was not changed.",
+    "The post-update screenshot shows the summary, provider/caller code, Code ahead badge, and existing Toast specimen without clipping or overlap.",
+    "The source provider and internal Toast card relationship is stated without inventing a visual ToastProvider master or public Toast API."
+  ],
+  "limitations": [
+    "The existing Toast specimen still represents one title-only example; toast_composition owns the Toast card master and its source parity work. Code ahead stays set until that visual difference is reconciled.",
+    "The snippet is intentionally an excerpt from the existing NoticeToasts consumer, not a new component or export."
+  ],
+  "statePatch": {}
+}

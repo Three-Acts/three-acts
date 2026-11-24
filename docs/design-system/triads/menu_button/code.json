@@ -1,0 +1,237 @@
+{
+  "artifact": "code",
+  "task": "menu_button",
+  "revision": 2,
+  "inspectedAt": "2026-11-08",
+  "target": {
+    "figmaKey": "MenuButton",
+    "figmaNodeId": "22:42",
+    "kind": "single public menu-trigger wrapper"
+  },
+  "sourceHashes": [
+    {
+      "path": "apps/cms/src/components/atoms/split-button.tsx",
+      "algorithm": "SHA-256",
+      "hash": "7038fdc9c05777be275730ee30c2040487376b85134a3a4bd2997ff49d66e48d",
+      "role": "manifest source path; defines MenuButton, MenuButtonOption and MenuButton internal assembly"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "algorithm": "SHA-256",
+      "hash": "983eb5a8dd3d95b8b7a163e5556098a31e7866ccfd03404590540349c5132898",
+      "role": "public barrel exports"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "algorithm": "SHA-256",
+      "hash": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "role": "shared button, focus, popup styles"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "algorithm": "SHA-256",
+      "hash": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "role": "CMS source tokens"
+    },
+    {
+      "path": "apps/cms/src/styles.css",
+      "algorithm": "SHA-256",
+      "hash": "f03eecd21d4cb2e2199cdc282c29f5bb5de6528aa926db3b48329ce5fa4bf6af",
+      "role": "popup motion rule"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "algorithm": "SHA-256",
+      "hash": "b08eacd4c7fb99df3ecd267dc0c410b3af76139ce7e6b2b2cdd90bf75af80a23",
+      "role": "caller wrapper and action-group composition"
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "algorithm": "SHA-256",
+      "hash": "6087378edd477872ec06e79acddfb9a7897686a95d23993fc1e69ebbbca47161",
+      "role": "actual UpdateItems caller and option states"
+    },
+    {
+      "path": "node_modules/@base-ui/react/menu/trigger/MenuTrigger.d.ts",
+      "algorithm": "SHA-256",
+      "hash": "2cafd4c1f32572e30104742eb899064cbd171596a0414e764ff828cfd41f1391",
+      "role": "resolved Base UI trigger prop contract"
+    },
+    {
+      "path": "node_modules/@base-ui/react/menu/root/MenuRoot.d.ts",
+      "algorithm": "SHA-256",
+      "hash": "4d51044e6c1ec6d5ea214f988029da7b29ca778e7d0b161e56d3bb07dc4865e3",
+      "role": "resolved Base UI root state and defaults"
+    },
+    {
+      "path": "node_modules/@base-ui/react/menu/item/MenuItem.d.ts",
+      "algorithm": "SHA-256",
+      "hash": "bfbe43b3a7fd7c39bd6e4bdd8c47494f8570de06bbae71efd2685b5b6cc6583c",
+      "role": "resolved Base UI item behavior and defaults"
+    }
+  ],
+  "sources": [
+    {
+      "path": "apps/cms/src/components/atoms/split-button.tsx",
+      "evidence": "lines 1-6 imports; lines 14-15 public MenuButtonOption alias; lines 62-70 local MenuButtonProps; lines 72-97 exported MenuButton and exact Base UI assembly"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "evidence": "line 15 exports MenuButton, SplitButton, SplitButtonOption and MenuButtonOption from the atom barrel"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 12-15 focusRing; lines 56-67 popup surface and shared popup motion class; lines 83-119 button variants, base dimensions and default sm size"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "lines 9-12 font families; lines 14-37 CMS colors; lines 61-79 type scale, radii and compact spacing explanation"
+    },
+    {
+      "path": "apps/cms/src/styles.css",
+      "evidence": "lines 46-59 cms-popup-motion transition and starting/ending styles"
+    },
+    {
+      "path": "node_modules/@base-ui/react/menu/trigger/MenuTrigger.d.ts",
+      "evidence": "lines 14-37 native button and Base UI trigger props, including disabled, handle, payload, delay, closeDelay and openOnHover; ref targets HTMLElement"
+    },
+    {
+      "path": "node_modules/@base-ui/react/menu/root/MenuRoot.d.ts",
+      "evidence": "lines 20-76 Menu.Root defaults, including defaultOpen=false, loopFocus=true, highlightItemOnHover=true, modal=true and optional controlled open/callback props not surfaced by this wrapper"
+    },
+    {
+      "path": "node_modules/@base-ui/react/menu/item/MenuItem.d.ts",
+      "evidence": "lines 12-41 item disabled/highlighted state, click handler and closeOnClick default true"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "evidence": "lines 4, 59-63 imports and Actions group; lines 152-155 UpdateItems wrapper"
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "evidence": "lines 387-392 and 408-430 actual composition and option callbacks"
+    }
+  ],
+  "component": {
+    "publicExports": [
+      "MenuButton",
+      "MenuButtonOption"
+    ],
+    "implementationPath": "apps/cms/src/components/atoms/split-button.tsx",
+    "barrelPath": "apps/cms/src/components/atoms/index.ts",
+    "relatedTypeDefinition": "export type MenuButtonOption = SplitButtonOption; SplitButtonOption is { disabled?: boolean; label: string; onSelect: () => void }.",
+    "propsTypeVisibility": "MenuButtonProps is a local non-exported type. MenuButtonOption is publicly re-exported; the MenuButtonProps symbol is not.",
+    "componentShape": "One public wrapper owns Base UI Menu.Root, Menu.Trigger, Menu.Portal, Menu.Positioner, Menu.Popup and mapped Menu.Item children. These are internal implementation parts, not exported MenuButton compound slots.",
+    "props": {
+      "label": "Required string rendered as visible trigger text before the built-in chevron.",
+      "options": "Required MenuButtonOption[]; each item has a required visible label, required zero-argument onSelect callback, and optional disabled flag.",
+      "align": "Optional 'start' | 'end' popup alignment; default is 'end'.",
+      "className": "Optional class appended/merged with the wrapper's computed trigger classes.",
+      "disabled": "Inherited native/Base UI trigger disabled state; explicitly passed to Menu.Trigger after the remaining trigger props are spread.",
+      "render": "Optional ReactElement<Record<string, unknown>> passed to Menu.Trigger for Base UI element composition, such as Toolbar.Button.",
+      "variant": "Optional ButtonVariant ('normal' | 'primary' | 'danger' | 'ghost'); default is 'normal'.",
+      "remainingTriggerProps": "All ComponentPropsWithRef<typeof Menu.Trigger> except children and className. Covers the trigger ref, native button props/events and forwarded DOM/aria/data props, plus Base UI props such as handle, payload, openOnHover, delay and closeDelay. The wrapper owns the visible children and className."
+    },
+    "notExposed": [
+      "No public Trigger, Popup, Item, Root or compound component exports.",
+      "No controlled open/defaultOpen state or Menu.Root open-change callback props.",
+      "No option selection/current-value state, selected prop or separate item renderer.",
+      "No size prop on MenuButton; it uses the default sm size from buttonVariants."
+    ],
+    "stateAndInteraction": {
+      "open": "The wrapper instantiates an uncontrolled Menu.Root with no root props. Base UI defaults it closed and owns open/close state, focus management and menu navigation. Root-level defaults include modal=true, loopFocus=true and highlightItemOnHover=true.",
+      "trigger": "Base UI Menu.Trigger normally renders a button. Activating it toggles the menu. Trigger props such as openOnHover, delay and closeDelay can be forwarded; disabled is explicitly forwarded.",
+      "items": "Options map in input order to Base UI Menu.Item. The label renders as item content and is also the React key, so sibling labels should be unique. disabled maps per item; onSelect maps to onClick. Base UI closes the popup on item click by default.",
+      "keyboard": "Base UI owns menu keyboard navigation and focus behavior. The trigger uses the shared focusRing utility. MenuButton supplies no state for chosen items.",
+      "motion": "Shared cms-popup-motion gives opacity and scale transitions of 150ms ease-out; app styles include a reduced-motion override."
+    },
+    "exactJSX": "<Menu.Root>\n  <Menu.Trigger\n    {...triggerProps}\n    className={cn(buttonVariants({ variant }), \"gap-1.5 pointer-coarse:min-h-10\", className)}\n    disabled={disabled}\n    render={render}\n  >\n    {label}\n    <ChevronDown size={13} />\n  </Menu.Trigger>\n  <Menu.Portal>\n    <Menu.Positioner align={align} className=\"z-60 outline-none\" sideOffset={4}>\n      <Menu.Popup className={cn(popupClass, \"min-w-46 p-1 text-ui\")}>\n        {options.map((option) => (\n          <Menu.Item\n            className=\"flex cursor-default items-center rounded-cms-sm px-2 py-1.5 outline-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-cms-raised\"\n            disabled={option.disabled}\n            key={option.label}\n            onClick={option.onSelect}\n          >\n            {option.label}\n          </Menu.Item>\n        ))}\n      </Menu.Popup>\n    </Menu.Positioner>\n  </Menu.Portal>\n</Menu.Root>",
+    "icon": {
+      "component": "ChevronDown from lucide-react",
+      "sourceSizeCssPx": 13,
+      "sourceStroke": "Lucide default 2 units in a 24x24 viewBox, about 1.08 CSS px at 13px; catalog target is 16px/1px and is design-ahead of this source use.",
+      "accessibility": "Decorative SVG following the visible label. Lucide defaults to aria-hidden when no accessible title/label is supplied."
+    }
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "152-155",
+      "jsx": "export function UpdateItems(props: Omit<ComponentPropsWithRef<typeof MenuButton>, \"label\"> & { label?: string }) {\n  return <MenuButton label=\"Update items\" {...props} />;\n}",
+      "compositionBehavior": "UpdateItems is a calling wrapper, not a MenuButton subcomponent. It supplies the visible label and forwards options and remaining supported trigger props."
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "lines": "409-429",
+      "jsx": "<RecordsToolbar.UpdateItems\n  options={[\n    { disabled: !selectedRecords.some((record) => record.publishStatus !== \"queued_to_publish\"), label: \"Queue to publish\", onSelect: () => void list.updateStatus(\"queued_to_publish\") },\n    { label: \"Move to draft\", onSelect: () => void list.updateStatus(\"draft\") },\n    {\n      disabled: !selectedRecords.some((record) => Boolean(record.liveValues)),\n      label: \"Unpublish\",\n      // Only live items change; the dialog says how many.\n      onSelect: () => {\n        const liveRecords = selectedRecords.filter((record) => Boolean(record.liveValues));\n        const uses = liveRecords.flatMap((record) => recordReferenceUses(data, collection.id, record) ?? []);\n        const distinct = uses.filter((use, index) => uses.findIndex((other) => other.collectionId === use.collectionId && other.id === use.id) === index);\n        setPendingUnpublish({\n          ids: liveRecords.map((record) => record.id),\n          selected: selectedRecords.length,\n          impact: describeDeleteImpact(collection.id, distinct)\n        });\n      }\n    }\n  ]}\n/>",
+      "compositionBehavior": "This exact source call appears inside RecordsToolbar.Actions at lines 392-430. The containing branch requires selection mode, selectedRecords.length > 0 and publishable. RecordsToolbar.UpdateItems supplies the visible label “Update items”. The three actions are Queue to publish, Move to draft and Unpublish; Queue and Unpublish can be disabled independently. The actual call does not pass render, align, className or variant."
+    }
+  ],
+  "visualContract": {
+    "theme": "Source CMS theme is Dark-only; the Figma Light theme is a design proposal, not current source parity.",
+    "trigger": {
+      "layout": "inline-flex, shrink-0, centered, rounded-cms, font-medium, leading-none, 6px gap, transition-colors. Width hugs label, icon and horizontal padding; no source fixed width.",
+      "height": "buttonVariants default size sm contributes h-6 (24px), px-2 (8px each side) and text-ui. Base variant does not accept a size prop on MenuButton.",
+      "pointerTarget": "Shared buttonVariants enforces min-height/min-width 40px for coarse pointers; MenuButton also specifies pointer-coarse:min-h-10. The appended className can further customize classes.",
+      "focus": "Shared focusRing: hidden at rest, visible accent outline at 2px with 2px offset.",
+      "variants": {
+        "normal": "cms-surface fill, cms-text, cms-raised hover, cms-control shadow.",
+        "primary": "cms-accent fill, cms-accent-ink text, cms-accent-hover hover and cms-accent-press active.",
+        "danger": "cms-danger-fill with cms-accent-ink text, danger-fill-hover and danger-fill-press.",
+        "ghost": "transparent fill, cms-muted text, cms-raised hover and cms-text on hover.",
+        "disabled": "Filled variants use cms-surface/cms-subtle and no shadow; ghost uses transparent/cms-subtle."
+      }
+    },
+    "triggerSpacing": "6px gap between label and 13px chevron; 8px horizontal padding per side. Source has no label truncation or width limit, so long labels increase intrinsic width unless caller className constrains it.",
+    "popup": {
+      "position": "Portal-positioned; align=end by default; sideOffset=4px; z-60. Positioner outline is removed.",
+      "surface": "Shared popup surface uses 8px corner radius, 1px cms-line-strong border, cms-surface fill, cms-text and cms-popup shadow with 150ms motion.",
+      "width": "min-w-46 is a 184px minimum; no fixed or maximum width is assigned.",
+      "items": "Popup uses p-1 (4px) and text-ui. Each item is flex/center with 3px radius, 8px horizontal/6px vertical padding, no explicit height. A one-line 16px line box plus vertical padding yields a typical 28px row. Disabled items use pointer-events-none and 50% opacity; highlighted items use cms-raised fill."
+    },
+    "tokens": {
+      "font": "--font-sans = Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif.",
+      "type": "text-ui = 11.5px with --text-ui--line-height 16px; trigger also has leading-none utility; menu item inherits text-ui line-height.",
+      "colors": [
+        "--color-cms-surface",
+        "--color-cms-raised",
+        "--color-cms-text",
+        "--color-cms-muted",
+        "--color-cms-subtle",
+        "--color-cms-accent",
+        "--color-cms-accent-ink",
+        "--color-cms-accent-hover",
+        "--color-cms-accent-press",
+        "--color-cms-danger-fill",
+        "--color-cms-danger-fill-hover",
+        "--color-cms-danger-fill-press",
+        "--color-cms-line-strong"
+      ],
+      "radii": [
+        "rounded-cms: 4px",
+        "rounded-cms-lg: 8px",
+        "rounded-cms-sm: 3px"
+      ],
+      "shadows": [
+        "shadow-cms-control",
+        "shadow-cms-popup"
+      ],
+      "spacing": "Tailwind 4px spacing scale: gap-1.5=6px, px-2=8px, min-w-46=184px, p-1=4px, item py-1.5=6px, and sideOffset=4px. Coarse pointer minimum button target is 40px."
+    }
+  },
+  "designAcceptanceChecks": [
+    "Represent the API as one MenuButton trigger with internal popup behavior; do not invent public Trigger/Popup/Item slots.",
+    "Show required label/options and the exact MenuButtonOption fields; distinguish trigger disabled from per-option disabled.",
+    "Preserve normal/end defaults, source 24px default height and intrinsic width, coarse-pointer 40px target minimum, 13px chevron and 6px label/icon gap.",
+    "Show the menu as a separate open/composed state. Preserve popup minimum width 184px, 4px padding, item spacing/radius/type, and disabled/highlighted states.",
+    "Use editable, source-matching JSX. Do not imply controlled open state or selected option state is exposed by MenuButton.",
+    "Use the real RecordsToolbar.UpdateItems example with its visible Update items label and Queue to publish, Move to draft and Unpublish options. Document that the caller is conditional and does not exercise optional render composition.",
+    "Keep the source ChevronDown size/stroke mismatch explicit if using the canonical 16px/1px icon master."
+  ],
+  "sourceExceptions": [
+    "The source uses a fixed 24px fine-pointer trigger height through h-6. Preserve that fact in parity documentation; do not describe the implementation as HUG. The global Figma content-height/HUG requirement applies to documentation/container layout, and coarse-pointer target dimensions are minimums.",
+    "MenuButton source has no width constraint or label truncation. Any Figma truncation/fixed-width behavior would be a design-ahead change, not source parity.",
+    "Base UI supplies runtime ARIA attributes, state classes, focus and keyboard behavior; these are library behavior rather than extra authored exports or props.",
+    "The source CMS theme defines Dark colors only; any Light token view is design proposal."
+  ]
+}

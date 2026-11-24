@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "task": "textarea",
+  "role": "design",
+  "status": "ready_for_verification",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/textarea/code.json",
+    "revision": 2,
+    "status": "source_contract_complete",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/textarea.tsx",
+      "apps/cms/src/components/atoms/styles.ts",
+      "apps/cms/src/components/atoms/form-field.tsx"
+    ]
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": [
+      {
+        "id": "6:272",
+        "name": "Components — Fields"
+      }
+    ],
+    "mastersPanelId": "67:582",
+    "textAreaComponentId": "10:265",
+    "documentationBoardId": "67:572",
+    "nextSectionId": "67:607"
+  },
+  "inspectedIds": [
+    "6:272",
+    "10:265",
+    "10:266",
+    "10:267",
+    "10:247",
+    "67:582",
+    "67:572",
+    "67:573",
+    "67:575",
+    "67:579",
+    "67:580",
+    "67:584",
+    "67:585",
+    "67:607",
+    "62:572",
+    "300:4766",
+    "317:1136",
+    "317:1156",
+    "316:991"
+  ],
+  "changedIds": [
+    "10:265",
+    "10:266",
+    "10:267",
+    "67:575",
+    "67:579",
+    "67:580",
+    "67:584",
+    "67:585",
+    "107:1935",
+    "107:1936",
+    "107:1937",
+    "107:1938",
+    "107:1939",
+    "107:1940",
+    "107:1941",
+    "107:1944",
+    "107:1945",
+    "107:1946",
+    "107:1947",
+    "107:1950",
+    "107:1951",
+    "107:1952",
+    "107:1955",
+    "107:1956",
+    "107:1957",
+    "I107:1941;10:266",
+    "I107:1947;10:266",
+    "I107:1957;62:572",
+    "I107:1957;62:572;10:266",
+    "I107:1957;62:572;10:267"
+  ],
+  "createdOrClonedIds": [
+    "107:1935",
+    "107:1936",
+    "107:1937",
+    "107:1938",
+    "107:1939",
+    "107:1940",
+    "107:1941",
+    "107:1944",
+    "107:1945",
+    "107:1946",
+    "107:1947",
+    "107:1950",
+    "107:1951",
+    "107:1952",
+    "107:1955",
+    "107:1956",
+    "107:1957"
+  ],
+  "statePatch": {
+    "masters": {
+      "Textarea": "67:582"
+    },
+    "components": {
+      "Textarea": "10:265"
+    },
+    "documentation": {
+      "Textarea": "67:572"
+    }
+  },
+  "master": {
+    "id": "10:265",
+    "name": "Textarea",
+    "publicApi": "Native TextareaHTMLAttributes<HTMLTextAreaElement>; no component-specific or Figma state API",
+    "componentTextProperty": "Value#10:19",
+    "propertyMeaning": "Figma authoring convenience mapping to native value/defaultValue; not an additional React prop",
+    "width": 1000,
+    "height": 46,
+    "layoutMode": "VERTICAL",
+    "horizontalSizing": "FILL",
+    "verticalSizing": "HUG",
+    "minHeight": 28,
+    "minHeightIsFixed": false,
+    "minHeightBinding": null,
+    "valueFrameId": "10:266",
+    "valueTextId": "10:267",
+    "padding": {
+      "top": 4,
+      "right": 8,
+      "bottom": 4,
+      "left": 8
+    },
+    "paddingBindings": {
+      "top": "VariableID:6:260",
+      "right": "VariableID:6:261",
+      "bottom": "VariableID:6:260",
+      "left": "VariableID:6:261"
+    },
+    "specimenHeightExplanation": "The 2-row sample has a 36px text viewport plus 8px vertical padding and 2px borders, for about 46px initial outer size. The source min-h-7 is only a 28px floor; typing does not auto-grow the native field.",
+    "sourceHeightBehavior": "Browser-native two-row initial size (~36px viewport, ~46px outer); no field-sizing:content or JS auto-grow; vertical manual resize. CMS read-only FieldControl uses a separate 52px display div.",
+    "nativeRows": 2,
+    "intrinsicTextViewportPx": 36,
+    "initialOuterSizePx": 46,
+    "minimumSemantics": "min-h-7 supplies a 28px floor below the browser-native two-row initial size; it is not the default height.",
+    "fieldSizing": "Native fixed field sizing; no field-sizing:content or JavaScript auto-grow. Typing beyond visible rows scrolls within the textarea.",
+    "manualResize": "Vertical resizing is enabled by Tailwind Preflight; the caller min-h-* supplies a floor and does not set a fixed height.",
+    "readOnlyDisplay": "CMS FieldControl read-only mode uses a separate 52px display div; it is not a Textarea state."
+  },
+  "documentation": {
+    "boardId": "67:572",
+    "position": {
+      "x": 0,
+      "y": 916
+    },
+    "size": {
+      "width": 1048,
+      "height": 412
+    },
+    "bottom": 1328,
+    "nextSectionY": 1332,
+    "verticalSizing": "HUG",
+    "layoutMode": "VERTICAL",
+    "interSectionSpacing": 2,
+    "paddingVertical": 8,
+    "sourcePath": "apps/cms/src/components/atoms/textarea.tsx",
+    "syncStatus": "Synced",
+    "description": "Native textarea: two rows give a 36px text viewport and about 46px initial outer size; 28px min-h-7 is only a floor. Typing does not auto-grow; users can resize vertically. Read-only FieldControl uses a separate 52px display div.",
+    "codeExample": "<FormField label=\"JSON-LD\">\n  <Textarea\n    aria-invalid={!result.ok || undefined}\n    className={cn(\"min-h-40 resize-y font-mono leading-5\", !result.ok && \"border-cms-danger\")}\n    onChange={(event) => onChange(event.target.value)}\n    placeholder={SCHEMA_PLACEHOLDER}\n    spellCheck={false}\n    value={value}\n  />\n</FormField>",
+    "sourceParity": "This is the exact caller assembly from source revision 2. The displayed Figma code uses the semantically equivalent aria-invalid expression {!result.ok || undefined}; all other props and conditional class logic match. Native typing does not auto-grow, vertical manual resizing is available by default, and the 28px min-h-7 value is only a floor. CMS read-only FieldControl uses a separate 52px display div.",
+    "sourceAssembly": "<FormField label=\"JSON-LD\">\n  <Textarea\n    aria-invalid={result.ok ? undefined : true}\n    className={cn(\"min-h-40 resize-y font-mono leading-5\", !result.ok && \"border-cms-danger\")}\n    onChange={(event) => onChange(event.target.value)}\n    placeholder={SCHEMA_PLACEHOLDER}\n    spellCheck={false}\n    value={value}\n  />\n</FormField>"
+  },
+  "states": [
+    {
+      "label": "Default",
+      "nodeId": "67:585",
+      "width": 240,
+      "height": 46,
+      "visual": "Two-line native value, base surface and border."
+    },
+    {
+      "label": "Focus-visible",
+      "nodeId": "107:1941",
+      "width": 240,
+      "height": 50,
+      "visual": "Accent border plus 2px accent frame around the 1px field edge; visual preview of the source 3px focus outline."
+    },
+    {
+      "label": "Invalid",
+      "nodeId": "107:1947",
+      "width": 240,
+      "height": 50,
+      "visual": "Danger border plus 25% danger outline preview."
+    },
+    {
+      "label": "Disabled",
+      "nodeId": "107:1952",
+      "width": 240,
+      "height": 46,
+      "visual": "50% opacity preview of native/Base UI disabled styling."
+    }
+  ],
+  "composedExample": {
+    "formFieldInstanceId": "107:1957",
+    "formFieldMasterId": "10:247",
+    "label": "JSON-LD",
+    "description": "",
+    "controlInstanceId": "I107:1957;62:572",
+    "textareaMasterId": "10:265",
+    "layout": "FILL width / HUG height",
+    "nestedTextareaSize": {
+      "width": 475,
+      "height": 170,
+      "verticalSizing": "HUG",
+      "minHeight": 28
+    },
+    "valueText": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebPage\",\n  \"name\": \"About\",\n  \"url\": \"https://example.com/about\",\n  \"description\": \"Information for visitors\",\n  \"inLanguage\": \"en\"\n}",
+    "typography": {
+      "fontFamily": "JetBrains Mono",
+      "lineHeight": 20
+    },
+    "sizeParity": "The instance stays HUG; its 8-line caller value at 20px line height makes the example 170px tall, above the caller's source-backed 160px min-h-40."
+  },
+  "tokenUsage": {
+    "reused": [
+      "Spacing/xs (VariableID:6:260) and Spacing/sm (VariableID:6:261) for master padding and documentation rhythm",
+      "Spacing/2xs (VariableID:6:259) for focus/invalid frame padding and compact documentation section rhythm",
+      "Theme/color/accent (VariableID:6:220) and Theme/color/danger (VariableID:6:227) for state previews",
+      "Mono family (VariableID:6:187) and 20px line-height value (VariableID:6:199) on the caller sample",
+      "Existing FormField master and Doc/Code sync and Doc/Code example assets"
+    ],
+    "changedSharedTokens": false,
+    "createdTokens": [],
+    "directInstanceTypographyOverride": "The nested instance reflects caller font-mono/leading-5 as JetBrains Mono and 20px. Figma disallowed nested-instance min-size overrides, so the HUG sample content itself establishes the taller specimen."
+  },
+  "behaviorChecks": [
+    {
+      "check": "Master size and source minimum",
+      "result": "PASS",
+      "evidence": "Textarea master is FILL × HUG, 28px minHeight (numeric source floor), 4px vertical and 8px horizontal padding; 2-line specimen renders at 46px. Native typing does not auto-grow the browser control."
+    },
+    {
+      "check": "Native/Base UI states",
+      "result": "PASS",
+      "evidence": "Default, focus-visible, invalid and disabled previews render. These are labeled previews, not component variants or props."
+    },
+    {
+      "check": "Real composition",
+      "result": "PASS",
+      "evidence": "A FormField Default instance swaps its existing Control instance to Textarea; label is JSON-LD, description is empty, child is HUG at 170px."
+    },
+    {
+      "check": "Caller API and typography",
+      "result": "PASS",
+      "evidence": "Editable code specimen shows actual wrappers/native props and min-h-40, resize-y, font-mono, leading-5. Child preview uses JetBrains Mono/20px."
+    },
+    {
+      "check": "Section fit",
+      "result": "PASS",
+      "evidence": "Documentation HUG board bottom is 1328; next section begins at y=1332, leaving 4px clearance."
+    },
+    {
+      "check": "Auto Layout",
+      "result": "PASS",
+      "evidence": "Documentation and state/composition rows use HORIZONTAL/VERTICAL Auto Layout; no GRID or fixed content heights."
+    }
+  ],
+  "screenshots": [
+    {
+      "capturedWith": "mcp__codex_apps__figma_use_figma / Plugin API node.screenshot",
+      "nodeId": "67:572",
+      "width": 1048,
+      "height": 412,
+      "visualResult": "Final screenshot returned inline after the last Figma write: synced source/status, four state previews and composed FormField + Textarea; no overlap with ReferenceControl.",
+      "revision": 1
+    },
+    {
+      "revision": 2,
+      "capturedWith": "mcp__codex_apps__figma_use_figma / Plugin API node.screenshot",
+      "nodeId": "67:572",
+      "width": 1048,
+      "height": 412,
+      "visualResult": "Updated native sizing/manual resize/read-only description; HUG board remains clear of the following section."
+    }
+  ],
+  "scope": {
+    "onlyTextareaMasterAndDocumentationChanged": true,
+    "productSourceChanged": false,
+    "otherComponentMastersChanged": false,
+    "sharedStylesOrVariablesChanged": false
+  },
+  "revision": 2,
+  "changeLog": [
+    {
+      "revision": 1,
+      "summary": "Original code-driven master and documentation, independently verified PASS."
+    },
+    {
+      "revision": 2,
+      "summary": "Reconciled to source contract revision 2: two native rows (~36px viewport/~46px initial outer), 28px min-height floor, no typing auto-growth, vertical manual resizing, and 52px read-only FieldControl display div. Only master metadata and documentation copy changed; layout and composition evidence preserved."
+    }
+  ]
+}

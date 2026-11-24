@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "taskId": "asset_tile_replace",
+  "artifactType": "code_contract",
+  "subject": "AssetTile.Replace",
+  "sourceOfTruth": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "manifestEntry": "/tmp/three-acts-figma-triads/manifest.json#tasks[asset_tile_replace]",
+    "figmaKeys": [],
+    "figmaNodes": {}
+  },
+  "determination": {
+    "publicCompoundPart": true,
+    "evidence": "AssetTile is the named export; its exported object includes Replace. ReplaceProps and the Replace function itself are module-internal, so callers use AssetTile.Replace and no standalone named component/API exists.",
+    "separateVisualMasterSupported": false,
+    "callerVisualRole": "A file-replacement action within a populated AssetTile composition. All current callers place it in AssetTile.Actions inside AssetTile.Details; no caller renders it as a standalone tile or outside that parent composition.",
+    "docsOwnership": "AssetTile family owns shared intro and composed example. This source supports documenting Replace as an individual public part/action, using the real <AssetTile.Replace ... /> in an Actions context. It does not support inventing a separate root, card, or standalone master."
+  },
+  "source": {
+    "primary": {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "96-137 (props and implementation); 181-203 (exported compound object)"
+    },
+    "styleDependencies": [
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "83-110 and 98-104",
+        "used": "buttonVariants({ variant: 'normal' }) defaults to size 'sm'; fileLabelFocusRing"
+      }
+    ],
+    "callerEvidence": [
+      {
+        "path": "apps/cms/src/components/atoms/image-card.tsx",
+        "lines": "143-158",
+        "usage": "ImageCard conditionally includes Replace in Actions only when onReplace and replaceInputId are present and the card is not read-only; passes image object name, accept, rejected-note id, and upload/rejection callbacks."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/media-controls.tsx",
+        "lines": "81-102 and 174-195",
+        "usage": "Populated VideoControl and FileControl render Replace in Actions when not read-only. Empty values use FileDropZone instead. Each caller owns rejection state, clears it on accepted file, and displays RejectedNote below the tile."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "72-101 and 116-193",
+        "usage": "AssetControl uses FileDropZone while empty and the composed preview tile once populated. In the populated editable state, Replace is in Actions; read-only omits actions. Caller owns rejection state and routes accepted files through acceptFile."
+      }
+    ]
+  },
+  "api": {
+    "access": "AssetTile.Replace",
+    "propsType": "ReplaceProps (module-internal; inferred at public property)",
+    "children": "None. ReplaceProps has no children and implementation always renders the refresh glyph and visible text 'Replace'.",
+    "slots": "None. It is not a render prop or compound slot.",
+    "classNameOrVariantProps": "None. Appearance is fixed by buttonVariants({ variant: 'normal' }); size defaults to 'sm'.",
+    "props": [
+      {
+        "name": "accept",
+        "type": "string",
+        "required": false,
+        "purpose": "Passed through to native file input's accept attribute and to matchesAccept for the selected file."
+      },
+      {
+        "name": "describedBy",
+        "type": "string",
+        "required": false,
+        "purpose": "Passed to the input's aria-describedby; callers use the id of the currently shown RejectedNote."
+      },
+      {
+        "name": "inputId",
+        "type": "string",
+        "required": true,
+        "purpose": "Native file input id, also used by callers for the matching rejection-note id."
+      },
+      {
+        "name": "isUploading",
+        "type": "boolean",
+        "required": false,
+        "purpose": "When truthy disables the native input and styles the wrapping label with cursor-not-allowed and opacity-50."
+      },
+      {
+        "name": "object",
+        "type": "string",
+        "required": false,
+        "purpose": "Adds input aria-label `Replace ${object}` (for example `Replace cover image`)."
+      },
+      {
+        "name": "onFile",
+        "type": "(file: File) => void",
+        "required": true,
+        "purpose": "Called with the first selected file if matchesAccept(file, accept) returns true."
+      },
+      {
+        "name": "onRejected",
+        "type": "() => void",
+        "required": false,
+        "purpose": "Called when a selected first file fails matchesAccept; caller decides rejection state and message visibility."
+      }
+    ]
+  },
+  "renderedStructure": [
+    "label styled as the normal small button",
+    "RefreshCw icon, aria-hidden, 13px",
+    "visible text: Replace",
+    "nested native input[type=file] with sr-only class"
+  ],
+  "visualContract": {
+    "componentOwns": "Only the inline replacement affordance and its hidden file input; it does not render an AssetTile.Root, preview, details column, or Actions container.",
+    "layout": {
+      "wrapper": "inline-flex, shrink-0, centered, gap-1.5, rounded-cms, font-medium, leading-none",
+      "sizing": "Small button classes: h-6 (24px) with px-2; intrinsic/hug width. Pointer-coarse devices receive min-h-10 and min-w-10 (40px minimum).",
+      "responsive": "No Replace-specific breakpoint. Parent AssetTile layout controls placement and wrapping."
+    },
+    "appearance": {
+      "variant": "normal",
+      "classes": [
+        "bg-cms-surface",
+        "text-cms-text",
+        "hover:bg-cms-raised",
+        "shadow-cms-control",
+        "transition-colors"
+      ],
+      "disabledWhileUploading": "The label adds cursor-not-allowed opacity-50 and its native file input is disabled. The generic button disabled selectors do not apply through a disabled button attribute because this element is a label."
+    },
+    "focus": "fileLabelFocusRing places the focus-visible outline on the wrapping label when its sr-only input is focus-visible; accent 2px solid outline with 2px offset.",
+    "textAndIcon": {
+      "typography": "text-ui, font-medium, leading-none",
+      "icon": "Lucide RefreshCw, size 13, aria-hidden=true"
+    },
+    "tokenReferences": [
+      "rounded-cms",
+      "bg-cms-surface",
+      "text-cms-text",
+      "bg-cms-raised",
+      "shadow-cms-control",
+      "cms accent focus-outline utility"
+    ],
+    "tokenNote": "These are source class/token aliases; this task has no mapped Figma node or token IDs."
+  },
+  "interaction": {
+    "activation": "The visible label activates its associated hidden native file input.",
+    "selection": [
+      "Reads only event.target.files?.[0].",
+      "If a file exists and matchesAccept(file, accept) is true, calls required onFile(file).",
+      "If a file exists but does not match, calls optional onRejected().",
+      "Always resets event.target.value to the empty string after handling, allowing the same file to be selected again."
+    ],
+    "accessibility": [
+      "Input has id=inputId and type=file.",
+      "Input receives aria-describedby=describedBy when supplied.",
+      "Input receives aria-label=`Replace ${object}` when object is non-empty; otherwise aria-label is undefined.",
+      "RefreshCw is hidden from assistive technology; visible text is Replace.",
+      "When uploading, native input is disabled."
+    ],
+    "stateOwnership": "Replace has no React state. Upload, rejection visibility, and subsequent behavior are controlled by the caller through props/callbacks."
+  },
+  "actualCallerComposition": {
+    "exactShape": [
+      "<AssetTile.Root label={fileName}>",
+      "  ...",
+      "  <AssetTile.Details>",
+      "    ...",
+      "    <AssetTile.Actions>",
+      "      <AssetTile.Replace accept={accept} inputId={inputId} onFile={onFile} />",
+      "      <AssetTile.Delete ... />",
+      "    </AssetTile.Actions>",
+      "  </AssetTile.Details>",
+      "</AssetTile.Root>",
+      "<AssetTile.RejectedNote ... />"
+    ],
+    "notes": [
+      "This exact-shape outline omits caller-specific optional props and handlers; each prop is passed directly as documented above.",
+      "ImageCard may omit the action row entirely when there is no permitted replace/delete action.",
+      "VideoControl and FileControl show Replace only for a populated asset and when not read-only; empty state is a FileDropZone.",
+      "AssetControl similarly uses FileDropZone for an empty asset and includes Actions only for editable populated assets."
+    ]
+  },
+  "truthfulExample": {
+    "sourceShape": "<AssetTile.Details>\\n  ...\\n  <AssetTile.Actions>\\n    <AssetTile.Replace\\n      accept={accept}\\n      describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\\n      inputId={inputId}\\n      isUploading={isUploading}\\n      object={objectName}\\n      onFile={onFile}\\n      onRejected={onRejected}\\n    />\\n    <AssetTile.Delete object={objectName} onClick={onDelete} />\\n  </AssetTile.Actions>\\n</AssetTile.Details>",
+    "caveat": "Documentation example is an excerpt inside the real parent composition, not a claim that Details/Actions or Replace form a new standalone component."
+  },
+  "designAcceptance": [
+    "Present Replace as the public AssetTile.Replace action inside a real Actions slot/context; do not draw a replacement tile/card of its own.",
+    "Show the default normal small appearance with RefreshCw at 13px and text Replace.",
+    "Keep the native input behavior and show the uploading-disabled/focus treatment only as states of this action.",
+    "Keep the composed AssetTile.Root/Details/Actions example on the AssetTile family page."
+  ],
+  "constraints": [
+    "No AssetTile.Replace Figma key or mapped node is assigned in the manifest.",
+    "No product source changes are requested or made.",
+    "No test run requested."
+  ]
+}

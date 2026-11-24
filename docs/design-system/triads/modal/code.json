@@ -1,0 +1,246 @@
+{
+  "artifact": "component-code-contract",
+  "componentId": "modal",
+  "revision": 1,
+  "task": "Modal",
+  "role": "code",
+  "status": "complete",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "figmaTargets": [],
+  "source": {
+    "readOnlyInspection": true,
+    "paths": [
+      {
+        "path": "apps/cms/src/components/atoms/modal.tsx",
+        "lines": "1-53",
+        "evidence": "Only product implementation: public API, dialog assembly, styling classes, and close behavior."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "lines": "1-12",
+        "evidence": "Named Modal barrel export."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "60-67, 121-131",
+        "evidence": "40px panel header, shared popup surface, popup motion, and BareIconButton tone sizing."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/bare-icon-button.tsx",
+        "lines": "1-23",
+        "evidence": "Close action is an ordinary Base UI Button wrapper with a native button by default."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/scroll-area.tsx",
+        "lines": "1-30",
+        "evidence": "Modal content viewport and hover/scroll scrollbars."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "9-27, 58-88, 98-100",
+        "evidence": "CMS palette, 11.5px UI typography, 13px title typography, radii, max-height, viewport gutter, and popup shadow tokens."
+      },
+      {
+        "path": "apps/cms/src/styles.css",
+        "lines": "40-74",
+        "evidence": "Popup opacity/scale and backdrop opacity transitions; reduced-motion rules are in the preceding base layer."
+      },
+      {
+        "path": "apps/cms/src/components/import/import-dialog.tsx",
+        "lines": "13-20, 81-95, 152-172",
+        "evidence": "Only direct Modal caller, its width override, controlled open/close wiring, and close gating during import."
+      },
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "lines": "456, 536-549",
+        "evidence": "Toolbar import entry and lazily loaded ImportDialog caller."
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "33, 373",
+        "evidence": "Second ImportDialog presentation site, also controlled by local state."
+      },
+      {
+        "path": "apps/cms/package.json",
+        "lines": "12-15",
+        "evidence": "Declared @base-ui/react dependency range ^1.9.0."
+      },
+      {
+        "path": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.ts",
+        "lines": "20-53",
+        "evidence": "Installed Base UI 1.9.0 dialog defaults and modal / outside dismissal semantics."
+      },
+      {
+        "path": "node_modules/@base-ui/react/dialog/popup/DialogPopup.mjs",
+        "lines": "32-92",
+        "evidence": "Installed default initial focus, popup title association and modal focus management."
+      },
+      {
+        "path": "node_modules/@base-ui/react/dialog/root/useDialogRoot.mjs",
+        "lines": "22-80",
+        "evidence": "Installed Escape and outside/backdrop dismissal routing."
+      }
+    ],
+    "exports": [
+      {
+        "name": "Modal",
+        "kind": "named function export",
+        "path": "apps/cms/src/components/atoms/modal.tsx:18",
+        "barrel": "apps/cms/src/components/atoms/index.ts:12"
+      }
+    ],
+    "anatomyBoundary": "There is one public React component, Modal. Header, close action, scroll area/body viewport, and optional footer are internal DOM composition, not exported compound parts, slots/components, or public props. Do not create separate public Figma component APIs for these internals. Figma may label their visual zones as internal anatomy."
+  },
+  "publicApi": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Content rendered in the internal ScrollArea viewport."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "meaning": "Merged onto the Dialog.Popup after the default popup classes; used by the only caller to override width."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "required": false,
+        "meaning": "When truthy, rendered inside a right-justified internal footer below the scroll viewport."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "required": true,
+        "meaning": "Called from the internal close icon button, and whenever Base UI requests a closed state (Escape or outside/backdrop press)."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "meaning": "Controlled visibility. Modal owns no open state; the parent must update this prop after onClose."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "meaning": "Text inside Dialog.Title, providing the accessible dialog name via Base UI's aria-labelledby."
+      }
+    ],
+    "notExposed": [
+      "description",
+      "defaultOpen",
+      "trigger",
+      "modal mode",
+      "disablePointerDismissal",
+      "initialFocus",
+      "finalFocus",
+      "open-change event details",
+      "close-button label override",
+      "header slot",
+      "body slot",
+      "footer component or footer props",
+      "size/width/height props",
+      "loading state"
+    ],
+    "wrapperBehavior": "Modal passes open to Dialog.Root and supplies onOpenChange(next) that calls onClose only for next=false; it discards the Base UI reason/details and does not handle opening. className is passed through cn(popupClass, defaultSizingClasses, className). The component has no local visibility state."
+  },
+  "runtimeAssembly": {
+    "jsx": "<Modal className=\"w-180\" footer={footer} onClose={canClose} open={open} title={`Import into ${collection.label}`}>\n  {children}\n</Modal>",
+    "sourceCaller": "apps/cms/src/components/import/import-dialog.tsx:171-173",
+    "internalStructure": [
+      "Dialog.Root (controlled open; close callback only)",
+      "Dialog.Portal",
+      "Dialog.Backdrop (fixed full viewport scrim)",
+      "Dialog.Popup (centered flex column, bounded height/width, overflow clipped)",
+      "header: shared 40px panel header, Dialog.Title, BareIconButton aria-label=Close with X size 15",
+      "ScrollArea: required children inside a flexible, min-height-zero body viewport; internal vertical and horizontal scrollbars appear on hover/scroll",
+      "conditional footer: children supplied via footer ReactNode"
+    ],
+    "exactSourceShape": "<Dialog.Root open={open} onOpenChange={(next) => { if (!next) onClose(); }}>\n  <Dialog.Portal>\n    <Dialog.Backdrop className=\"cms-backdrop-motion fixed inset-0 z-50 bg-cms-scrim/70\" />\n    <Dialog.Popup className={cn(popupClass, \"fixed left-1/2 top-1/2 z-50 flex max-h-modal-max-h w-140 max-w-viewport -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden bg-cms-bg\", className)}>\n      <header className={cn(panelHeaderClass, \"justify-between\")}>\n        <Dialog.Title className=\"text-ui-lg font-semibold\">{title}</Dialog.Title>\n        <BareIconButton aria-label=\"Close\" onClick={onClose}><X size={15} /></BareIconButton>\n      </header>\n      <ScrollArea className=\"flex min-h-0 flex-1 flex-col overflow-hidden\" viewportClassName=\"min-h-0 h-auto flex-1 p-3 text-ui\">{children}</ScrollArea>\n      {footer ? <footer className=\"flex shrink-0 justify-end gap-1.5 border-t border-cms-line px-3 py-2.5\">{footer}</footer> : null}\n    </Dialog.Popup>\n  </Dialog.Portal>\n</Dialog.Root>",
+    "footerTruth": "The Modal does not supply footer controls; footer is arbitrary ReactNode. ImportDialog supplies Cancel and Import buttons, with Cancel and close pathways gated while an import is in flight."
+  },
+  "visualContract": {
+    "surface": {
+      "popupBase": "popupClass = cms-popup-motion + rounded-cms-lg (8px) + 1px border-cms-line-strong + bg-cms-surface + text-cms-text + shadow-cms-popup + outline-none; Modal overrides background to cms-bg (#1A1A19).",
+      "backdrop": "fixed inset-0 z-50 bg-cms-scrim/70; cms-scrim is #171512 at 70% opacity. Backdrop fades only; popup fades and scales to 0.98 during enter/exit; CSS transition is 150ms ease-out. Reduced motion is respected by global CSS.",
+      "placement": "Popup fixed at 50% viewport x/y, translated -50%/-50%; flex column, overflow-hidden."
+    },
+    "sizing": {
+      "defaultWidth": "w-140 = 35rem / 560px on Tailwind's default 4px spacing scale; max-w-viewport = calc(100vw - 3rem), preserving a 24px viewport gutter on each side.",
+      "callerOverride": "ImportDialog passes className=\"w-180\" = 45rem / 720px, overriding the default width while retaining the viewport max width.",
+      "height": "Intrinsic content height up to max-h-modal-max-h = 85vh; no fixed popup height/min-height is specified. The flexible body shrinks within this bound and scrolls; header and footer shrink-0.",
+      "header": "panelHeaderClass specifies h-10 = 40px, gap-2.5 (10px), horizontal px-3 (12px), bottom border; title is 13px / 20px, semibold. This is an explicit source-backed fixed header height.",
+      "body": "flex-1, min-h-0, p-3 (12px), UI text 11.5px / 16px, overflow supplied by Base UI ScrollArea viewport. ScrollArea viewport has size-full base class plus h-auto and flex-1 overrides.",
+      "footer": "Only present for truthy footer; flex row justify-end, shrink-0, gap-1.5 (6px), top border, px-3 (12px), py-2.5 (10px). Height hugs its contents plus padding."
+    },
+    "responsive": "The default 560px popup and 720px ImportDialog popup are capped to viewport width minus 48px, so both shrink on narrow viewports. Popup height is capped at 85vh and body content scrolls independently. No breakpoint-specific alternate layout is defined."
+  },
+  "interactionAndAccessibility": {
+    "controlledState": "The open prop is the sole visibility source. onClose requests parent state change but does not itself mutate Modal state; the visible dialog stays open if the parent continues passing open=true.",
+    "closePaths": [
+      "Click the internal close icon button: BareIconButton is a native type=button by default and calls onClose directly.",
+      "Press Escape: Base UI Dialog default Escape dismissal emits onOpenChange(false), which calls onClose.",
+      "Press/click the owning backdrop outside the popup: Base UI default disablePointerDismissal=false allows outside dismissal; it emits onOpenChange(false), which calls onClose."
+    ],
+    "focusAndKeyboard": "Installed @base-ui/react 1.9.0 Dialog.Root defaults modal=true. The installed contract says focus is trapped, page scroll is locked, and outside pointer interaction is disabled. Dialog.Popup default focus behavior targets the first tabbable control or popup; touch interaction defaults to focusing the popup to avoid opening a virtual keyboard. Base UI restores focus on close according to its default trigger/previous-focus behavior. Escape dismisses; Tab navigation is managed within the modal. Modal does not expose focus overrides or disablePointerDismissal.",
+    "semantics": "Dialog.Title provides accessible name association. Base UI gives Dialog.Popup role=dialog. No Dialog.Description is rendered or exposed by Modal. Close button has aria-label=Close. It is a plain BareIconButton invoking onClose, not a Dialog.Close part; record this source choice faithfully.",
+    "callerGuard": "ImportDialog's canClose returns without setting open=false while importInFlight.current is true; this guards close-icon, Escape/backdrop (via onClose) and footer Cancel. Cancel is also disabled while isImporting when a table exists.",
+    "baseUiTouchScreenReaderGuidance": "The installed @base-ui/react 1.9.0 DialogRoot.d.ts recommends rendering Dialog.Close inside a modal popup so touch screen readers can escape it. Modal currently uses an ordinary BareIconButton with aria-label=Close and onClick=onClose. Parent-controlled close is wired, but the documented Dialog.Close affordance is absent; record this as a potential accessibility follow-up without inventing a public Modal part."
+  },
+  "callerEvidence": {
+    "onlyDirectModalCaller": {
+      "path": "apps/cms/src/components/import/import-dialog.tsx",
+      "lines": "171-173",
+      "jsx": "<Modal className=\"w-180\" footer={footer} onClose={canClose} open={open} title={`Import into ${collection.label}`}>children</Modal>",
+      "context": "ImportDialog is the only direct Modal caller found under apps/cms/src. It supplies a 720px preferred width, dynamic collection title, body content, and optional right-aligned footer."
+    },
+    "presentationSites": [
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "lines": "456, 536-549",
+        "context": "Import action sets record-list import-open state. ImportDialog is lazy-loaded on first open, then kept mounted to allow its close transition."
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "33, 373",
+        "context": "Redirect collection settings mounts the same ImportDialog and controls it with local isImportOpen state."
+      }
+    ],
+    "closeGuardEvidence": {
+      "path": "apps/cms/src/components/import/import-dialog.tsx",
+      "lines": "152-169",
+      "context": "canClose prevents closure during import; Cancel and Import controls are caller content, not Modal API parts."
+    }
+  },
+  "designAcceptance": [
+    "Show one Modal public component; document header, close action, body viewport, backdrop, and optional footer only as internal anatomy, never as exported subcomponents or slots.",
+    "Use the real controlled Modal API: children, className?, footer?, onClose, open, title. Keep open required and parent-owned; do not add width/size/description/close props or internal button variants.",
+    "Represent the default centered 560px popup, 48px viewport gutter cap, 85vh maximum height, full viewport 70% scrim, 40px header, independently scrollable flexible body, and optional hugging footer.",
+    "Represent both source-backed widths in examples: default w-140 / 560px and actual ImportDialog override w-180 / 720px; neither may exceed viewport minus 48px.",
+    "Use exact controlled JSX with a native footer node; do not imply footer is required or a public compound component.",
+    "Preserve title association, Close accessible name, modal focus/scroll/pointer behavior, Escape and backdrop dismissal, and controlled close handoff to onClose.",
+    "Keep import caller close guard truthful: while an import is in flight, the parent ignores close requests; footer controls come from ImportDialog.",
+    "Use token-backed colors, typography, radius and shadow; note code’s title is 13px / 20px and product body text is 11.5px / 16px.",
+    "Do not infer Figma keys or current native component IDs from this source pass; manifest figmaKeys is empty and the designer must inspect current native state."
+  ],
+  "evidence": [
+    "apps/cms/src/components/atoms/modal.tsx:1-53",
+    "apps/cms/src/components/atoms/index.ts:8-12",
+    "apps/cms/src/components/atoms/styles.ts:60-67,121-131",
+    "apps/cms/src/components/atoms/bare-icon-button.tsx:13-23",
+    "apps/cms/src/components/atoms/scroll-area.tsx:5-28",
+    "apps/cms/src/theme.css:9-27,58-88,98-100",
+    "apps/cms/src/styles.css:40-74",
+    "apps/cms/src/components/import/import-dialog.tsx:13-20,81-95,152-173",
+    "apps/cms/src/screens/cms-workspace.tsx:456,536-549",
+    "apps/cms/src/components/settings/redirect-settings-view.tsx:33,373",
+    "node_modules/@base-ui/react/dialog/root/DialogRoot.d.ts:20-53",
+    "node_modules/@base-ui/react/dialog/popup/DialogPopup.mjs:32-92",
+    "node_modules/@base-ui/react/dialog/root/useDialogRoot.mjs:22-80"
+  ],
+  "verification": "Read-only source/dependency inspection. No product code, Figma content, tests, or build output changed or run."
+}

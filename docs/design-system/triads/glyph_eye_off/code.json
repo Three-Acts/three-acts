@@ -1,0 +1,244 @@
+{
+  "artifact": "code",
+  "task": "glyph_eye_off",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/EyeOff",
+    "figmaNodeId": "17:136",
+    "kind": "glyph",
+    "ownership": "Existing Lucide-derived icon catalog master. This role inspected source only and did not call Figma or change product source."
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 25-29, 59-60: installed package identity, release, module/type entries, license and React peer range"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/eye-off.mjs",
+      "evidence": "lines 10-35: exact EyeOff icon data, 24-unit nominal size, four path nodes and generated forward-ref export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 788: public named exports EyeOff, EyeOffIcon and LucideEyeOff from the same eye-off implementation"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 1-42, 7987-7998: SVG prop/ref contract and EyeOff LucideIcon declaration"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: default SVG attributes (24x24, no fill, currentColor stroke, width 2, round caps and joins)"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-50: size/width/height behavior, forwarded SVG props and default decorative aria-hidden behavior"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 JSON property EyeOff: static 24x24 vector donor with four path elements; #000000 is an export placeholder, not React runtime color"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status-meta.ts",
+      "evidence": "lines 1, 9-27, 33-38, 40-53: imports EyeOff as LucideIcon and maps publish status not_published to EyeOff; the user-facing label is Unpublished"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "evidence": "lines 9-42, 50-99: StatusGlyph and StatusBadge rendering contract; EyeOff is decorative, inherits status text color, and is sized 13px by default in badges"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 157-168: not_published status text class is text-cms-muted; this foreground is shared by StatusBadge and StatusGlyph"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "lines 14-25: dark theme CSS custom property --color-cms-muted is #A8A8A7"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx",
+      "evidence": "line 247: actual caller renders <StatusBadge live={Boolean(record.liveValues)} status={record.publishStatus} /> in the records table"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+      "evidence": "lines 48-70: actual compact status composition in record rows; status glyph is accompanied by row-provided accessible summary and tooltip"
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+      "evidence": "lines 17-22, 56-84: page status selection/status icon and compact page row badge composition"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "evidence": "lines 672-689: compact editor status pill with supplemental full status summary"
+    },
+    {
+      "path": "scripts/figma/core.js",
+      "evidence": "lines 32-35: catalog build sample maps EyeOff to Unpublished with muted status role and a 16px icon footprint"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2 catalog entry: Icon/EyeOff imports public EyeOff export, implementation EyeOff, source vector eye-off, and preserves the static SVG donor"
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3: canonical catalog icon masters are 16x16, stroke 1, round caps/joins and use shared foreground variable VariableID:6:216 (color/text)"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+    "appsCmsDeclaredRange": "^1.21.0"
+  },
+  "component": {
+    "kind": "single decorative SVG glyph",
+    "import": "import { EyeOff } from \"lucide-react\";",
+    "catalogKey": "Icon/EyeOff",
+    "publicExport": "EyeOff",
+    "implementationExport": "EyeOff",
+    "implementationExportIsAlias": false,
+    "additionalPublicAliases": [
+      "EyeOffIcon",
+      "LucideEyeOff"
+    ],
+    "sourceVectorName": "eye-off",
+    "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "All SVGSVGElement props, including size?: string | number, width, height, strokeWidth, color, className, aria-*, title, role, children and event handlers; deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean; SVG ref is forwarded. SVG children are generic React prop passthrough, not an EyeOff-specific slot. The glyph has no variants, product state, or interaction API.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-eye-off"
+      ]
+    },
+    "sizing": "size sets SVG width and height. Explicit width and height override independently; viewBox remains 0 0 24 24. With default strokeWidth=2 and normal scaling, nominal rendered stroke is 2 × rendered size / 24 CSS px. At the product's usual 13px size it is approximately 1.08px.",
+    "accessibility": "The status component explicitly passes aria-hidden=true to EyeOff in non-compact rendering. Compact StatusBadge hides the complete glyph-only badge from the accessibility tree because the containing row supplies the status description/tooltip. Lucide also defaults to aria-hidden when no aria-label, role or title is passed.",
+    "stateAndInteraction": "EyeOff itself is static and non-interactive. It depicts an unpublished status in the product; it is not used as a password visibility toggle. Parent StatusGlyph/StatusBadge supplies presentation and surrounding text/row semantics; row, tooltip and page interactions remain with those callers."
+  },
+  "geometry": {
+    "sourceVectorName": "eye-off",
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"
+      },
+      {
+        "element": "path",
+        "d": "M14.084 14.158a3 3 0 0 1-4.242-4.242"
+      },
+      {
+        "element": "path",
+        "d": "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"
+      },
+      {
+        "element": "path",
+        "d": "m2 2 20 20"
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-eye-off\" aria-hidden=\"true\"><path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"></path><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"></path><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"></path><path d=\"m2 2 20 20\"></path></svg>",
+    "rawVectorColorNote": "#000000 is a static export placeholder in scripts/figma/icons.json; the Lucide React component uses stroke=currentColor by default."
+  },
+  "productRole": {
+    "statusMapping": "statusGlyphs.not_published is EyeOff; the visible status label is Unpublished and its status description is Not on the site.",
+    "actualComposition": "StatusGlyph/StatusBadge are the product wrappers, not subcomponents exported from EyeOff. StatusBadge renders a 13px glyph in a 16px footprint plus a HUG label (except compact mode), with status foreground and optional live-version marker for draft/queued statuses. not_published does not receive the live marker."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/atoms/status-meta.ts",
+      "lines": "1, 9-38",
+      "compositionBehavior": "This file binds the source glyph to the stable not_published status code. Product-facing wording remains Unpublished / Not on the site; it is not an eye-toggle action.",
+      "sourceExcerpt": "not_published: EyeOff"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "lines": "35-42, 50-99",
+      "compositionBehavior": "StatusGlyph exposes status and optional size, default 13px. StatusBadge accepts status, optional live, compact and className. In the regular badge, EyeOff is decorative beside an accessible visible label. The compact badge is aria-hidden because rows provide a tooltip/accessibility summary. The source implementation adds a live marker only for draft or queued_to_publish records that still have a live version, never for not_published. The source excerpt is the complete StatusGlyph implementation; the badge wrapper details are summarized separately.",
+      "sourceExcerpt": "export function StatusGlyph({ status, size = 13 }: { status: PublishStatus; size?: number }) {\n  const Glyph = statusGlyphs[status];\n  return (\n    <span className={cn(statusTextVariants({ status }), \"gap-0\")}>\n      <Glyph aria-hidden=\"true\" className=\"shrink-0\" size={size} />\n    </span>\n  );\n}"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx",
+      "lines": "247",
+      "jsx": "return <StatusBadge live={Boolean(record.liveValues)} status={record.publishStatus} />;",
+      "compositionBehavior": "Real table caller; StatusBadge owns text/glyph and status styling. EyeOff appears only when record.publishStatus is not_published."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+      "lines": "48-70",
+      "jsx": "<button aria-describedby={publishable ? statusId : undefined}>\n  {publishable ? (\n    <span className=\"relative inline-flex size-4 shrink-0 items-center justify-center\">\n      <StatusBadge compact live={Boolean(record.liveValues)} status={record.publishStatus} />\n    </span>\n  ) : null}\n</button>",
+      "compositionBehavior": "The compact glyph-only badge is decorative; row aria-describedby and its tooltip expose the status summary. not_published has no live dot."
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+      "lines": "17-22, 56-84",
+      "jsx": "const mobileOptions = pages.map((page) => ({\n  label: `${text(page.values, \"pageName\") || \"Untitled page\"} (${statusSummary(page.publishStatus, Boolean(page.liveValues))})`,\n  value: page.id,\n  icon: <StatusGlyph status={page.publishStatus} />\n}));\n\nreturn showStatus ? (\n  <>\n    <StatusBadge compact live={Boolean(page.liveValues)} status={page.publishStatus} />\n    <span className=\"sr-only\">, {summary}</span>\n  </>\n) : null;",
+      "compositionBehavior": "Real responsive page-list caller. Mobile Select options get the status shape through StatusGlyph and visible full label via statusSummary. Desktop rows render compact badge plus a hidden description and tooltip."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "672-689",
+      "jsx": "<StatusPill compact live={hasLive} status={status} />\n<span className=\"sr-only\">{statusSummary(status, hasLive)}</span>",
+      "compositionBehavior": "Real compact editor header; status label is exposed to screen readers while the compact visual badge remains hidden. EyeOff represents status not_published only."
+    },
+    {
+      "path": "scripts/figma/core.js",
+      "lines": "32-35",
+      "jsx": "for (const [label, glyph, role] of [\n  [\"Unpublished\", \"EyeOff\", \"muted\"]\n]) {\n  const c = component(label, status, \"HORIZONTAL\", \"StatusBadge/StatusPill. Icon16 fixed, text hugs. Live marker remains inside16px glyph.\");\n  await icon(glyph, c, 16, role);\n  const t = await text(label, c, \"UI\", role);\n}",
+      "compositionBehavior": "Existing Figma catalog build sample (source evidence only): static icon footprint 16px and status label Unpublished use muted role. Product React rendering is 13px SVG inside 16px footprint, with source currentColor inherited from not_published text styling."
+    }
+  ],
+  "callerStyleAndTokens": {
+    "sourceStatusColor": {
+      "class": "text-cms-muted",
+      "cssVariable": "--color-cms-muted",
+      "darkValue": "#A8A8A7",
+      "sourcePath": "apps/cms/src/theme.css",
+      "line": 24,
+      "behavior": "EyeOff stroke=currentColor inherits the not_published StatusGlyph/StatusBadge foreground. There is no glyph-specific CSS variable or product wrapper export."
+    },
+    "designTokenReconciliation": {
+      "currentCatalogMasterForeground": "Theme/color/text (VariableID:6:216), shared icons catalog contract",
+      "statusContextEquivalent": "Theme/color/muted (current dark theme resolves to #A8A8A7) when the glyph is shown in an Unpublished status composition",
+      "note": "Do not change the shared icon master to muted: standalone catalog icon foreground follows the icon family contract. A status sample must inherit or locally override to the status-context muted foreground to reflect currentColor in source."
+    },
+    "actualGlyphSizesCssPx": [
+      13
+    ],
+    "actualStatusFootprintCssPx": 16,
+    "nominalRenderedStrokeAt13Px": 1.083333,
+    "spacingAndTypography": "EyeOff has no internal padding, gap, label, or font. StatusBadge uses the shared text-ui line and 1.5 spacing between glyph and label; icon is placed in a 16px square footprint. StatusGlyph's wrapper sets gap-0."
+  },
+  "sizingReconciliation": {
+    "sourceCallsites": {
+      "renderedSvgCssPx": 13,
+      "statusFootprintCssPx": 16,
+      "viewBox": "0 0 24 24",
+      "lucideStrokeWidthUserUnits": 2,
+      "nominalRenderedStrokeCssPx": 1.083333
+    },
+    "designCatalogTarget": {
+      "widthCssPx": 16,
+      "heightCssPx": 16,
+      "opticalStrokeCssPx": 1
+    },
+    "status": "Design ahead: the canonical icon master is 16x16 with a 1px optical stroke. Product status UI renders EyeOff at 13x13 with Lucide's 24x24 viewBox and default 2-unit stroke, about 1.08px on screen, inside a 16px footprint. The catalog is intentionally larger than the source SVG and must not be described as exact JSX rendering parity."
+  },
+  "designAcceptanceChecks": [
+    "Preserve EyeOff path geometry exactly: partial upper-eye arc, iris slash segment, lower-eye arc and diagonal slash, all in the 24x24 source viewBox with round caps and joins.",
+    "Use existing Icon/EyeOff master node 17:136 and the shared canonical 16x16/1px icon target; record the source difference from status callsites at 13px/2-unit stroke.",
+    "Keep the EyeOff glyph static and decorative. The product means Unpublished / Not on the site; do not introduce eye-toggle state, password reveal behavior, props, component variants or icon-owned interaction.",
+    "Document a truthful StatusBadge or StatusGlyph composition, not an invented EyeOff wrapper. In an Unpublished status composition the source foreground is currentColor resolved from not_published text-cms-muted (#A8A8A7).",
+    "Do not bind the Figma donor's literal #000000 as product color. Preserve currentColor source behavior and use an appropriate local status color context in any composed sample without modifying the shared icon-family master contract.",
+    "For compact status compositions, the source hides the glyph-only badge from assistive technology and expects the row's status summary/tooltip; in a regular badge, EyeOff is aria-hidden beside the visible Unpublished label.",
+    "No Figma calls or product source edits were made by this code role."
+  ]
+}

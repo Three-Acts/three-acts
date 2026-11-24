@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_root",
+  "role": "verify",
+  "status": "PASS",
+  "scope": "AssetTile.Root master and Root-owned contract documentation",
+  "reviewedAt": "2026-11-07T20:34:58.564Z",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_root/code.json",
+    "authoritative": true,
+    "sha256": "d1a54dd9b0177a612e35e9af561784b7d524466c2e769915f01891a76fc0d9b1"
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_root/design.json",
+    "status": "ready_for_review",
+    "sha256": "aab6a27a0b36743c2581e7f57acb9a2f7edff542d9f856d963ecd9a44139e666"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "readOnlyVerification": true,
+    "actualPageAncestry": [
+      {
+        "nodeId": "62:3313",
+        "type": "COMPONENT",
+        "name": "AssetTile.Root",
+        "pageId": "60:2",
+        "pageName": "Masters"
+      },
+      {
+        "nodeId": "74:744",
+        "type": "COMPONENT",
+        "name": "AssetTile.Root / Stacked",
+        "pageId": "60:2",
+        "pageName": "Masters"
+      },
+      {
+        "nodeId": "133:3481",
+        "type": "FRAME",
+        "name": "AssetTile.Root · part contract",
+        "pageId": "6:272",
+        "pageName": "Components — Fields"
+      },
+      {
+        "nodeId": "71:1300",
+        "type": "INSTANCE",
+        "name": "AssetTile.Root",
+        "pageId": "6:272",
+        "pageName": "Components — Fields"
+      }
+    ]
+  },
+  "sourceContract": {
+    "status": "PASS",
+    "evidence": [
+      "apps/cms/src/components/atoms/asset-tile.tsx:9-21: private RootProps; required ReactNode children and string label; optional stackOnNarrow, draggable, isDragging, isDropTarget, drag callbacks and onMoveKeyDown.",
+      "asset-tile.tsx:23-55: Root renders <article aria-label={label}>, forwards native drag handlers and onMoveKeyDown as onKeyDown, sets tabIndex only when draggable, and has no internal state.",
+      "asset-tile.tsx:188-201: Root is exported only as the Root member of the AssetTile compound object. There is no separate RootStacked export and no named Preview/Details slot API.",
+      "image-card.tsx:78,85-97: image ratio is calculated from dimensions and passed to AssetTile.Preview; ImageCard supplies stackOnNarrow, drag props and caller-composed children.",
+      "theme.css:15,19,34,78: source aliases resolve to surface #232323, track #525252, accent #2064EC and 4px radius. Source Root uses 8px gap/padding and a 1px border; it defines no fixed height."
+    ]
+  },
+  "checks": {
+    "apiAndSlots": {
+      "status": "PASS",
+      "evidence": "62:3313 is one COMPONENT with a single Children SLOT component property. Its description and the owned docs identify arbitrary required caller content and do not invent named slots or an ordering requirement. No Root variants are defined."
+    },
+    "sourceParity": {
+      "status": "PASS",
+      "evidence": [
+        "The component description accurately identifies the exported AssetTile.Root member and article aria-label semantics.",
+        "Documentation covers required label/children, source CSS Grid translated to Auto Layout, default two-column layout, stackOnNarrow at max-width 520px, drag forwarding, draggable tabIndex, caller-owned keyboard movement, isDragging opacity and isDropTarget accent border.",
+        "The editable Doc / Code example uses AssetTile.Root, the exact source prop names and arbitrary {children}; it contains no invented separate Root API.",
+        "The interaction copy now precisely associates transition-opacity with the isDragging opacity change."
+      ]
+    },
+    "tokens": {
+      "status": "PASS",
+      "variables": [
+        {
+          "nodeId": "62:3313",
+          "property": "itemSpacing and 8px padding",
+          "variable": "Spacing/sm",
+          "id": "VariableID:6:261",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "resolvesThrough": "Base/number/8 (VariableID:6:157) = 8"
+        },
+        {
+          "nodeId": "62:3313",
+          "property": "surface fill",
+          "variable": "Theme/color/surface",
+          "id": "VariableID:6:208",
+          "darkValue": "#232323"
+        },
+        {
+          "nodeId": "62:3313",
+          "property": "track stroke",
+          "variable": "Theme/color/track",
+          "id": "VariableID:6:212",
+          "darkValue": "#525252"
+        },
+        {
+          "nodeId": "62:3313",
+          "property": "radius",
+          "variable": "Layout/radius/default",
+          "id": "VariableID:6:253",
+          "value": "4px"
+        },
+        {
+          "nodeId": "62:3313",
+          "property": "stroke weight",
+          "variable": "Layout/border/default",
+          "id": "VariableID:6:255",
+          "value": "1px"
+        },
+        {
+          "nodeId": "133:2923",
+          "property": "placeholder text fill",
+          "variable": "Theme/color/muted",
+          "id": "VariableID:6:217"
+        }
+      ],
+      "documentationStyles": [
+        {
+          "nodeId": "133:3482",
+          "name": "CMS/Doc/Title",
+          "font": "Inter Semi Bold",
+          "fontSize": 20,
+          "lineHeight": 28
+        },
+        {
+          "name": "CMS/Doc/Body",
+          "font": "Inter Regular",
+          "fontSize": 12,
+          "lineHeight": 16
+        },
+        {
+          "nodeId": "I133:3493;38:57",
+          "name": "CMS/Doc/Code",
+          "font": "JetBrains Mono Regular",
+          "fontSize": 11.5,
+          "lineHeight": 18
+        }
+      ],
+      "evidence": "Independent variable read confirmed exact variable collection/name, alias values and GAP scope. Independent text-style read confirmed the three named local styles and their typography."
+    },
+    "documentation": {
+      "status": "PASS",
+      "nodeId": "133:3481",
+      "pageId": "6:272",
+      "width": 984,
+      "height": 510,
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "evidence": [
+        "The title is now CMS/Doc/Title at 20/28; body is 12/16 and editable code is 11.5/18.",
+        "The body explains required props, arbitrary children/no named slots or order, source layout mapping and responsive behavior, and drag/keyboard responsibility accurately.",
+        "The Root block is a distinct subtree under the family board and uses the existing Doc / Code example instance; siblings remain present."
+      ]
+    },
+    "sizingAndLayout": {
+      "status": "PASS",
+      "rootMaster": {
+        "id": "62:3313",
+        "layoutMode": "HORIZONTAL",
+        "width": 1000,
+        "height": 36,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "padding": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "itemSpacing": 8,
+        "minHeight": null,
+        "maxHeight": null,
+        "verticalFixedNodes": [],
+        "gridNodes": [],
+        "note": "primaryAxisSizingMode FIXED is horizontal-axis sizing; vertical size is HUG."
+      },
+      "ownedDocumentation": {
+        "id": "133:3481",
+        "pageId": "6:272",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 510,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "recursiveNodeCount": 14,
+        "allContentNodesHugVertically": true,
+        "verticalFixedNodes": [],
+        "gridNodes": [],
+        "note": "Three documentation row frames use FIXED primary sizing on their horizontal axis; their vertical sizing is HUG."
+      },
+      "composedFamilySpecimen": {
+        "id": "71:1300",
+        "pageId": "6:272",
+        "gridNodes": [],
+        "verticalFixedNodes": [
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1314;41:366;17:97",
+            "name": "Icon/RefreshCw",
+            "type": "FRAME",
+            "height": 16,
+            "reason": "Intrinsic SVG icon geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1314;41:366;17:98",
+            "type": "VECTOR",
+            "height": 6,
+            "reason": "Intrinsic SVG path geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1314;41:366;17:99",
+            "type": "VECTOR",
+            "height": 3.3333,
+            "reason": "Intrinsic SVG path geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1314;41:366;17:100",
+            "type": "VECTOR",
+            "height": 6,
+            "reason": "Intrinsic SVG path geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1314;41:366;17:101",
+            "type": "VECTOR",
+            "height": 3.3333,
+            "reason": "Intrinsic SVG path geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315;41:444;17:105",
+            "name": "Icon/Trash2",
+            "type": "FRAME",
+            "height": 16,
+            "reason": "Intrinsic SVG icon geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315;41:444;17:106",
+            "type": "VECTOR",
+            "height": 4,
+            "reason": "Intrinsic SVG path geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315;41:444;17:107",
+            "type": "VECTOR",
+            "height": 4,
+            "reason": "Intrinsic SVG path geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315;41:444;17:108",
+            "type": "VECTOR",
+            "height": 10.6667,
+            "reason": "Intrinsic SVG path geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315;41:444;17:109",
+            "type": "VECTOR",
+            "height": 0,
+            "reason": "Intrinsic SVG path geometry."
+          },
+          {
+            "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315;41:444;17:110",
+            "type": "VECTOR",
+            "height": 2.6667,
+            "reason": "Intrinsic SVG path geometry."
+          }
+        ],
+        "exception": "These 11 fixed-height nodes are intrinsic 16px icon frames and their vector paths in the broader family composition. The Root master and Root documentation subtree have no vertical FIXED or GRID nodes."
+      }
+    },
+    "renders": {
+      "status": "PASS_FOR_ROOT_OWNED_NODES",
+      "screenshots": [
+        {
+          "path": "/tmp/three-acts-figma-triads/asset_tile_root/root-master-repaired.png",
+          "nodeId": "62:3313",
+          "pageId": "60:2",
+          "provenance": "Official Figma screenshot after the 8px gap binding repair."
+        },
+        {
+          "path": "/tmp/three-acts-figma-triads/asset_tile_root/root-contract-title-20-28.png",
+          "nodeId": "133:3481",
+          "pageId": "6:272",
+          "provenance": "Official Figma screenshot after the 20/28 title repair; visually reviewed."
+        },
+        {
+          "path": "/tmp/three-acts-figma-triads/asset_tile_root/family-header-design-ahead.png",
+          "nodeId": "62:3304",
+          "pageId": "6:272",
+          "provenance": "Official Figma screenshot after the parent-authorized shared metadata update."
+        },
+        {
+          "path": "/tmp/three-acts-figma-triads/asset_tile_root/asset-tile-root-composed-verify.png",
+          "nodeId": "71:1300",
+          "pageId": "6:272",
+          "provenance": "Independently captured via official Figma screenshot tool; live composition was re-read after later Root-only updates and remains unchanged."
+        }
+      ]
+    }
+  },
+  "scopedFamilyExceptions": [
+    {
+      "status": "OPEN_FAMILY_SCOPE",
+      "nodeId": "74:744",
+      "issue": "Standalone AssetTile.Root / Stacked component has no source counterpart; source exposes one AssetTile.Root with optional stackOnNarrow and no separate export. Preserved for family-level resolution."
+    },
+    {
+      "status": "FAIL_FAMILY_COMPOSITION",
+      "nodeId": "71:1300",
+      "issue": "The composed specimen says 1600×1000 but its Preview instance is 116×116 and the Preview Children slot I71:1300;62:3314;71:1302;62:3341 has zero children. It renders as a blank square; source ImageCard calculates aspect ratio 1.6 and passes it to Preview.",
+      "ownerNotified": "/root/component_triads/asset_tile_preview_design"
+    },
+    {
+      "status": "PASS_WITH_SOURCE_DIFFERENCE",
+      "nodeId": "62:3306",
+      "issue": "Shared Doc / Code badge is Design ahead, with Source=apps/cms/src/components/atoms/asset-tile.tsx; the source text layer is named Source module and displays that full path. This status is truthful: the Figma Replace icon is 16px while source Lucide RefreshCw is 13px, and the family contains the extra Root / Stacked component. The parent authorized this bounded metadata patch."
+    }
+  ],
+  "findings": [],
+  "followUp": {
+    "designer": "/root/component_triads/asset_tile_root_design",
+    "repairsVerified": [
+      "Bound 62:3313.itemSpacing=8 to Spacing/sm (VariableID:6:261).",
+      "Corrected exact token labels to Spacing/sm and Theme/color/muted.",
+      "Clarified transition-opacity/isDragging wording.",
+      "Changed 133:3482 to CMS/Doc/Title 20/28 while preserving body/code styles."
+    ],
+    "parentInformed": true,
+    "familyCompositionOwnerInformed": true
+  },
+  "changesMade": {
+    "verifierModifiedFigma": false,
+    "source": false,
+    "testsRun": false
+  }
+}

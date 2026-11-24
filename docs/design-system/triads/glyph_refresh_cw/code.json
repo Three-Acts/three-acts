@@ -1,0 +1,203 @@
+{
+  "artifact": "code",
+  "task": "glyph_refresh_cw",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/RefreshCw",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:96",
+      "source": "/tmp/three-acts-figma-triads/manifest.json task glyph_refresh_cw",
+      "ownership": "Preserve the existing Icon/RefreshCw master and component identity. Code role inspected source only and did not read or mutate Figma."
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 25-29, 59-60; lucide-react 1.43.0, ESM module and declaration entry points, ISC license, and React peer range"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs",
+      "evidence": "lines 10-23; icon data name refresh-cw, 24-unit source size, four source paths, RefreshCw factory binding and module default export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; named icon factory returns a React.forwardRef component and forwards className, SVG props, and ref to Lucide Icon"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; SVG creation, default size 24, strokeWidth 2, currentColor, round defaults via Lucide context/build utility, width/height/size and arbitrary SVG prop precedence, accessibility fallback, and children passthrough"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 1-42, 16827-16838, 26786-26789; SVG/ref prop types, LucideIcon forwardRef type, public RefreshCw declaration and named package export"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1, RefreshCw supplemental SVG donor; 24x24 viewBox and the same four path commands. Donor's explicit black stroke is not the React runtime default."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "evidence": "lines 1-7, 96-135, 181-201; sole product import/use of RefreshCw, internal Replace props and implementation, semantic label/file input behavior, and exported AssetTile compound object"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 98-119; normal button variant and size-sm defaults, text/spacing/focus behavior inherited by AssetTile.Replace"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "lines 14-37, 60-66; source CSS color variables including cms-text and dense UI font metrics"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "evidence": "lines 25-103, 107-195; video and file AssetTile compositions invoke Replace inside Actions when editing is allowed"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "evidence": "lines 176-188; generic asset-field Replace composition and file-selection callbacks"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "evidence": "lines 143-158; image-card Replace composition gated by canReplace"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/code.json",
+      "evidence": "revision 2 shared icon-family source contract; maps Icon/RefreshCw to public import { RefreshCw }, implementation export RefreshCw (not an alias), source vector name refresh-cw, and donor SVG"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/design.json",
+      "evidence": "revision 3 family contract; canonical catalog target is 16x16 with 1px optical stroke and Theme/color/text VariableID:6:216; design is ahead of the source/callsite sizing rule"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/RefreshCw",
+    "import": "import { RefreshCw } from \"lucide-react\";",
+    "publicExport": "RefreshCw",
+    "implementationExport": "RefreshCw",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "refresh-cw",
+    "type": "LucideIcon: ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; LucideProps extends SVG SVG attributes and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. The forwarded ref targets SVGSVGElement.",
+    "props": "Standard SVGSVGElement props including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title, and children, plus Lucide size/absoluteStrokeWidth/nonScalingStroke props.",
+    "defaultAccessibility": "Lucide adds aria-hidden=true when no children or aria-*, role, or title prop is supplied. The live product callsite explicitly sets aria-hidden=true. The icon has no accessible name or interaction of its own.",
+    "slotContract": "No curated child slot, compound icon API, variants, state, or interaction. Generic SVG children are passed through as SVG children; they do not make RefreshCw a composition component."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
+      },
+      {
+        "element": "path",
+        "d": "M21 3v5h-5"
+      },
+      {
+        "element": "path",
+        "d": "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"
+      },
+      {
+        "element": "path",
+        "d": "M8 16H3v5"
+      }
+    ],
+    "sourceVectorProof": "The four path commands in node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs match the four RefreshCw paths in scripts/figma/icons.json. The donor SVG serializes stroke as #000000 for Figma import; the React component's rendered stroke defaults to currentColor."
+  },
+  "sizing": {
+    "default": "24x24 CSS px at the 24x24 viewBox.",
+    "sizeProp": "size sets width and height; explicit width and height can independently override those values. strokeWidth is expressed in the viewBox coordinate system unless absoluteStrokeWidth or nonScalingStroke behavior is requested.",
+    "productCallsites": [
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "lines": "3, 108-135",
+        "jsx": "<RefreshCw aria-hidden=\"true\" size={13} />",
+        "sizePx": 13,
+        "nominalRenderedStrokePx": 1.083,
+        "usage": "Decorative leading glyph in the Replace file-picker label."
+      }
+    ],
+    "explicitSizeRangePx": {
+      "min": 13,
+      "max": 13
+    },
+    "callerLayout": "AssetTile.Replace uses buttonVariants({variant:'normal'}); its default size='sm' contributes h-6 (24px), px-2 (8px each side), text-ui (11.5px/16px), and a 6px icon-label gap. buttonVariants base includes inline-flex alignment and pointer-coarse min-height/min-width 40px. These are caller control dimensions, not the icon master bounds.",
+    "designReconciliation": "The shared Icons catalog target is a 16x16 component with 1px optical stroke. The actual caller uses a 13px Lucide SVG with nominal 2*13/24 = 1.083px stroke; Lucide's default without an explicit size is 24px/2 units. Preserve and report this source/design size difference as Design ahead until a shared source sizing rule is adopted."
+  },
+  "colorAndTokens": {
+    "sourceColorAlias": "RefreshCw has no explicit color/stroke prop in its product callsite; currentColor inherits from the containing Replace label.",
+    "callerToken": "AssetTile.Replace receives text-cms-text from buttonVariants normal in apps/cms/src/components/atoms/styles.ts:106. apps/cms/src/theme.css:23 defines --color-cms-text; the semantic CSS token varies with the CMS theme.",
+    "callerVisualState": "When isUploading, the enclosing label adds cursor-not-allowed and opacity-50; the icon is affected only by this enclosing control opacity. There is no spinning/animated state on RefreshCw.",
+    "designVariableFromSharedIconsContract": {
+      "id": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "role": "shared explicit foreground/stroke variable used by the existing icon catalog masters",
+      "sourceEquivalence": "The Figma master binding is an explicit catalog foreground selection. The React source uses currentColor and in this callsite inherits text-cms-text; do not describe the design variable as a direct React source binding."
+    }
+  },
+  "callerComposition": {
+    "replacePart": {
+      "export": "AssetTile.Replace (internal function exposed as a key on the AssetTile object)",
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "props": {
+        "accept": "optional string forwarded to input accept and checked by matchesAccept",
+        "describedBy": "optional id for aria-describedby while a rejected-file note is shown",
+        "inputId": "required id for the hidden file input",
+        "isUploading": "optional boolean; visually dims the label and disables the native file input",
+        "object": "optional object noun; when present sets aria-label to Replace <object>",
+        "onFile": "required callback invoked for the selected first file when it matches accept",
+        "onRejected": "optional callback invoked when a selected file fails matchesAccept"
+      },
+      "behavior": "The label wraps a screen-reader-only native file input. Selecting an accepted file calls onFile; a rejected type calls onRejected; the input value resets after selection. aria-describedby points to a rejection note when supplied. RefreshCw is aria-hidden decorative artwork; label/input and optional aria-label supply control semantics.",
+      "actualCompositionSites": [
+        {
+          "path": "apps/cms/src/components/atoms/media-controls.tsx",
+          "lines": "81-99, 174-192",
+          "usage": "VideoControl and FileControl include AssetTile.Replace in AssetTile.Actions only when the asset is editable."
+        },
+        {
+          "path": "apps/cms/src/components/atoms/asset-field.tsx",
+          "lines": "176-188",
+          "usage": "Editable generic asset field supplies accept, input id, uploading/rejection state and file callbacks."
+        },
+        {
+          "path": "apps/cms/src/components/atoms/image-card.tsx",
+          "lines": "143-158",
+          "usage": "ImageCard includes Replace in its AssetTile.Actions when canReplace is true and an input id is supplied."
+        }
+      ],
+      "exactAssembly": "<AssetTile.Actions>\n  {canReplace ? (\n    <AssetTile.Replace\n      accept={field.accept}\n      describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n      inputId={inputId}\n      isUploading={isUploading}\n      object={assetObjectName(field.label, \"video\")}\n      onFile={(file) => {\n        setHasRejectedFile(false);\n        onFile(file);\n      }}\n      onRejected={() => setHasRejectedFile(true)}\n    />\n  ) : null}\n</AssetTile.Actions>"
+    },
+    "productBoundary": "RefreshCw represents only the SVG glyph. Replace is a separate internal AssetTile part whose label, native input, aria attributes, focus style and callbacks provide the action. Do not model the icon master as a button, a loading spinner, the file input, or a composed AssetTile control."
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/atoms/asset-tile.tsx:108-135",
+    "jsx": "function Replace({ accept, describedBy, inputId, isUploading, object, onFile, onRejected }: ReplaceProps) {\n  return (\n    <label\n      className={cn(buttonVariants({ variant: \"normal\" }), isUploading ? \"cursor-not-allowed opacity-50\" : \"cursor-pointer\", fileLabelFocusRing)}\n    >\n      <RefreshCw aria-hidden=\"true\" size={13} />\n      Replace\n      <input\n        accept={accept}\n        aria-describedby={describedBy}\n        aria-label={object ? `Replace ${object}` : undefined}\n        className=\"sr-only\"\n        disabled={isUploading}\n        id={inputId}\n        onChange={(event) => {\n          const file = event.target.files?.[0];\n          if (file) {\n            if (matchesAccept(file, accept)) {\n              onFile(file);\n            } else {\n              onRejected?.();\n            }\n          }\n          event.target.value = \"\";\n        }}\n        type=\"file\"\n      />\n    </label>\n  );\n}"
+  },
+  "sharedIconsContract": {
+    "artifact": "/tmp/three-acts-figma-triads/icons/code.json",
+    "revision": 2,
+    "familyDesignArtifact": "/tmp/three-acts-figma-triads/icons/design.json",
+    "familyDesignRevision": 3,
+    "familyVerificationArtifact": "/tmp/three-acts-figma-triads/icons/verify.json",
+    "familyStatus": "PASS",
+    "facts": "Shared icon contract records 39 named Lucide glyphs, exact source donor geometry, a canonical 16x16/1px optical Figma catalog, and Design ahead of existing varied source callsite sizes. Family contract is contextual evidence only; this task's RefreshCw callsite details are documented above."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve exact target Icon/RefreshCw component ID 17:96 and confirm it remains an existing linked glyph component; do not redraw, detach, rename, or replace vectors/master identity.",
+    "Keep this component a decorative single SVG glyph with exactly four path primitives corresponding to the source commands. Do not add variants, action states, spinner animation, button role, or child slot.",
+    "Retain the distinction between 24x24 / strokeWidth 2 Lucide defaults, the only CMS use at size={13} (nominal 1.08px stroke), and the family Figma target of 16x16 / 1px optical stroke; state Design ahead truthfully.",
+    "Represent only the glyph in Icon/RefreshCw. The Replace file picker and its label, hidden input, accessible name, validation, disabled appearance and callbacks belong to AssetTile.Replace caller composition.",
+    "Use currentColor / inherited caller color as source behavior. If existing Figma glyph uses Theme/color/text VariableID:6:216, describe it as an explicit design foreground binding rather than a React source token binding.",
+    "The glyph has intrinsic 13px source dimensions in its current Replace callsite; do not confuse the parent button's 24px default minimum height or 40px coarse-pointer minimum with glyph size.",
+    "No product source files or Figma nodes were changed by the code role."
+  ]
+}

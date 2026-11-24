@@ -1,0 +1,246 @@
+{
+  "agent": "asset_tile_root_code",
+  "scope": "read_only_source_and_contract_research",
+  "component": {
+    "name": "AssetTile.Root",
+    "kind": "public part of a compound export",
+    "sourcePath": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "sourceLines": "9-53, 188-201",
+    "publicExport": "export const AssetTile = { Root, Preview, Icon, Details, Title, Meta, Caption, Actions, Replace, Delete, OpenLink, RejectedNote }",
+    "publicMember": "AssetTile.Root",
+    "implementationSymbol": "function Root(props: RootProps)",
+    "exportBoundary": "Root and RootProps are module-private declarations; the supported public entry is the Root property on the exported AssetTile object. The object is re-exported from apps/cms/src/components/editor/editor.ts (source line 6). Do not invent a standalone named Root export or a Root-only props export."
+  },
+  "publicContract": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Arbitrary caller-composed content rendered as the article's children."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "meaning": "Applied to article aria-label."
+      },
+      {
+        "name": "stackOnNarrow",
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "meaning": "When true, switches from two columns to one column at max-width 520px."
+      },
+      {
+        "name": "draggable",
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "meaning": "Forwarded to the native article draggable attribute; also controls whether tabIndex is 0."
+      },
+      {
+        "name": "isDragging",
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "meaning": "Adds opacity-50 styling when true."
+      },
+      {
+        "name": "isDropTarget",
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "meaning": "Adds border-cms-accent styling when true."
+      },
+      {
+        "name": "onDragStart",
+        "type": "(event: DragEvent<HTMLElement>) => void",
+        "required": false,
+        "default": "undefined",
+        "meaning": "Forwarded to article onDragStart."
+      },
+      {
+        "name": "onDragOver",
+        "type": "(event: DragEvent<HTMLElement>) => void",
+        "required": false,
+        "default": "undefined",
+        "meaning": "Forwarded to article onDragOver."
+      },
+      {
+        "name": "onDrop",
+        "type": "(event: DragEvent<HTMLElement>) => void",
+        "required": false,
+        "default": "undefined",
+        "meaning": "Forwarded to article onDrop."
+      },
+      {
+        "name": "onDragEnd",
+        "type": "() => void",
+        "required": false,
+        "default": "undefined",
+        "meaning": "Forwarded to article onDragEnd."
+      },
+      {
+        "name": "onMoveKeyDown",
+        "type": "(event: KeyboardEvent<HTMLElement>) => void",
+        "required": false,
+        "default": "undefined",
+        "meaning": "Forwarded to article onKeyDown; reorder/keyboard behavior belongs to the caller callback."
+      }
+    ],
+    "childrenAndSlots": {
+      "children": "One required ReactNode children prop, with arbitrary caller content.",
+      "namedSlots": "None. Root does not define Preview/Details slot props, enforce child count/order, or internally compose sibling AssetTile parts. Callers commonly place Preview and Details as its children, but that is caller composition, not a Root-enforced slot API."
+    },
+    "stateOwnership": "Root is stateless. Drag state and reorder behavior are supplied by props and callbacks from the caller; the component only reflects isDragging/isDropTarget in classes and forwards native events."
+  },
+  "sourceSizingAndTokens": {
+    "layout": "CSS Grid implementation: default grid-cols-[auto_minmax(0,1fr)] with items-stretch. The first column is intrinsic/auto; the second can shrink to zero and consume remaining width. This reports source behavior; the Figma target must follow the no-GRID constraint and express the visual arrangement with nested Auto Layout.",
+    "responsive": "No responsive column change by default. stackOnNarrow=true adds max-[520px]:grid-cols-1 (520px and narrower). ImageCard is the observed caller enabling this prop; video/file/asset controls omit it.",
+    "dimensions": "Root has no explicit width, height, min-width, max-width, or fixed height. It is a block article whose width follows its parent; content determines its height. Children stretch across the grid tracks.",
+    "spacing": [
+      {
+        "class": "gap-2",
+        "value": "8px",
+        "role": "column gap"
+      },
+      {
+        "class": "p-2",
+        "value": "8px",
+        "role": "padding on all sides"
+      },
+      {
+        "class": "border",
+        "value": "1px",
+        "role": "all-side border"
+      },
+      {
+        "class": "rounded-cms",
+        "value": "4px",
+        "role": "corner radius"
+      }
+    ],
+    "themeAliases": [
+      {
+        "class": "bg-cms-surface",
+        "cssVariable": "--color-cms-surface",
+        "currentThemeValue": "#232323"
+      },
+      {
+        "class": "border-cms-track",
+        "cssVariable": "--color-cms-track",
+        "currentThemeValue": "#525252"
+      },
+      {
+        "class": "border-cms-accent",
+        "cssVariable": "--color-cms-accent",
+        "currentThemeValue": "#2064EC",
+        "condition": "isDropTarget"
+      },
+      {
+        "class": "rounded-cms",
+        "cssVariable": "--radius-cms",
+        "currentThemeValue": "4px"
+      }
+    ],
+    "conditionalClasses": [
+      {
+        "condition": "stackOnNarrow",
+        "class": "max-[520px]:grid-cols-1"
+      },
+      {
+        "condition": "isDragging",
+        "class": "opacity-50"
+      },
+      {
+        "condition": "isDropTarget",
+        "class": "border-cms-accent"
+      }
+    ],
+    "otherClasses": [
+      "transition-opacity"
+    ],
+    "typography": "Root sets no font or text color; its children own typography.",
+    "themeEvidence": "apps/cms/src/theme.css:14-19 defines the surface and track aliases; line 34 defines accent; lines 77-79 define cms radii. Tailwind spacing utilities gap-2 and p-2 resolve to 8px."
+  },
+  "interactionAndAccessibility": {
+    "element": "<article aria-label={label}>",
+    "keyboard": "tabIndex={draggable ? 0 : undefined}; onMoveKeyDown is forwarded to onKeyDown. Root does not implement key mappings or ARIA drag state itself.",
+    "nativeDragDrop": "draggable, onDragStart, onDragOver, onDrop, and onDragEnd are forwarded to the article element.",
+    "visualFeedback": "isDragging applies 50% opacity; isDropTarget replaces the border color with the accent token; opacity transitions via transition-opacity.",
+    "noInternalBehaviors": "No internal state, focus ring, click behavior, drag payload, key handling, or automatic drag event preventDefault/stopPropagation logic is present."
+  },
+  "truthfulJsx": {
+    "sourceImplementation": "function Root({\n  children,\n  label,\n  stackOnNarrow,\n  draggable,\n  isDragging,\n  isDropTarget,\n  onDragStart,\n  onDragOver,\n  onDrop,\n  onDragEnd,\n  onMoveKeyDown\n}: RootProps) {\n  return (\n    <article\n      aria-label={label}\n      className={cn(\n        \"grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-2 rounded-cms border border-cms-track bg-cms-surface p-2 transition-opacity\",\n        stackOnNarrow && \"max-[520px]:grid-cols-1\",\n        isDragging && \"opacity-50\",\n        isDropTarget && \"border-cms-accent\"\n      )}\n      draggable={draggable}\n      onDragEnd={onDragEnd}\n      onDragOver={onDragOver}\n      onDragStart={onDragStart}\n      onDrop={onDrop}\n      onKeyDown={onMoveKeyDown}\n      tabIndex={draggable ? 0 : undefined}\n    >\n      {children}\n    </article>\n  );\n}",
+    "minimalPublicUsage": "const content: ReactNode = getAssetTileContent();\n\n<AssetTile.Root label={fileName} draggable={draggable} onMoveKeyDown={onMoveKeyDown}>\n  {content}\n</AssetTile.Root>",
+    "callerCompositionFact": "ImageCard passes an ordered Preview and Details tree as Root children (image-card.tsx:97-159); its root enables stackOnNarrow and passes drag state/handlers (lines 85-96). Media video/file and AssetField callers use the same Root with Preview then Details and no drag props (media-controls.tsx:66-101, 159-194; asset-field.tsx:144-191). These examples do not make the children order a Root API requirement."
+  },
+  "callerEvidence": [
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "85-96",
+      "supports": "Gallery/image caller uses label, optional stackOnNarrow, draggable, visual drag states, and drag/keyboard callbacks."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "97-160",
+      "supports": "Caller-composed Preview and Details content passed as children."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "66-101, 159-194",
+      "supports": "Video and file callers use the Root children composition without optional drag props."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "144-192",
+      "supports": "AssetField caller uses the Root for a populated media tile without drag props."
+    }
+  ],
+  "currentLedgerReferences": {
+    "source": "docs/design-system/figma-state.json",
+    "nodes": {
+      "AssetTile/Root": "62:3313",
+      "AssetTile/RootStacked": "74:744"
+    },
+    "note": "The ledger identifies Root and RootStacked as native design references. Source has one public AssetTile.Root with an optional stackOnNarrow prop; RootStacked does not establish a second React export or a distinct source component. Designer must inspect the live current nodes and own only Root's component/part documentation area, not the AssetTile family section or sibling parts."
+  },
+  "acceptanceChecks": [
+    "Represent one Root part with required label and required arbitrary ReactNode children; do not introduce named slots, extra Root-only exports, or a fixed child order.",
+    "Show article semantics with aria-label and the optional native drag/keyboard behavior exactly as caller-supplied props.",
+    "Represent default two-column visual arrangement and stackOnNarrow behavior at max-width 520px without claiming a second React component/variant export.",
+    "Capture source-backed 8px gap and padding, 1px border, 4px radius, source theme aliases, 50% dragging opacity, and drop-target accent border.",
+    "Represent content-driven height and avoid inventing fixed/minimum root dimensions.",
+    "Keep Root's design task scoped to this part; AssetTile family example/section and sibling part masters belong to the family composition task.",
+    "For Figma, use Auto Layout rather than a GRID layout while preserving the source's two-region visual composition."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "9-21",
+      "supports": "Private RootProps contract, required children/label, optional responsive and drag-related props with exact handler types."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "23-53",
+      "supports": "Root implementation, classes, aria-label, native handler forwarding, conditional tabIndex, and child rendering."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "188-201",
+      "supports": "AssetTile compound object public surface and Root member export."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "14-19, 34, 77-79",
+      "supports": "Theme aliases for surface, track, accent, and rounded-cms radius."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "lines": "467-475",
+      "supports": "Current ledger node IDs for AssetTile/Root and AssetTile/RootStacked."
+    }
+  ],
+  "verification": "Read-only source and ledger inspection. No product source, Figma content, tests, or build output changed or run."
+}

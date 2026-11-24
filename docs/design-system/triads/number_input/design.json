@@ -1,0 +1,299 @@
+{
+  "task": "number_input",
+  "role": "design",
+  "status": "complete",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageId": "6:272",
+    "pageScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+    "actualPageAssertions": {
+      "documentation": "6:272",
+      "master": "60:2"
+    }
+  },
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/number_input/code.json",
+    "sha256": "fe7eca803b44c4775250b6689ccd2232ddb37c6e8d3f322ad51aa0721b65f365"
+  },
+  "sourceOfTruth": [
+    "apps/cms/src/components/atoms/number-input.tsx",
+    "apps/cms/src/components/atoms/styles.ts",
+    "apps/cms/src/theme.css",
+    "apps/cms/src/components/atoms/form-field.tsx",
+    "apps/cms/src/components/editor/field-control.tsx",
+    "node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.ts"
+  ],
+  "inspected": {
+    "componentMaster": "10:269",
+    "inputInstance": "62:580",
+    "stepperGroup": "101:1429",
+    "increment": "101:1430",
+    "decrement": "101:1434",
+    "docSection": "67:588",
+    "docTitle": "67:590",
+    "syncInstance": "67:591",
+    "description": "67:595",
+    "internalCode": "67:596",
+    "standalone": "67:601",
+    "requiredPrototype": "67:557",
+    "errorPrototype": "67:562"
+  },
+  "changed": [
+    "10:269",
+    "62:580",
+    "101:1429",
+    "101:1430",
+    "101:1431",
+    "101:1434",
+    "101:1435",
+    "67:588",
+    "67:591",
+    "67:595",
+    "67:596",
+    "67:600",
+    "67:601",
+    "114:2309",
+    "114:2311",
+    "114:2312",
+    "114:2313",
+    "114:2314",
+    "114:2315",
+    "114:2316",
+    "114:2317",
+    "114:2318",
+    "114:2319",
+    "114:2320",
+    "114:2321",
+    "114:2323",
+    "114:2324",
+    "114:2325",
+    "114:2327",
+    "114:2328",
+    "114:2330",
+    "114:2332",
+    "114:2333",
+    "114:2334",
+    "114:2336",
+    "114:2337",
+    "114:2342",
+    "114:2343",
+    "114:2344",
+    "114:2346",
+    "114:2347",
+    "114:2349",
+    "114:2351",
+    "114:2296",
+    "114:2303"
+  ],
+  "documentation": {
+    "root": {
+      "id": "67:588",
+      "bounds": {
+        "x": 1120,
+        "y": 744,
+        "width": 1048,
+        "height": 584
+      },
+      "layout": "VERTICAL Auto Layout",
+      "verticalSizing": "HUG",
+      "padding": [
+        24,
+        32,
+        24,
+        32
+      ],
+      "itemSpacing": 16
+    },
+    "sync": {
+      "instanceId": "67:591",
+      "status": "Design ahead",
+      "editableSourcePath": "apps/cms/src/components/atoms/number-input.tsx",
+      "note": "Manual doc/source sync. The shared 11px chevron renders at about 0.69px stroke versus about 0.92px in source Lucide; the badge records that design delta. Native Code Connect is separate and unavailable in this workflow."
+    },
+    "description": "Controlled number|null. Locale-aware, ungrouped; up to 20 fraction digits. Base UI defaults: step 1, small .1, large 10. No explicit min/max are configured or exposed by this wrapper; no disabled/readOnly props. Focus/error follow native Field state. Chevron strokes at 11px: source ≈0.92px; catalog 16px/1px scaled to 11px ≈0.69px.",
+    "sourceSnippets": [
+      {
+        "id": "67:596",
+        "label": "Internal NumberField anatomy",
+        "text": "<NumberField.Root className={className} format={{ useGrouping: false, maximumFractionDigits: 20 }} onValueChange={(next) => onValueChange(next)} required={required} value={value}>\n  <NumberField.Group className=\"flex items-stretch gap-1\">\n    <NumberField.Input className={cn(inputVariants(), \"flex-1 tabular-nums\")} />\n    <div className=\"flex shrink-0 flex-col pointer-coarse:flex-row gap-0.5\">\n      <NumberField.Increment aria-label=\"Increase\" className={stepper}><ChevronUp size={11} /></NumberField.Increment>\n      <NumberField.Decrement aria-label=\"Decrease\" className={stepper}><ChevronDown size={11} /></NumberField.Decrement>\n    </div>\n  </NumberField.Group>\n</NumberField.Root>"
+      },
+      {
+        "id": "114:2309",
+        "label": "Production caller",
+        "text": "<NumberInput onValueChange={(next) => onUpdateValue(field.key, next)} required={field.required} value={toNumberValue(value)} />"
+      }
+    ],
+    "examples": {
+      "standalone": {
+        "id": "67:601",
+        "name": "NumberInput · standalone",
+        "shows": "One controlled NumberInput with visible Increase and Decrease controls."
+      },
+      "focusVisible": {
+        "inputId": "114:2321",
+        "stateProperty": "State=Focus",
+        "note": "Internal Input state specimen; not a public NumberInput focus prop."
+      },
+      "hover": {
+        "previewId": "114:2332",
+        "incrementId": "114:2334",
+        "note": "Increase button uses the Theme/raised fill token."
+      },
+      "coarsePointer": {
+        "groupId": "114:2343",
+        "groupBounds": {
+          "width": 480,
+          "height": 40
+        },
+        "verticalSizing": "HUG",
+        "inputId": "114:2344",
+        "inputBounds": {
+          "width": 394,
+          "height": 40
+        },
+        "stepperGroupId": "114:2346",
+        "stepperButtons": [
+          {
+            "id": "114:2347",
+            "name": "Increase",
+            "width": 40,
+            "height": 40
+          },
+          {
+            "id": "114:2349",
+            "name": "Decrease",
+            "width": 40,
+            "height": 40
+          }
+        ],
+        "layout": "HORIZONTAL Auto Layout"
+      },
+      "composedRequired": {
+        "formFieldInstance": "114:2296",
+        "controlSwap": "NumberInput master 10:269",
+        "label": "Quantity",
+        "requiredMarker": true
+      },
+      "composedError": {
+        "formFieldInstance": "114:2303",
+        "controlSwap": "NumberInput master 10:269",
+        "inputState": "Error",
+        "message": "The value could not be saved."
+      }
+    }
+  },
+  "master": {
+    "id": "10:269",
+    "name": "NumberInput",
+    "bounds": {
+      "width": 1000,
+      "height": 28
+    },
+    "layout": "HORIZONTAL Auto Layout",
+    "verticalSizing": "HUG",
+    "itemSpacing": {
+      "value": 4,
+      "binding": "VariableID:6:260 / Layout/xs (4px), alias of Base/number/4 VariableID:6:156"
+    },
+    "componentProperties": {},
+    "anatomy": [
+      {
+        "id": "62:580",
+        "name": "NumberField.Input",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "minHeight": 28,
+        "radius": {
+          "value": 3,
+          "binding": "VariableID:6:252 / Layout/radius/small"
+        },
+        "shadow": "Shared CMS/Well effect style S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c, matching source cms-well (inset 2px offset, 6px blur, 15% black); shared style was not modified."
+      },
+      {
+        "id": "101:1429",
+        "name": "NumberField.Steppers",
+        "layout": "VERTICAL Auto Layout",
+        "bounds": {
+          "width": 20,
+          "height": 28
+        },
+        "gap": 2
+      },
+      {
+        "id": "101:1430",
+        "name": "NumberField.Increment · Increase",
+        "bounds": {
+          "width": 20,
+          "height": 13
+        },
+        "sizing": "fills vertical space in fine-pointer stack"
+      },
+      {
+        "id": "101:1434",
+        "name": "NumberField.Decrement · Decrease",
+        "bounds": {
+          "width": 20,
+          "height": 13
+        },
+        "sizing": "fills vertical space in fine-pointer stack"
+      },
+      {
+        "id": "101:1431",
+        "name": "Increase chevron",
+        "iconMaster": "17:18 / Icon/ChevronDown",
+        "size": "11×11",
+        "rotation": 180
+      },
+      {
+        "id": "101:1435",
+        "name": "Decrease chevron",
+        "iconMaster": "17:18 / Icon/ChevronDown",
+        "size": "11×11",
+        "rotation": 0
+      }
+    ],
+    "tokensAndStyles": [
+      "NumberInput group gap: Layout/xs variable 6:260 (4px), alias of Base/number/4 variable 6:156.",
+      "Input radius: Layout/radius/small variable 6:252.",
+      "Stepper surfaces: Theme/surface variable 6:208; hover specimen Theme/raised variable 6:209.",
+      "Stepper controls reuse CMS/Control effect style; shared effects and icon masters were not edited.",
+      "Input well shadow reuses shared CMS/Well effect style S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c, matching source cms-well; shared style was not modified."
+    ]
+  },
+  "constraintsAndChecks": {
+    "publicApi": "One wrapper; required controlled value:number|null and onValueChange; optional required and outer className. No min/max/step/disabled/readOnly wrapper props or public internal-part exports.",
+    "semantics": "Locale-aware, ungrouped display up to 20 fraction digits; Base UI step defaults 1, smallStep 0.1, largeStep 10. No explicit min/max are configured or exposed by this wrapper; no application/schema numeric bounds exist.",
+    "focusAndError": "Focus and error are Input/Field CSS states, not NumberInput wrapper props.",
+    "accessibility": "Stepper parts carry accessible names Increase and Decrease.",
+    "layout": "No Figma GRID. All component internals and examples use HORIZONTAL or VERTICAL Auto Layout. Content containers are HUG; only source-defined coarse pointer buttons are fixed 40×40.",
+    "status": "Design ahead because of the explicitly documented shared icon stroke delta.",
+    "implicitLibraryLimit": "Installed Base UI uses ±Number.MAX_SAFE_INTEGER as an internal step boundary even when the wrapper passes no explicit min/max."
+  },
+  "sourceParityExceptions": [
+    "The shared icon catalog provides ChevronDown (master 17:18, 16×16, 1px optical stroke) and has no ChevronUp. NumberInput reuses that read-only master at 11×11 and rotates one instance for Increase. Source Lucide uses an 11px icon from a 24px viewBox with 2px stroke, rendering about 0.92px; the 16px/1px catalog icon scaled to 11px renders about 0.69px. The document notes this and its badge is Design ahead.",
+    "The Input well shadow reuses shared CMS/Well effect style S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c, matching source shadow-cms-well; shared style was not modified.",
+    "Figma has no responsive pointer-mode preview; the coarse-pointer specimen is a static, source-backed 40px row and not a public variant."
+  ],
+  "screenshot": {
+    "path": "/tmp/three-acts-figma-triads/number_input/final-section.png",
+    "nodeId": "67:588",
+    "dimensions": {
+      "width": 1048,
+      "height": 584
+    },
+    "visualReview": "Final screenshot confirms a Design ahead badge, readable two-column source/examples layout, full standalone control, focus/hover examples, distinct 40×40 coarse buttons in a 40px HUG row, and Required/Error FormField compositions."
+  },
+  "verification": {
+    "visualRenderInspected": true,
+    "structuralAudit": true,
+    "noGrid": true,
+    "automatedTestsRun": false,
+    "pageScopeAssertions": {
+      "documentationRoot": "6:272",
+      "docDescription": "6:272",
+      "numberInputMaster": "60:2"
+    }
+  }
+}

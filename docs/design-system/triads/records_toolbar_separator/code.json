@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "task": "records_toolbar_separator",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only product-source contract for the public RecordsToolbar.Separator compound part.",
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "157-160",
+      "facts": [
+        "The module exports a real named function `Separator`; `apps/cms/src/components/workspace/index.ts:3` re-exports the module as the `RecordsToolbar` namespace, so consumers use `RecordsToolbar.Separator`.",
+        "Separator returns a real visual span. It is not a headless provider, hook, or a fake/internal API inferred from the manifest.",
+        "Its source comment identifies its role: a divider before Cancel, hidden on narrow screens where the row wraps and a divider would dangle."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "lines": "59-63, 157-160",
+        "facts": [
+          "Actions is a flex, wrapping, right-aligned `role=group` with `items-center`, `max-w-full`, and a 6px (`gap-1.5`) gap between children.",
+          "Separator has no internal state or event handling."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/workspace/index.ts",
+        "lines": "1-5",
+        "facts": [
+          "The workspace barrel uses `export * as RecordsToolbar from \"./records-toolbar\"`; public parts are accessed from that namespace."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "14-25",
+        "facts": [
+          "CMS product theme is a dark palette; `--color-cms-line-strong` is `#373736` and is the token behind `bg-cms-line-strong`."
+        ]
+      },
+      {
+        "path": "node_modules/tailwindcss/theme.css",
+        "lines": "327-331",
+        "facts": [
+          "The installed Tailwind default defines `--breakpoint-sm: 40rem`; apps/cms/src/theme.css does not override it."
+        ]
+      }
+    ],
+    "callers": [
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "lines": "387-440",
+        "use": "In selection mode, within `RecordsToolbar.Actions`, Separator follows the selected-record actions and precedes `CancelSelection`; this branch renders it only when selectedRecords.length > 0."
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "325-339",
+        "use": "In selection mode, within `RecordsToolbar.Actions`, Separator follows ExportSelected and DeleteSelected and precedes CancelSelection; this branch renders it only when selectedRecords.length > 0."
+      }
+    ]
+  },
+  "api": {
+    "publicName": "RecordsToolbar.Separator",
+    "moduleExport": "export function Separator",
+    "reExport": "export * as RecordsToolbar from ./records-toolbar",
+    "propsType": "React.ComponentPropsWithRef<\"span\">",
+    "props": {
+      "className": "Optional; merged with the source defaults through `cn()`.",
+      "nativeSpanProps": "Ordinary span props/ref are spread onto the rendered span, including id, title, aria/data attributes, event handlers, style, and children. The component sets aria-hidden=\"true\" first, then spreads props, so an explicitly supplied aria-hidden can override that default.",
+      "children": "Native span children are accepted by the inherited prop type and forwarded if supplied. Actual inspected product callers omit children; the intended visual is the source-generated 1px divider."
+    },
+    "semantics": "Decorative separator by default (`aria-hidden=\"true\"`), rendered as a span. It is not focusable or interactive by default. No explicit role is set.",
+    "behavior": "Static responsive divider. It is hidden below the Tailwind `sm` breakpoint (40rem / 640 CSS px in the installed default theme) and displayed as block at `sm` and above. The narrow-screen hidden behavior is intentional because Actions can wrap and a divider before Cancel would dangle.",
+    "contextRequirement": "No context requirement. Typical use is as a child of RecordsToolbar.Actions after selection actions and before RecordsToolbar.CancelSelection.",
+    "variants": "No source variants, states, controlled values, or dedicated props beyond native span props and className."
+  },
+  "render": {
+    "element": "span",
+    "exactSource": "export function Separator({ className, ...props }: ComponentPropsWithRef<\"span\">) {\n  return <span aria-hidden=\"true\" {...props} className={cn(\"mx-0.5 hidden h-4 w-px shrink-0 bg-cms-line-strong sm:block\", className)} />;\n}",
+    "defaultClassNames": [
+      "mx-0.5",
+      "hidden",
+      "h-4",
+      "w-px",
+      "shrink-0",
+      "bg-cms-line-strong",
+      "sm:block"
+    ],
+    "layout": {
+      "ownWidth": "1px (`w-px`), fixed by source; `shrink-0` prevents flex compression.",
+      "ownHeight": "16px (`h-4`), fixed by source.",
+      "ownSpacing": "2px horizontal margin on each side (`mx-0.5` under Tailwind's 4px spacing scale). Actions also applies its own 6px child gap; retain both in the composed view.",
+      "responsive": "`hidden` by default, `block` at Tailwind `sm` and above; the installed default breakpoint is 40rem / 640 CSS px. The app theme does not override this breakpoint.",
+      "alignment": "When visible, the source parent Actions aligns it vertically with sibling controls using `items-center`; do not center/stretch it against the toolbar's full height.",
+      "context": "Actions is right-aligned, max-width constrained, wrapping flex with items-center and gap-1.5. Source places this divider before Cancel in selection mode only when selected-record actions are rendered."
+    },
+    "color": {
+      "token": "--color-cms-line-strong / `bg-cms-line-strong`",
+      "value": "#373736"
+    },
+    "accessibility": {
+      "default": "aria-hidden=true; no role, label, or keyboard interaction.",
+      "overrideBehavior": "Because native props are spread after the default attribute, caller-provided aria-hidden may override it; do not represent that override as a built-in visual/accessibility state."
+    }
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css",
+    "css": {
+      "color-cms-line-strong": "#373736",
+      "spacingScale": "4px base spacing; `mx-0.5` = 2px each side",
+      "height": "`h-4` = 16px",
+      "width": "`w-px` = 1 CSS pixel"
+    },
+    "darkModeOnly": true,
+    "notes": [
+      "Reuse the existing CMS line-strong color token; do not substitute the ordinary border color or create a new divider token.",
+      "Source `sm:block` is the responsive rule; the divider is absent in the default/narrow layout and not merely faded.",
+      "No typography or icon is used by this part."
+    ]
+  },
+  "compositionExamples": [
+    {
+      "kind": "Minimal real API composition",
+      "source": "apps/cms/src/components/workspace/records-toolbar.tsx:59-63,157-160; actual order at apps/cms/src/screens/cms-workspace.tsx:431-439",
+      "jsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.SelectionTitle count={2} />\n  <RecordsToolbar.Actions>\n    <RecordsToolbar.ExportSelected onClick={() => {}} />\n    <RecordsToolbar.DeleteSelected onClick={() => {}} />\n    <RecordsToolbar.Separator />\n    <RecordsToolbar.CancelSelection onClick={() => {}} />\n  </RecordsToolbar.Actions>\n</RecordsToolbar.Root>",
+      "assembly": "In selection mode with selected records, Actions groups selected-record commands, then the decorative divider, then Cancel. The divider is visible at `sm` (40rem) and above; Actions itself may wrap. Each member and the order are actual RecordsToolbar exports and match the inspected caller."
+    }
+  ],
+  "designAcceptance": [
+    "Treat RecordsToolbar.Separator as a real public compound part: the source exports `Separator` and the workspace barrel exposes it as `RecordsToolbar.Separator`.",
+    "Render a decorative 1px by 16px vertical divider with 2px horizontal margins, no shrink, `--color-cms-line-strong`, hidden by default and block at `sm`.",
+    "Show the divider in the actual selection-mode composition between selected actions and CancelSelection. The divider is not an independent button, focus target, stateful component, or standalone surface.",
+    "Retain aria-hidden=true as the default and show no text or icon. Caller override of aria-hidden is only native prop forwarding, not a designed variant.",
+    "Compose inside the actual Actions layout: right-aligned flex, wrapping, items-center, max-width constrained and 6px gap. Keep the component's additional 2px margins; do not erase them by replacing the margin behavior.",
+    "Use the actual visible and narrow hidden behavior. Do not show a dangling divider before Cancel at narrow widths. Use the installed Tailwind default `sm` breakpoint of 40rem / 640 CSS px; the app theme does not override it.",
+    "Preserve the CMS dark-only source palette and existing token binding; use no invented states or unsupported variants."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "157-160",
+      "supports": "Public Separator implementation, native span props/ref, default aria-hidden and exact classes/comment."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "59-63",
+      "supports": "Actual Actions composition context and parent layout classes."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/index.ts",
+      "lines": "1-5",
+      "supports": "Public `RecordsToolbar` namespace barrel."
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "lines": "387-440",
+      "supports": "Real selection-mode use/order and conditional rendering."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "lines": "325-339",
+      "supports": "Second real selection-mode use/order."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "14-25",
+      "supports": "CMS line-strong token value and dark product colors."
+    },
+    {
+      "path": "node_modules/tailwindcss/theme.css",
+      "lines": "327-331",
+      "supports": "Installed default Tailwind `sm` breakpoint is 40rem; no app theme override was found."
+    }
+  ],
+  "mismatchRisks": [
+    "Do not model the native span as an independent interactive control or draw a thicker line than the source's 1px width.",
+    "Do not show it at narrow sizes; the source hides it because wrapping would leave it dangling before Cancel.",
+    "Caller-supplied children or aria-hidden can alter native span output through forwarded props, but neither is used by inspected callsites or represents a dedicated component mode.",
+    "The divider has both its own 2px horizontal margins and the parent Actions 6px flex gap. Retain both spacing contributions in the composed view."
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "task": "image_control",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for ImageControl. No product source, Figma source, or Git state was changed by this role.",
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "files": [
+      {
+        "path": "apps/cms/src/components/atoms/image-controls.tsx",
+        "sha256": "704ccb0333624e76ea4a911713553731062c00ba9d25f7510adb45109902bad4"
+      },
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/image-card.tsx",
+        "sha256": "824cc9f373a549df70f9ca936dd3a8b87d809b66f7526d1e87e6c79055a9ec2e"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "sha256": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "sha256": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+      }
+    ],
+    "knownWorkingTreeChange": "image-controls.tsx has an existing uncommitted documentation-only change at line 130 clarifying that legacy URL support belongs to ImageControl, not ImageGalleryControl. It is preserved and reflected in this hash; this role did not edit it."
+  },
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "kind": "composition",
+    "figmaKeys": [
+      "ImageCard",
+      "FileDropZone"
+    ],
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/image-controls.tsx"
+    ],
+    "figmaNodes": {
+      "ImageCard": "10:418",
+      "FileDropZone": "10:409"
+    },
+    "ownershipNote": "ImageCard 10:418 and FileDropZone 10:409 are dependency masters owned by their separate triads. Reuse them as instances; do not edit, detach, move, or recreate them. ImageControl exposes no standalone anatomy, compound API, or slots. AssetTile.RejectedNote is reused as a sibling."
+  },
+  "api": {
+    "kind": "Single-image field composition with empty, populated, and read-only states",
+    "export": {
+      "name": "ImageControl",
+      "path": "apps/cms/src/components/atoms/image-controls.tsx:51-125",
+      "barrel": "apps/cms/src/components/atoms/editor.ts:9",
+      "barrelExport": "ImageControl and ImageGalleryControl are re-exported from the editor-only barrel. ImageGalleryControl is a separate manifest task and is not a part of ImageControl.",
+      "refForwarding": "No public root ref. The internal useMediaActionFocus hook attaches refs to the interactive wrapper and the FileDropZone Browse button.",
+      "childrenOrSlots": "No children or named slots. Internal composition uses FileDropZone, ImageCard, and AssetTile.RejectedNote. Do not invent ImageControl.Root/Preview/Actions exports or separate public child components."
+    },
+    "props": {
+      "field": "Required ImageField. ImageControl reads field.accept, field.altText and field.label. ImageField requires bucket, has optional accept and altText, and inherits normal field metadata such as label, helpText and required.",
+      "value": "Required string containing ImageValue JSON or a legacy plain URL. parseImageValue normalizes to ImageValue or null.",
+      "inputId": "Required unique string used by the empty FileDropZone input and populated ImageCard replace input. The rejected-note id is derived from it.",
+      "isUploading": "Required boolean forwarded to the child control to display/disable its own upload state.",
+      "onFile": "Required callback (file: File) => void for the single accepted file sent by the dropzone or replacement picker.",
+      "onClear": "Required callback () => void used by the populated card's Delete action.",
+      "onAltChange": "Required callback (alt: string) => void passed through to ImageCard when alt text can be edited.",
+      "readOnly": "Optional boolean. Empty value renders the text No image. Populated value renders ImageCard in read-only mode with no edit, replace, or delete inputs."
+    },
+    "dataTypes": {
+      "ImageValue": "{ src: string; fileName?: string; size?: number; width?: number; height?: number; alt?: string } from packages/cms-schema/src/images.ts.",
+      "ImageField": "ImageField = FieldBase<'image'> & { type: 'image'; bucket: string; accept?: string; altText?: boolean }. altText defaults to enabled in ImageControl because it passes showAltText={field.altText !== false}. Defined in packages/cms-schema/src/types.ts."
+    },
+    "exactRenderedJsx": {
+      "emptyReadOnly": "<p className=\"m-0 text-ui text-cms-subtle\">No image</p>",
+      "emptyWritable": "<div className=\"grid gap-1.5\" ref={setRootRef}>\n  <FileDropZone\n    accept={field.accept}\n    describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n    icon={<ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={20} />}\n    inputId={inputId}\n    browseButtonRef={setBrowseRef}\n    isUploading={isUploading}\n    onFiles={(files) => {\n      const file = files[0];\n      if (file) {\n        setHasRejectedFile(false);\n        rememberFocus(\"alt\");\n        onFile(file);\n      }\n    }}\n    onRejected={() => setHasRejectedFile(true)}\n    subtitle=\"or click to browse for a file\"\n    title=\"Drag your image here\"\n  />\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>",
+      "populated": "<div className=\"grid gap-1.5\" ref={setRootRef}>\n  <ImageCard\n    accept={field.accept}\n    image={image}\n    showAltText={field.altText !== false}\n    isUploading={isUploading}\n    object={assetObjectName(field.label, \"image\")}\n    onAltChange={onAltChange}\n    onDelete={() => {\n      rememberFocus(\"browse\");\n      onClear();\n    }}\n    onRejected={() => setHasRejectedFile(true)}\n    onReplace={(file) => {\n      setHasRejectedFile(false);\n      rememberFocus(\"alt\");\n      onFile(file);\n    }}\n    readOnly={readOnly}\n    rejectedNoteId={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n    replaceInputId={inputId}\n  />\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>"
+    }
+  },
+  "sourceBackedBehavior": {
+    "stateSelection": "parseImageValue(value) selects the empty branch when it returns null and the populated branch when an ImageValue is returned.",
+    "emptyReadOnly": "Returns the No image paragraph directly. No wrapper, dropzone, or file input is rendered.",
+    "emptyWritable": "Renders FileDropZone with a 20px Lucide Image icon, field.accept, title Drag your image here, subtitle or click to browse for a file, and a separate AssetTile.RejectedNote below it. FileDropZone filters accepted files; this caller takes only files[0]. On acceptance it clears rejected state, remembers the alt focus target, and calls onFile. A rejection turns on the note and passes its id to describedBy.",
+    "populatedWritable": "Renders ImageCard and a sibling AssetTile.RejectedNote. ImageCard receives image, field.accept, showAltText={field.altText !== false}, isUploading, and object={assetObjectName(field.label, 'image')}. Replace clears rejected state, remembers alt focus, and calls onFile. Delete remembers Browse focus and calls onClear. A rejected replacement shows the sibling note and associates it with the replace input.",
+    "populatedReadOnly": "ImageCard remains visible with readOnly. Its source contract shows existing alt text when present, but omits the alt input, Replace and Delete actions. Preview and metadata remain visible.",
+    "rejectionState": "hasRejectedFile is local ImageControl state. Dropzone rejection and ImageCard replacement rejection update the same flag. The note remains a sibling, outside either child master, with 6px separation.",
+    "focusRestoration": "useMediaActionFocus records a target only when focus was inside ImageControl. When the stored value changes, it restores focus to the alt input after a successful upload/replacement or to Browse after clear, provided focus has not moved to another element. When upload settles with the value unchanged, pending restoration is cleared so a later update cannot steal focus.",
+    "uploading": "isUploading is forwarded to the child. The child's upload state is responsible for its own visuals and disabled behavior; ImageControl adds no independent spinner or live announcement.",
+    "validationAndPersistence": "ImageControl delegates accept filtering to FileDropZone or ImageCard/AssetTile.Replace. It does not upload, persist, check file size, or enforce required-field validation itself."
+  },
+  "tokensAndGeometry": {
+    "wrapperClasses": [
+      "grid gap-1.5"
+    ],
+    "values": {
+      "compositionLayout": "The source utility is a one-column stack around the child and rejection note: 6px gap (gap-1.5), no padding, border, explicit width, max-width, or fixed/min height. As a block wrapper it fills the available parent width. In Figma use vertical Auto Layout for this stack, not actual GRID, with HUG content height and 6px spacing.",
+      "emptyMinimum": "FileDropZone owns its 112px minimum height and 16px padding, and grows with its contents. The ImageControl wrapper does not impose its own height.",
+      "populatedSizing": "ImageCard and AssetTile own populated-card sizing and responsive behavior. ImageControl adds no fixed/minimum height or max-width.",
+      "rejectedNote": "Conditional sibling below the child at the same 6px stack gap. Visual styling and note anatomy belong to AssetTile.RejectedNote.",
+      "emptyReadOnlyText": "text-ui 11.5px/16px, cms-subtle (#9A9A98), zero margin. No surrounding box or dimensions are set by ImageControl.",
+      "callerIcon": "20px Lucide Image with cms-muted (#A8A8A7) in the writable empty state.",
+      "semanticClasses": "ImageControl itself references text-ui and text-cms-subtle only for empty read-only text; the child components own their remaining design tokens. CMS theme values are in apps/cms/src/theme.css."
+    },
+    "constraints": [
+      "Do not set a fixed wrapper height. HUG vertically and keep the source 6px gap.",
+      "Allow the wrapper to fill its parent width; do not add a form max-width.",
+      "Reuse ImageCard 10:418 and FileDropZone 10:409; do not mutate their masters.",
+      "Keep AssetTile.RejectedNote separate below either child instance; do not place it inside an ImageCard or FileDropZone master."
+    ]
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx:159-213",
+      "fact": "The real caller branches image and image-gallery inside FormField. ImageControl is passed fieldReadOnly and a string value because it renders its own read-only state. FieldControl handles the outer label, help text, error and required marker; those are outside ImageControl. It serializes alt edits, clears the value to an empty string, and delegates file upload to onAssetUpload.",
+      "exactImageControlJsx": "<ImageControl\n  field={imageField}\n  inputId={uploadId}\n  isUploading={uploadingField === field.key}\n  onAltChange={(alt) => {\n    const current = parseImageValue(storedValue);\n    onUpdateValue(field.key, current ? serializeImageValue({ ...current, alt }) : \"\");\n  }}\n  onClear={() => onUpdateValue(field.key, \"\")}\n  onFile={(file) => onAssetUpload(imageField, file)}\n  readOnly={fieldReadOnly}\n  value={String(value ?? \"\")}\n/>",
+      "outerWrapper": "Its caller composition is <FormField error={error} description={field.helpText} label={field.label} required={fieldReadOnly ? undefined : field.required}>. The ImageGalleryControl sibling branch is a separate public composition and must not be presented as part of ImageControl."
+    }
+  ],
+  "dependencyContracts": {
+    "FileDropZone": {
+      "node": "10:409",
+      "owner": "file_drop_zone",
+      "reusedContract": "One root with caller icon/title/subtitle, Browse files button and hidden native input; no public slots. Source min-height is 112px. Uploading, dragging and accept filtering belong to that component. Its durable code contract was inspected at docs/design-system/triads/file_drop_zone/code.json.",
+      "ownership": "Do not alter this source master from ImageControl work."
+    },
+    "ImageCard": {
+      "node": "10:418",
+      "owner": "image_card",
+      "reusedContract": "Source ImageCard composes AssetTile.Root, Preview, Details, Title, optional Meta and Caption, and optional Replace/Delete actions. It accepts image and state/action callbacks. In readOnly it displays existing alt text when enabled and suppresses edit/action controls. The durable image_card role artifact was absent after recovery; these facts were checked directly against current image-card.tsx and AssetTile source.",
+      "ownership": "Do not alter this source master from ImageControl work."
+    },
+    "AssetTile.RejectedNote": {
+      "node": null,
+      "owner": "asset_tile family",
+      "reusedContract": "Internal AssetTile.RejectedNote anatomy, rendered as a sibling after the child component; not an ImageControl export or a slot."
+    }
+  },
+  "designAcceptance": [
+    "Show ImageControl as a composition with empty writable, populated writable, empty read-only and populated read-only states. Do not invent public slots, subcomponents, or component variants unsupported by source.",
+    "Compose from existing child instances: FileDropZone, ImageCard and the separate rejected note. Keep ImageCard 10:418 and FileDropZone 10:409 owned by their triads; do not detach or edit their masters.",
+    "Place the rejected note as a sibling below the child at the source 6px gap; it is not part of either child master.",
+    "Use vertical Auto Layout for this source stack; the CSS grid utility is only a one-column composition and must not become actual GRID in Figma.",
+    "Keep content-driven height and available-width behavior. FileDropZone owns the 112px empty minimum; ImageCard owns populated responsive geometry; ImageControl adds no height constraint.",
+    "Use the exact public API and actual field-control caller JSX above. Keep outer FormField label/help/error/required elements outside the ImageControl composition, and do not merge in ImageGalleryControl.",
+    "Document rejection and focus restoration accurately. ImageControl owns rejection-note state but no upload progress UI or persistence."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "lines": "1-125",
+      "supports": "ImageControl props, parse branch, internal state, child composition, rejection-note placement and focus restoration."
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "159-213",
+      "supports": "Real FormField caller and value/update callbacks."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "1-10",
+      "supports": "Editor-only barrel exports; no app-shell barrel API."
+    },
+    {
+      "path": "packages/cms-schema/src/types.ts",
+      "lines": "160-184",
+      "supports": "ImageField and ImageGalleryField shapes."
+    },
+    {
+      "path": "packages/cms-schema/src/images.ts",
+      "lines": "1-18,80-130",
+      "supports": "ImageValue shape and legacy URL parsing/serialization."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "lines": "8-142",
+      "supports": "FileDropZone source contract; the component is owned by file_drop_zone."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "9-164",
+      "supports": "ImageCard public props and AssetTile composition; the master is owned by image_card."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "165-180,200",
+      "supports": "RejectedNote internal anatomy and the AssetTile family API."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "14-25,63-65",
+      "supports": "CMS semantic color and text-ui tokens."
+    },
+    {
+      "path": "docs/design-system/triads/file_drop_zone/code.json",
+      "lines": "1-300",
+      "supports": "Recovered durable FileDropZone triad contract. No recovered durable image_card role artifact was found, so ImageCard facts above are verified directly from current source."
+    }
+  ]
+}

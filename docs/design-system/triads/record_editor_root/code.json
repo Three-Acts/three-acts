@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_root",
+  "role": "code",
+  "status": "complete",
+  "authority": "Source contract for public RecordEditor.Root and shared RecordEditor family introduction. This revision also records the parent-authorized ref-composition fix. Product edits are limited to Root ref composition in record-editor.tsx and its internal Layout.Root ref adapter in record-editor-layout.tsx.",
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "34-55, 147-152, 233-242, 244-379, 381-444, 1086-1116",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "facts": [
+        "RecordEditor is a compound composition; parts read the open record from an EditorSource context rather than receiving the record, action callbacks or state flags individually.",
+        "Root reads the selected record id and returns null when there is no selected record. Otherwise RootContent is keyed by record id, resetting its local confirmation and Write/Preview state on record changes.",
+        "Parts require the WorkspaceProvider source or an explicit <RecordEditor.Provider source={...}>. useEditorSource throws without either.",
+        "RootContent provides EditorUiContext to children and renders its controlled confirmation dialog adjacent to the section frame.",
+        "RootContent owns Ctrl/Cmd+S save-now, onBlur flush, mount focus intent, confirmation state, Write/Preview state, Show field issue progress, compact state and focus restoration.",
+        "RootContent now destructures the caller ref and passes it together with the internal focus ref to Layout.Root as a ref array. Layout.Root uses Base UI useRender to compose that array; a caller ref no longer replaces internal focus tracking.",
+        "DefaultLayout is a separate exported composition helper; Root renders only caller-supplied children."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "lines": "6-24, 31-47",
+        "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+        "facts": [
+          "Internal Layout.Root renders a semantic section via Base UI useRender. It accepts a native section ref or an array of refs and merges refs through the same supported mechanism used by Layout.Header.",
+          "The frame base classes remain flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg; consumer className is merged."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-1",
+        "facts": [
+          "Editor barrel re-exports the source module as namespace RecordEditor."
+        ]
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "lines": "7-38",
+        "facts": [
+          "Main workspace caller uses RecordEditor.Loading when no record is open; otherwise composes Root with Header, Heading, Back, Title, StatusLine, SaveState, LiveState, CompactIssueNavigation, Actions, Status, PublishActions, SaveButton, MoreActions, Alerts, Content, Footer, Duplicate, Discard and Delete.",
+          "EditorPane runs below WorkspaceProvider, so Root consumes the workspace session source."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "295-322",
+        "facts": [
+          "A real alternate caller wraps Root with Provider source={editorSource} and composes a reduced set of parts."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "9-25, 58-70",
+        "facts": [
+          "CMS theme defines --font-sans Inter/Avenir Next/system sans, --color-cms-bg #1A1A19, --color-cms-text #EFEFEE and --text-ui 11.5px/16px.",
+          "Root applies the background token directly; type and text color are inherited from the CMS workspace shell."
+        ]
+      },
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "lines": "129, 205-208",
+        "facts": [
+          "CMS workspace shell applies font-sans text-ui text-cms-text and hosts EditorPane in a bounded flex layout."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/editor/record-editor-layout.tsx": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c"
+    }
+  },
+  "family": {
+    "namespace": "RecordEditor",
+    "sharedIntroductionOwner": "RecordEditor.Root owns the family introduction and one full truthful composition example. Sibling tasks own detailed documentation and unique nodes for their parts.",
+    "purpose": "Composable record editor for workspace or alternate record-session state. Provider supplies an alternate source; Root frames the open record and shares local UI state with composed parts.",
+    "compositionModel": "Root accepts ordinary React children and enforces no required part hierarchy or order. DefaultLayout is a separate public composition helper.",
+    "visualParts": [
+      "Root",
+      "Header",
+      "Footer",
+      "Heading",
+      "Actions",
+      "MoreActions",
+      "Back",
+      "Title",
+      "StatusLine",
+      "SaveState",
+      "LiveState",
+      "Status",
+      "PublishActions",
+      "SaveButton",
+      "Alerts",
+      "CompactIssueNavigation",
+      "Fields",
+      "Details",
+      "Relations",
+      "Preview",
+      "Content",
+      "Duplicate",
+      "Discard",
+      "Delete",
+      "Loading",
+      "DefaultLayout"
+    ],
+    "supportingExports": [
+      "Provider",
+      "Scope",
+      "useCompactEditor",
+      "useLocalSource",
+      "EditorActions (type)",
+      "EditorSource (type)"
+    ],
+    "ownership": "Provider, Scope and individual visual parts have their own registered triads. This inventory is only for the shared Root introduction."
+  },
+  "api": {
+    "publicName": "RecordEditor.Root",
+    "moduleExport": "export function Root",
+    "reExport": "export * as RecordEditor from ./record-editor",
+    "propsType": "React.ComponentPropsWithRef<\"section\">",
+    "props": {
+      "children": "Optional ordinary React children. No dedicated content prop, required child, or built-in default composition.",
+      "className": "Optional; merged through cn() into wrapper transition and internal frame classes.",
+      "nativeSectionProps": "Ordinary section props are accepted. Default aria-label is `${title} editor` and may be overridden by caller aria-label. onBlur always chains the caller handler first and optional actions.flush() second.",
+      "ref": "The native section ref accepts React object and callback refs. RootContent composes the caller ref with its internal focus ref using the project Base UI useRender ref-array pattern. Both receive the same section; both are detached on unmount."
+    },
+    "contextRequirement": "Root requires WorkspaceProvider or RecordEditor.Provider source={...}; its selector hook runs before the record-id gate.",
+    "recordGate": "With null/empty selected record id Root returns null. Loading is a separate RecordEditor.Loading component.",
+    "stateReset": "RootContent is keyed by record id; local confirmation, view and issue navigation state resets when a record changes.",
+    "behavior": [
+      "Editable records listen at window for Meta+S/Ctrl+S; conflicts block saving, autosave may queue save-now behind an active save, and explicit-save skips while upload/save is active.",
+      "Root onBlur calls caller handler and then optional actions.flush().",
+      "On mount optional focus intent targets the new record title control, falling back to heading; opening an existing record targets the heading. The focus operation uses the internal root ref, which remains attached when a consumer ref is supplied.",
+      "Compact context is true at max-width 1023px or max-height 699px; Root frame classes do not change, composed parts consume compact state.",
+      "EditorUiContext contains confirmation, Write/Preview selection, Show field navigation/progress, focus restoration and compact state; RootContent also renders the controlled confirmation dialog."
+    ]
+  },
+  "render": {
+    "element": "section",
+    "composition": "EditorUiContext.Provider wraps Layout.Root and caller children, followed by the controlled ConfirmDialog adjacent to the section.",
+    "rootEntrySource": "export function Root(props: ComponentPropsWithRef<\"section\">) {\n  const recordId = useEditor(selectRecordId);\n  if (!recordId) return null;\n  return <RootContent key={recordId} {...props} />;\n}",
+    "rootContentRefSource": "function RootContent({ children, className, onBlur, ref: consumerRef, ...props }: ComponentPropsWithRef<\"section\">) {\n  // internal focus ref remains owned by RootContent\n  const rootRef = useRef<HTMLElement | null>(null);\n  // ...\n  <Layout.Root\n    aria-label={`${title} editor`}\n    ref={consumerRef ? [rootRef, consumerRef] : rootRef}\n    className={cn(\"transition-[opacity,translate] duration-200 ease-out starting:translate-x-1 starting:opacity-0\", className)}\n    {...props}\n    onBlur={(event) => { onBlur?.(event); actions.flush?.(); }}\n  >{children}</Layout.Root>\n}",
+    "layoutRootSource": "type RootProps = Omit<ComponentPropsWithRef<\"section\">, \"ref\"> & { ref?: ComponentPropsWithRef<\"section\">[\"ref\"] | NonNullable<ComponentPropsWithRef<\"section\">[\"ref\"]>[] };\nexport function Root({ className, ref, ...props }: RootProps) {\n  return useRender({ defaultTagName: \"section\", ref, props: { ...props, className: cn(\"flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg\", className) } });\n}",
+    "defaultClassNames": [
+      "flex",
+      "min-h-0",
+      "min-w-0",
+      "flex-1",
+      "flex-col",
+      "bg-cms-bg",
+      "transition-[opacity,translate]",
+      "duration-200",
+      "ease-out",
+      "starting:translate-x-1",
+      "starting:opacity-0"
+    ],
+    "layout": {
+      "width": "No fixed/max width; default flex cross-axis stretch fills the parent. min-w-0 permits shrinking.",
+      "height": "No fixed/minimum height; flex-1 fills main-axis space in the parent flex column and min-h-0 allows nested scroll regions to size.",
+      "direction": "flex-col; supplied child parts own internal layouts.",
+      "spacing": "No Root padding, margin, gap or border.",
+      "background": "bg-cms-bg.",
+      "parentContext": "Actual dimensions depend on the bounded workspace flex layout; no fixed-height editor card."
+    },
+    "typography": {
+      "directStyle": "Root declares no font family, font size, line-height or text color.",
+      "inherited": "CMS shell applies Inter/Avenir Next/system sans, 11.5px/16px UI and #EFEFEE; these are ambient inherited styles."
+    },
+    "responsive": "No responsive frame classes. Compact context is true at (max-width:1023px) or (max-height:699px) and changes child parts only.",
+    "motion": "200ms ease-out entrance from zero opacity and translate-x-1 (4px)."
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css",
+    "css": {
+      "background": "--color-cms-bg #1A1A19",
+      "fontFamily": "--font-sans Inter/Avenir Next/system sans (inherited)",
+      "uiFontSize": "--text-ui 11.5px/16px (inherited)",
+      "textColor": "--color-cms-text #EFEFEE (inherited)"
+    },
+    "darkModeOnly": true
+  },
+  "compositionExamples": [
+    {
+      "kind": "Full workspace composition",
+      "source": "apps/cms/src/screens/editor-pane.tsx:10-36",
+      "jsx": "<RecordEditor.Root id=\"record-editor\">\n  <RecordEditor.Header>\n    <RecordEditor.Heading>\n      <RecordEditor.Back />\n      <RecordEditor.Title>\n        <RecordEditor.StatusLine>\n          <RecordEditor.SaveState />\n          <RecordEditor.LiveState />\n          <RecordEditor.CompactIssueNavigation />\n        </RecordEditor.StatusLine>\n      </RecordEditor.Title>\n    </RecordEditor.Heading>\n    <RecordEditor.Actions>\n      <RecordEditor.Status />\n      <RecordEditor.PublishActions />\n      <RecordEditor.SaveButton />\n      <RecordEditor.MoreActions />\n    </RecordEditor.Actions>\n  </RecordEditor.Header>\n  <RecordEditor.Alerts />\n  <RecordEditor.Content />\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>",
+      "assembly": "Real EditorPane composition under WorkspaceProvider; Root does not provide this default tree itself."
+    },
+    {
+      "kind": "Alternate source wrapper",
+      "source": "apps/cms/src/components/settings/redirect-settings-view.tsx:298-322",
+      "jsx": "<RecordEditor.Provider source={editorSource}>\n  <RecordEditor.Root>\n    {/* caller-composed editor parts */}\n  </RecordEditor.Root>\n</RecordEditor.Provider>",
+      "assembly": "Real supported alternate-session wrapper; Provider details are owned by its sibling task."
+    }
+  ],
+  "designAcceptance": [
+    "Keep Root as semantic section and shared family intro; sibling parts own their unique details/docs.",
+    "Show source-backed flex column/flex-1/min-h-0/min-w-0 and CMS background token. No fixed/minimum height, padding, margin, gap, border, max width or direct typography.",
+    "Root renders children only when a record id exists. Loading is distinct.",
+    "Use real stacked JSX from EditorPane; do not imply Root injects DefaultLayout or enforces child order.",
+    "Compact behavior belongs to shared context/child parts, not a Root variant.",
+    "Do not imply consumer ref overrides internal focus ref: the refs now compose and both receive the section."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "34-55, 147-152, 233-242, 244-379, 381-444, 1086-1116",
+      "supports": "Family API, session requirement, Root gating/key, RootContent behavior and exact composed frame ref.",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "lines": "6-24, 31-47",
+      "supports": "Internal frame classes and Base UI ref composition adapter.",
+      "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c"
+    },
+    {
+      "path": "apps/cms/src/components/editor/index.ts",
+      "lines": "1",
+      "supports": "RecordEditor namespace re-export."
+    },
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx",
+      "lines": "7-38",
+      "supports": "Main caller composition and separate Loading branch."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "lines": "295-322",
+      "supports": "Alternate Provider caller."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-25,58-70",
+      "supports": "CMS tokens."
+    }
+  ],
+  "implementationDelta": {
+    "files": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "381, 432",
+        "change": "Destructure consumer ref from RootContent props and pass `[rootRef, consumerRef]` to Layout.Root when present, preventing the prop spread from replacing internal focus tracking."
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "lines": "11-21",
+        "change": "Adapt internal Layout.Root to Base UI useRender and accept ref arrays, preserving its same section/classes while composing refs."
+      }
+    ],
+    "noApiRedesign": true,
+    "noUnrelatedChanges": true
+  },
+  "verification": {
+    "typecheck": "PASS — `npm run typecheck -w @three-acts/cms` completed after the code change.",
+    "domRefBehavior": "PASS — temporary Vite + Playwright harness: consumer callback attached to the same section, Root’s internal focus intent still focused its child, and consumer callback detached on unmount; callback sequence was [section, null], with zero page errors.",
+    "evidencePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/ref-test.json"
+  }
+}

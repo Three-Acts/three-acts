@@ -1,0 +1,208 @@
+{
+  "task": "toast_composition",
+  "role": "code",
+  "contract": {
+    "classification": "Internal Toast card composition. This is not a public Toast component API and must not be documented as a compound/exported component.",
+    "sourceOfTruth": "apps/cms/src/components/atoms/toast.tsx",
+    "publicExports": {
+      "from": "apps/cms/src/components/atoms/index.ts:23",
+      "exports": [
+        "ToastProvider({ children }: { children: ReactNode })",
+        "useToast(): ToastApi (inferred return type; ToastApi itself is not exported)",
+        "ToastOptions",
+        "ToastTone"
+      ],
+      "ToastTone": "loading | success | error | info",
+      "ToastOptions": {
+        "tone": "optional ToastTone; defaults to info",
+        "title": "required string",
+        "description": "optional string",
+        "duration": "optional number of milliseconds; omitted or 0 means keep until updated/dismissed"
+      },
+      "useToastMethods": {
+        "push(options)": "returns the Base UI toast id",
+        "update(id, options)": "updates a toast; if duration > 0 schedules dismissal after that duration",
+        "dismiss(id)": "closes toast and clears any scheduled dismissal"
+      },
+      "notPublic": [
+        "ToastList",
+        "the Toast.Root card anatomy",
+        "a Toast action slot",
+        "arbitrary caller-provided card children"
+      ]
+    },
+    "internalComposition": {
+      "figmaTarget": "Toast master 13:124 (per task manifest)",
+      "sourceComponent": "ToastList() maps Base UI Toast manager records into Toast.Root cards, in toast.tsx:67-99.",
+      "cardData": "Toast.Root receives the manager record as toast={toast}. Title comes from required ToastOptions.title. Description is conditionally rendered only when toast.description is truthy.",
+      "childrenOrSlots": "No public children/slot API. Internal card has a fixed leading tone icon, title and optional description stack, and a fixed trailing dismiss control.",
+      "actions": "Dismiss is present on every card. There is no optional primary/action link/button in the source anatomy. Base UI also permits swipe-to-dismiss, called out by the provider documentation at toast.tsx:49-52."
+    }
+  },
+  "sourceEvidence": {
+    "files": [
+      {
+        "path": "apps/cms/src/components/atoms/toast.tsx",
+        "lines": "9-47",
+        "facts": "Tone and options types; tone-to-icon/accent mapping; fallback info tone; Base UI timeout and priority mapping."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/toast.tsx",
+        "lines": "49-65",
+        "facts": "Public ToastProvider; Base UI provider timeout=0 and limit=4; portal viewport at bottom/right 3.5 spacing units, width 80 spacing units, max width viewport-tight, reversed column and 2-unit gap."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/toast.tsx",
+        "lines": "67-99",
+        "facts": "Internal rendered card, exact JSX and description condition."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/toast.tsx",
+        "lines": "101-152",
+        "facts": "Public useToast push/update/dismiss API and per-toast timer cleanup."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "10-20",
+        "facts": "Shared focus-ring class and popupSurfaceClass tokenized surface."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "12-83",
+        "facts": "CMS theme color/type/radius tokens, including UI 11.5px/16px and 8px large radius."
+      },
+      {
+        "path": "apps/cms/src/app.tsx",
+        "lines": "6-24",
+        "facts": "ToastProvider wraps the application, including workspace and login routes."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "lines": "23-24",
+        "facts": "Public exports through the atoms barrel."
+      }
+    ],
+    "currentCallers": [
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "lines": "225-260",
+        "uses": "ErrorToasts pushes error tone with title, description, 8000ms; NoticeToasts pushes success tone title-only for 4000ms."
+      },
+      {
+        "path": "apps/cms/src/hooks/use-settings-record.ts",
+        "lines": "59,136",
+        "uses": "Settings record failures push error tone with title, description, 8000ms."
+      },
+      {
+        "path": "apps/cms/src/components/settings/page-settings-view.tsx",
+        "lines": "39,84-90",
+        "uses": "Invalid page settings push error tone with title and description, 6000ms."
+      },
+      {
+        "path": "apps/cms/src/components/workspace/top-bar.tsx:33",
+        "uses": "Publish progress is consumed as inline top-bar state through usePublish, not currently through useToast."
+      }
+    ],
+    "callerAudit": "A repo search found no current toast.update() or toast.dismiss() call site. Those methods remain part of the exported hook's inferred API."
+  },
+  "visualContract": {
+    "outerCard": {
+      "primitive": "Base UI Toast.Root",
+      "layout": "Horizontal flex row; items-start; 10px gap; content-driven height; card itself has no explicit height, min-height, max-height or fixed width class.",
+      "surface": "rounded-cms-lg (8px), 1px border-cms-line-strong, bg-cms-surface, text-cms-text, shadow-cms-popup, outline-none.",
+      "spacing": "12px horizontal padding and 10px vertical padding.",
+      "type": "text-ui = 11.5px / 16px line height; inherited application sans stack (theme --font-sans starts with Inter).",
+      "motion": "200ms ease-out opacity and translate only. Starting: opacity 0 and translate-y-2 (8px). Ending: opacity 0. No scale animation or transition-all."
+    },
+    "anatomy": [
+      {
+        "order": 1,
+        "part": "Tone icon",
+        "layout": "14px Lucide icon in a shrink-0 span with 1px top margin",
+        "toneColor": "loading: cms-pending; success: cms-success; error: cms-danger; info/fallback: cms-muted",
+        "special": "Loading uses Loader2 with animate-spin."
+      },
+      {
+        "order": 2,
+        "part": "Text stack",
+        "layout": "min-width 0, flex 1; title then optional description",
+        "title": "Toast.Title, margin 0, font-semibold; required value",
+        "description": "Toast.Description only if description is truthy; margin 0, margin-top 2px, text-cms-muted; natural wrapping/content height."
+      },
+      {
+        "order": 3,
+        "part": "Dismiss",
+        "layout": "Toast.Close button; shrink-0; margin-right -4px; margin-top -2px; padding 2px; rounded-cms-sm (3px)",
+        "icon": "Lucide X, 13px",
+        "a11y": "aria-label=Dismiss notification",
+        "states": "text-cms-subtle; hover bg-cms-raised and text-cms-text; shared visible focus ring: cms-accent, 2px, 2px offset."
+      }
+    ],
+    "toneVariants": [
+      {
+        "tone": "loading",
+        "icon": "Loader2, 14px, spinning",
+        "accent": "text-cms-pending (#9cc2e8)"
+      },
+      {
+        "tone": "success",
+        "icon": "CheckCircle2, 14px",
+        "accent": "text-cms-success (#7fd3a0)"
+      },
+      {
+        "tone": "error",
+        "icon": "XCircle, 14px",
+        "accent": "text-cms-danger (#e4715c)"
+      },
+      {
+        "tone": "info",
+        "icon": "Info, 14px",
+        "accent": "text-cms-muted (#A8A8A7)"
+      }
+    ],
+    "tokenReferences": {
+      "cms-surface": "#232323",
+      "cms-line-strong": "#373736",
+      "cms-text": "#EFEFEE",
+      "cms-muted": "#A8A8A7",
+      "cms-subtle": "#9A9A98",
+      "cms-raised": "#2E2E2D",
+      "cms-accent": "#2064EC",
+      "cms-pending": "#9cc2e8",
+      "cms-success": "#7fd3a0",
+      "cms-danger": "#e4715c",
+      "cms-popup shadow": "0 16px 40px rgb(0 0 0 / 0.55)",
+      "radii": "cms-lg 8px for card; cms-sm 3px for close control",
+      "typography": "ui 11.5px/16px"
+    },
+    "responsiveBounds": "The provider viewport is 320px wide (w-80) with max-width calc(100vw - 28px) from max-w-viewport-tight. It is bottom/right 14px. In the column flex viewport cards stretch across available cross-axis width; at narrow widths they stay within the max-width bound. The card's text column can shrink/wrap; no fixed card height. Provider-level positioning is context only; the composition doc must remain distinct from the Provider component docs."
+  },
+  "behaviorContract": {
+    "toneFallback": "Unrecognized or absent Base UI type renders the info icon/accent.",
+    "duration": "Provider default timeout 0. push maps omitted duration to timeout 0. An explicit positive duration is passed as timeout. update clears any prior timer and schedules its own dismissal only when duration > 0. dismiss clears timer and closes the toast.",
+    "priority": "Error maps to Base UI high priority; all other tones map low.",
+    "stack": "Base UI manager returns newest first; provider uses flex-col-reverse so the newest item stays nearest the bottom-right corner. Viewport gap is 8px; max active toast count is 4.",
+    "dismiss": "Close control can dismiss by activation; Base UI toast also supports swipe-away. Close is always present regardless of tone/description.",
+    "animations": "Toast enters by fading in and translating from 8px below; exits by fading out, 200ms ease-out."
+  },
+  "exactSourceJsx": "return toasts.map((toast) => {\n  const tone = toneOf(toast.type);\n\n  return (\n    <Toast.Root\n      key={toast.id}\n      toast={toast}\n      className={cn(\n        popupSurfaceClass,\n        \"pointer-events-auto flex items-start gap-2.5 px-3 py-2.5 text-ui\",\n        \"transition-[opacity,translate] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0\"\n      )}\n    >\n      <span className={cn(\"mt-px shrink-0\", toneStyles[tone].accent)}>{toneStyles[tone].icon}</span>\n      <div className=\"min-w-0 flex-1\">\n        <Toast.Title className=\"m-0 font-semibold\" />\n        {toast.description ? <Toast.Description className=\"m-0 mt-0.5 text-cms-muted\" /> : null}\n      </div>\n      <Toast.Close\n        aria-label=\"Dismiss notification\"\n        className={cn(\"-mr-1 -mt-0.5 shrink-0 rounded-cms-sm p-0.5 text-cms-subtle transition-colors hover:bg-cms-raised hover:text-cms-text\", focusRing)}\n      >\n        <X size={13} />\n      </Toast.Close>\n    </Toast.Root>\n  );\n});",
+  "sourceVsFigma": {
+    "evidenceBasis": "Code role did not inspect Figma. The task brief reports that current master 13:124 is title-only and claims an optional action; record this as brief-supplied baseline, not independently verified evidence.",
+    "reportedFigmaMaster": "13:124: title-only; optional action claim.",
+    "sourceReality": "The source card has a leading tone icon, required title, conditional description, and always-present Dismiss notification close button. It exposes no optional action/link slot. It has four tone renderings, with loading spinner animation.",
+    "syncAssessment": "Code ahead for source-supported card anatomy and tone states. The reported optional-action claim is unsupported by source and should be removed or clearly identified as design-only; do not document it as part of the source API. Confirm the live master before recording final sync status.",
+    "iconScaleNote": "Source Lucide icons are 14px for tone and 13px for X; the catalog convention is 16px/1px optical stroke. Preserve the source-sized treatment or accurately record a design-ahead mismatch."
+  },
+  "designAcceptance": [
+    "Show the exact internal Toast.Root anatomy; label it internal and keep its documentation subtree separate from ToastProvider documentation.",
+    "Represent all four real tone states (loading, success, error, info) and show both title-only and title-plus-description cases. These are source states, not props on an exported Toast component.",
+    "Dismiss notification close control is required on every card; no optional action control/slot is supported by source.",
+    "Keep card and text heights content-driven; title and description can wrap; no fixed card height. Keep the leading icon and close affordance from shrinking.",
+    "Use CMS token equivalents for dark surface, border, text, semantic tone accents, popup shadow and radii. Show source Lucide sizes honestly (14px tone, 13px close).",
+    "If demonstrating provider composition, keep viewport location/stack limits clearly contextual and separate from this card master and internal-composition documentation."
+  ],
+  "limitations": [
+    "No Figma inspection was performed by the code role; live state, bindings, layout sizing, and node contents remain for design/verify to inspect.",
+    "No source files were edited and no tests were run."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "artifact": "code",
+  "task": "glyph_redo",
+  "revision": 3,
+  "inspectedAt": "2026-11-08",
+  "component": {
+    "title": "Icon/Redo",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:198",
+      "source": "docs/design-system/figma-state.json components[\"Icon/Redo\"] and manifest task glyph_redo",
+      "ownership": "Preserve existing Icon/Redo component identity. Code role inspected source and persisted state only; it did not read or mutate Figma."
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5,25-29,59-60; package name/version, ESM and type entries, ISC license, and React peer range.",
+      "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/redo.mjs",
+      "evidence": "lines 10-21; distinct Redo icon factory, 24-unit viewBox source size, and exact two source path commands.",
+      "sha256": "f1d1a39239a4af27b1602e4f72ff235b94cdfae6191e6db52e072bcae87e7773"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/redo-2.mjs",
+      "evidence": "lines 10-21; separate Redo2 icon factory and different two path commands; not an alias or visual synonym for Redo.",
+      "sha256": "48a8af3d5e1a4ff316aff31443018a0d9547db9ea127f2b027b851a1c3da1b51"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "lines 1384,1386; separately exported Redo2 and Redo names.",
+      "sha256": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 1-40,26783-26784; LucideIcon forwarded SVG props/ref type and distinct public export entries.",
+      "sha256": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 JSON property Redo; 24x24 donor SVG geometry matches Redo, and there is no Redo2 key.",
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd"
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "evidence": "lines 10,123-128,467-471; only current CMS Redo-semantic usage imports and renders Redo2 at size 15 in a disabled/actionable toolbar button; no Redo import/use.",
+      "sha256": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0"
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "evidence": "components[\"Icon/Redo\"] = \"17:198\"; Icons page ID 46:79. Persisted map has no node bounds, stroke or paint payload.",
+      "sha256": "d42883dc7685660dd951850693c9164dca1cb090a55f40495fe69672982f1599"
+    },
+    {
+      "path": "scripts/figma/fields.js",
+      "evidence": "line 28; Figma component-authoring script inserts the mapped Redo glyph in its RichTextEditor toolbar at size 13.",
+      "sha256": "ed86642c2e1f7e8f4ca7ea204c768abbffa26af41c98047b272ca88763115815"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Redo",
+    "import": "import { Redo } from \"lucide-react\";",
+    "publicExport": "Redo",
+    "implementationExport": "Redo",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "redo",
+    "type": "LucideIcon: ForwardRefExoticComponent<Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>>; LucideProps extends SVG attributes and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. The forwarded ref targets SVGSVGElement.",
+    "props": "Standard SVGSVGElement props including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title, and children; Lucide also supports size, deprecated absoluteStrokeWidth, and nonScalingStroke.",
+    "defaultAccessibility": "Lucide adds aria-hidden=true when no children, aria-*, role, or title prop is supplied. The glyph has no accessible name or interaction of its own.",
+    "slotContract": "No curated child slot, compound icon API, variants, state, or interaction. Generic SVG children pass through as SVG children; they do not make Redo a composition component."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M21 7v6h-6"
+      },
+      {
+        "element": "path",
+        "d": "M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"
+      }
+    ],
+    "sourceVectorProof": "scripts/figma/icons.json Redo has the same two path commands as node_modules/lucide-react/dist/esm/icons/redo.mjs. The distinct Redo2 module uses other path commands and is not the source for Icon/Redo. Donor SVG serializes a black stroke for import; React SVG defaults to currentColor."
+  },
+  "sizing": {
+    "default": "24x24 CSS px at the 24x24 viewBox.",
+    "sizeProp": "size sets width and height; explicit width and height can independently override. With default strokeWidth 2, rendered stroke scales with CSS size against the 24-unit viewBox.",
+    "mappedGlyphProductCallsites": [],
+    "relatedRedo2Callsites": [
+      {
+        "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "lines": "10,467-471",
+        "jsx": "<Redo2 aria-hidden=\"true\" size={15} />",
+        "sizePx": 15,
+        "nominalRenderedStrokePx": 1.25,
+        "usage": "Different Redo2 glyph used as the decorative artwork in the rich-text editor Redo toolbar action."
+      }
+    ],
+    "explicitSizeRangePx": {
+      "mappedRedo": {
+        "min": 13,
+        "max": 13,
+        "scope": "Figma authoring script only; no CMS React callsite"
+      },
+      "relatedRedo2": {
+        "min": 15,
+        "max": 15
+      }
+    },
+    "callerLayout": "The enclosing toolbar button is 24x24px with a 40x40px coarse-pointer target. These dimensions belong to the button, not the SVG glyph.",
+    "designReconciliation": "The shared Icons design contract is a canonical 16x16 master with 1px optical stroke. Lucide source remains a 24x24 viewBox with 2-unit default stroke. scripts/figma/fields.js uses mapped Redo at 13px for a Figma RichTextEditor illustration (nominal 1.08px stroke); the actual CMS React toolbar uses distinct Redo2 at 15px (nominal 1.25px stroke). Treat the family master as Design ahead of a shared source sizing/adoption rule and do not represent Redo2 as Redo.",
+    "authoringCallsites": [
+      {
+        "path": "scripts/figma/fields.js",
+        "line": "28",
+        "usage": "RichTextEditor toolbar illustration in the Figma field page authoring script",
+        "glyph": "Redo",
+        "sizePx": 13,
+        "nominalRenderedStrokePx": 1.083
+      }
+    ]
+  },
+  "colorAndTokens": {
+    "sourceColorAlias": "Redo uses Lucide currentColor by default; there are no direct Redo product props because the CMS does not currently import/use Redo.",
+    "relatedCallerColor": "The Redo2 toolbar callsite passes no color/stroke props. It inherits currentColor from text-cms-muted; hover and pressed states use text-cms-text. Disabled toolbar state applies opacity-40 to the containing button.",
+    "designVariableFromSharedIconsContract": {
+      "id": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "role": "shared explicit catalog foreground binding in the persisted family design report",
+      "sourceEquivalence": "The React source default is currentColor; the existing Redo2 toolbar inherits semantic CSS text color. Do not claim the Figma variable is a direct React binding for Redo."
+    }
+  },
+  "callerComposition": {
+    "directMappedGlyphUse": {
+      "status": "no current CMS callsite found",
+      "evidence": "rg over apps/cms/src finds no Redo import or JSX use; current related action imports and renders Redo2."
+    },
+    "relatedRedoAction": {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "part": "RichTextToolbar Redo Toolbar.Button",
+      "icon": "Redo2",
+      "iconIsMappedCatalogRedo": false,
+      "aria": "aria-label=\"Redo\" and keyboard shortcut are supplied by Toolbar.Button / Tooltip; SVG is aria-hidden.",
+      "behavior": "Button is disabled while state.canRedo is false; activation runs chain.redo(); all action semantics belong to the toolbar, not either icon."
+    },
+    "productBoundary": "Icon/Redo represents only the original Redo SVG vector. Do not model it as the toolbar button, redo behavior, disabled state, tooltip, keyboard shortcut, or the distinct Redo2 glyph.",
+    "authoringComposition": {
+      "path": "scripts/figma/fields.js",
+      "line": 28,
+      "usage": "A generated/illustrative RichTextEditor toolbar inserts the exact mapped Redo glyph at size 13; this authoring script does not assert the current React implementation uses Redo."
+    }
+  },
+  "truthfulExample": {
+    "status": "The source contains no Redo callsite to present as a usage example.",
+    "relatedSource": "apps/cms/src/components/rich-text/rich-text-editor.tsx:467-471",
+    "jsx": "<ToolbarTooltip label=\"Redo\" shortcut={shortcutLabel(\"mod\", \"shift\", \"z\")}><Toolbar.Button aria-keyshortcuts={ariaShortcut(\"mod\", \"shift\", \"z\")} aria-label=\"Redo\" className={toolbarButtonClass} disabled={!state.canRedo} focusableWhenDisabled onClick={() => run((chain) => chain.redo())} onMouseDown={keepSelection}><Redo2 aria-hidden=\"true\" size={15} /></Toolbar.Button></ToolbarTooltip>",
+    "caveat": "This is the related Redo2 caller, not an example instantiating Icon/Redo."
+  },
+  "sharedIconsContract": {
+    "evidence": "output/figma/.triad-runtime/icons/code.json revision 2 and output/figma/.triad-runtime/icons/design.json revision 3; files and hashes recorded in source-proof.json.",
+    "canonicalDesignTarget": {
+      "width": 16,
+      "height": 16,
+      "opticalStrokePx": 1,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "foregroundVariableId": "VariableID:6:216"
+    },
+    "sourceBaseline": "lucide-react@1.43.0, 24x24 viewBox, default strokeWidth 2; common explicit app source callsite size is 13px across product, with recorded usages 11–22px. The Figma authoring script uses Redo at 13px; the actual CMS related action uses distinct Redo2 at 15px.",
+    "status": "Design ahead of a shared source sizing/adoption rule; geometry adoption also differs between authoring-script Redo and the CMS Redo2 caller."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve Icon/Redo component identity 17:198 and confirm current ancestry on the Icons page before accepting native work.",
+    "Keep the mapped master source-truthful to Redo vector: two paths M21 7v6h-6 and M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7. Do not substitute Redo2 paths.",
+    "Confirm the current master bounds are 16x16, 1px stroke, round caps/joins, and foreground binding VariableID:6:216 against live Figma; this code role references only the persisted family report.",
+    "Retain the distinction between 24x24 / strokeWidth 2 Lucide source defaults, the family 16x16 / 1px optical target, and the unrelated Redo2 caller size={15} (nominal 1.25px stroke).",
+    "Do not model accessible toolbar action semantics, redo state, disabled appearance, tooltip, or keyboard shortcut as properties/behavior of Icon/Redo.",
+    "No product source files, Figma nodes, or tests were changed/run by the code role."
+  ],
+  "sourceProof": "output/figma/.triad-runtime/glyph_redo/source-proof.json"
+}

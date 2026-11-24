@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_scope",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "authority": "Scoped documentation-only Figma change on the existing RecordEditor family board; no product source code or global design ledger changes.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/record_editor_scope/code.json",
+    "sha256": "0d0ee3f89ab957ce7b8bde28a76551a6bceb66313e6362f400c70af9719b0817"
+  },
+  "manifest": {
+    "kind": "public part",
+    "figmaKeys": [],
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor.tsx"
+    ]
+  },
+  "summary": "Documented RecordEditor.Scope as a headless public context host in the existing RecordEditor family docs. Preserved the previously verified Provider/family description, added a separate Scope API paragraph with the full shortcut contract, and added the real settings-actions usage as an editable Doc / Code example instance. Created no Scope visual master or specimen; the Root composition and existing specimens are intact.",
+  "inspectedIds": {
+    "page": "6:271",
+    "familyBoard": "69:404",
+    "descriptionText": "69:411",
+    "existingRootCodeExample": "69:412",
+    "rootSpecimen": "69:417",
+    "headerSpecimen": "69:452",
+    "footerSpecimen": "69:470",
+    "detailsSpecimen": "69:480",
+    "scopeApiLabel": "102:903",
+    "scopeUsageExample": "102:904",
+    "scopeUsageCodeText": "I102:904;38:57",
+    "reusedCodeExampleComponent": "38:56",
+    "scopeApiSummary": "105:1567"
+  },
+  "changedIds": [
+    "69:411",
+    "102:903",
+    "105:1567",
+    "102:904",
+    "I102:904;38:57"
+  ],
+  "createdIds": [
+    "102:903",
+    "102:904",
+    "105:1567"
+  ],
+  "removedIds": [],
+  "documentationPatch": {
+    "descriptionNodeId": "69:411",
+    "before": "Workspace source is the default; screen-owned records pass an EditorSource through <RecordEditor.Provider source={source}>. Provider requires source: EditorSource and children: ReactNode; explicit source wins. It adds no DOM, visual props, or editor UI context. Root/Scope supply that separately. Header/Footer and Details map exported parts; Header wraps without fixed height. Content includes Fields, Relations, and Details by default.",
+    "after": "Workspace source is the default; screen-owned records pass an EditorSource through <RecordEditor.Provider source={source}>. Provider requires source: EditorSource and children: ReactNode; explicit source wins. It adds no DOM, visual props, or editor UI context. Root/Scope supply that separately. Header/Footer and Details map exported parts; Header wraps without fixed height. Content includes Fields, Relations, and Details by default.",
+    "scopeProps": {
+      "children": "Required ReactNode.",
+      "compact": "Optional boolean, default false; the explicit value is passed into the shared editor UI context, with no breakpoint subscription in Scope.",
+      "saveShortcut": "Optional boolean, default false; installs a window Meta/Ctrl+S listener while mounted.",
+      "notAccepted": [
+        "className",
+        "DOM props",
+        "ref"
+      ]
+    },
+    "contextAndRendering": "RecordEditor.Provider or WorkspaceProvider supplies EditorSource. Scope supplies EditorUiContext (confirmation, Write/Preview view, error navigation and focus restoration), wraps children in span.contents, and renders ConfirmDialog as a sibling. It does not render Root’s record-editor frame or initial focus-intent/blur-flush behavior.",
+    "keyboard": "When saveShortcut is true, a window listener matches Meta/Ctrl+S; it skips events with event.defaultPrevented already true, prevents default otherwise, and calls save only when the current source is dirty and conflict-free. The effect removes the listener on cleanup; in-flight behavior is delegated to the source.",
+    "realCaller": "The added title-branch excerpt follows apps/cms/src/components/editor/settings-actions.tsx:102-143: useCompactEditor(), Provider(source), Scope(compact, saveShortcut), title/status line, and Status/PublishActions/SaveButton. It is an editable instance of the existing Doc / Code example component, not a Scope visual specimen.",
+    "usageExcerpt": "const compact = RecordEditor.useCompactEditor();\n\nreturn (\n  <RecordEditor.Provider source={source}>\n    <RecordEditor.Scope compact={compact} saveShortcut>\n      <div className=\"flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-2\">\n        <div className=\"grid min-w-0 flex-1 basis-48 gap-1\">\n          {title}\n          <RecordEditor.StatusLine>\n            <RecordEditor.SaveState />\n            <RecordEditor.LiveState />\n          </RecordEditor.StatusLine>\n        </div>\n        <div className=\"flex shrink-0 items-center gap-2\">\n          <RecordEditor.Status />\n          <RecordEditor.PublishActions />\n          <RecordEditor.SaveButton />\n        </div>\n      </div>\n    </RecordEditor.Scope>\n  </RecordEditor.Provider>\n);",
+    "scopeSummaryNodeId": "105:1567",
+    "scopeSummaryBefore": "Not present; created as a separate body text node.",
+    "scopeSummaryAfter": "Scope requires children: ReactNode; compact?: boolean and saveShortcut?: boolean both default false. It accepts no DOM props or ref. Provider or WorkspaceProvider supplies EditorSource; Scope adds EditorUiContext (confirmations, preview state, focus helpers), wraps children in span.contents, and renders ConfirmDialog as a sibling without Root's frame. compact is explicit; settings-actions passes useCompactEditor(). With saveShortcut, a window Meta/Ctrl+S listener skips event.defaultPrevented, prevents default otherwise, and saves only when dirty and conflict-free; effect cleanup removes the listener."
+  },
+  "sourceParity": {
+    "providerPrecedence": "Explicit Provider source wins; absent that, the workspace source is used.",
+    "scopeIsNotSourceProvider": "Provider supplies EditorSourceContext; Scope supplies the separate EditorUiContext.",
+    "compact": "Scope accepts an explicit compact boolean; useCompactEditor is an external hook. The actual settings caller passes the hook result.",
+    "shortcut": "The Scope text states the window event target, Meta/Ctrl+S match, already-prevented guard, conditional save, and effect cleanup. Root’s separate keyboard contract is not attributed to Scope.",
+    "headless": "The wrapper is span.contents. No colors, borders, typography, spacing, dimensions, visual states, or design tokens are attributed to Scope.",
+    "rootComposition": "The existing Root JSX block and Root/Header/Footer/Details instances were not edited. Their instance IDs remain 69:417, 69:452, 69:470, and 69:480."
+  },
+  "styleAndTokens": {
+    "newBindings": [],
+    "newTokens": [],
+    "existingTypography": "Reused the board's Inter Regular 12px API label/description styling and the linked Doc / Code example component at 11.5px; no shared text style or token was mutated.",
+    "codeExampleMaster": {
+      "id": "38:56",
+      "name": "Doc / Code example",
+      "type": "COMPONENT"
+    }
+  },
+  "layout": {
+    "familyBoard": {
+      "id": "69:404",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "contentWidth": 984
+    },
+    "beforeSize": {
+      "width": 1048,
+      "height": 1340
+    },
+    "afterSize": {
+      "width": 1048,
+      "height": 1914
+    },
+    "descriptionHeight": {
+      "before": 48,
+      "after": 48
+    },
+    "scopeDocNodes": [
+      {
+        "id": "102:903",
+        "type": "TEXT",
+        "height": 16
+      },
+      {
+        "id": "105:1567",
+        "type": "TEXT",
+        "height": 64
+      },
+      {
+        "id": "102:904",
+        "type": "INSTANCE",
+        "height": 422
+      }
+    ],
+    "reflow": "The three Scope documentation nodes were appended after ItemDetails on the vertical auto-layout, HUG-height board. The existing Provider description was restored to its previously verified 48px height, so the Root code and specimen positions/content remain unchanged; the board grows to include the new section."
+  },
+  "statePatch": {
+    "figmaState": "No component-state mapping patch: manifest figmaKeys is empty and Scope has no visual master. The global docs/design-system/figma-state.json ledger was not edited. The existing family Doc / Code sync badge remains Design ahead; no false Synced status was applied."
+  },
+  "visualEvidence": {
+    "screenshot": "Inline screenshot returned by the official Figma use_figma call after the final Scope text update for family board 69:404 at scale 0.85.",
+    "screenshotResult": "The previously verified Provider/family description remains at the top. The Scope label, full API/keyboard paragraph, and linked code sample are stacked below ItemDetails; all existing Root/Header/Footer/Details examples remain visible, with no overlap or clipped text.",
+    "checks": [
+      "Read the exact Scope contract from the code artifact and direct settings-actions caller before editing.",
+      "Re-read the final Provider description, Scope paragraph, label, code example, and board bounds through the official Figma MCP.",
+      "Confirmed the new usage remains an INSTANCE linked to component 38:56 (Doc / Code example); its editable text layer is 11.5px.",
+      "Confirmed existing Root/Header/Footer/Details specimen nodes remain present as linked instances with original IDs and content.",
+      "Confirmed no Scope visual master/specimen was created, the Provider documentation was preserved, and no ledger patch is needed."
+    ]
+  },
+  "figmaSessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+  "limitations": [
+    "The usage example shows the real settings-actions title branch; the source also has a no-title branch.",
+    "Scope is headless, so its public contract is documented as text and a code composition only; there is no standalone visual appearance to verify."
+  ],
+  "verificationArtifact": "/tmp/three-acts-figma-triads/record_editor_scope/verify.json"
+}

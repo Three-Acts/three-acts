@@ -1,0 +1,480 @@
+{
+  "task": "toast_composition",
+  "role": "design",
+  "status": "verified_pass",
+  "updatedAt": "2026-11-07T20:35:32.720574+00:00",
+  "codeArtifact": "/tmp/three-acts-figma-triads/toast_composition/code.json",
+  "sourceRevision": "Current workspace source inspected 2026-11-07",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "ownedMaster": {
+      "id": "13:124",
+      "name": "Toast",
+      "actualPageId": "60:2",
+      "pageName": "Masters",
+      "parentId": "70:235"
+    },
+    "ownedDocumentationBoard": {
+      "id": "134:5904",
+      "name": "Toast · Internal card composition",
+      "actualPageId": "6:274",
+      "pageName": "Components — Overlays",
+      "x": 3360,
+      "y": 1574,
+      "width": 1048,
+      "height": 1239,
+      "heightSizing": "HUG"
+    },
+    "scopeBoundary": {
+      "providerBoard": "70:225",
+      "providerBoardOwner": "toast_provider",
+      "providerBoardTouched": false,
+      "providerCodeSyncInstance": "70:228",
+      "providerSourcePathObserved": "components/atoms/toast.tsx",
+      "providerSyncStatusObserved": "Code ahead"
+    }
+  },
+  "designChanges": {
+    "master": {
+      "existingComponentIdPreserved": "13:124",
+      "existingTitleNodeIdPreserved": "13:129",
+      "existingTitleTextPropertyPreserved": "Label#13:5",
+      "newComponentProperties": [],
+      "removedChildIds": [
+        "13:126",
+        "13:127",
+        "13:128"
+      ],
+      "createdNodeIds": [
+        "133:4214",
+        "133:4215",
+        "133:4216",
+        "133:4217",
+        "133:4218",
+        "133:4219",
+        "133:4220",
+        "133:4221",
+        "133:4222",
+        "133:4223",
+        "133:4224"
+      ],
+      "existingNodeIdsMutated": [
+        "13:124",
+        "13:125",
+        "13:129"
+      ],
+      "anatomy": [
+        {
+          "order": 1,
+          "nodeId": "13:125",
+          "name": "Tone icon · Info",
+          "geometry": "14px Lucide Info glyph inside a 14×16 slot"
+        },
+        {
+          "order": 2,
+          "nodeId": "133:4218",
+          "name": "Toast text stack",
+          "geometry": "Vertical Auto Layout, 2px gap, HUG height; required semibold title plus ordinary optional description text"
+        },
+        {
+          "order": 3,
+          "nodeId": "133:4220",
+          "name": "Toast.Close slot · 17px intrinsic − 2px source -mt-0.5",
+          "geometry": "Nonvisual, unclipped 17×15 flow shim for the HUG 17×17 close control; its 2px top overlap records source -mt-0.5."
+        }
+      ],
+      "layout": {
+        "width": 1000,
+        "height": 56,
+        "layoutMode": "HORIZONTAL",
+        "horizontalSizing": "FILL in existing 1048px Master wrapper",
+        "verticalSizing": "HUG",
+        "gap": 10,
+        "padding": {
+          "top": 10,
+          "right": 12,
+          "bottom": 10,
+          "left": 12
+        },
+        "radius": 8,
+        "effectStyle": {
+          "id": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,",
+          "name": "CMS/Popup"
+        },
+        "closeControlSizing": {
+          "nodeId": "133:4221",
+          "layoutMode": "HORIZONTAL",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "AUTO",
+          "resolvedSizing": "HUG on both axes",
+          "renderedBounds": "17×17 preserved",
+          "sourceDerivation": "13px X + 2px padding on each axis"
+        },
+        "closeOffsetShim": {
+          "nodeId": "133:4220",
+          "renderedBounds": "17×15",
+          "visual": "no fill or stroke; unclipped",
+          "derivation": "17px HUG control minus source -mt-0.5 (2px top overlap); this is source-specific flex geometry, not a content-height rule"
+        }
+      },
+      "publicBoundary": "Only the pre-existing Label text property remains. Description is an ordinary internal text layer, no action slot or new public Figma properties were added. The master description explicitly labels the card internal.",
+      "updatedNodeIds": [
+        "133:4220",
+        "133:4221"
+      ]
+    },
+    "documentation": {
+      "createdNodeIds": [
+        "134:5904",
+        "134:5905",
+        "134:5906",
+        "134:5907",
+        "I134:5907;56:18",
+        "I134:5907;56:19",
+        "I134:5907;56:20",
+        "134:5911",
+        "134:5912",
+        "134:5913",
+        "134:5914",
+        "134:5915",
+        "134:6012",
+        "134:5916",
+        "134:5917",
+        "134:5918",
+        "134:5919",
+        "134:5920",
+        "134:5921",
+        "134:6013",
+        "134:5922",
+        "134:5923",
+        "134:5924",
+        "134:5925",
+        "134:5926",
+        "134:6014",
+        "134:5927",
+        "134:5928",
+        "134:5929",
+        "134:5930",
+        "134:5931",
+        "134:5932",
+        "134:5933",
+        "134:5934",
+        "134:5935",
+        "134:5936",
+        "134:5937",
+        "134:5938",
+        "134:5939",
+        "134:5940",
+        "134:5941",
+        "134:5942",
+        "134:5943",
+        "134:5944",
+        "134:5945",
+        "134:5946",
+        "134:5947",
+        "134:5948",
+        "134:5949",
+        "134:5950",
+        "134:5951",
+        "134:5952",
+        "134:5953",
+        "134:5954",
+        "134:5955",
+        "134:5956",
+        "134:5957",
+        "134:5958",
+        "I134:5958;38:57",
+        "134:5960",
+        "134:5961",
+        "134:5962",
+        "134:5963",
+        "134:5964",
+        "134:5965",
+        "I134:5965;13:125",
+        "I134:5965;133:4214",
+        "I134:5965;133:4215",
+        "I134:5965;133:4216",
+        "I134:5965;133:4217",
+        "I134:5965;133:4218",
+        "I134:5965;13:129",
+        "I134:5965;133:4219",
+        "I134:5965;133:4220",
+        "I134:5965;133:4221",
+        "I134:5965;133:4222",
+        "I134:5965;133:4223",
+        "I134:5965;133:4224",
+        "134:5979",
+        "134:5980",
+        "134:5981",
+        "I134:5981;13:125",
+        "I134:5981;133:4214",
+        "I134:5981;133:4215",
+        "I134:5981;133:4216",
+        "I134:5981;133:4217",
+        "I134:5981;133:4218",
+        "I134:5981;13:129",
+        "I134:5981;133:4219",
+        "I134:5981;133:4220",
+        "I134:5981;133:4221",
+        "I134:5981;133:4222",
+        "I134:5981;133:4223",
+        "I134:5981;133:4224",
+        "134:5995",
+        "134:5996"
+      ],
+      "componentInstances": [
+        {
+          "id": "134:5965",
+          "mainComponentId": "13:124",
+          "title": "Changes saved",
+          "descriptionVisible": false
+        },
+        {
+          "id": "134:5981",
+          "mainComponentId": "13:124",
+          "title": "The publish failed",
+          "description": "The server rejected this deployment. Check the settings, then try again.",
+          "descriptionVisible": true
+        }
+      ],
+      "sourcePath": "apps/cms/src/components/atoms/toast.tsx",
+      "syncStatus": "Code ahead",
+      "codeExampleMasterId": "38:56",
+      "exactSourceJsxMatchesCodeArtifact": true,
+      "sourceJsxLineCount": 27,
+      "visibleSections": [
+        "Individual parts: Info tone icon, message stack, required dismiss control",
+        "All four runtime tones with source icons and semantic color variables; labelled as source states, not component properties",
+        "Editable exact ToastList Root JSX",
+        "Separate composed title-only and title-plus-description examples"
+      ],
+      "runtimeNote": "Timeout scheduling, Base UI swipe/close behavior and 200ms enter/exit motion remain code-only; no trigger or runtime API is drawn.",
+      "updatedNodeIds": [
+        "134:5930"
+      ],
+      "closeSizingNote": "Dismiss anatomy copy records that the 17px control HUGs around the 13px X plus 2px padding, with a nonvisual, unclipped 17×15 source -mt-0.5 shim."
+    }
+  },
+  "tokenBindings": {
+    "masterSurface": {
+      "variable": "Theme/color/surface",
+      "id": "VariableID:6:208"
+    },
+    "masterBorder": {
+      "variable": "Theme/color/line-strong",
+      "id": "VariableID:6:211"
+    },
+    "masterRadius": {
+      "variable": "Layout/radius/large",
+      "id": "VariableID:6:254",
+      "value": 8
+    },
+    "closeRadius": {
+      "variable": "Layout/radius/small",
+      "id": "VariableID:6:252",
+      "value": 3
+    },
+    "horizontalPadding": {
+      "variable": "Spacing/md",
+      "id": "VariableID:6:262",
+      "value": 12
+    },
+    "sourceBackedRawSpacing": {
+      "gap": 10,
+      "verticalPadding": 10,
+      "reason": "Source uses 10px values; current spacing collection has no exact 10px token."
+    },
+    "typography": {
+      "family": {
+        "variable": "Base/typography/family/sans",
+        "id": "VariableID:6:186"
+      },
+      "fontSize": {
+        "variable": "Base/typography/size/11_5",
+        "id": "VariableID:6:190",
+        "value": 11.5
+      },
+      "lineHeight": {
+        "variable": "Base/typography/line-height/16",
+        "id": "VariableID:6:197",
+        "value": 16
+      },
+      "titleWeight": {
+        "variable": "Base/typography/weight/600",
+        "id": "VariableID:6:205",
+        "value": 600
+      },
+      "titleTextColor": {
+        "variable": "Theme/color/text",
+        "id": "VariableID:6:216"
+      },
+      "descriptionColor": {
+        "variable": "Theme/color/muted",
+        "id": "VariableID:6:217"
+      }
+    },
+    "toneColors": {
+      "loading": {
+        "variable": "Theme/color/pending",
+        "id": "VariableID:6:226"
+      },
+      "success": {
+        "variable": "Theme/color/success",
+        "id": "VariableID:6:224"
+      },
+      "error": {
+        "variable": "Theme/color/danger",
+        "id": "VariableID:6:227"
+      },
+      "info": {
+        "variable": "Theme/color/muted",
+        "id": "VariableID:6:217"
+      },
+      "close": {
+        "variable": "Theme/color/subtle",
+        "id": "VariableID:6:218"
+      }
+    }
+  },
+  "sizingAudit": {
+    "gridNodes": [],
+    "verticalFixedContainerNodes": [],
+    "intrinsicGeometryExceptions": [
+      {
+        "id": "13:125",
+        "name": "Tone icon · Info",
+        "size": "14×16"
+      },
+      {
+        "id": "133:4214",
+        "name": "Info · Lucide source 14px",
+        "size": "14×14"
+      },
+      {
+        "id": "133:4222",
+        "name": "Icon/X · Lucide source 13px",
+        "size": "13×13"
+      },
+      {
+        "id": "134:5935",
+        "name": "Loader2 · Lucide source 14px",
+        "size": "14×14"
+      },
+      {
+        "id": "134:5939",
+        "name": "CheckCircle2 · Lucide source 14px",
+        "size": "14×14"
+      },
+      {
+        "id": "134:5944",
+        "name": "XCircle · Lucide source 14px",
+        "size": "14×14"
+      },
+      {
+        "id": "134:5950",
+        "name": "Info · Lucide source 14px",
+        "size": "14×14"
+      }
+    ],
+    "allContentContainersHug": true,
+    "exactJsxStatus": "The linked Doc/CodeExample text is an exact match to code.json exactSourceJsx.",
+    "sourceGeometryExceptions": [
+      {
+        "id": "133:4220",
+        "name": "Toast.Close slot · 17px intrinsic − 2px source -mt-0.5",
+        "size": "17×15",
+        "reason": "Nonvisual, unclipped wrapper captures the 2px negative top margin on the 17px HUG dismiss control. Source-specific geometry, not a content-height rule."
+      }
+    ]
+  },
+  "sourceParity": {
+    "status": "Code ahead",
+    "reasons": [
+      "Figma is a static specimen; source maintains timeout scheduling and Base UI swipe/close behavior.",
+      "The source spins Loader2 and animates enter/exit opacity/translate for 200ms; those runtime animations are documented but not represented as editable component properties."
+    ],
+    "matched": [
+      "Info tone glyph, required title, conditional description, always-present Dismiss notification control",
+      "All four source tones and matching semantic token colors",
+      "Source 14px tone icons and 13px close icon",
+      "Popup surface, strong border, 8px radius and popup shadow",
+      "10px row gap, 12px horizontal and 10px vertical padding",
+      "11.5px/16px UI typography; semibold title",
+      "The close control HUGs to its 13px X plus 2px padding; the source -mt-0.5 shim is nonvisual."
+    ],
+    "notInvented": [
+      "No public Toast card export",
+      "No optional action slot",
+      "No new component props beyond the preserved existing title Label text property",
+      "Tone legend is explicitly labelled as source runtime states, not Figma component variants"
+    ]
+  },
+  "verificationEvidence": {
+    "structuralAudit": {
+      "actualAncestorPages": [
+        {
+          "nodeId": "13:124",
+          "pageId": "60:2"
+        },
+        {
+          "nodeId": "134:5904",
+          "pageId": "6:274"
+        }
+      ],
+      "sourcePathCorrect": true,
+      "codeAheadTruthful": true,
+      "codeExact": true,
+      "titleOnlyDescriptionHidden": true,
+      "titlePlusDescriptionVisible": true,
+      "twoExamplesLinkToMaster13_124": true,
+      "onlyLabelTextProperty": true,
+      "titlePropertyReferencePreserved": true,
+      "descriptionNotLinkedAsComponentProperty": true,
+      "noGrid": true,
+      "noVerticalFixedContainers": true,
+      "providerBoardUnchangedByThisRole": true,
+      "closeControlHug": true,
+      "closeControlBoundsPreserved": true,
+      "closeControlPaddingDerivedFromSource": true,
+      "closeOffsetShimNonvisualUnclipped": true,
+      "closeSizingExplainedOnDocumentationBoard": true
+    },
+    "screenshots": {
+      "master": {
+        "path": "/tmp/three-acts-figma-triads/toast_composition/master-after.png",
+        "width": 1048,
+        "height": 104,
+        "capturedAfterFinalTokenBinding": true,
+        "capturedAfterCloseSizingRepair": true
+      },
+      "internalDocumentation": {
+        "path": "/tmp/three-acts-figma-triads/toast_composition/internal-board.png",
+        "width": 1048,
+        "height": 1239,
+        "capturedAfterFinalMasterMutation": true,
+        "capturedAfterCloseSizingRepair": true,
+        "capturedAfterDismissSizingNote": true
+      }
+    }
+  },
+  "statePatch": {
+    "documentation": {
+      "Toast · Internal card composition": "134:5904"
+    },
+    "existingToastProviderDocumentation": {
+      "Toast": "70:225",
+      "preserve": true
+    }
+  },
+  "limitations": [
+    "The Figma specimen does not model runtime timers, gesture dismissal or the source loader/transition animation.",
+    "Icon frame vectors are local source SVG copies within the owned Toast card/docs subtree. Shared icon catalog and CodeSync/DocCodeExample masters were not mutated."
+  ],
+  "review": {
+    "independentVerification": "PASS",
+    "verifier": "/root/component_triads/toast_composition_verify",
+    "verifyArtifact": "/tmp/three-acts-figma-triads/toast_composition/verify.json",
+    "evidenceSummary": "Independent live re-review passed source/API boundary, anatomy, 13px+2px HUG close sizing, nonvisual 17×15 offset shim, token scopes, exact JSX, separate provider board, no GRID/fixed content heights, and refreshed renders."
+  }
+}

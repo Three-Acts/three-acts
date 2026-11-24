@@ -1,0 +1,195 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_ellipsis",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/Ellipsis passes independent verification for live source geometry, registered-page ancestry, preserved identity and catalog membership, canonical 16×16/1px sizing, shared color token, source/API accuracy, and current render. The glyph master and source files were not changed.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json lines 2-5 reports lucide-react 1.43.0.",
+      "module": "node_modules/lucide-react/dist/esm/icons/ellipsis.mjs lines 10-23 defines the 24-unit ellipsis with circles (12,12,r1), (19,12,r1), and (5,12,r1), alias more-horizontal, and Ellipsis export.",
+      "exports": "node_modules/lucide-react/dist/esm/lucide-react.mjs line 85 exports Ellipsis and MoreHorizontal from the same ellipsis.mjs implementation.",
+      "defaults": "node_modules/lucide-react/dist/esm/Icon.mjs lines 28-53 confirms default icon size 24, context defaults strokeWidth 2 and currentColor, width/height/size handling, and SVG prop forwarding.",
+      "callers": {
+        "horizontal": "apps/cms/src/components/editor/record-editor.tsx lines 751-753 renders <MoreHorizontal aria-hidden=\"true\" size={15} /> inside a Menu.Trigger labelled More publish options. This yields nominal 1.25px stroke at that size.",
+        "vertical": "The distinct record-actions trigger at lines 534-537 uses <EllipsisVertical aria-hidden=\"true\" size={15} />; it is not the horizontal ellipsis master."
+      },
+      "sourceDesignDifference": "Lucide source remains 24×24 with strokeWidth 2 and currentColor; the catalog master is 16×16 with a 1px optical stroke. The shared Icons board marks this sizing difference Design ahead."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "registeredScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "actualPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "actualAncestry": [
+        "17:144 COMPONENT Icon/Ellipsis",
+        "47:53 FRAME Icon/Ellipsis",
+        "102:912 FRAME Icon row 3",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "method": "Independent official figma_use_figma read confirmed the live parent chain, node geometry, bounds, vector paths, bindings, variable metadata, catalog cell and documentation text. Official figma_get_screenshot calls refreshed the catalog-cell and Icons-board renders. Each call acquired and released the registered Icons page lock. All Figma calls were read-only.",
+      "component": {
+        "id": "17:144",
+        "name": "Icon/Ellipsis",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "sizing": "HUG/HUG",
+        "childCount": 1,
+        "componentPropertyDefinitions": {},
+        "prototypeReactionCount": 0
+      },
+      "wrapper": {
+        "id": "17:145",
+        "type": "FRAME",
+        "bounds": "16×16",
+        "layoutMode": "NONE",
+        "sizing": "FIXED/FIXED intrinsic icon viewport",
+        "clipsContent": true,
+        "visibleFill": "none; one white SOLID fill is set visible=false"
+      },
+      "vectors": [
+        {
+          "id": "17:146",
+          "sourceCircle": "(cx=12, cy=12, r=1)",
+          "liveCenter": "(7.999975, 8.000013)",
+          "expectedCenterAtScale2over3": "(8, 8)",
+          "bounds": "x=7.333308, y=7.333346, w=1.333333, h=1.333333",
+          "fillCount": 0,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeVariableId": "VariableID:6:216",
+          "vectorPath": "A closed four-segment cubic circle path with 1.333333×1.333333 local bounds."
+        },
+        {
+          "id": "17:147",
+          "sourceCircle": "(cx=19, cy=12, r=1)",
+          "liveCenter": "(12.666667, 8.000013)",
+          "expectedCenterAtScale2over3": "(12.666667, 8)",
+          "bounds": "x=12, y=7.333346, w=1.333333, h=1.333333",
+          "fillCount": 0,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeVariableId": "VariableID:6:216",
+          "vectorPath": "A closed four-segment cubic circle path with 1.333333×1.333333 local bounds."
+        },
+        {
+          "id": "17:148",
+          "sourceCircle": "(cx=5, cy=12, r=1)",
+          "liveCenter": "(3.333358, 8.000013)",
+          "expectedCenterAtScale2over3": "(3.333333, 8)",
+          "bounds": "x=2.666692, y=7.333346, w=1.333333, h=1.333333",
+          "fillCount": 0,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeVariableId": "VariableID:6:216",
+          "vectorPath": "A closed four-segment cubic circle path with 1.333333×1.333333 local bounds."
+        }
+      ],
+      "primitiveParity": "PASS — exactly three native VECTOR children match the three source circles under uniform 16/24 coordinate scaling; no additional or missing marks.",
+      "token": {
+        "variableId": "VariableID:6:216",
+        "variableName": "Theme/color/text",
+        "collectionId": "VariableCollectionId:6:97",
+        "collection": "Theme",
+        "resolvedType": "COLOR",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ],
+        "modes": [
+          "Dark",
+          "Light"
+        ],
+        "aliasesOnEachVectorStroke": "Both paint boundVariables.color and node boundVariables.strokes point to VariableID:6:216."
+      },
+      "spacingToken": {
+        "property": "root itemSpacing",
+        "variableId": "VariableID:6:260",
+        "variableName": "Spacing/xs",
+        "valuePx": 4,
+        "effect": "Inactive with a single child; does not alter the intrinsic icon."
+      },
+      "references": {
+        "stableMasterId": "17:144 remains COMPONENT Icon/Ellipsis.",
+        "catalogCell": "Frame 47:53 directly contains master 17:144 and label text 47:54; bounds 131×40, VERTICAL/FILL/HUG, clipped.",
+        "linkedInstanceCount": 0,
+        "meaning": "The catalog cell uses the canonical master directly. The absence of separate linked instances does not indicate a broken reference; identity and catalog membership are present.",
+        "pageGridAudit": "No FRAME, COMPONENT, or COMPONENT_SET on page 46:79 uses GRID layout."
+      },
+      "sharedDocumentation": {
+        "board": "47:2 Icons",
+        "statusNode": {
+          "id": "I47:5;56:15",
+          "type": "TEXT",
+          "characters": "Design ahead"
+        },
+        "editableSourceNode": {
+          "id": "I47:5;56:16",
+          "type": "TEXT",
+          "characters": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx"
+        },
+        "sourceSizingNote": {
+          "id": "47:9",
+          "type": "TEXT",
+          "characters": "The shared board accurately states 16px/1px catalog masters and 24×24/strokeWidth 2 React source, notes common size={13} and other 11–22px uses, and labels the sizing difference Design ahead."
+        },
+        "editableCodeExample": {
+          "id": "I47:10;38:57",
+          "type": "TEXT",
+          "summary": "A real WorkspaceTabs pattern imports Database, FileText and Settings2, renders a button per tab, and requests Icon size={14}."
+        },
+        "interpretation": "The shared board retains its generic Workspace tabs composition. The actual More publish options caller is documented in code.json/design.json as source evidence; no Ellipsis-specific composition section is present in the shared board."
+      },
+      "renders": {
+        "catalogCell": {
+          "file": "/tmp/three-acts-figma-triads/glyph_ellipsis/verify-live-catalog-cell.png",
+          "tool": "Fresh official figma_get_screenshot for 47:53",
+          "dimensions": "131×40",
+          "result": "The horizontal dots and Ellipsis label are visible together with no clipping or overlap."
+        },
+        "iconsBoard": {
+          "file": "/tmp/three-acts-figma-triads/glyph_ellipsis/verify-live-icons-board.png",
+          "tool": "Fresh official figma_get_screenshot for 47:2",
+          "dimensions": "768×1536 (original canvas 1280×2562)",
+          "result": "The board title, editable Design ahead/source metadata, icon catalog, individual glyph sections and existing composed examples render without visible overlap. The Ellipsis cell appears as a horizontal three-dot glyph."
+        },
+        "master": {
+          "file": "/tmp/three-acts-figma-triads/glyph_ellipsis/live-master.png",
+          "source": "Designer-produced official screenshot of 17:144, also reviewed independently.",
+          "dimensions": "16×16",
+          "result": "Three clean horizontal strokes at intrinsic size."
+        }
+      }
+    },
+    "mutationScope": "No Figma nodes, shared documentation, variables, styles, product source files, or global Figma state were changed by verification."
+  },
+  "checks": {
+    "MasterIdentityAndActualPageAncestry": "PASS — the assigned 17:144 COMPONENT name/ID is intact and its actual parent chain terminates at registered Icons page 46:79.",
+    "SourceGeometryAndPrimitiveCount": "PASS — three source circle primitives match three live cubic-circle vectors at 16/24 scaling.",
+    "CanonicalSizingAndStroke": "PASS — master is 16×16 with 1px round strokes; fixed sizing is limited to the intrinsic clipped viewport while the component root is HUG/HUG.",
+    "SharedColorTokenBinding": "PASS — every vector stroke aliases Theme/color/text VariableID:6:216 with STROKE_COLOR scope.",
+    "CatalogMembershipAndReferences": "PASS — catalog cell 47:53 contains the canonical master and label. The master has zero separate linked instances, as recorded.",
+    "NoUnexpectedApiOrGrid": "PASS — no properties/reactions, no content slot, and no actual GRID frame on Icons page.",
+    "SourceAndStatusAccuracy": "PASS — live shared status is editable Design ahead; live source note is accurate for the source/design sizing mismatch. MoreHorizontal and Ellipsis use the same implementation; EllipsisVertical is distinct.",
+    "ActualRender": "PASS — fresh official target-cell and board captures show the glyph and existing documentation/composition without clipping or overlap.",
+    "MutationScope": "PASS — read-only verification; no product or Figma mutations."
+  },
+  "findings": [],
+  "limitations": [
+    "There is no Ellipsis-specific composed Figma specimen on the shared Icons board. The board has a Workspace tabs composition and other glyph specimens; the actual More publish options usage is truthful in source and recorded in the code/design artifact. This is non-blocking for the manifest's glyph-master-only assignment."
+  ]
+}

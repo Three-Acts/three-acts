@@ -1,0 +1,90 @@
+{
+  "artifact": "verification",
+  "task": "glyph_image",
+  "role": "independent_verifier",
+  "revision": 3,
+  "codeRevision": 1,
+  "designRevision": 2,
+  "status": "PASS",
+  "inspectedAt": "2026-11-08T01:39:44.612Z",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "currentPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "section": {
+      "id": "152:6531",
+      "name": "Icon/Image callsite · FileDropZone image field"
+    },
+    "catalogMaster": {
+      "id": "17:82",
+      "name": "Icon/Image",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "linkedFileDropZone": {
+      "instanceId": "170:6553",
+      "mainComponentId": "10:409"
+    },
+    "imageInstance": {
+      "id": "152:6536",
+      "mainComponentId": "17:82",
+      "size": [
+        20,
+        20
+      ],
+      "parentId": "I170:6553;132:3860"
+    },
+    "nativeSuccess": true,
+    "transport": "shared-native-desktop"
+  },
+  "criteria": {
+    "actualPageAncestry": "PASS — the section resolves through Icons board 47:2 to registered Icons page 46:79.",
+    "linkedSourceComposition": "PASS — live FileDropZone instance 170:6553 links to master 10:409; Image instance 152:6536 remains linked to master 17:82 in its Icon slot.",
+    "sourceVectorGeometry": "PASS — independent live source review confirms the 16×16 master has the three expected Lucide primitives with mapped bounds/contours, no fills, and 1px round strokes.",
+    "catalogTokenBindings": "PASS — all three master vector strokes bind to VariableID:6:216 (Theme/color/text). The catalog target is 16×16 with 1px strokes.",
+    "callerSizeAndColor": "PASS WITH LIMITATION — live Image instance is 20×20; its fresh transparent PNG has 3,959 opaque pixels at #A8A8A7, matching Theme/color/muted in Dark mode and source currentColor. The Plugin API did not expose ephemeral instance-vector bindings, so the instance binding ID is not independently asserted.",
+    "sourceSpacing": "PASS — source wrapper 132:3866 has 4px top padding and FileDropZone root gap is 4px; subtitle-to-Browse measures 8px.",
+    "sizingAndGrid": "PASS — section and FileDropZone use expected FILL/HUG sizing; scoped section, board, and source-master traversal found no GRID frames.",
+    "composedRender": "PASS — fresh section and FileDropZone exports show the muted Image glyph directly on the dark dropzone surface with no white tile."
+  },
+  "findings": [
+    {
+      "id": "IMG-VERIFY-1",
+      "severity": "P1",
+      "status": "CLOSED",
+      "owner": "file_drop_zone_design",
+      "nodeId": "132:3860",
+      "instanceNodeId": "I170:6553;132:3860",
+      "issue": "Shared FileDropZone Icon slot had an unbound solid white fill, producing a white tile behind the Image glyph.",
+      "resolution": "The FileDropZone owner cleared the slot fill in the shared master through the approved shared broker. Fresh independent live read confirms both master and linked slot have no fills or strokes, the slot remains HUG, and Image instance 152:6536 remains linked to Icon/Image 17:82 at 20×20.",
+      "evidence": "Fresh client composition render and direct FileDropZone render were reviewed; neither shows a white tile. The glyph remains #A8A8A7."
+    }
+  ],
+  "evidence": {
+    "request": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-v2-request.json",
+    "liveResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-final-response.json",
+    "ownerRepairResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101912695-3dc7adb5-287f-4b7e-afb9-841d793d6343.json",
+    "sectionRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-final-response-0.png",
+    "fileDropZoneRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-final-response-1.png",
+    "imageInstanceRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-final-response-2.png",
+    "catalogMasterRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-final-response-3.png",
+    "catalogRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-final-response-4.png",
+    "catalogCellRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-final-response-5.png",
+    "fullBoardRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify-live-final-response-6.png",
+    "queueId": "0001794101984043-d9bd384b-db26-42c4-ad81-d1b83bdc55d7",
+    "capturedAt": "2026-11-08T01:39:44.612Z",
+    "nativeSuccess": true
+  },
+  "mutation": "None by verifier; read-only inspection and exports only.",
+  "nextAction": "None. Independent verification is complete.",
+  "nativeOperationNotes": {
+    "recovery": "Rebuilt the independent verifier audit after reboot; no stale PASS was reused.",
+    "readOnlyConfirmation": "A new scoped shared-broker call independently re-read the Image client composition, FileDropZone linked source master, slot fills, Image master vectors and variables, layout, page ancestry, and exports after the shared fill repair.",
+    "currentState": "PASS. Shared slot fill is clear; the linked specimen is intact and fresh renders were reviewed.",
+    "mutation": "None by verifier; this review was read-only. The shared FileDropZone owner performed the slot fill repair."
+  }
+}

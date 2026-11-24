@@ -1,0 +1,343 @@
+{
+  "artifact": "component-code-contract",
+  "componentId": "icon_button",
+  "revision": 2,
+  "task": "IconButton / BareIconButton",
+  "figmaTargets": [
+    {
+      "key": "IconButton/Bare",
+      "sourceExport": "BareIconButton",
+      "sourcePath": "apps/cms/src/components/atoms/bare-icon-button.tsx"
+    },
+    {
+      "key": "IconButton/Raised",
+      "sourceExport": "IconButton",
+      "sourcePath": "apps/cms/src/components/atoms/icon-button.tsx"
+    }
+  ],
+  "source": {
+    "readOnlyInspection": true,
+    "paths": [
+      {
+        "path": "apps/cms/src/components/atoms/icon-button.tsx",
+        "lines": "1-14"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/bare-icon-button.tsx",
+        "lines": "1-23"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "14-15, 121-131"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "lines": "1-8, 21-47"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "1-98"
+      }
+    ],
+    "exports": [
+      {
+        "name": "IconButton",
+        "kind": "named function export",
+        "barrel": "apps/cms/src/components/atoms/index.ts:6"
+      },
+      {
+        "name": "BareIconButton",
+        "kind": "named function export",
+        "barrel": "apps/cms/src/components/atoms/index.ts:7"
+      }
+    ],
+    "sharedVariantHelper": "iconButtonVariants is exported from the atoms barrel (styles.ts); wrappers hard-code tone and do not expose a tone prop."
+  },
+  "publicApi": {
+    "IconButton": {
+      "props": "React ButtonHTMLAttributes<HTMLButtonElement> plus optional render?: ReactElement<Record<string, unknown>>; className and children are inherited button attributes.",
+      "ref": "The wrapper's declared type does not include a ref prop.",
+      "defaults": {
+        "type": "button",
+        "tone": "raised"
+      },
+      "behavior": "Forwards remaining props to Base UI Button; merges iconButtonVariants({tone:'raised'}) with className using cn."
+    },
+    "BareIconButton": {
+      "props": "React ComponentPropsWithRef<'button'> plus optional render?: ReactElement<Record<string, unknown>> and nativeButton?: boolean.",
+      "defaults": {
+        "type": "button",
+        "nativeButton": true,
+        "tone": "bare"
+      },
+      "behavior": "Forwards remaining props to Base UI Button; merges iconButtonVariants({tone:'bare'}) with className using cn. Passes type only when nativeButton is true; type is undefined for nativeButton=false."
+    },
+    "composition": "Both expose Base UI's render-element composition prop. Icon content is ordinary button children, not a named icon prop or a dedicated icon-slot API. No label is generated; callers supply an accessible name, normally aria-label."
+  },
+  "visualContract": {
+    "sharedBase": {
+      "layout": "CSS grid with shrink-0 and place-items-center; a single child is centered in the square hit target. For Figma, reproduce centering with Auto Layout/alignment rather than a GRID layout.",
+      "radius": "rounded-cms (theme radius token --radius-cms, 4px)",
+      "transition": "transition-colors",
+      "focus": "Shared focusRing: outline-hidden at rest; on :focus-visible, 2px solid cms-accent outline, offset 2px.",
+      "disabled": "disabled:cursor-not-allowed and disabled:opacity-50. No separate data-disabled styling, active/pressed fill, loading state, or selected state is defined here."
+    },
+    "bare": {
+      "sourceComment": "Flat icon-only action for chrome headers; no fill until hover.",
+      "size": {
+        "default": "24x24px (size-6)",
+        "pointerCoarse": "40x40px (pointer-coarse:size-10)"
+      },
+      "rest": {
+        "background": "transparent",
+        "foreground": "cms-muted"
+      },
+      "hover": {
+        "background": "cms-raised",
+        "foreground": "cms-text"
+      },
+      "shadow": "none"
+    },
+    "raised": {
+      "sourceComment": "Icon-only action matching input height, raised off the panel.",
+      "size": {
+        "default": "28x28px (size-7)",
+        "pointerCoarse": "40x40px (pointer-coarse:size-10)"
+      },
+      "rest": {
+        "background": "cms-surface",
+        "foreground": "cms-text",
+        "shadow": "cms-control"
+      },
+      "hover": {
+        "background": "cms-raised",
+        "foreground": "cms-text",
+        "shadow": "cms-control"
+      }
+    },
+    "spacing": "No internal padding or gap is specified; icon child is centered. No border is specified."
+  },
+  "tokens": {
+    "classTokens": [
+      "rounded-cms",
+      "text-cms-muted",
+      "text-cms-text",
+      "bg-cms-surface",
+      "hover:bg-cms-raised",
+      "focus-visible:outline-cms-accent",
+      "shadow-cms-control"
+    ],
+    "themeIdentifiers": [
+      "--radius-cms",
+      "--color-cms-muted",
+      "--color-cms-text",
+      "--color-cms-surface",
+      "--color-cms-raised",
+      "--color-cms-accent",
+      "--shadow-cms-control"
+    ],
+    "valuesFromCurrentTheme": {
+      "--radius-cms": "4px",
+      "--color-cms-muted": "#A8A8A7",
+      "--color-cms-text": "#EFEFEE",
+      "--color-cms-surface": "#232323",
+      "--color-cms-raised": "#2E2E2D",
+      "--color-cms-accent": "#2064EC"
+    },
+    "sharedIconOwnership": "The button owns the square container and its icon child slot only. Concrete glyph masters belong to the shared icon catalog. Current source callers use Lucide icons at source-declared 13-16px; the global design contract calls for 16px / 1px optical-stroke glyph masters, so do not duplicate or redefine glyph geometry in this component."
+  },
+  "callerEvidence": {
+    "IconButton": "No <IconButton> usage found under apps/cms/src; it is exported but currently has no in-repo caller. The raised example below is valid API illustration, not a claim of an existing composition.",
+    "BareIconButton": [
+      {
+        "path": "apps/cms/src/components/atoms/modal.tsx",
+        "lines": "39-41",
+        "composition": "Close action with X size 15 inside a header."
+      },
+      {
+        "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+        "lines": "35-40",
+        "composition": "Tooltip-wrapped create action with Plus size 15 and aria-label from newLabel."
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "556-559, 829-832, 1064-1067",
+        "composition": "Tooltip-wrapped back action with ArrowLeft size 15-16 and dismiss action with X size 14; all have aria-label."
+      },
+      {
+        "path": "apps/cms/src/components/workspace/publish-review.tsx",
+        "lines": "73-77",
+        "composition": "Popover header close action with X size 13 and aria-label."
+      },
+      {
+        "path": "apps/cms/src/components/editor/structured-control.tsx",
+        "lines": "173-175, 190-196",
+        "composition": "Remove actions use X size 13 and drag handles use GripVertical size 13; drag handles rely on spread handleProps for semantics."
+      },
+      {
+        "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+        "lines": "67-69, 91-98",
+        "composition": "Drag handle and remove actions; optional text-cms-connection / hover:text-cms-danger caller overrides and disabled reorder state."
+      }
+    ]
+  },
+  "truthfulJsx": {
+    "raisedIllustration_noCurrentInRepoCallsite": "<IconButton aria-label=\"Add item\"><Plus aria-hidden=\"true\" size={15} /></IconButton>",
+    "bareExistingCaller_modal": "<BareIconButton aria-label=\"Close\" onClick={onClose}>\n  <X size={15} />\n</BareIconButton>",
+    "bareTooltipComposition_existingPattern": "<Tooltip content=\"Back to table\">\n  <BareIconButton aria-label=\"Back to table\" onClick={actions.back}>\n    <ArrowLeft size={16} />\n  </BareIconButton>\n</Tooltip>"
+  },
+  "designAcceptance": [
+    "Map IconButton/Bare to BareIconButton and IconButton/Raised to IconButton; keep two separate masters and do not expose a new tone prop.",
+    "Preserve the 24px versus 28px source geometry, and 40px coarse-pointer targets for both variants.",
+    "Center an editable shared-icon instance as children; do not redraw or detach glyphs. Use Auto Layout/alignment in Figma.",
+    "Show bare resting transparent/muted and hover raised/text; show raised resting surface/text/control shadow and hover raised background.",
+    "Represent disabled opacity/cursor and the shared 2px accent focus ring with 2px offset. Keep icon buttons accessible through caller-provided names.",
+    "Retain ability for BareIconButton callers to override className, spread native/button props and refs, and use render/nativeButton composition; IconButton supports render but not wrapper ref in its declared API.",
+    "Use truthful source snippets above. Do not imply an existing raised caller, since no IconButton usage exists in the CMS source tree."
+  ],
+  "callerPaintAudit": {
+    "scope": "Exhaustive JSX runtime caller search across the repository (apps/**); non-runtime Figma generator examples are excluded below.",
+    "sourceResolution": {
+      "wrapper": "BareIconButton passes cn(iconButtonVariants({tone:\"bare\"}), className) to Base UI Button (apps/cms/src/components/atoms/bare-icon-button.tsx:14-21).",
+      "basePaint": "apps/cms/src/components/atoms/styles.ts:123-127 gives bare text-cms-muted at rest and hover:bg-cms-raised hover:text-cms-text; the wrapper does not inherit parent text color over its own explicit text utility.",
+      "overrideOrder": "cn uses tailwind-merge, packages/utils/src/class-names.ts:26-28; caller classes follow the variant classes, so same-state utilities override the base while unmodified hover utilities remain.",
+      "interpretationLimit": "“Legacy residue” here means semantically redundant in the current contract. No historical intent is inferred from the source alone."
+    },
+    "counts": {
+      "runtimeBareCallsites": 11,
+      "runtimeIconButtonCallsites": 0,
+      "explicitConnectionForegroundCallsites": 1,
+      "explicitDangerHoverCallsites": 1,
+      "explicitRestingTextForegroundCallsites": 0
+    },
+    "classes": [
+      {
+        "classId": "bare-default",
+        "callSites": [
+          {
+            "path": "apps/cms/src/components/atoms/modal.tsx",
+            "lines": "39-41",
+            "use": "Close in modal header"
+          },
+          {
+            "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+            "lines": "37-39",
+            "use": "Create in list-pane header; Tooltip.Trigger child"
+          },
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "lines": "557-559",
+            "use": "Back to table; Tooltip.Trigger child"
+          },
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "lines": "829-831",
+            "use": "Dismiss status issue; Tooltip.Trigger child"
+          },
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "lines": "1064-1066",
+            "use": "Back to table in loading/error/editor header; Tooltip.Trigger child"
+          },
+          {
+            "path": "apps/cms/src/components/workspace/publish-review.tsx",
+            "lines": "75-77",
+            "use": "Close publication options in popover header"
+          },
+          {
+            "path": "apps/cms/src/components/editor/structured-control.tsx",
+            "lines": "173-175",
+            "use": "Remove structured item; disabled prop is driven by control state"
+          },
+          {
+            "path": "apps/cms/src/components/editor/structured-control.tsx",
+            "lines": "190",
+            "use": "Object-list drag handle (conditionally present)"
+          },
+          {
+            "path": "apps/cms/src/components/editor/structured-control.tsx",
+            "lines": "196",
+            "use": "Multiple scalar-list drag handle (conditionally present)"
+          }
+        ],
+        "callerClassName": "none",
+        "callerContext": "Parent/sibling colors do not replace BareIconButton’s own foreground class.",
+        "expectedPaint": {
+          "rest": "text-cms-muted",
+          "hover": "bg-cms-raised + text-cms-text",
+          "focusVisible": "2px solid cms-accent outline with 2px offset",
+          "disabled": "50% opacity where disabled is applied"
+        },
+        "figmaMapping": "Use the bare master/default Theme muted paint for these instances. No Theme/text resting override is required; Theme/text is the source-default hover state."
+      },
+      {
+        "classId": "bare-connection-reorder",
+        "callSites": [
+          {
+            "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+            "lines": "66-69",
+            "use": "Drag handle inside connection-surface row"
+          }
+        ],
+        "callerClassName": "touch-none text-cms-connection",
+        "callerContext": "Parent row uses border-cms-connection-line and bg-cms-connection-surface at line 66. Button foreground is explicitly set on the button itself, so it requires a connection-token icon instance override.",
+        "expectedPaint": {
+          "rest": "text-cms-connection",
+          "hover": "bg-cms-raised + text-cms-text (base hover foreground remains)",
+          "disabled": "50% opacity when readOnly or fewer than two IDs"
+        },
+        "classIntent": {
+          "genuinePaintOverride": "text-cms-connection: preserve the reference-control connection context on the reorder handle at rest.",
+          "nonPaintRedundancy": "touch-none duplicates handleProps.style.touchAction=\"none\" supplied by SortableList at apps/cms/src/components/atoms/sortable-list.tsx:60-66; preserve pointer behavior, but it adds no paint."
+        },
+        "figmaMapping": "Represent only as a contextual instance of IconButton/Bare with the shared glyph instance stroke overridden to the connection color token; do not add a new tone variant or edit the shared icon master. Keep the source-default bare hover treatment."
+      },
+      {
+        "classId": "bare-danger-remove",
+        "callSites": [
+          {
+            "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+            "lines": "91-98",
+            "use": "Remove one reference item"
+          }
+        ],
+        "callerClassName": "text-cms-muted hover:text-cms-danger",
+        "callerContext": "The explicit resting muted utility duplicates BareIconButton’s existing default. The danger hover utility is a real caller paint change and wins over source-default hover:text-cms-text.",
+        "expectedPaint": {
+          "rest": "text-cms-muted",
+          "hover": "bg-cms-raised + text-cms-danger"
+        },
+        "classIntent": {
+          "redundantDefaultResidue": "text-cms-muted is identical to the base bare resting foreground, so it does not warrant a separate variable or component variant.",
+          "genuinePaintOverride": "hover:text-cms-danger communicates destructive removal on hover; preserve it."
+        },
+        "figmaMapping": "Keep the base Bare master muted. In the composed multi-reference example, override only the child icon stroke on hover to the danger token; keep default hover background from Bare."
+      }
+    ],
+    "allCallsiteStateProps": [
+      {
+        "path": "apps/cms/src/components/editor/structured-control.tsx",
+        "lines": "190,196",
+        "facts": "Spread handleProps from SortableList: aria-label, aria-description, data-sort-handle, disabled, inline touchAction:none, cursor:grab when enabled, and drag/keyboard handlers (SortableList lines 60-101). No caller className or foreground override."
+      },
+      {
+        "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+        "lines": "67-69",
+        "facts": "Also spreads SortableList handleProps, then explicitly supplies an aria-label, className and disabled; className does not replace handle style/events."
+      }
+    ],
+    "otherMatches": [
+      {
+        "path": "scripts/figma/rebuild-core-docs.js",
+        "lines": "3,14",
+        "facts": "Static Figma generator strings, not runtime JSX callers; IconButton example is a BareIconButton snippet and must not count as an IconButton use."
+      },
+      {
+        "path": "scripts/figma/recreate-core-families.js",
+        "lines": "1",
+        "facts": "Static generator source contains a documentation snippet, not a runtime component caller."
+      }
+    ],
+    "designConclusion": "Across all 11 existing BareIconButton runtime callsites, exactly one requires an explicit resting connection foreground; exactly one requires a danger hover foreground. There is no callsite with explicit resting text-cms-text. All other instances use source-default muted at rest and text at hover. Do not elevate redundant text-cms-muted to a component variant."
+  }
+}

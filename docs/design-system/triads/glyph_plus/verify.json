@@ -1,0 +1,134 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_plus",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/Plus preserves its existing component identity and linked usage. The live two-path vector matches Lucide Plus scaled from its 24-unit source viewBox to the canonical 16px master; both strokes are 1px with round caps/joins and the shared foreground variable. No extra component properties, reactions, new nodes, or mutations were found.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "module": "node_modules/lucide-react/dist/esm/icons/plus.mjs exports Plus with size 24 and two paths: M5 12h14 and M12 5v14.",
+      "defaults": "Lucide Icon source defaults to 24px, strokeWidth 2, and currentColor; Plus is a public named export in lucide-react.d.ts.",
+      "sourceColorRelationship": "React source uses currentColor, which remains caller-controlled; the Figma catalog has an explicit shared foreground binding."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "registeredScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "actualPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestry": [
+        "17:6 COMPONENT Icon/Plus",
+        "47:13 FRAME Icon/Plus",
+        "102:910 FRAME Icon row 1",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "target": {
+        "id": "17:6",
+        "name": "Icon/Plus",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16
+      },
+      "readMethod": "Two independent official Figma use_figma structural reads, each serialized under the exact registered page scope; no Figma mutations.",
+      "inspectedIds": [
+        "17:6",
+        "17:7",
+        "17:8",
+        "17:9",
+        "47:13",
+        "102:910",
+        "47:12",
+        "47:2",
+        "46:79"
+      ]
+    },
+    "geometry": {
+      "sourceViewBox": "0 0 24 24",
+      "masterBounds": "16x16",
+      "sourceToMasterScale": "16/24 = 2/3",
+      "vectors": [
+        {
+          "id": "17:8",
+          "source": "M5 12h14",
+          "livePositionAndBounds": {
+            "x": 3.333331823348999,
+            "y": 8,
+            "width": 9.333333969116211,
+            "height": 0
+          },
+          "liveLocalPath": "M 0 0 L 9.333333969116211 0",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND"
+        },
+        {
+          "id": "17:9",
+          "source": "M12 5v14",
+          "livePositionAndBounds": {
+            "x": 8,
+            "y": 3.333327054977417,
+            "width": 0,
+            "height": 9.333333969116211
+          },
+          "liveLocalPath": "M 0 0 L 0 9.333333969116211",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND"
+        }
+      ],
+      "primitiveParity": "2 source paths / 2 native vector nodes. Their translated and scaled local coordinates reproduce the source center lines within floating-point precision."
+    },
+    "tokenBinding": {
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "liveBindings": "Both vector nodes have stroke aliases and solid stroke paints bound to VariableID:6:216."
+    },
+    "componentIdentityAndReferences": {
+      "componentIdPreserved": "17:6",
+      "componentPropertyKeys": [],
+      "reactions": 0,
+      "linkedInstances": {
+        "count": 62,
+        "evidence": "ComponentNode.getInstancesAsync() on 17:6 returned 62 linked instances; sample IDs include 41:516 and 41:477."
+      }
+    },
+    "layout": {
+      "root": "The existing COMPONENT is HORIZONTAL Auto Layout with primary/counter sizing AUTO, HUG/HUG, 0px padding, itemSpacing 4px, and a single 16x16 child. Because it has one child, the gap has no effect on glyph bounds or rendering.",
+      "wrapper": "Existing child FRAME 17:7 is 16x16, layoutMode NONE, FIXED/FIXED intrinsic size, zero padding, clipping enabled, and an invisible solid fill. It contains exactly the two VECTOR nodes. This wrapper/root layout introduces no extra glyph geometry, visible fill, or active spacing.",
+      "extraApi": "No component properties, variants, or prototype reactions."
+    },
+    "render": {
+      "image": "/tmp/three-acts-figma-triads/glyph_plus/live-master.png",
+      "dimensions": "131x40",
+      "review": "The existing live catalog-cell screenshot shows the centered plus and Plus label without clipping or stray geometry. No duplicate screenshot was requested."
+    },
+    "sharedIconsContext": "The independent shared Icons verification artifact `/tmp/three-acts-figma-triads/icons/verify.json` is PASS and reports all 39 masters at 16x16 / 1px with preserved source primitive counts and the same foreground variable. This glyph also passed its own live-node read."
+  },
+  "checks": {
+    "TargetComponentIdentityAndRegisteredPageAncestry": "PASS — exact node 17:6 / Icon/Plus is a COMPONENT under PAGE 46:79, matching its registered scope.",
+    "SourceVectorGeometryViewBoxAndPrimitiveCount": "PASS — both native line paths map to the exact Lucide Plus paths under uniform 2/3 scaling from the 24-unit viewBox.",
+    "CanonicalBoundsAndOpticalStroke": "PASS — component 16x16; each vector stroke is 1px with ROUND cap and join.",
+    "SharedColorAlias": "PASS — both native strokes bind to VariableID:6:216 / color/text; the variable supports STROKE_COLOR.",
+    "ReferenceIntegrity": "PASS — preserved component identity has 62 linked instances from getInstancesAsync().",
+    "NoUnexpectedComponentApi": "PASS — no property definitions or reactions; two vector primitives only, nested in the existing 16x16 wrapper.",
+    "LayoutAndRender": "PASS — the one-child HORIZONTAL root gap is inactive; existing wrapper is 16x16 and the reviewed catalog-cell image has no clipping or extra geometry.",
+    "SourceDesignStatus": "PASS — source stays Lucide 24x24 / 2 user-unit stroke and caller currentColor; Figma 16x16 / 1px optical is correctly Design ahead.",
+    "MutationScope": "PASS — verifier performed read-only inspections only; existing IDs and references remain intact."
+  },
+  "findings": [],
+  "limitations": []
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_details",
+  "title": "AssetTile.Details",
+  "role": "verify",
+  "status": "PASS",
+  "authority": "Independent read-only review of the source contract, current native Figma nodes, shared token aliases, and a fresh official render.",
+  "artifactsReviewed": {
+    "code": "/tmp/three-acts-figma-triads/asset_tile_details/code.json",
+    "design": "/tmp/three-acts-figma-triads/asset_tile_details/design.json",
+    "source": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "callers": [
+      "apps/cms/src/components/atoms/image-card.tsx",
+      "apps/cms/src/components/atoms/asset-field.tsx",
+      "apps/cms/src/components/atoms/media-controls.tsx"
+    ]
+  },
+  "sourceContract": {
+    "result": "PASS",
+    "facts": [
+      "Details is a module-local implementation exposed only as AssetTile.Details on the named-exported AssetTile compound object; it is not a standalone module export.",
+      "Its only declared prop is required children: ReactNode. It does not forward className, style, ref, or arbitrary div props, and defines no state, interaction, role, label, typography, color, or surface.",
+      "The source div uses CSS Grid with one implicit column, min-width 0, content-start, and gap-1.5. The current Tailwind spacing value is 6px.",
+      "The live source code sample is exact, including the `grid min-w-0 content-start gap-1.5` class string.",
+      "Real callers provide title/meta first, then caller-owned optional content such as Caption or OpenLink and optional Actions. The Figma specimen uses the real image pattern: Title/Meta group, then Caption with an Alt text label and Input."
+    ],
+    "codeExampleEditable": "PASS — the CodeExample instance exposes `Code#38:5` as a TEXT property, and its value matches the source implementation."
+  },
+  "liveFigma": {
+    "result": "PASS",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "master": {
+      "id": "62:3317",
+      "actualPage": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "ancestry": [
+        "62:3317 AssetTile.Details",
+        "71:1291 AssetTile / Master",
+        "60:2 Masters"
+      ],
+      "type": "COMPONENT",
+      "description": "Public part of the AssetTile compound export. Accepts required children: ReactNode and stacks caller-supplied children vertically with a 6px gap. The wrapper is transparent and stateless; callers own child order, content, and behavior.",
+      "componentPropertyDefinitions": {
+        "Children#62:1": {
+          "type": "SLOT",
+          "preferredValues": []
+        }
+      },
+      "root": {
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "itemSpacingPx": 6,
+        "minWidth": null,
+        "fills": [],
+        "strokes": [],
+        "clipsContent": false
+      },
+      "childrenSlot": {
+        "id": "62:3318",
+        "layoutMode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "itemSpacingPx": 6,
+        "minWidth": null,
+        "fills": [],
+        "strokes": [],
+        "clipsContent": false,
+        "limitViolations": []
+      },
+      "defaultSlotContent": {
+        "id": "62:3319",
+        "type": "INSTANCE",
+        "name": "Input",
+        "minHeightPx": 28,
+        "verticalSizing": "HUG"
+      }
+    },
+    "documentation": {
+      "id": "133:4237",
+      "actualPage": {
+        "id": "6:272",
+        "name": "Components — Fields"
+      },
+      "ancestry": [
+        "133:4237 AssetTile.Details / Part documentation",
+        "62:3303 AssetTile",
+        "6:272 Components — Fields"
+      ],
+      "parentFamilyBoard": "62:3303",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG",
+      "fills": [],
+      "strokes": [],
+      "sourceCode": "function Details({ children }: { children: ReactNode }) {\n  return <div className=\"grid min-w-0 content-start gap-1.5\">{children}</div>;\n}",
+      "sourceStyle": {
+        "title": "Inter Semi Bold 20/28; bound to Theme/color/text and existing Base typography variables.",
+        "body": "Inter Regular 12/16; bound to Theme/color/muted and existing Base typography variables.",
+        "code": "JetBrains Mono Regular 11.5/18; existing Doc/Code text style with subdued theme text binding."
+      },
+      "renderedPart": {
+        "instanceId": "133:4243",
+        "mainComponentId": "62:3317",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "slotProperty": "Children#62:1",
+        "slotChildren": [
+          "Asset summary",
+          "AssetTile.Caption"
+        ],
+        "callerOwnedTitleMetaWrapper": {
+          "layoutMode": "VERTICAL",
+          "horizontalPaddingPx": 2,
+          "verticalSizing": "HUG",
+          "textValues": [
+            "cedar-house-courtyard.jpg",
+            "1600 × 1000"
+          ]
+        },
+        "captionContent": [
+          "Alt text",
+          "Input value: Morning light in the courtyard"
+        ],
+        "captionAndInputHeights": "HUG; the Input retains its source-like 28px minimum."
+      },
+      "boardSiblings": "The current AssetTile board still contains the family-level assembly and the other independently owned part sections. The rendered specimen references the existing Details, Title, Meta, Caption, and Input masters."
+    },
+    "recursiveLayoutAudit": {
+      "ownedDocumentationNodesVisited": 18,
+      "gridLayoutNodes": [],
+      "verticalFixedSizingNodes": [],
+      "verticalFixedHeightFrames": [],
+      "minimumHeightException": "The nested Input instances use a 28px minimum while remaining HUG vertically; this is source-like input behavior, not a fixed component or documentation height.",
+      "sourceGridRepresentation": "Figma uses vertical Auto Layout to represent the source's one-column CSS Grid flow, as required."
+    }
+  },
+  "tokens": {
+    "result": "PASS",
+    "checks": [
+      "Documentation title uses Theme/color/text; its Dark and Light values alias the corresponding Base neutral variables.",
+      "Documentation body and code text use Theme/color/muted; the alias resolves to the subdued Base neutral for the active Dark theme.",
+      "Code and specimen surfaces use Theme/color/surface, and the specimen/code border uses Theme/color/line; both resolve through the Theme collection to Base neutral aliases.",
+      "Existing typography bindings resolve to the Base sizes 20, 12, and 11.5; Inter and JetBrains Mono families; 28, 16, and 18 line heights; and 600/400 weights.",
+      "The component's 6px gap is an exact source-derived raw spacing value: the source uses Tailwind gap-1.5 and defines no Details-specific spacing token. The master and Children slot both use 6px itemSpacing without a misleading token binding."
+    ],
+    "noNewVariablesOrStyles": true
+  },
+  "visual": {
+    "result": "PASS",
+    "officialFreshScreenshot": "/tmp/three-acts-figma-triads/asset_tile_details/verify-live-fields-board.png",
+    "targetCrop": "/tmp/three-acts-figma-triads/asset_tile_details/verify-live-details-crop.png",
+    "dimensions": {
+      "width": 1048,
+      "height": 5992
+    },
+    "observation": "The fresh full-board render shows the Details heading, API description, exact source panel, and the title/meta plus Caption/Input specimen clearly against the dark family canvas. The accidental white fills from the initial isolated preview are absent, the section is not clipped or overlapped, and the neighboring part sections remain stacked in order.",
+    "designerScreenshotNote": "The verifier's current official render is 8px taller than the designer's recorded 5984px screenshot, and the live section begins at y=3988 instead of its recorded insertion position y=3980. The HUG section reflowed as later sibling documentation was appended; current live layout and fresh screenshot were used as verification evidence."
+  },
+  "interactionAndResizing": {
+    "result": "PASS",
+    "facts": [
+      "Details itself is stateless and has no interaction or event props; the public slot remains caller-editable through the native SLOT property.",
+      "The master, slot, and rendered instance fill their bounded width and hug height. The supplied children can grow the slot and parent vertically.",
+      "The title/meta group has the source caller's 2px horizontal padding; the separate inter-child gap is 6px."
+    ]
+  },
+  "findings": [],
+  "figmaAccess": {
+    "readOnly": true,
+    "scopes": [
+      "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+      "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+      "* (targeted shared-variable reads only)"
+    ],
+    "mutationsPerformed": false
+  },
+  "verification": "Independent source/API, live master and slot, documentation ancestry, code property, token aliases, recursive sizing, and fresh visual checks passed. No product code or tests were changed or run."
+}

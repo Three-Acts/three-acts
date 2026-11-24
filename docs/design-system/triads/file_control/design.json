@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "task": "file_control",
+  "role": "design",
+  "status": "blocked_desktop_bridge_connection",
+  "authority": "Source-grounded design plan only. The configured Figma Desktop Bridge did not return native node data. Do not treat the manifest or prior state ledger as live inspection.",
+  "codeArtifact": {
+    "path": "output/figma/.triad-runtime/file_control/code.json",
+    "revision": 3,
+    "sha256": "e61731287b479c51bab765cf22b045048d0fcd4ce1ce12437b8b1daffcc1fbca"
+  },
+  "manifestTarget": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "manifestKey": "FileCard",
+    "nodeId": "10:448",
+    "sourceExport": "FileControl",
+    "mappingNote": "FileCard is the native target label in the manifest; it is not a React export. Confirm its current native composition and PAGE ancestry before claiming source parity."
+  },
+  "ownership": {
+    "owned": [
+      "FileControl source-specific documentation/example only",
+      "The existing FileControl documentation root if verified to be the correct owned board"
+    ],
+    "reuseOnly": [
+      "FileDropZone and its existing master/section",
+      "AssetTile and all its existing child masters",
+      "Doc / Code sync utility and existing status instances",
+      "FileCard master and all source masters"
+    ],
+    "excluded": [
+      "VideoControl, which has its own triad despite sharing media-controls.tsx",
+      "Shared token/style collections and other component documentation",
+      "Product source and the global figma-state.json"
+    ]
+  },
+  "sourceGrounding": {
+    "api": {
+      "export": "Named FileControl function from apps/cms/src/components/atoms/media-controls.tsx:107-198; editor-only re-export at apps/cms/src/components/atoms/editor.ts:10.",
+      "props": {
+        "field": "FileField (required bucket, optional accept)",
+        "value": "Controlled string: serialized FileValue JSON or legacy URL",
+        "inputId": "Input and rejected-note association ID",
+        "isUploading": "Caller-owned upload state",
+        "onFile": "Accepted File callback to the parent upload flow",
+        "onClear": "Caller-owned removal callback",
+        "readOnly": "Optional; replaces empty dropzone with No file and removes populated Replace/Delete"
+      },
+      "apiShape": "Single wrapper export. No children, render prop, slot, forwarded ref, FileControl compound API, or public internal subcomponents. The separate AssetTile object is a real compound helper."
+    },
+    "realCallers": [
+      {
+        "source": "apps/cms/src/components/editor/field-control.tsx:218-255",
+        "composition": "FormField owns label, help text, required marker and external error. It wraps FileControl and passes readOnly, upload state, value, inputId, onFile and onClear."
+      },
+      {
+        "source": "apps/cms/src/components/atoms/link-control.tsx:159-172",
+        "composition": "For a file link with a bucket, LinkControl wraps FileControl in FormField and supplies a synthesized FileField plus serialized href/name/size/contentType. It omits readOnly. Without a bucket it renders a File URL destination input."
+      }
+    ],
+    "branches": [
+      "Empty/editable/idle: FileDropZone, 20px FileText, title Drag your file here, subtitle or click to browse for a file, Browse files control.",
+      "Empty/editable/uploading: FileDropZone keeps its source-backed 112px minimum, shows 20px Loader2 and Uploading…, dims to 60%, and disables upload controls.",
+      "Empty/editable/rejected: separate alert below the dropzone; exact text That file type isn’t accepted here.; id is inputId + -rejected and aria-describedby is preserved.",
+      "Populated/editable: AssetTile.Root with a 96px square dark icon well and 22px FileText, display filename, optional size/contentType, Open, Replace and Delete. A rejection note may be below the card.",
+      "Populated/uploading: card remains; Replace becomes disabled/dimmed; Delete remains enabled in source.",
+      "Empty/read-only: only No file.",
+      "Populated/read-only: filename, optional metadata and Open remain; Replace/Delete are omitted.",
+      "Drag-over: dropzone border/surface change transiently and reset on leave/drop."
+    ],
+    "filename": "A nonblank stored fileName is tested with trim() but returned verbatim. Otherwise the source derives a decoded final URL path segment after removing query/hash, with safe fallbacks.",
+    "metadata": "Optional formatted size then contentType, joined by a bullet; omitted if neither exists.",
+    "exactJsx": "The complete source JSX is in codeArtifact api.exactRenderedJsx. Use it as the editable source and source assembly; do not invent new component props or named parts."
+  },
+  "preparedDesign": {
+    "reference": {
+      "path": "docs/design-system/triads/code_sync/design.json and the Preflight nodes named in docs/design-system/rebuild-contract.md",
+      "rule": "Follow the Preflight component documentation structure: a named component section, editable manual Doc/Code status and source path, exact nested JSX, individual parts/states, and a separate actual caller composition. No Figma reference render was retrieved in this resumed task."
+    },
+    "layout": {
+      "root": "Vertical Auto Layout, HUG content height.",
+      "examples": "Nested horizontal/vertical Auto Layout only; no native GRID.",
+      "control": "Fill width within a bounded example/caller region; buttons hug content.",
+      "populatedCard": "Horizontal preview/details layout; 96px square icon well; details min-width-zero and single-line truncation. Preserve two columns at narrow widths because FileControl does not enable AssetTile.stackOnNarrow.",
+      "dropzone": "HUG content height with the 112px code-backed minimum; not fixed to 112px.",
+      "spacing": "Source: outer/detail/action gap 6px, card padding and preview/details gap 8px, dropzone padding 16px, card/dropzone radius 4px. Do not fix content-container heights."
+    },
+    "content": [
+      "Keep all FileControl JSX anatomy inside one FileControl section; label FileDropZone and AssetTile layers as internal composition, not FileControl exports.",
+      "Show editable empty and populated states, the empty and populated read-only states, and static examples/notes for uploading, rejection and drag-over behavior.",
+      "Show a separate real FormField → FileControl caller composition, with caller-owned label/help/required/error visibly outside the FileControl wrapper.",
+      "Use the existing manual Doc/Code sync utility and editable source metadata only after confirming the current board; do not imply automatic Git/Figma sync or native Code Connect.",
+      "Bind only existing verified semantic CMS color/spacing/text tokens. CMS code defines a dark palette; a light appearance is a design proposal."
+    ],
+    "sourceVisualValues": {
+      "cms-bg": "#1A1A19",
+      "cms-surface": "#232323",
+      "cms-raised": "#2E2E2D",
+      "cms-track": "#525252",
+      "cms-text": "#EFEFEE",
+      "cms-muted": "#A8A8A7",
+      "cms-subtle": "#9A9A98",
+      "cms-accent": "#2064EC",
+      "cms-danger": "#e4715c",
+      "typography": "UI 11.5px / 16px; title/body/code follow the shared library documentation styles."
+    },
+    "syncStatus": "Not set or changed. Source/design parity cannot be established without live inspection and a fresh render."
+  },
+  "nativeInspection": {
+    "tool": "mcp__figma_console__figma_execute",
+    "request": "Read FileCard 10:448, actual ancestry, current FileControl docs 67:1091, mapped FileControl master 67:1101, slots/component properties, recursive sizing/grid and current exports.",
+    "result": "No native result; Figma plugin execution failed before the script ran.",
+    "exactError": "Cannot connect to Figma Desktop. Open the Desktop Bridge plugin in Figma (Plugins → Development → Figma Desktop Bridge). The plugin will connect automatically to ws://localhost:9223. No special launch flags needed. Failed to execute code in Figma plugin context.",
+    "lock": {
+      "scope": "*",
+      "acquired": true,
+      "released": true
+    },
+    "persistentEvidence": {
+      "script": "output/figma/.triad-runtime/file_control/scripts/inspect-current.js",
+      "response": "output/figma/.triad-runtime/file_control/evidence/inspect-current.json",
+      "responseSha256": "4be5ad9f535a03e88a829b592f0915e3cf252b29de8d8b4c7665e9bd29011cde"
+    }
+  },
+  "nativeChanges": {
+    "createdNodeIds": [],
+    "mutatedNodeIds": [],
+    "removedNodeIds": [],
+    "statePatches": [],
+    "screenshots": [],
+    "recursiveHugAudit": "NOT RUN: native data was not returned.",
+    "recursiveNoGridAudit": "NOT RUN: native data was not returned.",
+    "productSourceChanged": false,
+    "globalLedgerChanged": false
+  },
+  "checks": {
+    "codeContractRevision3ReadAndHash": "PASS",
+    "sourceExportAndCallers": "PASS from the durable source artifact.",
+    "sourceStatesAndGeometry": "PASS as design requirements only.",
+    "actualFileCardPageAncestry": "INCONCLUSIVE: bridge call failed before reading nodes.",
+    "existingFileControlSlotsAndProperties": "INCONCLUSIVE: bridge call failed before reading nodes.",
+    "currentDocumentationAndNativeBindings": "INCONCLUSIVE: bridge call failed before reading nodes.",
+    "nativeHugNoGridAndFixedHeightAudit": "INCONCLUSIVE: no native tree returned.",
+    "freshRender": "INCONCLUSIVE: no native render returned.",
+    "editabilityAndSyncMetadata": "INCONCLUSIVE: no native documentation node returned.",
+    "testsRun": false
+  },
+  "blockingDependency": {
+    "type": "figma_desktop_bridge_unavailable_to_mcp",
+    "tool": "mcp__figma_console__figma_execute",
+    "observedAt": "2026-11-08",
+    "recoveryMessage": "Do not retry until the orchestrator confirms Desktop Bridge transport/broker health."
+  },
+  "handoff": {
+    "verifier": "/root/component_triads/file_control_verify",
+    "request": "Review the source-grounded plan and failed native-read evidence only. Mark native structure, ancestry, slot, sizing, render and visual checks INCONCLUSIVE; do not attempt Figma reads until the orchestrator confirms transport is restored.",
+    "orchestrator": "/root/component_triads",
+    "readyForIndependentSourceReview": true,
+    "readyForNativeDesignAcceptance": false
+  }
+}

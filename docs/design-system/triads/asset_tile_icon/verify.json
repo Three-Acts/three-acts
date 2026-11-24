@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_icon",
+  "role": "verify",
+  "status": "PASS",
+  "summary": "Independent source and live Figma review passed for the source-backed AssetTile.Icon documentation subtree. The wrapper is represented only inside a real AssetTile.Preview composition; no independent Icon master or glyph was invented.",
+  "inputs": {
+    "codeArtifact": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_icon/code.json",
+      "sha256": "7eb4d5ac6e18d2e10859600bfe192095c31dc5810c88f15ca96d681a9776d2d9"
+    },
+    "designArtifact": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_icon/design.json",
+      "sha256": "53f8307389ea5d7d24e7ed4dff9ed15fa4693b5bf3d86aaff1e0310978b6f966"
+    },
+    "manifest": {
+      "figmaNodes": {},
+      "figmaKeys": [],
+      "assessment": "No standalone Figma master is expected for this compound member."
+    }
+  },
+  "sourceContract": {
+    "status": "PASS",
+    "findings": [
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "lines": "72-74",
+        "finding": "Icon is a module-private implementation that takes required ReactNode children and returns a div with grid h-full w-full place-items-center."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "lines": "188-201",
+        "finding": "Icon is exposed as AssetTile.Icon on the exported compound object; there is no separate named export, glyph, or size/color/className prop."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/media-controls.tsx",
+        "lines": "66-72,159-165",
+        "finding": "Video and file previews supply caller-owned 22px Film and FileText children with aria-hidden and text-cms-muted."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/image-card.tsx",
+        "lines": "97-115",
+        "finding": "ImageCard supplies a caller-owned 22px ImageIcon only for the image-load failure fallback; successful images bypass Icon."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "46-56,144-170",
+        "finding": "The fallback helper selects ImageIcon, Film, or FileText; AssetTile.Icon itself does not select or style the glyph."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "24",
+        "finding": "The observed caller token text-cms-muted resolves to #A8A8A7; it belongs to the SVG child, not the wrapper."
+      }
+    ]
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "verifiedScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+    "ownedRoot": {
+      "id": "133:4266",
+      "name": "AssetTile.Icon part documentation",
+      "type": "FRAME",
+      "parentId": "62:3303",
+      "width": 984,
+      "height": 196,
+      "descendantCount": 14
+    },
+    "actualAncestry": [
+      {
+        "id": "133:4266",
+        "name": "AssetTile.Icon part documentation",
+        "type": "FRAME"
+      },
+      {
+        "id": "62:3303",
+        "name": "AssetTile",
+        "type": "FRAME"
+      },
+      {
+        "id": "6:272",
+        "name": "Components — Fields",
+        "type": "PAGE"
+      }
+    ],
+    "previewInstance": {
+      "id": "133:4274",
+      "type": "INSTANCE",
+      "mainComponent": {
+        "id": "62:3340",
+        "name": "AssetTile.Preview",
+        "type": "COMPONENT"
+      },
+      "nativeSlot": {
+        "id": "I133:4274;62:3341",
+        "name": "Children",
+        "type": "SLOT",
+        "parentId": "133:4274"
+      }
+    },
+    "wrapper": {
+      "id": "I133:4274;62:3341;133:4278",
+      "type": "FRAME",
+      "size": "96x96",
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "FILL",
+      "primaryAxisAlignItems": "CENTER",
+      "counterAxisAlignItems": "CENTER",
+      "matchesSlotSize": true
+    },
+    "callerSvg": {
+      "id": "I133:4274;62:3341;133:4283",
+      "size": "22x22",
+      "relativePositionInWrapper": {
+        "x": 37,
+        "y": 37
+      },
+      "visible": true,
+      "opacity": 1,
+      "vectorPaths": [
+        {
+          "id": "I133:4274;62:3341;133:4284",
+          "size": "16.5x16.5",
+          "visible": true
+        },
+        {
+          "id": "I133:4274;62:3341;133:4285",
+          "size": "3.67x3.67",
+          "visible": true
+        },
+        {
+          "id": "I133:4274;62:3341;133:4286",
+          "size": "13.75x8.87",
+          "visible": true
+        }
+      ],
+      "stroke": "#A8A8A7, solid, opacity 1; no fill",
+      "assessment": "The 22px SVG is caller-owned, visible and centered in the source-matched wrapper."
+    },
+    "codeSample": {
+      "textNodeId": "I133:4270;38:57",
+      "characters": "<AssetTile.Preview>\n  <AssetTile.Icon>\n    <ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n  </AssetTile.Icon>\n</AssetTile.Preview>",
+      "assessment": "Matches the real ImageCard failure-fallback usage and does not invent an Icon prop or independent component."
+    }
+  },
+  "sizingAudit": {
+    "gridNodes": [],
+    "contentAndDocumentationSizing": "The root and documentation/content frames use HUG/FILL sizing with VERTICAL or HORIZONTAL Auto Layout. The wrapper fills the native slot and centers its child on both axes.",
+    "fixedVerticalGeometry": [
+      {
+        "id": "133:4274",
+        "size": "96x96",
+        "reason": "Source AssetTile.Preview square h-24 viewport."
+      },
+      {
+        "id": "I133:4274;62:3341;133:4283",
+        "size": "22x22",
+        "reason": "Intrinsic caller SVG size from the real size={22} callsite."
+      },
+      {
+        "ids": [
+          "I133:4274;62:3341;133:4284",
+          "I133:4274;62:3341;133:4285",
+          "I133:4274;62:3341;133:4286"
+        ],
+        "reason": "Intrinsic SVG vector-path bounds, not fixed-height layout/content containers."
+      }
+    ],
+    "unapprovedFixedHeightContainers": [],
+    "assessment": "No actual GRID layout and no fixed-height documentation or layout container. Preview viewport and SVG/path geometry are source-backed intrinsic exceptions."
+  },
+  "tokensAndStyles": {
+    "status": "PASS",
+    "evidence": "Live tree retains bound variables on the cloned title/explanation, Doc/Code example instance and Preview instance. Preview instance is linked to the existing AssetTile.Preview master 62:3340. Caller-owned vector strokes resolve to the exact #A8A8A7 source color; no shared token or master was created or changed."
+  },
+  "visualReview": {
+    "liveScreenshot": {
+      "tool": "mcp__codex_apps__figma_get_screenshot",
+      "nodeId": "133:4266",
+      "contentsOnly": true,
+      "renderedPixels": "984x196",
+      "path": "/tmp/three-acts-figma-triads/asset_tile_icon/verify-live.png",
+      "sha256": "7f314c956959faa66282b9b71d0121b916ca74cf6915299941db4a681762a385"
+    },
+    "designScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_icon/after.png",
+      "sha256": "722cb1602b99410af51ceff8d01fc9196946f544ad9dd136c90b3011670d5887"
+    },
+    "zoomedGlyphReview": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_icon/crop-zoom.png",
+      "sha256": "8eeff009bdc9a5a48dcca80a3a4f9a43bdd15494b0b7b1e5ac57a46715a969e7"
+    },
+    "assessment": "Fresh live render matches the design screenshot. The title and source explanation are clear, the editable code sample is legible and unclipped, and the 22px Image glyph is centered in the 96px Preview; the zoomed crop confirms the glyph paths render visibly. Reviewed against the supplied Preflight property-list reference."
+  },
+  "syncStatus": {
+    "partLevel": "No standalone Doc/Code status was added, consistent with the absence of an independent Icon master.",
+    "familyLevel": "The pre-existing family-level Synced badge is outside this owned subtree and was left untouched; this part verification does not re-certify that shared badge."
+  },
+  "issues": [],
+  "verification": "Read-only source and live Figma verification. No Figma mutations, product code changes, tests, or builds were performed."
+}

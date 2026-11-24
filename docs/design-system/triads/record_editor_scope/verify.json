@@ -1,0 +1,57 @@
+{
+  "task": "record_editor_scope",
+  "role": "independent-verification",
+  "status": "PASS",
+  "codeRevision": 1,
+  "source": {
+    "path": "apps/cms/src/components/editor/record-editor.tsx",
+    "reviewed": true,
+    "evidence": [
+      "Scope is a headless public part: required children plus optional compact=false and saveShortcut=false; it accepts no className, DOM props, or ref.",
+      "Scope obtains EditorSource from RecordEditor.Provider or the WorkspaceProvider fallback, then supplies the distinct EditorUiContext. It wraps children in span.contents and renders a shared ConfirmDialog sibling.",
+      "compact is passed explicitly into the shared UI context; Scope has no breakpoint listener. settings-actions obtains compact from useCompactEditor(), whose query is max-width:1023px or max-height:699px.",
+      "With saveShortcut=true, a window keydown listener matches Meta/Ctrl+S, skips an already defaultPrevented event, prevents the browser shortcut otherwise, saves only when dirty and conflict-free, and is removed on effect cleanup.",
+      "The direct Scope caller is components/editor/settings-actions.tsx, composing Provider + Scope around a title/status/actions header. The main editor and redirect settings use Root instead.",
+      "Scope does not render Root's record frame, initial focus-intent effect, blur flush, or Root's distinct keyboard contract. Scope owns no standalone visual tokens, dimensions, or visual states."
+    ],
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor.tsx:94-99,146-152,169-177,448-482",
+      "apps/cms/src/components/editor/settings-actions.tsx:77-145",
+      "apps/cms/src/components/editor/index.ts:1"
+    ]
+  },
+  "figma": {
+    "status": "PASS",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": "Components — Core",
+    "pageId": "6:271",
+    "familyBoardId": "69:404",
+    "inspectedNodes": [
+      "69:411",
+      "102:903",
+      "105:1567",
+      "102:904",
+      "I102:904;38:57",
+      "38:56"
+    ],
+    "evidence": [
+      "Re-read the final native Provider/family description (69:411), Scope label (102:903), and Scope API paragraph (105:1567). The summary states the exact children/boolean defaults, lack of DOM props/ref, Provider-or-workspace source, distinct UI context, display:contents wrapper, shared dialog, and absence of the Root frame.",
+      "The corrected API paragraph explicitly states that saveShortcut installs a window Meta/Ctrl+S listener, skips event.defaultPrevented, prevents default otherwise, saves only when dirty and conflict-free, and removes the listener during effect cleanup.",
+      "The example (102:904) is an editable INSTANCE linked to the existing Doc / Code example component 38:56. Its text child is the actual settings-actions title-branch composition with useCompactEditor(), Provider, Scope(compact, saveShortcut), StatusLine, Status, PublishActions, and SaveButton.",
+      "The final official Figma screenshot shows the Provider description preserved, then the Scope API label, paragraph, and code sample after ItemDetails. Text is visible without overlap or clipping; existing Root/Header/Footer/Details examples remain in place.",
+      "The page scan found no Scope-named COMPONENT or COMPONENT_SET; the task has no mapped Figma keys. No fake Scope specimen/master or false Synced status was introduced; the family board remains Design ahead."
+    ],
+    "visualReview": {
+      "screenshot": "Final inline screenshot from the official Figma read at scale 0.65.",
+      "result": "Scope docs are stacked below ItemDetails; no overlap or clipped text. The existing Root and part specimens remain visible above them.",
+      "layout": "Family board 69:404 remains VERTICAL Auto Layout with AUTO primary-axis sizing and grows to 1048×1914 to fit the documentation."
+    }
+  },
+  "defects": [],
+  "limitations": [
+    "The example shows the real settings-actions title branch; the caller also has a no-title branch.",
+    "Scope is headless, so its public contract is documented as text and a code composition rather than a standalone component specimen."
+  ],
+  "overall": "PASS",
+  "nextAction": "Independent verification complete."
+}

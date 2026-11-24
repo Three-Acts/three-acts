@@ -1,0 +1,133 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_search",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "The live Icon/Search master matches the Lucide source vector, preserves the 16px/1px catalog treatment and shared foreground binding, and renders clearly in the existing Icons catalog. Family documentation remains editable and truthfully marked Design ahead.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "implementation": "node_modules/lucide-react/dist/esm/icons/search.mjs exports named Search as a React forwardRef SVG component with size 24 and exactly two primitives: path m21 21-4.34-4.34 and circle cx=11, cy=11, r=8 in a 24×24 viewBox.",
+      "runtimeDefaults": "node_modules/lucide-react/dist/esm/Icon.mjs and shared defaults confirm fill=none, stroke=currentColor, strokeWidth=2, round caps/joins, and SVG props/ref forwarding.",
+      "productCallsite": "apps/cms/src/components/atoms/search-input.tsx:29 renders <Search size={14} aria-hidden=\"true\"/>. The glyph has no action, accessible name, state, or independent caller color; these concerns belong to SearchInput and its labeled input.",
+      "donor": "scripts/figma/icons.json Search donor matches the 24×24 geometry and 2-unit rounded stroke. Its #000000 paint is a static vector-export placeholder, not React currentColor behavior."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "liveReads": [
+        {
+          "scope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+          "purpose": "Official use_figma structural read under the page lock; asserted actual ancestor PAGE and inspected Icon/Search, vectors, catalog cell, and documentation text."
+        },
+        {
+          "scope": "*",
+          "purpose": "Official use_figma token read under the global lock; resolved the shared stroke variable and its collection, modes, and scopes."
+        }
+      ],
+      "actualAncestorPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestorChain": [
+        "17:45 COMPONENT Icon/Search",
+        "47:25 FRAME Icon/Search",
+        "102:910 FRAME Icon row 1",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "target": {
+        "id": "17:45",
+        "name": "Icon/Search",
+        "type": "COMPONENT",
+        "bounds": "16×16",
+        "layout": "HORIZONTAL, HUG/HUG",
+        "directChild": "17:46 FRAME Icon/Search, 16×16; the fixed/NONE frame is the intrinsic vector viewport.",
+        "componentPropertyDefinitions": [],
+        "identity": "Existing component ID and catalog cell preserved; no mutation or replacement observed."
+      },
+      "liveVectors": [
+        {
+          "id": "17:47",
+          "bounds": "x=11.10667, y=11.10667, width=2.89333, height=2.89333",
+          "path": "M 2.8933334350585938 2.8933334350585938 L 0 0",
+          "sourceMatch": "The source handle segment scaled by 16/24, with global endpoints (14,14) and (11.10667,11.10667).",
+          "stroke": "1px, ROUND cap, ROUND join, CENTER alignment",
+          "strokeVariableAlias": "VariableID:6:216"
+        },
+        {
+          "id": "17:48",
+          "bounds": "x=2, y=2, width=10.66667, height=10.66667",
+          "path": "A single cubic-contour vector matching source circle cx=11, cy=11, r=8 after the 16/24 scale.",
+          "stroke": "1px, ROUND cap, ROUND join, CENTER alignment",
+          "strokeVariableAlias": "VariableID:6:216"
+        }
+      ],
+      "sharedForegroundToken": {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "resolvedType": "COLOR",
+        "collection": "Theme (VariableCollectionId:6:97)",
+        "modes": [
+          "Dark (6:6)",
+          "Light (6:7)"
+        ],
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ],
+        "binding": "Both live vector stroke paints and each vector node bind stroke color to this variable."
+      }
+    },
+    "documentation": {
+      "surface": "47:2 FRAME Icons on page 46:79; the existing family-level catalog documentation is reused rather than duplicated.",
+      "editableSourceText": {
+        "id": "I47:5;56:16",
+        "layerName": "Source paths",
+        "characters": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx",
+        "type": "TEXT"
+      },
+      "status": {
+        "id": "I47:5;56:15",
+        "characters": "Design ahead",
+        "result": "Truthful: the 16×16 / 1px catalog design differs from Lucide 24×24 / strokeWidth 2 defaults and SearchInput explicit size=14 (nominal 1.17px stroke)."
+      },
+      "sizingText": "Live editable text states the 16px master / 1px optical stroke, 24×24 / strokeWidth 2 source, common size 13 (~1.08px), and explicit use range 11–22px, which includes SearchInput's 14px callsite.",
+      "codeText": {
+        "id": "I47:10;38:57",
+        "layerName": "Code example",
+        "result": "Native editable code text demonstrates real Lucide named imports, icon mapping, and JSX composition. It is the shared WorkspaceTabs family example, not a SearchInput-specific snippet; the exact SearchInput source composition is independently present in code.json and source."
+      },
+      "priorFamilyLayoutProof": "The separately completed Icons family verification PASS records the page's VERTICAL/HUG catalog, five HORIZONTAL rows, zero actual GRID frames, 39/39 source primitive-count parity, and editable shared documentation. No page layout changed for this glyph task."
+    },
+    "render": {
+      "inspection": "Reviewed an official Figma screenshot retrieved after the design handoff under the Icons page lock, then downloaded and inspected outside the lock.",
+      "nodeId": "47:25",
+      "size": "131×40",
+      "image": "/tmp/three-acts-figma-triads/glyph_search/verify-live.png",
+      "observations": [
+        "The Search lens and diagonal handle are visible at catalog master size next to the Search label.",
+        "The glyph and label are not clipped, obscured, or overlapping.",
+        "Reviewed /tmp/three-acts-figma-triads/icons/after-review.png; Design ahead status, source reconciliation, icon rows, and composed example remain visible in context."
+      ]
+    }
+  },
+  "checks": {
+    "SourceApiAndIdentity": "PASS — public Search SVG API is not invented; live master 17:45 is static with no component properties or interaction contract.",
+    "SourceGeometry": "PASS — live stem and circular lens match both source primitives after the 16/24 catalog scale; no added or missing internal parts.",
+    "CanonicalSizeAndStroke": "PASS — master is 16×16 and both vectors use a 1px round stroke. The 14px product callsite is documented as a source/design difference, not parity.",
+    "TokenBinding": "PASS — both vectors bind to the shared Theme/color/text variable; its actual scope and Dark/Light collection modes were independently resolved.",
+    "Constraints": "PASS — master is HUG/HUG; fixed dimensions are limited to intrinsic icon/vector viewport geometry. Family-level H/V Auto Layout and zero-GRID evidence is current from the Icons family verification.",
+    "DocumentationStatusAndEditability": "PASS — shared family source/status/code are live editable TEXT nodes, and Design ahead accurately describes the current mismatch.",
+    "RenderedProof": "PASS — fresh live catalog-cell screenshot and full family render show the glyph and catalog context without clipping or overlap.",
+    "ProductCodeChanged": false,
+    "FigmaNodesChangedByVerifier": false
+  },
+  "findings": [],
+  "limitations": []
+}

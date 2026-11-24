@@ -1,0 +1,2102 @@
+{
+  "task": "sortable_list",
+  "role": "design",
+  "revision": 2,
+  "codeArtifact": "/tmp/three-acts-figma-triads/sortable_list/code.json",
+  "component": "SortableList<T>",
+  "source": "apps/cms/src/components/atoms/sortable-list.tsx",
+  "status": "complete",
+  "nativeDesign": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageId": "6:271",
+    "pageName": "Components — Core",
+    "sectionId": "132:3684",
+    "sectionName": "SortableList",
+    "position": [
+      0,
+      6490
+    ],
+    "bounds": [
+      1048,
+      2192
+    ],
+    "layout": "Vertical Auto Layout; primary axis AUTO/HUG; no actual GRID.",
+    "createdNodeIds": [
+      "132:3684",
+      "132:3685",
+      "132:3686",
+      "132:3687",
+      "132:3691",
+      "132:3692",
+      "132:3693",
+      "132:3694",
+      "132:3695",
+      "132:3697",
+      "132:3698",
+      "132:3699",
+      "132:3700",
+      "132:3701",
+      "132:3702",
+      "132:3703",
+      "132:3704",
+      "132:3705",
+      "132:3706",
+      "132:3707",
+      "132:3708",
+      "132:3709",
+      "132:3710",
+      "132:3711",
+      "132:3712",
+      "132:3713",
+      "132:3714",
+      "132:3715",
+      "132:3716",
+      "132:3717",
+      "132:3718",
+      "132:3719",
+      "132:3720",
+      "132:3721",
+      "132:3722",
+      "132:3723",
+      "132:3724",
+      "132:3725",
+      "132:3726",
+      "132:3727",
+      "132:3728",
+      "132:3729",
+      "132:3730",
+      "132:3731",
+      "132:3733",
+      "132:3816",
+      "132:3912",
+      "132:3913",
+      "132:3914",
+      "132:3915"
+    ],
+    "mutatedNodeIds": [
+      "132:3684",
+      "132:3915",
+      "132:3914",
+      "132:3725"
+    ],
+    "codeSync": {
+      "instanceId": "132:3687",
+      "source": "apps/cms/src/components/atoms/sortable-list.tsx",
+      "status": "Design ahead"
+    },
+    "sourceExamples": {
+      "apiPropsInstanceId": "132:3695",
+      "exactSourceJSXInstanceId": "132:3915",
+      "exactSourceJSXLines": "55-105",
+      "callerCodeInstanceId": "132:3731",
+      "callerCompositionMasterId": "10:314",
+      "callerCompositionInstanceId": "132:3733",
+      "callerSource": "apps/cms/src/components/editor/multi-reference-control.tsx"
+    },
+    "noSortableListMasterCreated": true,
+    "reasonNoMaster": "SortableList<T> is a generic render-prop helper with no built-in visible row, handle, empty state, or Add control. A visual master would invent row UI or a public handle/row API; the documentation shows internal anatomy and a real caller instead."
+  },
+  "designContract": {
+    "publicApi": "Named export SortableList<T>; file-private Props<T>; controlled readonly items; getKey(item,index); onMove(from,to); optional disabled=false; renderItem(item,index,handleProps: ButtonHTMLAttributes<HTMLButtonElement>).",
+    "controlledOrder": "Temporary drag preview is internal; onMove reports indexes and caller commits the new items.",
+    "visibleParts": "One min-w-0 rounded-cms wrapper per key and an sr-only polite status. Caller owns visible row content and reorder button.",
+    "noBuiltInParts": [
+      "SortableRow",
+      "SortableHandle",
+      "empty state",
+      "Add control",
+      "placeholder row",
+      "ghost/overlay"
+    ],
+    "pointer": "Mouse, pen, touch; primary-button pointer capture; 4px vertical threshold; nearest row-center target; PointerCancel clears preview without moving.",
+    "keyboard": "ArrowUp/ArrowDown, Home/End on supplied handle; destinations clamp; boundary same-index actions are no-ops.",
+    "disabled": "Guards pointer and keyboard commits and is forwarded to handleProps; caller may additionally disable in read-only or one-item states.",
+    "transientPreview": "Source wrapper opacity 50%; a different target wrapper gets a 1px accent ring.",
+    "announcement": "Hidden role=status aria-live=polite announces only after a committed move, e.g. Moved item 2 to position 3 of 3. No announcement on no-op or cancellation.",
+    "focus": "PointerDown focuses the handle; after caller updates items, focus returns to the destination row's data-sort-handle button. Restore requires a caller-rendered handle and an items update.",
+    "autoScroll": "Requires closest ancestor data-scroll-viewport. Within 32px of an edge, when the pointer moves beyond the gesture start in that direction, scrolls 10px per animation frame."
+  },
+  "sourceParity": {
+    "status": "Design ahead",
+    "differences": [
+      "Shared MultiReferenceControl design sample uses 16px GripVertical/X masters and a 12px ChevronsUpDown master; caller source uses Lucide size=13 for all three. This visual mismatch is stated beside the sample.",
+      "The caller source's BareIconButton targets are 24px for fine pointers and 40px for coarse pointers; the design specimen shows the fine-pointer size.",
+      "Source uses CSS grid for one implicit column and gap-1; Figma uses vertical Auto Layout with the same single-column 4px gap per canvas constraints."
+    ]
+  },
+  "tokenUsage": {
+    "explicit": [
+      {
+        "name": "Base/number/32",
+        "id": "VariableID:6:163",
+        "use": "section padding"
+      },
+      {
+        "name": "Base/number/16",
+        "id": "VariableID:6:159",
+        "use": "section gap"
+      },
+      {
+        "name": "Base/number/12",
+        "id": "VariableID:6:158",
+        "use": "heading/composition gap"
+      },
+      {
+        "name": "Base/number/8",
+        "id": "VariableID:6:157",
+        "use": "content gaps"
+      },
+      {
+        "name": "Theme/color/surface",
+        "id": "VariableID:6:208",
+        "use": "status callout fill"
+      },
+      {
+        "name": "Theme/color/line",
+        "id": "VariableID:6:210",
+        "use": "status callout stroke"
+      },
+      {
+        "name": "Layout/radius/default",
+        "id": "VariableID:6:253",
+        "use": "status callout radius"
+      },
+      {
+        "name": "Theme/color/doc-design-ahead-surface",
+        "id": "VariableID:43:57",
+        "use": "Doc / Code sync status"
+      },
+      {
+        "name": "Theme/color/connection",
+        "id": "VariableID:6:235",
+        "use": "actual caller master"
+      },
+      {
+        "name": "Theme/color/connection-surface",
+        "id": "VariableID:6:236",
+        "use": "actual caller master"
+      },
+      {
+        "name": "Theme/color/connection-line",
+        "id": "VariableID:6:237",
+        "use": "actual caller master"
+      },
+      {
+        "name": "Theme/color/success",
+        "id": "VariableID:6:224",
+        "use": "actual caller live-snapshot dot"
+      }
+    ],
+    "allBoundVariableIds": [
+      "VariableID:6:159",
+      "VariableID:6:163",
+      "VariableID:6:158",
+      "VariableID:6:216",
+      "VariableID:38:32",
+      "VariableID:6:186",
+      "VariableID:18:24",
+      "VariableID:6:205",
+      "VariableID:6:261",
+      "VariableID:43:57",
+      "VariableID:6:225",
+      "VariableID:6:190",
+      "VariableID:6:197",
+      "VariableID:6:203",
+      "VariableID:6:217",
+      "VariableID:38:31",
+      "VariableID:6:157",
+      "VariableID:6:191",
+      "VariableID:6:199",
+      "VariableID:6:260",
+      "VariableID:6:262",
+      "VariableID:6:253",
+      "VariableID:6:255",
+      "VariableID:6:208",
+      "VariableID:6:210",
+      "VariableID:6:187",
+      "VariableID:6:198",
+      "VariableID:6:161",
+      "VariableID:6:204",
+      "VariableID:6:236",
+      "VariableID:6:237",
+      "VariableID:8:4",
+      "VariableID:8:5",
+      "VariableID:6:239",
+      "VariableID:104:2064",
+      "VariableID:6:224",
+      "VariableID:6:235"
+    ],
+    "allBoundVariableNames": [
+      {
+        "id": "VariableID:6:159",
+        "name": "Base/number/16"
+      },
+      {
+        "id": "VariableID:6:163",
+        "name": "Base/number/32"
+      },
+      {
+        "id": "VariableID:6:158",
+        "name": "Base/number/12"
+      },
+      {
+        "id": "VariableID:6:216",
+        "name": "Theme/color/text"
+      },
+      {
+        "id": "VariableID:38:32",
+        "name": "Base/typography/size/20"
+      },
+      {
+        "id": "VariableID:6:186",
+        "name": "Base/typography/family/sans"
+      },
+      {
+        "id": "VariableID:18:24",
+        "name": "Base/typography/line-height/28"
+      },
+      {
+        "id": "VariableID:6:205",
+        "name": "Base/typography/weight/600"
+      },
+      {
+        "id": "VariableID:6:261",
+        "name": "Spacing/sm"
+      },
+      {
+        "id": "VariableID:43:57",
+        "name": "Theme/color/doc-design-ahead-surface"
+      },
+      {
+        "id": "VariableID:6:225",
+        "name": "Theme/color/draft"
+      },
+      {
+        "id": "VariableID:6:190",
+        "name": "Base/typography/size/11_5"
+      },
+      {
+        "id": "VariableID:6:197",
+        "name": "Base/typography/line-height/16"
+      },
+      {
+        "id": "VariableID:6:203",
+        "name": "Base/typography/weight/400"
+      },
+      {
+        "id": "VariableID:6:217",
+        "name": "Theme/color/muted"
+      },
+      {
+        "id": "VariableID:38:31",
+        "name": "Base/typography/size/12"
+      },
+      {
+        "id": "VariableID:6:157",
+        "name": "Base/number/8"
+      },
+      {
+        "id": "VariableID:6:191",
+        "name": "Base/typography/size/13"
+      },
+      {
+        "id": "VariableID:6:199",
+        "name": "Base/typography/line-height/20"
+      },
+      {
+        "id": "VariableID:6:260",
+        "name": "Spacing/xs"
+      },
+      {
+        "id": "VariableID:6:262",
+        "name": "Spacing/md"
+      },
+      {
+        "id": "VariableID:6:253",
+        "name": "Layout/radius/default"
+      },
+      {
+        "id": "VariableID:6:255",
+        "name": "Layout/border/default"
+      },
+      {
+        "id": "VariableID:6:208",
+        "name": "Theme/color/surface"
+      },
+      {
+        "id": "VariableID:6:210",
+        "name": "Theme/color/line"
+      },
+      {
+        "id": "VariableID:6:187",
+        "name": "Base/typography/family/mono"
+      },
+      {
+        "id": "VariableID:6:198",
+        "name": "Base/typography/line-height/18"
+      },
+      {
+        "id": "VariableID:6:161",
+        "name": "Base/number/24"
+      },
+      {
+        "id": "VariableID:6:204",
+        "name": "Base/typography/weight/500"
+      },
+      {
+        "id": "VariableID:6:236",
+        "name": "Theme/color/connection-surface"
+      },
+      {
+        "id": "VariableID:6:237",
+        "name": "Theme/color/connection-line"
+      },
+      {
+        "id": "VariableID:8:4",
+        "name": "Layout/button/gap"
+      },
+      {
+        "id": "VariableID:8:5",
+        "name": "Layout/button/small/padding-x"
+      },
+      {
+        "id": "VariableID:6:239",
+        "name": "Layout/button/small/height"
+      },
+      {
+        "id": "VariableID:104:2064",
+        "name": "Base/typography/line-height/11_5"
+      },
+      {
+        "id": "VariableID:6:224",
+        "name": "Theme/color/success"
+      },
+      {
+        "id": "VariableID:6:235",
+        "name": "Theme/color/connection"
+      }
+    ]
+  },
+  "layoutAudit": {
+    "nodeCount": 135,
+    "noActualGrid": true,
+    "gridNodeIds": [],
+    "fixedVerticalNodes": [
+      {
+        "id": "I132:3733;10:316;62:582",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "exception": "Source-backed 24px fine-pointer action target; source style switches it to 40px on coarse pointers."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:36",
+        "name": "Icon/GripVertical",
+        "type": "FRAME",
+        "height": 16,
+        "exception": "Intrinsic shared 16px icon master; source MultiReferenceControl uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:284",
+        "name": "Icon/Link2",
+        "type": "FRAME",
+        "height": 13,
+        "exception": "Intrinsic 13px SVG; matches ReferenceControl source size=13."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:290",
+        "name": "Icon/ChevronsUpDown",
+        "type": "FRAME",
+        "height": 12,
+        "exception": "Intrinsic shared 12px icon; Select source uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:316;62:594",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "exception": "Source-backed 24px fine-pointer action target; source style switches it to 40px on coarse pointers."
+      },
+      {
+        "id": "I132:3733;10:316;62:594;99:1545;17:13",
+        "name": "Icon/X",
+        "type": "FRAME",
+        "height": 16,
+        "exception": "Intrinsic shared 16px icon master; source MultiReferenceControl uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:337;62:582",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "exception": "Source-backed 24px fine-pointer action target; source style switches it to 40px on coarse pointers."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:36",
+        "name": "Icon/GripVertical",
+        "type": "FRAME",
+        "height": 16,
+        "exception": "Intrinsic shared 16px icon master; source MultiReferenceControl uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:284",
+        "name": "Icon/Link2",
+        "type": "FRAME",
+        "height": 13,
+        "exception": "Intrinsic 13px SVG; matches ReferenceControl source size=13."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:290",
+        "name": "Icon/ChevronsUpDown",
+        "type": "FRAME",
+        "height": 12,
+        "exception": "Intrinsic shared 12px icon; Select source uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:337;62:594",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "exception": "Source-backed 24px fine-pointer action target; source style switches it to 40px on coarse pointers."
+      },
+      {
+        "id": "I132:3733;10:337;62:594;99:1545;17:13",
+        "name": "Icon/X",
+        "type": "FRAME",
+        "height": 16,
+        "exception": "Intrinsic shared 16px icon master; source MultiReferenceControl uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:358;62:582",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "exception": "Source-backed 24px fine-pointer action target; source style switches it to 40px on coarse pointers."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:36",
+        "name": "Icon/GripVertical",
+        "type": "FRAME",
+        "height": 16,
+        "exception": "Intrinsic shared 16px icon master; source MultiReferenceControl uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:284",
+        "name": "Icon/Link2",
+        "type": "FRAME",
+        "height": 13,
+        "exception": "Intrinsic 13px SVG; matches ReferenceControl source size=13."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:290",
+        "name": "Icon/ChevronsUpDown",
+        "type": "FRAME",
+        "height": 12,
+        "exception": "Intrinsic shared 12px icon; Select source uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:358;62:594",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "exception": "Source-backed 24px fine-pointer action target; source style switches it to 40px on coarse pointers."
+      },
+      {
+        "id": "I132:3733;10:358;62:594;99:1545;17:13",
+        "name": "Icon/X",
+        "type": "FRAME",
+        "height": 16,
+        "exception": "Intrinsic shared 16px icon master; source MultiReferenceControl uses Lucide size=13 (Design ahead disclosed)."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:37",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:38",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:39",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:40",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:41",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:42",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:285",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:286",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:287",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 0,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:291",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:292",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:594;99:1545;17:14",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:594;99:1545;17:15",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:37",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:38",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:39",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:40",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:41",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:42",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:285",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:286",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:287",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 0,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:291",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:292",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:594;99:1545;17:14",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:594;99:1545;17:15",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:37",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:38",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:39",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:40",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:41",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:42",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:285",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:286",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:287",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 0,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:291",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:292",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:594;99:1545;17:14",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:594;99:1545;17:15",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;27:461",
+        "name": "Live snapshot",
+        "type": "ELLIPSE",
+        "height": 6,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic 6px live-snapshot status dot; color uses Theme/color/success."
+      }
+    ],
+    "verticalSizingNodes": [
+      {
+        "id": "132:3684",
+        "name": "SortableList",
+        "type": "FRAME",
+        "height": 2192,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3685",
+        "name": "Title row",
+        "type": "FRAME",
+        "height": 28,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3686",
+        "name": "Title",
+        "type": "TEXT",
+        "height": 28,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3687",
+        "name": "Doc / Code sync · SortableList",
+        "type": "INSTANCE",
+        "height": 20,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3687;56:14",
+        "name": "Sync status",
+        "type": "FRAME",
+        "height": 20,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3687;56:15",
+        "name": "Design ahead",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3687;56:16",
+        "name": "components/atoms/button.tsx",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3691",
+        "name": "Purpose",
+        "type": "TEXT",
+        "height": 32,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3692",
+        "name": "Public API · Props<T>",
+        "type": "FRAME",
+        "height": 220,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3693",
+        "name": "API heading",
+        "type": "TEXT",
+        "height": 20,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3694",
+        "name": "API contract",
+        "type": "TEXT",
+        "height": 32,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3695",
+        "name": "SortableList props · editable source",
+        "type": "INSTANCE",
+        "height": 152,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3695;38:57",
+        "name": "Code",
+        "type": "TEXT",
+        "height": 126,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3912",
+        "name": "Implementation · exact source JSX",
+        "type": "FRAME",
+        "height": 1032,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3913",
+        "name": "Implementation heading",
+        "type": "TEXT",
+        "height": 20,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3914",
+        "name": "Implementation source note",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3915",
+        "name": "SortableList implementation JSX · editable source",
+        "type": "INSTANCE",
+        "height": 980,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3915;38:57",
+        "name": "Code",
+        "type": "TEXT",
+        "height": 954,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3697",
+        "name": "Internal anatomy and interaction",
+        "type": "FRAME",
+        "height": 374,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3698",
+        "name": "Anatomy heading",
+        "type": "TEXT",
+        "height": 20,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3699",
+        "name": "Anatomy and interactions · Auto Layout columns",
+        "type": "FRAME",
+        "height": 280,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3700",
+        "name": "API and layout",
+        "type": "FRAME",
+        "height": 200,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3702",
+        "name": "Anatomy · Items + key",
+        "type": "FRAME",
+        "height": 32,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3703",
+        "name": "Part · Items + key",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3704",
+        "name": "Detail · Items + key",
+        "type": "TEXT",
+        "height": 32,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3705",
+        "name": "Anatomy · renderItem",
+        "type": "FRAME",
+        "height": 48,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3706",
+        "name": "Part · renderItem",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3707",
+        "name": "Detail · renderItem",
+        "type": "TEXT",
+        "height": 48,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3708",
+        "name": "Anatomy · Row wrapper",
+        "type": "FRAME",
+        "height": 48,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3709",
+        "name": "Part · Row wrapper",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3710",
+        "name": "Detail · Row wrapper",
+        "type": "TEXT",
+        "height": 48,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3711",
+        "name": "Anatomy · disabled",
+        "type": "FRAME",
+        "height": 48,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3712",
+        "name": "Part · disabled",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3713",
+        "name": "Detail · disabled",
+        "type": "TEXT",
+        "height": 48,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3701",
+        "name": "Pointer and keyboard behavior",
+        "type": "FRAME",
+        "height": 280,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3714",
+        "name": "Anatomy · Pointer",
+        "type": "FRAME",
+        "height": 64,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3715",
+        "name": "Part · Pointer",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3716",
+        "name": "Detail · Pointer",
+        "type": "TEXT",
+        "height": 64,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3717",
+        "name": "Anatomy · Drag preview",
+        "type": "FRAME",
+        "height": 48,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3718",
+        "name": "Part · Drag preview",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3719",
+        "name": "Detail · Drag preview",
+        "type": "TEXT",
+        "height": 48,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3720",
+        "name": "Anatomy · Keyboard + focus",
+        "type": "FRAME",
+        "height": 64,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3721",
+        "name": "Part · Keyboard + focus",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3722",
+        "name": "Detail · Keyboard + focus",
+        "type": "TEXT",
+        "height": 64,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3723",
+        "name": "Anatomy · Status + scroll",
+        "type": "FRAME",
+        "height": 80,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3724",
+        "name": "Part · Status + scroll",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3725",
+        "name": "Detail · Status + scroll",
+        "type": "TEXT",
+        "height": 80,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3726",
+        "name": "Accessible status and preview note",
+        "type": "FRAME",
+        "height": 50,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3727",
+        "name": "Announcement and focus restoration",
+        "type": "TEXT",
+        "height": 32,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3728",
+        "name": "Composed caller · MultiReferenceControl",
+        "type": "FRAME",
+        "height": 362,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3729",
+        "name": "Composition heading",
+        "type": "TEXT",
+        "height": 20,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3730",
+        "name": "Composition source",
+        "type": "TEXT",
+        "height": 32,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3731",
+        "name": "MultiReferenceControl caller JSX",
+        "type": "INSTANCE",
+        "height": 44,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3731;38:57",
+        "name": "Code",
+        "type": "TEXT",
+        "height": 18,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3733",
+        "name": "MultiReferenceControl · composed example",
+        "type": "INSTANCE",
+        "height": 170,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:315",
+        "name": "Services delivered *",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:316",
+        "name": "ReferenceRow",
+        "type": "INSTANCE",
+        "height": 38,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:316;62:582",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545",
+        "name": "Icon/GripVertical",
+        "type": "INSTANCE",
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:36",
+        "name": "Icon/GripVertical",
+        "type": "FRAME",
+        "height": 16,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:316;10:301",
+        "name": "ReferenceControl",
+        "type": "INSTANCE",
+        "height": 28,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:284",
+        "name": "Icon/Link2",
+        "type": "FRAME",
+        "height": 13,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:288",
+        "name": "Content strategy",
+        "type": "TEXT",
+        "height": 18,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:289",
+        "name": "Published",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:290",
+        "name": "Icon/ChevronsUpDown",
+        "type": "FRAME",
+        "height": 12,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:316;62:594",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:316;62:594;99:1545",
+        "name": "Icon/X",
+        "type": "INSTANCE",
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:316;62:594;99:1545;17:13",
+        "name": "Icon/X",
+        "type": "FRAME",
+        "height": 16,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:337",
+        "name": "ReferenceRow",
+        "type": "INSTANCE",
+        "height": 38,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:337;62:582",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545",
+        "name": "Icon/GripVertical",
+        "type": "INSTANCE",
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:36",
+        "name": "Icon/GripVertical",
+        "type": "FRAME",
+        "height": 16,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:337;10:301",
+        "name": "ReferenceControl",
+        "type": "INSTANCE",
+        "height": 28,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:284",
+        "name": "Icon/Link2",
+        "type": "FRAME",
+        "height": 13,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:288",
+        "name": "Content strategy",
+        "type": "TEXT",
+        "height": 18,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:289",
+        "name": "Published",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:290",
+        "name": "Icon/ChevronsUpDown",
+        "type": "FRAME",
+        "height": 12,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:337;62:594",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:337;62:594;99:1545",
+        "name": "Icon/X",
+        "type": "INSTANCE",
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:337;62:594;99:1545;17:13",
+        "name": "Icon/X",
+        "type": "FRAME",
+        "height": 16,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:358",
+        "name": "ReferenceRow",
+        "type": "INSTANCE",
+        "height": 38,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:358;62:582",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545",
+        "name": "Icon/GripVertical",
+        "type": "INSTANCE",
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:36",
+        "name": "Icon/GripVertical",
+        "type": "FRAME",
+        "height": 16,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:358;10:301",
+        "name": "ReferenceControl",
+        "type": "INSTANCE",
+        "height": 28,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:284",
+        "name": "Icon/Link2",
+        "type": "FRAME",
+        "height": 13,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:288",
+        "name": "Content strategy",
+        "type": "TEXT",
+        "height": 18,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:289",
+        "name": "Published",
+        "type": "TEXT",
+        "height": 16,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:290",
+        "name": "Icon/ChevronsUpDown",
+        "type": "FRAME",
+        "height": 12,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:358;62:594",
+        "name": "BareIconButton",
+        "type": "INSTANCE",
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:358;62:594;99:1545",
+        "name": "Icon/X",
+        "type": "INSTANCE",
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:358;62:594;99:1545;17:13",
+        "name": "Icon/X",
+        "type": "FRAME",
+        "height": 16,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED"
+      },
+      {
+        "id": "I132:3733;10:379",
+        "name": "Button",
+        "type": "INSTANCE",
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:379;41:370",
+        "name": "Button",
+        "type": "TEXT",
+        "height": 12,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "132:3816",
+        "name": "Caller icon mismatch",
+        "type": "TEXT",
+        "height": 48,
+        "layoutSizingVertical": "HUG",
+        "effectiveVertical": "HUG"
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:37",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:38",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:39",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:40",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:41",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:582;99:1545;17:42",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:285",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:286",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:287",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 0,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:291",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;10:301;10:292",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:594;99:1545;17:14",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:316;62:594;99:1545;17:15",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:37",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:38",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:39",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:40",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:41",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:582;99:1545;17:42",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:285",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:286",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:287",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 0,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:291",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;10:292",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:594;99:1545;17:14",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;62:594;99:1545;17:15",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:37",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:38",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:39",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:40",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:41",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:582;99:1545;17:42",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 1.33,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/GripVertical; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:285",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:286",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 5.42,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:287",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 0,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/Link2; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:291",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;10:301;10:292",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 2.5,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/ChevronsUpDown; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:594;99:1545;17:14",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:358;62:594;99:1545;17:15",
+        "name": "Vector",
+        "type": "VECTOR",
+        "height": 8,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic SVG path geometry under Icon/X; source/shared icon geometry."
+      },
+      {
+        "id": "I132:3733;10:337;10:301;27:461",
+        "name": "Live snapshot",
+        "type": "ELLIPSE",
+        "height": 6,
+        "layoutSizingVertical": "FIXED",
+        "effectiveVertical": "FIXED",
+        "exception": "Intrinsic 6px live-snapshot status dot; color uses Theme/color/success."
+      }
+    ],
+    "layoutNodeCount": 95,
+    "nonLayoutIntrinsicNodeCount": 40,
+    "sceneNodeCount": 135,
+    "fixedVerticalNodeCount": 58,
+    "allFixedVerticalNodesEnumerated": true,
+    "recursiveNodeTypes": {
+      "TEXT/FRAME/COMPONENT/INSTANCE": 95,
+      "VECTOR": 39,
+      "ELLIPSE": 1
+    }
+  },
+  "screenshot": {
+    "path": "/tmp/three-acts-figma-triads/sortable_list/after.png",
+    "width": 1048,
+    "height": 2192,
+    "provenance": "Official Figma screenshot of node 132:3684, captured after the final JSX excerpt, source line note, and autoscroll detail edits.",
+    "visualReview": "Title/status are clear; API and exact source JSX are editable code instances; interaction notes remain legible; the real MultiReferenceControl rows are visibly separate caller-owned UI. No clipping or overlap was seen."
+  },
+  "figmaStatePatch": {
+    "documentation": {
+      "SortableList": {
+        "id": "132:3684",
+        "pageId": "6:271",
+        "source": "apps/cms/src/components/atoms/sortable-list.tsx",
+        "status": "Design ahead",
+        "codeSyncInstanceId": "132:3687",
+        "apiSourceInstanceId": "132:3695",
+        "implementationSourceInstanceId": "132:3915",
+        "callerCodeInstanceId": "132:3731",
+        "callerCompositionInstanceId": "132:3733",
+        "contentHeight": "HUG",
+        "layout": "Vertical Auto Layout; no GRID"
+      }
+    },
+    "globalLedgerEdited": false
+  },
+  "checks": {
+    "passed": [
+      "Only actual SortableList<T> props are documented; no public row or handle API is invented.",
+      "Exact source return JSX lines 55-105 and a real MultiReferenceControl composition are shown separately.",
+      "Pointer, keyboard, disabled, transient drag, positional live announcement, cancellation, focus restore, and marked-viewport autoscroll are documented.",
+      "All 135 subtree nodes were recursively audited: 95 TEXT/FRAME/COMPONENT/INSTANCE layout/content nodes plus 39 intrinsic VECTOR paths and one ELLIPSE; all 58 FIXED vertical nodes are enumerated with source/intrinsic exceptions, and content containers remain HUG.",
+      "No actual GRID was introduced; Figma layout uses nested HORIZONTAL/VERTICAL Auto Layout.",
+      "Icon and pointer-target mismatches are disclosed; Doc / Code sync status is Design ahead."
+    ],
+    "productCodeChanged": false,
+    "testsRun": false
+  },
+  "handoff": {
+    "verifier": "/root/component_triads/sortable_list_verify",
+    "request": "Independently verify source contract, screenshot, tokens, recursive sizing audit, actual caller composition, and Design ahead disclosure on Core page section 132:3684."
+  }
+}

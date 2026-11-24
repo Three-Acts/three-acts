@@ -1,0 +1,276 @@
+{
+  "artifact": "verify",
+  "task": "glyph_eye_off",
+  "revision": 1,
+  "codeRevision": 1,
+  "designRevision": 1,
+  "status": "PASS",
+  "verifiedAt": "2026-11-07",
+  "review": {
+    "mode": "independent, read-only verification",
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "scope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "officialTools": [
+        "mcp__codex_apps__figma_use_figma (read-only structural inspection)",
+        "mcp__codex_apps__figma_get_screenshot (fresh live cell render)"
+      ],
+      "mutations": []
+    },
+    "sourceEvidence": [
+      {
+        "path": "node_modules/lucide-react/package.json",
+        "finding": "Installed package is lucide-react 1.43.0."
+      },
+      {
+        "path": "node_modules/lucide-react/dist/esm/icons/eye-off.mjs:10-35",
+        "finding": "EyeOff is the direct implementation export; source uses a 24-unit viewBox and exactly four paths in this order."
+      },
+      {
+        "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs:788",
+        "finding": "EyeOff is exported as EyeOff, with aliases EyeOffIcon and LucideEyeOff."
+      },
+      {
+        "path": "scripts/figma/icons.json:EyeOff",
+        "finding": "Static donor has the same four path definitions; its black stroke is an export placeholder, while Lucide React defaults to currentColor."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/status-meta.ts:9-38",
+        "finding": "not_published maps to EyeOff, label Unpublished, and description Not on the site."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/status.tsx:34-80",
+        "finding": "StatusGlyph defaults to 13px; StatusBadge owns label and accessible behavior. The icon is decorative and the compact badge is aria-hidden."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts:157-168; apps/cms/src/theme.css:23-24",
+        "finding": "The not_published source context uses text-cms-muted, resolving to #A8A8A7 in the inspected theme."
+      }
+    ]
+  },
+  "liveFigma": {
+    "actualPage": {
+      "id": "46:79",
+      "name": "Icons",
+      "type": "PAGE",
+      "registeredScopeMatches": true
+    },
+    "target": {
+      "id": "17:136",
+      "name": "Icon/EyeOff",
+      "type": "COMPONENT",
+      "bounds": [
+        16,
+        16
+      ],
+      "componentProperties": {},
+      "parent": {
+        "id": "47:51",
+        "name": "Icon/EyeOff",
+        "type": "FRAME"
+      },
+      "ancestry": [
+        {
+          "id": "17:136",
+          "type": "COMPONENT",
+          "name": "Icon/EyeOff"
+        },
+        {
+          "id": "47:51",
+          "type": "FRAME",
+          "name": "Icon/EyeOff"
+        },
+        {
+          "id": "102:912",
+          "type": "FRAME",
+          "name": "Icon row 3"
+        },
+        {
+          "id": "47:12",
+          "type": "FRAME",
+          "name": "Icon catalog"
+        },
+        {
+          "id": "47:2",
+          "type": "FRAME",
+          "name": "Icons"
+        },
+        {
+          "id": "46:79",
+          "type": "PAGE",
+          "name": "Icons"
+        }
+      ],
+      "children": [
+        "17:137"
+      ],
+      "geometryFrame": {
+        "id": "17:137",
+        "bounds": [
+          16,
+          16
+        ],
+        "layoutMode": "NONE",
+        "fixedSizeException": "Intrinsic icon geometry"
+      }
+    },
+    "sourcePathMapping": {
+      "sourceViewBox": [
+        24,
+        24
+      ],
+      "canonicalScale": "16/24 = 2/3",
+      "primitiveCount": "4 source SVG paths / 4 live VECTOR nodes",
+      "liveVectorIdsInSourceOrder": [
+        "17:138",
+        "17:139",
+        "17:140",
+        "17:141"
+      ],
+      "roles": [
+        "partial upper-eye arc",
+        "iris slash segment",
+        "lower-eye arc",
+        "diagonal slash"
+      ],
+      "pathRepresentation": "Figma stores the imported arcs as local cubic vector paths with per-node translations, rather than preserving the original SVG `d` string syntax. Each vector keeps the source path order and 2/3 scale; source and live first points agree within 0.00002px after translation and rounding. The official live render matches the slashed-eye silhouette.",
+      "firstPointChecks": [
+        {
+          "sourceStart": [
+            10.733,
+            5.076
+          ],
+          "liveAbsoluteStart": [
+            7.155349,
+            3.383982
+          ],
+          "maxDeltaPx": 0.000018
+        },
+        {
+          "sourceStart": [
+            14.084,
+            14.158
+          ],
+          "liveAbsoluteStart": [
+            9.389348,
+            9.438652
+          ],
+          "maxDeltaPx": 0.000015
+        },
+        {
+          "sourceStart": [
+            17.479,
+            17.499
+          ],
+          "liveAbsoluteStart": [
+            11.652678,
+            11.665984
+          ],
+          "maxDeltaPx": 0.000016
+        },
+        {
+          "sourceStart": [
+            2,
+            2
+          ],
+          "liveAbsoluteStart": [
+            1.333346,
+            1.333346
+          ],
+          "maxDeltaPx": 0.000013
+        }
+      ],
+      "fills": "All four vectors have no fills."
+    },
+    "strokesAndVariables": {
+      "allFourVectors": {
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "strokeColorAliasId": "VariableID:6:216",
+        "resolvedVariableName": "color/text",
+        "collection": "Theme",
+        "resolvedType": "COLOR",
+        "supportsStrokeColorScope": true
+      },
+      "componentItemSpacing": {
+        "valuePx": 4,
+        "aliasId": "VariableID:6:260",
+        "variableName": "xs",
+        "collection": "Spacing"
+      },
+      "colorContext": "The standalone catalog master correctly stays on color/text. Product not_published status context uses currentColor from muted (#A8A8A7); that contextual color is not applied to the shared master."
+    },
+    "identityAndReferences": {
+      "componentIdPreserved": "17:136",
+      "vectorIdsPreserved": [
+        "17:138",
+        "17:139",
+        "17:140",
+        "17:141"
+      ],
+      "catalogParentIds": [
+        "47:51",
+        "102:912",
+        "47:12",
+        "47:2",
+        "46:79"
+      ],
+      "matchingInstanceRefsOnIconsPage": 0,
+      "totalInstancesOnIconsPage": 18,
+      "referenceScopeNote": "No matching INSTANCE mainComponent reference exists on the verified Icons page; this does not assert a file-wide instance count. Stable node identity and the live parent chain were verified directly."
+    },
+    "layout": {
+      "component": {
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "itemSpacing": 4
+      },
+      "catalogCell": {
+        "bounds": [
+          131,
+          40
+        ],
+        "layoutMode": "VERTICAL",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      "iconsPageAutoLayoutContainersAudited": 153,
+      "actualGridNodes": 0
+    },
+    "render": {
+      "nodeId": "47:51",
+      "dimensions": [
+        131,
+        40
+      ],
+      "officialFreshScreenshot": "/tmp/three-acts-figma-triads/glyph_eye_off/live-verifier.png",
+      "designerFinalScreenshot": "/tmp/three-acts-figma-triads/glyph_eye_off/live-master.png",
+      "observation": "Both renders show the slashed EyeOff glyph and EyeOff label together, aligned and unclipped."
+    }
+  },
+  "statusAndSizingReconciliation": {
+    "productMeaning": "not_published → Unpublished / Not on the site; static decorative status glyph, not an eye or password toggle.",
+    "sourceRendering": "The product status caller uses a 13px SVG inside a 16px footprint, with Lucide's 24x24 viewBox and 2-unit stroke (about 1.083px rendered).",
+    "canonicalDesign": "The shared icon master is intentionally 16x16 with a 1px optical stroke.",
+    "syncStatus": "Design ahead of source sizing; this is documented truthfully."
+  },
+  "checks": {
+    "exactSourceIdentityAndPathOrder": "PASS — direct EyeOff implementation and four source paths match four live vectors in order, at 2/3 scale; live point checks and render corroborate geometry.",
+    "actualPageAncestry": "PASS — target resolves to a COMPONENT on the registered Icons page 46:79 through the inspected parent chain.",
+    "canonicalBoundsAndStroke": "PASS — 16x16 component/frame; all four vector strokes are 1px with round caps and joins.",
+    "tokenBindings": "PASS — all four strokes bind to Theme/color/text VariableID:6:216; component spacing remains bound to Spacing/xs VariableID:6:260.",
+    "identityAndReferences": "PASS — master and vector IDs are unchanged; no same-page instance references were found; existing variable references resolve.",
+    "render": "PASS — independent fresh official screenshot confirms the catalog glyph cell is visible and unclipped.",
+    "layout": "PASS — 153 page auto-layout containers inspected, zero actual GRID nodes; component/cell height HUG and fixed 16x16 geometry is intrinsic.",
+    "productMeaningAndColor": "PASS — source status meaning and muted caller context are accurate; shared icon master is not incorrectly rebound to muted.",
+    "mutations": "PASS — verifier made no Figma or product-source changes."
+  },
+  "defects": [],
+  "limitations": [
+    "Instance-reference count is scoped to the Icons page; no file-wide usage claim is made.",
+    "The Figma component is a standalone catalog cell, not a status-specific Unpublished composition. Product wrapper semantics were independently checked in source."
+  ]
+}

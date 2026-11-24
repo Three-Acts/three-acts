@@ -1,0 +1,220 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_file_text",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/FileText preserves its existing master identity and linked composition. The five native vector paths match Lucide FileText at 2/3 scale, the 16x16 master uses five 1px rounded strokes bound to Theme/color/text, and the current isolated render is complete. Source sizing and caller colors are accurately marked Design ahead.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "module": "node_modules/lucide-react/dist/esm/icons/file-text.mjs exports FileText as a named public export; its icon data contains five paths in the 24x24 viewBox.",
+      "defaults": "Lucide FileText defaults to 24x24, fill none, strokeWidth 2, round caps and joins; runtime stroke color is currentColor inherited from its caller unless overridden.",
+      "exactSourcePaths": [
+        "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
+        "M14 2v5a1 1 0 0 0 1 1h5",
+        "M10 9H8",
+        "M16 13H8",
+        "M16 17H8"
+      ],
+      "donor": "scripts/figma/icons.json contains the same FileText paths and serializes the donor stroke as #000000; that donor color is not the React runtime source alias.",
+      "sourceColorRelationship": "Current CMS callsites use explicit sizes 13, 14, 20, and 22px, and classes such as text-cms-muted/text-cms-subtle set currentColor. The Figma Theme/color/text variable is a catalog binding, not a claim that source callers use that token."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "registeredScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "actualPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestry": [
+        "17:65 COMPONENT Icon/FileText",
+        "47:31 FRAME Icon/FileText",
+        "102:911 FRAME Icon row 2",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "target": {
+        "id": "17:65",
+        "name": "Icon/FileText",
+        "type": "COMPONENT",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "absoluteRenderBounds": {
+          "x": 187,
+          "y": 422,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "inspectedIds": [
+        "17:65",
+        "17:66",
+        "17:67",
+        "17:68",
+        "17:69",
+        "17:70",
+        "17:71",
+        "47:31",
+        "102:911",
+        "47:12",
+        "47:2",
+        "46:79",
+        "102:933",
+        "102:934"
+      ],
+      "readMethod": "Independent read-only official use_figma structural inspection and inline screenshot, serialized under the exact registered page scope; scopeMatch was true. No node was mutated."
+    },
+    "geometry": {
+      "sourceViewBox": "0 0 24 24",
+      "masterBounds": "16x16",
+      "sourceToMasterScale": "16/24 = 2/3 uniformly on x and y",
+      "vectors": [
+        {
+          "id": "17:67",
+          "sourcePathIndex": 1,
+          "sourcePath": "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
+          "liveBounds": {
+            "x": 2.666673,
+            "y": 1.333346,
+            "width": 10.66667,
+            "height": 13.333337
+          },
+          "liveLocalPath": "M 1.333333412806174 13.33333683013916 C 0.9797113923059563 13.33333683013916 0.6405727649076327 13.192860772098825 0.39052425169095206 12.942812255901334 C 0.14047573847427147 12.692763739703842 8.881784726396718e-16 12.353625426154133 0 12.000003401438413 L 0 1.3333354949952467 C 0 0.979713470279526 0.14047573847427147 0.6405748785747878 0.39052425169095206 0.3905263623772966 C 0.6405727649076327 0.14047784617980547 0.9797113923059563 0.0000021016627812122933 1.333333412806174 0.0000021016627809162336 L 6.66666706403087 0.0000021016627809162336 C 6.8777032024284885 -0.0003399359292419003 7.086722279790252 0.04107027049567173 7.281687216859164 0.12184799589023332 C 7.476652153928076 0.2026257212847949 7.653711189053986 0.32117505185266104 7.802667447090056 0.4706688661258911 L 10.194667152245687 2.8626691958428703 C 10.344561279489092 3.011673536738195 10.463448497461004 3.1888990894960108 10.544462196695351 3.384110057012101 C 10.625475895929698 3.5793210245281912 10.667010693093898 3.7886487173861623 10.666667302449392 4.000002511342471 L 10.666667302449392 12.000003401438413 C 10.666667302449392 12.353625426154133 10.526191246083663 12.692763739703842 10.276142732866981 12.942812255901334 C 10.0260942196503 13.192763739703842 9.686955910143435 13.33333683013916 9.333333889643217 13.33333683013916 L 1.333333412806174 13.33333683013916 Z",
+          "liveStroke": "1px CENTER, ROUND cap and join; no fill; bound to VariableID:6:216"
+        },
+        {
+          "id": "17:68",
+          "sourcePathIndex": 2,
+          "sourcePath": "M14 2v5a1 1 0 0 0 1 1h5",
+          "liveBounds": {
+            "x": 9.333327,
+            "y": 1.333346,
+            "width": 4,
+            "height": 4
+          },
+          "liveLocalPath": "M 0 0 L 0 3.333333333333333 C 0 3.5101443330446878 0.07023802399635315 3.6797134776910143 0.19526227315266925 3.8047377268473306 C 0.32028652230898536 3.929761976003647 0.4898556669553121 4 0.6666666666666666 4 L 4 4",
+          "liveStroke": "1px CENTER, ROUND cap and join; no fill; bound to VariableID:6:216"
+        },
+        {
+          "id": "17:69",
+          "sourcePathIndex": 3,
+          "sourcePath": "M10 9H8",
+          "liveBounds": {
+            "x": 5.333327,
+            "y": 6,
+            "width": 1.333333,
+            "height": 0
+          },
+          "liveLocalPath": "M 1.3333333730697632 0 L 0 0",
+          "liveStroke": "1px CENTER, ROUND cap and join; no fill; bound to VariableID:6:216"
+        },
+        {
+          "id": "17:70",
+          "sourcePathIndex": 4,
+          "sourcePath": "M16 13H8",
+          "liveBounds": {
+            "x": 5.333327,
+            "y": 8.666655,
+            "width": 5.333333,
+            "height": 0
+          },
+          "liveLocalPath": "M 5.333333492279053 0 L 0 0",
+          "liveStroke": "1px CENTER, ROUND cap and join; no fill; bound to VariableID:6:216"
+        },
+        {
+          "id": "17:71",
+          "sourcePathIndex": 5,
+          "sourcePath": "M16 17H8",
+          "liveBounds": {
+            "x": 5.333327,
+            "y": 11.333345,
+            "width": 5.333333,
+            "height": 0
+          },
+          "liveLocalPath": "M 5.333333492279053 0 L 0 0",
+          "liveStroke": "1px CENTER, ROUND cap and join; no fill; bound to VariableID:6:216"
+        }
+      ],
+      "primitiveParity": "Five source paths / five native vector nodes. The page outline and folded corner include the expected cubic corner curves; the three source text rules map to the same y positions and lengths. Coordinates match a uniform 2/3 conversion from the source viewBox, with vector-local origin offsets and floating-point rounding only."
+    },
+    "tokenBinding": {
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "fullName": "Theme/color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "modes": [
+        {
+          "id": "6:6",
+          "name": "Dark",
+          "alias": "VariableID:6:109 / color/neutral/efefee"
+        },
+        {
+          "id": "6:7",
+          "name": "Light",
+          "alias": "VariableID:6:100 / color/neutral/1a1a19"
+        }
+      ],
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "liveBindings": "Each of the five vectors has boundVariables.strokes with a VARIABLE_ALIAS to VariableID:6:216 and a solid stroke paint whose boundVariables.color references the same alias. The collection supports STROKE_COLOR."
+    },
+    "componentIdentityAndReferences": {
+      "componentIdPreserved": "17:65",
+      "componentPropertyDefinitions": {},
+      "prototypeReactions": 0,
+      "getInstancesAsync": {
+        "count": 1,
+        "instanceId": "102:934",
+        "instanceName": "Icon/FileText · example"
+      },
+      "composedExample": {
+        "id": "102:934",
+        "type": "INSTANCE",
+        "size": "16x16",
+        "parent": "102:933 FRAME Workspace tab · Page",
+        "mainComponent": "17:65 COMPONENT Icon/FileText"
+      },
+      "preservation": "The existing master identity and the one linked FileText instance remain intact; independent verifier made no changes."
+    },
+    "layout": {
+      "component": "16x16 HORIZONTAL Auto Layout, primary/counter axis AUTO, HUG/HUG, 0px padding, 4px itemSpacing, and one 16x16 child; the single-child gap is inactive.",
+      "intrinsicWrapper": "Existing child FRAME 17:66 is 16x16 with layout NONE, FIXED intrinsic dimensions, zero padding, and clipping enabled. It contains only the five VECTOR nodes. Fixed bounds/clipping here are intrinsic SVG viewport geometry, not a content container.",
+      "gridAndContent": "The glyph master has no actual GRID layout and no text/content children. The shared catalog render shows the labeled icon row and composed Workspace tabs use, with the file icon visible and no overlap or clipping."
+    },
+    "render": {
+      "verifierCapture": "Fresh official use_figma target.screenshot({scale:8, contentsOnly:true}) for node 17:65, returned inline at 128x128 and visually inspected. The silhouette is centered; the outline, folded top-right corner and all three rules are clear; no clipping or stray geometry.",
+      "designNativeCapture": "/tmp/three-acts-figma-triads/glyph_file_text/live-master.png (official get_screenshot, native 16x16).",
+      "sharedContextCapture": "/tmp/three-acts-figma-triads/icons/after-review.png (official shared Icons board review, 1280x782); independently visually inspected. FileText is labeled in the catalog and visible in the composed Workspace tabs row as the Page icon."
+    },
+    "sourceDesignStatus": {
+      "status": "Design ahead",
+      "evidence": "The Figma catalog master is intentionally 16x16 with 1px optical stroke. Lucide source default is 24x24 / strokeWidth 2, and actual callers use 13, 14, 20, and 22px. The file documentation explicitly explains this boundary; it is not marked Synced.",
+      "colorStatus": "Source is caller-controlled currentColor; the Figma master binds its shared catalog strokes to Theme/color/text. These are described separately, not conflated."
+    }
+  },
+  "checks": {
+    "TargetIdentityAndActualPageAncestry": "PASS — live node 17:65 is COMPONENT Icon/FileText and its parent chain reaches PAGE 46:79 Icons, matching registered scope.",
+    "FiveSourcePathsAndNativeGeometry": "PASS — all five current native vectors correspond to the exact Lucide FileText paths at 2/3 scale, including page curves, fold and text rules.",
+    "CanonicalBoundsAndStroke": "PASS — component and wrapper are 16x16; all five vectors have 1px CENTER strokes, ROUND caps/joins, and no fills.",
+    "SharedTokenBinding": "PASS — all five stroke aliases and solid paint bindings target Theme/color/text VariableID:6:216, whose collection scopes include STROKE_COLOR.",
+    "ReferenceIntegrityAndPublicApi": "PASS — master ID is intact, zero component properties/reactions, and the existing FileText example instance 102:934 links to component 17:65.",
+    "IntrinsicSizingAndNoGrid": "PASS — component is Auto Layout HUG/HUG; fixed 16x16 frame is the intrinsic icon viewport and contains only vectors; no master GRID or content-height issue.",
+    "ActualRenderAndComposition": "PASS — current isolated 128x128 master screenshot is clear; shared Icons board screenshot shows labeled FileText and linked Workspace tabs composition without clipping or overlap.",
+    "TruthfulSourceDesignStatus": "PASS — the catalog is correctly Design ahead of current source dimensions/strokes and caller sizes; currentColor source semantics and Theme catalog binding remain distinct.",
+    "ReadOnlyReview": "PASS — independent verifier performed no Figma or product-code mutations."
+  },
+  "findings": [],
+  "limitations": []
+}

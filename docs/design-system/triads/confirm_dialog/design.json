@@ -1,0 +1,464 @@
+{
+  "task": "confirm_dialog",
+  "role": "design",
+  "status": "complete",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "documentationPageId": "6:274",
+    "documentationPageScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:274",
+    "masterPageId": "60:2",
+    "masterPageScope": "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+    "actualPageAssertions": {
+      "documentationBoard": "6:274",
+      "standaloneInstance": "6:274",
+      "composedViewport": "6:274",
+      "master": "60:2"
+    }
+  },
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/confirm_dialog/code.json",
+    "revision": 1,
+    "sha256": "886f0146b3ef653d1bf1d43e8f9b8cbc0cc78359e6a581ac34fc326dc15539bd"
+  },
+  "sourceOfTruth": [
+    "apps/cms/src/components/atoms/confirm-dialog.tsx",
+    "apps/cms/src/components/atoms/button.tsx",
+    "apps/cms/src/components/atoms/styles.ts",
+    "apps/cms/src/theme.css",
+    "apps/cms/src/components/atoms/modal.tsx",
+    "apps/cms/src/components/editor/record-editor.tsx",
+    "node_modules/@base-ui/react/dialog/popup/DialogPopup.d.ts",
+    "node_modules/@base-ui/react/dialog/root/useRenderDialogRoot.js",
+    "node_modules/@base-ui/react/dialog/root/useDialogRoot.js"
+  ],
+  "inspected": {
+    "master": "13:82",
+    "masterCopy": "13:83",
+    "masterTitle": "13:84",
+    "masterDescription": "13:88",
+    "masterActions": "13:89",
+    "cancelButtonInstance": "13:90",
+    "confirmButtonInstance": "13:92",
+    "documentationBoard": "70:140",
+    "documentationTitleRow": "70:141",
+    "documentationTitle": "70:142",
+    "syncInstance": "70:143",
+    "summary": "70:147",
+    "editableSourceExample": "70:148",
+    "standaloneExampleInstance": "70:153",
+    "composedViewport": "133:3665",
+    "composedCMSRecordsClone": "133:3666",
+    "composedScrim": "133:3674",
+    "composedConfirmDialogInstance": "133:3675"
+  },
+  "changedNodeIds": [
+    "13:82",
+    "13:83",
+    "13:84",
+    "13:88",
+    "13:89",
+    "70:140",
+    "70:143",
+    "70:147",
+    "70:148",
+    "70:153",
+    "133:3612",
+    "133:3617",
+    "133:3674",
+    "133:3642",
+    "133:3645"
+  ],
+  "createdNodeIds": [
+    "133:3589",
+    "133:3590",
+    "133:3591",
+    "133:3592",
+    "133:3593",
+    "133:3594",
+    "133:3595",
+    "133:3596",
+    "133:3597",
+    "133:3598",
+    "133:3599",
+    "133:3600",
+    "133:3601",
+    "133:3602",
+    "133:3603",
+    "133:3604",
+    "133:3605",
+    "133:3606",
+    "133:3607",
+    "133:3608",
+    "133:3609",
+    "133:3610",
+    "133:3611",
+    "133:3612",
+    "133:3613",
+    "133:3614",
+    "133:3615",
+    "133:3616",
+    "133:3617",
+    "133:3618",
+    "133:3619",
+    "133:3620",
+    "133:3621",
+    "133:3622",
+    "133:3623",
+    "133:3624",
+    "133:3625",
+    "133:3626",
+    "133:3627",
+    "133:3628",
+    "133:3629",
+    "133:3630",
+    "133:3631",
+    "133:3632",
+    "133:3633",
+    "133:3634",
+    "133:3635",
+    "133:3636",
+    "133:3637",
+    "133:3638",
+    "133:3639",
+    "133:3640",
+    "133:3641",
+    "133:3642",
+    "133:3643",
+    "133:3644",
+    "133:3645",
+    "133:3646",
+    "133:3662",
+    "133:3663",
+    "133:3664",
+    "133:3665",
+    "133:3666",
+    "133:3667",
+    "133:3668",
+    "133:3669",
+    "133:3670",
+    "133:3671",
+    "133:3672",
+    "133:3673",
+    "133:3674",
+    "133:3675",
+    "I133:3675;13:83",
+    "I133:3675;13:84",
+    "I133:3675;13:88",
+    "I133:3675;13:89",
+    "I133:3675;13:90",
+    "I133:3675;13:90;41:370",
+    "I133:3675;13:92",
+    "I133:3675;13:92;41:448"
+  ],
+  "removedNodeIds": [
+    "70:152"
+  ],
+  "documentation": {
+    "root": {
+      "id": "70:140",
+      "bounds": {
+        "x": 4480,
+        "y": 0,
+        "width": 1048,
+        "height": 2070
+      },
+      "layout": "Vertical Auto Layout",
+      "horizontalSizing": "FIXED",
+      "verticalSizing": "HUG",
+      "sections": [
+        "Public API",
+        "Internal anatomy and behavior",
+        "Source parity",
+        "Standalone popup",
+        "Composed example"
+      ],
+      "pagePlacement": "Moved to a clear column at x=4480, 72px beyond the furthest sibling right edge; no page-sibling intersections."
+    },
+    "sync": {
+      "instanceId": "70:143",
+      "status": "Code ahead",
+      "editableSourcePath": "apps/cms/src/components/atoms/confirm-dialog.tsx",
+      "rationale": "Source exposes optional confirmLabel for dynamic button text and caps popup width to viewport minus 48px. The shared Button instance owns the nested label, and Figma cannot model the responsive max-width on the static master. The design shows the source default Delete label at 380px and retains Code ahead for these source-only differences."
+    },
+    "description": "A controlled Base UI AlertDialog for consequential decisions. The caller owns open state and callbacks; the wrapper has fixed title, description, Cancel and confirm actions.",
+    "sourceAssembly": {
+      "instanceId": "70:148",
+      "sourceCaller": "apps/cms/src/components/editor/record-editor.tsx",
+      "text": "const dialog = (\n  <ConfirmDialog\n    confirmLabel={active.label}\n    description={active.description}\n    onConfirm={() => active.action?.()}\n    onOpenChange={(open) => {\n      if (open) return;\n      setConfirmation((current) => ({ ...current, open: false }));\n      if (confirmation.kind !== \"delete\") window.setTimeout(ui.restoreFocus, 220);\n    }}\n    open={confirmation.open}\n    title={active.title}\n  />\n);",
+      "fidelity": "Exact source-backed caller expression; no invented trigger or child/slot API."
+    },
+    "publicApi": {
+      "props": [
+        [
+          "open",
+          "boolean · required",
+          "Controls visibility; wrapper has no internal open state."
+        ],
+        [
+          "title",
+          "string · required",
+          "Visible accessible title."
+        ],
+        [
+          "description",
+          "string · required",
+          "Visible accessible explanation."
+        ],
+        [
+          "confirmLabel",
+          "string · optional · default Delete",
+          "Label for the confirm action."
+        ],
+        [
+          "onConfirm",
+          "() => void · required",
+          "Runs synchronously before onOpenChange(false)."
+        ],
+        [
+          "onOpenChange",
+          "(open: boolean) => void · required",
+          "Called with false on Cancel, Escape or confirm; never called with true by this wrapper."
+        ]
+      ],
+      "notAccepted": "No children, className, trigger, DOM props, ref, footer, render prop or custom action slots. No component-defined variants."
+    },
+    "internalAnatomy": {
+      "parts": [
+        "AlertDialog.Root and Portal",
+        "Backdrop",
+        "Popup",
+        "Title",
+        "Description",
+        "Cancel shared Button",
+        "Confirm shared danger Button"
+      ],
+      "classification": "Internal parts are labelled as internal and are not presented as separate exports.",
+      "interaction": "Modal focus trap; keyboard/mouse opening focuses first tabbable Cancel; touch opening focuses the popup. Outside pointer dismissal is disabled; Escape closes. No initialFocus override."
+    },
+    "standaloneExample": {
+      "instanceId": "70:153",
+      "mainComponent": "13:82",
+      "size": "380 × 142 px",
+      "title": "Delete 3 articles?",
+      "description": "These items will be permanently deleted. This cannot be undone.",
+      "height": "HUG",
+      "widthBehavior": "380px at desktop width; source caps width to viewport minus 48px at narrow widths."
+    },
+    "composedExample": {
+      "viewportId": "133:3665",
+      "viewportSize": "984 × 420 px",
+      "layout": "Bounded viewport with absolute visual layering; no grid layout.",
+      "backgroundSource": "Existing CMS records example frame 105:3728 cloned into 133:3666, with the Articles heading and three record rows visible through the scrim.",
+      "scrim": {
+        "id": "133:3674",
+        "token": "Theme/scrim",
+        "variableId": "VariableID:6:219",
+        "opacity": 0.7
+      },
+      "dialogInstance": "133:3675",
+      "contentSizing": "Popup remains 380px wide and content-hugging; fixed height is only used for the bounded viewport and its background screen.",
+      "widthBehavior": "The 984px example shows the 380px desktop width; the source max-width is viewport width minus 48px on narrow screens."
+    },
+    "modalDistinction": "Modal is a separate Base UI Dialog wrapper with children and optional footer, X control, scroll area, 560px width and outside-click dismissal. ConfirmDialog has none of those controls or slots."
+  },
+  "master": {
+    "id": "13:82",
+    "pageId": "60:2",
+    "bounds": {
+      "width": 380,
+      "height": 142
+    },
+    "layout": "Vertical Auto Layout; root width FIXED, height HUG; no fixed/min/max height or internal scroll area.",
+    "paddingAndGaps": {
+      "rootPadding": {
+        "value": 16,
+        "token": "Spacing/lg",
+        "variableId": "VariableID:6:263"
+      },
+      "rootCopyToActionsGap": {
+        "value": 16,
+        "token": "Spacing/lg",
+        "variableId": "VariableID:6:263"
+      },
+      "copyTitleDescriptionGap": {
+        "value": 8,
+        "token": "Spacing/sm",
+        "variableId": "VariableID:6:261"
+      },
+      "actionGap": {
+        "value": 6,
+        "token": "Base/number/6",
+        "variableId": "VariableID:8:2"
+      }
+    },
+    "componentProperties": {
+      "title": {
+        "id": "title#132:8",
+        "default": "Delete 3 articles?"
+      },
+      "description": {
+        "id": "description#132:9",
+        "default": "These items will be permanently deleted. This cannot be undone."
+      },
+      "confirmLabel": "Not exposed on the wrapper; the attached shared Button instance retains its native Delete label. See Code ahead note."
+    },
+    "children": [
+      {
+        "id": "13:83",
+        "name": "Copy · internal",
+        "size": "346 × 68 px",
+        "verticalSizing": "HUG"
+      },
+      {
+        "id": "13:89",
+        "name": "Actions · internal",
+        "size": "346 × 24 px",
+        "layout": "Horizontal Auto Layout; right aligned; gap 6px"
+      },
+      {
+        "id": "13:90",
+        "name": "Cancel · shared Button/Normal",
+        "mainComponent": "41:365"
+      },
+      {
+        "id": "13:92",
+        "name": "Confirm · shared Button/Danger",
+        "mainComponent": "41:443"
+      }
+    ],
+    "bindings": {
+      "background": {
+        "token": "Theme/bg",
+        "variableId": "VariableID:6:207"
+      },
+      "border": {
+        "token": "Theme/color/line-strong",
+        "variableId": "VariableID:6:211",
+        "weight": 1
+      },
+      "radius": {
+        "token": "Layout/radius/large",
+        "variableId": "VariableID:6:254",
+        "value": 8
+      },
+      "borderWidth": {
+        "token": "Layout/border/default",
+        "variableId": "VariableID:6:255",
+        "value": 1
+      },
+      "descriptionLineHeight": {
+        "token": "Base/typography/line-height/20",
+        "variableId": "VariableID:6:199"
+      },
+      "shadow": {
+        "style": "CMS/Popup",
+        "styleId": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,"
+      }
+    },
+    "cancel": "Normal shared Button variant, default small size 24px high; first tabbable control.",
+    "confirm": "Shared Button danger variant, solid fill; no other button variant or icon is added by this design.",
+    "dismissal": "Outside pointer dismissal disabled; Escape remains enabled. No initialFocus override."
+  },
+  "styleAndTokens": {
+    "reused": [
+      "CMS/Popup effect style",
+      "Theme/bg",
+      "Theme/color/line-strong",
+      "Theme/scrim",
+      "Theme/surface",
+      "Theme/color/line",
+      "Spacing/lg",
+      "Spacing/sm",
+      "Spacing/md",
+      "Base/number/6",
+      "Layout/radius/large",
+      "Layout/border/default",
+      "shared Button Normal and Danger masters",
+      "existing CMS documentation text styles"
+    ],
+    "sharedMasterEdits": [],
+    "sharedStylesOrVariablesChanged": [],
+    "newVariables": [],
+    "newTextStyles": [],
+    "newColors": [],
+    "newComponents": false
+  },
+  "sourceParityExceptions": [
+    "The source accepts confirmLabel dynamically; Figma exposes title and description but cannot surface the nested shared Button label as a wrapper property. The design retains the source default Delete label and Code ahead status instead of changing the shared Button master or claiming parity.",
+    "The component handles delete, unpublish and discard confirmations; confirm is always the shared solid-danger Button even when callers provide a non-delete label. The board describes the confirm action without claiming every use is a deletion.",
+    "Source applies max-w-viewport (100vw minus 48px) in addition to w-95 (380px). The static 380px Figma master cannot shrink at narrow viewports; the source-only width cap is stated on the board and contributes to Code ahead."
+  ],
+  "layoutAndChecks": {
+    "boardLayout": "Vertical Auto Layout, 1048px wide, HUG height 2070px, placed at (4480,0) in a clear column.",
+    "examplesAndCards": "Nested HORIZONTAL/VERTICAL Auto Layout; content heights HUG; only composed viewport and its content background use bounded fixed 984 × 420px geometry.",
+    "actualGridUsed": false,
+    "noModalConflation": true,
+    "sharedButtonsRemainAttached": true,
+    "focusAndDismissalMatchBaseUI19": true,
+    "sourceJSXIsRealCaller": true,
+    "allSixPropsDocumented": true
+  },
+  "statePatch": {
+    "documentation": {
+      "ConfirmDialog": "70:140"
+    },
+    "masters": {
+      "ConfirmDialog": "13:82"
+    },
+    "figmaNodes": {},
+    "note": "Scoped metadata only. The existing mapped master 13:82 was refined; parent can merge this page/component patch into the global ledger. No global figma-state.json was overwritten."
+  },
+  "visualEvidence": {
+    "documentationScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/confirm_dialog/confirm-dialog-docs-final.png",
+      "nodeId": "70:140",
+      "dimensions": "1037 × 2048 px render; original board 1048 × 2070 px",
+      "sha256": "0caa8d3b2ed277e9a32c316097a126331be6e1bcca4e8fb90545eddd393d785a",
+      "review": "Final screenshot shows title, Code ahead status and full source path; editable RecordEditor JSX; all six public props; internal anatomy and accurate focus/dismissal notes; Modal distinction; visible standalone popup with the narrow-width cap documented; and composed popup over three CMS record rows through the 70% scrim. No clipping or overlap observed. The board is positioned in a clear page column with no sibling overlap."
+    },
+    "masterScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/confirm_dialog/confirm-dialog-master-final.png",
+      "nodeId": "13:82",
+      "dimensions": "444 × 190 px render including shadow margin",
+      "sha256": "7f78c8fa51c0749d27a5347a70c447eb3a0d010b0f3f7d07f559673aa78fd4be",
+      "review": "Popup content hugs; title and wrapped explanation fit; Cancel precedes the solid-danger Delete action; no X control is present."
+    }
+  },
+  "structuralChecks": {
+    "docsPageAssertion": "70:140 and all added documentation targets resolve to PAGE 6:274.",
+    "masterPageAssertion": "13:82 resolves to PAGE 60:2.",
+    "gridNodeIds": [],
+    "docsHugHeight": true,
+    "masterHugHeight": true,
+    "standaloneInstanceBounds": "380 × 142px; height HUG.",
+    "composedViewportBounds": "984 × 420px; bounded geometry exception.",
+    "syncProps": {
+      "Status": "Code ahead",
+      "Source": "apps/cms/src/components/atoms/confirm-dialog.tsx"
+    },
+    "screenRowsVisible": 3,
+    "scrimOpacity": 0.7,
+    "sharedButtonInstances": [
+      "13:90",
+      "13:92"
+    ],
+    "testsRun": false,
+    "sourceWidthCapDocumented": true,
+    "boardBounds": {
+      "x": 4480,
+      "y": 0,
+      "width": 1048,
+      "height": 2070
+    },
+    "siblingIntersections": []
+  },
+  "figmaSessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+  "verificationArtifact": "/tmp/three-acts-figma-triads/confirm_dialog/verify.json",
+  "verification": {
+    "verdict": "PASS",
+    "artifact": "/tmp/three-acts-figma-triads/confirm_dialog/verify.json",
+    "independentReview": "Final live Figma, source, token, no-grid, HUG sizing, composed example and sibling-overlap checks passed."
+  }
+}

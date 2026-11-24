@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_layout_footer",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for the EditorLayout.Footer layout primitive and its real RecordEditor callers. Product source was not changed.",
+  "recovery": {
+    "runtime": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime",
+    "durableManifest": "docs/design-system/triad-manifest.json#editor_layout_footer",
+    "compatibilityManifestArtifactDirectory": "/tmp/three-acts-figma-triads/editor_layout_footer (temporary compatibility symlink; do not use for new evidence)"
+  },
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "worktreeNote": "record-editor-layout.tsx and record-editor.tsx have existing uncommitted edits in Root/ref composition, outside Footer's implementation and behavior. Footer contract below was checked against current working-tree bytes.",
+    "files": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+        "worktreeModified": true
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+        "worktreeModified": true
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+        "worktreeModified": false
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+        "worktreeModified": false
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "sha256": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56",
+        "worktreeModified": false
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "worktreeModified": false
+      },
+      {
+        "path": "docs/design-system/figma-state.json",
+        "sha256": "887740277a78b3cc6ab6d3be2784adb69119d16232f8d14e26d9ac9b847a358b",
+        "worktreeModified": false
+      }
+    ]
+  },
+  "manifest": {
+    "path": "docs/design-system/triad-manifest.json",
+    "entry": "editor_layout_footer",
+    "title": "EditorLayout.Footer",
+    "kind": "public part",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor-layout.tsx"
+    ],
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "ownershipBoundary": "Document only the source-backed Footer wrapper and its role in the editor layout. Parent family intro and Root anatomy belong to editor_layout_root; Header and Body anatomy belong to their own triads. RecordEditor child controls are caller content, not Footer subparts."
+  },
+  "component": {
+    "publicName": "EditorLayout.Footer",
+    "implementation": "Footer",
+    "kind": "semantic footer layout wrapper",
+    "source": {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "implementationLines": "94-96",
+      "exportLine": 94,
+      "export": "export function Footer({ className, ...props }: ComponentPropsWithRef<\"footer\">)",
+      "exactImplementation": "export function Footer({ className, ...props }: ComponentPropsWithRef<\"footer\">) {\n  return <footer className={cn(\"flex shrink-0 flex-wrap items-center gap-2 border-t border-cms-line px-3 py-2\", className)} {...props} />;\n}",
+      "moduleExportBoundary": "Footer is a named export from record-editor-layout.tsx. apps/cms/src/components/editor/index.ts exports the RecordEditor namespace, EditorSection, DetailRow and FieldControl; it does not expose record-editor-layout.tsx or an EditorLayout namespace. record-editor.tsx privately imports the layout module as Layout; consumer code uses RecordEditor.Footer."
+    }
+  },
+  "api": {
+    "propsType": "React ComponentPropsWithRef<\"footer\">",
+    "propsSource": "Native footer element props, including optional children, className, HTML/ARIA attributes, DOM event handlers, style, and a native footer element ref. Footer declares no custom props or custom prop type.",
+    "requiredProps": [],
+    "childrenOrSlots": "Native optional React children. Children render as supplied. Footer does not inspect, require, reorder, validate, clone or transform children and defines no named slots.",
+    "ref": "Native ref is forwarded via the remaining props spread to the rendered <footer>; there is no internal ref or custom ref behavior.",
+    "className": "Optional native className is destructured and merged with the base class string through cn.",
+    "propForwarding": "All remaining native footer props are spread onto <footer> after the computed className. Footer supplies no id, aria-label, role override, event handler, state or data attribute."
+  },
+  "renderAndLayout": {
+    "element": "Semantic <footer>.",
+    "baseClasses": [
+      "flex",
+      "shrink-0",
+      "flex-wrap",
+      "items-center",
+      "gap-2",
+      "border-t",
+      "border-cms-line",
+      "px-3",
+      "py-2"
+    ],
+    "layout": "Row-oriented flex container (flex defaults to row); it does not shrink as an item in the editor's column frame. Direct children center on the cross axis and may wrap. Main-axis alignment remains flex-start. The part adds a 1px top border, 12px inline padding, 8px block padding and an 8px flex gap. It declares no width, height, min/max dimensions, flex direction override, justification, overflow, background, radius or shadow. Height is content-driven; wrapping and row gaps can increase it.",
+    "parentRelationship": "In the editor frame, Root is a column flex container and Footer is ordinarily placed after Body. The Footer source does not set a parent or placement; its caller may render it elsewhere. In Root context, default cross-axis stretch lets the footer fill available inline width.",
+    "responsive": "Layout.Footer has no breakpoint, responsive prop, state or variant. Children wrap as available inline width changes. RecordEditor.Footer independently suppresses itself in compact mode; that behavior belongs to its wrapper, not this layout primitive.",
+    "typography": "No font family, size, line height, weight, text color or other text styling is declared. Content inherits from its parent and/or owns its own presentation.",
+    "contentOwnership": "Footer styles only its own box. In RecordEditor composition, Duplicate, Discard and Delete are independent caller children; their control visuals, labels, icons, actions and visibility are owned by those RecordEditor parts. Footer adds no child-specific treatment."
+  },
+  "tokensAndSpacing": {
+    "color": {
+      "sourceClass": "border-cms-line",
+      "themeVariable": "--color-cms-line",
+      "themeValue": "#2A2929",
+      "designLedgerAlias": "Theme/color/line",
+      "designLedgerId": "VariableID:6:210",
+      "themeSource": "apps/cms/src/theme.css:17",
+      "usage": "Top border only. Footer has no source background fill or text color."
+    },
+    "spacing": [
+      {
+        "sourceClass": "px-3",
+        "value": "12px left and right",
+        "owner": "Layout.Footer"
+      },
+      {
+        "sourceClass": "py-2",
+        "value": "8px top and bottom",
+        "owner": "Layout.Footer"
+      },
+      {
+        "sourceClass": "gap-2",
+        "value": "8px between direct flex children on both axes when wrapped",
+        "owner": "Layout.Footer"
+      },
+      {
+        "sourceClass": "border-t",
+        "value": "1px top border",
+        "owner": "Layout.Footer"
+      }
+    ],
+    "spacingSource": "Numeric Tailwind spacing utilities from the 4px grid; theme.css defines no named CSS custom properties for these three values. Design should use the existing Spacing collection values after checking their live definitions rather than claiming the Tailwind classes are custom source variables.",
+    "bounds": "No fixed or source-minimum dimensions. Footer height hugs child content plus 16px vertical padding and the 1px top border; it may grow when children wrap. In bounded Root composition its width fills the cross axis by default; no explicit width is declared."
+  },
+  "interactionAndAccessibility": {
+    "footer": "No hooks, context, state, event logic, keyboard behavior, focus treatment or ARIA label is implemented by Layout.Footer. Native footer semantics and all standard footer DOM props remain available.",
+    "children": "Child behavior and accessibility belong to callers. Footer does not make children interactive or label them.",
+    "recordEditorWrapperDifference": "RecordEditor.Footer reads editor UI context; it returns null when compact and otherwise forwards props and children to Layout.Footer (record-editor.tsx:494-498). COMPACT_QUERY is `(max-width: 1023px), (max-height: 699px)` (record-editor.tsx:169-176). The source comment says the Duplicate/Delete row moves to the header More actions menu on compact viewports. Do not model this wrapper behavior as a Layout.Footer variant; RecordEditor.Footer must be inside RecordEditor.Root."
+  },
+  "composition": {
+    "directImplementationCaller": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "32, 494-499",
+      "fact": "record-editor.tsx privately imports the low-level module as Layout. Its public RecordEditor.Footer obtains compact state and forwards the native footer props/children to Layout.Footer only when not compact.",
+      "exactJsx": "export function Footer(props: ComponentPropsWithRef<\"footer\">) {\n  const { compact } = useEditorUi();\n  if (compact) return null;\n  return <Layout.Footer {...props} />;\n}"
+    },
+    "primaryConsumer": {
+      "kind": "Workspace record editor",
+      "path": "apps/cms/src/screens/editor-pane.tsx",
+      "lines": "10-36",
+      "fact": "EditorPane composes the session-aware public RecordEditor namespace inside its workspace Root and supplies Duplicate, Discard and Delete as ordinary Footer children. The loading branch returns RecordEditor.Loading. This is the actual consumer-facing composition; this screen does not import EditorLayout.",
+      "exactJsx": "<RecordEditor.Footer>\n  <RecordEditor.Duplicate />\n  <RecordEditor.Discard />\n  <RecordEditor.Delete />\n</RecordEditor.Footer>"
+    },
+    "otherConsumer": {
+      "kind": "Redirect settings editor with local record source",
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "lines": "270-321",
+      "fact": "A second consumer composes RecordEditor.Footer inside RecordEditor.Provider and Root with Duplicate, Discard and Delete children; the session source is local to this screen.",
+      "exactJsx": "<RecordEditor.Footer>\n  <RecordEditor.Duplicate />\n  <RecordEditor.Discard />\n  <RecordEditor.Delete />\n</RecordEditor.Footer>"
+    },
+    "internalUsageShape": {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:32, 495-498",
+      "jsx": "import * as Layout from \"./record-editor-layout\";\n\n<Layout.Footer>\n  {children}\n</Layout.Footer>",
+      "qualification": "Valid private namespace usage, but Layout is an internal import alias and not an EditorLayout export. Application examples should use RecordEditor.Footer and distinguish the wrapper's compact context behavior."
+    }
+  },
+  "designAcceptance": [
+    "Represent Footer as one semantic generic footer wrapper. It accepts native footer props/ref and optional arbitrary children; no custom props, named slots, variants, local state or required child types exist.",
+    "Preserve the row flex layout, shrink-0, flex wrapping, centered cross-axis alignment, 8px child gap, 1px top border in Theme/color/line (#2A2929), 12px horizontal padding and 8px vertical padding.",
+    "Keep vertical size HUG and content-driven, including growth when children wrap. Footer has no fixed or minimum height; controls may own intrinsic dimensions.",
+    "Do not add background, radius, shadow, typography, labels or Footer-specific interaction state.",
+    "Use the actual RecordEditor.Footer caller with Duplicate/Discard/Delete children as the visual example, identifying them as RecordEditor parts rather than Footer-owned slots. The parent family intro owns the full editor assembly.",
+    "Keep compact-mode suppression on RecordEditor.Footer; it is not a Layout.Footer variant or source behavior.",
+    "Do not imply an exported EditorLayout namespace. record-editor-layout.tsx has named exports but is not re-exported from the editor barrel; consumer code uses RecordEditor.Footer.",
+    "Use horizontal Auto Layout with wrapping; do not construct an actual GRID."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "lines": "94-96",
+      "supports": "Exact named Footer export, native ComponentPropsWithRef<'footer'> API, semantic tag, class merge and layout classes."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "32, 41-54, 169-176, 494-499",
+      "supports": "Internal Layout namespace, consumer-facing family JSX, compact query and RecordEditor.Footer forwarding behavior."
+    },
+    {
+      "path": "apps/cms/src/components/editor/index.ts",
+      "lines": "1-4",
+      "supports": "RecordEditor namespace is exported; record-editor-layout / EditorLayout is not."
+    },
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx",
+      "lines": "1, 7-38",
+      "supports": "Primary caller, loading branch and actual Footer children in the full editor assembly."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "lines": "270-321",
+      "supports": "Second caller using Footer within an explicit local-source provider."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "17",
+      "supports": "Exact #2A2929 value for --color-cms-line."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "lines": "162",
+      "supports": "Current ledger alias Theme/color/line -> VariableID:6:210; native value not asserted by the source-only role."
+    }
+  ],
+  "verification": "Inspected durable coordination, role contract, checkpoint/recovery notes, manifest entry, exact Footer source, RecordEditor wrapper, export barrel, two real consumers, theme value and current design-ledger token ID. No Figma calls, product-source edits, tests or build output changed or run."
+}

@@ -1,0 +1,230 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_refresh_cw",
+  "codeRevision": 1,
+  "designRevision": 2,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "RefreshCw source geometry, live Figma master identity, 16×16/1px optical rendering, token bindings, live page ancestry, linked references, and current catalog render all pass independent verification.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports 1.43.0.",
+      "publicExport": "RefreshCw is the named lucide-react export; the source icon module names the vector refresh-cw and declares size 24.",
+      "sourceSvgDefaults": {
+        "viewBox": "0 0 24 24",
+        "fill": "none",
+        "stroke": "currentColor",
+        "strokeWidth": 2,
+        "strokeLinecap": "round",
+        "strokeLinejoin": "round"
+      },
+      "sourcePaths": [
+        "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
+        "M21 3v5h-5",
+        "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
+        "M8 16H3v5"
+      ],
+      "donorParity": "All four paths in node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs exactly match scripts/figma/icons.json:RefreshCw. The donor's serialized black stroke is not the React runtime color default.",
+      "productCallsite": "apps/cms/src/components/atoms/asset-tile.tsx:113 renders <RefreshCw aria-hidden=\"true\" size={13} />. This is the sole product use found in the code contract, and its nominal stroke is 2×13/24 = 1.083px.",
+      "sizingReconciliation": "The Figma catalog intentionally uses 16×16 bounds and a 1px optical stroke while the product caller uses 13px in a 24×24 viewBox. The live documentation accurately marks this as Design ahead; the React source inherits currentColor from the caller label, rather than binding directly to a Figma token."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "pageId": "46:79",
+      "boardId": "47:2",
+      "inspectionMethod": "Official figma_use_figma structural reads, getInstancesAsync, and get_screenshot under the scoped lock. Target/page and layout reads used KYhh7BX4OwVVbUPkaRwN7Z/46:79; shared-token and cross-page instance reads used global *.",
+      "ancestry": [
+        {
+          "id": "17:96",
+          "name": "Icon/RefreshCw",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "47:39",
+          "name": "Icon/RefreshCw",
+          "type": "FRAME"
+        },
+        {
+          "id": "102:911",
+          "name": "Icon row 2",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:12",
+          "name": "Icon catalog",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:2",
+          "name": "Icons",
+          "type": "FRAME"
+        },
+        {
+          "id": "46:79",
+          "name": "Icons",
+          "type": "PAGE"
+        }
+      ],
+      "masterIdentity": {
+        "id": "17:96",
+        "name": "Icon/RefreshCw",
+        "type": "COMPONENT",
+        "key": "16ed4f2d8dfd60672d1a0cc45345f7f374d8f361",
+        "size": "16×16",
+        "directChild": {
+          "id": "17:97",
+          "type": "FRAME",
+          "size": "16×16"
+        },
+        "vectorIds": [
+          "17:98",
+          "17:99",
+          "17:100",
+          "17:101"
+        ],
+        "sameNameComponentCountOnIconsPage": 1,
+        "manifestAndLedgerReference": "Both /tmp/three-acts-figma-triads/manifest.json and docs/design-system/figma-state.json map Icon/RefreshCw to 17:96."
+      },
+      "geometry": {
+        "liveVectorCount": 4,
+        "coordinateTransform": "The original 24×24 source coordinates scale uniformly by 16/24 into the 16×16 master. Figma expresses the two source arcs as equivalent cubic Bézier paths.",
+        "liveVectorBounds": [
+          {
+            "id": "17:98",
+            "x": 2,
+            "y": 2,
+            "width": 12,
+            "height": 6
+          },
+          {
+            "id": "17:99",
+            "x": 10.6667,
+            "y": 2,
+            "width": 3.3333,
+            "height": 3.3333
+          },
+          {
+            "id": "17:100",
+            "x": 2,
+            "y": 8,
+            "width": 12,
+            "height": 6
+          },
+          {
+            "id": "17:101",
+            "x": 2,
+            "y": 10.6667,
+            "width": 3.3333,
+            "height": 3.3333
+          }
+        ],
+        "exportedSvgPaths": [
+          "M2 8C2 6.4087 2.63214 4.88258 3.75736 3.75736C4.88258 2.63214 6.4087 2 8 2C9.67737 2.00631 11.2874 2.66082 12.4933 3.82667L14 5.33333",
+          "M14 2V5.33333H10.6667",
+          "M14 8C14 9.5913 13.3679 11.1174 12.2426 12.2426C11.1174 13.3679 9.5913 14 8 14C6.32263 13.9937 4.71265 13.3392 3.50667 12.1733L2 10.6667",
+          "M5.33333 10.6667H2V14"
+        ],
+        "exportedSvg": "Figma export is 16×16 with four paths and no fill; exported path endpoints and proportions match the source under the 2/3 scale."
+      },
+      "strokesAndToken": {
+        "allVectors": "Each of the four vectors has strokeWeight=1, strokeCap=ROUND, strokeJoin=ROUND, and no fills.",
+        "allStrokePaintBindings": "Each vector's boundVariables.strokes and SOLID stroke paint color alias resolve to VariableID:6:216.",
+        "variable": {
+          "id": "VariableID:6:216",
+          "name": "color/text",
+          "collection": "Theme",
+          "type": "COLOR",
+          "modes": [
+            "Dark",
+            "Light"
+          ],
+          "scope": "STROKE_COLOR"
+        },
+        "meaning": "The catalog explicitly binds the line color to the shared text-color variable. This documents the Figma token choice without claiming a direct token binding in React."
+      },
+      "linkedInstances": {
+        "count": 7,
+        "identityCheck": "Official getInstancesAsync returned seven nodes, each with mainComponentId=17:96; there is no broken or detached reference in this instance set.",
+        "pages": [
+          {
+            "pageId": "6:272",
+            "count": 4,
+            "instanceIds": [
+              "I67:1031;65:505;65:518;65:533;65:538;41:366",
+              "I67:955;65:433;65:446;65:472;65:477;41:366",
+              "I67:1443;21:232;65:433;65:446;65:472;65:477;41:366",
+              "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1314;41:366"
+            ]
+          },
+          {
+            "pageId": "60:2",
+            "count": 3,
+            "instanceIds": [
+              "I65:433;62:3314;65:446;62:3318;65:472;62:3326;65:477;41:366",
+              "I21:232;65:433;65:446;65:472;65:477;41:366",
+              "I65:505;62:3314;65:518;62:3318;65:533;62:3326;65:538;41:366"
+            ]
+          }
+        ],
+        "instanceName": "Leading icon"
+      },
+      "layout": {
+        "pageGridFrameCount": 0,
+        "catalogCell": {
+          "id": "47:39",
+          "layoutMode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "itemSpacing": 8,
+          "size": "131×40"
+        },
+        "catalog": {
+          "id": "47:12",
+          "layoutMode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "layoutSizingVertical": "HUG"
+        },
+        "intrinsicMaster": "Fixed 16×16 dimensions are intrinsic vector geometry, not a content-container height."
+      },
+      "documentation": {
+        "sourceAndStatus": "The live Icons board contains an unlocked editable Design ahead status text node and an unlocked editable source-path text node. The family note accurately distinguishes 16px/1px Figma masters from Lucide's 24px/2 defaults and typical 13px callsites.",
+        "sourceNode": {
+          "id": "I47:5;56:16",
+          "text": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx",
+          "locked": false
+        },
+        "statusNode": {
+          "id": "I47:5;56:15",
+          "text": "Design ahead",
+          "locked": false
+        },
+        "catalogLabelNode": {
+          "id": "47:40",
+          "text": "RefreshCw",
+          "locked": false
+        },
+        "familyCodeExample": "Editable Workspace tabs JSX uses actual imports and size={14}; the component-specific RefreshCw callsite and Replace boundary are recorded in the code artifact rather than presented as a glyph-specific API."
+      },
+      "render": {
+        "nodeId": "47:2",
+        "capture": "/tmp/three-acts-figma-triads/glyph_refresh_cw/verify-live-board.png",
+        "captureSize": "860×1280",
+        "result": "Fresh official screenshot shows the RefreshCw glyph and label in the catalog with the Design ahead note and family code example. The complete board has no observed clipping or overlap."
+      }
+    }
+  },
+  "checks": {
+    "sourceApiAndSourceGeometry": "PASS — installed Lucide 1.43.0 export and four source paths match the supplied SVG donor.",
+    "actualPageAncestry": "PASS — live component 17:96 is on registered Icons page 46:79, under catalog cell 47:39.",
+    "componentIdentityAndLinkedReferences": "PASS — current master id/key match the manifest and ledger; one same-name component is present on the owned page; all seven file-wide instances still reference 17:96.",
+    "16x16GeometryAnd1pxStroke": "PASS — live master bounds are 16×16; four vector shapes reproduce source geometry at a 2/3 scale, each with a 1px round stroke.",
+    "ThemeTextColorBinding": "PASS — all four vector strokes bind to Theme/color/text VariableID:6:216.",
+    "sourceSizingStatus": "PASS — live docs truthfully say Design ahead of the 13px React callsite and the 24px/2 source default.",
+    "nativeLayout": "PASS — zero GRID frames on the Icons page; catalog and cell use H/V Auto Layout with HUG content height.",
+    "documentationAndRender": "PASS — editable status/source text and the catalog label are present; the fresh official board render is legible and unclipped."
+  },
+  "findings": [],
+  "limitations": []
+}

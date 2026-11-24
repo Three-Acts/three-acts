@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile",
+  "role": "verify",
+  "status": "PASS",
+  "reviewedAt": "2026-11-07",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile/code.json",
+    "authoritative": true,
+    "sha256": "c91c806cbd48aecfcba983739948b58520c2335315b68c7b2b7133f48d1f14cb"
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile/design.json",
+    "status": "ready_for_independent_verification",
+    "sha256": "7f8c769457ff340f4797faf33cd217faee16211c933aa80c7893715fe1bbf52b"
+  },
+  "sourceReview": {
+    "status": "PASS",
+    "evidence": [
+      {
+        "source": "apps/cms/src/components/atoms/asset-tile.tsx:58-70,76-94,188-201",
+        "finding": "AssetTile is a public compound object whose members are accessed as AssetTile.Root, Preview, Details, Title, Meta, Caption, Actions, and other members. The instance tree and documentation use those names; no standalone Root/Preview/Details export, RootStacked source member, or named Preview/Details slot API is claimed."
+      },
+      {
+        "source": "apps/cms/src/components/atoms/image-card.tsx:85-160",
+        "finding": "The selected family specimen is shaped like the real ImageCard caller: Root with stackOnNarrow, a ratio-aware Preview containing img media, Details with Title/Meta, Caption wrapping the caller alt-text field, and conditional Actions."
+      },
+      {
+        "source": "apps/cms/src/screens/field-controls/sample-cover.svg and fixture values recorded in asset_tile/code.json",
+        "finding": "Specimen media, filename sample-cover.svg, 640 × 400 metadata, and alt text match the source fixture. Its numeric aspect ratio is 640/400 = 1.6."
+      }
+    ]
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "independentRead": {
+      "tool": "official figma_use_figma",
+      "scope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+      "page": {
+        "id": "6:272",
+        "name": "Components — Fields"
+      },
+      "actualAncestry": [
+        {
+          "nodeId": "62:3303",
+          "type": "FRAME",
+          "name": "AssetTile",
+          "pageId": "6:272"
+        },
+        {
+          "nodeId": "62:3306",
+          "type": "INSTANCE",
+          "name": "Doc / Code sync",
+          "pageId": "6:272"
+        },
+        {
+          "nodeId": "71:1300",
+          "type": "INSTANCE",
+          "name": "AssetTile.Root",
+          "pageId": "6:272"
+        }
+      ],
+      "readOnly": true,
+      "lock": "Acquired and released under KYhh7BX4OwVVbUPkaRwN7Z/6:272."
+    },
+    "mastersPageLimit": {
+      "status": "LIMITED",
+      "detail": "A follow-up official use_figma read scoped to Masters page 60:2 was denied by the account-level Figma MCP call limit. I did not retry. Composition instance mainComponent IDs were checked live on Fields; the individual child verifier artifacts independently confirm their linked masters and page ancestry.",
+      "corroboratingArtifacts": [
+        "/tmp/three-acts-figma-triads/asset_tile_root/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_preview/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_details/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_title/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_meta/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_caption/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_actions/verify.json"
+      ]
+    }
+  },
+  "checks": {
+    "familyHeaderAndSourceStatus": {
+      "status": "PASS",
+      "evidence": [
+        "Live instance 62:3306 is linked to Doc/CodeSync Design ahead (master 56:13). Its editable Source property is apps/cms/src/components/atoms/asset-tile.tsx.",
+        "Design ahead is accurate: source requests 13px Lucide RefreshCw and Trash2 icons while the existing linked Figma icons are 16px. The separate Root / Stacked master also remains a documented source difference; the family docs do not present it as an exported API.",
+        "Live visible intro copy correctly says source Root uses CSS Grid and the Figma specimen uses H/V Auto Layout; Preview clips caller media; Details lays out caller content.",
+        "After my live read found the visible text correct but its Figma layer name stale, the designer recorded a successful official mutation response renaming node 62:3310 to AssetTile family introduction with unchanged characters and HUG geometry. This metadata-only update does not affect the captured render."
+      ]
+    },
+    "compositionAndLinks": {
+      "status": "PASS",
+      "evidence": [
+        "Live Root example 71:1300 remains an instance of 62:3313. It is HORIZONTAL Auto Layout, FILL width, HUG height, 984 × 134, with 8px padding and 8px gap.",
+        "Its Children slot I71:1300;62:3314 contains linked Preview I71:1300;62:3314;71:1302 → 62:3340 and linked Details I71:1300;62:3314;71:1303 → 62:3317.",
+        "Preview Children slot I71:1300;62:3314;71:1302;62:3341 contains exactly one caller-owned media frame sourced from sample-cover.svg. The linked Preview is 185.6 × 116, ratio 1.6; the reusable Preview master remains linked and unchanged.",
+        "The Details slot contains linked Title → 62:3336, Meta → 62:3338, Caption → 62:3321, and Actions → 62:3325. Title is sample-cover.svg; Meta is 640 × 400; Caption contains Alt text and a linked Input master 61:274 with the source fixture value; Actions contains linked Button/Normal 41:365 and Button/Danger 41:443, with linked RefreshCw 17:96 and Trash2 17:104 icons.",
+        "All seven family part IDs in the composition match the manifest and current linked-instance mainComponent IDs. The instance contents remain editable."
+      ]
+    },
+    "boardLayoutAndVisual": {
+      "status": "PASS",
+      "evidence": [
+        "Live family board 62:3303 is a direct child of Fields page 6:272, VERTICAL Auto Layout with AUTO primary sizing and HUG vertical size; current bounds are 1048 × 6000.",
+        "The live board’s direct children are sequential in its vertical Auto Layout with 24px spacing. Their measured bounds do not overlap; the Root specimen and all part documentation sections remain inside the board.",
+        "The composed Root, Children slot, Details, Caption, field Input, and content containers are HUG vertically. Preview fills the row vertically and uses fixed horizontal ratio geometry. No GRID or layout-grid styles were found in the live composed tree.",
+        "Only intrinsic 16px RefreshCw/Trash2 SVG frames are fixed-height in the composition; this known size mismatch is reflected by the Design ahead source status. The card and text containers are not vertically fixed.",
+        "Reviewed the current official render of the 984 × 134 composition and the 1048 × 6000 family board. Media is visible and correctly proportioned; filename, dimensions, alt field, and actions are legible. Sections flow in order without visible clipping or overlap."
+      ],
+      "screenshots": [
+        {
+          "path": "/tmp/three-acts-figma-triads/asset_tile/family-composed-final.png",
+          "nodeId": "71:1300",
+          "dimensions": "984×134",
+          "provenance": "Official figma_get_screenshot after composition repair; layer-name change afterward was non-visual.",
+          "sha256": "0d5f49d2958cc3e3142495f77f61c1a28fe6d725b290263681453665765e1d5b"
+        },
+        {
+          "path": "/tmp/three-acts-figma-triads/asset_tile/family-board-final.png",
+          "nodeId": "62:3303",
+          "dimensions": "1048×6000",
+          "provenance": "Official figma_get_screenshot after composition repair; layer-name change afterward was non-visual.",
+          "sha256": "7f6d1036ff11828f05c6f16ae6df2623b5cc3bbf1a8090cd8f73f340491fe12e"
+        }
+      ]
+    },
+    "rootTokenBinding": {
+      "status": "PASS_FROM_CHILD_VERIFICATION",
+      "evidence": "The current AssetTile.Root verifier records live binding of 8px padding and itemSpacing to Spacing/sm (VariableID:6:261, GAP scope), and current source/theme bindings. Root master itself was not re-read because of the Figma MCP call limit noted above.",
+      "artifact": "/tmp/three-acts-figma-triads/asset_tile_root/verify.json"
+    },
+    "childMasterVerification": {
+      "status": "PASS",
+      "evidence": "All mapped child triads report PASS. Their live audits cover actual master ancestry, component properties, token/style bindings, HUG/no-GRID contracts and source examples; the family composition live tree confirms every expected linked mainComponent ID.",
+      "artifacts": [
+        "/tmp/three-acts-figma-triads/asset_tile_root/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_preview/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_details/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_title/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_meta/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_caption/verify.json",
+        "/tmp/three-acts-figma-triads/asset_tile_actions/verify.json"
+      ]
+    }
+  },
+  "findings": [],
+  "changesMade": {
+    "figma": false,
+    "source": false,
+    "testsRun": false
+  },
+  "summary": "PASS — the family board now shows a source-shaped, populated, ratio-correct Preview in the real AssetTile compound assembly. Live Fields-page structure confirms the HUG/no-GRID layout, editable family metadata, non-overlapping section flow, and linked part instances. Master-page ancestry and Root token binding are corroborated by the independently passing child verifier reports because the account Figma MCP call limit blocked a second live Master-page read."
+}

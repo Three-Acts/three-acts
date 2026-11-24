@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_open_link",
+  "title": "AssetTile.OpenLink",
+  "role": "design",
+  "status": "ready_for_verification",
+  "authority": "Source-backed documentation of the public AssetTile.OpenLink compound member. No standalone Figma master or button/icon control was created.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_open_link/code.json",
+    "sha256": "447503add3faf163690b6923a0ad4f976f0fda646cfc3771ba5e2724ee205697"
+  },
+  "scope": {
+    "figmaFileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "6:272",
+      "name": "Components — Fields",
+      "ancestorConfirmedFrom": "62:3303"
+    },
+    "documentationBoard": {
+      "id": "62:3303",
+      "name": "AssetTile",
+      "type": "FRAME",
+      "layout": "VERTICAL Auto Layout; HUG height",
+      "boundsAtDesignMutation": {
+        "width": 1048,
+        "height": 4882
+      },
+      "directChildCountAtDesignMutation": 12
+    },
+    "documentationSubtree": {
+      "id": "133:3572",
+      "name": "AssetTile.OpenLink / Part docs",
+      "parentId": "62:3303",
+      "bounds": {
+        "width": 984,
+        "height": 356
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "apiAndExamples": "HORIZONTAL Auto Layout",
+        "exampleCards": "VERTICAL Auto Layout"
+      }
+    },
+    "pageScopeLock": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+    "actualAncestorEvidence": [
+      {
+        "id": "62:3303",
+        "name": "AssetTile",
+        "type": "FRAME"
+      },
+      {
+        "id": "6:272",
+        "name": "Components — Fields",
+        "type": "PAGE"
+      }
+    ],
+    "standaloneMasterCreated": false,
+    "newBoardCreated": false
+  },
+  "nativeInspection": {
+    "assetTileBoardInspected": "62:3303",
+    "existingMetaPartTemplateInspected": "133:3035",
+    "existingFamilyTitleRow": "62:3304",
+    "familyCodeSyncInstance": "62:3306",
+    "familyCodeSyncPropertiesInspected": {
+      "mainComponentId": "56:9",
+      "sourceProperty": {
+        "key": "Source#38:4",
+        "type": "TEXT",
+        "value": "components/atoms/asset-tile.tsx"
+      },
+      "statusProperty": {
+        "key": "Status",
+        "type": "VARIANT",
+        "value": "Synced"
+      },
+      "textNodeIds": [
+        "I62:3306;56:11",
+        "I62:3306;56:12"
+      ]
+    },
+    "preflightReferenceRender": "/tmp/preflight-property-list-reference.png",
+    "preflightReviewed": true,
+    "baselineFamilyScreenshot": "/tmp/three-acts-figma-triads/asset_tile_open_link/before.png",
+    "familyIntroductionAndAssemblyPreserved": true,
+    "existingSiblingNodesPreserved": true,
+    "note": "The family board already contains its introduction, editable Doc / Code sync and source path, truthful composed example, assembled AssetTile instance and anatomy. This task added only the OpenLink child documentation subtree; other AssetTile sibling blocks were also present by mutation time and were left untouched."
+  },
+  "nodeChanges": {
+    "createdNodeIds": [
+      "133:3572",
+      "133:3573",
+      "133:3574",
+      "133:3575",
+      "133:3576",
+      "133:3577",
+      "133:3578",
+      "133:3579",
+      "133:3580",
+      "I133:3580;38:57",
+      "133:3581",
+      "133:3582",
+      "133:3583",
+      "I133:3583;38:57"
+    ],
+    "changedNodeIds": [
+      "133:3572",
+      "133:3573",
+      "133:3574",
+      "133:3575",
+      "133:3576",
+      "133:3577",
+      "133:3578",
+      "133:3579",
+      "133:3580",
+      "I133:3580;38:57",
+      "133:3581",
+      "133:3582",
+      "133:3583",
+      "I133:3583;38:57"
+    ],
+    "reflowedAncestorIds": [
+      "62:3303"
+    ],
+    "deletedNodeIds": [],
+    "originalFamilyNodesModified": false,
+    "note": "The existing Auto Layout family board expanded by content to accommodate child documentation. The family introduction, shared code example, assembly, existing Meta docs and all other sibling nodes were not directly edited or removed."
+  },
+  "documentation": {
+    "publicApi": "AssetTile.OpenLink is the public compound member. Its function and inline prop type remain module-private. Required props: href: string, label: string, children: ReactNode.",
+    "description": "A native text anchor. href opens a new browsing context with target=\"_blank\" and rel=\"noreferrer\"; label becomes aria-label and children remain visible text. The link uses text-ui at 11.5/16, muted at rest, text color on hover, underline with 2px offset, 2px horizontal padding and 4px radius. Focus-visible uses the shared 2px accent outline with 2px offset. Height stays intrinsic; there is no vertical padding, border, fill, icon, button API or callback.",
+    "individualExample": {
+      "heading": "Internal anchor implementation",
+      "codeInstanceId": "133:3580",
+      "editableCodeProperty": "Code#38:5",
+      "exactSource": "function OpenLink({ href, label, children }: { href: string; label: string; children: ReactNode }) {\n  return (\n    <a className={cn(\"w-fit max-w-full truncate rounded-cms px-0.5 text-ui text-cms-muted underline underline-offset-2 hover:text-cms-text\", focusRing)} href={href} rel=\"noreferrer\" target=\"_blank\" aria-label={label}>\n      {children}\n    </a>\n  );\n}",
+      "source": "apps/cms/src/components/atoms/asset-tile.tsx:152-158"
+    },
+    "callerExamples": {
+      "heading": "Caller usages · AssetField and VideoControl",
+      "codeInstanceId": "133:3583",
+      "editableCodeProperty": "Code#38:5",
+      "jsx": "<AssetTile.OpenLink href={value} label={`Open ${fileName} in new tab`}>Open</AssetTile.OpenLink>\n<AssetTile.OpenLink href={video.src} label={`Play ${fileName} in new tab`}>\n  Play\n</AssetTile.OpenLink>",
+      "sources": [
+        "apps/cms/src/components/atoms/asset-field.tsx:175",
+        "apps/cms/src/components/atoms/media-controls.tsx:78-80"
+      ],
+      "policyNote": "AssetField/FileControl display Open and VideoControl displays Play. Replace/Delete are separate optional AssetTile.Actions siblings in editable compositions."
+    },
+    "familyCompositionDuplicated": false
+  },
+  "tokenAndStyleUsage": {
+    "textStyles": {
+      "UI/Page title": {
+        "id": "S:85b2374fe0b70084c187261882dfb96e63335c17,",
+        "size": 15,
+        "lineHeight": 20,
+        "role": "OpenLink part heading"
+      },
+      "UI/Section eyebrow": {
+        "id": "S:9dcd9d7195a8f9d4d5e695376590f358c5ef91ba,",
+        "size": 11.5,
+        "lineHeight": 16,
+        "role": "API summary and code-card labels"
+      },
+      "Doc/Body": {
+        "id": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+        "size": 12,
+        "lineHeight": 16,
+        "role": "Source-backed behavior note"
+      },
+      "Doc/Code": {
+        "id": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,",
+        "size": 11.5,
+        "lineHeight": 18,
+        "role": "Editable implementation and caller snippets"
+      }
+    },
+    "boundVariables": [
+      {
+        "name": "Theme/color/text",
+        "id": "VariableID:6:216"
+      },
+      {
+        "name": "Theme/color/muted",
+        "id": "VariableID:6:217"
+      },
+      {
+        "name": "Theme/color/surface",
+        "id": "VariableID:6:208"
+      },
+      {
+        "name": "Theme/color/line",
+        "id": "VariableID:6:210"
+      },
+      {
+        "name": "Base/typography/size/15",
+        "id": "VariableID:6:193"
+      },
+      {
+        "name": "Base/typography/size/11_5",
+        "id": "VariableID:6:190"
+      },
+      {
+        "name": "Base/typography/size/12",
+        "id": "VariableID:38:31"
+      },
+      {
+        "name": "Base/typography/family/sans",
+        "id": "VariableID:6:186"
+      },
+      {
+        "name": "Base/typography/family/mono",
+        "id": "VariableID:6:187"
+      },
+      {
+        "name": "Base/typography/line-height/16",
+        "id": "VariableID:6:197"
+      },
+      {
+        "name": "Base/typography/line-height/18",
+        "id": "VariableID:6:198"
+      },
+      {
+        "name": "Base/typography/line-height/20",
+        "id": "VariableID:6:199"
+      },
+      {
+        "name": "Base/typography/weight/400",
+        "id": "VariableID:6:203"
+      },
+      {
+        "name": "Base/typography/weight/500",
+        "id": "VariableID:6:204"
+      },
+      {
+        "name": "Base/typography/weight/600",
+        "id": "VariableID:6:205"
+      },
+      {
+        "name": "Layout/radius/default",
+        "id": "VariableID:6:253"
+      },
+      {
+        "name": "Layout/border/default",
+        "id": "VariableID:6:255"
+      },
+      {
+        "name": "Spacing/xs",
+        "id": "VariableID:6:260"
+      },
+      {
+        "name": "Spacing/md",
+        "id": "VariableID:6:262"
+      }
+    ],
+    "sourceLinkTreatment": "The source classes and pixel values are documented in editable code/text. No standalone Figma anchor master or faux interaction state was created.",
+    "newVariablesOrStyles": false
+  },
+  "codeSync": {
+    "familyLevelInstanceId": "62:3306",
+    "familyLevelStatus": "Synced (existing, unchanged)",
+    "familySourcePath": "components/atoms/asset-tile.tsx",
+    "editableSourceProperty": "Source#38:4 (TEXT)",
+    "editableStatusProperty": "Status (VARIANT)",
+    "familyStatusAndSourceInspectedLive": true,
+    "partSpecificSyncBadgeCreated": false,
+    "rationale": "The existing AssetTile family header owns editable sync/source metadata and remains unchanged. This part artifact makes no separate Synced claim for OpenLink; it adds source-backed documentation under the family and no standalone master."
+  },
+  "checks": {
+    "compoundPublicBoundaryPreserved": true,
+    "allRequiredPropsDocumented": true,
+    "labelMappedToAriaLabel": true,
+    "hrefTargetRelDocumented": true,
+    "childrenAsVisibleContentDocumented": true,
+    "textLinkTreatmentDocumented": true,
+    "focusRingDocumented": true,
+    "intrinsicHeightAndNoSurfaceDocumented": true,
+    "realOpenAndPlayCallersShown": true,
+    "replaceDeleteKeptAsSeparateSiblingActions": true,
+    "familyIntroductionAndAssemblyPreserved": true,
+    "noStandaloneMasterCreated": true,
+    "docSyncAndSourceRemainEditableAtFamilyLevel": true,
+    "noActualGrid": true,
+    "contentHeightHugs": true,
+    "ownedSubtreeVerticalFixedCount": 0,
+    "ownedSubtreeGridCount": 0,
+    "renderClippedOrOverlapped": false
+  },
+  "screenshots": {
+    "final": "/tmp/three-acts-figma-triads/asset_tile_open_link/design-final.png",
+    "renderedNodeId": "133:3572",
+    "renderedSize": "984x356",
+    "reviewed": true,
+    "observations": [
+      "The API row states the public AssetTile.OpenLink member and required href, label and children types.",
+      "The behavior note explains native anchor semantics, source text/focus styling, intrinsic sizing, and the separation from action siblings.",
+      "The implementation and actual caller examples are separate editable Doc / Code example instances; wrapped lines remain inside their cards without clipping.",
+      "The owned subtree uses only nested horizontal/vertical Auto Layout and has HUG content height."
+    ]
+  },
+  "statePatch": {
+    "documentation": {
+      "AssetTile.OpenLink": "133:3572"
+    },
+    "masters": {},
+    "figmaNodes": {},
+    "note": "Merge this documentation mapping only. The global docs/design-system/figma-state.json was not modified."
+  },
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verificationAgent": "/root/component_triads/asset_tile_open_link_verify",
+    "verifyBoardAndSubtree": [
+      "62:3303",
+      "133:3572"
+    ],
+    "verifyHeaderSyncAndSource": "Existing family title row 62:3304 and Doc / Code sync instance 62:3306"
+  }
+}

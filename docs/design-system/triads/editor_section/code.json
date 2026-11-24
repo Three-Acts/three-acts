@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_section",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for EditorSection. No product source, Figma content, tests, or Git state was changed.",
+  "manifest": {
+    "kind": "component",
+    "figmaKeys": [
+      "EditorSection"
+    ],
+    "sourcePaths": [
+      "apps/cms/src/components/editor/editor-section.tsx"
+    ],
+    "ledgerLookupOnly": {
+      "id": "12:146",
+      "warning": "Manifest ID is only a mapped target hint; design and verify roles must inspect the live node and actual page ancestry."
+    }
+  },
+  "api": {
+    "kind": "Public React wrapper for a semantic titled section; caller supplies all section content.",
+    "export": {
+      "name": "EditorSection",
+      "path": "apps/cms/src/components/editor/editor-section.tsx:9-17",
+      "barrel": "apps/cms/src/components/editor/index.ts:2",
+      "refForwarding": false
+    },
+    "props": {
+      "children": "Required ReactNode rendered directly after the heading; may be one child, multiple children, a fragment, or caller-generated field rows. EditorSection does not transform, wrap, or name a child slot.",
+      "level": "Optional literal union 2 | 3, default 2. Selects the semantic heading element only: h2 for 2 and h3 for 3. Both levels receive the same class/style.",
+      "title": "Required string rendered as the heading's text content."
+    },
+    "childrenOrSlots": "The only content composition point is React's required `children` prop. No named slots, compound exports, render prop, state, or editor-specific field prop.",
+    "publicSurface": "`apps/cms/src/components/editor/index.ts` re-exports EditorSection. Internal implementation contains only the section element and a dynamically selected heading; do not invent Root/Heading/Content subcomponents or additional public exports.",
+    "exactImplementation": "export function EditorSection({ children, level = 2, title }: { children: ReactNode; level?: 2 | 3; title: string }) {\n  const Heading = level === 3 ? \"h3\" : \"h2\";\n  return (\n    <section className=\"border-b border-cms-line px-4 py-4 last:border-b-0\">\n      <Heading className={`mb-4 ${eyebrowClass}`}>{title}</Heading>\n      {children}\n    </section>\n  );\n}"
+  },
+  "sourceBackedBehavior": {
+    "semantics": "One HTML section with a title heading. `level=2` emits h2 and `level=3` emits h3; the JSDoc says settings sections follow h1 with default h2, while record-editor sections nest under a record h2 with level=3.",
+    "flow": "Heading is first, followed immediately in document order by children. Heading has mb-4 (16px bottom margin). EditorSection defines no gap or wrapper around the children; each supplied child's own margin/layout controls spacing between child elements.",
+    "responsive": "No breakpoint-specific behavior or internal responsive layout is defined. Section consumes its containing block's normal available width; it declares no explicit width, min/max width, or horizontal clipping.",
+    "sizing": "No explicit or minimum height, fixed width, padding constraint on children, overflow rule, or local scroll viewport. Height follows heading and child content naturally. Vertical size grows when content needs more space; no max-height or fixed-height contract.",
+    "divider": "The section always has a 1px bottom border using cms-line except when it is the last child in its parent, where last:border-b-0 removes that divider. Source does not add a top border or outer margin.",
+    "interaction": "Presentational semantic grouping only; no event handlers, internal state, disabled behavior, focus behavior, or interactive controls are implemented here. Interactions belong to children/callers."
+  },
+  "tokensAndGeometry": {
+    "classes": {
+      "section": "border-b border-cms-line px-4 py-4 last:border-b-0",
+      "heading": "mb-4 text-ui font-medium uppercase tracking-label text-cms-text"
+    },
+    "values": {
+      "horizontalPadding": "px-4 = 16px on each side",
+      "verticalPadding": "py-4 = 16px above and below",
+      "headingToContent": "mb-4 = 16px bottom margin on the heading",
+      "sectionBorder": "1px bottom border, cms-line (#2A2929); removed for the last child",
+      "headingText": "text-ui = 11.5px / 16px, medium weight, uppercase, tracking-label = 0.09em, cms-text (#EFEFEE)",
+      "radius": "None specified",
+      "background": "None specified",
+      "shadow": "None specified",
+      "fontFamily": "Theme sans stack: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif"
+    },
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/editor/editor-section.tsx",
+        "lines": "1-17",
+        "supports": "Public implementation, props, exact markup, section/heading classes, and the semantic heading-level note."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "70-70",
+        "supports": "Exact eyebrowClass tokens: text-ui, font-medium, uppercase, tracking-label, text-cms-text."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "10-10,17,23,58-64,90-91",
+        "supports": "Sans font stack, cms-line and cms-text colors, UI font size/line-height, label tracking."
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-3",
+        "supports": "EditorSection is re-exported from the editor public barrel."
+      }
+    ]
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:894-899",
+      "fact": "Fields creates one level-3 section per grouped field title. Each mapped FieldSlot is passed as a direct child; EditorSection does not supply a child-list wrapper.",
+      "exactJsx": "{groupEditorFields(collection.fields, editable).map((group) => (\n  <EditorSection key={group.title} level={3} title={group.title}>\n    {group.fields.map((field) => (\n      <FieldSlot editable={editable} error={errors.get(field.key)} field={field} fields={collection.fields} key={field.key} />\n    ))}\n  </EditorSection>\n))}"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:954-961",
+      "fact": "Details uses level 3 and supplies a caller-owned two-column CSS grid containing DetailRow children. The grid is not part of EditorSection's own anatomy or API.",
+      "exactJsx": "<EditorSection level={3} title=\"Item details\">\n  <div className=\"grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2\">\n    {publishable && status ? <DetailRow label=\"Publish status\"><StatusPill live={hasLive} status={status} /></DetailRow> : null}\n    <DetailRow label=\"Created\"><span className=\"tabular-nums\">{formatDateTime(createdAt)}</span></DetailRow>\n    <DetailRow label=\"Modified\"><span className=\"tabular-nums\">{formatDateTime(modifiedAt)}</span></DetailRow>\n    <DetailRow label=\"Item ID\"><code className=\"break-all\">{id}</code></DetailRow>\n  </div>\n</EditorSection>"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-relations.tsx:84-93",
+      "fact": "Relations uses a level-3 title and conditionally provides a note and a caller-laid-out retry/status row; those elements remain caller content.",
+      "exactJsx": "<EditorSection level={3} title=\"Relations\">\n  {incoming.length > 0 ? <ReferenceUsesNote key={source} onOpen={onOpen} uses={incoming} /> : null}\n  {current?.error ? (\n    <div className=\"mt-3 flex flex-wrap items-center gap-2\">\n      <p className=\"m-0 text-ui text-cms-muted\" role=\"status\">Some incoming relations could not be checked.</p>\n      <Button onClick={() => setAttempt((value) => value + 1)}>Retry</Button>\n    </div>\n  ) : null}\n</EditorSection>"
+    },
+    {
+      "path": "apps/cms/src/components/settings/site-settings-view.tsx:249-253",
+      "fact": "Site settings omits `level`, so the section defaults to h2. It passes a list of rendered fields as children.",
+      "exactJsx": "<EditorSection key={section.title} title={section.title}>\n  {fields.map(renderField)}\n</EditorSection>"
+    }
+  ],
+  "sourceBoundary": {
+    "levelIsNotVisualVariant": "The `level` prop changes only the semantic element from h2 to h3; both receive identical eyebrowClass styling. If shown in the Figma part, name it as heading level/semantic option and do not imply a source styling/state difference.",
+    "childrenAreCallerOwned": "EditorSection's own source supplies no child panel, list spacing, fields, responsive grid, background, or control. Keep child examples illustrative and identify their child APIs separately; do not fold them into EditorSection's master.",
+    "lastChildRule": "last:border-b-0 depends on sibling position in the DOM. Static isolated instances may show the base divider; a last-in-stack example can show the last-child rule."
+  },
+  "acceptanceChecks": [
+    "Document exactly the public EditorSection API: required title string, required ReactNode children, optional level 2|3 defaulting to 2. Do not invent compound parts or other props.",
+    "Heading tag is h2 by default and h3 for level=3; both use identical uppercase eyebrow styling. Preserve the heading semantic relationship instead of modeling level as a visual state.",
+    "Render a single semantic section with heading first and the caller's child content afterward. The section owns no child slot wrapper, child gap, field layout, background, radius, shadow, or interaction.",
+    "Match source padding: 16px horizontal and vertical; heading bottom margin 16px; divider 1px cms-line except last DOM child where it is absent.",
+    "Section width follows its bounded parent; section height is content-driven. Do not impose fixed/minimum height, max-width, or fixed width unsupported by source.",
+    "Use source theme tokens for eyebrow typography/color, border, and spacing; if the design surface has no source backing for additional visual detail, do not label it source-synced."
+  ],
+  "verification": "Inspected only EditorSection implementation, its direct editor barrel export, eyebrowClass/theme definitions, and concrete source callers in record editor, relations, and site settings. No Figma calls, product edits, builds, tests, or Git operations were performed."
+}

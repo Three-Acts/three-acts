@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "task": "logo",
+  "role": "design",
+  "status": "complete",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/logo/code.json",
+    "sha256": "0b6302a96b6c1e765f863c118259e812fe1980ec864fca54431edd278f352c3a"
+  },
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": [
+      {
+        "id": "60:2",
+        "name": "Masters",
+        "purpose": "Logo/Icon masters"
+      },
+      {
+        "id": "6:271",
+        "name": "Components — Core",
+        "purpose": "Brand documentation section"
+      }
+    ]
+  },
+  "scope": {
+    "included": [
+      "Icon/Brand master metadata",
+      "Brand/Wordmark master color binding and metadata",
+      "Brand documentation section only"
+    ],
+    "excluded": [
+      "Product source and Git",
+      "Generic icon catalog assets",
+      "Shared Doc / Code sync master",
+      "Shared Doc / Code example master",
+      "Global ledger writes"
+    ]
+  },
+  "inspected": {
+    "iconBrand": {
+      "id": "17:267",
+      "name": "Icon/Brand",
+      "type": "COMPONENT",
+      "size": {
+        "width": 24,
+        "height": 24
+      },
+      "layoutSizing": {
+        "horizontal": "HUG",
+        "vertical": "HUG"
+      },
+      "vectorCount": 3,
+      "sourceViewBox": "0 0 86 86",
+      "sourceDefaultSize": "24×24"
+    },
+    "wordmark": {
+      "id": "29:435",
+      "name": "Brand/Wordmark",
+      "type": "COMPONENT",
+      "size": {
+        "width": 95.1724,
+        "height": 36
+      },
+      "layoutSizing": {
+        "horizontal": "HUG",
+        "vertical": "HUG"
+      },
+      "vectorCount": 8,
+      "sourceViewBox": "0 0 230 87",
+      "sourceDefaultSize": "h-9 w-auto",
+      "windingRules": {
+        "evenodd": [
+          "29:442"
+        ],
+        "nonzero": [
+          "29:437",
+          "29:438",
+          "29:439",
+          "29:440",
+          "29:441",
+          "29:443",
+          "29:444"
+        ]
+      }
+    },
+    "brandDocumentation": {
+      "id": "45:218",
+      "name": "Brand",
+      "pageId": "6:271",
+      "before": {
+        "width": 1048,
+        "height": 326,
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG"
+      }
+    }
+  },
+  "changes": [
+    {
+      "ids": [
+        "17:267"
+      ],
+      "detail": "Added source-specific component description for the CMS mark and its text-cms-text currentColor context; geometry, 24×24 dimensions, and existing CMS token binding preserved."
+    },
+    {
+      "ids": [
+        "29:435",
+        "29:437",
+        "29:438",
+        "29:439",
+        "29:440",
+        "29:441",
+        "29:442",
+        "29:443",
+        "29:444"
+      ],
+      "detail": "Bound each existing vector fill to Theme/color/public-ink (VariableID:104:2063, var(--color-ink), #000000); retained all eight path geometries and the EVENODD rule on 29:442. Component remains 95.1724×36 HUG."
+    },
+    {
+      "ids": [
+        "45:218",
+        "45:225",
+        "57:124"
+      ],
+      "detail": "Updated the Brand documentation note and editable source metadata. The sync source property now shows the full paths apps/cms/src/components/atoms/logo.tsx and apps/web/src/components/brand/wordmark.astro; status remains Synced for the documented caller contexts."
+    },
+    {
+      "ids": [
+        "104:2053",
+        "104:2054",
+        "104:2055",
+        "104:2056",
+        "104:2057",
+        "104:2058",
+        "104:2060",
+        "104:2061",
+        "45:226",
+        "73:395",
+        "73:402"
+      ],
+      "detail": "Replaced the synthetic combined snippet with separate React and Astro caller examples. Added two H/V Auto Layout columns, a dark CMS mark sample, and a white public-site wordmark sample. Sample fills/padding/gaps use existing tokens; wrapper frames have no fill. All content heights HUG."
+    },
+    {
+      "ids": [
+        "29:435"
+      ],
+      "detail": "Restored the exact mapped Figma master name Brand/Wordmark; it now matches the manifest and component source map. No geometry or styling changed."
+    }
+  ],
+  "tokens": {
+    "cmsMark": {
+      "variable": "Theme/color/text",
+      "id": "VariableID:6:216",
+      "css": "var(--color-cms-text)",
+      "value": "#EFEFEE"
+    },
+    "publicWordmark": {
+      "variable": "Theme/color/public-ink",
+      "id": "VariableID:104:2063",
+      "css": "var(--color-ink)",
+      "value": "#000000",
+      "primitive": {
+        "name": "Base/color/neutral/000000",
+        "id": "VariableID:104:2062",
+        "css": "var(--color-black)"
+      }
+    },
+    "specimenSurface": {
+      "cmsCard": {
+        "variable": "Theme/color/surface",
+        "id": "VariableID:6:208"
+      },
+      "publicCard": {
+        "variable": "Base/color/neutral/ffffff",
+        "id": "VariableID:6:116"
+      }
+    },
+    "spacing": {
+      "rowGap": {
+        "name": "Spacing/xl",
+        "id": "VariableID:6:264",
+        "value": 24
+      },
+      "columnGap": {
+        "name": "Spacing/md",
+        "id": "VariableID:6:262",
+        "value": 12
+      },
+      "samplePadding": {
+        "name": "Spacing/lg",
+        "id": "VariableID:6:263",
+        "value": 16
+      }
+    }
+  },
+  "documentation": {
+    "frameId": "45:218",
+    "title": "Brand",
+    "sourceMetadata": "apps/cms/src/components/atoms/logo.tsx · apps/web/src/components/brand/wordmark.astro",
+    "status": "Synced",
+    "note": "Two separate source-backed assets: the CMS Logo is a 24px named SVG by default (alt=\"\" makes it decorative) and resolves currentColor through text-cms-text. The public-site Wordmark is custom SVG path lettering at 36px high; the aria-labeled white header link supplies text-ink (#000000). Its eight paths stay editable.",
+    "examples": [
+      {
+        "label": "CMS mark · 24px · named image by default",
+        "code": "// apps/cms/src/screens/login-screen.tsx\n<Logo />",
+        "specimen": {
+          "instanceId": "73:395",
+          "surface": "Theme/color/surface"
+        }
+      },
+      {
+        "label": "Public-site wordmark · 36px high · custom path lettering",
+        "code": "<!-- apps/web/src/layouts/BaseLayout.astro -->\n<a href=\"/\" aria-label={resolved.siteName} class=\"focus-ring inline-flex shrink-0 items-center text-ink\">\n  <Wordmark />\n</a>",
+        "specimen": {
+          "instanceId": "73:402",
+          "surface": "Base/color/neutral/ffffff"
+        }
+      }
+    ],
+    "layout": {
+      "exampleRowId": "104:2053",
+      "type": "HORIZONTAL Auto Layout",
+      "columns": [
+        "104:2054",
+        "104:2055"
+      ],
+      "actualGrid": false,
+      "sectionHeightAfter": 396,
+      "contentHeight": "HUG"
+    }
+  },
+  "statePatch": {
+    "components": {
+      "Icon/Brand": {
+        "id": "17:267",
+        "size": [
+          24,
+          24
+        ],
+        "layoutSizing": [
+          "HUG",
+          "HUG"
+        ],
+        "descriptionUpdated": true,
+        "geometryUpdated": false
+      },
+      "Brand/Wordmark": {
+        "id": "29:435",
+        "size": [
+          95.1724,
+          36
+        ],
+        "layoutSizing": [
+          "HUG",
+          "HUG"
+        ],
+        "vectorIds": [
+          "29:437",
+          "29:438",
+          "29:439",
+          "29:440",
+          "29:441",
+          "29:442",
+          "29:443",
+          "29:444"
+        ],
+        "colorVariable": "VariableID:104:2063",
+        "geometryUpdated": false,
+        "name": "Brand/Wordmark",
+        "previousName": "Brand / Wordmark"
+      }
+    },
+    "documentation": {
+      "Brand": {
+        "id": "45:218",
+        "pageId": "6:271",
+        "sourcePaths": [
+          "apps/cms/src/components/atoms/logo.tsx",
+          "apps/web/src/components/brand/wordmark.astro"
+        ],
+        "exampleRow": "104:2053"
+      }
+    }
+  },
+  "evidence": {
+    "preEditScreenshot": "/tmp/three-acts-figma-triads/logo/pre-edit.png",
+    "finalScreenshot": "/tmp/three-acts-figma-triads/logo/final.png",
+    "finalScreenshotSize": {
+      "width": 1048,
+      "height": 396
+    },
+    "structural": [
+      "Live masters are components on Masters page; Logo is 24×24 HUG and Wordmark is 95.1724×36 HUG.",
+      "Live vectors: 3 in Icon/Brand; 8 in Brand/Wordmark. Wordmark vector 29:442 retains EVENODD.",
+      "All eight Wordmark vectors bind to Theme/color/public-ink and report solid black #000000; geometry was not edited.",
+      "Brand section root is VERTICAL Auto Layout, width 1048, height 396 after edits, vertical sizing HUG.",
+      "Brand usage examples use a HORIZONTAL Auto Layout row with two VERTICAL Auto Layout columns; no GRID layout.",
+      "CMS and public specimen cards bind to their own source-backed surfaces, and spacing/padding bind to existing Spacing variables.",
+      "Live mapped master 29:435 is named Brand/Wordmark, exactly matching docs/design-system/component-source-map.json."
+    ],
+    "visual": "Reviewed the final 1048×396 section render: CMS mark is visible on a dark surface; public wordmark is black on a white preview; source snippets, labels, and two distinct assets remain legible.",
+    "mismatches": [
+      "Source Astro Wordmark remains currentColor-driven and its class prop may override the color; the Figma master represents the documented BaseLayout text-ink caller through an editable public-ink variable."
+    ],
+    "productCodeChanged": false,
+    "testsRun": false
+  },
+  "handoff": {
+    "verifier": "/root/component_triads/logo_verify",
+    "request": "Independently compare both live masters, public-ink binding, source metadata, caller snippets, and final section render."
+  }
+}

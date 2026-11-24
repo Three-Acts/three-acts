@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "task": "toggle",
+  "role": "verify",
+  "status": "PASS",
+  "scope": {
+    "source": "apps/cms/src/components/atoms/toggle.tsx",
+    "sourceArtifact": "/tmp/three-acts-figma-triads/toggle/code.json",
+    "designArtifact": "/tmp/three-acts-figma-triads/toggle/design.json",
+    "figmaFileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252"
+  },
+  "evidence": {
+    "figmaPages": {
+      "documentation": {
+        "name": "Components — Core",
+        "id": "6:271"
+      },
+      "masters": {
+        "name": "Masters",
+        "id": "60:2"
+      }
+    },
+    "nodes": {
+      "documentation": "61:186",
+      "docCodeSyncInstance": "61:189",
+      "compositionExample": "105:3261",
+      "componentSet": "61:220",
+      "masterBoard": "61:221",
+      "variants": {
+        "off": "61:196",
+        "on": "61:200",
+        "offFocus": "61:204",
+        "onFocus": "61:208"
+      }
+    },
+    "liveInspections": [
+      "Read-only figma_use inspection of the documentation node and descendants on page 6:271.",
+      "Read-only figma_use inspection of the component set and master board on page 60:2.",
+      "figma_get_screenshot documentation node 61:186, 1048x488 PNG.",
+      "figma_get_screenshot master board 61:221, 1048x134 PNG."
+    ],
+    "screenshots": {
+      "documentation": {
+        "path": "/tmp/three-acts-figma-triads/toggle/verify-doc-final.png",
+        "capturedNode": "61:186",
+        "size": [
+          1048,
+          488
+        ]
+      },
+      "masterBoard": {
+        "path": "/tmp/three-acts-figma-triads/toggle/verify-master-final.png",
+        "capturedNode": "61:221",
+        "size": [
+          1048,
+          134
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "area": "API and examples",
+      "status": "PASS",
+      "detail": "The editable Doc / Code sync instance points to apps/cms/src/components/atoms/toggle.tsx and reports Synced. The code example uses the real controlled API (`checked`, `onChange`) inside a FormField-owned label. The live composition shows the Read-only mode field label above a Toggle Off instance; no label prop, children slot, disabled API, loading API, or invented part is documented."
+    },
+    {
+      "area": "Variants and state",
+      "status": "PASS",
+      "detail": "The Switch component set has exactly four component children: Checked=false/true with State=Default/Focus. Off and On retain their mapped component IDs. Default text reads Off/On according to checked. Focus is a visual focus-visible treatment, not a new React prop. There is no Disabled variant or documentation row."
+    },
+    {
+      "area": "Geometry, spacing, and tokens",
+      "status": "PASS",
+      "detail": "Live properties show a 32x18 track with 3px inset and radius 9, a 12x12 ellipse thumb, 14px on-state travel (x=3 to x=17), and an 8px row gap. Fills bind to Theme/color/track (VariableID:6:212), Theme/color/accent (VariableID:6:220), Theme/color/text (VariableID:6:216), Theme/color/accent-ink (VariableID:6:223), and Theme/color/muted (VariableID:6:217). Track and thumb dimensions bind to Layout/switch/width (VariableID:7:6), Layout/switch/height (VariableID:7:7), and Layout/switch/thumb (VariableID:7:8); the gap binds to Spacing/sm (VariableID:6:261)."
+    },
+    {
+      "area": "Typography and focus",
+      "status": "PASS",
+      "detail": "Off/On labels use the existing CMS/UI/Body text style ID S:bf461ce8f8bd5502d923a8952b9bb81dc64a30aa (Inter Regular 400, 11.5/16), matching inherited source text-ui. The focus variants show a 2px Theme/color/accent outline with 2px offset around the control; the final documentation screenshot shows both focus specimens without clipping."
+    },
+    {
+      "area": "Layout constraints",
+      "status": "PASS",
+      "detail": "The documentation frame and master board are vertical Auto Layout with HUG height; the component set is horizontal Auto Layout and HUG height; each Toggle row and composition example HUGs content. The track and thumb use fixed dimensions matching the source-backed intrinsic control geometry. The inspected tree uses nested HORIZONTAL/VERTICAL Auto Layout and contains no GRID layout."
+    },
+    {
+      "area": "Visual documentation parity",
+      "status": "PASS",
+      "detail": "At readable scale the documentation has the title/status/source metadata, concise component behavior, editable source-shaped JSX, individual Default/Focus state examples, and a separate FormField composition example. The composed field label is above the control, all elements fit the HUG board, and the screenshot has no visible overlap or clipping."
+    }
+  ],
+  "findings": [],
+  "limitations": []
+}

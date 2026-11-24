@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "task": "code_editor",
+  "role": "verify",
+  "status": "PASS",
+  "summary": "The CodeEditor Figma master, state specimens, and documentation match the source API and visual constraints. The bounded viewport now clips at its 360px cap. The native Figma specimens remain static and do not execute CodeMirror callbacks.",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/code_editor/code.json",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/code-editor.tsx",
+      "apps/cms/src/components/atoms/form-field.tsx",
+      "apps/cms/src/components/editor/field-control.tsx"
+    ]
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/code_editor/design.json",
+    "status": "ready_for_verification",
+    "pageAncestry": {
+      "master": {
+        "nodeId": "21:217",
+        "ancestorFrame": "67:1422",
+        "pageId": "60:2",
+        "pageName": "Masters"
+      },
+      "documentation": {
+        "nodeId": "67:1412",
+        "pageId": "6:272",
+        "pageName": "Components — Fields"
+      },
+      "result": "PASS; design.json page metadata was corrected after independent ancestor lookup."
+    }
+  },
+  "checks": [
+    {
+      "id": "public-api-and-doc-sync",
+      "status": "PASS",
+      "evidence": "The source export is the named CodeEditor component only (CodeEditorProps is file-local, no children/slots/className/disabled/language prop). The editable Doc / Code example text contains a real CodeEditor call with id, labelledBy, optional describedBy, controlled value, onChange, readOnly and required. The Doc / Code sync instance exposes the exact source path and editable Code ahead status. The FormField composition uses the real caller API and explains that Control INSTANCE_SWAP is a Figma authoring aid, not a CodeEditor prop."
+    },
+    {
+      "id": "state-and-composition-parity",
+      "status": "PASS",
+      "evidence": "The editable and read-only specimens, and the nested controls in both Required and Error FormField instances, resolve to CodeEditor master 21:217. The read-only empty specimen renders No value. The Required example puts the required mark on FormField; the Error example owns the error text at FormField and uses invalid JSON text where tru is colored with the danger alias. No unsupported disabled, language, error, or compound child API is claimed."
+    },
+    {
+      "id": "viewport-sizing-and-layout",
+      "status": "PASS",
+      "evidence": "Independent Plugin API read after repair confirmed master 21:217 is HORIZONTAL, width FILL, height HUG, minHeight 180, maxHeight 360, overflowDirection VERTICAL and clipsContent true. Its Source child is width FILL, height HUG, minHeight 180 and clips content. Editable/read-only instances are width FILL, height HUG with inherited 180–360px bounds. Documentation frame 67:1412 is vertical Auto Layout, HUG height, with no min/max height. Traversed master descendants and all 64 documentation descendants contained no GRID layout or non-empty layout grid."
+    },
+    {
+      "id": "type-spacing-and-token-bindings",
+      "status": "PASS",
+      "evidence": "Figma binds the editor to JetBrains Mono 11.5px with 20px line height and CMS/UI/Code style. Master aliases bind the frame surface, strong border, default radius, gutter fill, subtle gutter text, code text and syntax ranges to the Theme, Layout, Spacing and Base variables. The invalid tru range and FormField error use color/danger; strings, numbers/booleans, property names and punctuation use the source success, draft, pending and muted colors. The frame has the source-shaped line-number and fold gutters, divider and fold marker."
+    },
+    {
+      "id": "render-and-documentation",
+      "status": "PASS",
+      "evidence": "Independent Figma screenshots show the 180px master viewport with line numbers, fold marker, divider and JSON syntax colors, plus the full documentation section with editable JSON, read-only No value, real CodeEditor JSX, Required FormField and Error FormField examples. The source path and Code ahead status are visible and editable."
+    },
+    {
+      "id": "interaction-contract",
+      "status": "PASS_SOURCE_VERIFIED",
+      "evidence": "Source confirms JSON mode is fixed, value/onChange are string-controlled, line wrapping is enabled, Tab does not indent, readOnly disables editing and sets aria-readonly, required sets aria-required only, and the content receives textbox/multiline/label/description attributes. The focus-within border/outline and editable active-line/gutter treatment are documented without inventing a Figma focus prop."
+    }
+  ],
+  "repairRecheck": {
+    "issue": "The initial root had clipsContent=false despite source overflow-hidden and a 360px maximum viewport.",
+    "reportedTo": [
+      "/root/component_triads/code_editor_design",
+      "/root/component_triads"
+    ],
+    "result": "Re-read live node 21:217 after the designer set clipsContent=true. It remains HUG, 180px minimum, 360px maximum and vertically scrollable. The final master render was captured and visually rechecked."
+  },
+  "evidence": {
+    "figmaFileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "masterNodeId": "21:217",
+    "documentationNodeId": "67:1412",
+    "documentationScreenshot": {
+      "path": "/tmp/code_editor_verify_doc.png",
+      "dimensions": "930x1800 screenshot of 1048x2030 node"
+    },
+    "finalMasterScreenshot": {
+      "path": "/tmp/code_editor_verify_master_final.png",
+      "dimensions": "1000x182"
+    },
+    "independentLiveReads": [
+      "CodeEditor master tree, component description, sizes, bound variables and text styles",
+      "Documentation frame hierarchy, editable Code Sync and Code example properties, state/composition instances, text ranges, layout and page ancestry",
+      "Post-repair master clipping and viewport properties"
+    ]
+  },
+  "limitations": [
+    "Figma specimens are static. CodeMirror keyboard editing, onChange delivery and runtime ARIA behavior were verified against source, not by interacting with a running CMS page.",
+    "CodeEditor master exposes no Figma component properties; readOnly and FormField states are shown as separate instances/examples. The documentation does not imply a disabled state or a Figma readOnly toggle."
+  ],
+  "findings": []
+}

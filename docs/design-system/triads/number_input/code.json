@@ -1,0 +1,182 @@
+{
+  "task": "number_input",
+  "component": "NumberInput",
+  "role": "code",
+  "status": "complete",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "sourceOfTruth": [
+    {
+      "path": "apps/cms/src/components/atoms/number-input.tsx",
+      "lines": "1-47",
+      "evidence": "Implementation and public component props."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "14-15, 54-58, 133-155",
+      "evidence": "Focus ring, surface shadow, and input classes."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-24, 34-37, 58-79, 98-100",
+      "evidence": "Typography, color, radius, and shadow tokens."
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "130-137, 398-403",
+      "evidence": "Stored-value conversion and sole production composition."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/form-field.tsx",
+      "lines": "35-79",
+      "evidence": "Label, description, required marker, validation, and error composition."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "1-13",
+      "evidence": "Editor-only barrel re-export."
+    },
+    {
+      "path": "packages/cms-schema/src/types.ts",
+      "lines": "35-54, 75-105",
+      "evidence": "Number field metadata and record value model."
+    },
+    {
+      "path": "node_modules/@base-ui/react/number-field/root/NumberFieldRoot.d.ts",
+      "lines": "14-116",
+      "evidence": "Installed Base UI defaults and NumberField capabilities; wrapper exposes only a subset."
+    },
+    {
+      "path": "node_modules/@base-ui/react/number-field/root/NumberFieldRoot.js",
+      "lines": "38-64",
+      "evidence": "Installed defaults used by NumberField.Root."
+    }
+  ],
+  "publicApi": {
+    "export": "Named export NumberInput from apps/cms/src/components/atoms/number-input.tsx; re-exported by apps/cms/src/components/atoms/editor.ts. It is intentionally absent from the eager atoms barrel.",
+    "props": [
+      {
+        "name": "value",
+        "type": "number | null",
+        "required": true,
+        "meaning": "Controlled raw numeric value; null represents an empty field."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number | null) => void",
+        "required": true,
+        "meaning": "Called with Base UI's next parsed number or null; event reason is discarded."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "meaning": "Forwarded to NumberField.Root for required validation."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "meaning": "Applied to the outer NumberField.Root div."
+      }
+    ],
+    "notExposed": [
+      "children",
+      "min",
+      "max",
+      "step",
+      "smallStep",
+      "largeStep",
+      "disabled",
+      "readOnly",
+      "name",
+      "id",
+      "format",
+      "locale",
+      "allowWheelScrub",
+      "allowOutOfRange",
+      "snapOnStep",
+      "inputRef",
+      "event details"
+    ],
+    "notAnApi": "NumberField.Root/Group/Input/Increment/Decrement and the visual stepper are internal anatomy. Do not represent them as separately exported product components or invent public variants."
+  },
+  "controlledExample": "<NumberInput onValueChange={(next) => onUpdateValue(field.key, next)} required={field.required} value={toNumberValue(value)} />",
+  "exactAssembly": "<NumberField.Root className={className} format={{ useGrouping: false, maximumFractionDigits: 20 }} onValueChange={(next) => onValueChange(next)} required={required} value={value}>\n  <NumberField.Group className=\"flex items-stretch gap-1\">\n    <NumberField.Input className={cn(inputVariants(), \"flex-1 tabular-nums\")} />\n    <div className=\"flex shrink-0 flex-col pointer-coarse:flex-row gap-0.5\">\n      <NumberField.Increment aria-label=\"Increase\" className={stepper}><ChevronUp size={11} /></NumberField.Increment>\n      <NumberField.Decrement aria-label=\"Decrease\" className={stepper}><ChevronDown size={11} /></NumberField.Decrement>\n    </div>\n  </NumberField.Group>\n</NumberField.Root>",
+  "callerComposition": {
+    "productionCaller": "apps/cms/src/components/editor/field-control.tsx:398-403",
+    "composition": "FieldControl renders FormField(label=field.label, description=field.helpText, error=error, required=field.required) containing NumberInput; its callback updates field.key and its value is normalized through toNumberValue.",
+    "conversion": "toNumberValue returns null for empty string/null/undefined, Number(value) for numeric-coercible values, and null for NaN. It does not reject Infinity.",
+    "fieldSchema": "The shared number field is PrimitiveField metadata with no numeric min/max/step properties. The demo number field uses key=quantity, label=Number, help text 'Type a value or use the stepper buttons.'; sample stored value is 24.",
+    "labelAndValidation": "Base UI Field.Root in FormField auto-associates Base UI NumberField with Field.Label and Field.Description. The required asterisk belongs to FormField. FormField.error marks the field invalid and renders Field.Error; NumberInput itself has no label/error props."
+  },
+  "numberSemantics": {
+    "valueMode": "Controlled: required value prop is passed directly to NumberField.Root and onValueChange is forwarded unchanged. Empty/null remains null.",
+    "parseAndDisplay": "Base UI NumberField provides locale-aware number parsing. The component sets Intl format useGrouping=false and maximumFractionDigits=20 to avoid thousands separators and preserve precision beyond Base UI's default three displayed fraction digits. It does not set locale, so the runtime locale applies.",
+    "range": "No min or max is passed, and the CMS field schema has no numeric bounds. Values are not component-bounded.",
+    "steps": "The wrapper passes no step props. Installed Base UI defaults are step=1, smallStep=0.1 (Alt modifier), and largeStep=10 (Shift modifier); increment/decrement buttons and arrow-key stepping use the library behavior. snapOnStep defaults false. No ScrubArea is assembled; allowWheelScrub defaults false.",
+    "required": "Optional required is passed to NumberField.Root. No name/form props are exposed."
+  },
+  "visualContract": {
+    "outer": "NumberField.Root receives optional className only. NumberField.Group is a flex row with items-stretch and 4px gap. In FormField's single-column grid it stretches to the available field width.",
+    "input": {
+      "classes": "inputVariants() + flex-1 + tabular-nums",
+      "sizing": "min-height 28px (min-h-7), width 100%, horizontal padding 8px (px-2), vertical padding 4px (py-1); no fixed height. 11.5px / 18px text field scale plus 2px border and 8px vertical padding yields 28px minimum.",
+      "shapeAndSurface": "3px radius; 1px cms-line-strong border (#373736); cms-surface fill (#232323); cms-text (#EFEFEE); inset well shadow; transition-colors.",
+      "states": "Focus-visible changes border to cms-accent (#2064EC) and draws a 3px solid same-color / 20% outline with zero offset. Base classes include invalid border cms-danger and /25% outline for data-invalid or aria-invalid, and disabled cursor/50% opacity selectors. The wrapper exposes no disabled prop, so disabled styling is not reachable via its public API; FormField.error can produce invalid state. Placeholder color is cms-subtle (#9A9A98) if placeholder text is supplied externally, but this wrapper sets no placeholder."
+    },
+    "steppers": {
+      "layout": "Two internal native Base UI buttons in a shrink-0 flex column with 2px gap; pointer-coarse switches them to a row. Buttons flex to share the column height.",
+      "sizing": "20px width at fine pointer (w-5); 40px square each on coarse pointer (pointer-coarse:size-10). No fixed desktop button height; field group is at least 28px from the input, while coarse-pointer buttons establish a 40px minimum control height.",
+      "style": "3px radius; cms-surface fill; cms-muted icon (#A8A8A7); hover cms-raised fill (#2E2E2D) and cms-text; control shadow; transition-colors; shared 2px focus-visible ring with 2px offset in cms-accent.",
+      "icons": "ChevronUp above ChevronDown, Lucide icons at 11px with default Lucide stroke; buttons have accessible names Increase and Decrease."
+    },
+    "tokens": {
+      "type": [
+        "--font-sans: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif",
+        "--text-field: 11.5px",
+        "--text-field--line-height: 18px"
+      ],
+      "colors": [
+        "cms-surface #232323",
+        "cms-raised #2E2E2D",
+        "cms-line-strong #373736",
+        "cms-text #EFEFEE",
+        "cms-muted #A8A8A7",
+        "cms-subtle #9A9A98",
+        "cms-accent #2064EC",
+        "cms-danger #e4715c"
+      ],
+      "shapeAndSpacing": [
+        "cms-sm radius 3px",
+        "Tailwind spacing follows the 4px compact grid: gap-1=4px, gap-0.5=2px, px-2=8px, py-1=4px, min-h-7=28px, w-5=20px, size-10=40px"
+      ],
+      "shadows": [
+        "cms-well: inset 0px 2px 6px rgb(0 0 0 / 0.15)",
+        "cms-control: inset 0 0.5px 0.5px rgb(255 255 255 / 0.1), 0 0.5px 1px rgb(0 0 0 / 0.8)"
+      ]
+    },
+    "states": [
+      "default",
+      "focus-visible",
+      "hover on increment/decrement",
+      "invalid through containing FormField error",
+      "required via containing FormField label marker and NumberField validation"
+    ],
+    "absentStates": [
+      "No public disabled or read-only state; no min/max disabled edge state; no error/help text inside NumberInput itself; no placeholder set; no explicit numeric size variants."
+    ]
+  },
+  "designerAcceptance": [
+    "Represent one public NumberInput wrapper with internal input plus Increase/Decrease controls; keep internal Base UI parts labeled as anatomy, not exported subcomponents.",
+    "Use a real composition with FormField label/description/required/error context for the documented field example; include an individual control and separate composed field example.",
+    "Preserve controlled number|null behavior and 20-fraction-digit ungrouped display; don't add min/max/step or disabled/readOnly properties to the wrapper API.",
+    "Input is fill-width, HUG height with 28px minimum at fine pointer; coarse-pointer stepper buttons are 40px square and increase total minimum height accordingly.",
+    "Show accessible Increase/Decrease button names and up/down chevrons; verify focus, hover, invalid/error, and coarse-pointer row layout. Avoid asserting an error or disabled variant unsupported by the actual component API."
+  ],
+  "sourceParityRisks": [
+    "The component has one named export, not a compound component family; only the outer NumberInput is public.",
+    "Required is native validation state and the visual required asterisk appears in FormField, not NumberInput.",
+    "The base component defines no min/max/step public props; Base UI's implicit step defaults are inherited and should be recorded as implementation behavior rather than new variant properties.",
+    "Input invalid CSS is available because it is inside Base UI Field context, but disabled CSS classes in shared inputVariants are not exposed through NumberInput's wrapper props."
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "artifact": "code",
+  "task": "glyph_ellipsis_vertical",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "component": {
+    "title": "Icon/EllipsisVertical",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "catalogKey": "Icon/EllipsisVertical",
+      "id": null,
+      "source": "output/figma/.triad-runtime/manifest.json task glyph_ellipsis_vertical",
+      "ownership": "new vertical glyph identity; this source role did not inspect or mutate Figma. Resolve current native IDs and page ancestry before assigning a node."
+    },
+    "distinctFromExistingHorizontalIcon": {
+      "catalogKey": "Icon/Ellipsis",
+      "nodeId": "17:144",
+      "ledgerSource": "docs/design-system/figma-state.json and docs/design-system/triads/icons/design.json",
+      "identityRule": "Preserve the horizontal master and its identity. It is three horizontally aligned circles (centers 5, 12, and 19 on y=12), while this icon has three vertically aligned circles (centers 12 on y=5, 12, and 19). Do not rename, redraw, replace, or rewrite Icon/Ellipsis as this glyph."
+    }
+  },
+  "sources": [
+    {
+      "path": "output/figma/.triad-runtime/manifest.json",
+      "evidence": "lines 4669-4690; newly registered Icon/EllipsisVertical task, source paths, dependency, role set and lookup/ownership notes",
+      "sha256": "214feb936bfb48f33225556a3bec1a8684673e1c270fdc626f3560ed9e1ec8a1"
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "evidence": "lines 428 and 1248; currently recorded distinct Icon/Ellipsis node 17:144; used only to guard the existing horizontal identity",
+      "sha256": "c2b0946e19cae1a75bb8fdd2aab515d1b265ebaf1ac1a573be335f6c8ede41c5"
+    },
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 20-29 and 54-65; installed release, module/type entrypoints, license and React peer range",
+      "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+    },
+    {
+      "path": "apps/cms/package.json",
+      "evidence": "line 30; CMS declares lucide-react ^1.21.0; installed workspace package is 1.43.0",
+      "sha256": "5675b2407fa1d2e963adc2c29a73a688cd399bc68971201fe40edf527f1e4379"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/ellipsis-vertical.mjs",
+      "evidence": "lines 10-23; source icon name, 24-unit viewBox basis, three exact circle primitives, more-vertical alias and component factory call",
+      "sha256": "fe2d4ab33592fdd669feb12408e6fab6b187c128564db09f3c4c2ae7282b6eef"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/ellipsis.mjs",
+      "evidence": "lines 10-23; horizontal Ellipsis has distinct circle coordinates and more-horizontal alias",
+      "sha256": "90a72788bd5bb0822b58f0a8fe0ca958bd716187e171e06b258028228718a7e5"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "lines 84-85; public named export EllipsisVertical and its other aliases resolve from ellipsis-vertical.mjs, independently of Ellipsis/MoreHorizontal",
+      "sha256": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 26-42 and 7793-7803; Lucide SVG-prop/ref contract and EllipsisVertical declaration as LucideIcon",
+      "sha256": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; generated icon is a forwardRef component that passes SVG props and ref to the shared Icon renderer",
+      "sha256": "6f297f05af57cee3666003c8abd9cbe06e4ee87d91bd16e4f028ad423dfd4dcf"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; size, width, height, stroke and color defaults/overrides; SVG props and SVG ref are forwarded",
+      "sha256": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; SVG defaults are 24x24, 0 0 24 24, fill none, currentColor stroke, width 2, round caps and joins",
+      "sha256": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-23 and 32-50; icon-sized viewBox, alias CSS class, size/width/height and stroke behavior, and aria-hidden default when there is no accessibility prop",
+      "sha256": "e11f21271e487c66ee6f6e775381a0c44f271d0766a3c83a428b323dd565d9e1"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs",
+      "evidence": "lines 8-15; aria-*, role and title props count as accessibility props",
+      "sha256": "b84c7766a7244a62c37c739c0f2bb5be3db0037a601b7254454896abb46c393a"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "evidence": "lines 3 and 515-544; imports EllipsisVertical and uses size={15} with aria-hidden=true in MoreActions menu trigger; trigger owns its accessible name and disabled state; menu/actions behavior belongs to the caller",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "The supplemental SVG donor object for EllipsisVertical is absent (verified key lookup); existing Ellipsis donor is horizontal. Lucide installed ESM icon data is the geometry source of truth for this task.",
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2 shared icon source/API contract; confirms named exports are forwardRef SVG icons and source glyphs default to 24x24 / strokeWidth 2",
+      "sha256": "e774b1858bf604ac73524ab554f4adf49c89fddcbfc63a48f2c15045dda31bb9"
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3 shared icon design contract; maps the distinct horizontal Icon/Ellipsis master to 17:144 and documents 16x16 / 1px catalog masters",
+      "sha256": "8dc032892d40421efe38bacabb85bbd91b3217cbaf1bfaa7a49b75b878de691a"
+    },
+    {
+      "path": "docs/design-system/triads/icons/verify.json",
+      "evidence": "independent PASS for the existing icon family; included as horizontal-master baseline context, not as verification evidence for this newly manifested vertical glyph",
+      "sha256": "0fa9801563ae4dd7a167e15c55ae349ea8703cd780b8d81bdd1b7ea96e798813"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "appDeclaredRange": "^1.21.0",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "publicApi": {
+    "catalogKey": "Icon/EllipsisVertical",
+    "import": "import { EllipsisVertical } from \"lucide-react\";",
+    "publicExport": "EllipsisVertical",
+    "implementationExport": "EllipsisVertical",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "ellipsis-vertical",
+    "packageAliases": [
+      "EllipsisVerticalIcon",
+      "LucideEllipsisVertical",
+      "LucideMoreVertical",
+      "MoreVertical",
+      "MoreVerticalIcon"
+    ],
+    "type": "LucideIcon: React ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "All SVGSVGElement props plus size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. SVG children are generic SVG prop passthrough, not a curated child slot or composition API.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "propBehavior": "size sets SVG width and height; explicit width and height override independently; SVG props and ref are forwarded. strokeWidth is expressed in viewBox user units unless absoluteStrokeWidth is enabled; nonScalingStroke requests vector-effect=non-scaling-stroke.",
+    "accessibility": "Lucide defaults aria-hidden=true when no aria-*, role, title or child content is supplied. This caller explicitly supplies aria-hidden=true. The glyph itself has no role, name, focusability, menu trigger, or interaction behavior.",
+    "slotContract": "No curated child slot, variants, component state, or interaction. Generic SVG children are forwarded by Lucide and do not form an icon composition contract."
+  },
+  "geometry": {
+    "sourceVectorName": "ellipsis-vertical",
+    "sourceAlias": "more-vertical",
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor in React",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "circle",
+        "cx": 12,
+        "cy": 12,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 12,
+        "cy": 5,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 12,
+        "cy": 19,
+        "r": 1
+      }
+    ],
+    "serializedDonor": "scripts/figma/icons.json has no EllipsisVertical key; do not take the horizontal Ellipsis SVG there as a substitute.",
+    "nominalRenderedStrokePxAtCallerSize15": 1.25,
+    "renderedSizeAtCurrentCallsite": "15x15 CSS px, viewBox remains 24x24; caller uses default strokeWidth=2 and currentColor."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "3, 515-544",
+      "jsx": "import { EllipsisVertical } from \"lucide-react\";\n\nexport function MoreActions() {\n  // State and visibility are owned by the parent editor.\n  if (!compact || !collection) return null;\n  const items = [\n    ...(editable && canCreate(collection) ? [{ label: \"Duplicate\", onSelect: () => actions.duplicate() }] : []),\n    ...(editable && !autosaves && isDirty && actions.discard ? [{ label: \"Discard changes\", onSelect: () => confirm(\"discard\") }] : []),\n    { label: \"Delete\", onSelect: () => confirm(\"delete\") }\n  ];\n  return (\n    <Menu.Root>\n      <Menu.Trigger aria-label=\"More actions\" disabled={busy}>\n        <EllipsisVertical aria-hidden=\"true\" size={15} />\n      </Menu.Trigger>\n      {/* Popup positioning, actions, and confirmation handlers belong to MoreActions. */}\n    </Menu.Root>\n  );\n}",
+      "sourceExactness": "The snippet condenses the source only to expose the caller contract; JSX surrounding the exact icon call at lines 534-537 is <Menu.Trigger aria-label=\"More actions\" className={cn(buttonVariants({ variant: \"normal\" }), \"px-1.5\")} disabled={busy}><EllipsisVertical aria-hidden=\"true\" size={15} /></Menu.Trigger>.",
+      "renderedSizePx": 15,
+      "callerBehavior": "MoreActions returns null unless compact and collection are true. Menu entries depend on editable, canCreate, autosaves, dirty state and discard availability; Delete is always included after the guard. The trigger is named More actions and disabled while busy. None of those states or behaviors belong to the glyph."
+    }
+  ],
+  "sharedIconsContract": {
+    "sourceArtifact": "docs/design-system/triads/icons/code.json revision 2; design artifact revision 3",
+    "canonicalDesignTarget": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "foregroundVariableId": "VariableID:6:216",
+      "foregroundVariableName": "Theme/color/text"
+    },
+    "sourceStatus": "The shared icon catalog uses 16x16 / 1px optical-stroke design masters, while installed Lucide source defaults to 24x24 / 2 user units and this caller requests size=15. Source/design sizing is ahead and must be represented honestly; the React icon remains currentColor and inherits the caller's text color.",
+    "existingHorizontalMaster": {
+      "catalogKey": "Icon/Ellipsis",
+      "nodeId": "17:144",
+      "geometry": "three horizontally arranged circles",
+      "state": "preserve; distinct master and catalog identity"
+    }
+  },
+  "ownershipLimits": {
+    "sourceRoleMayOwn": "This source contract only: installed package API/defaults and geometry, one actual source caller, source hashes, and explicit relationship to the horizontal Ellipsis master.",
+    "sourceRoleDidNotOwn": [
+      "Figma inspection, Figma node assignment, design changes, verification or claims of native-state acceptance",
+      "record-editor product code or app behavior changes",
+      "the existing Icon/Ellipsis horizontal node 17:144, its name, geometry, references or documentation",
+      "shared icons files or shared/global design-system ledgers"
+    ],
+    "handoffToDesign": "Resolve native targets through the approved shared broker and current native state before assigning IDs. Create or update only the distinct Icon/EllipsisVertical ownership declared by the manifest; preserve the existing horizontal Icon/Ellipsis at 17:144. Use exact three-circle vertical geometry and distinguish glyph documentation from the MoreActions menu composition.",
+    "handoffToVerify": "Independently compare the native vertical glyph and documentation against the source geometry/API and the design role's current evidence. This code artifact is not verification."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Confirm the vertical icon has exactly three circles at (12,5), (12,12), and (12,19), radius 1, viewBox 0 0 24 24, stroke currentColor and source defaults 2 / round / round.",
+    "Keep Icon/Ellipsis at 17:144 unchanged; it is the distinct horizontal orientation with circle centers (5,12), (12,12), and (19,12). Do not rename or replace it.",
+    "Represent the installed public export, generic SVG props/ref contract, source size={15}, and caller-owned accessibility and menu behavior accurately.",
+    "Treat the absent scripts/figma/icons.json EllipsisVertical donor as absent; do not claim donor parity or copy horizontal Ellipsis geometry.",
+    "No product code, Figma state, shared icon artifact or ledger was modified by the code role."
+  ]
+}

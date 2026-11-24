@@ -1,0 +1,201 @@
+{
+  "artifact": "code",
+  "task": "glyph_settings2",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/Settings2",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:74",
+      "catalogKey": "Icon/Settings2",
+      "ownership": "Preserve the existing master/component ID. This source role inspected the repository only and did not inspect or mutate Figma."
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 25-29, 59-60; installed lucide-react 1.43.0, ESM/type entry points and React peer support."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/settings-2.mjs",
+      "evidence": "lines 8-23; runtime icon data name settings-2, 24-unit size, two paths and two circles; Settings2 is created from this data."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 1474; public Settings2 named export re-exports the settings-2 module default (along with LucideSettings2 and Settings2Icon names)."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42, 17998-18008, 27377; LucideProps and LucideIcon definitions, Settings2 declaration and named export."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-53; forwardRef SVG renderer, context/package defaults, size/width/height and color/stroke handling, generic child forwarding and accessibility-prop detection."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "default SVG attributes: 24x24 dimensions and viewBox, fill none, currentColor stroke, stroke-width 2, round caps and joins."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-50; viewBox comes from icon data, size sets both dimensions, width/height can override independently, default aria-hidden is applied when no a11y prop is given."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs",
+      "evidence": "lines 8-15; aria-*, role or title count as accessibility props."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "Settings2 entry; supplemental serialized 24x24 SVG donor with the same four primitives, round caps/joins and black stroke. This is not product runtime source."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "evidence": "lines 1-2, 9-12, 22-46; Settings2 is a LucideIcon entry for the Site tab and renders at 14px inside the interactive workspace tab button."
+    },
+    {
+      "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+      "evidence": "lines 3, 153-161; Settings2 renders at 16px as an explicitly aria-hidden icon in the empty site-settings visual."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 14-15, 27-31; shared focusRing and forcedCurrentClass utilities used by WorkspaceTabs, not by the glyph itself."
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2; existing shared icon contract maps Icon/Settings2 to the same four source primitives and identifies the catalog design target."
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3; shared catalog records a 16x16, 1px optical-stroke target and marks the catalog Design ahead of source sizing."
+    },
+    {
+      "path": "docs/design-system/triads/icons/verify.json",
+      "evidence": "PASS; existing catalog audit reports 39/39 vector primitive-count parity, preserved IDs, 16x16 masters, 1px strokes and shared foreground binding. This is shared-catalog evidence, not a fresh inspection of target 17:74 by this code role."
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Settings2",
+    "import": "import { Settings2 } from \"lucide-react\";",
+    "publicExport": "Settings2",
+    "implementationExport": "Settings2",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "settings-2",
+    "componentType": "LucideIcon: React ForwardRefExoticComponent accepting Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>; ref targets SVGSVGElement.",
+    "props": "LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean. Standard SVG props include className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children.",
+    "sizingProps": "size sets width and height; explicit width and height override independently. strokeWidth defaults to 2 source/viewBox units. absoluteStrokeWidth normalizes stroke width to rendered size; nonScalingStroke requests vector-effect=non-scaling-stroke.",
+    "accessibility": "Lucide emits aria-hidden=true when no children, aria-* prop, role or title is passed. The glyph has no state or action; accessibility naming and interaction belong to its host. Current WorkspaceTabs relies on Lucide default hiding; the site-settings callsite explicitly uses aria-hidden=true.",
+    "slotAndVariantContract": "No curated child slot, compound API, variants, state or interaction. Generic SVG children may be passed through SVGProps but are not an icon composition API."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "defaultStroke": "currentColor (scripts/figma/icons.json serializes the supplemental donor as #000000)",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M14 17H5"
+      },
+      {
+        "element": "path",
+        "d": "M19 7h-9"
+      },
+      {
+        "element": "circle",
+        "cx": 17,
+        "cy": 17,
+        "r": 3
+      },
+      {
+        "element": "circle",
+        "cx": 7,
+        "cy": 7,
+        "r": 3
+      }
+    ],
+    "sourceVectorProof": "The installed settings-2.mjs icon data and scripts/figma/icons.json Settings2 donor contain the same two paths and two circles."
+  },
+  "sizing": {
+    "packageDefault": "24x24 CSS px with a 24x24 viewBox and strokeWidth=2.",
+    "sizeProp": "size sets the rendered SVG width and height without changing the 24x24 viewBox. Width and height can be overridden separately. No current Settings2 callsite requests absoluteStrokeWidth or nonScalingStroke.",
+    "callsiteExplicitSizes": [
+      {
+        "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+        "lines": "9-12, 22-46",
+        "sizePx": 14,
+        "jsx": "<Icon size={14} />",
+        "context": "The icon component held in the Site tab entry; rendered inside each tab button alongside its visible label.",
+        "nominalRenderedStrokePx": 1.167
+      },
+      {
+        "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+        "lines": "153-161",
+        "sizePx": 16,
+        "jsx": "<Settings2 size={16} aria-hidden=\"true\" />",
+        "context": "Decorative glyph centered in a 36x36 settings illustration well.",
+        "nominalRenderedStrokePx": 1.333
+      }
+    ],
+    "callsiteRangePx": {
+      "minimum": 14,
+      "maximum": 16
+    },
+    "designMaster": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "evidence": "Shared Icons design.json revision 3 and verify.json PASS report the 16x16/1px catalog standard; confirm the live target 17:74 independently."
+    },
+    "sourceDesignDifference": "The icon source defaults to 24x24/strokeWidth 2 and callers explicitly render it at 14px or 16px. The shared catalog target is 16x16 with 1px optical stroke. The 14px workspace-tab usage has a nominal 1.167px stroke; the 16px empty-state usage has a nominal 1.333px stroke. Keep the source/catalog sizing mismatch visible as Design ahead."
+  },
+  "colorAndTokens": {
+    "sourceColorAlias": "Settings2 has no CMS wrapper or glyph-specific color token. Lucide defaults the SVG stroke to currentColor; SVG color/stroke props and className can override it.",
+    "callerColor": [
+      "WorkspaceTabs button supplies text-cms-text when active, text-cms-muted when inactive, and text-cms-text on hover; its glyph inherits that current text color. forcedCurrentClass paints the active location with system Highlight colors in forced-colors mode.",
+      "The site-settings illustration well supplies text-cms-muted; its glyph inherits that current text color."
+    ],
+    "expectedCatalogBinding": {
+      "variableId": "VariableID:6:216",
+      "name": "Theme/color/text (resolved name color/text)",
+      "role": "Shared icon foreground/stroke variable on existing catalog masters, as reported in the shared Icons design and verification artifacts."
+    },
+    "sourceDesignDifference": "The Figma catalog uses an explicit shared foreground variable. Product React SVGs inherit currentColor from each caller and are not individually bound to this Figma variable."
+  },
+  "callerLayoutAndBehavior": {
+    "glyph": "One SVG with no intrinsic padding/margin, state, click handler, button role or focus behavior. It inherits host color and uses only the callsite size.",
+    "workspaceTabs": {
+      "host": "A type=button control in a nav aria-labeled Workspace; the tab button owns aria-current and onClick/onChange behavior.",
+      "spacing": "The button uses items-center, gap-1.5 (6px), horizontal px-2 and h-6 with pointer-coarse:min-h-10. The glyph is 14px; label is visible text and supplies the button name.",
+      "iconAccessibility": "No aria prop is supplied on the dynamically rendered Icon. Lucide therefore emits aria-hidden=true by default; the visible label remains the button name."
+    },
+    "siteSettingsEmptyState": {
+      "host": "A 36x36 span using grid place-items-center, rounded-cms-lg, bg-cms-surface, text-cms-muted and shadow-cms-control.",
+      "spacing": "The surrounding centered empty state uses gap-3; the icon itself has no added gap or padding.",
+      "iconAccessibility": "The source callsite explicitly marks the decorative SVG aria-hidden=true."
+    }
+  },
+  "truthfulExamples": [
+    {
+      "source": "apps/cms/src/components/workspace/workspace-tabs.tsx:1-2, 9-12, 22-46",
+      "jsx": "import { Database, FileText, Settings2 } from \"lucide-react\";\nimport type { LucideIcon } from \"lucide-react\";\n\nconst tabs: Array<{ id: WorkspaceTab; label: string; icon: LucideIcon }> = [\n  { id: \"cms\", label: \"CMS\", icon: Database },\n  { id: \"site-settings\", label: \"Site\", icon: Settings2 },\n  { id: \"page-settings\", label: \"Page\", icon: FileText }\n];\n\nexport function WorkspaceTabs({ activeTab, available, onChange }: WorkspaceTabsProps) {\n  return (\n    <nav aria-label=\"Workspace\" className=\"flex items-center gap-0.5\">\n      {tabs\n        .filter((tab) => available.includes(tab.id))\n        .map(({ id, label, icon: Icon }) => {\n          const active = id === activeTab;\n\n          return (\n            <button\n              aria-current={active ? \"page\" : undefined}\n              className={cn(\n                \"inline-flex h-6 pointer-coarse:min-h-10 items-center gap-1.5 rounded-cms px-2 text-ui transition-colors\",\n                active ? cn(\"bg-cms-raised font-medium text-cms-text\", forcedCurrentClass) : \"text-cms-muted hover:bg-cms-surface hover:text-cms-text\",\n                focusRing\n              )}\n              key={id}\n              onClick={() => onChange(id)}\n              type=\"button\"\n            >\n              <Icon size={14} />\n              {label}\n            </button>\n          );\n        })}\n    </nav>\n  );\n}"
+    },
+    {
+      "source": "apps/cms/src/components/settings/site-settings-view.tsx:153-161",
+      "jsx": "<div className=\"grid max-w-sm justify-items-center gap-3 text-center\">\n  <span className=\"grid size-9 place-items-center rounded-cms-lg bg-cms-surface text-cms-muted shadow-cms-control\">\n    <Settings2 size={16} aria-hidden=\"true\" />\n  </span>\n  <div className=\"grid gap-1\">\n    <p className=\"m-0 text-ui-lg font-semibold text-cms-text\">No site settings yet</p>\n    <p className=\"m-0 text-ui text-cms-subtle\">\n      Create them to set the site name, title template, and the SEO and social defaults every page falls back to.\n    </p>\n  </div>\n  <Button disabled={isCreating} onClick={handleCreate} variant=\"primary\">\n    {isCreating ? \"Creating…\" : \"Create site settings\"}\n  </Button>\n</div>"
+    }
+  ],
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve the existing Figma Icon/Settings2 component ID 17:74 and compare its vector against the source: paths M14 17H5 and M19 7h-9; circles center (17,17) r3 and center (7,7) r3. Do not redraw or add internal parts.",
+    "Independently inspect target 17:74 in Figma. Shared Icons artifacts report a 16x16 master, 1px optical stroke, round caps/joins, and shared foreground Theme/color/text binding VariableID:6:216; do not treat those artifacts as a substitute for a live check.",
+    "Keep one decorative SVG glyph, with no state, click handler, button role, curated slot or invented variants. WorkspaceTabs owns visible Site label, tab state, keyboard/button interaction, and inherited color; site-settings empty-state uses explicit aria-hidden.",
+    "Document source sizes exactly: package default 24x24 / strokeWidth 2; WorkspaceTabs requests 14px; site-settings empty state requests 16px. Catalog target 16x16 / 1px is Design ahead of source defaults and the 14px callsite.",
+    "Do not include the containing workspace button, 36px illustration well, or surrounding controls as part of the glyph master. Keep the two source examples truthful and retain the target ID.",
+    "Source and product files were read only; this role changed no product code and made no Figma calls."
+  ]
+}

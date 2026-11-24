@@ -1,0 +1,170 @@
+{
+  "agent": "asset_tile_caption_design",
+  "status": "design_complete_verification_pending",
+  "component": "AssetTile.Caption",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_caption/code.json",
+    "sha256": "085189833a8109c751d8d1d96b56e50273ed548828e41bc1c12037d2f1c34e66"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "ownership": "Caption master and Caption-specific docs only; shared AssetTile intro/composed example and siblings preserved."
+  },
+  "actualPageAssertions": {
+    "captionMaster": {
+      "rootId": "62:3321",
+      "actualPageId": "60:2",
+      "actualPageName": "Masters",
+      "scopeUsedForMutation": "*"
+    },
+    "captionDocumentation": {
+      "sectionId": "133:3558",
+      "docsRootId": "62:3303",
+      "actualPageId": "6:272",
+      "actualPageName": "Components — Fields",
+      "scopeUsedForMutationAndRender": "KYhh7BX4OwVVbUPkaRwN7Z/6:272"
+    }
+  },
+  "sourceParity": {
+    "source": "apps/cms/src/components/atoms/asset-tile.tsx:88-90,188-201",
+    "publicMember": "AssetTile.Caption on the exported AssetTile object; no standalone Caption export or CaptionProps export.",
+    "props": "Required children: ReactNode. No named slots or other Caption props.",
+    "behavior": "Returns exactly the supplied children in a React Fragment. It emits no DOM element, layout, style, semantics, dimensions, responsive behavior, event handler, or state.",
+    "caller": "ImageCard under AssetTile.Details supplies either its read-only Alt paragraph, an editable Field/Label/Input composition, null for empty read-only alt text, or omits Caption when showAltText is false.",
+    "designRepresentation": "The empty Figma Children SLOT represents ReactNode children. The component frame and slot are a design-time editing affordance only; the doc explicitly states that they do not imply a runtime wrapper."
+  },
+  "masterUpdate": {
+    "componentId": "62:3321",
+    "property": "Children#62:2 (SLOT)",
+    "before": "The slot contained a default Input instance and the Caption/slot added 4px/6px item spacing; neither is owned by source Caption.",
+    "after": {
+      "component": {
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "itemSpacing": 0,
+        "fills": [],
+        "strokes": [],
+        "boundVariables": {}
+      },
+      "slot": {
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "itemSpacing": 0,
+        "childCount": 0,
+        "height": 0.0001
+      },
+      "description": "Documents a children-only React Fragment pass-through; the slot adds no DOM wrapper, styling, spacing, or semantics."
+    },
+    "preservedInstanceEvidence": {
+      "beforeRegisteredPageCount": 7,
+      "currentRegisteredPageCount": 8,
+      "currentPageBreakdown": {
+        "Masters (60:2)": 3,
+        "Components — Fields (6:272)": 5,
+        "other registered pages": 0
+      },
+      "existingSlotChildOverridesPreserved": true,
+      "allCurrentLiveSlotsHaveAltTextAndInput": true,
+      "noInstanceRootRemovedByCaptionMutation": true,
+      "apiEnumerationNote": "At the mutation boundary, ComponentNode.getInstancesAsync returned 10 objects; 7 had PAGE ancestors on registered pages and 3 did not. A later independent scan of the 10 registered PAGE IDs found 8 reachable instances (the original 7 plus the sibling-created Fields instance I133:4243;62:3318;133:4264). The final getInstancesAsync read returned 12 objects, of which 4 lacked PAGE ancestors. API result length is therefore not used as the live page instance count.",
+      "evidence": "Before deleting the default master Input, the 7 registered-page instances had caller-provided Alt text/Input slot content; an immediate before/after comparison showed those children unchanged. The independent final page scan found 8 live instances, all with the expected Alt text/Input children."
+    },
+    "removedNodeIds": [
+      "62:3323"
+    ]
+  },
+  "documentationUpdate": {
+    "docsRootId": "62:3303",
+    "existingSharedNodesPreserved": true,
+    "appendMethod": "Re-read live root children while holding the registered Fields-page lock, cloned the existing sibling part-doc pattern, and appended the unique Caption subtree after the live last child.",
+    "sectionId": "133:3558",
+    "sectionName": "AssetTile.Caption / Part docs",
+    "sectionSize": {
+      "width": 984,
+      "height": 582
+    },
+    "headingStyle": {
+      "name": "CMS/Doc/Title",
+      "styleId": "S:4eb19cf29c15f6246cc38aa9d5947d757eb12c84,",
+      "fontFamily": "Inter",
+      "fontStyle": "Semi Bold",
+      "fontSize": 20,
+      "lineHeight": "28px"
+    },
+    "structure": [
+      "Caption API heading: AssetTile.Caption; children: ReactNode · required",
+      "Caption behavior and Figma-slot representation note",
+      "Implementation code example using the exact Fragment source",
+      "Caller-provided children code example using the real ImageCard read-only/editable branches"
+    ],
+    "implementationCode": "function Caption({ children }: { children: ReactNode }) {\n  return <>{children}</>;\n}",
+    "callerCode": "Source-backed ImageCard branch uses AssetTile.Caption around the read-only Alt paragraph or editable Field.Root / Field.Label / Input children, returns null for empty read-only alt, and conditionally omits Caption when showAltText is false.",
+    "reusedStyles": [
+      "CMS/Doc/Title (20px/28px) for the part heading",
+      "CMS/Doc/Body (12px/16px) for behavior copy",
+      "CMS/Doc/Code (JetBrains Mono 11.5px/18px) for editable code examples",
+      "Existing panel-heading style for API labels",
+      "Existing Doc/CodeExample instances; no new token, text, paint, or effect styles"
+    ],
+    "codeSync": "The shared AssetTile Doc/Code sync/source row was left untouched; its existing Synced state and source path remain under family-level ownership."
+  },
+  "createdNodeIds": [
+    "133:3558",
+    "133:3559",
+    "133:3560",
+    "133:3561",
+    "133:3562",
+    "133:3563",
+    "133:3564",
+    "133:3565",
+    "133:3566",
+    "I133:3566;38:57",
+    "133:3567",
+    "133:3568",
+    "133:3569",
+    "I133:3569;38:57"
+  ],
+  "mutatedNodeIds": [
+    "62:3321",
+    "62:3322",
+    "62:3303",
+    "133:3558",
+    "133:3560",
+    "133:3562",
+    "I133:3566;38:57",
+    "I133:3569;38:57",
+    "133:3568"
+  ],
+  "removedNodeIds": [
+    "62:3323"
+  ],
+  "layoutAudit": {
+    "captionMaster": "Component and Children slot are Auto Layout with HUG vertical sizing, zero item spacing, no fills/strokes, and no variable bindings.",
+    "partDocumentation": "Recursive container audit of the new Caption subtree found no GRID and no vertical FIXED layout sizing. The section and code/example frames use HUG height; code text reflows inside bounded FILL-width examples.",
+    "componentChildContent": "Only code snippets include the source className grid gap-1 as text; the Figma docs layout itself uses nested horizontal/vertical Auto Layout."
+  },
+  "tokenAndStyleUsage": {
+    "newVariablesOrStyles": [],
+    "masterBindings": [],
+    "documentation": "Cloned existing part-doc examples and text styles, retaining the shared Doc/CodeExample component instances and text style aliases."
+  },
+  "renderEvidence": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_caption/caption-section-final.png",
+    "source": "Official Figma get_screenshot for node 133:3558 after the targeted heading-style repair, session e025212e-331e-42eb-b799-b1bce12fb252.",
+    "actualPageId": "6:272",
+    "dimensions": "984x582",
+    "visualChecks": [
+      "Caption heading uses CMS/Doc/Title at 20px/28px; the required ReactNode child contract is visible.",
+      "Pass-through explanation, conditional caller content, and Details-owned spacing are readable.",
+      "Implementation and caller code examples fit their HUG-height panels without clipping."
+    ],
+    "supplementalFullBoardPath": "/tmp/three-acts-figma-triads/asset_tile_caption/caption-board-r1.png",
+    "supplementalNote": "Full-board capture retained for canvas context; it is downsampled because the shared board is tall and is not the primary visual review."
+  },
+  "outOfScopeNote": "The shared family-level CodeExample still has an illustrative Caption placeholder comment. The family owner has been informed; this task preserved that shared node and provides the exact caller branches in its owned Caption section."
+}

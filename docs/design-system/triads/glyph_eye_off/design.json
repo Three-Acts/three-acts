@@ -1,0 +1,224 @@
+{
+  "artifact": "design",
+  "task": "glyph_eye_off",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_master_without_changes",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "requestedScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "target": {
+      "id": "17:136",
+      "name": "Icon/EyeOff",
+      "type": "COMPONENT"
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons",
+      "type": "PAGE"
+    },
+    "ancestry": [
+      {
+        "id": "17:136",
+        "type": "COMPONENT",
+        "name": "Icon/EyeOff"
+      },
+      {
+        "id": "47:51",
+        "type": "FRAME",
+        "name": "Icon/EyeOff"
+      },
+      {
+        "id": "102:912",
+        "type": "FRAME",
+        "name": "Icon row 3"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "inspectedIds": [
+      "17:136",
+      "17:137",
+      "17:138",
+      "17:139",
+      "17:140",
+      "17:141",
+      "47:51",
+      "47:52",
+      "102:912",
+      "47:12",
+      "47:2",
+      "46:79"
+    ],
+    "changedIds": [],
+    "statePatches": [],
+    "screenshot": {
+      "file": "/tmp/three-acts-figma-triads/glyph_eye_off/live-master.png",
+      "nodeId": "47:51",
+      "dimensions": "131x40",
+      "observed": "The live catalog cell shows the EyeOff glyph and label together; both are visible, aligned, and unclipped. This is the shared catalog foreground render, not a status-specific Unpublished example."
+    }
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "implementationExport": "EyeOff",
+      "sourceVectorName": "eye-off",
+      "viewBox": "0 0 24 24",
+      "defaultSvgSize": "24x24",
+      "defaultStrokeWidth": 2,
+      "stroke": "currentColor",
+      "linecap": "round",
+      "linejoin": "round",
+      "pathCount": 4,
+      "pathGeometryEvidence": "All four path definitions and the static donor are recorded in glyph_eye_off/code.json revision 1; the live Figma component contains four corresponding vector nodes in source order."
+    },
+    "liveMaster": {
+      "componentId": "17:136",
+      "width": 16,
+      "height": 16,
+      "componentProperties": {},
+      "intrinsicGeometryFrame": {
+        "id": "17:137",
+        "width": 16,
+        "height": 16,
+        "layoutMode": "NONE",
+        "sizingNote": "Fixed 16x16 is intrinsic icon geometry."
+      },
+      "vectorIds": [
+        "17:138",
+        "17:139",
+        "17:140",
+        "17:141"
+      ],
+      "vectorPaths": [
+        {
+          "id": "17:138",
+          "role": "partial upper-eye arc",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0
+        },
+        {
+          "id": "17:139",
+          "role": "iris slash segment",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0
+        },
+        {
+          "id": "17:140",
+          "role": "lower-eye arc",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0
+        },
+        {
+          "id": "17:141",
+          "role": "diagonal slash",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0
+        }
+      ],
+      "geometryMapping": "Four source SVG paths map to four native vector nodes, scaled uniformly from the 24-unit source viewBox to the canonical 16px icon frame. Source proportions and path ordering are preserved.",
+      "primitiveCount": "4 source paths / 4 live vector nodes",
+      "identityAndReferences": "The master node ID, four child vector IDs, existing variable references, and catalog membership were preserved. No vectors were redrawn or moved."
+    },
+    "productRole": {
+      "status": "not_published",
+      "visibleLabel": "Unpublished",
+      "description": "Not on the site",
+      "realWrapper": "StatusGlyph / StatusBadge own size, color context, label, and accessibility behavior; EyeOff itself remains a decorative static glyph, not a password-reveal toggle.",
+      "sourceExample": "import { EyeOff } from \"lucide-react\";\n\nconst Glyph = statusGlyphs[\"not_published\"];\nreturn <Glyph aria-hidden=\"true\" className=\"shrink-0\" size={13} />;",
+      "accessibility": "Regular StatusBadge shows the visible Unpublished label with an aria-hidden EyeOff glyph. Compact rows provide the status summary/tooltip and hide the glyph-only badge from assistive technology."
+    },
+    "sourceStatus": "Design ahead of source sizing: the catalog master is 16x16 with a 1px optical stroke. Product callsites render Lucide EyeOff at 13x13 with the 24x24 viewBox and 2-unit stroke, approximately 1.083px on screen. The master is intentionally larger and must not be presented as exact JSX render parity."
+  },
+  "tokenBindings": [
+    {
+      "property": "stroke color on vectors 17:138, 17:139, 17:140, 17:141",
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "supportedScope": "STROKE_COLOR",
+      "meaning": "The catalog master keeps its shared icon-family foreground binding. This is not changed to muted for the status caller."
+    },
+    {
+      "property": "component itemSpacing",
+      "variableId": "VariableID:6:260",
+      "variableName": "xs",
+      "collectionId": "VariableCollectionId:6:99",
+      "meaning": "Existing alias is preserved; the master has a single geometry child, so this gap does not alter its 16x16 render."
+    }
+  ],
+  "sizingAndLayoutAudit": {
+    "component": {
+      "id": "17:136",
+      "layoutMode": "HORIZONTAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "bounds": "16x16"
+    },
+    "geometryFrame": {
+      "id": "17:137",
+      "bounds": "16x16",
+      "fixedSizeException": "Intrinsic icon frame"
+    },
+    "catalogCell": {
+      "id": "47:51",
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "bounds": "131x40"
+    },
+    "catalogRow": {
+      "id": "102:912",
+      "layoutMode": "HORIZONTAL",
+      "layoutSizingVertical": "HUG"
+    },
+    "catalog": {
+      "id": "47:12",
+      "layoutMode": "VERTICAL",
+      "layoutSizingVertical": "HUG"
+    },
+    "actualGridFramesOnIconsPage": 0,
+    "evidence": "Fresh component/cell ancestry inspection plus the Icons family live structural audit in /tmp/three-acts-figma-triads/icons/design.json (gridFramesOnIconsPage=0; catalog VERTICAL/HUG; rows HORIZONTAL/FILL/HUG). No GRID layout is used. Intrinsic vector/icon geometry is fixed; the content containers hug height."
+  },
+  "documentationAndOwnership": {
+    "compositionEvidence": "The truthful source composition is StatusBadge/StatusGlyph for publish status not_published; code.json revision 1 records the actual wrapper contract, callsite, currentColor behavior, label, and accessibility context.",
+    "sharedCatalogStatus": "The Icons triad verifier reported PASS. That family owns the shared Icons catalog and documentation board; this glyph review leaves those shared assets unchanged.",
+    "sourceColorContext": "In the product status caller, currentColor resolves from text-cms-muted (#A8A8A7 in the documented dark theme). The catalog icon master correctly remains bound to shared color/text under the family contract; no status-specific color was applied to the master."
+  },
+  "validation": {
+    "targetResolvesAndActualPageMatches": "PASS — live ancestor chain ends at Icons page 46:79, matching the scoped request.",
+    "canonicalDimensionsAndStroke": "PASS — 16x16 component, four 1px vectors, round caps and joins.",
+    "sourceGeometryAndPrimitiveCount": "PASS — source EyeOff has four paths and the live master has four vectors in matching order at uniform 16/24 scale.",
+    "sharedForegroundVariable": "PASS — all four vector strokes reference Theme/color/text VariableID:6:216.",
+    "catalogRender": "PASS — live-master.png shows the EyeOff catalog cell without clipping.",
+    "gridAndSizing": "PASS — no actual GRID on the Icons page; component/cell/catalog heights HUG and fixed bounds are intrinsic icon geometry only.",
+    "sourceSyncTruth": "Design ahead — the 16x16/1px canonical master differs from the source 24x24/2-unit defaults and 13px product callsite.",
+    "mutations": "None — original master, vectors, variable bindings, and catalog references remain intact."
+  }
+}

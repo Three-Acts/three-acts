@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "task": "repeatable_objects",
+  "role": "code",
+  "status": "complete",
+  "authority": "Source contract for the internal RepeatableObjects composition rendered by StructuredControl for object fields with cardinality=multiple. This triad owns RepeatedObjects master/node 10:489 and its part documentation only. StructuredControl composes this part and must reuse it; ObjectCard is a separate owned part at 10:466. No product source was modified by this role.",
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "revision": {
+      "commit": "bef0c41925f563d8d7686595e7f156df4099c83e",
+      "worktree": "apps/cms/src/components/editor/structured-control.tsx was already modified in the worktree when this role began. Its current SHA and current source are recorded below. This role performed source review and a focused live browser check only; it did not edit product source."
+    },
+    "primary": {
+      "path": "apps/cms/src/components/editor/structured-control.tsx",
+      "lines": "25-45, 136-171, 178-209, 256-279",
+      "sha256": "a9c86a2605ff14da585f7b695e38d90e26ac3aad9bc9a934e846839b7419d095",
+      "facts": [
+        "StructuredControl is the actual React owner; RepeatableObjects is an internal render composition, not a separately exported component.",
+        "The repeatable object branch is selected only when field.type is object and field.cardinality is multiple. FieldControl sends multiple references to MultiReferenceControl before this StructuredControl branch.",
+        "The parent FormField supplies the label, help text and parent error; SortableList renders the ordered items beneath it and an Add button after the list.",
+        "Each item is parsed with parseObjectValue. Object ids provide stable React/sort keys; malformed serialized members produce a role=alert item message rather than an editable object card.",
+        "Object children are generated from field.fields in schema order and render as FieldControl instances. There is no arbitrary React children slot or child component API.",
+        "The repeated list updates the parent value through moveValue/items and onUpdateValue. Multiple values are serialized as a JSON array. The part has no independent save or persistence API.",
+        "The source item is a native fieldset with aria-label `${field.label} ${index + 1}` and a screen-reader-only Item N legend. Its editable header contains the SortableList grip, visible Item N label and remove button; child controls remain within the fieldset.",
+        "Adding creates an object with a crypto.randomUUID identity and appends it. The pending-focus effect focuses the new item's remove action after render, using preventScroll.",
+        "Removing moves focus to the item now occupying the removed position, or the preceding final item, and returns focus to Add when the last item is removed; focus uses preventScroll.",
+        "When maxItems is reached, Add remains visible but is disabled. Read-only hides drag/remove/add actions. Busy or malformed data disables sorting; parse errors also hide Add.",
+        "RepeatableObjects uses a fill-width, content-driven fieldset branch with `w-full min-w-0`, no fixed item height, existing CMS tokens and 13px Lucide callsites. Figma should express list/card structure with nested H/V Auto Layout, not a native GRID."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/atoms/sortable-list.tsx",
+        "lines": "1-105",
+        "sha256": "b148b6816deca5b541c7d479ef1d8698fee166e71caea953ce09b07adef2692b",
+        "facts": [
+          "SortableList owns pointer sorting and keyboard sorting. ArrowUp/ArrowDown move one position; Home and End move to the first/last position. All use the same move commit.",
+          "The drag handle exposes aria-label `Drag item N to reorder` and aria-description with supported keyboard commands; the list exposes polite live status announcements after a move.",
+          "Pointer down captures the pointer; pointer movement selects the row whose vertical center is nearest, and pointer up commits. It supports mouse, pen and touch pointer input.",
+          "After sorting, focus returns to the moved row's handle with preventScroll. The utility has no domain-specific Add/Remove behavior."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "139-153",
+        "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "facts": [
+          "FieldControl routes object and other multiple-cardinality fields into StructuredControl, except multiple references, which use MultiReferenceControl first.",
+          "The caller passes field, value, readOnly and onUpdateValue; RepeatableObjects adds no React props or public API."
+        ]
+      },
+      {
+        "path": "packages/cms-schema/src/types.ts",
+        "lines": "75-84, 238-240",
+        "sha256": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+        "facts": [
+          "ObjectField is FieldBase<object> plus an ordered fields: CmsField[] child schema. FieldBase may set cardinality, minItems, maxItems, itemRequired, required and helpText."
+        ]
+      },
+      {
+        "path": "packages/cms-schema/src/studio.ts",
+        "lines": "42-82",
+        "sha256": "5b1bf0ccec5c74fe7df02ef5da6d389c57d56f4fec2b2fe0496896e89dafbbf7",
+        "facts": [
+          "The browser example is the real Composer examples.results schema: object, cardinality multiple, maxItems 5, child fields Result label and Change (%) required, Context optional, and Verified boolean."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "389-402, 594-625",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+        "facts": [
+          "SaveState reports Saving, Saved, Unsaved changes or a concrete failure from the owning record session. The record editor—not RepeatableObjects—queues saves and persists the parent record."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "1-7, 14-25, 58-80",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "facts": [
+          "Product source is dark-only; CMS control text is 11.5px/16px and the cms radius token is 4px. Use the existing surface, line, line-strong, text and radius tokens."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/editor/structured-control.tsx": "a9c86a2605ff14da585f7b695e38d90e26ac3aad9bc9a934e846839b7419d095",
+      "apps/cms/src/components/atoms/sortable-list.tsx": "b148b6816deca5b541c7d479ef1d8698fee166e71caea953ce09b07adef2692b",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "packages/cms-schema/src/types.ts": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+      "packages/cms-schema/src/studio.ts": "5b1bf0ccec5c74fe7df02ef5da6d389c57d56f4fec2b2fe0496896e89dafbbf7",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+    }
+  },
+  "family": {
+    "namespace": null,
+    "publicExport": false,
+    "purpose": "An ordered list composition for one multiple object field. It provides stable object identity, pointer/keyboard reorder, Add and Remove, and schema-generated child controls within each grouped item.",
+    "compositionModel": "Internal StructuredControl branch rendered through SortableList. It has no RepeatableObjects React export, independent props type, arbitrary children slot, or independent persistence behavior. Parent FormField label/help/error and record save lifecycle remain with their existing owners. Figma may represent each repeated item with the separately owned ObjectCard identity 10:466, but current React inlines that item markup inside StructuredControl; it does not render an ObjectCard React component. RepeatableObjects may not mutate ObjectCard master 10:466.",
+    "visualParts": [
+      "ordered SortableList container with compact row spacing",
+      "one ObjectCard instance per repeated object item",
+      "accessible drag handle and polite move announcement",
+      "schema-ordered FieldControl children inside each item",
+      "Add button after the list, shown while editable and below maxItems"
+    ],
+    "ownership": "This leaf triad owns only RepeatedObjects master 10:489 and its part documentation. It references ObjectCard 10:466 as a dependency. StructuredControl owns parent composition documentation and reuses RepeatedObjects; neither parent may rewrite the RepeatedObjects master."
+  },
+  "api": {
+    "publicName": null,
+    "moduleExport": null,
+    "actualOwner": "StructuredControl internal branch, with sorting behavior delegated to SortableList",
+    "dispatch": "FieldControl at apps/cms/src/components/editor/field-control.tsx:151 routes object fields with cardinality=multiple to StructuredControl; multiple references are handled earlier by MultiReferenceControl at line 150.",
+    "propsType": null,
+    "props": {},
+    "compositionInputs": {
+      "field": "ObjectField schema: label/helpText/maxItems and ordered child fields are owned by the registry.",
+      "value": "The parent's working value is the serialized ordered array of object records {id, values}; parseMultipleValue and parseObjectValue read it.",
+      "children": "StructuredControl maps the object's schema fields to FieldControl in schema order. These are generated children, not caller-provided React children.",
+      "callbacks": "Add/remove/move and child edits call the parent onUpdateValue. Multiple values are JSON-serialized by the owning StructuredControl. The record editor owns save/autosave and API persistence."
+    },
+    "accessibility": {
+      "group": "Each item is a native fieldset with aria-label `${field.label} ${index + 1}` and a screen-reader-only Item N legend.",
+      "handle": "Button aria-label is `Drag item N to reorder`; aria-description explains drag, ArrowUp/ArrowDown, Home and End. A role=status/aria-live=polite region announces the committed move.",
+      "remove": "Button aria-label is `Remove ${field.label} item N`; the X glyph is aria-hidden.",
+      "addFocus": "After add, focus lands on the new object's remove button, preventScroll enabled.",
+      "removeFocus": "After remove, focus lands on the next object at the removed index, otherwise the preceding object; after removing the only item it returns to Add. Calls preventScroll.",
+      "sortFocus": "After keyboard or pointer sort, focus lands on the moved object's drag handle, preventScroll enabled.",
+      "readOnly": "Read-only items retain their fieldset/legend and child controls but hide drag, remove and add actions."
+    },
+    "states": [
+      {
+        "name": "Editable multiple object list",
+        "condition": "field.type === object && field.cardinality === multiple && !readOnly && !busy && !parseError",
+        "effects": "Sortable list of stable object identities, each with ObjectCard grouping, schema fields, drag and remove actions; Add follows the list."
+      },
+      {
+        "name": "Keyboard sorting",
+        "condition": "An enabled drag handle receives ArrowUp, ArrowDown, Home or End",
+        "effects": "Moves the selected object within the ordered value, announces its new position and restores focus to its handle."
+      },
+      {
+        "name": "Pointer sorting",
+        "condition": "An enabled drag handle receives a primary pointer gesture",
+        "effects": "Pointer capture tracks the nearest row center and commits the same ordered-value move on release."
+      },
+      {
+        "name": "At maxItems",
+        "condition": "field.maxItems is defined and items.length >= field.maxItems",
+        "effects": "Add remains visible and is disabled."
+      },
+      {
+        "name": "Read only or upload busy",
+        "condition": "readOnly or busy",
+        "effects": "List sorting is disabled; read-only also hides mutation actions; busy disables the item fieldset."
+      },
+      {
+        "name": "Parse error",
+        "condition": "The parent or object value parser throws",
+        "effects": "Owner shows a role=alert message and the list is disabled; Add is hidden for a parent parse error. Invalid individual objects render an item alert."
+      },
+      {
+        "name": "No items",
+        "condition": "The ordered list is empty and the field is editable",
+        "effects": "Add remains available; its new item receives a generated identity and focus."
+      }
+    ],
+    "variants": "No source variants, component properties or part props. Display changes derive from the schema, item order/index, readOnly/busy/parse state and child field values."
+  },
+  "render": {
+    "layout": {
+      "list": "SortableList root uses `grid min-w-0 gap-1`; item row has min-w-0 and compact rounded hover/drag status geometry.",
+      "itemWidth": "Object item fieldset fills the control width with `w-full min-w-0`.",
+      "itemHeight": "Content-driven. No fixed or max item height is declared; schema children determine item height.",
+      "spacing": "Sortable list row gap is 4px (`gap-1`); card content uses 8px (`gap-2`) and 8px padding (`p-2`). Header uses 8px gap and a bottom separator with 6px bottom padding.",
+      "alignment": "The item header is a centered horizontal flex row; drag grip, flexible Item N label and remove action stay aligned.",
+      "figmaLayout": "Source CSS grid is a vertical one-column list. Model it with vertical Auto Layout and nested horizontal Auto Layout; do not use Figma GRID.",
+      "typography": "Visible Item N uses text-ui 11.5px/16px and font-medium. Icon callsites use Lucide 13px."
+    },
+    "sourceClasses": [
+      "grid",
+      "min-w-0",
+      "gap-1",
+      "w-full",
+      "gap-2",
+      "rounded-cms",
+      "border",
+      "border-cms-line-strong",
+      "bg-cms-surface",
+      "p-2",
+      "flex",
+      "items-center",
+      "border-b",
+      "border-cms-line",
+      "pb-1.5",
+      "text-ui",
+      "font-medium",
+      "text-cms-text"
+    ],
+    "sourceExcerpt": {
+      "sortableListProps": "items={items} disabled={disabled} getKey={(raw, index) => { const id = isObject ? objectIdentity(raw) : undefined; return id ? `object:${id}` : `position:${index}`; }} onMove={(from, to) => change(moveValue(items, from, to))}",
+      "objectItemMarkup": "<fieldset\n  aria-label={`${field.label}${multiple ? ` ${index + 1}` : \"\"}`}\n  className={objectList\n    ? \"grid min-w-0 w-full gap-2 rounded-cms border border-cms-line-strong bg-cms-surface p-2\"\n    : \"grid min-w-0 gap-2 border-0 border-t border-cms-line p-0 pt-2\"}\n  disabled={Boolean(readOnly || busy)}\n  key={identity}\n>\n  <legend className=\"sr-only\">{objectList ? `Item ${index + 1}` : field.label}</legend>\n  {objectList ? (\n    <div className=\"flex min-w-0 items-center gap-2 border-b border-cms-line pb-1.5\">\n      {!readOnly ? <BareIconButton {...handleProps}><GripVertical aria-hidden=\"true\" size={13} /></BareIconButton> : null}\n      <span className=\"min-w-0 flex-1 text-ui font-medium text-cms-text\">Item {index + 1}</span>\n      {!readOnly ? removeAction : null}\n    </div>\n  ) : !readOnly ? (\n    <div className=\"flex items-center justify-between gap-2\">\n      {multiple ? <BareIconButton {...handleProps}><GripVertical aria-hidden=\"true\" size={13} /></BareIconButton> : <span />}\n      {removeAction}\n    </div>\n  ) : null}\n  {children.map(({ field: child, value: childValue, live: childLive }) => { /* child props are built from schema/value and passed to FieldControl */ })}\n</fieldset>",
+      "addAction": "<Button\n  className=\"justify-self-start\"\n  disabled={busy || (field.maxItems !== undefined && items.length >= field.maxItems)}\n  onClick={() => {\n    const next = emptyValue(itemField);\n    const parsed = isObject ? parseObjectValue(next)?.id : `${recordId}-${field.key}-${items.length}`;\n    pendingFocus.current = parsed ?? \"__add\";\n    change([...items, next]);\n  }}\n  ref={addRef}\n  type=\"button\"\n  variant=\"normal\"\n>\n  <Plus aria-hidden=\"true\" size={13} /> Add {field.label}\n</Button>",
+      "note": "Each excerpt is copied from the current worktree source; comments mark only elided child control prop construction."
+    }
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css",
+    "mode": "Dark-only product source; a Light Figma appearance is design-ahead and must be labeled as such.",
+    "css": {
+      "surface": "#232323 (--color-cms-surface)",
+      "cardLine": "#373736 (--color-cms-line-strong)",
+      "headerLine": "#2A2929 (--color-cms-line)",
+      "text": "#EFEFEE (--color-cms-text)",
+      "uiType": "11.5px / 16px (--text-ui)",
+      "radius": "4px (--radius-cms)"
+    },
+    "notes": [
+      "Reuse existing theme utilities and component references; do not invent public React exports, props or Figma-only source behavior.",
+      "Lucide grip/plus/remove callsites use 13px in this source. Do not inflate them to the 16px icon-catalog master geometry."
+    ]
+  },
+  "browserCheck": {
+    "artifact": "output/figma/.triad-runtime/repeatable_objects/evidence/live-check.json",
+    "status": "PASS",
+    "scope": "Focused current-source browser check for only Composer examples.results: initial order, keyboard reorder, pointer reorder, add/focus, object edits/save, remove/focus, hard reload/reopen and saved-order persistence. This is not a full CMS test suite.",
+    "browser": {
+      "tool": "Playwright CLI wrapper from the Playwright skill",
+      "session": "repeatable-objects-source",
+      "viewport": "Interactions used the Playwright CLI default viewport; the final section screenshot was captured after resizing to 1200x1600.",
+      "cms": "http://localhost:5204/",
+      "api": "http://localhost:5205/",
+      "backend": "REST CMS backed by a dedicated file store"
+    },
+    "data": {
+      "collection": "composer-examples",
+      "recordId": "composer-example-nested-fields",
+      "field": "results",
+      "isolatedStore": "output/figma/.triad-runtime/repeatable_objects/store/data",
+      "initialOrder": [
+        "Faster content updates",
+        "More complete briefs"
+      ],
+      "finalOrder": [
+        "More complete briefs",
+        "Faster content updates"
+      ],
+      "provenance": "The isolated data directory was empty before the API service started. CMS_DATA_BACKEND=file and CMS_STORAGE_BACKEND=file pointed to this task-owned path; the API log confirms it used that exact directory. On first collection access, the file store seeded from repo cloneSeedCollections. `seed-match.json` confirms the persisted Composer record's results field exactly matches packages/cms-schema/src/seed/studio.ts at startup. Store path/inode differs from object_card's store, whose composer-examples file retained the same hash it had at start. No /tmp database or data was copied/restored. The old output/playwright/cms-object-cards artifacts were read only as historical scope reference.",
+      "baselineSeedSha256": "671552b2b771336644625d36144fad98bc68cd40432572a4e60afd2bf45b6afd",
+      "repoSeedSourceSha256": "8fc2cbc21d5a8594b9044e583be3226a00033a861171f9903dbc2a9a34928cff",
+      "finalStoredFileSha256": "9c5462fff14c225463eaa3c4e89786507a00517be6da733dff339f7fd46c9d10",
+      "otherTaskStoreUnchangedSha256": "b64e31a1af93faf8a6c2195df2582dd67fa43038c747842eea2bf99ba1437440"
+    },
+    "interaction": [
+      {
+        "step": 1,
+        "result": "PASS",
+        "action": "Opened the record and read the two seeded result objects.",
+        "observation": "The groups expose Item 1/Item 2 and field values Faster content updates / More complete briefs; initial serialized data matches the repository seed."
+      },
+      {
+        "step": 2,
+        "result": "PASS",
+        "action": "Focused Drag item 2 to reorder and pressed ArrowUp.",
+        "observation": "The labels became Item 1=More complete briefs, Item 2=Faster content updates; focus returned to the moved Item 1 drag handle, a polite move announcement was present and SaveState settled at Saved. Persisted intermediate JSON hash: 149d6c3314c67537acf8576e274f4faf983970cfb09583c9220e39ceae24188e."
+      },
+      {
+        "step": 3,
+        "result": "PASS",
+        "action": "Performed a primary mouse pointer drag from the first handle to the second row center.",
+        "observation": "The list returned to the source order and announced Moved item 1 to position 2 of 2; focus landed on the moved handle. SaveState settled at Saved and the isolated file retained Faster content updates then More complete briefs. The CLI locator drag to the top-positioned second handle did not cross the target row midpoint and correctly made no ordering change; the explicit mouse down/move/up at row center exercised the source pointer path successfully."
+      },
+      {
+        "step": 4,
+        "result": "PASS",
+        "action": "Clicked Add Repeatable result objects.",
+        "observation": "Item 3 rendered and focus moved to Remove Repeatable result objects item 3. The source schema required Result label and Change (%); those values were entered as Isolated reorder audit object and 88. SaveState returned to Saved and the dedicated JSON store held a new UUID object."
+      },
+      {
+        "step": 5,
+        "result": "PASS",
+        "action": "Removed the new Item 3.",
+        "observation": "The store returned to the two seeded objects, the audit object was absent, and focus moved to Remove Repeatable result objects item 2."
+      },
+      {
+        "step": 6,
+        "result": "PASS",
+        "action": "Moved the current Item 2 to the first position with ArrowUp, waited for Saved, hard-reloaded the CMS and reopened the same record.",
+        "observation": "After reload the record showed Item 1=More complete briefs and Item 2=Faster content updates; the saved JSON before and after reload has the same SHA-256 and no audit object. Draft changes remained local to the isolated task store; nothing was published."
+      }
+    ],
+    "evidenceFiles": [
+      "output/figma/.triad-runtime/repeatable_objects/evidence/00-open.txt",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/01-login.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/02-after-login.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/03-composer-collection.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/04-editor-initial.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/05-keyboard-reorder.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/07-pointer-drag-reorder.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/11-pointer-drag-manual.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/12-pointer-saved.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/13-add-empty-focus.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/14-add-label.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/15-add-valid-object.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/16-add-saved.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/17-remove-third-focus.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/18-final-keyboard-reorder.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/19-final-reorder-saved.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/20-hard-reload.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/21-collection-after-reload.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/22-reopen-persisted-order.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/reloaded-repeatable-list.png",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/seeded-before.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/keyboard-reordered.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/pointer-reordered.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/added-and-saved.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/removed-third.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/final-ordered-before-reload.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/final-reloaded-store.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/seed-match.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/api-server.log",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/cms-server.log",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/23-current-before-section-screenshot.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/24-final-section-screenshot.txt",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/25-large-viewport.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/26-scroll-section.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/27-section-in-view.yml",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/28-final-section-screenshot.txt",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/data-provenance.json",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/source-hashes.sha256",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/source-excerpts.txt",
+      "output/figma/.triad-runtime/repeatable_objects/evidence/browser-actions.txt"
+    ],
+    "limitations": [
+      "One focused browser sequence only; it is not a full CMS suite or a comprehensive pointer/touch/device matrix.",
+      "A native Playwright locator drag from the item handle to the other item handle did not reorder because it ended near the card top; a real pointer down/move/up ending at the destination row center exercised the intended source handler and passed.",
+      "Record edits were saved in the task-owned local file store and left as a draft relative to the seeded live values; the live site was not published or changed."
+    ],
+    "finalVisualEvidence": {
+      "path": "output/figma/.triad-runtime/repeatable_objects/evidence/reloaded-repeatable-list.png",
+      "capture": "Playwright CLI element screenshot of the Repeatable result objects section after reload and order verification.",
+      "viewport": "1200x1600",
+      "imageDimensions": "920x836",
+      "sha256": "692fd956547007da1a4acdb560f2c95c0f55111145fc2df977ad0ed1b6433817"
+    }
+  },
+  "designAcceptance": [
+    "Document RepeatableObjects as an internal composition, not a public export or a free children API.",
+    "Use the genuine RepeatedObjects identity 10:489 and reference the separately owned ObjectCard instance 10:466; do not rewrite the ObjectCard master.",
+    "Show a real ordered list with fieldset object groups, accessible drag handles, schema-generated child controls, Add and Remove actions, and the source-supported focus/reorder behavior.",
+    "Keep parent FormField label/help/error, record save state and record persistence outside the RepeatableObjects part.",
+    "Use current dark product tokens and dense UI typography. If a Light treatment is included, identify it as design-ahead.",
+    "Represent list/card layout with nested vertical/horizontal Auto Layout, not a native Figma GRID. Keep content height HUG and source-backed width behavior."
+  ]
+}

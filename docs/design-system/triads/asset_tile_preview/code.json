@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_preview",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for AssetTile.Preview. No product source or Figma source was changed.",
+  "manifest": {
+    "id": "asset_tile_preview",
+    "kind": "public part",
+    "figmaKeys": [
+      "AssetTile/Preview"
+    ],
+    "figmaNodes": {
+      "AssetTile/Preview": "62:3340"
+    },
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/asset-tile.tsx"
+    ],
+    "sourceScope": "Inspected asset-tile.tsx and only its direct AssetTile callers in asset-field.tsx, image-card.tsx and media-controls.tsx. No Figma calls or product edits."
+  },
+  "api": {
+    "kind": "AssetTile compound part: clipped media/icon frame",
+    "export": {
+      "compoundExport": "AssetTile",
+      "compoundExportPath": "apps/cms/src/components/atoms/asset-tile.tsx:188-201",
+      "partName": "AssetTile.Preview",
+      "partImplementation": "Preview",
+      "partPath": "apps/cms/src/components/atoms/asset-tile.tsx:58-70",
+      "namedPartExport": false,
+      "usage": "Preview is a property of the exported AssetTile object; it is not independently named-exported. The inspected callers import AssetTile directly from ./asset-tile. No atoms/index.ts barrel export was found."
+    },
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Caller-owned preview contents; the component wraps them in a clipped frame. ReactNode still permits null."
+      },
+      "aspectRatio": {
+        "type": "number",
+        "required": false,
+        "meaning": "When truthy, sets CSS custom property --asset-ratio and selects the ratio-preserving, row-height-driven frame. Omitted/undefined, 0, or another falsy number uses the compact square frame. There is no ratio validation or enum."
+      }
+    },
+    "childrenOrSlots": "Required children only; no named subslots, render prop, className, ref, event props, or media-specific content props. Callers supply img, video, or an AssetTile.Icon composition as children.",
+    "exactRenderedJsx": {
+      "withTruthyAspectRatio": "return <div className=\"relative aspect-[var(--asset-ratio)] h-full min-h-0 w-auto self-stretch overflow-hidden rounded-cms bg-cms-bg max-[520px]:mx-auto max-[520px]:h-auto max-[520px]:w-[min(10rem,calc(10rem*var(--asset-ratio)))] max-[520px]:self-start\" style={{ \"--asset-ratio\": aspectRatio } as React.CSSProperties}>{children}</div>;",
+      "withoutTruthyAspectRatio": "return <div className=\"aspect-square h-24 w-auto overflow-hidden rounded-cms bg-cms-bg\">{children}</div>;"
+    },
+    "sourceControlFlow": "The function tests `if (aspectRatio)`. A truthy value uses the ratio branch; all other values use the compact square branch. The inline custom property receives the numeric aspectRatio unchanged."
+  },
+  "tokensAndGeometry": {
+    "compactSquare": {
+      "sourceClasses": [
+        "aspect-square",
+        "h-24",
+        "w-auto",
+        "overflow-hidden",
+        "rounded-cms",
+        "bg-cms-bg"
+      ],
+      "sizing": "A 96px-high square (h-24 = 6rem); aspect-square makes width equal to height. Height is explicit for this compact frame. Width is auto, not an independent fixed width.",
+      "radiusToken": "rounded-cms (custom CMS radius utility; token identity/value is not declared in the inspected atom or its callers).",
+      "fillToken": "bg-cms-bg (semantic CMS background utility; value is not declared in the inspected atom or its callers)."
+    },
+    "ratioDriven": {
+      "sourceClasses": [
+        "relative",
+        "aspect-[var(--asset-ratio)]",
+        "h-full",
+        "min-h-0",
+        "w-auto",
+        "self-stretch",
+        "overflow-hidden",
+        "rounded-cms",
+        "bg-cms-bg"
+      ],
+      "wideViewportSizing": "The parent Root grid stretches items and its row height follows the Details column. Preview takes that row's full height, permits the auto aspect ratio to determine width, and sets no independent numeric height or width. Its width-to-height ratio is --asset-ratio.",
+      "narrowBreakpoint": "At max-[520px], horizontal margins auto-center the frame; height becomes auto; width is min(10rem, calc(10rem * var(--asset-ratio))); and self-start replaces stretch alignment. This caps landscape previews at 10rem wide while reducing portrait width in proportion. The ratio is retained.",
+      "aspectRatioValue": "Numeric caller value is passed through as CSS custom property --asset-ratio and consumed by both aspect-ratio and the narrow-width formula.",
+      "radiusToken": "rounded-cms (custom CMS radius utility; token identity/value is not declared in the inspected atom or its callers).",
+      "fillToken": "bg-cms-bg (semantic CMS background utility; value is not declared in the inspected atom or its callers)."
+    },
+    "typography": "Preview declares no text styling. Text, alt/caption content, and icons are owned by children and sibling parts.",
+    "interactionAndAccessibility": {
+      "previewItself": "No event handlers, focusability, ARIA attributes, or stateful interaction. Overflow is clipped; the rounded media surface and background are present in both branches. The ratio branch is positioned relative; the compact branch is not.",
+      "childBehavior": "Child behavior remains caller-owned. For example, ImageCard attaches image onLoad/onError handlers and sizes its image absolutely inside the relative ratio frame; AssetControl attaches onLoad/onError to an image/video inside the compact frame. These are not Preview interactions."
+    }
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx:84-115",
+      "kind": "ImageCard/gallery image with intrinsic ratio",
+      "fact": "ImageCard computes aspectRatio from source dimensions, falling back to natural dimensions and then 1, and passes it to Preview. The Root uses stackOnNarrow. The image child is absolute/inset-0, fills the frame, uses object-contain, updates natural dimensions onLoad, and swaps to AssetTile.Icon onError. On wider layouts the Details/alt/action stack sets the row height and Preview derives a proportional width; at the 520px breakpoint the Preview caps/recalculates its own width while preserving ratio.",
+      "jsx": "<AssetTile.Preview aspectRatio={aspectRatio}>\n  {mediaFailed ? (\n    <AssetTile.Icon>\n      <ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n    </AssetTile.Icon>\n  ) : (\n    <img\n      alt={image.alt ?? \"\"}\n      className=\"absolute inset-0 h-full w-full object-contain\"\n      draggable={false}\n      onError={() => setMediaFailed(true)}\n      onLoad={(event) => {\n        const target = event.currentTarget;\n        setNaturalSize({ width: target.naturalWidth, height: target.naturalHeight });\n      }}\n      src={image.src}\n    />\n  )}\n</AssetTile.Preview>"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx:144-170",
+      "kind": "Single asset control without aspectRatio",
+      "fact": "AssetControl omits aspectRatio for images, video, and other file types, so this caller always gets the 96px square frame. Its image child uses size-full object-cover; video uses size-full object-contain; an error or non-image/video uses a caller-composed icon. This differs materially from ImageCard's ratio-preserving object-contain image presentation.",
+      "jsx": "<AssetTile.Preview>\n  {kind === \"image\" && !mediaFailed ? (\n    <img\n      alt=\"\"\n      className=\"size-full object-cover\"\n      onError={() => setMediaFailed(true)}\n      onLoad={(event) => {\n        const target = event.currentTarget;\n        setNaturalSize({ width: target.naturalWidth, height: target.naturalHeight });\n      }}\n      src={value}\n    />\n  ) : kind === \"video\" && !mediaFailed ? (\n    <video\n      className=\"size-full object-contain\"\n      muted\n      onError={() => setMediaFailed(true)}\n      playsInline\n      preload=\"metadata\"\n      src={value}\n    />\n  ) : (\n    <AssetTile.Icon>{renderKindIcon(kind, 22)}</AssetTile.Icon>\n  )}\n</AssetTile.Preview>"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx:65-72,159-165",
+      "kind": "File/video populated icon tile",
+      "fact": "FileControl and VideoControl omit aspectRatio and place a 22px Lucide FileText or Film icon inside AssetTile.Icon. These use the compact square frame; no media itself is rendered inside Preview by these callers."
+    }
+  ],
+  "sourceVersusVisualNuance": [
+    "The source API is one optional numeric aspectRatio prop with two truthiness branches, not a finite aspect-ratio variant property. A Figma sample can illustrate a representative ratio, but must not imply that the code exports square/landscape/portrait variants or a ratio selector.",
+    "The square 96px source frame is used by single asset, file, and video callers. Gallery ImageCard passes a ratio and uses a different sizing model whose wide-screen height is inherited from the Details row and whose width follows the ratio; it is not a fixed square image frame.",
+    "Image presentation also differs by caller: gallery image is object-contain inside the ratio frame; single AssetControl image is object-cover inside the square frame. Do not attribute either object-fit rule to Preview itself.",
+    "The component source names the `rounded-cms` and `bg-cms-bg` utilities but does not define their resolved values in the inspected source/callers. Preserve those existing semantic bindings; do not claim a hex value based on this atom alone.",
+    "Ratio-branch width and height are coupled to the parent layout and responsive breakpoint. A static ratio frame can only illustrate one composed state and should not be presented as the source's sole intrinsic geometry."
+  ],
+  "designAcceptance": [
+    "Represent only the AssetTile.Preview compound part; do not create a separately named source export or add className/ref/event/content props.",
+    "Show compact default geometry as 96px square with clipped contents, rounded-cms radius, and bg-cms-bg fill. Keep the source distinction between fixed compact square and ratio-driven branch.",
+    "Show a truthful ratio-driven sample with a caller-provided numeric aspect ratio, a frame that follows row height on wide layouts, and the max-[520px] width cap/reflow behavior. Do not invent a finite ratio variant API.",
+    "Preserve caller ownership of media fitting and behavior. Include one real ratio-aware ImageCard assembly and one compact single-asset or file/video example only where the parent family composition requires them.",
+    "Do not add text, captions, built-in icons, placeholders, controls, or interactions to Preview itself. Its children are caller-supplied ReactNode content.",
+    "Bind rounded-cms and bg-cms-bg to existing semantic tokens; this source-only contract does not assert unresolved raw token values."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "58-70",
+      "supports": "Preview props, truthiness branch, exact classes, responsive ratio sizing, inline CSS variable and compact square path."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "37-55",
+      "supports": "Root article grid dimensions/alignment that provide the ratio branch's stretched row context."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "188-201",
+      "supports": "AssetTile is the exported compound object and Preview is a property, not a named export."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "55-68,84-115",
+      "supports": "ImageCard derives a ratio from intrinsic/natural size with 1 fallback, opts into ratio branch and supplies object-contain media/error fallback."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "144-170",
+      "supports": "Single asset caller omits aspectRatio and supplies object-cover image, contained video, or an icon fallback."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "65-72,159-165",
+      "supports": "File/video callers use compact Preview and caller-composed 22px icon."
+    }
+  ],
+  "verification": "Read source and callers only; wrote this contract artifact. No product code, Figma file, tests or build outputs were changed or run."
+}

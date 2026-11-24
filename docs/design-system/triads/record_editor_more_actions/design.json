@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_more_actions",
+  "role": "design",
+  "agent": "/root/component_triads/record_editor_more_actions_design",
+  "status": "ready_for_independent_verification",
+  "updatedAt": "2026-11-08",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+  "authority": "Native design work was completed through the parent-approved shared Desktop broker. This artifact records current readback and render evidence; independent verification is pending.",
+  "scope": "RecordEditor.MoreActions master and its distinct documentation section only. The family intro/sync, sibling sections, shared tokens/styles, Button/Menu masters, icon catalog, product source, and global Figma ledger were not edited.",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/code.json",
+    "revision": 1,
+    "sha256": "882bd05dd460db94fe52f7df0302fab5e7a0195fdf128401167c8beb22c241ec",
+    "status": "complete",
+    "sourceHashes": {
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/editor/index.ts": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+      "apps/cms/src/screens/editor-pane.tsx": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+      "apps/cms/src/components/settings/redirect-settings-view.tsx": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56",
+      "apps/cms/src/components/editor/settings-actions.tsx": "c4052e5ad0e5724e4b258f75621925d3710d1185a303a09e62d6e62525cf5a2d",
+      "apps/cms/src/components/atoms/styles.ts": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "packages/utils/src/class-names.ts": "d43b669ef881ebcf5c51379f9d86cf65d940f729eb8181e39f5550722fb5926d",
+      "apps/cms/src/lib/records.ts": "3715314397e1ad16de2f1c375b72c134d51d411ebedd9cac9c111c4fbe946489",
+      "apps/cms/src/workspace/controller.ts": "eabad9eeb3bc250bf7e9bfe02391b95957028b845bed8a83039becc03f419fb5",
+      "scripts/figma/icons.json": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd",
+      "docs/design-system/figma-state.json": "3385065fc2bf82cccfd24843427936701350dbbbe218542ad35116951e891801"
+    }
+  },
+  "manifest": {
+    "id": "record_editor_more_actions",
+    "title": "RecordEditor.MoreActions",
+    "kind": "public part",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor.tsx"
+    ],
+    "figmaKeys": [],
+    "ownershipBoundary": "Own this source-supported contextual part and a uniquely named documentation board. The parent owns family intro/sync and global ledger integration; preserve Root, Header, Footer, Actions, Button, Menu, shared icon catalog, variables, and text/effect styles."
+  },
+  "inspectedNodeIds": [
+    "60:2",
+    "6:273",
+    "69:404",
+    "69:414",
+    "63:1659",
+    "69:452",
+    "38:56",
+    "38:57",
+    "41:677",
+    "70:47",
+    "17:144",
+    "170:7387",
+    "170:7420",
+    "170:7867",
+    "170:7870",
+    "170:8138",
+    "170:8159",
+    "170:8520",
+    "170:8562",
+    "170:8635"
+  ],
+  "changes": {
+    "master": {
+      "board": {
+        "id": "170:7387",
+        "name": "RecordEditor.MoreActions / Master",
+        "pageId": "60:2",
+        "pageName": "Masters",
+        "x": 2240,
+        "y": 13319,
+        "width": 1048,
+        "height": 140,
+        "verticalSizing": "HUG"
+      },
+      "component": {
+        "id": "170:7420",
+        "name": "RecordEditor.MoreActions",
+        "type": "COMPONENT",
+        "dimensions": "27×24px",
+        "layout": "Horizontal Auto Layout; width HUG; height HUG; minHeight 24px",
+        "componentProperties": {},
+        "children": [
+          "170:7421"
+        ]
+      },
+      "internalIcon": {
+        "frameId": "170:7421",
+        "name": "EllipsisVertical / internal vector — source 15px",
+        "dimensions": "15×15px",
+        "dotIds": [
+          "170:7422",
+          "170:7423",
+          "170:7424"
+        ],
+        "sourceGeometry": "Lucide EllipsisVertical at 15px: three circles centered at (7.5, 3.125), (7.5, 7.5), (7.5, 11.875) in the scaled 15px frame; 1.25px circles/strokes after scaling."
+      },
+      "geometryAndBindings": {
+        "horizontalPadding": 6,
+        "minHeightToken": "VariableID:6:239 (Layout/button/small/height, 24px)",
+        "radiusToken": "VariableID:6:253 (Layout/radius/default, 4px)",
+        "surfaceToken": "VariableID:6:208 (Theme/color/surface)",
+        "iconInkToken": "VariableID:6:216 (Theme/color/text)",
+        "effectStyle": "CMS/Control (S:519e5ffbaa3d67b8c0381df0acd9a69315d5ec2d,)"
+      }
+    },
+    "documentation": {
+      "board": {
+        "id": "170:7867",
+        "name": "RecordEditor.MoreActions / Documentation",
+        "pageId": "6:273",
+        "pageName": "Components — Layout",
+        "x": 2800,
+        "y": 2060,
+        "width": 1048,
+        "height": 1102,
+        "layout": "Vertical Auto Layout; fixed board width; HUG content height"
+      },
+      "editableMetadata": {
+        "titleRowId": "170:7868",
+        "titleTextId": "170:7869",
+        "syncInstanceId": "170:7870",
+        "syncComponent": "Doc / Code sync",
+        "editableSourceProperty": "Source#38:4 = apps/cms/src/components/editor/record-editor.tsx",
+        "statusProperty": "Status = Synced",
+        "statusMeaning": "Manually reviewed design/source claim; no automatic synchronization or Code Connect is implied."
+      },
+      "sourceDocumentation": {
+        "introTextId": "170:8137",
+        "codeExampleInstanceId": "170:8138",
+        "editableCodeProperty": "Code#38:5",
+        "behaviorTextId": "170:8140",
+        "example": "Exact local-source caller from redirect-settings-view.tsx, wrapped in RecordEditor.Provider and Root/Header/Actions; no invented MoreActions props, children, slots, callbacks, or open-state API."
+      },
+      "internalAnatomy": {
+        "headingId": "170:8141",
+        "anatomyRowId": "170:8142",
+        "closedSpecimenId": "170:8143",
+        "closedTriggerInstanceId": "170:8146",
+        "openSpecimenId": "170:8151",
+        "viewportId": "170:8153",
+        "openTriggerInstanceId": "170:8154",
+        "popupId": "170:8159",
+        "itemIds": [
+          "170:8510",
+          "170:8512",
+          "170:8514"
+        ],
+        "rulesTextId": "170:8516",
+        "disclosure": "Open popup is a static internal-anatomy illustration, not an interactive Figma state or a public React subpart. Source positioner uses align=end and sideOffset=4, with no explicit side."
+      },
+      "composition": {
+        "headingId": "170:8517",
+        "noteId": "170:8518",
+        "frameId": "170:8519",
+        "rootInstanceId": "170:8520",
+        "headerInstanceId": "170:8562",
+        "actionsGroupInstanceNodeId": "I170:8520;63:1660;170:8596;63:1599;170:8571",
+        "moreActionsInstanceId": "170:8635",
+        "rootDimensions": "984×58px; horizontal FILL within sample frame; vertical HUG",
+        "headerDimensions": "984×58px",
+        "actionsCluster": "145×24px; horizontal HUG; spacing 8px; existing Button instance 110×24px plus MoreActions instance 27×24px",
+        "qualification": "Real linked Root, Header, Button and MoreActions instances. The pictured compact-state assembly is illustrative; compact is derived by source runtime or supplied by Scope, not a Figma/API variant. Body content is omitted for focus and the Footer complement is outside the header crop."
+      }
+    },
+    "preservation": {
+      "familyBoard": "69:404 and existing family intro/sync preserved",
+      "sharedMasters": "RecordEditor.Root 63:1659, RecordEditor.Header 69:452, Button 41:677, Menu 70:47 preserved; only fresh instances used",
+      "iconCatalog": "Horizontal Icon/Ellipsis 17:144 was not reused, rotated, renamed, or mutated",
+      "tokensAndStyles": "No variables or styles created/changed",
+      "globalLedger": "docs/design-system/figma-state.json was not edited"
+    }
+  },
+  "structuralVerification": {
+    "masterPageAncestry": [
+      {
+        "id": "170:7387",
+        "type": "FRAME",
+        "name": "RecordEditor.MoreActions / Master"
+      },
+      {
+        "id": "60:2",
+        "type": "PAGE",
+        "name": "Masters"
+      },
+      {
+        "id": "0:0",
+        "type": "DOCUMENT",
+        "name": "Three Acts"
+      }
+    ],
+    "componentPageAncestry": [
+      {
+        "id": "170:7420",
+        "type": "COMPONENT",
+        "name": "RecordEditor.MoreActions"
+      },
+      {
+        "id": "170:7387",
+        "type": "FRAME",
+        "name": "RecordEditor.MoreActions / Master"
+      },
+      {
+        "id": "60:2",
+        "type": "PAGE",
+        "name": "Masters"
+      },
+      {
+        "id": "0:0",
+        "type": "DOCUMENT",
+        "name": "Three Acts"
+      }
+    ],
+    "masterRecursiveAudit": {
+      "nodeCount": 8,
+      "gridNodes": [],
+      "componentProperties": {},
+      "componentHug": {
+        "width": true,
+        "height": true,
+        "widthPx": 27,
+        "heightPx": 24
+      },
+      "tokenDetails": [
+        {
+          "id": "VariableID:6:208",
+          "name": "Theme/color/surface",
+          "valuesByMode": {
+            "6:6": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:101"
+            },
+            "6:7": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:116"
+            }
+          }
+        },
+        {
+          "id": "VariableID:6:216",
+          "name": "Theme/color/text",
+          "valuesByMode": {
+            "6:6": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:109"
+            },
+            "6:7": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:100"
+            }
+          }
+        },
+        {
+          "id": "VariableID:6:239",
+          "name": "Layout/button/small/height",
+          "valuesByMode": {
+            "6:8": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:161"
+            }
+          }
+        },
+        {
+          "id": "VariableID:6:253",
+          "name": "Layout/radius/default",
+          "valuesByMode": {
+            "6:8": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:156"
+            }
+          }
+        }
+      ],
+      "canvasOverlaps": []
+    },
+    "documentationPageAncestry": [
+      {
+        "id": "170:7867",
+        "type": "FRAME",
+        "name": "RecordEditor.MoreActions / Documentation"
+      },
+      {
+        "id": "6:273",
+        "type": "PAGE",
+        "name": "Components — Layout"
+      },
+      {
+        "id": "0:0",
+        "type": "DOCUMENT",
+        "name": "Three Acts"
+      }
+    ],
+    "documentationRecursiveAudit": {
+      "nodeCount": 67,
+      "gridNodes": [],
+      "popupWidthHUG": true,
+      "popupHeightHUG": true
+    },
+    "popup": {
+      "id": "170:8159",
+      "width": 160,
+      "height": 94,
+      "minWidth": 160,
+      "minHeight": null,
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO",
+      "rows": [
+        {
+          "id": "170:8510",
+          "name": "Menu.Item / internal — Duplicate",
+          "width": 150,
+          "height": 28,
+          "minWidth": 150,
+          "layoutSizingHorizontal": "HUG",
+          "layoutSizingVertical": "HUG",
+          "layoutAlign": "INHERIT"
+        },
+        {
+          "id": "170:8512",
+          "name": "Menu.Item / internal — Discard changes",
+          "width": 150,
+          "height": 28,
+          "minWidth": 150,
+          "layoutSizingHorizontal": "HUG",
+          "layoutSizingVertical": "HUG",
+          "layoutAlign": "INHERIT"
+        },
+        {
+          "id": "170:8514",
+          "name": "Menu.Item / internal — Delete",
+          "width": 150,
+          "height": 28,
+          "minWidth": 150,
+          "layoutSizingHorizontal": "HUG",
+          "layoutSizingVertical": "HUG",
+          "layoutAlign": "INHERIT"
+        }
+      ]
+    },
+    "rootComposition": {
+      "id": "170:8520",
+      "width": 984,
+      "height": 58,
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "slotChildren": [
+        {
+          "id": "170:8562",
+          "name": "RecordEditor.Header",
+          "type": "INSTANCE",
+          "width": 984,
+          "height": 58
+        }
+      ]
+    },
+    "actionsCluster": {
+      "id": "I170:8520;63:1660;170:8596;63:1599;170:8571",
+      "width": 145,
+      "height": 24,
+      "itemSpacing": 8,
+      "children": [
+        {
+          "id": "I170:8520;63:1660;170:8596;63:1599;170:8572",
+          "name": "Button",
+          "type": "INSTANCE",
+          "width": 110,
+          "height": 24
+        },
+        {
+          "id": "170:8635",
+          "name": "RecordEditor.MoreActions — Actions cluster instance",
+          "type": "INSTANCE",
+          "width": 27,
+          "height": 24
+        }
+      ]
+    },
+    "positioningAndResponsive": {
+      "popupMinimumWidth": 160,
+      "popupWidth": "HUG/content-sized with 160px min",
+      "popupHeight": "HUG/content-driven for one to three 28px rows",
+      "popupPadding": 4,
+      "rowPaddingX": 8,
+      "rowPaddingY": 6,
+      "rowRadius": 3,
+      "coarsePointerTriggerMinimum": "40×40px documented as source responsive behavior; not a Figma variant"
+    },
+    "noOverlap": {
+      "masterCandidateRegion": [],
+      "documentationCanvas": "Fresh current-page overlap check succeeded before document creation; screenshot reviewed with no clipping or overlap."
+    }
+  },
+  "sourceParity": {
+    "publicApi": {
+      "publicName": "RecordEditor.MoreActions",
+      "export": {
+        "moduleNamedExport": "apps/cms/src/components/editor/record-editor.tsx:518 declares `export function MoreActions()`.",
+        "publicAccess": "apps/cms/src/components/editor/index.ts:1 exposes the entire record-editor module with `export * as RecordEditor from \"./record-editor\"`; callers use `<RecordEditor.MoreActions />`. The index does not directly re-export a standalone MoreActions binding.",
+        "signature": "MoreActions(): JSX.Element | null (inferred; no parameters)",
+        "shape": "A contextual public part, not a separately assembled compound object. Base UI Menu.Root, Trigger, Portal, Positioner, Popup, and Item are internal implementation anatomy.",
+        "props": {
+          "accepts": "None.",
+          "children": "None; no child content or slots.",
+          "other": "No className, style, ref, variant, disabled, item label, render prop, or callback props."
+        }
+      },
+      "context": {
+        "source": "Requires EditorSourceContext from RecordEditor.Provider or a WorkspaceProvider (the fallback in useEditorSource). It throws when neither exists.",
+        "ui": "Requires EditorUiContext from RecordEditor.Root or RecordEditor.Scope. The implementation's error says Root, although Scope also supplies the UI context. Root derives compact from matchMedia; Scope accepts `compact` (default false).",
+        "standalone": "Not headless or independently renderable; it reads source actions and editor UI state via context."
+      }
+    },
+    "implementation": {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:514-551",
+      "exactJsx": "export function MoreActions() {\n  const { actions } = useEditorSource();\n  const { compact, confirm } = useEditorUi();\n  const collection = useEditor(selectCollection);\n  const editable = useEditor(selectEditable);\n  const autosaves = useEditor(selectAutosaves);\n  const isDirty = useEditor(selectIsDirty);\n  const busy = useEditor(selectBusy);\n  if (!compact || !collection) return null;\n  const items = [\n    ...(editable && canCreate(collection) ? [{ label: \"Duplicate\", onSelect: () => actions.duplicate() }] : []),\n    ...(editable && !autosaves && isDirty && actions.discard ? [{ label: \"Discard changes\", onSelect: () => confirm(\"discard\") }] : []),\n    { label: \"Delete\", onSelect: () => confirm(\"delete\") }\n  ];\n  return (\n    <Menu.Root>\n      {/* Vertical dots: record actions, distinct from the horizontal \"More publish options\". */}\n      <Menu.Trigger aria-label=\"More actions\" className={cn(buttonVariants({ variant: \"normal\" }), \"px-1.5\")} disabled={busy}>\n        <EllipsisVertical aria-hidden=\"true\" size={15} />\n      </Menu.Trigger>\n      <Menu.Portal>\n        <Menu.Positioner align=\"end\" className=\"z-60 outline-none\" sideOffset={4}>\n          <Menu.Popup className={cn(popupClass, \"min-w-40 p-1 text-ui\")}>\n            {items.map((item) => (\n              <Menu.Item className=\"flex cursor-default items-center rounded-cms-sm px-2 py-1.5 outline-none data-highlighted:bg-cms-raised\" key={item.label} onClick={item.onSelect}>\n                {item.label}\n              </Menu.Item>\n            ))}\n          </Menu.Popup>\n        </Menu.Positioner>\n      </Menu.Portal>\n    </Menu.Root>\n  );\n}",
+      "stateSelectors": {
+        "collection": "selectCollection; if missing, MoreActions returns null.",
+        "editable": "selectEditable = collection ? isEditable(collection) : false.",
+        "autosaves": "selectAutosaves; influences Discard eligibility.",
+        "isDirty": "selectIsDirty; influences Discard eligibility.",
+        "busy": "selectBusy = uploadingField !== null || (!autosaves && isSaving); disables the trigger."
+      },
+      "branches": {
+        "compact": "Root's COMPACT_QUERY is `(max-width: 1023px), (max-height: 699px)`: width <=1023 CSS px OR height <=699 CSS px. useSyncExternalStore's server snapshot is false. Scope uses its supplied `compact` prop.",
+        "duplicate": "Included only when editable && canCreate(collection). canCreate delegates to canCreateRecords; its source comment says false for site-sourced collections. Choosing Duplicate calls actions.duplicate() directly without confirmation.",
+        "discard": "Included only when editable && !autosaves && isDirty && actions.discard exists. Choosing it calls confirm(\"discard\"); the surrounding Root/Scope confirmation then invokes the source discard callback.",
+        "delete": "Always included if compact mode and collection are present, including non-editable collections. Choosing it calls confirm(\"delete\"); the surrounding Root/Scope confirmation then invokes the source delete callback.",
+        "trigger": "Present for any collection in compact mode, even if Delete is its only item. Disabled whenever busy is true.",
+        "menuState": "No local React open-state; Base UI Menu primitives provide the menu interaction."
+      },
+      "iconDistinction": {
+        "sourceGlyph": "Lucide `EllipsisVertical` at size 15, with aria-hidden=true and no strokeWidth override.",
+        "similarPublishGlyph": "`MoreHorizontal` is used by PublishActions at record-editor.tsx:752 for horizontal More publish options; it is a different source glyph and a different control.",
+        "catalogGlyph": "The catalog's `Icon/Ellipsis` is the horizontal lucide `MoreHorizontal` SVG (native ID 17:144). `scripts/figma/icons.json` contains Ellipsis but no EllipsisVertical key. Do not substitute or label that horizontal Icon/Ellipsis master as this source icon.",
+        "designParity": "If a 16px canonical vertical glyph is used for library craft, disclose its 1px size difference from the 15px source icon. This part has no manifest Figma key."
+      },
+      "semantics": "Base UI Menu primitives own menu behavior. Trigger accessible name is `More actions`; icon is decorative. The visible item labels are Duplicate, Discard changes, and Delete."
+    },
+    "conditions": {
+      "compact": "Root's COMPACT_QUERY is `(max-width: 1023px), (max-height: 699px)`: width <=1023 CSS px OR height <=699 CSS px. useSyncExternalStore's server snapshot is false. Scope uses its supplied `compact` prop.",
+      "duplicate": "Included only when editable && canCreate(collection). canCreate delegates to canCreateRecords; its source comment says false for site-sourced collections. Choosing Duplicate calls actions.duplicate() directly without confirmation.",
+      "discard": "Included only when editable && !autosaves && isDirty && actions.discard exists. Choosing it calls confirm(\"discard\"); the surrounding Root/Scope confirmation then invokes the source discard callback.",
+      "delete": "Always included if compact mode and collection are present, including non-editable collections. Choosing it calls confirm(\"delete\"); the surrounding Root/Scope confirmation then invokes the source delete callback.",
+      "trigger": "Present for any collection in compact mode, even if Delete is its only item. Disabled whenever busy is true.",
+      "menuState": "No local React open-state; Base UI Menu primitives provide the menu interaction."
+    },
+    "icon": {
+      "source": "Lucide EllipsisVertical, 15px, three vertical dots, aria-hidden",
+      "catalogDistinction": "Catalog Icon/Ellipsis 17:144 is horizontal MoreHorizontal at 16px; it was not substituted. No 16px design-ahead departure was made."
+    },
+    "callerAndComposition": {
+      "namespacePath": "apps/cms/src/components/editor/index.ts:1",
+      "defaultLayout": {
+        "source": "apps/cms/src/components/editor/record-editor.tsx:1086-1115",
+        "jsx": "<Root>\n  <Header>\n    <Heading>\n      <Back />\n      <Title>\n        <StatusLine>\n          <SaveState />\n          <LiveState />\n          <CompactIssueNavigation />\n        </StatusLine>\n      </Title>\n    </Heading>\n    <Actions>\n      <Status />\n      <PublishActions />\n      <SaveButton />\n      <MoreActions />\n    </Actions>\n  </Header>\n  <Alerts />\n  <Content />\n  <Footer>\n    <Duplicate />\n    <Discard />\n    <Delete />\n  </Footer>\n</Root>",
+        "note": "This is the source module's exported default arrangement; these are actual siblings and its Footer returns null in compact mode."
+      },
+      "workspaceCaller": {
+        "source": "apps/cms/src/screens/editor-pane.tsx:10-36",
+        "jsx": "<RecordEditor.Root id=\"record-editor\">\n  <RecordEditor.Header>\n    <RecordEditor.Heading>\n      <RecordEditor.Back />\n      <RecordEditor.Title>\n        <RecordEditor.StatusLine>\n          <RecordEditor.SaveState />\n          <RecordEditor.LiveState />\n          <RecordEditor.CompactIssueNavigation />\n        </RecordEditor.StatusLine>\n      </RecordEditor.Title>\n    </RecordEditor.Heading>\n    <RecordEditor.Actions>\n      <RecordEditor.Status />\n      <RecordEditor.PublishActions />\n      <RecordEditor.SaveButton />\n      <RecordEditor.MoreActions />\n    </RecordEditor.Actions>\n  </RecordEditor.Header>\n  <RecordEditor.Alerts />\n  <RecordEditor.Content />\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>",
+        "note": "The caller mounts MoreActions and Footer in JSX. Compact: the menu renders and Footer returns null. Noncompact: MoreActions returns null and separate Footer parts render."
+      },
+      "localSourceCaller": {
+        "source": "apps/cms/src/components/settings/redirect-settings-view.tsx:270-322",
+        "jsx": "<RecordEditor.Provider source={editorSource}>\n  <RecordEditor.Root>\n    <RecordEditor.Header>\n      <RecordEditor.Heading>\n        <RecordEditor.Back />\n        <RecordEditor.Title>\n          <RecordEditor.StatusLine><RecordEditor.SaveState /></RecordEditor.StatusLine>\n        </RecordEditor.Title>\n      </RecordEditor.Heading>\n      <RecordEditor.Actions>\n        <RecordEditor.SaveButton />\n        <RecordEditor.MoreActions />\n      </RecordEditor.Actions>\n    </RecordEditor.Header>\n    <RecordEditor.Alerts />\n    <RecordEditor.Content />\n    <RecordEditor.Footer>\n      <RecordEditor.Duplicate />\n      <RecordEditor.Discard />\n      <RecordEditor.Delete />\n    </RecordEditor.Footer>\n  </RecordEditor.Root>\n</RecordEditor.Provider>",
+        "note": "Uses RecordEditor.Provider with a local source, confirming the part is not workspace-only."
+      },
+      "adjacentNonCaller": {
+        "source": "apps/cms/src/components/editor/settings-actions.tsx:117-145",
+        "note": "This separate settings row composes Status, PublishActions and SaveButton under Provider + Scope; it does not render MoreActions. Do not claim it is a direct caller."
+      }
+    },
+    "noPublicSubparts": true,
+    "manualSync": {
+      "reviewedStatus": "Synced",
+      "sourcePath": "apps/cms/src/components/editor/record-editor.tsx",
+      "automaticSyncClaim": false
+    }
+  },
+  "tokenAndStyleBindings": {
+    "verifiedExistingBindings": [
+      {
+        "id": "VariableID:6:208",
+        "name": "Theme/color/surface"
+      },
+      {
+        "id": "VariableID:6:216",
+        "name": "Theme/color/text"
+      },
+      {
+        "id": "VariableID:6:211",
+        "name": "Theme/color/line-strong"
+      },
+      {
+        "id": "VariableID:6:239",
+        "name": "Layout/button/small/height"
+      },
+      {
+        "id": "VariableID:6:253",
+        "name": "Layout/radius/default"
+      },
+      {
+        "id": "VariableID:6:254",
+        "name": "Layout/radius/large"
+      },
+      {
+        "id": "VariableID:6:252",
+        "name": "Layout/radius/small"
+      },
+      {
+        "id": "VariableID:6:255",
+        "name": "Layout/border/default"
+      },
+      {
+        "id": "VariableID:6:260",
+        "name": "Spacing/xs"
+      },
+      {
+        "id": "VariableID:6:261",
+        "name": "Spacing/sm"
+      },
+      {
+        "id": "VariableID:8:2",
+        "name": "Base/number/6"
+      }
+    ],
+    "verifiedExistingEffectStyles": [
+      {
+        "id": "S:519e5ffbaa3d67b8c0381df0acd9a69315d5ec2d,",
+        "name": "CMS/Control"
+      },
+      {
+        "id": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,",
+        "name": "CMS/Popup"
+      }
+    ],
+    "verifiedTextStyles": [
+      "CMS/Doc/Title20/28",
+      "CMS/Doc/Body12/16",
+      "CMS/UI/Body11.5/16",
+      "CMS/UI/Panel heading13/20"
+    ],
+    "newBindings": [],
+    "newStyles": []
+  },
+  "screenshots": [
+    {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/master-native-screenshot.png",
+      "nodeId": "170:7387",
+      "capturedAt": "2026-11-08T01:45:17.798Z",
+      "dimensions": "1048×140",
+      "source": "plugin_export_async",
+      "provenance": "Screenshot captured successfully. The image is included below for visual analysis. This shows the CURRENT plugin runtime state (guaranteed to reflect recent changes)."
+    },
+    {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/document-native-screenshot.png",
+      "nodeId": "170:7867",
+      "capturedAt": "2026-11-08T01:43:51.013Z",
+      "dimensions": "1048×1102",
+      "source": "plugin_export_async",
+      "provenance": "Screenshot captured successfully. The image is included below for visual analysis. This shows the CURRENT plugin runtime state (guaranteed to reflect recent changes)."
+    }
+  ],
+  "nativeEvidence": [
+    {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/master-final-audit.json",
+      "capturedAt": "2026-11-08T01:46:15.465Z",
+      "nativeSuccess": true,
+      "purpose": "Final recursive component sizing, properties, aliases, canvas overlap, page ancestry."
+    },
+    {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/document-final-sizing-success.json",
+      "capturedAt": "2026-11-08T01:42:08.954Z",
+      "nativeSuccess": true,
+      "purpose": "Final popup HUG/min-width correction and recursive board/composition audit."
+    },
+    {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/document-board-continue-success.json",
+      "purpose": "Editable sync/code properties, token usage, composition tree, and recursive grid/sizing readback."
+    }
+  ],
+  "createdNodeIds": [
+    "170:7387",
+    "170:7418",
+    "170:7419",
+    "170:7420",
+    "170:7421",
+    "170:7422",
+    "170:7423",
+    "170:7424",
+    "170:7867",
+    "170:7868",
+    "170:7869",
+    "170:7870",
+    "170:8137",
+    "170:8138",
+    "170:8140",
+    "170:8141",
+    "170:8142",
+    "170:8143",
+    "170:8144",
+    "170:8145",
+    "170:8146",
+    "170:8151",
+    "170:8152",
+    "170:8153",
+    "170:8154",
+    "170:8159",
+    "170:8510",
+    "170:8511",
+    "170:8512",
+    "170:8513",
+    "170:8514",
+    "170:8515",
+    "170:8516",
+    "170:8517",
+    "170:8518",
+    "170:8519",
+    "170:8520",
+    "170:8562",
+    "I170:8520;63:1660;170:8596;63:1599;170:8571",
+    "170:8635"
+  ],
+  "mutatedNodeIds": [
+    "170:7420",
+    "170:7421",
+    "170:7422",
+    "170:7423",
+    "170:7424",
+    "170:7870",
+    "170:8138",
+    "170:8159",
+    "170:8510",
+    "170:8512",
+    "170:8514",
+    "170:8520",
+    "170:8562",
+    "I170:8520;63:1660;170:8596;63:1599;170:8571",
+    "170:8635"
+  ],
+  "removedNodeIds": [
+    {
+      "id": "I170:8520;63:1660;170:8593",
+      "type": "INSTANCE",
+      "name": "RecordEditor.Header",
+      "reason": "Removed from the new private Root specimen slot; replaced by the final Header clone 170:8562."
+    },
+    {
+      "id": "I170:8520;63:1660;170:8594",
+      "type": "INSTANCE",
+      "name": "EditorSection",
+      "reason": "Removed from the new private Root specimen slot so the composition shows the header only."
+    },
+    {
+      "id": "I170:8520;63:1660;170:8595",
+      "type": "INSTANCE",
+      "name": "RecordEditor.Footer",
+      "reason": "Removed from the new private Root specimen slot; Footer is the larger-screen complement and is out of this compact header crop."
+    }
+  ],
+  "statePatch": {
+    "components": {
+      "RecordEditor/MoreActions": "170:7420"
+    },
+    "documentation": {
+      "RecordEditor.MoreActions": "170:7867"
+    },
+    "masters": {
+      "RecordEditor.MoreActions": "170:7387"
+    },
+    "pages": {
+      "RecordEditor.MoreActions/master": "60:2",
+      "RecordEditor.MoreActions/documentation": "6:273"
+    },
+    "tokenBindings": {
+      "triggerSurface": "VariableID:6:208",
+      "triggerInkAndIcon": "VariableID:6:216",
+      "triggerMinHeight": "VariableID:6:239",
+      "triggerRadius": "VariableID:6:253",
+      "popupSurface": "VariableID:6:208",
+      "popupStroke": "VariableID:6:211",
+      "popupRadius": "VariableID:6:254",
+      "popupBorder": "VariableID:6:255",
+      "menuItemRadius": "VariableID:6:252"
+    },
+    "note": "Scoped proposal for the parent to merge after verification. This design role did not edit docs/design-system/figma-state.json."
+  },
+  "toolFailures": [
+    {
+      "attempt": "master-create-failure.json",
+      "reason": "Synchronous textStyleId assignment is unsupported under dynamic-page access; API required setTextStyleIdAsync.",
+      "recovery": "Observed the empty owned board, reused it, and applied the async text-style API."
+    },
+    {
+      "attempt": "master-create-retry-failure.json",
+      "reason": "Set layoutSizingHorizontal before the component was parented into Auto Layout.",
+      "recovery": "Live read confirmed no component/text remained; reused the empty board and applied layout sizing after parenting."
+    },
+    {
+      "attempt": "document-board-create-failure.json",
+      "reason": "Used component property key Source instead of the existing instance property Source#38:4.",
+      "recovery": "Read the instance properties, resumed from the partial owned scaffold, and set the exact source path."
+    },
+    {
+      "attempt": "document-board-create-recovered-failure.json",
+      "reason": "counterAxisAlignItems does not accept STRETCH.",
+      "recovery": "Read partial owned state and resumed with valid layout fields."
+    },
+    {
+      "attempt": "document-finalize-success.json",
+      "reason": "Row layoutAlign=STRETCH made the source popup cross-axis sizing FIXED.",
+      "recovery": "Final sizing correction set rows to INHERIT with minWidth 150 and popup cross-axis sizing AUTO; current audit reports popup HUG on both axes."
+    },
+    {
+      "attempt": "local generation only",
+      "reason": "One Python code-generation attempt had a syntax error.",
+      "recovery": "No broker call occurred and no native state changed."
+    }
+  ],
+  "exclusions": [
+    "No product source files edited.",
+    "No shared family or sibling component content edited.",
+    "No shared Button, Menu, Root, Header, icon, variable, or style master changed.",
+    "No global Figma state ledger edited; parent merge remains pending.",
+    "No tests or builds run by this design role."
+  ],
+  "handoff": {
+    "verifier": "/root/component_triads/record_editor_more_actions_verify",
+    "status": "ready_for_independent_verification",
+    "request": "Run one locked read-only live comparison of current source/API against component 170:7420, documentation board 170:7867, token/property state, ancestry and the two native screenshots. Do not infer PASS from this designer artifact."
+  }
+}

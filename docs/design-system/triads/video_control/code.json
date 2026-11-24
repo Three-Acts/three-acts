@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "task": "video_control",
+  "role": "code",
+  "status": "complete",
+  "authority": "Persistent read-only source contract for VideoControl. No product source, Figma content, tests, or build output were changed by this role.",
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "files": [
+      {
+        "path": "apps/cms/src/components/atoms/media-controls.tsx",
+        "sha256": "dbbdab639e6c0319fd243e76ad96c059fac8b03b23146553f72997b2d05b8b13"
+      },
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/editor.ts",
+        "sha256": "f97bfb6101a522ebe190ac00b1d4f25751c513bae4dfdf434ed95243761decb9"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "sha256": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "sha256": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/file-utils.ts",
+        "sha256": "10e2bc7dfc05e18f09e3dd60cd140fe478ceac0f23165afcef7dfd8512ac1b99"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/form-field.tsx",
+        "sha256": "a430b03a01429f6ca590e5c2c1a5295c25fcfada0f4139ad12c2ea35359601ae"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "sha256": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782"
+      },
+      {
+        "path": "packages/cms-schema/src/types.ts",
+        "sha256": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c"
+      },
+      {
+        "path": "packages/cms-schema/src/files.ts",
+        "sha256": "e25a446cd72080d15cc18029c6e4529eabd8fb2f605271d95fcf113e8a779496"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+      }
+    ]
+  },
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "id": "video_control",
+    "kind": "component",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/media-controls.tsx"
+    ],
+    "figmaKeys": [
+      "VideoCard"
+    ],
+    "figmaNodes": {
+      "VideoCard": "10:435"
+    },
+    "sourceToTargetNote": "Source exports VideoControl, not VideoCard. VideoCard may depict the populated visual tile only. Use the source API name in documentation; do not invent a VideoCard React export or independently exported subparts."
+  },
+  "api": {
+    "kind": "Single-video CMS field composition with empty, populated, and read-only branches",
+    "export": {
+      "name": "VideoControl",
+      "source": "apps/cms/src/components/atoms/media-controls.tsx:14-105",
+      "barrel": "apps/cms/src/components/atoms/editor.ts:10",
+      "barrelFact": "Re-exported from the editor-only barrel, not apps/cms/src/components/atoms/index.ts. FileControl is a separate export in the same module, not a VideoControl variant or child.",
+      "childrenOrSlots": "No children, slots, compound API, or separately exported internal parts. VideoControl composes FileDropZone or AssetTile members and a sibling AssetTile.RejectedNote. Those shared child APIs belong to their own source/design owners.",
+      "rootRef": "No public root ref."
+    },
+    "props": {
+      "field": "Required VideoField; VideoControl reads field.accept and field.label. VideoField requires type='video' and bucket:string, with optional accept:string and inherited field metadata.",
+      "value": "Required string containing VideoValue JSON or a legacy plain URL. parseVideoValue returns null for empty/unusable values, selecting the empty branch.",
+      "inputId": "Required unique string used by the FileDropZone or Replace input; rejection note id is `${inputId}-rejected`.",
+      "isUploading": "Required boolean. Forwarded to FileDropZone in the empty branch or AssetTile.Replace when populated.",
+      "onFile": "Required (file: File) => void callback for the first accepted upload/replacement file. Upload and persistence remain caller-owned.",
+      "onClear": "Required () => void callback passed to the populated Delete action while writable. The caller updates the stored value.",
+      "readOnly": "Optional boolean. Empty values render 'No video'; populated values retain metadata and Play link while removing Replace/Delete actions."
+    },
+    "childrenAndSlots": "No caller children or named slots. Internal AssetTile parts are members of the separately exported AssetTile compound object, but VideoControl is a simple composition, not a compound export.",
+    "dataTypes": {
+      "VideoField": "type='video', bucket:string, accept?:string at packages/cms-schema/src/types.ts:192-196.",
+      "VideoValue": "{ src:string; fileName?:string; size?:number; contentType?:string } at packages/cms-schema/src/files.ts:11-17.",
+      "parseVideoValue": "Accepts canonical JSON, a live value object, or a legacy plain URL. Returns null if there is no usable src; see packages/cms-schema/src/files.ts:156-164.",
+      "fileName": "fileNameFromMedia prefers nonblank stored fileName; else uses the final URL path segment without query/fragment, URI-decodes it when possible, and falls back to src for empty or invalid encoded segment.",
+      "metadata": "metaLabel renders whichever of size and contentType exist; both join with ' • '. formatFileSize uses decimal units (B below 1000, then kB/MB/GB/TB with one decimal and trailing .0 omitted)."
+    },
+    "exactRenderedJsx": {
+      "emptyReadOnly": "<p className=\"m-0 text-ui text-cms-subtle\">No video</p>",
+      "emptyWritable": "<div className=\"grid gap-1.5\">\n  <FileDropZone\n    accept={field.accept}\n    icon={<Film aria-hidden=\"true\" className=\"text-cms-muted\" size={20} />}\n    describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n    inputId={inputId}\n    isUploading={isUploading}\n    onFiles={(files) => {\n      const file = files[0];\n      if (file) {\n        setHasRejectedFile(false);\n        onFile(file);\n      }\n    }}\n    onRejected={() => setHasRejectedFile(true)}\n    subtitle=\"or click to browse for a file\"\n    title=\"Drag your video here\"\n  />\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>",
+      "populated": "<div className=\"grid gap-1.5\">\n  <AssetTile.Root label={fileName}>\n    <AssetTile.Preview>\n      <AssetTile.Icon>\n        <Film aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n      </AssetTile.Icon>\n    </AssetTile.Preview>\n\n    <AssetTile.Details>\n      <div className=\"min-w-0 px-0.5\">\n        <AssetTile.Title>{fileName}</AssetTile.Title>\n        {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}\n      </div>\n      <AssetTile.OpenLink href={video.src} label={`Play ${fileName} in new tab`}>\n        Play\n      </AssetTile.OpenLink>\n      {canReplace || canDelete ? (\n        <AssetTile.Actions>\n          {canReplace ? (\n            <AssetTile.Replace\n              accept={field.accept}\n              describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n              inputId={inputId}\n              isUploading={isUploading}\n              object={assetObjectName(field.label, \"video\")}\n              onFile={(file) => {\n                setHasRejectedFile(false);\n                onFile(file);\n              }}\n              onRejected={() => setHasRejectedFile(true)}\n            />\n          ) : null}\n          <AssetTile.Delete object={assetObjectName(field.label, \"video\")} onClick={canDelete ? onClear : undefined} />\n        </AssetTile.Actions>\n      ) : null}\n    </AssetTile.Details>\n  </AssetTile.Root>\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>",
+      "realCaller": "<FormField\n  error={error}\n  description={field.helpText}\n  label={field.label}\n  required={fieldReadOnly ? undefined : field.required}\n>\n  <VideoControl\n    field={videoField}\n    inputId={uploadId}\n    isUploading={uploadingField === field.key}\n    onClear={() => onUpdateValue(field.key, \"\")}\n    onFile={(file) => onAssetUpload(videoField, file)}\n    readOnly={fieldReadOnly}\n    value={String(value ?? \"\")}\n  />\n</FormField>"
+    }
+  },
+  "sourceBackedBehavior": {
+    "stateSelection": "parseVideoValue(value) determines empty versus populated. A legacy URL with a usable src remains populated.",
+    "localState": "VideoControl has one local boolean, hasRejectedFile. Drag and upload visuals belong to FileDropZone/Replace; VideoControl itself has no progress display or drag state.",
+    "emptyReadOnly": "Returns only 'No video' text; no input, drop target, rejected note, or action.",
+    "emptyWritable": "FileDropZone is configured for one file with field.accept, caller Film icon at 20px, exact title/subtitle shown above, and its default Browse files action. VideoControl takes files[0]; on acceptance it clears rejection state then invokes onFile. Rejection shows the sibling RejectedNote and wires its id to describedBy.",
+    "dropzoneOwnedStates": "FileDropZone handles accept filtering, drag-hover highlight, upload-state replacement content and native input disabling. Dragging uses cms-accent border and cms-raised background. Uploading shows spinning 20px Loader2 plus 'Uploading…' and dims the zone; browse content is replaced. It filters batches before VideoControl receives files.",
+    "populatedWritable": "Shows AssetTile.Root with square icon-only Preview, filename, optional metadata, external Play link, Replace and Delete controls, then sibling RejectedNote. No inline video element or thumbnail is rendered. Title truncates. Play opens video.src in a new tab, rel=noreferrer, aria-label `Play {fileName} in new tab`. Replace clears rejection on accepted selection then invokes onFile; rejected selection sets the note. Delete invokes onClear.",
+    "populatedReadOnly": "Retains the preview, filename, optional metadata, and Play link, but omits the actions row completely: no Replace input or Delete button.",
+    "uploadingPopulated": "No card-level progress message. Replace receives isUploading and is disabled/dimmed with not-allowed cursor. Play and Delete remain rendered while writable.",
+    "rejection": "Sibling AssetTile.RejectedNote displays 'That file type isn't accepted here.' with role=alert, danger text, derived id, and 6px spacing. Underlying accept logic belongs to FileDropZone or AssetTile.Replace.",
+    "validationAndPersistence": "VideoControl has no size limit, required validation, URL-entry UI, upload orchestration, or persistence. FieldControl owns caller update/upload wiring; VideoField is upload-only per schema."
+  },
+  "tokensAndGeometry": {
+    "wrapper": "Source class grid gap-1.5 stacks the child with the optional rejection note; it is a block filling available width, has 6px gap, and has no padding, border, width/max-width, or height constraint. Figma equivalent must be vertical Auto Layout, HUG height, not GRID.",
+    "emptyChild": "FileDropZone has min-h-28 (112px minimum, not fixed), px-4/py-4 (16px), gap-1 (4px), 1px dashed border, rounded-cms (4px), centered flex column. Child height can grow with content; there is no breakpoint.",
+    "populatedChild": "AssetTile.Root source layout is two regions: auto then minmax(0,1fr), 8px gap, 8px padding, 1px border, 4px radius; width follows parent and height follows content. Preview is a 96x96 square (aspect-square h-24) for icon tiles. Details may shrink. VideoControl does not pass stackOnNarrow, so there is no responsive column breakpoint.",
+    "detailGeometry": "AssetTile.Details is min-width 0, content-start grid with 6px row gap. Filename/meta group has 2px horizontal padding. Actions is wrapping horizontal flex with 6px gap. Play link is max-width bounded to the details column and truncates.",
+    "buttons": "Browse, Replace and Delete use shared small Button dimensions by default: 24px height, 8px horizontal padding, 6px icon/text gap and text-ui (11.5px/16px). Pointer-coarse rules may raise the minimum touch target to 40px. Delete is danger style. Replace is a label with a screen-reader-only file input.",
+    "typography": "text-ui is 11.5px/16px; CMS font-sans resolves Inter, Avenir Next, then system sans. Tile title uses medium weight and cms-text (#EFEFEE). Meta and empty 'No video' use cms-subtle (#9A9A98). Film uses cms-muted (#A8A8A7). Play uses text-ui/cms-muted. RejectedNote uses cms-danger (#e4715c).",
+    "semanticTokens": {
+      "text-ui": "--text-ui: 11.5px; --text-ui--line-height: 16px",
+      "cms-bg": "#1A1A19",
+      "cms-surface": "#232323",
+      "cms-raised": "#2E2E2D",
+      "cms-track": "#525252",
+      "cms-text": "#EFEFEE",
+      "cms-muted": "#A8A8A7",
+      "cms-subtle": "#9A9A98",
+      "cms-accent": "#2064EC",
+      "cms-danger": "#e4715c",
+      "radius-cms": "4px"
+    },
+    "responsive": "No breakpoint or max-width is added by VideoControl. Empty zone grows from its minimum. Populated tile remains a 96px preview plus flexible details; action controls may wrap. No stackOnNarrow prop is supplied."
+  },
+  "callerComposition": {
+    "source": "apps/cms/src/components/editor/field-control.tsx:218-255",
+    "fact": "FieldControl branches video/file before generic read-only output because media controls supply their own read-only state. FormField owns label, description, required marker and error. VideoControl owns only media content. Caller passes normalized string value, field, upload id, uploading state, onFile upload callback, onClear update to empty string and readOnly.",
+    "siblingAlternative": "FileControl is the video branch's sibling alternative, not a child, part or variant of VideoControl."
+  },
+  "designAcceptance": [
+    "Document the public source API as VideoControl, not a VideoCard export; preserve the required field/value/inputId/isUploading/onFile/onClear props and optional readOnly prop.",
+    "Show empty writable, empty read-only, populated writable, populated read-only, rejected-file and uploading states without implying VideoControl owns the child FileDropZone/Replace implementation.",
+    "Use the actual FileDropZone instance and a separate sibling RejectedNote in empty state; preserve 112px minimum and 6px outer stack gap.",
+    "Use the actual AssetTile composition for populated state: 96px icon preview, filename, optional metadata, Play link, conditional Replace/Delete, separate rejection note. Do not show a video thumbnail/player.",
+    "Do not edit, detach, move, or recreate FileDropZone/AssetTile owned masters. Their child geometry and public APIs remain with their existing owners.",
+    "Represent source stacked and two-region layouts with nested Auto Layout, never actual GRID. Keep 6px outer gap, 8px card padding/column gap, flexible detail column, source 96px preview and wrapping actions.",
+    "Use HUG outer heights; do not add fixed card height, max-width or an unobserved responsive breakpoint. Keep the root full-width in its caller and content-driven.",
+    "Use source semantic type/color/radius aliases, filename truncation, optional metadata, rejection wording, and exact accessible Play label. Keep Play visible in populated read-only state; omit Replace/Delete there.",
+    "Show FormField as the caller boundary with its label/help/error/required content outside VideoControl. Keep the JSX example faithful to the real API and callbacks."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "1-105",
+      "supports": "VideoControl public export, props, state, exact JSX, local state and callback behavior."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "1-13",
+      "supports": "Editor-only barrel exports; VideoControl is not in the general atoms barrel."
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "218-255",
+      "supports": "Real FormField caller boundary, read-only wiring, and update/upload callbacks."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/form-field.tsx",
+      "lines": "35-79",
+      "supports": "Caller-owned label, help, error, required state and field spacing."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "lines": "8-142",
+      "supports": "Empty-state child behavior, visual states, geometry and native input."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "9-201",
+      "supports": "Populated child layout, preview/details members, actions, link and rejection note."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-utils.ts",
+      "lines": "7-92",
+      "supports": "File filtering, size formatting, filename derivation and object naming."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "98-119",
+      "supports": "Shared button dimensions, type, spacing and small default variant."
+    },
+    {
+      "path": "packages/cms-schema/src/types.ts",
+      "lines": "186-196",
+      "supports": "Upload-only VideoField shape and optional accept pattern."
+    },
+    {
+      "path": "packages/cms-schema/src/files.ts",
+      "lines": "11-17,55-80,156-171",
+      "supports": "VideoValue data shape, parser and serializer behavior."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-25,58-79",
+      "supports": "CMS font, semantic colors, text-ui scale and radius."
+    }
+  ],
+  "verification": "Read-only source/report/ledger inspection. No product source, Figma content, tests, or build output changed.",
+  "nativeCallReviewArtifact": "output/figma/.triad-runtime/video_control/native-call-review.json"
+}

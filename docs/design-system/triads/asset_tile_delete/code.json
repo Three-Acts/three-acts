@@ -1,0 +1,101 @@
+{
+  "agent": "asset_tile_delete_code",
+  "scope": "read_only_source_and_contract_research",
+  "component": {
+    "name": "AssetTile.Delete",
+    "kind": "public action part of a compound export; conditionally renders a Button",
+    "sourcePath": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "sourceLines": "2-7, 139-150, 188-201",
+    "implementationSymbol": "function Delete({ onClick, label = \"Delete\", object }: { onClick?: () => void; label?: string; object?: string })",
+    "publicMember": "AssetTile.Delete",
+    "publicExport": "export const AssetTile = { Root, Preview, Icon, Details, Title, Meta, Caption, Actions, Replace, Delete, OpenLink, RejectedNote }",
+    "exportBoundary": "Delete and its inline props type are module-private. The supported public entry is the Delete property on the exported AssetTile object, re-exported from apps/cms/src/components/atoms/editor.ts:6. Do not invent a named Delete export, a DeleteProps type, or a standalone package export.",
+    "manifestScope": "The asset_tile_delete manifest task is kind \"public part\" and has figmaKeys: [] and figmaNodes: {}. It owns Delete-specific documentation only if justified; the AssetTile family task owns the shared introduction and composed example."
+  },
+  "publicContract": {
+    "props": [
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "required": false,
+        "meaning": "Caller-supplied no-argument callback invoked by the rendered Button. If falsy or omitted, Delete returns null and emits no DOM."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "Delete",
+        "meaning": "Visible button text. The default is used only when the prop is undefined."
+      },
+      {
+        "name": "object",
+        "type": "string",
+        "required": false,
+        "meaning": "When truthy, names the target in the button aria-label as `${label} ${object}`; it does not change visible text."
+      }
+    ],
+    "childrenAndSlots": {
+      "children": "No children prop or content slot is accepted. The implementation supplies its own Trash2 icon followed by label text.",
+      "namedSlots": "None. Do not place caller-provided children inside AssetTile.Delete.",
+      "rendering": "With onClick present, renders Button variant=\"danger\" containing Trash2 (aria-hidden=true, size=13) and label. With no onClick, returns null.",
+      "composition": "Actual callers place it as a sibling action inside AssetTile.Actions. They supply object and callback; the family AssetTile task owns the overall composed example."
+    },
+    "semantics": "The rendered control is the imported Button with danger variant. Delete sets aria-label only when object is truthy; then the accessible name is `${label} ${object}`. When object is absent/falsy, aria-label is undefined and the visible label text supplies the name. Trash2 is hidden from assistive technology."
+  },
+  "sourceSizingAndTokens": {
+    "layout": "Delete itself adds no wrapper element, className, spacing, size, width, height, padding, border, radius, font, color, or responsive rule. Its emitted Button receives variant=\"danger\"; dimensions and visual styling are owned by Button and its danger variant. The internal Trash2 requests a 13px icon.",
+    "height": "No Delete-specific min-height or fixed height is declared; the Button variant owns its control geometry.",
+    "responsiveBehavior": "No breakpoint or responsive behavior in Delete. Caller action-row wrapping and available width belong to AssetTile.Actions and its parent composition.",
+    "tokens": "Delete declares no token identifiers or direct token/class bindings; visual tokens, control sizing, and spacing are inherited from the imported Button danger variant.",
+    "state": "Delete has no local state. It is rendered when onClick is truthy and omitted when onClick is falsy; it does not independently disable, show loading, confirm, or perform deletion."
+  },
+  "interactionAndAccessibility": {
+    "behavior": "Passes onClick directly to Button. The callback type has no event parameter, so Delete does not expose the click event. It performs no deletion itself and owns no confirmation or busy state.",
+    "accessibility": "Trash2 has aria-hidden=\"true\". A truthy object produces aria-label `${label} ${object}` (for example, \"Delete cover image\"); otherwise aria-label is undefined and visible button text names the control. There is no role override or state/description relationship in Delete.",
+    "gating": "Actual callers decide permission and availability. ImageCard passes `canDelete ? onDelete : undefined`, with canDelete derived from a supplied onDelete callback and !readOnly. VideoControl and FileControl derive canDelete from !readOnly and pass `canDelete ? onClear : undefined`. AssetControl omits the whole Actions row for readOnly and otherwise passes onClear. The Delete part itself only checks onClick truthiness."
+  },
+  "truthfulJsx": {
+    "sourceImplementation": "function Delete({ onClick, label = \"Delete\", object }: { onClick?: () => void; label?: string; object?: string }) {\n  if (!onClick) {\n    return null;\n  }\n  return (\n    <Button aria-label={object ? `${label} ${object}` : undefined} onClick={onClick} variant=\"danger\">\n      <Trash2 aria-hidden=\"true\" size={13} />\n      {label}\n    </Button>\n  );\n}",
+    "minimalPublicUsage": "<AssetTile.Delete onClick={onDelete} />",
+    "actualCallerUsage": "<AssetTile.Delete object={object} onClick={canDelete ? onDelete : undefined} />",
+    "actualMediaCallerUsage": "<AssetTile.Delete object={assetObjectName(field.label, \"video\")} onClick={canDelete ? onClear : undefined} />",
+    "sourceContext": "These invocations are within caller-owned AssetTile.Actions rows. They show the real public member and caller gating; Delete owns only the danger Button it returns."
+  },
+  "callerEvidence": [
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "81-82, 143-158",
+      "supports": "ImageCard computes canDelete as Boolean(onDelete) && !readOnly. Inside the conditionally rendered Actions row, it passes object and onClick={canDelete ? onDelete : undefined}; Delete is omitted from DOM when the callback is unavailable."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "59-62, 81-99",
+      "supports": "VideoControl computes canDelete as !readOnly, supplies the field-derived video object name and onClear callback when allowed, and places Delete beside optional Replace inside Actions."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "152-155, 174-192",
+      "supports": "FileControl computes canDelete as !readOnly, supplies the field-derived file object name and onClear callback when allowed, and places Delete beside optional Replace inside Actions."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "70-80, 176-189",
+      "supports": "AssetControl documents the field label as the noun for Replace/Delete; it omits the Actions row when readOnly and otherwise supplies a field/kind-derived object name plus onClear."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "5-10",
+      "supports": "AssetTile is re-exported from the editor-only atoms entry. There is no separate Delete export."
+    }
+  ],
+  "acceptanceChecks": [
+    "Represent only AssetTile.Delete, the public member of the compound AssetTile object; do not create a standalone Delete component export or public props type.",
+    "Show the actual onClick?: () => void, label?: string (default \"Delete\"), and object?: string props. There is no children API.",
+    "Model the falsey onClick path as null/no emitted control, not a disabled state.",
+    "When rendered, show the imported Button with variant=\"danger\", the aria-hidden Trash2 icon at 13px, and the visible label text.",
+    "Show the conditional aria-label behavior: `${label} ${object}` only when object is truthy; otherwise leave aria-label undefined.",
+    "Do not invent local Delete spacing, dimensions, tokens, responsive rules, state, confirmation, busy/disabled behavior, or deletion logic; those are either inherited from Button/caller or absent.",
+    "Keep any Delete-specific documentation scoped to this action part. The family AssetTile task owns the shared introduction and composed example; do not create a fake standalone master for a member with no dedicated Figma node."
+  ],
+  "verification": "Read-only inspection of asset-tile.tsx and all actual AssetTile.Delete callers, plus the editor atoms re-export. No product source, Figma content, tests, or build output changed or run."
+}

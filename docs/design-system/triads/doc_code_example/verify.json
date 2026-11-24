@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "task": "doc_code_example",
+  "role": "verify",
+  "status": "PASS",
+  "reviewStage": "independent_rereview_after_repair",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/doc_code_example/code.json",
+    "sha256": "6695d53c3ce4a63dc5748c0db15542cbeb61926f0d06510a058310bdff74bcf7"
+  },
+  "designArtifact": "/tmp/three-acts-figma-triads/doc_code_example/design.json",
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "master": {
+      "id": "38:56",
+      "pageId": "60:2",
+      "pageName": "Masters"
+    },
+    "documentationBoard": {
+      "id": "48:20",
+      "pageId": "46:80",
+      "pageName": "Documentation"
+    },
+    "exampleInstance": {
+      "id": "73:3345",
+      "pageId": "46:80",
+      "mainComponentId": "38:56"
+    },
+    "sourceMetadataInstance": {
+      "id": "48:23",
+      "pageId": "46:80",
+      "mainComponentId": "38:51"
+    },
+    "locking": "Master and cross-page instance-link reads used global scope; board-only screenshot used Documentation page scope.",
+    "mutationsByVerifier": false
+  },
+  "sourceReview": {
+    "contractPath": "docs/design-system/rebuild-contract.md",
+    "contractLines": "18-20, 26-37, 39-47",
+    "contractFindings": [
+      "The documentation must show exact JSX assemblies and public nested parts, use native slots for compound children, and avoid inventing parts for simple wrappers.",
+      "Grid-like examples use nested horizontal/vertical Auto Layout rather than GRID. Documentation title/body use 20/28 and 12/16; code uses 11.5/18; content heights HUG and FILL only inside bounded viewports.",
+      "The status is a reviewed claim; the manual Code Sync panel is not automatic Figma/GitHub synchronization or native Code Connect."
+    ],
+    "jsx": {
+      "value": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+      "sourcePath": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "12-13, 30-43",
+      "namespaceExport": "apps/cms/src/components/workspace/index.ts:3",
+      "finding": "Root is an exported compound wrapper requiring title and children; Title is an exported public child. The code example does not imply a Doc/CodeExample product API."
+    }
+  },
+  "checks": [
+    {
+      "name": "Master editable code property",
+      "result": "PASS",
+      "evidence": "Live read of master 38:56 on Masters page 60:2 confirms Code#38:5 is a TEXT component property with the exact multiline JSX default. Text child 38:57 is named Code, references characters to Code#38:5, and contains the same exact string."
+    },
+    {
+      "name": "Owned board instance compatibility",
+      "result": "PASS",
+      "evidence": "Instance 73:3345 on Documentation page 46:80 resolves to main component 38:56 and exposes Code#38:5 as TEXT. Its nested child I73:3345;38:57 is character-bound to Code#38:5 and shows the master default. Instance.overrides lists width/height only; design.json accurately says the Code property mirrors the default rather than claiming a distinct local Code override."
+    },
+    {
+      "name": "Truthful editable source path and status",
+      "result": "PASS",
+      "evidence": "Live CodeSync instance 48:23 retains Status=Not in code and defines Source#38:4 as TEXT. Its instance value is docs/design-system/rebuild-contract.md, differing from the master default path/to/source.tsx; child I48:23;38:54 is named Source path and its characters reference Source#38:4. The status is accurate because the internal Doc/CodeExample utility has no product export or runtime implementation. CodeSync variants were not modified by this verifier."
+    },
+    {
+      "name": "Typography and token bindings",
+      "result": "PASS",
+      "evidence": "Code text is JetBrains Mono Regular, 11.5px/18px and binds to Base typography family/mono, size/11_5, line-height/18, and weight/400. Existing master/board aliases resolve into the canonical Spacing (xs, md), Layout (radius/default, border/default), Theme (color/bg, color/surface, color/line, color/muted) and Base collections. The Not in code surface token resolves to Theme/color/doc-not-in-code-surface with Dark/Light modes. No variables/styles were changed."
+    },
+    {
+      "name": "Auto Layout, HUG/FILL and no GRID",
+      "result": "PASS",
+      "evidence": "Master 38:56 is VERTICAL with primaryAxisSizingMode=AUTO and vertical HUG; text 38:57 uses HEIGHT auto-resize and HUG. The 1000px component fills its 1048px bounded parent; board 48:20 is VERTICAL/HUG-height at 1048px, and example instance 73:3345 fills the 984px board content. The board subtree contains no GRID layout."
+    },
+    {
+      "name": "Rendered board after repair",
+      "result": "PASS",
+      "evidence": "Fresh official Figma screenshot of 48:20 is 1048×236. It shows the complete three-line code snippet, corrected docs/design-system/rebuild-contract.md source path, clear title/status/description hierarchy, and no overlap or clipping."
+    },
+    {
+      "name": "Page and artifact evidence",
+      "result": "PASS",
+      "evidence": "Independent ancestry read confirms master 38:56 is on Masters 60:2 and board/instances 48:20, 73:3345, and 48:23 are on Documentation 46:80. Updated design.json now records this split and the board-local Source override accurately."
+    }
+  ],
+  "reviewHistory": [
+    {
+      "stage": "initial_live_review_before_repair",
+      "result": "FAIL",
+      "finding": "Source#38:4 showed explanatory prose instead of a source path, and the source child layer name was stale.",
+      "resolution": "Designer set the board-local Source#38:4 override to docs/design-system/rebuild-contract.md, renamed the child to Source path, refreshed the screenshot, and corrected design.json page/property evidence. Independent rereview confirms the repair."
+    }
+  ],
+  "screenshots": [
+    {
+      "nodeId": "48:20",
+      "localPath": "/tmp/three-acts-figma-triads/doc_code_example/doc-code-example-verify-final.png",
+      "width": 1048,
+      "height": 236,
+      "capturedWith": "mcp__codex_apps__figma_get_screenshot",
+      "capturedAfter": "board-local Source#38:4 repair"
+    }
+  ],
+  "handoff": {
+    "to": "/root/component_triads",
+    "summary": "Independent verification PASS after source-path repair. No remaining findings."
+  }
+}

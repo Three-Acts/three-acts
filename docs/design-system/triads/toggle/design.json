@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "task": "toggle",
+  "role": "design",
+  "status": "complete",
+  "authority": "Scoped Figma design implementation for Toggle / Switch from the read-only source contract. Product source and global ledger were not edited.",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/toggle/code.json",
+    "sha256": "efe7e78c9b0c53e3ae467c8279765e4c487feb8787b8f8ad160ba8fcd50618c9"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": {
+      "core": "6:271",
+      "masters": "60:2"
+    },
+    "inspectedIds": [
+      "61:186",
+      "61:187",
+      "61:188",
+      "61:189",
+      "61:193",
+      "61:194",
+      "61:220",
+      "61:221",
+      "61:223",
+      "61:224",
+      "61:228",
+      "61:240",
+      "61:196",
+      "61:200",
+      "61:204",
+      "61:208",
+      "61:205",
+      "61:206",
+      "61:209",
+      "61:210",
+      "61:242",
+      "61:247",
+      "105:3259",
+      "105:3260",
+      "105:3261",
+      "105:3262",
+      "105:3263",
+      "105:3264",
+      "105:3265"
+    ],
+    "changedIds": [
+      "61:186",
+      "61:193",
+      "61:194",
+      "61:196",
+      "61:200",
+      "61:204",
+      "61:205",
+      "61:206",
+      "61:208",
+      "61:209",
+      "61:210",
+      "61:212",
+      "61:216",
+      "61:220",
+      "61:223",
+      "61:240",
+      "61:242",
+      "61:247",
+      "61:252",
+      "61:189",
+      "105:3259",
+      "105:3260",
+      "105:3261",
+      "105:3262",
+      "105:3263",
+      "105:3264",
+      "105:3265",
+      "61:199",
+      "61:203",
+      "61:207",
+      "61:211"
+    ],
+    "createdIds": [
+      "105:3259",
+      "105:3260",
+      "105:3261",
+      "105:3262",
+      "105:3263",
+      "105:3264",
+      "105:3265"
+    ],
+    "deletedIds": [
+      "61:212",
+      "61:216",
+      "61:252"
+    ],
+    "componentSet": {
+      "id": "61:220",
+      "name": "Switch",
+      "layoutMode": "HORIZONTAL",
+      "sizing": {
+        "horizontal": "FILL in master board",
+        "vertical": "HUG"
+      },
+      "variantProperties": {
+        "Checked": [
+          "false",
+          "true"
+        ],
+        "State": [
+          "Default",
+          "Focus"
+        ]
+      },
+      "variants": {
+        "Switch/Off": {
+          "id": "61:196",
+          "properties": {
+            "Checked": "false",
+            "State": "Default"
+          }
+        },
+        "Switch/On": {
+          "id": "61:200",
+          "properties": {
+            "Checked": "true",
+            "State": "Default"
+          },
+          "travelPx": 14
+        },
+        "Switch/Off Focus": {
+          "id": "61:204",
+          "properties": {
+            "Checked": "false",
+            "State": "Focus"
+          }
+        },
+        "Switch/On Focus": {
+          "id": "61:208",
+          "properties": {
+            "Checked": "true",
+            "State": "Focus"
+          }
+        }
+      },
+      "track": {
+        "size": [
+          32,
+          18
+        ],
+        "paddingPx": 3,
+        "radius": "fully rounded",
+        "border": "none at rest",
+        "fillBindings": {
+          "off": "Theme/color/track (VariableID:6:212)",
+          "on": "Theme/color/accent (VariableID:6:220)"
+        },
+        "sizeBindings": {
+          "width": "Layout/switch/width (VariableID:7:6)",
+          "height": "Layout/switch/height (VariableID:7:7)"
+        }
+      },
+      "thumb": {
+        "size": [
+          12,
+          12
+        ],
+        "position": {
+          "off": [
+            3,
+            3
+          ],
+          "on": [
+            17,
+            3
+          ]
+        },
+        "fillBindings": {
+          "off": "Theme/color/text (VariableID:6:216)",
+          "on": "Theme/color/accent-ink (VariableID:6:223)"
+        },
+        "sizeBinding": "Layout/switch/thumb (VariableID:7:8)"
+      },
+      "rootRow": {
+        "sizing": "HUG",
+        "gapPx": 8,
+        "gapBinding": "Spacing/sm (VariableID:6:261)",
+        "verticalAlignment": "CENTER"
+      },
+      "stateLabel": {
+        "content": {
+          "false": "Off",
+          "true": "On"
+        },
+        "colorBinding": "Theme/color/muted (VariableID:6:217)",
+        "typography": {
+          "family": "Inter",
+          "weight": "Regular (400)",
+          "size": "11.5px",
+          "lineHeight": "16px",
+          "sourceUtility": "text-ui",
+          "textStyleBinding": "bound to the existing UI/Body style (Inter Regular 400, 11.5/16)",
+          "style": "CMS/UI/Body",
+          "styleId": "S:bf461ce8f8bd5502d923a8952b9bb81dc64a30aa,"
+        }
+      },
+      "focus": {
+        "outlinePx": 2,
+        "offsetPx": 2,
+        "colorBinding": "Theme/color/accent (VariableID:6:220)",
+        "outlineNodeIds": [
+          "105:3259",
+          "105:3260"
+        ],
+        "clipping": "disabled on focus variants, control frames, and Focus row to preserve the outline"
+      },
+      "gridLayout": false
+    },
+    "masterBoard": {
+      "id": "61:221",
+      "size": [
+        1048,
+        134
+      ],
+      "verticalSizing": "HUG"
+    },
+    "documentation": {
+      "id": "61:186",
+      "name": "Switch",
+      "page": "6:271",
+      "size": [
+        1048,
+        488
+      ],
+      "layout": "VERTICAL",
+      "verticalSizing": "HUG",
+      "sourcePath": "apps/cms/src/components/atoms/toggle.tsx",
+      "syncStatus": "Synced",
+      "codeExample": "<FormField className=\"mb-0\" label=\"Read-only mode\">\\n  <Toggle checked={readOnly} onChange={setReadOnly} />\\n</FormField>",
+      "exampleSizings": {
+        "code": "HUG height",
+        "composition": "HUG height",
+        "field": "HUG width and height"
+      },
+      "compositionNodeIds": [
+        "105:3261",
+        "105:3262",
+        "105:3263",
+        "105:3264",
+        "105:3265"
+      ],
+      "variantsRows": [
+        "Default",
+        "Focus"
+      ],
+      "disabledRowRemoved": true,
+      "disabledInstanceReferenceCountBeforeRemoval": 0,
+      "gridLayout": false
+    }
+  },
+  "sourceParity": {
+    "publicStates": "Off and On remain mapped to the existing ledger nodes 61:196 and 61:200. Focus variants capture the source focus-visible styling, not a new Toggle prop.",
+    "controlledApi": "Documentation uses checked and onChange with a FormField-owned label. No disabled, loading, custom label, children, or sizing API was added.",
+    "geometry": "32x18 track, 12x12 thumb, 3px inset, 14px checked travel, and 8px text gap match source utilities.",
+    "interaction": "The source-backed 2px accent focus outline with 2px offset is shown for both checked values.",
+    "sharedAssets": "No shared icon or other shared master was edited.",
+    "typography": "State labels are bound to the existing CMS/UI/Body text style (Inter Regular 400, 11.5px/16px), matching the source text-ui utility and inherited weight."
+  },
+  "renderedChecks": {
+    "baselineScreenshot": "https://www.figma.com/api/mcp/asset/cc842021-2673-406c-8761-f75b3d320ce1.png",
+    "finalScreenshot": "https://www.figma.com/api/mcp/asset/f1340d31-b8b4-4412-a3e5-7e88c7707323.png",
+    "finalScreenshotNodeId": "61:186",
+    "finalScreenshotDimensions": [
+      1048,
+      488
+    ],
+    "observations": [
+      "The documentation title, editable source/status metadata, source-shaped JSX and composed FormField example render within the HUG board.",
+      "Off and On show 32x18 tracks, 12px thumbs, 3px insets, dynamic labels and the correct checked color treatment.",
+      "Focus outlines are visible around both focus specimens after clipping was removed from their containing frames and Focus row.",
+      "The composition example has no white inset frame and shows the FormField label above its Off instance.",
+      "The disabled documentation row and unsupported disabled variants are absent; no GRID layout was retained in the Switch set or documentation examples.",
+      "All four state labels use the CMS/UI/Body text style at Inter Regular 400, 11.5/16."
+    ]
+  },
+  "statePatch": {
+    "preservedMappings": {
+      "Switch/Off": "61:196",
+      "Switch/On": "61:200",
+      "Switch documentation": "61:186",
+      "Switch master frame": "61:221"
+    },
+    "componentSet": {
+      "id": "61:220",
+      "variantCount": 4,
+      "properties": {
+        "Checked": [
+          "false",
+          "true"
+        ],
+        "State": [
+          "Default",
+          "Focus"
+        ]
+      }
+    },
+    "removedUnsupportedState": {
+      "state": "Disabled",
+      "variantIds": [
+        "61:212",
+        "61:216"
+      ],
+      "disabledInstancesInDocs": 0
+    },
+    "documentation": {
+      "id": "61:186",
+      "source": "apps/cms/src/components/atoms/toggle.tsx",
+      "status": "Synced",
+      "heightPx": 488,
+      "verticalSizing": "HUG"
+    },
+    "stateLabelTypography": {
+      "nodeIds": [
+        "61:199",
+        "61:203",
+        "61:207",
+        "61:211"
+      ],
+      "family": "Inter",
+      "weight": "Regular (400)",
+      "sizePx": 11.5,
+      "lineHeightPx": 16,
+      "textStyleBinding": "CMS/UI/Body",
+      "textStyleId": "S:bf461ce8f8bd5502d923a8952b9bb81dc64a30aa,"
+    }
+  },
+  "nonOwnedChanges": [],
+  "globalLedgerEdited": false,
+  "productSourceEdited": false,
+  "verificationHandoff": {
+    "independentVerificationRequested": true,
+    "componentSetId": "61:220",
+    "variantIds": [
+      "61:196",
+      "61:200",
+      "61:204",
+      "61:208"
+    ],
+    "documentationNodeId": "61:186",
+    "compositionNodeId": "105:3261"
+  }
+}

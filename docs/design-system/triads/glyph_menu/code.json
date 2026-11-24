@@ -1,0 +1,179 @@
+{
+  "artifact": "code",
+  "task": "glyph_menu",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "component": {
+    "title": "Icon/Menu",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:237",
+      "source": "docs/design-system/triad-manifest.json task glyph_menu",
+      "ownership": "ledger reference only; this code role did not inspect or mutate Figma"
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 59-60; installed lucide-react 1.43.0 package and ISC/React peer metadata",
+      "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/menu.mjs",
+      "evidence": "lines 10-22; Menu name, size 24, exactly three path primitives and default component export",
+      "sha256": "952f1c8c9f0584c3e59f26616d18a6cd96b9053deb3929643c37980e0efaeaf0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; default SVG dimensions, viewBox, fill, stroke, stroke width and line caps/joins",
+      "sha256": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-60; derives viewBox from Menu icon size, emits defaults, applies explicit sizing/props, and sets aria-hidden when no accessibility prop is supplied",
+      "sha256": "e11f21271e487c66ee6f6e775381a0c44f271d0766a3c83a428b323dd565d9e1"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; defaults context size to 24 and stroke width to 2, creates the SVG, forwards props and SVG ref",
+      "sha256": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; generated icon is a React forwardRef component and forwards props into Lucide Icon",
+      "sha256": "6f297f05af57cee3666003c8abd9cbe06e4ee87d91bd16e4f028ad423dfd4dcf"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs",
+      "evidence": "lines 10-20; maps SVG stroke-width, stroke-linecap and stroke-linejoin attributes to React prop names",
+      "sha256": "9e9ad09603142bfd966007c2d2ea4ef65f0cd886f9ce0300b790ff1546798a0d"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42 and 26519; LucideIcon public forwardRef SVG type and named Menu export",
+      "sha256": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1, Menu SVG donor entry; serializes the same three path geometries with stroke #000000 for SVG import",
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd"
+    },
+    {
+      "path": "apps/cms/package.json",
+      "evidence": "line 30; CMS dependency range is lucide-react ^1.21.0",
+      "sha256": "5675b2407fa1d2e963adc2c29a73a688cd399bc68971201fe40edf527f1e4379"
+    },
+    {
+      "path": "package-lock.json",
+      "evidence": "lines 11232-11239; installed package lock resolution is lucide-react 1.43.0",
+      "sha256": "c74bb13830aaf482551c87a2a1cc11aa0309d323d911dbb475c0b8814f8b467b"
+    },
+    {
+      "path": "docs/design-system/triad-manifest.json",
+      "evidence": "lines 4437-4459; task glyph_menu maps Icon/Menu to ledger reference 17:237",
+      "sha256": "aef63ce1fb46387b301af65b6e76164379af2ac43a043f0e1a68937449f5c367"
+    },
+    {
+      "path": "output/figma/.triad-runtime/icons/code.json",
+      "evidence": "shared icon-family contract: canonical Figma catalog master is 16x16 with 1px optical stroke; this is family context, not evidence about the current Menu node",
+      "sha256": "e774b1858bf604ac73524ab554f4adf49c89fddcbfc63a48f2c15045dda31bb9"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "evidence": "lines 4, 533-549; Menu is imported from @base-ui/react/menu and is a menu behavior composition, not a Lucide Menu glyph callsite",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "evidence": "lines 3, 50-71; Menu is imported from @base-ui/react/menu and composes the account menu, not the Lucide Menu glyph",
+      "sha256": "0ff52a1b518f772323b62a296ddd30eab31e658afc0732da0bd83ae45a3e85ae"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/split-button.tsx",
+      "evidence": "lines 3, 33-57; Menu is imported from @base-ui/react/menu and composes publish options, not the Lucide Menu glyph",
+      "sha256": "7038fdc9c05777be275730ee30c2040487376b85134a3a4bd2997ff49d66e48d"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Menu",
+    "import": "import { Menu } from \"lucide-react\";",
+    "publicExport": "Menu",
+    "implementationExport": "Menu",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "menu",
+    "type": "LucideIcon: React ForwardRefExoticComponent<Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "SVGSVGElement props, including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children; plus size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean.",
+    "defaults": "24x24; viewBox 0 0 24 24; fill none; stroke currentColor; strokeWidth 2; strokeLinecap round; strokeLinejoin round. Explicit size sets width and height; width/height can override independently. strokeWidth is in viewBox units unless absoluteStrokeWidth or nonScalingStroke behavior is requested.",
+    "defaultAccessibility": "Lucide emits aria-hidden=true when no a11y prop/role/title or children is supplied. The icon itself has no accessible name or interaction; accessible naming and decorative use remain caller-owned.",
+    "slotContract": "No curated child slot, variants, state, or action behavior. Generic SVG children may be forwarded but are not a Menu composition API."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M4 5h16"
+      },
+      {
+        "element": "path",
+        "d": "M4 12h16"
+      },
+      {
+        "element": "path",
+        "d": "M4 19h16"
+      }
+    ],
+    "sourceVectorProof": "These three ordered path commands are node records in lucide-react/dist/esm/icons/menu.mjs:13-16. scripts/figma/icons.json contains matching path data and 24x24 viewBox, but its donor SVG fixes stroke to #000000; React rendering defaults to currentColor."
+  },
+  "sizing": {
+    "default": "24x24 CSS px at a 24x24 viewBox with strokeWidth=2 SVG units.",
+    "sizeProp": "size sets SVG width and height; width and height may override independently. The icon has no observed product callsite from which to claim a current rendered size or caller layout.",
+    "sourceCallsiteSearch": {
+      "scope": "apps and packages product source",
+      "result": "No named Menu import from lucide-react or Menu glyph JSX callsite was found. The product's Menu references import Menu from @base-ui/react/menu and compose Root, Trigger, Portal, Positioner, Popup and Item; these are menu behavior APIs, not this Lucide SVG glyph.",
+      "examples": [
+        "apps/cms/src/components/editor/record-editor.tsx:4, 533-549",
+        "apps/cms/src/components/workspace/top-bar.tsx:3, 50-71",
+        "apps/cms/src/components/atoms/split-button.tsx:3, 33-57"
+      ]
+    },
+    "familyDesignContext": "The shared icons code contract records a 16x16 / 1px optical catalog target. This is family-level guidance only; the current Icon/Menu native node was not inspected by the code role, so its dimensions, stroke, bindings and status are unasserted here."
+  },
+  "colorAndTokens": {
+    "sourceColor": "No Menu-specific wrapper, source color token, or verified product caller. The SVG inherits currentColor by default and accepts the standard Lucide SVG color/stroke props.",
+    "donorDifference": "scripts/figma/icons.json uses explicit black (#000000) for its import-ready SVG; this serialization is donor geometry and is not the React runtime color contract.",
+    "designBoundary": "Any explicit Figma foreground variable is a design binding; do not describe it as a source React token binding without a verified product caller."
+  },
+  "truthfulExample": {
+    "source": "node_modules/lucide-react/dist/esm/icons/menu.mjs:10-22",
+    "jsx": "import { Menu } from \"lucide-react\";\n\n<Menu aria-hidden=\"true\" size={24} />",
+    "note": "Source-shaped API illustration only; this is not documented as a current product callsite."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Use manifest target Icon/Menu component ID 17:237 as the ledger lookup; this code role did not inspect native Figma state or establish the node's existence, ancestry, vector count, dimensions, stroke, bindings, or status.",
+    "Represent the glyph as three path primitives with exact ordered path data M4 5h16, M4 12h16, and M4 19h16 in a 24x24 coordinate system. Do not introduce menu behavior, interaction states, a button role, animation, or a curated child slot.",
+    "Keep Lucide's 24x24 / strokeWidth 2 / currentColor runtime defaults distinct from the scripts/figma/icons.json donor's #000000 serialization and from the shared icon family's 16x16 / 1px optical design target.",
+    "No application callsite for the Lucide Menu glyph was verified. Menu compounds from @base-ui/react/menu are semantic menu behavior and must not be presented as Menu icon usages.",
+    "If Figma uses a shared foreground variable, describe it as an explicit design binding. This code report contains no evidence of a Menu-specific CMS color token.",
+    "Preserve the manifest node identity if design work touches it. The code role made no Figma calls and changed no product source files."
+  ],
+  "ownershipLimits": {
+    "codeRoleMayAssert": "Installed package source/API, donor SVG geometry, searched product-source callsite result, and source-backed criteria above.",
+    "codeRoleCannotAssert": "Current native Figma component existence or appearance, ownership/ancestry, render fidelity, token binding, source-to-design status of the Menu master, or live screenshot state.",
+    "filesChanged": [
+      "output/figma/.triad-runtime/glyph_menu/code.json"
+    ],
+    "productSourceChanged": false,
+    "figmaAccessed": false,
+    "testsRun": false,
+    "gitUsed": false
+  }
+}

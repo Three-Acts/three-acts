@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "task": "rich_text_editor",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract. Source and callers only; no product source, Figma, tests, Git state, or shared ledger changed/read.",
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "title": "RichTextEditor",
+    "kind": "component",
+    "sourcePaths": [
+      "apps/cms/src/components/rich-text/rich-text-editor.tsx"
+    ],
+    "figmaKeys": [
+      "RichTextEditor"
+    ],
+    "figmaNodes": {
+      "RichTextEditor": "10:542"
+    },
+    "ownershipBoundary": "This task owns RichTextEditor and manifest node 10:542. Toolbar, link popover, editor document and refusal notice are private implementation. FieldControl/FormField/loading composition, RichTextSkeleton, BodyContent preview, and record/workspace composition are separate dependencies/owners. Native Figma state was not inspected by CODE."
+  },
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "lines": "1-16, 73-85, 260-474, 478-665",
+      "sha256": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0",
+      "facts": [
+        "Default export function RichTextEditor; named type RichTextEditorProps; no exported React subcomponents or barrel export.",
+        "Required props: id:string, labelledBy:string, value:string, onChange:(next:string)=>void. Optional: describedBy?:string, readOnly?:boolean, required?:boolean, placeholder?:string, compact?:boolean.",
+        "No children, className, style, ref, variant, toolbar configuration, slots, or native HTML prop forwarding. id and accessibility IDs are placed on the TipTap textbox.",
+        "Adapter for shared stored article-body string: initial content is canonicalized/parsed once; onChange fires only when serialized body changes. External replacement (discard/reload/revert/merge) updates silently and is excluded from history.",
+        "Editable mode renders private RichTextToolbar and EditorContent. readOnly makes TipTap noneditable and hides the toolbar while leaving content visible.",
+        "required adds aria-required to contenteditable only, not a native constraint; visible star/field validation belong to caller FormField.",
+        "placeholder defaults to Start writing…; compact toggles CSS minimum height, not fixed height. Internal polite status announces refused paste/drop."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "32, 139-149, 304-324",
+        "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "facts": [
+          "Only direct consumer found: lazy-loads the default module for field format rich-text.",
+          "Real composition is FormField > Suspense fallback RichTextSkeleton + RichTextEditor. FormField owns label/help/external error/visible required marker.",
+          "uploadId is recordId-field.key; caller uses id=uploadId, labelledBy=uploadId-label, describedBy only when help exists, value=String(value ?? ''), onChange to onUpdateValue(field.key,next), plus computed readOnly, field.required and compact.",
+          "Field size defaults compact; only size=long yields compact=false. Caller hides the FormField required marker when read-only but still passes field.required to editor; editor exposes only ARIA metadata."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "875, 905-943",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+        "facts": [
+          "Private FieldSlot memo-renders MemoFieldControl using current session values; RichTextEditor is reached through this private branch, not a RecordEditor public part."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/extensions.ts",
+        "lines": "7-19, 135-189, 191-229, 231-282",
+        "sha256": "6b47c9098bd94f24eebcc4e1ae01f94a58bc0d5ba1f8ca5c679c85b2947f7314",
+        "facts": [
+          "Schema: paragraphs/hard breaks, h2/h3, bulleted/ordered lists with one paragraph per item, quotes of paragraphs, bold/italic/inline-code/safe-link marks.",
+          "Code blocks, strike, underline, rules, other heading levels and nested list structures are excluded. Mod-K dispatches a private event consumed by the editor."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/convert.ts",
+        "lines": "14-22, 65-85, 87-152",
+        "sha256": "7b9f81b2afce91d9d47b7df8e67a7683f99f0dbe1b625ffe70c55a1228a6a5c5",
+        "facts": [
+          "Conversion uses shared @three-acts/content AST, not arbitrary HTML. Stored structure preserves p/h2/h3/ul/ol/quote/hard-break/strong/em/code/safe-link; unsupported JSON nodes flatten to text blocks."
+        ]
+      },
+      {
+        "path": "packages/cms-schema/src/rich-text.ts",
+        "lines": "94-125",
+        "sha256": "e8c744ddb596a62ef64de26793c5abe97eb928cb391c0aa982604e905ec9b1d0",
+        "facts": [
+          "Safe hrefs are http/https/mailto or single-slash site paths. Protocol-relative paths, other schemes, control/whitespace obfuscation and malformed web URLs are rejected."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/prose.css",
+        "lines": "7-17, 22-41, 43-103, 107-125",
+        "sha256": "de0b45a6dc52af49b7204d86751f5eb81692943bd0818ccb145caf6a899ebb09",
+        "facts": [
+          "Article body uses field text; h2 is 15px/22px, h3 13px/20px. Editor area min-height is 18rem/288px with 8px padding; compact min-height is 7.5rem/120px. Intrinsic height may grow."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/rich-text-skeleton.tsx",
+        "lines": "6-29",
+        "sha256": "67f9612eb7ebe997b13addd5d5b86aba2d8bfc23bf7ed606cbf6f73c4239a06c",
+        "facts": [
+          "Noninteractive Suspense status skeleton mirrors toolbar/content footprint; readOnly fallback omits toolbar placeholders."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/body-content.tsx",
+        "lines": "37-74",
+        "sha256": "86fcfbaffe6c02b4b59753e9f09faebeabadbbfe20ef9455fae4cd0c9731711e",
+        "facts": [
+          "BodyContent is a separate read-only shared-AST preview, not an editor mode/export. It shares prose styling and renders safe links as nonnavigable CMS text."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/rich-text/rich-text-editor.tsx": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/rich-text/extensions.ts": "6b47c9098bd94f24eebcc4e1ae01f94a58bc0d5ba1f8ca5c679c85b2947f7314",
+      "apps/cms/src/components/rich-text/convert.ts": "7b9f81b2afce91d9d47b7df8e67a7683f99f0dbe1b625ffe70c55a1228a6a5c5",
+      "apps/cms/src/components/rich-text/prose.css": "de0b45a6dc52af49b7204d86751f5eb81692943bd0818ccb145caf6a899ebb09",
+      "apps/cms/src/components/rich-text/rich-text-skeleton.tsx": "67f9612eb7ebe997b13addd5d5b86aba2d8bfc23bf7ed606cbf6f73c4239a06c",
+      "apps/cms/src/components/rich-text/body-content.tsx": "86fcfbaffe6c02b4b59753e9f09faebeabadbbfe20ef9455fae4cd0c9731711e",
+      "packages/cms-schema/src/rich-text.ts": "e8c744ddb596a62ef64de26793c5abe97eb928cb391c0aa982604e905ec9b1d0"
+    }
+  },
+  "publicApi": {
+    "name": "RichTextEditor",
+    "export": "export default function RichTextEditor({ ... }: RichTextEditorProps)",
+    "import": "Default dynamic import in apps/cms/src/components/editor/field-control.tsx:32; no component barrel export.",
+    "props": {
+      "required": [
+        "id:string",
+        "labelledBy:string",
+        "value:string",
+        "onChange:(next:string)=>void"
+      ],
+      "optional": [
+        "describedBy?:string",
+        "readOnly?:boolean",
+        "required?:boolean",
+        "placeholder?:string",
+        "compact?:boolean"
+      ],
+      "unavailable": [
+        "children",
+        "className",
+        "style",
+        "ref",
+        "variant",
+        "toolbar props",
+        "slot props",
+        "native element props"
+      ]
+    },
+    "dataBoundary": "value/onChange carry serialized article-body content. Figma sample text, labels and blocks are authored specimen data, not new API."
+  },
+  "behavior": {
+    "contentSchema": [
+      "paragraph and hard break",
+      "h2/h3",
+      "bulleted/ordered list with one paragraph per item",
+      "quote with paragraphs",
+      "bold/italic/inline code/safe link"
+    ],
+    "pasteDrop": "Pasted h1 becomes h2, h4-h6 become h3; pasted img tags are stripped. Image/file-only paste and image/file drops are refused with polite status, which clears after 8 seconds.",
+    "responsive": "Toolbar wraps on ordinary pointers; coarse pointer makes it one horizontal scrolling row and increases controls 24px to 40px. Sticky offset accounts for pinned record header; caret scrolling leaves clearance.",
+    "states": [
+      "Editable: toolbar + content; toolbar controls paragraph/H2/H3, bold/italic/code, link, bulleted/numbered list, quote, undo/redo.",
+      "readOnly: content visible and noneditable, toolbar absent.",
+      "compact/long: 120px/288px minimum height, intrinsic grow.",
+      "placeholder: editable empty paragraph prompt, default Start writing….",
+      "required: aria-required; outer caller owns visible marker/validation.",
+      "Internal toolbar active/disabled states reflect selection/command availability. Link popover has add/edit, optional Remove, Apply/Cancel, validation and selection restore. Refused file/image paste/drop shows temporary live notice."
+    ],
+    "noAuthoredVariantSet": "Source defines content/boolean props and editor states, not a named visual variant prop."
+  },
+  "glyphCallsiteAudit": {
+    "scopeNote": "Cross-scope audit input reports four existing Figma RichTextEditor examples use Icon/Undo. CODE did not inspect Figma; callsite facts establish current CMS source truth for DESIGN.",
+    "undo": {
+      "source": "apps/cms/src/components/rich-text/rich-text-editor.tsx:10,462-465",
+      "import": "Undo2 from lucide-react",
+      "jsx": "<Undo2 aria-hidden=\"true\" size={15} />",
+      "semantics": "Private Undo action: accessible name Undo; Mod+Z tooltip/aria-keyshortcuts; disabled when canUndo=false; invokes focused editor undo command."
+    },
+    "redo": {
+      "source": "apps/cms/src/components/rich-text/rich-text-editor.tsx:10,467-470",
+      "import": "Redo2 from lucide-react",
+      "jsx": "<Redo2 aria-hidden=\"true\" size={15} />",
+      "semantics": "Private Redo action: accessible name Redo; Mod+Shift+Z tooltip/aria-keyshortcuts; disabled when canRedo=false; invokes focused editor redo command."
+    },
+    "ellipsisVertical": {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:3,532-537",
+      "import": "EllipsisVertical from lucide-react",
+      "jsx": "<EllipsisVertical aria-hidden=\"true\" size={15} />",
+      "semantics": "Separate record-editor scope: compact record-action menu trigger named More actions, disabled while busy. MoreHorizontal separately represents More publish options.",
+      "ownership": "Not part of RichTextEditor; this audit makes no claim that any Figma glyph is unused/defective."
+    },
+    "reconciliation": "CMS imports Undo2 and Redo2, not Undo or Redo. Undo/Redo are accessible action names; glyph SVGs are decorative 15px. Figma Icon/Undo should be labeled against source truth (or Design ahead if intentionally divergent); this is not evidence of a code defect. No visual-equivalence/native-node claim."
+  },
+  "render": {
+    "element": "One styled root div containing private toolbar when editable, TipTap EditorContent and polite status paragraph.",
+    "compositionRequirements": [
+      "Real field composition surrounds editor with caller-owned FormField label/help/error and caller-controlled required marker; explicit labelledBy/describedBy associates the external textbox.",
+      "Lazy path uses separate RichTextSkeleton fallback with matching compact/readOnly.",
+      "Editable composes toolbar + document + status; readOnly keeps document and removes toolbar.",
+      "Link add/edit specimen may show selection-anchored private popover with address input, validation/help, optional Remove, Cancel and Apply. Do not publish it as an export.",
+      "Example text/labels/blocks are specimen data; stored user body is dynamic."
+    ],
+    "callerJsx": "<FormField error={error} description={field.helpText} descriptionId={descriptionId} label={field.label} labelId={labelId} required={fieldReadOnly ? undefined : field.required}>\n  <Suspense fallback={<RichTextSkeleton compact={compact} readOnly={fieldReadOnly} />}>\n    <RichTextEditor\n      compact={compact}\n      describedBy={field.helpText ? descriptionId : undefined}\n      id={uploadId}\n      key={uploadId}\n      labelledBy={labelId}\n      onChange={(next) => onUpdateValue(field.key, next)}\n      readOnly={fieldReadOnly}\n      required={field.required}\n      value={String(value ?? \"\")}\n    />\n  </Suspense>\n</FormField>"
+  },
+  "composition": {
+    "toolbarOrder": [
+      "Paragraph / Heading 2 / Heading 3",
+      "separator",
+      "Bold / Italic / Inline code",
+      "Link",
+      "separator",
+      "Bulleted / Numbered list / Quote",
+      "separator",
+      "Undo / Redo"
+    ],
+    "interaction": "Toolbar buttons preserve selection on mouse down. Base UI supports arrow roving focus; Home/End selects first/last button. Coarse-pointer toolbar is one horizontal scroll row.",
+    "layout": "Root is min-w-0, rounded, bordered, surface-filled with well shadow. Sticky toolbar. Content min-height 288px/120px compact, 8px padding; h2 15/22, h3 13/20."
+  },
+  "limitations": [
+    "Not general HTML rich text: no image/file embedding, code block, strike, underline, rule, authored h1/h4-h6 or nested lists.",
+    "No preview prop/mode; BodyContent is separate.",
+    "No editor error prop; caller FormField owns validation display and invalid border.",
+    "No custom toolbar, children/slots or native prop forwarding.",
+    "required is ARIA metadata only.",
+    "Native node 10:542, current Figma example details, screenshots, variable bindings and rendered acceptance were not inspected."
+  ],
+  "handoff": [
+    "DESIGN: exact scope is RichTextEditor -> manifest node 10:542. Keep toolbar/popover private; FieldControl/FormField/skeleton/BodyContent remain separately owned dependencies.",
+    "DESIGN: preserve content subset, readOnly toolbar suppression, compact/long min-heights, selection-anchored link form and loading composition. Mark sample text/schema as specimen data.",
+    "DESIGN: reconcile Figma Icon/Undo examples with source Undo2 at rich-text-editor.tsx:464 and accessible Undo. Redo2 at :469 is used. Label intentional canonical icon divergence/Design ahead honestly; do not claim code defect. EllipsisVertical at record-editor.tsx:536 belongs to record-actions.",
+    "VERIFY: inspect current native node/render independently; this contract has no native evidence.",
+    "PARENT: merge only this task contract; no shared ledger patch."
+  ],
+  "verification": "Read-only inspection of triad manifest/instructions, editor and callers, extension/converter/schema/style/skeleton/preview sources, and Lucide callsites. No product edits, Figma, tests, Git, or shared-ledger work."
+}

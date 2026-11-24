@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_layout_body",
+  "role": "verify",
+  "status": "PASS",
+  "independent": true,
+  "verifiedAt": "2026-11-08",
+  "sourceArtifact": {
+    "path": "output/figma/.triad-runtime/editor_layout_body/code.json",
+    "revision": 2,
+    "sha256": "3561b4cd4b1b583866bb79fede92a76e285f99e4b8355820f44a5475f4b9a72c",
+    "currentWorkspaceHashesMatch": true,
+    "exactBodyImplementationMatchesSourceContract": true,
+    "exactRecordEditorContentCallerMatchesSourceContract": true
+  },
+  "nativeTransport": {
+    "route": "Shared desktop broker via scripts/figma/triads/desktop-call.mjs",
+    "owner": "/root/component_triads/editor_layout_body_verify",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "roleLocalMcpUsed": false,
+    "manualLeaseUsed": false,
+    "mutationByVerifier": false,
+    "nativeReadErrors": [
+      {
+        "request": "verify-final-docs-screenshot.request.json",
+        "error": "Screenshot tool rejected lowercase format 'png'; corrected to 'PNG' and captured successfully. No Figma mutation occurred."
+      },
+      {
+        "request": "verify-post-min-attempt.request.json (initial draft)",
+        "error": "A direct instance mainComponent property access failed under dynamic-page access. Re-issued using getMainComponentAsync; no mutation occurred."
+      }
+    ]
+  },
+  "sourceHashes": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+      "matches": true
+    },
+    {
+      "path": "apps/cms/src/components/atoms/scroll-area.tsx",
+      "sha256": "8bb40f59243f25bd1d9fb1dde03c3bcc5b19b04ece873a0290a603f8cec7dd60",
+      "matches": true
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "matches": true
+    },
+    {
+      "path": "apps/cms/src/components/editor/index.ts",
+      "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+      "matches": true
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "matches": true
+    }
+  ],
+  "pageAncestry": {
+    "documentationBoard": {
+      "id": "170:7874",
+      "name": "EditorLayout.Body",
+      "type": "FRAME",
+      "ancestorPage": {
+        "id": "6:273",
+        "name": "Components — Layout",
+        "type": "PAGE"
+      },
+      "bounds": {
+        "x": 5800,
+        "y": 0,
+        "width": 1048,
+        "height": 1924
+      },
+      "verified": true
+    },
+    "masterBoard": {
+      "id": "170:7609",
+      "name": "EditorLayout.Body / Master",
+      "type": "FRAME",
+      "ancestorPage": {
+        "id": "60:2",
+        "name": "Masters",
+        "type": "PAGE"
+      },
+      "bounds": {
+        "x": 1120,
+        "y": 19700,
+        "width": 1048,
+        "height": 614
+      },
+      "verified": true
+    },
+    "component": {
+      "id": "170:7708",
+      "type": "COMPONENT",
+      "ancestorChain": [
+        "170:7708 EditorLayout.Body",
+        "170:7706 Bounded editor parent · supplies Body viewport height",
+        "170:7609 EditorLayout.Body / Master",
+        "60:2 Masters"
+      ],
+      "verified": true
+    }
+  },
+  "sourceAndApi": {
+    "status": "PASS",
+    "exportBoundary": "Named export from record-editor-layout.tsx; not re-exported by the editor barrel. Docs correctly name RecordEditor.Content as the consumer-facing part and do not invent RecordEditor.Body or an EditorLayout barrel API.",
+    "api": "Exactly one SLOT property, children#170:1, with children forwarded through the internal content wrapper. Docs show inherited ScrollArea Root props/ref, className, viewportClassName, viewportProps, and Body-specific contentClassName; no data, field, preview-state, or scrollbar props are invented.",
+    "sourceExamples": "The editable Body implementation and RecordEditor.Content call-site snippets exactly match code.json and current source hashes.",
+    "behaviorClaims": "ResizeObserver overflow refresh, Base UI conditional viewport Tab stop, focus-visible styling, and the <=1023px #record-editor-only overflow override are source-backed and explicitly described as behavior not demonstrated by the still render."
+  },
+  "nativeStructure": {
+    "bodyComponent": {
+      "id": "170:7708",
+      "propertyDefinitions": {
+        "children#170:1": {
+          "type": "SLOT",
+          "preferredValues": []
+        }
+      },
+      "layoutMode": "VERTICAL",
+      "sizing": "FILL/FILL within the bounded example parent",
+      "minWidth": null,
+      "minHeight": null,
+      "layoutGrids": 0
+    },
+    "sourceMinHeightMapping": "The implementation's min-h-0 class is retained in the exact editable source snippet and root source note. Figma rejected native minHeight=0 (it requires null to unset); an independent post-attempt read confirms minHeight=null and FILL/FILL. The bounded Auto Layout example demonstrates fill/shrink without inventing a fixed or positive minimum height.",
+    "linkedScrollArea": {
+      "instanceId": "170:7709",
+      "mainComponentId": "104:2068",
+      "nestedViewportSlotId": "I170:7709;104:2069",
+      "slotAliasId": "I170:7709;104:2069;170:7720",
+      "slotAliasName": "children",
+      "slotAliasType": "FRAME",
+      "contentWrapperId": "170:7716"
+    },
+    "boundedMasterHost": {
+      "id": "170:7706",
+      "size": "984x320 documentation viewport",
+      "purpose": "Supplies the bounded parent allocation represented by Body's flex fill."
+    },
+    "composedExample": {
+      "boundedHostId": "170:7925",
+      "bodyInstanceId": "170:7927",
+      "bodyMainComponentId": "170:7708",
+      "scrollAreaMainComponentId": "104:2068",
+      "linkedCallerChildren": [
+        {
+          "name": "EditorSection · caller content",
+          "mainComponentId": "12:146"
+        },
+        {
+          "name": "Field/Default · Page title",
+          "mainComponentId": "10:247"
+        },
+        {
+          "name": "Field/Default · Short summary",
+          "mainComponentId": "10:247"
+        },
+        {
+          "name": "Relations · caller content",
+          "mainComponentId": "10:586"
+        },
+        {
+          "name": "ItemDetails · caller content",
+          "mainComponentId": "12:153"
+        }
+      ],
+      "childrenSlotConnected": true,
+      "callerChildrenSizing": "HUG vertically; the Body and viewport fill the bounded parent",
+      "verified": true
+    }
+  },
+  "tokens": {
+    "status": "PASS",
+    "focusSwatchId": "170:7721",
+    "focusSwatchVisibleCaptionId": "170:8160",
+    "caption": "Theme/color/accent · 2px focus-visible outline reference · static swatch, not a shown focus state",
+    "boundVariable": {
+      "id": "VariableID:6:220",
+      "name": "color/accent",
+      "collection": "Theme"
+    },
+    "aliasByMode": {
+      "dark": "VariableID:6:113",
+      "light": "VariableID:6:113"
+    },
+    "baseVariable": {
+      "id": "VariableID:6:113",
+      "name": "color/blue/2064ec",
+      "collection": "Base",
+      "value": "#2064EC"
+    },
+    "bodyDefaultDecoration": "No Body-owned paint; the focus swatch is a separate static reference."
+  },
+  "layoutAudit": {
+    "status": "PASS",
+    "recursiveNodeCounts": {
+      "master": 18,
+      "bodyComponent": 10,
+      "documentation": 86,
+      "composedExample": 64
+    },
+    "gridLayoutModes": 0,
+    "layoutGrids": 0,
+    "bodyOrContentFixedHeight": false,
+    "bodyRoot": "FILL/FILL in bounded parent",
+    "contentWrapper": "FILL/HUG",
+    "childrenSlot": "FILL/HUG",
+    "documentationAndMasterBoards": "HUG vertically",
+    "expectedFixedGeometry": [
+      "bounded example parents",
+      "ScrollArea scrollbar/Corner internals",
+      "32x2 static token swatch",
+      "intrinsic linked Field input geometry"
+    ]
+  },
+  "documentationAndRender": {
+    "status": "PASS",
+    "docCodeSync": {
+      "id": "170:8667",
+      "mainComponentId": "56:9",
+      "sourcePath": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "status": "Synced",
+      "editableProperties": true,
+      "statusIsManual": true
+    },
+    "visiblePropsSummary": true,
+    "visibleStaticFocusTokenCaption": true,
+    "composedContentUsesLinkedInstances": true,
+    "screenshotLimitationsClearlyStated": true,
+    "renderReview": "Fresh full docs, master, and bounded composition captures are legible and source-attributed. The master’s empty children slot is shown inside a labelled bounded host; the docs board separately presents the real linked composed example. The cropped composed viewport is correctly captioned as bounded by its parent."
+  },
+  "limitations": [
+    "Static Figma renders cannot demonstrate runtime scrolling, keyboard focus behavior, ResizeObserver updates, or responsive page-scroll handoff; source-backed documentation states this explicitly.",
+    "Figma does not allow an explicit native minHeight of 0. It rejected the setter; the current null value unsets a minimum, while source-backed min-h-0 remains in the code and mapping note. The independent post-attempt read confirmed that Body remained FILL/FILL and unchanged."
+  ],
+  "testsRun": false,
+  "gitOperations": false,
+  "figmaEditsByVerifier": false,
+  "evidenceFiles": [
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-native-snapshot.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-inspection-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-token-snapshot.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-token-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-docs-board.png",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-master-board.png",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-composed-example.png",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-docs-screenshot-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-master-screenshot-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-final-composed-screenshot-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-post-min-attempt-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-failed-docs-screenshot-format-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-failed-min-attempt-read-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/design-failed-minheight-mapping-response.json",
+    "output/figma/.triad-runtime/editor_layout_body/verify-source-expected-body.tsx",
+    "output/figma/.triad-runtime/editor_layout_body/verify-live-body-code.tsx",
+    "output/figma/.triad-runtime/editor_layout_body/verify-source-expected-caller.tsx",
+    "output/figma/.triad-runtime/editor_layout_body/verify-live-caller-code.tsx"
+  ]
+}

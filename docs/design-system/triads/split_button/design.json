@@ -1,0 +1,506 @@
+{
+  "artifact": "component-design-sync",
+  "componentId": "split_button",
+  "revision": 3,
+  "task": "SplitButton",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/split_button/code.json",
+    "revision": 2
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "master": {
+      "nodeId": "22:36",
+      "ancestorPage": {
+        "id": "60:2",
+        "name": "Masters",
+        "asserted": true
+      }
+    },
+    "documentation": {
+      "sectionId": "45:188",
+      "ancestorPage": {
+        "id": "6:271",
+        "name": "Components — Core",
+        "asserted": true
+      },
+      "canvasSize": {
+        "width": 1048,
+        "height": 770
+      }
+    }
+  },
+  "ownershipBoundary": {
+    "owned": [
+      "SplitButton master 22:36 and its dedicated documentation section 45:188"
+    ],
+    "excluded": [
+      "MenuButton and MenuButtonOption, which are assigned to a separate triad"
+    ],
+    "sourceWasReadOnly": true,
+    "productCodeWasChanged": false
+  },
+  "changedNodeIds": {
+    "updated": [
+      "22:36",
+      "22:39",
+      "45:195",
+      "45:196",
+      "I45:196;38:57",
+      "57:112",
+      "I57:112;56:12",
+      "137:5701",
+      "137:5702",
+      "I143:899;17:20",
+      "I143:2692;17:20",
+      "I143:2695;17:20"
+    ],
+    "movedExisting": [
+      "73:376",
+      "I73:376;22:37",
+      "I73:376;22:37;41:409",
+      "I73:376;22:39",
+      "I73:376;22:40",
+      "I73:376;22:41"
+    ],
+    "created": [
+      "137:5679",
+      "137:5680",
+      "137:5681",
+      "137:5682",
+      "137:5683",
+      "137:5684",
+      "137:5685",
+      "I137:5685;41:409",
+      "137:5694",
+      "137:5695",
+      "137:5696",
+      "137:5697",
+      "137:5698",
+      "137:5699",
+      "137:5701",
+      "137:5707",
+      "137:5700",
+      "137:5702",
+      "137:5708",
+      "137:5709",
+      "137:5710",
+      "137:5711",
+      "137:5712",
+      "137:5713",
+      "137:5714",
+      "137:5715",
+      "137:5716",
+      "137:5717",
+      "137:5718",
+      "137:5719",
+      "137:5720",
+      "137:5721",
+      "137:5722",
+      "137:5723",
+      "137:5724",
+      "137:5725",
+      "137:5726",
+      "137:5727",
+      "137:5728",
+      "137:5729",
+      "137:5730",
+      "I137:5730;22:37",
+      "I137:5730;22:37;41:433",
+      "I137:5730;22:39",
+      "I137:5730;22:40",
+      "I137:5730;22:41",
+      "137:5742",
+      "137:5743",
+      "137:5744",
+      "137:5745",
+      "I137:5745;22:37",
+      "I137:5745;22:37;41:433",
+      "I137:5745;22:39",
+      "I137:5745;22:40",
+      "I137:5745;22:41",
+      "137:5754",
+      "143:899",
+      "143:2692",
+      "143:2695"
+    ],
+    "deleted": [
+      "22:40",
+      "22:41",
+      "137:5703",
+      "137:5704",
+      "137:5705",
+      "137:5706"
+    ]
+  },
+  "masterChanges": {
+    "22:36": {
+      "description": "Documents the actual SplitButton API and internal nested Button label property; root component has no component-property definitions. Root remains a HUG horizontal composition."
+    },
+    "22:39": {
+      "name": "Dropdown trigger",
+      "geometry": {
+        "width": 32,
+        "height": 24,
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED"
+      },
+      "bindings": {
+        "width": {
+          "variableId": "VariableID:6:163",
+          "token": "Base/number/32"
+        },
+        "height": {
+          "variableId": "VariableID:6:239",
+          "token": "Layout/button/small/height"
+        },
+        "paddingLeftRight": {
+          "variableId": "VariableID:6:260",
+          "token": "Spacing/xs"
+        },
+        "fill": {
+          "variableId": "VariableID:6:220",
+          "token": "Theme/color/accent"
+        },
+        "leftDivider": {
+          "variableId": "VariableID:6:222",
+          "token": "Theme/color/accent-press"
+        },
+        "cornerRadius": {
+          "variableId": "VariableID:6:253",
+          "token": "Layout/radius/default"
+        }
+      },
+      "divider": "Inside 1px left stroke bound to accent-press; right corners remain rounded and left corners are squared to join the primary button.",
+      "effectStyleId": "S:519e5ffbaa3d67b8c0381df0acd9a69315d5ec2d,",
+      "effectStyle": "Existing CMS/Control style; two source-shared control effects.",
+      "gap": {
+        "value": 6,
+        "sourceUtility": "gap-1.5",
+        "boundVariable": null,
+        "reason": "Matches buttonVariants base; removes the previously inert Spacing/sm=8px binding."
+      },
+      "linkedIconInstance": {
+        "nodeId": "143:899",
+        "mainComponentId": "17:18",
+        "component": "Icon/ChevronDown",
+        "instanceSize": "14x14",
+        "sourceSize": "14px",
+        "strokeOverride": {
+          "nodeId": "I143:899;17:20",
+          "variableId": "VariableID:6:223",
+          "token": "Theme/color/accent-ink",
+          "value": "#FFFFFF"
+        },
+        "catalogMaster": {
+          "componentId": "17:18",
+          "size": "16x16",
+          "baseStroke": "1px",
+          "sharedMasterModified": false
+        },
+        "sourceComparison": "Source uses Lucide ChevronDown at14px with default strokeWidth2 (~1.17px). The shared Figma catalog master is16x16/1px and is used as a 14x14 instance; the small optical stroke difference is documented."
+      },
+      "detachedIconNodesRemoved": [
+        "22:40",
+        "22:41"
+      ]
+    },
+    "nestedPrimaryButton": {
+      "nodeId": "22:37",
+      "component": "existing Button/Primary instance; not detached or independently restyled",
+      "labelProperty": "Label#41:293 is editable on the nested Button instance."
+    }
+  },
+  "documentationChanges": {
+    "sectionId": "45:188",
+    "descriptionNodeId": "45:195",
+    "description": "Primary and menu actions stay separate. primaryDisabled leaves the menu trigger available; disabled turns both off.",
+    "syncInstanceId": "57:112",
+    "syncSource": "components/atoms/split-button.tsx",
+    "syncStatus": "Design ahead",
+    "codeExampleInstanceId": "45:196",
+    "codeTextNodeId": "I45:196;38:57",
+    "codeExample": "<SplitButton\n  label=\"Queue to publish\"\n  onClick={queue}\n  options={[{ label: \"Move to draft\", onSelect: moveToDraft }]}\n/>",
+    "internalPartsSectionId": "137:5679",
+    "portalMenuPanelId": "137:5710",
+    "popupId": "137:5713",
+    "popupGeometry": {
+      "width": 184,
+      "minWidth": 184,
+      "height": 94,
+      "layoutSizingVertical": "HUG"
+    },
+    "popupSizingEvidence": "184px corresponds to the source min-w-46 utility; the unrelated 384px publish-width token was removed. Popup grows naturally with option rows.",
+    "menuRows": [
+      {
+        "id": "137:5714",
+        "labelNodeId": "137:5715",
+        "label": "Move to draft",
+        "state": "ordinary"
+      },
+      {
+        "id": "137:5716",
+        "labelNodeId": "137:5717",
+        "label": "Unpublish",
+        "state": "highlighted",
+        "fill": "Theme/color/raised (cms-raised)"
+      },
+      {
+        "id": "137:5718",
+        "labelNodeId": "137:5719",
+        "label": "Revert to live version",
+        "state": "disabled",
+        "opacity": 0.5,
+        "nonInteractive": true
+      }
+    ],
+    "composedExamples": [
+      {
+        "nodeId": "73:376",
+        "state": "default",
+        "existingInstanceMovedIntoSection": true
+      },
+      {
+        "nodeId": "137:5730",
+        "state": "primary disabled",
+        "nestedButtonVariant": "State=Disabled",
+        "triggerRemainsEnabled": true
+      },
+      {
+        "nodeId": "137:5745",
+        "state": "both disabled",
+        "nestedButtonVariant": "State=Disabled",
+        "triggerShownDisabled": true
+      }
+    ],
+    "stateExamplesAreIllustrative": "The existing Button State variants supply the primary disabled appearance. The disabled trigger sample is a static illustration of SplitButton's disabled prop, not a new root variant/property.",
+    "linkedIconSamples": [
+      {
+        "nodeId": "143:2692",
+        "mainComponentId": "17:18",
+        "size": "14x14",
+        "replaced": [
+          "137:5703",
+          "137:5704"
+        ],
+        "strokeOverride": {
+          "nodeId": "I143:2692;17:20",
+          "variableId": "VariableID:6:223",
+          "token": "Theme/color/accent-ink",
+          "value": "#FFFFFF"
+        }
+      },
+      {
+        "nodeId": "143:2695",
+        "mainComponentId": "17:18",
+        "size": "14x14",
+        "replaced": [
+          "137:5705",
+          "137:5706"
+        ],
+        "strokeOverride": {
+          "nodeId": "I143:2695;17:20",
+          "variableId": "VariableID:6:223",
+          "token": "Theme/color/accent-ink",
+          "value": "#FFFFFF"
+        }
+      }
+    ],
+    "menuGlyphRevisions": {
+      "staticTriggerFramesUpdated": [
+        "137:5701",
+        "137:5702"
+      ],
+      "linkedIconComponent": "17:18"
+    },
+    "syncStatusReason": "The canonical Figma icon preserves 16px/1px catalog geometry while source uses 14px Lucide with strokeWidth2; Design ahead avoids falsely claiming exact optical stroke parity."
+  },
+  "tokenAndStyleUsage": {
+    "sharedCollections": [
+      "Base",
+      "Theme (Dark/Light)",
+      "Layout",
+      "Spacing"
+    ],
+    "sharedStyles": [
+      "CMS/Heading 13/20",
+      "CMS/Doc/Body 12/16",
+      "CMS/UI 11.5/16",
+      "CMS/Code 11.5/18",
+      "CMS/Control",
+      "CMS/Popup"
+    ],
+    "newVariablesOrSharedStyles": false,
+    "localUtilityEquivalence": [
+      {
+        "nodeId": "137:5713",
+        "property": "minWidth",
+        "value": 184,
+        "sourceUtility": "min-w-46",
+        "reason": "No exact shared width token represents the component's source utility."
+      }
+    ],
+    "iconColorOverride": {
+      "variableId": "VariableID:6:223",
+      "token": "Theme/color/accent-ink",
+      "nodes": [
+        "I143:899;17:20",
+        "I143:2692;17:20",
+        "I143:2695;17:20"
+      ],
+      "reason": "Matches currentColor on the white primary Button/trigger."
+    }
+  },
+  "sourceParity": {
+    "sourcePath": "apps/cms/src/components/atoms/split-button.tsx",
+    "apiMatchesCodeArtifactRevision": 2,
+    "twoSeparateControls": true,
+    "primaryVariant": "Button/Primary, default sm: 24px height; coarse-pointer 40px minimum height and primary minimum width.",
+    "trigger": "Primary-style adjacent trigger; 32px wide normally, 40px coarse pointer, 24px normal height, 40px coarse minimum height; 14px ChevronDown; accessible name is More publish options. The canonical Icon/ChevronDown component (16x16/1px catalog master) is reused as a 14x14 instance to match source size; The source’s ~1.17px Lucide stroke differs slightly from the verified 1px catalog vector; this is documented as Design ahead.",
+    "disabledSemantics": "disabled disables both controls; primaryDisabled disables only the main action and leaves the trigger available.",
+    "portalMenu": "End aligned with 4px side offset, min-w-46, p-1, text-ui; rows use px-2/py-1.5 and HUG vertical sizing.",
+    "callerLabels": [
+      "Move to draft",
+      "Unpublish",
+      "Revert to live version"
+    ],
+    "noInventedExportsOrProps": true,
+    "menuButtonExcluded": true,
+    "canonicalIconReused": true,
+    "triggerColor": "Linked icon instance stroke overridden with Theme/color/accent-ink (#FFFFFF), matching primary-control currentColor.",
+    "canonicalIconStrokeDifference": "Source Lucide size14/default strokeWidth2 renders about1.17px; the Figma canonical master uses16px/1px and the linked instance is resized14x14. The 1px catalog stroke was live-verified; the small optical difference is documented and the sync badge is Design ahead."
+  },
+  "propertyException": {
+    "rootComponentPropertyDefinitions": {},
+    "reason": "Figma rejected componentPropertyReferences on a text node inside the nested Button instance with 'Cannot set component property references on instance sublayer'. The valid nested Button text property Label#41:293 remains editable; no root Label property was invented."
+  },
+  "layoutAudit": {
+    "documentationRoot": {
+      "id": "45:188",
+      "width": 1048,
+      "height": 770,
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingVertical": "HUG"
+    },
+    "recursiveDescendantCount": 81,
+    "gridCount": 0,
+    "missingTextWidths": [],
+    "verticalFixedFrameCount": 5,
+    "verticalFixedFrames": [
+      {
+        "id": "137:5701",
+        "size": "32x24",
+        "role": "fine-pointer source trigger sample"
+      },
+      {
+        "id": "137:5702",
+        "size": "40x40",
+        "role": "coarse-pointer source trigger sample"
+      },
+      {
+        "id": "I73:376;22:39",
+        "size": "32x24",
+        "role": "default composed trigger"
+      },
+      {
+        "id": "I137:5730;22:39",
+        "size": "32x24",
+        "role": "primary-disabled composed trigger"
+      },
+      {
+        "id": "I137:5745;22:39",
+        "size": "32x24",
+        "role": "both-disabled composed trigger"
+      }
+    ],
+    "fixedHeightInterpretation": "All five fixed vertical sizes are exact source-backed trigger controls; documentation and menu content frames remain HUG. Chevron SVG geometry is intrinsic.",
+    "auditedAtRevision": 1,
+    "postRepairAudit": "Independent verifier completed the final live recursive audit at revision 3: 81 documentation descendants, 0 GRID, 0 zero-width text nodes, and 20 vertical FIXED descendants. Five are source-backed trigger controls; the other 15 are intrinsic linked icon/frame/vector geometry.",
+    "postRepairMutationEvidence": {
+      "masterTrigger": "32x24; child 143:899 INSTANCE linked to 17:18 at14x14; itemSpacing=6 and no itemSpacing binding",
+      "docsSamples": [
+        "143:2692 and143:2695 INSTANCE linked to 17:18 at14x14"
+      ],
+      "deletedIds": [
+        "22:40",
+        "22:41",
+        "137:5703",
+        "137:5704",
+        "137:5705",
+        "137:5706"
+      ]
+    },
+    "postRepairAuditEvidence": {
+      "verifierRole": "/root/component_triads/split_button_verify",
+      "designRevisionReviewed": 3,
+      "documentationDescendants": 81,
+      "gridCount": 0,
+      "missingTextWidths": 0,
+      "verticalFixedSizingDescendants": 20,
+      "sourceBackedTriggerControls": 5,
+      "intrinsicLinkedIconGeometryNodes": 15
+    },
+    "verticalFixedSizingDescendantCount": 20,
+    "intrinsicIconGeometryCount": 15
+  },
+  "checks": [
+    {
+      "name": "Actual master ancestor assertion",
+      "result": "PASS",
+      "evidence": "22:36 resolves under PAGE 60:2 Masters."
+    },
+    {
+      "name": "Actual documentation ancestor assertion",
+      "result": "PASS",
+      "evidence": "45:188 resolves under PAGE 6:271 Components — Core."
+    },
+    {
+      "name": "Master sizing and bindings",
+      "result": "PASS",
+      "evidence": "Root HUG; trigger 32x24 with source variable aliases and existing CMS/Control effect style.; revision 2 mutation confirms itemSpacing=6 without a variable binding and linked ChevronDown instance 143:899 → 17:18 at14x14.; revision 3 binds the linked icon stroke to Theme/color/accent-ink (VariableID:6:223)."
+    },
+    {
+      "name": "Docs layout audit",
+      "result": "PASS",
+      "evidence": "Independent final recursive audit at revision 3: 81 descendants, 0 GRID layouts, 0 text nodes with missing/zero dimensions; five source-backed fixed-height trigger controls plus intrinsic icon geometry."
+    },
+    {
+      "name": "Source/API and state coverage",
+      "result": "PASS",
+      "evidence": "Valid SplitButton JSX, separate default/primary-disabled/both-disabled compositions, portal popup and three caller-backed option examples.; Doc/Code sync is Design ahead to reflect the catalog icon optical stroke difference."
+    },
+    {
+      "name": "Visual review",
+      "result": "PASS",
+      "evidence": "Independent verifier rendered current revision-3 master 22:36 and documentation 45:188 inline through the official use_figma node.screenshot method after the white accent-ink override. Both render cleanly; documentation fits and text remains legible with no clipping."
+    }
+  ],
+  "screenshots": {
+    "masterPreRepair": "/tmp/three-acts-figma-triads/split_button/master-final.png",
+    "documentationPreRepair": "/tmp/three-acts-figma-triads/split_button/doc-final.png",
+    "capturedAtDesignRevision": 1,
+    "dimensions": {
+      "master": "144x26",
+      "documentation": "1048x770"
+    },
+    "postRepairRefresh": "PASS: current revision-3 master and docs were rendered inline through official use_figma node.screenshot. No persistent PNG path was returned; the separate get_screenshot endpoint remains rate-limited.",
+    "currentRevisionStatus": "Revision-3 inline visual review passed; stored PNG files remain revision-1 pre-repair images."
+  },
+  "knownLimitations": [
+    "SplitButton has no root component properties in the current native master. Its label is editable through the nested Button instance property Label#41:293.",
+    "Disabled states in the documentation are static design examples; the native master is not a stateful or interactive Figma prototype.",
+    "The canonical Figma icon master is 16x16 with 1px stroke; source renders Lucide ChevronDown at14px with default strokeWidth2 (~1.17px at14px). The 14x14 linked instance retains source sizing; the 1px canonical stroke and small optical difference from source were visually verified and are disclosed through Design ahead."
+  ],
+  "reviewStatus": "independent-verification-pass",
+  "independentVisualReview": {
+    "role": "/root/component_triads/split_button_verify",
+    "designRevision": 3,
+    "result": "PASS",
+    "renderMethod": "Official use_figma node.screenshot inline output; no persistent local PNG path",
+    "evidence": "Current master and full docs render cleanly after linked icon reuse, accent-ink override, and Design ahead sync status."
+  },
+  "evidenceNotes": [
+    "The dedicated get_screenshot endpoint reached the Figma MCP Professional-seat tool-call limit. Final revision-3 visual review was completed from official use_figma inline renders; saved master-final.png and doc-final.png remain revision-1 pre-repair screenshots."
+  ]
+}

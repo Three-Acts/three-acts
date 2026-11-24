@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "task": "records_toolbar_separator",
+  "title": "RecordsToolbar.Separator",
+  "role": "design",
+  "status": "complete",
+  "handoffStatus": "ready_for_verification",
+  "codeArtifact": "/tmp/three-acts-figma-triads/records_toolbar_separator/code.json",
+  "authority": "Figma documentation/design for the source-confirmed public part. Product source was not modified.",
+  "inspected": {
+    "coordination": "/tmp/three-acts-figma-triads/coordination.md",
+    "roles": "/tmp/three-acts-figma-triads/roles.md",
+    "manifestEntry": "records_toolbar_separator",
+    "sourceContract": "/tmp/three-acts-figma-triads/records_toolbar_separator/code.json",
+    "sourcePaths": [
+      "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "apps/cms/src/components/workspace/index.ts",
+      "apps/cms/src/screens/cms-workspace.tsx",
+      "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "apps/cms/src/theme.css"
+    ],
+    "nativeContext": {
+      "categoryPage": {
+        "id": "6:273",
+        "name": "Components — Layout"
+      },
+      "siblingTemplate": {
+        "id": "69:377",
+        "name": "RecordsToolbar",
+        "modified": false
+      },
+      "preflightReference": {
+        "fileKey": "uEYtQCTsOKLDEA5j4QF6Mu",
+        "nodeId": "317:1136",
+        "name": "PropertyList"
+      }
+    }
+  },
+  "artifact": {
+    "figmaFileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageId": "6:273",
+    "documentationNode": {
+      "id": "105:3377",
+      "name": "RecordsToolbar.Separator",
+      "type": "FRAME",
+      "bounds": {
+        "x": 3368,
+        "y": 890,
+        "width": 1048,
+        "height": 636
+      }
+    },
+    "screenshot": "/tmp/three-acts-figma-triads/records_toolbar_separator/design-final.png",
+    "componentMasterCreated": false,
+    "scope": "Separate child-part documentation board and editable specimens only; no mutation to RecordsToolbar parent or sibling parts."
+  },
+  "statePatch": {
+    "documentation": {
+      "RecordsToolbar.Separator": "105:3377"
+    },
+    "masters": {},
+    "figmaNodes": {},
+    "note": "Add only this documentation mapping when merging the global ledger. No new Figma component key or component master was created."
+  },
+  "codeSync": {
+    "status": "Code ahead",
+    "source": "apps/cms/src/components/workspace/records-toolbar.tsx:157-160",
+    "rationale": "The design board documents the source geometry and selection-mode context. The source alone applies `hidden sm:block` at the 40rem/640px breakpoint; the static Figma specimen cannot enforce that runtime responsive rule, so Code ahead is retained for an honest sync state."
+  },
+  "composition": {
+    "jsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.SelectionTitle count={2} />\n  <RecordsToolbar.Actions>\n    <RecordsToolbar.ExportSelected onClick={() => {}} />\n    <RecordsToolbar.DeleteSelected onClick={() => {}} />\n    <RecordsToolbar.Separator />\n    <RecordsToolbar.CancelSelection onClick={() => {}} />\n  </RecordsToolbar.Actions>\n</RecordsToolbar.Root>",
+    "fidelity": "The JSX is copied from the reviewed source-backed contract. The visual row shows action labels for position only, as called out on the board; it does not impersonate the sibling Button parts."
+  },
+  "contractReflected": {
+    "semantics": "Decorative span; aria-hidden=true by default, no role, focus target, state or event behavior.",
+    "geometry": "Visible rule is 1px wide × 16px high; specimen wrapper represents 2px horizontal margins on each side and prevents shrink.",
+    "spacing": "Composition row uses a 6px Actions gap plus the Separator's own 2px side margins.",
+    "color": {
+      "token": "Theme/color/line-strong",
+      "variableId": "VariableID:6:211",
+      "value": "#373736"
+    },
+    "darkTheme": true,
+    "responsive": "The board labels the visible sm+ state as ≥640px and states that the rule is hidden below 640px when Actions may wrap.",
+    "noUnsupportedStates": true
+  },
+  "tokenAndStyleUsage": {
+    "fills": [
+      {
+        "role": "Specimen panels",
+        "token": "Theme/color/surface",
+        "variableId": "VariableID:6:208"
+      },
+      {
+        "role": "Specimen panel border",
+        "token": "Theme/color/line",
+        "variableId": "VariableID:6:210"
+      },
+      {
+        "role": "Separator rule",
+        "token": "Theme/color/line-strong",
+        "variableId": "VariableID:6:211"
+      }
+    ],
+    "typography": "Reused existing documentation text styles from the sibling board: CMS/Doc/Title 20/28, CMS/Doc/Body 12/16 and CMS/Doc/Code 11.5/18 with JetBrains Mono. No new styles or variables."
+  },
+  "layout": {
+    "board": "Vertical Auto Layout, width fixed to match the existing 1048px category-page documentation column, height HUG (primaryAxisSizingMode=AUTO).",
+    "innerPanels": "Vertical/Horizontal Auto Layout; specimen panels HUG height and FILL width inside the bounded documentation frame.",
+    "gridUsed": false,
+    "contextRowSizing": "The visual context row is 32px tall, matching the source Root min-height 40px minus its 4px top and bottom padding (`min-h-10 py-1`). Its action labels remain HUG; this is a source-backed content region, not a new Separator height."
+  },
+  "nodeChanges": {
+    "createdNodeIds": [
+      "105:3377",
+      "105:3378",
+      "105:3379",
+      "105:3380",
+      "I105:3380;56:18",
+      "I105:3380;56:19",
+      "I105:3380;56:20",
+      "105:3381",
+      "105:3382",
+      "I105:3382;38:57",
+      "105:3383",
+      "105:3412",
+      "105:3413",
+      "105:3414",
+      "105:3406",
+      "105:3415",
+      "105:3416",
+      "105:3410",
+      "105:3417",
+      "105:3407",
+      "105:3418",
+      "105:3419",
+      "105:3408",
+      "105:3409",
+      "105:3421",
+      "105:3422",
+      "105:3420",
+      "105:3411"
+    ],
+    "mutatedNodeIds": [
+      "105:3377",
+      "105:3379",
+      "105:3381",
+      "105:3383",
+      "105:3380",
+      "105:3382",
+      "105:3412",
+      "105:3414",
+      "105:3416",
+      "105:3417",
+      "105:3419"
+    ],
+    "deletedClonedNodeIds": [
+      "105:3384"
+    ],
+    "originalParentBoardOrChildrenChanged": false,
+    "finalFollowupFix": "Removed default fill from the action row, rebound the context panel to existing surface/line variables, and fitted the row to the panel's padded inner width."
+  },
+  "visualChecks": {
+    "finalScreenshotReviewed": true,
+    "imagePath": "/tmp/three-acts-figma-triads/records_toolbar_separator/design-final.png",
+    "observations": [
+      "Title, Code ahead source chip, description and multiline source assembly render in the existing dark CMS documentation style.",
+      "The individual 1×16px rule is visible in the specimen panel.",
+      "Selection context shows Export selected, Delete selected, the divider, then Cancel; the action labels are explicitly identified as positional labels rather than Button instances.",
+      "The white default preview fill and right overflow found in the first pass were removed; the final row fits the padded context panel."
+    ]
+  },
+  "verificationNotes": [
+    "The manifest has no mapped Figma key or dependency for this child part; this design owns its documentation board only.",
+    "The board records runtime breakpoint behavior in text instead of inventing a Figma variant/property.",
+    "Ready for independent verification against code.json, the page, and the final screenshot."
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "artifact": "code",
+  "task": "glyph_clock",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/Clock",
+    "figmaNodeId": "17:124",
+    "kind": "glyph"
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5: package identity/version/license; lines 27-28: module and type entries; lines 59-60: React peer range"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/clock.mjs",
+      "evidence": "lines 10-21: exact 24-unit Clock icon node, circle and hand path, generated React icon component"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 636: public named exports Clock, ClockIcon, and LucideClock from the same implementation"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42, 5884-5892: LucideProps / forward-ref component signature and Clock declaration"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: runtime SVG defaults, including 24x24, currentColor stroke and stroke width 2"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-50: size, width, height, stroke, classes, viewBox and aria-hidden attribute behavior"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-64: resolved size defaults, a11y-prop detection, context defaults, SVG node and forwarded ref"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs",
+      "evidence": "lines 8-15: accessible-prop detection for aria-*, role and title"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 property Clock: static 24x24 donor SVG with circle and path; its #000000 stroke is an export placeholder, unlike React currentColor"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status-meta.ts",
+      "evidence": "lines 1-1, 29-38, 57-66: Clock import; statusGlyphs maps queued_to_publish to Clock; toneGlyphs maps pending to Clock"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "evidence": "lines 9-42, 50-99: StatusGlyph / StatusBadge APIs, 13px icon rendering, hidden/decorative semantics and actual status/tone compositions"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 157-181: status and tone wrapper typography, gaps and pending status color classes"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "lines 42, 63-64: --color-cms-pending #9cc2e8 and --text-ui 11.5px/16px"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-filters.tsx",
+      "evidence": "lines 8-19, 38-43: queued status option uses StatusGlyph and its Select composition"
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+      "evidence": "lines 17-22, 56-79: mobile page options and list rows use StatusGlyph / compact StatusBadge"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx",
+      "evidence": "lines 243-248, 268-271: publish status and tone badges are rendered from table values"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "component": {
+    "publicExport": "Clock",
+    "publicAliases": [
+      "ClockIcon",
+      "LucideClock"
+    ],
+    "implementationExport": "Clock",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "clock",
+    "exportForm": "Named React.forwardRef SVG component; ref points to SVGSVGElement.",
+    "signature": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "props": "Accepts size, width, height, strokeWidth, color and all SVG props (including className, style, aria-label, aria-hidden, role, title and on* handlers); ref is forwarded. The component renders its two SVG primitives and accepts SVG children through SVGProps, but it has no product-specific slot or composition API.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-clock"
+      ]
+    },
+    "sizing": "size sets SVG width and height. Explicit width and height each override size independently. ViewBox stays 0 0 24 24. strokeWidth is measured in viewBox units; default 2 therefore renders nominally 2*size/24 CSS px when rendered square and absoluteStrokeWidth is not enabled. absoluteStrokeWidth compensates for icon size; nonScalingStroke requests vector-effect non-scaling-stroke.",
+    "accessibility": "Without accessible SVG props (aria-*, role, title), or children, Lucide emits aria-hidden=true. Product status renderers explicitly mark the SVG aria-hidden, or place it inside an aria-hidden compact badge. The status text supplies the meaning.",
+    "stateAndInteraction": "The glyph itself has no state or interaction. Status labels and colors are provided by its parent status or tone badge."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "tag": "circle",
+        "attributes": {
+          "cx": "12",
+          "cy": "12",
+          "r": "10"
+        }
+      },
+      {
+        "tag": "path",
+        "attributes": {
+          "d": "M12 6v6l4 2"
+        }
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6l4 2\"></path></svg>",
+    "rawVectorColorNote": "The #000000 stroke in scripts/figma/icons.json is a static donor encoding. The React icon defaults to stroke=currentColor."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/atoms/status-meta.ts",
+      "lines": "1, 33-38, 60-66",
+      "jsx": "import { Clock } from \"lucide-react\";\n\nexport const statusGlyphs: Record<PublishStatus, LucideIcon> = {\n  published: CircleCheck,\n  draft: PencilLine,\n  queued_to_publish: Clock,\n  not_published: EyeOff\n};\n\nexport const toneGlyphs: Record<ListColumnTone, LucideIcon> = {\n  success: CircleCheck,\n  pending: Clock,\n  attention: CircleDot,\n  danger: CircleX,\n  neutral: CircleMinus\n};",
+      "compositionBehavior": "Clock represents queued_to_publish in the publish-status vocabulary and pending in tone-based statuses. The clock shape is paired with a text label and the parent's corresponding status hue."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "lines": "34-42, 50-59, 61-99",
+      "jsx": "export function StatusGlyph({ status, size = 13 }: { status: PublishStatus; size?: number }) {\n  const Glyph = statusGlyphs[status];\n  return (\n    <span className={cn(statusTextVariants({ status }), \"gap-0\")}>\n      <Glyph aria-hidden=\"true\" className=\"shrink-0\" size={size} />\n    </span>\n  );\n}\n\nexport function StatusBadge(props: StatusBadgeProps) {\n  if (\"tone\" in props) {\n    const Glyph = toneGlyphs[props.tone];\n    return (\n      <span className={cn(toneTextVariants({ tone: props.tone }), props.className)}>\n        <Glyph aria-hidden=\"true\" className=\"shrink-0\" size={13} />\n        <span className=\"min-w-0 truncate\">{props.label}</span>\n      </span>\n    );\n  }\n\n  const { className, compact, live, status } = props;\n  const Glyph = statusGlyphs[status];\n  const marker = showsLiveMarker(status, live);\n\n  if (compact) {\n    return (\n      <span aria-hidden=\"true\" className={cn(statusTextVariants({ status }), \"gap-0\", className)}>\n        <span className=\"relative inline-flex size-4 shrink-0 items-center justify-center\">\n          <Glyph className=\"shrink-0\" size={13} />\n          {marker ? (\n            <Tooltip content={LIVE_MARKER_HINT}>\n              <span aria-label=\"Live version on the site\" className={liveMarkerClass} role=\"img\" />\n            </Tooltip>\n          ) : null}\n        </span>\n      </span>\n    );\n  }\n\n  return (\n    <span className={cn(statusTextVariants({ status }), className)}>\n      <span className=\"relative inline-flex size-4 shrink-0 items-center justify-center\">\n        <Glyph aria-hidden=\"true\" className=\"shrink-0\" size={13} />\n        {marker ? (\n          <Tooltip content={LIVE_MARKER_HINT}>\n            <span aria-label=\"Live version on the site\" className={liveMarkerClass} role=\"img\" />\n          </Tooltip>\n        ) : null}\n      </span>\n      <span className=\"min-w-0 truncate\">\n        {status === \"queued_to_publish\" ? (\n          <>\n            <span className=\"lg:hidden\">Queued<span className=\"sr-only\"> to publish</span></span>\n            <span className=\"hidden lg:inline\">{statusLabels[status]}</span>\n          </>\n        ) : statusLabels[status]}\n      </span>\n    </span>\n  );\n}",
+      "compositionBehavior": "StatusGlyph defaults to 13px and exposes size?: number; its wrapper uses the status color. StatusBadge uses 13px; queued_to_publish displays the status label, shortened to Queued on narrow breakpoints with the accessible words 'to publish'. Pending tone badges use the supplied label. Compact status badges remain decorative and rely on the surrounding row's status description."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-filters.tsx",
+      "lines": "12-19, 38-43",
+      "jsx": "const statusOptions: SelectOption[] = [\n  { label: \"All statuses\", value: \"all\" },\n  ...filterStatuses.map((status) => ({\n    label: statusLabels[status],\n    value: status,\n    icon: <StatusGlyph status={status} />,\n    description: `${statusDescriptions[status]}.`\n  }))\n];\n\nexport function RecordStatusControl({ onChange, value }: { onChange: (status: RecordStatusFilter) => void; value: RecordStatusFilter }) {\n  return (\n    <Field.Root className=\"flex min-w-0 items-center gap-2\">\n      <Field.Label className=\"text-ui text-cms-muted\">Status</Field.Label>\n      <Select className=\"w-42\" onValueChange={(next) => onChange(next as RecordStatusFilter)} options={statusOptions} value={value} />\n    </Field.Root>\n  );\n}",
+      "compositionBehavior": "The queued status option includes the clock through StatusGlyph and carries the accessible status label and description in the select option."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx",
+      "lines": "243-248, 268-271",
+      "jsx": "if (key === \"publishStatus\" || valueType === \"status\") {\n  return <StatusBadge live={Boolean(record.liveValues)} status={record.publishStatus} />;\n}\nif (valueType === \"badge\") {\n  const label = selectOptionLabel(field, value);\n  return label ? <StatusBadge label={label} tone={column.tones?.[String(value)] ?? \"neutral\"} /> : null;\n}",
+      "compositionBehavior": "Record status cells show Clock for queued_to_publish; tone-keyed badge cells show Clock when their tone is pending."
+    }
+  ],
+  "callerStyleAndTokens": {
+    "wrapperComponent": "The icon is owned by Lucide React. Product compositions are StatusGlyph and StatusBadge from apps/cms/src/components/atoms/status.tsx; Clock itself has no product wrapper.",
+    "actualCallerSizesCssPx": [
+      13
+    ],
+    "renderedStrokeAtDefaultStrokeWidthCssPx": 1.083333,
+    "callerColor": "statusTextVariants maps queued_to_publish to text-cms-pending; toneTextVariants maps pending to text-cms-pending. StatusGlyph and StatusBadge inherit currentColor from these wrapper classes.",
+    "themeVariables": [
+      {
+        "cssVariable": "--color-cms-pending",
+        "darkValue": "#9cc2e8",
+        "sourcePath": "apps/cms/src/theme.css",
+        "line": 46
+      }
+    ],
+    "spacingAndTypography": "Clock itself has no padding, gap, text or font. StatusBadge wrappers use text-ui (11.5px/16px) and gap-1.5 (6px); StatusGlyph uses gap-0. The standalone StatusBadge glyph renders at 13px inside a size-4 (16px) centering span."
+  },
+  "sizingReconciliation": {
+    "actualCallerSizesCssPx": [
+      13
+    ],
+    "designSystemCatalogTarget": {
+      "widthCssPx": 16,
+      "heightCssPx": 16,
+      "opticalStrokeCssPx": 1
+    },
+    "status": "Actual CMS status callers use a 13px Clock with default strokeWidth=2, rendering nominally 1.083px. The canonical icon catalog target is 16x16 with 1px optical stroke per coordination constraints. This is an intentional catalog-vs-caller sizing/stroke difference; document it rather than claiming exact source parity."
+  },
+  "designAcceptanceChecks": [
+    "Render the exact clock geometry in a 24x24 viewBox: circle centered at (12,12) with radius 10 and the hand path M12 6v6l4 2.",
+    "Represent the glyph as the catalog's 16x16 icon with 1px optical stroke, clearly recording that product status callers render it at 13px with default Lucide strokeWidth=2 (approximately 1.083px on screen).",
+    "Use currentColor semantics for the glyph stroke; do not interpret #000000 in the static Figma donor as a CMS color token.",
+    "Show a real status composition: Clock is the icon for queued_to_publish and pending; use the surrounding status badge text and text-cms-pending color. Do not invent Clock props or a standalone interaction.",
+    "Keep the SVG decorative in status compositions (explicit aria-hidden or compact aria-hidden parent); status text remains the accessible meaning."
+  ]
+}

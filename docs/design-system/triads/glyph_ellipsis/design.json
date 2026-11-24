@@ -1,0 +1,312 @@
+{
+  "artifact": "design",
+  "task": "glyph_ellipsis",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_master_in_place_without_mutation",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "requestedScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "page": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "target": {
+      "id": "17:144",
+      "name": "Icon/Ellipsis",
+      "type": "COMPONENT",
+      "width": 16,
+      "height": 16
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestorChain": [
+      {
+        "id": "17:144",
+        "name": "Icon/Ellipsis",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:53",
+        "name": "Icon/Ellipsis",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:912",
+        "name": "Icon row 3",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "inspectionMethod": "Official Figma MCP use_figma for actual ancestry, page-scoped node structure and wrapper/vector readback, and global-lock cross-page linked-instance plus shared-token metadata; official Figma get_screenshot under the registered Icons page lock. Every call used the canonical session from connection.json and released its matching lock immediately after return."
+  },
+  "sourceAndDesignReconciliation": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "sourceFile": "node_modules/lucide-react/dist/esm/icons/ellipsis.mjs",
+      "export": "Ellipsis",
+      "implementationAlias": "MoreHorizontal is the same Ellipsis implementation; the CMS uses this alias.",
+      "viewBox": "0 0 24 24",
+      "defaultSize": "24x24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidthUserUnits": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "circles": [
+        {
+          "cx": 12,
+          "cy": 12,
+          "r": 1
+        },
+        {
+          "cx": 19,
+          "cy": 12,
+          "r": 1
+        },
+        {
+          "cx": 5,
+          "cy": 12,
+          "r": 1
+        }
+      ],
+      "currentCaller": {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "3, 747-753",
+        "jsx": "<MoreHorizontal aria-hidden=\"true\" size={15} />",
+        "nominalStrokeAtCallerSizePx": 1.25,
+        "context": "Decorative glyph inside the Menu.Trigger named More publish options; the trigger owns the accessible name and menu behavior."
+      },
+      "distinctVerticalSibling": {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "534-537",
+        "jsx": "<EllipsisVertical aria-hidden=\"true\" size={15} />",
+        "context": "Separate MoreActions menu glyph; it is not the horizontal Ellipsis master."
+      }
+    },
+    "canonicalDesign": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "scaleFromSourceViewBox": 0.6666666667,
+      "status": "Design ahead of the shared Lucide source/callsite size. The installed source remains 24x24 with strokeWidth 2; the actual MoreHorizontal caller requests 15px, giving a nominal 1.25px stroke."
+    },
+    "sharedIconsPass": {
+      "artifact": "/tmp/three-acts-figma-triads/icons/verify.json",
+      "status": "PASS",
+      "reusedEvidence": "All 39 icon masters have preserved IDs, 16x16 bounds, 1px strokes, matching source primitive counts, round joins/caps, and the shared foreground token. This glyph received its own live target read as well."
+    }
+  },
+  "liveInspection": {
+    "targetIdentity": "PASS — exact assigned ID 17:144 remains COMPONENT Icon/Ellipsis.",
+    "actualPageScope": "PASS — live parent chain reaches PAGE 46:79 Icons, which is registered in scope-registry.json and matches the page lock used for focused reads/screenshots.",
+    "nativeGeometry": {
+      "wrapper": {
+        "id": "17:145",
+        "type": "FRAME",
+        "size": "16x16",
+        "layoutMode": "NONE",
+        "layoutSizing": "FIXED/FIXED intrinsic icon viewport",
+        "clipsContent": true,
+        "fill": "one hidden SOLID white fill; invisible and not a background in the render"
+      },
+      "vectors": [
+        {
+          "id": "17:146",
+          "boundsPx": {
+            "x": 7.333308,
+            "y": 7.333346,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "centerPx": {
+            "x": 7.999975,
+            "y": 8.000013
+          },
+          "sourceCenterScaled2over3": {
+            "x": 8,
+            "y": 8
+          },
+          "fillCount": 0,
+          "strokeWeightPx": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeBoundVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:147",
+          "boundsPx": {
+            "x": 12,
+            "y": 7.333346,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "centerPx": {
+            "x": 12.666667,
+            "y": 8.000013
+          },
+          "sourceCenterScaled2over3": {
+            "x": 12.666667,
+            "y": 8
+          },
+          "fillCount": 0,
+          "strokeWeightPx": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeBoundVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:148",
+          "boundsPx": {
+            "x": 2.666692,
+            "y": 7.333346,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "centerPx": {
+            "x": 3.333358,
+            "y": 8.000013
+          },
+          "sourceCenterScaled2over3": {
+            "x": 3.333333,
+            "y": 8
+          },
+          "fillCount": 0,
+          "strokeWeightPx": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeBoundVariableId": "VariableID:6:216"
+        }
+      ],
+      "primitiveParity": "PASS — exactly three native VECTOR children; their 1.333px circular bounds and centers at approximately (3.333,8), (8,8), and (12.667,8) match the three Lucide source circles scaled uniformly by 2/3. Each has an empty fill list and a 1px round stroke."
+    },
+    "tokenBindings": [
+      {
+        "property": "stroke on vectors 17:146, 17:147 and 17:148 (both node boundVariables.strokes and paint boundVariables.color)",
+        "variableId": "VariableID:6:216",
+        "variableName": "color/text",
+        "fullName": "Theme/color/text",
+        "collectionId": "VariableCollectionId:6:97",
+        "collection": "Theme",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ],
+        "modeAliases": {
+          "Dark": "VariableID:6:109 / color/neutral/efefee",
+          "Light": "VariableID:6:100 / color/neutral/1a1a19"
+        }
+      },
+      {
+        "property": "component itemSpacing",
+        "valuePx": 4,
+        "variableId": "VariableID:6:260",
+        "variableName": "xs",
+        "collectionId": "VariableCollectionId:6:99",
+        "collection": "Spacing",
+        "scope": "GAP",
+        "meaning": "Preexisting root Auto Layout alias. The component has one 16x16 child, so this gap is inactive and does not change the glyph geometry. Preserved without mutation."
+      }
+    ],
+    "componentAndSizing": {
+      "root": {
+        "type": "COMPONENT",
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizing": "HUG/HUG",
+        "paddingPx": 0,
+        "itemSpacingPx": 4,
+        "childCount": 1
+      },
+      "layoutAndContent": "PASS — the only fixed child is a 16x16 clipped intrinsic icon viewport; root sizing is HUG/HUG, there are no text/content children or actual GRID frames, and the single-child itemSpacing has no layout effect.",
+      "componentProperties": {},
+      "prototypeReactionCount": 0,
+      "linkedInstanceCount": 0,
+      "referenceMeaning": "The assigned master ID was preserved and not detached or replaced. getInstancesAsync reported zero linked instances in this file before any mutation (none was needed)."
+    }
+  },
+  "visualReview": {
+    "glyphOnlyScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/glyph_ellipsis/live-master.png",
+      "source": "Official Figma get_screenshot for node 17:144, contentsOnly=true.",
+      "dimensions": "16x16",
+      "result": "The three light strokes render as a clean, centered horizontal ellipsis at the intrinsic size; no clipping or extra marks are visible."
+    },
+    "catalogCellScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/glyph_ellipsis/live-catalog-cell.png",
+      "source": "Official Figma get_screenshot for catalog cell 47:53, contentsOnly=true.",
+      "dimensions": "131x40",
+      "result": "The target cell visibly shows the three horizontal dots and the Ellipsis label together, without clipping or overlap."
+    }
+  },
+  "apiAndUsage": {
+    "publicComponent": "Named import Ellipsis from lucide-react; React forwardRef SVG component targeting SVGSVGElement. MoreHorizontal is a public alias of the same implementation and is the source caller in this codebase.",
+    "glyphBehavior": "Decorative, static SVG with no curated child slot, variants, state, or interaction. The parent menu trigger owns the accessible name and behavior.",
+    "truthfulCallerEvidence": {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:3, 750-769",
+      "jsx": "import { MoreHorizontal } from \"lucide-react\";\nimport { Menu } from \"@base-ui/react/menu\";\n\n<Menu.Root>\n  <Menu.Trigger aria-label=\"More publish options\" className={cn(buttonVariants({ variant: \"normal\" }), \"px-1.5\")} disabled={disabled}>\n    <MoreHorizontal aria-hidden=\"true\" size={15} />\n  </Menu.Trigger>\n  <Menu.Portal>\n    <Menu.Positioner align=\"end\" className=\"z-60 outline-none\" sideOffset={4}>\n      <Menu.Popup className={cn(popupClass, \"min-w-46 p-1 text-ui\")}>\n        {options.map((option) => (\n          <Menu.Item className=\"flex cursor-default items-center rounded-cms-sm px-2 py-1.5 outline-none data-highlighted:bg-cms-raised\" key={option.label} onClick={option.onSelect}>\n            {option.label}\n          </Menu.Item>\n        ))}\n      </Menu.Popup>\n    </Menu.Positioner>\n  </Menu.Portal>\n</Menu.Root>\n",
+      "representation": "Recorded as source composition evidence in this artifact only; the assigned ownership was node 17:144, so no shared-board/documentation changes were made."
+    }
+  },
+  "inspectedIds": [
+    "17:144",
+    "17:145",
+    "17:146",
+    "17:147",
+    "17:148",
+    "47:53",
+    "102:912",
+    "47:12",
+    "47:2",
+    "46:79",
+    "VariableID:6:216",
+    "VariableCollectionId:6:97",
+    "VariableID:6:260",
+    "VariableCollectionId:6:99"
+  ],
+  "changedNodeIds": [],
+  "createdNodeIds": [],
+  "mutatedNodeIds": [],
+  "statePatch": {
+    "components": {
+      "Icon/Ellipsis": "17:144"
+    }
+  },
+  "sourceFilesChanged": false,
+  "globalFigmaStateOverwritten": false,
+  "checks": {
+    "PreservedMasterIdentity": "PASS",
+    "ActualAncestorAndRegisteredPageScope": "PASS",
+    "ThreeSourceCirclePrimitivesAnd2over3Scaling": "PASS",
+    "16x16CanonicalMasterAnd1pxOpticalStroke": "PASS",
+    "RoundCapsJoinsAndSharedForegroundBinding": "PASS",
+    "HUGRootFixedIntrinsicViewportAndNoGRID": "PASS",
+    "NoAddedFigmaStateOrInteraction": "PASS",
+    "DesignAheadSourceMismatchDisclosed": "PASS",
+    "RenderedGlyphAndCatalogCell": "PASS",
+    "NoFigmaOrProductSourceMutation": "PASS"
+  },
+  "openIssues": []
+}

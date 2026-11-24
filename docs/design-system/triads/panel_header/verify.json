@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "task": "panel_header",
+  "role": "verify",
+  "status": "PASS",
+  "scope": "Independent read-only review of source API, live Figma master and documentation board, token bindings, local specimens, editable sync/code properties, layout rules, and the current designer render.",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/panel_header/code.json",
+    "sha256": "b2a7a9ccd64438ef7fd0ab4eb4edaa4356fdb73107fb27e7ea6c014d9f503a35"
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/panel_header/design.json",
+    "status": "re-reviewed after three source-parity repairs"
+  },
+  "sourceContract": {
+    "status": "PASS",
+    "evidence": [
+      "apps/cms/src/components/atoms/panel-header.tsx:1-20 exports one named PanelHeader wrapper, defaults to a semantic header, forwards header props/ref through Base UI useRender, accepts optional render and caller-provided children, and owns no title/action parts or state.",
+      "apps/cms/src/components/atoms/styles.ts:61 defines flex h-10 shrink-0 items-center gap-2.5 border-b border-cms-line px-3.",
+      "apps/cms/src/components/workspace/record-list-pane.tsx:33-42 is the exact direct example; its text-title child is 15px/20px and its BareIconButton is 24px.",
+      "apps/cms/src/components/workspace/records-toolbar.tsx:29-38,65-83,172-178 confirms Root gap 8, Actions gap 6, Search width 220px, and Create as a primary Button with Plus 13px and New {label}.",
+      "apps/cms/src/theme.css:67-70 defines text-title as 15px/20px."
+    ]
+  },
+  "pageAncestry": {
+    "status": "PASS",
+    "evidence": [
+      "PanelHeader master 132:3858 and its containing frame 132:3856 resolve to PAGE 60:2 (Masters).",
+      "Documentation board 133:4068, its instances and examples, including the repaired RecordsToolbar.Create, resolve to PAGE 6:273 (Components — Layout).",
+      "Button/Primary master 41:404 resolves to PAGE 60:2 (Masters); Plus catalog component 17:6 resolves to PAGE 46:79 (Icons).",
+      "The existing RecordListHeader instance 69:595 and RecordsToolbar.Root instance 69:390 resolve to PAGE 6:273."
+    ]
+  },
+  "master": {
+    "status": "PASS",
+    "id": "132:3858",
+    "type": "COMPONENT",
+    "pageId": "60:2",
+    "properties": {
+      "layoutMode": "HORIZONTAL",
+      "primaryAxisSizingMode": "FIXED",
+      "counterAxisSizingMode": "AUTO",
+      "widthSizing": "FILL",
+      "verticalSizing": "HUG",
+      "minHeight": 40,
+      "width": 1000,
+      "height": 40,
+      "padding": {
+        "left": 12,
+        "right": 12,
+        "top": 0,
+        "bottom": 0
+      },
+      "variants": [],
+      "componentPropertyDefinitions": [
+        "Children#132:30 (SLOT)"
+      ],
+      "fill": "none",
+      "rootTypography": "none"
+    },
+    "childrenSlot": {
+      "id": "132:3859",
+      "type": "SLOT",
+      "widthSizing": "FILL",
+      "verticalSizing": "HUG",
+      "itemSpacing": 10,
+      "wrap": "NO_WRAP"
+    },
+    "border": {
+      "edgeWeights": {
+        "top": 0,
+        "right": 0,
+        "bottom": 1,
+        "left": 0
+      },
+      "strokeAlign": "INSIDE",
+      "boundVariableId": "VariableID:6:210",
+      "variable": "Theme/color/line",
+      "darkAlias": "Base/color/neutral/2a2929 = #2A2929",
+      "lightAlias": "Base/color/neutral/e4e4e2"
+    },
+    "documentedParity": [
+      "Product source sets h-10 to a fixed 40px height. Figma uses HUG with a source-backed 40px minimum to satisfy the shared layout rule; the editable CodeSync status truthfully reads Design ahead.",
+      "The direct source uses Lucide Plus at 15px while the existing catalog icon is 16px; the board calls out this difference."
+    ]
+  },
+  "documentation": {
+    "status": "PASS",
+    "boardId": "133:4068",
+    "pageId": "6:273",
+    "bounds": {
+      "width": 1048,
+      "height": 954
+    },
+    "layout": {
+      "mode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "verticalSizing": "HUG"
+    },
+    "sections": [
+      "Direct PanelHeader / RecordListPane example with editable Children slot and source JSX.",
+      "Separate minimal RecordsToolbar.Root composition, explicitly labeled as a distinct compound API that wraps PanelHeader internally."
+    ],
+    "directSample": {
+      "instanceId": "133:4080",
+      "mainComponentId": "132:3858",
+      "bounds": {
+        "width": 960,
+        "height": 40
+      },
+      "verticalSizing": "HUG",
+      "minHeight": 40,
+      "childrenSlotId": "I133:4080;132:3859",
+      "children": [
+        "Articles title",
+        "BareIconButton create action"
+      ],
+      "heading": {
+        "nodeId": "I133:4080;132:3859;133:4084",
+        "characters": "Articles",
+        "textStyle": "CMS/Title",
+        "font": "Inter Semi Bold 600",
+        "fontSize": 15,
+        "lineHeight": 20,
+        "textColorVariableId": "VariableID:6:216"
+      }
+    },
+    "toolbarSample": {
+      "instanceId": "133:4098",
+      "mainComponentId": "12:89",
+      "bounds": {
+        "width": 960,
+        "height": 40
+      },
+      "verticalSizing": "HUG",
+      "minHeight": 40,
+      "childrenSlotId": "I133:4098;69:143",
+      "childrenGap": 8,
+      "actionsGap": 6,
+      "search": {
+        "nodeId": "I133:4098;69:143;136:3119",
+        "width": 220,
+        "height": 28,
+        "verticalSizing": "HUG",
+        "minHeight": 28
+      },
+      "create": {
+        "nodeId": "I133:4098;69:143;136:3121",
+        "mainComponentId": "41:404",
+        "component": "Button / Size=sm, Variant=Primary, State=Default",
+        "label": "New Article",
+        "bounds": {
+          "width": 102,
+          "height": 24
+        },
+        "verticalSizing": "HUG",
+        "minHeight": 24,
+        "plusIcon": {
+          "componentId": "17:6",
+          "size": "16x16"
+        }
+      },
+      "sourceCodeExample": "<RecordsToolbar.Root title={collection.label}>\n  <RecordsToolbar.Title />\n  <RecordsToolbar.Actions>\n    <RecordsToolbar.Search onChange={list.setSearch} value={search} />\n    <RecordsToolbar.Create label={singularize(collection.label)} onClick={createRecord} />\n  </RecordsToolbar.Actions>\n</RecordsToolbar.Root>",
+      "note": "This is a minimal one-line source-valid sample. StartSelection, ExportView, optional Import, and the narrow wrapped state are explicitly not shown."
+    },
+    "editableMetadata": {
+      "codeSyncInstanceId": "133:4071",
+      "mainComponentId": "38:56",
+      "properties": {
+        "Source": "apps/cms/src/components/atoms/panel-header.tsx",
+        "Status": "Design ahead"
+      },
+      "directExampleInstanceId": "133:4092",
+      "toolbarExampleInstanceId": "133:4113",
+      "property": "Code#38:5",
+      "valuesMatchSourceExamples": true
+    },
+    "styleSizes": {
+      "documentationTitle": "20px/28px",
+      "bodyAndSectionText": "12px/16px",
+      "code": "11.5px/18px",
+      "directProductTitle": "15px/20px"
+    },
+    "localOverridesOnly": [
+      "Cleared the white Children-slot fill only on the PanelHeader documentation instance of RecordsToolbar.Root; live master 12:89 still has its original white slot fill and 12px slot gap.",
+      "Set the local RecordsToolbar sample to HUG/min40, Children gap 8, Actions gap 6, and Search width220. Live shared RecordsToolbar.Root master 12:89 remains unchanged."
+    ]
+  },
+  "layoutAudit": {
+    "status": "PASS",
+    "boardSceneNodeCount": 45,
+    "autoLayoutNodeCount": 21,
+    "gridNodes": [],
+    "fixedHeightLayoutContainers": [],
+    "fixedSizeContentExceptions": [
+      "Intrinsic 14x14 Search SVG, matching SearchInput source size 14.",
+      "24x24 BareIconButton caller child, matching the source size-6 icon-only button geometry."
+    ],
+    "sourceBackedControlMinima": [
+      "PanelHeader: 40px",
+      "RecordsToolbar.Root sample: 40px",
+      "Search: 28px",
+      "Button/Primary sample: 24px"
+    ]
+  },
+  "render": {
+    "status": "PASS",
+    "path": "/tmp/three-acts-figma-triads/panel_header/panel_header-doc.png",
+    "nodeId": "133:4068",
+    "dimensions": {
+      "width": 1048,
+      "height": 954
+    },
+    "capturedAtUTC": "2026-11-07T20:29:28Z",
+    "sha256": "f608be119b93782bb59881bf09344e2a6c83b8008bc007b2cbb1b6a98d586563",
+    "visualReview": "The current post-repair render is readable at the intended scale, includes the direct and composed examples, and has no clipping or overlap. No duplicate verifier screenshot was taken because the designer’s final render is current and hash-verified."
+  },
+  "resolvedFindings": [
+    {
+      "issue": "RecordsToolbar.Create initially appeared as a plus-only BareIconButton although the JSX named the labeled primary Create part.",
+      "resolution": "Replaced it locally with Button/Primary small, Plus and New Article; live instance id I133:4098;69:143;136:3121 points to master 41:404, and the updated code/render agree."
+    },
+    {
+      "issue": "The initial toolbar Search was 180px and the Root slot gap was 12px, unlike the source 220px Search and 8px Root gap.",
+      "resolution": "Local sample now uses Search 220px, Root gap 8px and Actions gap 6px. Verified live; shared master 12:89 retains its original values."
+    },
+    {
+      "issue": "The direct caller heading initially used 13px/20px instead of source text-title 15px/20px.",
+      "resolution": "Bound the local heading to the existing CMS/Title style: Inter Semi Bold 15px/20px, text color variable 6:216. Rechecked live."
+    }
+  ],
+  "unresolvedFindings": [],
+  "sourceChanged": false,
+  "testsRun": false
+}

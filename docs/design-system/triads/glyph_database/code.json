@@ -1,0 +1,145 @@
+{
+  "artifact": "code",
+  "task": "glyph_database",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/Database",
+    "figmaNodeId": "17:58",
+    "kind": "glyph"
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 58-60: installed package lucide-react v1.43.0, ISC, ESM entry dist/esm/lucide-react.mjs, declarations dist/lucide-react.d.ts; app declares dependency range ^1.21.0 in apps/cms/package.json:30."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/database.mjs",
+      "evidence": "lines 10-22: Database icon definition uses a 24-unit viewBox with ellipse + two paths, then createLucideIcon forward-ref component."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 721: public named exports Database, DatabaseIcon and LucideDatabase from the same implementation."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42 and 7065-7075: LucideProps SVG-forward-ref signature, common optional props, Database declared as LucideIcon."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: SVG default attributes, including 24x24, viewBox 0 0 24 24, fill none, stroke currentColor, stroke width 2 and round caps/joins."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-49: component dimensions, stroke-width calculation, currentColor override, classes and default aria-hidden handling."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-64: size/width/height, strokeWidth, color and a11y prop forwarding; ref is forwarded to SVG and SVG children are rendered."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 JSON property Database: static 24x24 donor SVG with the same ellipse + two paths. Its #000000 stroke is an export placeholder, not the React runtime color."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "evidence": "lines 1-2, 9-12, 22-49: sole product import/use; Database occupies the CMS tab icon slot, receives size=14, and is rendered next to the CMS text inside a button."
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "appDeclaredRange": "^1.21.0",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "component": {
+    "publicExport": "Database",
+    "implementationExport": "Database",
+    "implementationExportIsAlias": false,
+    "additionalPublicAliases": [
+      "DatabaseIcon",
+      "LucideDatabase"
+    ],
+    "sourceVectorName": "database",
+    "exportForm": "Named React.forwardRef SVG component created by createLucideIcon; ref points to SVGSVGElement.",
+    "signature": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGAttributes<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "props": "Accepts size, width, height, strokeWidth, color and all SVG props (including className, style, aria-label, aria-hidden, role, title and event handlers); SVG ref is forwarded. SVG children can be passed through the inherited SVG props, but this catalog glyph has no product-specific slot or composition API.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-database"
+      ]
+    },
+    "sizing": "size sets both SVG width and height. Explicit width and height each override size independently. ViewBox stays 0 0 24 24. With the default strokeWidth=2 and no absoluteStrokeWidth compensation, nominal rendered stroke is 2*size/24 CSS px for a square render. nonScalingStroke requests vector-effect=non-scaling-stroke.",
+    "accessibility": "When no aria-* prop, role, title or SVG children are supplied, Lucide emits aria-hidden=true. The sole source caller supplies no SVG accessibility props; the enclosing CMS tab button has the visible text CMS, so the icon is decorative.",
+    "stateAndInteraction": "The icon has no state, variants, event handlers, or interaction contract of its own. Interaction belongs to WorkspaceTabs and its containing button."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "tag": "ellipse",
+        "attributes": {
+          "cx": "12",
+          "cy": "5",
+          "rx": "9",
+          "ry": "3"
+        }
+      },
+      {
+        "tag": "path",
+        "d": "M3 5V19A9 3 0 0 0 21 19V5"
+      },
+      {
+        "tag": "path",
+        "d": "M3 12A9 3 0 0 0 21 12"
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-database\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"></path><path d=\"M3 12A9 3 0 0 0 21 12\"></path></svg>",
+    "rawVectorColorNote": "The black stroke in scripts/figma/icons.json is a static donor encoding; the actual React icon defaults to stroke=currentColor."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "lines": "1-2, 9-12, 22-49",
+      "jsx": "import { Database } from \"lucide-react\";\n\nconst tabs: Array<{ id: WorkspaceTab; label: string; icon: LucideIcon }> = [\n  { id: \"cms\", label: \"CMS\", icon: Database },\n  // ...the Site and Page tabs use their own glyphs\n];\n\nexport function WorkspaceTabs({ activeTab, available, onChange }: WorkspaceTabsProps) {\n  return (\n    <nav aria-label=\"Workspace\" className=\"flex items-center gap-0.5\">\n      {tabs.filter((tab) => available.includes(tab.id)).map(({ id, label, icon: Icon }) => {\n        const active = id === activeTab;\n        return (\n          <button\n            aria-current={active ? \"page\" : undefined}\n            className={cn(\n              \"inline-flex h-6 pointer-coarse:min-h-10 items-center gap-1.5 rounded-cms px-2 text-ui transition-colors\",\n              active ? cn(\"bg-cms-raised font-medium text-cms-text\", forcedCurrentClass) : \"text-cms-muted hover:bg-cms-surface hover:text-cms-text\",\n              focusRing\n            )}\n            key={id}\n            onClick={() => onChange(id)}\n            type=\"button\"\n          >\n            <Icon size={14} />\n            {label}\n          </button>\n        );\n      })}\n    </nav>\n  );\n}",
+      "compositionBehavior": "The tabs list is filtered by available. Activating the CMS button invokes onChange(\"cms\"); aria-current=\"page\" identifies the selected tab. The button name comes from the visible CMS text; Database stays decorative and inherits the button text color."
+    }
+  ],
+  "callerStyleAndTokens": {
+    "glyphSizing": "The source caller explicitly renders Database at 14x14 CSS px; no icon-specific wrapper, padding, or style token is applied.",
+    "inheritedColor": "SVG stroke=currentColor inherits from the tab button. Active button uses text-cms-text; inactive uses text-cms-muted and changes to text-cms-text on hover. No icon-specific color token or local color prop exists.",
+    "spacingAndTypography": "The button uses gap-1.5 between icon and label and px-2 horizontal padding. The nav uses gap-0.5 between tabs. Button has h-6 plus pointer-coarse:min-h-10. Label uses text-ui. These are caller layout styles; they are not part of the Database glyph."
+  },
+  "sizingReconciliation": {
+    "actualCallerSizesCssPx": [
+      14
+    ],
+    "defaultSizeCssPx": 24,
+    "renderedStrokeAtCallerSizeCssPx": 1.166667,
+    "designSystemCatalogTarget": {
+      "widthCssPx": 16,
+      "heightCssPx": 16,
+      "opticalStrokeCssPx": 1
+    },
+    "status": "Design ahead: the canonical icon catalog target is 16x16 with 1px optical stroke. The CMS tabs source use is 14x14 and default strokeWidth=2, approximately 1.17px rendered stroke. Record the catalog target as a deliberate design/source difference; it is not exact source parity."
+  },
+  "designAcceptanceChecks": [
+    "Preserve the database silhouette exactly: a top ellipse (cx=12, cy=5, rx=9, ry=3), side-and-bottom path M3 5V19A9 3 0 0 0 21 19V5, and middle ellipse path M3 12A9 3 0 0 0 21 12, all in a 24x24 viewBox.",
+    "Represent the catalog glyph at 16x16 with 1px optical stroke, and document the source caller difference (14px with Lucide default strokeWidth=2, approximately 1.17px).",
+    "Use inherited currentColor semantics. Do not treat the #000000 in the Figma donor SVG as a product color.",
+    "Show the glyph in the CMS workspace-tab composition with visible CMS text, source-backed active/current and click behavior, and currentColor inheritance; keep the icon decorative.",
+    "Do not add variants, state, padding, gap, or interaction behavior to the Database glyph itself."
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "task": "file_drop_zone",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for FileDropZone. No product source or Figma source was changed.",
+  "manifest": {
+    "path": "docs/design-system/triad-manifest.json",
+    "kind": "component",
+    "figmaKeys": [],
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/file-drop-zone.tsx"
+    ],
+    "figmaNodes": {},
+    "scopeNote": "The manifest maps no Figma key or master to this source atom. Treat FileDropZone as an editor-only internal atom; do not invent extra public variants, compound parts, or a mapped source node."
+  },
+  "api": {
+    "kind": "Editor-only React file-input and drag/drop wrapper",
+    "export": {
+      "name": "FileDropZone",
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx:35-142",
+      "barrel": "apps/cms/src/components/atoms/editor.ts:7",
+      "notExportedFrom": "apps/cms/src/components/atoms/index.ts",
+      "refForwarding": "Does not forward a root ref. Optional browseButtonRef is applied to the Browse files Button."
+    },
+    "props": {
+      "accept": "Optional comma-separated file accept pattern string. Passed to native input and used by matchesAccept for actual filtering.",
+      "multiple": "Optional boolean; when true, all matching files are sent to onFiles. Omitted/false sends only the first matching file.",
+      "inputId": "Required string assigned to the hidden file input id so the caller's FormField label can remain associated.",
+      "disabled": "Optional boolean; disables Browse files and the input, ignores files, dims the zone, and suppresses drag highlight.",
+      "isUploading": "Optional boolean; dims the zone, ignores files, disables the hidden input, and replaces the browse content with the uploading content.",
+      "uploadingLabel": "Optional string; defaults to “Uploading…”.",
+      "title": "Required string shown as the primary label and included in the hidden input aria-label.",
+      "subtitle": "Optional secondary line.",
+      "icon": "Optional caller-provided ReactNode rendered above title; the atom does not choose a default icon.",
+      "onFiles": "Required callback receiving a File[] of accepted file(s).",
+      "onRejected": "Optional zero-argument callback called after any rejected file in a nonempty selected/dropped batch.",
+      "describedBy": "Optional id assigned as aria-describedby to both the Browse files button and hidden input, commonly the caller's visible RejectedNote.",
+      "browseButtonRef": "Optional React Ref<HTMLButtonElement> attached to Browse files for caller focus restoration.",
+      "className": "Optional extra root utility classes merged after base and state classes."
+    },
+    "childrenOrSlots": "No children or named slot API. icon is the only node-valued prop. No FileDropZone.Root/Content/Action API.",
+    "exactRenderedJsx": "<div\n  className={cn(\n    \"flex min-h-28 flex-col items-center justify-center gap-1 rounded-cms border border-dashed border-cms-track bg-cms-surface px-4 py-4 text-center transition-colors [overflow-anchor:none]\",\n    disabled || isUploading ? \"opacity-60\" : null,\n    isDragging && \"border-cms-accent bg-cms-raised\",\n    className\n  )}\n  onDragLeave={handleDragLeave}\n  onDragOver={handleDragOver}\n  onDrop={handleDrop}\n>\n  {isUploading ? (\n    <>\n      <Loader2 aria-hidden=\"true\" className=\"animate-spin text-cms-muted\" size={20} />\n      <span className=\"text-ui font-medium text-cms-text\">{uploadingLabel}</span>\n    </>\n  ) : (\n    <>\n      {icon}\n      <span className=\"text-ui font-medium text-cms-text\">{title}</span>\n      {subtitle ? <span className=\"text-ui text-cms-subtle\">{subtitle}</span> : null}\n      <Button aria-describedby={describedBy} className=\"mt-1\" disabled={disabled} onClick={() => inputRef.current?.click()} ref={browseButtonRef}>\n        <Upload aria-hidden=\"true\" size={12} />\n        Browse files\n      </Button>\n    </>\n  )}\n  <input\n    accept={accept}\n    aria-describedby={describedBy}\n    aria-label={`${title}: browse files`}\n    className=\"sr-only\"\n    disabled={disabled || isUploading}\n    id={inputId}\n    multiple={multiple}\n    onChange={(event) => {\n      acceptFiles(event.target.files);\n      event.target.value = \"\";\n    }}\n    ref={inputRef}\n    tabIndex={-1}\n    type=\"file\"\n  />\n</div>"
+  },
+  "sourceBackedBehavior": {
+    "selectionAndDrop": {
+      "fact": "A keyboard-accessible Browse files button opens a visually screen-reader-only native file input. The outer div accepts dragover/drop and calls preventDefault; dragover sets the transient drag highlight when active. Drop sends DataTransfer.files through the same acceptFiles routine used by input change. The input value is reset after each change, allowing the same file to be selected again.",
+      "accessibility": "The input has id=inputId, aria-label text combines title with : browse files, optional aria-describedby, and tabIndex=-1; the visible Browse files button has optional aria-describedby and remains in keyboard order. The root drop target has no role, tabindex, or keyboard drop interaction. No aria-live/aria-busy upload announcement is defined by this atom.",
+      "limits": "Dropped files can be accepted only while enabled and not uploading. Dragleave clears the highlight. Caller owns focus restoration via browseButtonRef."
+    },
+    "filtering": {
+      "fact": "apps/cms/src/components/atoms/file-utils.ts:6-34 matchesAccept splits accept on commas, trims empty entries, and returns true for all files if no patterns remain. Dot-prefixed patterns compare lower-cased filename suffixes. MIME wildcard patterns compare file.type prefix; for missing file.type, only image/* and video/* use known filename-extension fallbacks. Other patterns compare file.type exactly.",
+      "batchRules": "Accepts matching files and calls onFiles only when at least one is valid. multiple=true sends every matching file; otherwise only the first valid file is sent. If any file does not match, onRejected fires after onFiles, so mixed batches preserve their accepted files while still notifying rejection. Extra valid files are silently truncated in single mode; they do not trigger onRejected.",
+      "validationLimit": "There is no size/count validation, upload, error-message rendering, or accepted-file persistence inside FileDropZone. The browser accept attribute is also set, but matchesAccept is the component's filtering logic."
+    },
+    "states": {
+      "default": "Caller-provided optional icon, required title, optional subtitle, Browse files button, and hidden input.",
+      "dragging": "Root border changes from cms-track to cms-accent and fill from cms-surface to cms-raised while isDragging.",
+      "disabled": "Root opacity-60 and Browse files button/input disabled; file handling is skipped.",
+      "uploading": "Root opacity-60; Loader2 at 20px plus uploadingLabel replace the normal icon/title/subtitle/button. Drop and input handling are skipped and input is disabled. The button is not rendered.",
+      "rejected": "No internal rejection state. Caller stores state and normally renders a separate AssetTile.RejectedNote; its id is passed by describedBy.",
+      "mixedBatchOrdering": "When valid and invalid files coexist, onFiles runs before onRejected, as commented in source."
+    }
+  },
+  "tokensAndGeometry": {
+    "rootClasses": [
+      "flex min-h-28 flex-col items-center justify-center gap-1",
+      "rounded-cms border border-dashed border-cms-track bg-cms-surface",
+      "px-4 py-4 text-center transition-colors [overflow-anchor:none]",
+      "disabled || isUploading: opacity-60",
+      "dragging: border-cms-accent bg-cms-raised"
+    ],
+    "values": {
+      "minHeight": "112px (min-h-28); minimum, not fixed height. Root content and vertical padding may make the box taller.",
+      "width": "No explicit width or max-width class; root is a block flex container and fills the available width in its normal block layout.",
+      "padding": "16px on each side (px-4 py-4).",
+      "gap": "4px between direct flex children (gap-1); Browse files additionally has mt-1 (4px).",
+      "border": "1px dashed; cms-track (#525252) normally, cms-accent (#2064EC) while dragging.",
+      "radius": "4px via rounded-cms.",
+      "background": "cms-surface (#232323), raised (#2E2E2D) while dragging.",
+      "title": "text-ui 11.5px/16px, medium, cms-text (#EFEFEE).",
+      "subtitle": "text-ui 11.5px/16px, normal, cms-subtle (#9A9A98).",
+      "uploadingLabel": "text-ui 11.5px/16px, medium, cms-text (#EFEFEE).",
+      "callerIcon": "No component default or intrinsic size. Actual asset, image and video callers pass Lucide icons at 20px with cms-muted color.",
+      "loader": "Lucide Loader2, 20px, animated spin, cms-muted (#A8A8A7).",
+      "browseButton": "Button default variant=normal and size=sm; source Button defaults to h-6 (24px), px-2, text-ui with 4px radius, 6px icon/text gap, cms-surface/cms-text and control shadow. Upload icon is 12px; Browse files label is text-ui.",
+      "disabledOpacity": "60% on root.",
+      "transitions": "transition-colors on root; no transition duration override in this component."
+    },
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "lines": "96-140",
+        "supports": "Root classes, layout, default/uploading content, native input accessibility, and drag handlers."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "lines": "8-73",
+        "supports": "Props, defaults, filtering flow and rejected-file ordering."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/file-utils.ts",
+        "lines": "6-34",
+        "supports": "Exact matchesAccept rule."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/button.tsx",
+        "lines": "6-15",
+        "supports": "Button variant/size/type defaults and prop forwarding."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "98-119",
+        "supports": "Button dimensions, typography, spacing, default variant and size."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "14-25,34-37,63-65,76-79,98-99",
+        "supports": "Semantic colors, text-ui, radius and button shadow tokens."
+      }
+    ]
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx:112-131",
+      "fact": "AssetControl shows the drop zone only for an empty writable asset. The caller selects a file-kind icon from accept, forwards only files[0] to its single-file onFile, and places a separate RejectedNote under the zone.",
+      "exactJsx": "<div className=\"grid gap-1.5\">\n  <FileDropZone\n    accept={accept}\n    icon={renderKindIcon(kind, 20)}\n    describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n    inputId={inputId}\n    isUploading={isUploading}\n    onFiles={(files) => {\n      const file = files[0];\n      if (file) acceptFile(file);\n    }}\n    onRejected={() => setHasRejectedFile(true)}\n    subtitle=\"or click to browse for a file\"\n    title={`Drag your ${kindNoun(kind)} here`}\n  />\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx:74-97",
+      "fact": "An empty writable single-image field passes a 20px image icon, accept value, focus-restoration ref and onRejected state; it takes only the first file and renders the rejection note beneath."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx:225-258",
+      "fact": "Writable galleries always show the zone before their cards. They pass multiple, disable at maxItems, set a derived input id, and change title for empty, nonempty, or maxed states. The gallery controls the separate rejected note and max-items explanation."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx:35-56",
+      "fact": "Empty writable video control passes a 20px Film icon, single-file callback and separate rejection note."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx:128-149",
+      "fact": "Empty writable file control passes a 20px FileText icon, single-file callback and separate rejection note."
+    }
+  ],
+  "designAcceptance": [
+    "Show FileDropZone as one editor-only component with a single root, optional caller-supplied icon/title/subtitle content, a Browse files button, and hidden input; do not add public compound slots or a default media-specific icon.",
+    "Document no Figma key/source master mapping from manifest. Preserve title, subtitle, icon, disabled, uploading and drag-over source states; rejection note is a caller composition outside the component.",
+    "Use HUG/content-driven vertical size with 112px source-backed minimum; preserve 16px padding and 4px stack gap. Do not freeze content height.",
+    "Keep displayed multiline documentation JSX aligned to actual FileDropZone API and actual caller composition. Do not add component-side onClick/keyboard drop behavior, file-size checks, or error display.",
+    "Reflect that single-file mode takes first accepted file and silently truncates additional accepted files; onRejected applies only when one or more mismatches occur."
+  ]
+}

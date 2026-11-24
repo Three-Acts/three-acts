@@ -1,0 +1,222 @@
+{
+  "artifact": "code",
+  "task": "glyph_link2",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "authority": "Read-only source contract for the Link2 Lucide glyph and its actual CMS caller compositions.",
+  "target": {
+    "figmaKey": "Icon/Link2",
+    "figmaNodeId": "17:51",
+    "kind": "glyph",
+    "ownership": "Source role did not inspect or mutate Figma. Keep the existing node ID and have design/verify roles inspect its live state."
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 59-60: package identity, installed release, and module/type entries"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/link-2.mjs",
+      "evidence": "lines 10-22: Link2 icon data, 24-unit geometry primitives, component creation, and module export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 1066: public named exports Link2, Link2Icon and LucideLink2 refer to the Link2 implementation"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 32-42 and 12252-12262: Link2 is LucideIcon; SVG props, size options, and SVGSVGElement ref type"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: runtime SVG defaults, including currentColor stroke and 2-unit stroke width"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-50: size/width/height and stroke handling, default classes, and default aria-hidden behavior"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1, Link2 property: static 24x24 SVG donor with the matching three primitives; its #000000 stroke is donor serialization, not React runtime color"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2, Link2 catalog entry and shared icon contract: canonical 16x16/1px design target, exact source donor, Lucide defaults, and source/design sizing discrepancy"
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3 state patch maps Icon/Link2 to 17:51; family artifact reports preserved icon node IDs and the 16x16/1px catalog target. This is prior artifact evidence, not a substitute for live inspection."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/link-control.tsx",
+      "evidence": "lines 2, 11-19, 188-193: Link2 is the URL-type icon at 13px and a decorative resolved-href indicator at 12px"
+    },
+    {
+      "path": "apps/cms/src/components/editor/reference-control.tsx",
+      "evidence": "lines 2, 54-61, 129-143: decorative 13px relationship option icon and 12px popup-heading icon"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-relations.tsx",
+      "evidence": "lines 2, 18-23: decorative relationship icon in incoming-reference note"
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "evidence": "lines 10, 325-340: decorative Link2 glyph at 15px inside the accessible, interactive rich-text toolbar button"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/select.tsx",
+      "evidence": "lines 7-17, 66-83, 95-120: SelectOption.icon is caller-provided ReactNode, shown in the selected trigger and popup item; its surrounding Select owns selection interaction"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "lines 14-25: CMS dark theme color variables, including text #EFEFEE, subtle #9A9A98, and connection #C5A5EF"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "publicApi": {
+    "catalogKey": "Icon/Link2",
+    "import": "import { Link2 } from \"lucide-react\";",
+    "publicNamedExports": [
+      "Link2",
+      "Link2Icon",
+      "LucideLink2"
+    ],
+    "implementationExport": "Link2",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "link-2",
+    "componentType": "LucideIcon: React forwardRef component accepting Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>; ref targets SVGSVGElement.",
+    "props": "SVGSVGElement props, including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children, plus size?: string | number and deprecated absoluteStrokeWidth?: boolean / nonScalingStroke?: boolean.",
+    "defaults": {
+      "xmlns": "http://www.w3.org/2000/svg",
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-link-2"
+      ]
+    },
+    "rendering": "size sets width and height; explicit width and height override size independently. The viewBox remains 0 0 24 24. strokeWidth is expressed in viewBox units and scales with rendered size unless absoluteStrokeWidth is enabled. With no aria-*, role, or title, Lucide adds aria-hidden=true.",
+    "childrenAndInteraction": "There is no curated slot, compound API or variant set. SVG children can pass through generic SVGProps, but that is not a Link2 composition API. The glyph itself has no state, events, focus target or interaction; all caller interactions and accessible names belong to the containing UI."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M9 17H7A5 5 0 0 1 7 7h2"
+      },
+      {
+        "element": "path",
+        "d": "M15 7h2a5 5 0 1 1 0 10h-2"
+      },
+      {
+        "element": "line",
+        "x1": 8,
+        "x2": 16,
+        "y1": 12,
+        "y2": 12
+      }
+    ],
+    "sourceShapeDescription": "Two opposing rounded link ends meet a horizontal center connector; retain both path curves and the centered line exactly.",
+    "donorSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-link-2\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"></path><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"></path><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"></line></svg>",
+    "colorNote": "The static scripts/figma/icons.json donor has stroke=#000000. Lucide React runtime defaults to stroke=currentColor; actual callsites inherit their local text color unless they explicitly set an SVG color/stroke prop."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/atoms/link-control.tsx",
+      "lines": "11-19",
+      "purpose": "The URL option icon in the LinkControl type Select. The shared iconProps mark it decorative and size it 13px.",
+      "jsx": "const iconProps = { \"aria-hidden\": true, size: 13 } as const;\nconst typeOptions: Array<SelectOption & { value: LinkType }> = [\n  { value: \"url\", label: \"URL\", icon: <Link2 {...iconProps} /> },\n  // Other link-type options omitted here.\n];",
+      "compositionBehavior": "SelectOption.icon accepts ReactNode. apps/cms/src/components/atoms/select.tsx renders that icon beside the chosen option label in both the trigger and open option row. Link2 remains decorative; Select owns selection behavior."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/link-control.tsx",
+      "lines": "188-193",
+      "purpose": "When resolved.href exists and validation passes, a 12px decorative icon marks the wrapped URL summary.",
+      "jsx": "{resolved.href && !validation ? (\n  <div className=\"flex min-w-0 items-start gap-1.5 border-t border-cms-line-strong pt-2 text-cms-subtle\">\n    <Link2 aria-hidden=\"true\" className=\"mt-0.5 shrink-0\" size={12} />\n    <span className=\"min-w-0 wrap-anywhere font-mono text-micro\">{resolved.href}</span>\n  </div>\n) : null}",
+      "compositionBehavior": "The caller conditionally shows the URL row. The parent supplies the subtle currentColor and layout; the SVG is decorative and the URL text carries the actual content."
+    },
+    {
+      "path": "apps/cms/src/components/editor/reference-control.tsx",
+      "lines": "54-61, 129-143",
+      "purpose": "A Link2 connection marker in reference options and the popup header.",
+      "jsx": "icon: <Link2 aria-hidden=\"true\" className=\"shrink-0 text-cms-connection\" size={13} />",
+      "compositionBehavior": "The 13px option marker inherits connection color; a separate 12px popup-header glyph is also decorative and inherits the header's text-cms-connection class. ReferenceControl and Select own picker state/behavior."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-relations.tsx",
+      "lines": "18-23",
+      "purpose": "A 13px decorative icon identifying incoming record relations beside the ‘Used by …’ note.",
+      "jsx": "<p className=\"m-0 flex items-start gap-2\">\n  <Link2 aria-hidden=\"true\" className=\"mt-0.5 shrink-0 text-cms-connection\" size={13} />\n  <span className=\"min-w-0\">Used by {describeReferenceCount([...uses])}.</span>\n</p>",
+      "compositionBehavior": "The glyph inherits the connection color from its class; optional buttons for opening individual items are siblings below and own their interaction."
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "lines": "327-340",
+      "purpose": "The decorative 15px icon inside the rich-text Link/Edit link toolbar action.",
+      "jsx": "<Toolbar.Button\n  aria-keyshortcuts={ariaShortcut(\"mod\", \"k\")}\n  aria-label={active ? \"Edit link\" : \"Link\"}\n  aria-pressed={active}\n  disabled={disabled}\n  onMouseDown={keepSelection}\n  render={<Popover.Trigger />}\n>\n  <Link2 aria-hidden=\"true\" size={15} />\n</Toolbar.Button>",
+      "compositionBehavior": "Toolbar.Button carries the keyboard shortcut, accessible name, pressed state, disabled state, and activation/popover behavior. Link2 is a decorative indicator within that real action."
+    }
+  ],
+  "sizingAndColorReconciliation": {
+    "observedExplicitCallsiteSizesPx": [
+      12,
+      13,
+      15
+    ],
+    "nominalDefaultStrokeAtSizesPx": {
+      "12": 1,
+      "13": 1.0833,
+      "15": 1.25
+    },
+    "designCatalogTarget": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "familyArtifactVariableId": "VariableID:6:216",
+      "familyArtifactVariableName": "Theme/color/text"
+    },
+    "sourceStatus": "The canonical 16px/1px Figma master is Design ahead of current callsite sizing. Source keeps the Lucide 24px viewBox and default 2-unit stroke, while actual Link2 usages request 12px, 13px, or 15px. At 12px the rendered default stroke is nominally 1px; at 13px/15px it is approximately 1.08px/1.25px. The family’s shared foreground variable is a design-catalog choice; source uses currentColor and some callers intentionally inherit connection or subtle semantic colors.",
+    "colorSources": [
+      {
+        "classes": "text-cms-connection",
+        "cssVariable": "--color-cms-connection",
+        "darkValue": "#C5A5EF",
+        "use": "Reference option and incoming-relation contexts"
+      },
+      {
+        "classes": "text-cms-subtle",
+        "cssVariable": "--color-cms-subtle",
+        "darkValue": "#9A9A98",
+        "use": "Resolved URL summary row"
+      },
+      {
+        "classes": "no explicit text class on SVG",
+        "meaning": "Inherits its surrounding UI foreground currentColor, e.g. the current LinkControl choice/toolbar treatment"
+      }
+    ],
+    "layoutAndTypography": "Link2 itself adds no padding, gap, font or text. In CMS callsites, the parent controls its gap, alignment and surrounding content. The icon is often given shrink-0 to preserve its intrinsic box in flex rows. No Link2-specific width, height minimum, or responsive breakpoint is declared by source."
+  },
+  "designAcceptance": [
+    "Use the existing Icon/Link2 node 17:51. Read back the live node and verify the exact source vector in the 24x24 coordinate system: path M9 17H7A5 5 0 0 1 7 7h2; path M15 7h2a5 5 0 1 1 0 10h-2; line x1=8, x2=16, y1=12, y2=12. Source evidence alone is not live native proof.",
+    "Keep this glyph non-interactive and without Figma variants, invented props, a button hit-area, icon-specific padding, or standalone state. Preserve round stroke caps/joins and source currentColor semantics.",
+    "Compare the live master with the family catalog target of 16x16 and 1px optical stroke. If that prior family target is retained, record honestly that it is not a literal rendering of all source callsites (12, 13, and 15px with strokeWidth 2); do not call the entire glyph ‘Synced’ without resolving the mismatch.",
+    "Retain existing shared icon foreground binding if the live master uses Theme/color/text VariableID:6:216, while documenting that source callsites also inherit semantic connection/subtle foreground colors through currentColor.",
+    "Show one real composed use such as the URL option icon inside Select or the rich-text Link toolbar action. Keep the surrounding control, selected/pressed state, accessible name, keyboard handling, and interaction on its actual caller; keep Link2 marked aria-hidden/decorative.",
+    "Include the individual Link2 glyph and one composed callsite sample. Do not alter product source or globally shared icon-family tokens/styles in this component task."
+  ],
+  "verificationBoundary": "Read-only inspection of package declarations/implementation, the SVG donor, shared icon family artifacts, and all Link2 application callsites. No product source, Figma content, tests, or build output changed or run."
+}

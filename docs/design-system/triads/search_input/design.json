@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "task": "search_input",
+  "role": "design",
+  "status": "complete",
+  "authority": "Figma design implementation for SearchInput, derived from code.json. Product source and global ledger were not edited.",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/search_input/code.json",
+    "sha256": "8ea8ac39e15e65e30a6dbbd538d7c9b995e7da56785d16011c9dbc2d209ef8ee"
+  },
+  "figma": {
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "componentSet": {
+      "id": "7:276",
+      "name": "Search",
+      "layoutMode": "NONE",
+      "canvasSize": [
+        252,
+        236
+      ],
+      "variants": {
+        "Search/Default": {
+          "id": "7:251",
+          "size": [
+            220,
+            28
+          ],
+          "layout": "HORIZONTAL",
+          "primarySizing": "FIXED",
+          "counterSizing": "AUTO",
+          "minHeightToken": "Layout/input/min-height"
+        },
+        "Search/Focus": {
+          "id": "54:165",
+          "size": [
+            220,
+            28
+          ],
+          "layout": "HORIZONTAL",
+          "primarySizing": "FIXED",
+          "counterSizing": "AUTO",
+          "minHeightToken": "Layout/input/min-height",
+          "focusOutlineId": "103:1278"
+        },
+        "Search/Error": {
+          "id": "54:170",
+          "size": [
+            220,
+            28
+          ],
+          "layout": "HORIZONTAL",
+          "primarySizing": "FIXED",
+          "counterSizing": "AUTO",
+          "minHeightToken": "Layout/input/min-height"
+        },
+        "Search/Disabled": {
+          "id": "54:175",
+          "size": [
+            220,
+            28
+          ],
+          "layout": "HORIZONTAL",
+          "primarySizing": "FIXED",
+          "counterSizing": "AUTO",
+          "minHeightToken": "Layout/input/min-height"
+        },
+        "Search/ReadOnly": {
+          "id": "7:271",
+          "size": [
+            220,
+            28
+          ],
+          "layout": "HORIZONTAL",
+          "primarySizing": "FIXED",
+          "counterSizing": "AUTO",
+          "minHeightToken": "Layout/input/min-height"
+        }
+      },
+      "textProperty": {
+        "name": "Placeholder#7:74",
+        "type": "TEXT",
+        "referencesVariantTextIds": [
+          "54:174",
+          "7:255",
+          "54:169",
+          "54:179",
+          "7:275"
+        ]
+      }
+    },
+    "sharedIcon": {
+      "masterId": "17:45",
+      "catalogName": "Icon/Search",
+      "instanceIds": [
+        "103:1270",
+        "103:1274",
+        "103:1279",
+        "103:1283",
+        "103:1287"
+      ],
+      "displaySize": [
+        14,
+        14
+      ],
+      "masterEdited": false
+    },
+    "documentation": {
+      "renderNodeId": "45:140",
+      "name": "SearchInput",
+      "size": [
+        1048,
+        982
+      ],
+      "layout": "VERTICAL",
+      "verticalSizing": "HUG",
+      "keyNodeIds": {
+        "titleRow": "45:141",
+        "syncStatus": "57:96",
+        "description": "45:147",
+        "apiExample": "45:148",
+        "anatomySection": "104:2473",
+        "stateSection": "104:2495",
+        "toolbarComposition": "104:2544",
+        "toolbarExample": "104:2547",
+        "toolbarRender": "104:2549"
+      }
+    },
+    "effectStyle": {
+      "id": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+      "name": "CMS/Well",
+      "type": "EFFECT",
+      "boundToVariantIds": [
+        "54:170",
+        "7:251",
+        "54:165",
+        "54:175",
+        "7:271"
+      ]
+    }
+  },
+  "implementation": {
+    "masterChanges": [
+      "Preserved the five manifest state keys and existing variant node IDs.",
+      "Removed GRID sizing from the component set; gave each variant a 220x28 source-sized horizontal Auto Layout frame with HUG cross-axis sizing and a token-bound 28px minimum height.",
+      "Bound the source-exact inset well shadow to the shared CMS/Well effect style.",
+      "Used the canonical shared Icon/Search component as a 14px instance in each variant; its 16px catalog master was left unchanged.",
+      "Matched Focus source behavior with accent border, a 1px zero-offset outside outline, and muted glyph; input text remains at the source text color.",
+      "Rendered Error, Disabled, and ReadOnly with Default frame styling because source SearchInput has no invalid, disabled, or readOnly frame treatment. Set internal opacity to 100% across every variant.",
+      "Renamed the exposed Figma text property from Label to Placeholder and rebound all five variant placeholder layers; specimen override strings were preserved.",
+      "Applied shared CMS/Well effect style to all five variant masters; the style’s 0,2,6px black 15% inner shadow matches the source geometry."
+    ],
+    "documentationChanges": [
+      "Rebuilt the SearchInput documentation frame with HUG vertical Auto Layout and source/API notes.",
+      "Documented the public controlled API, internal anatomy, five manifest specimens, and a separate RecordsToolbar.Root/Actions/Search composition.",
+      "Marked the board Design ahead because the retained Error manifest key has no source-backed visual treatment.",
+      "Documented that the source uses a 14px glyph while the shared catalog master is 16px and is owned by the Icons task.",
+      "Expanded the API example to include every supported SearchInput prop and added exact frame, typography, and well-shadow measurements.",
+      "Set anatomy/state headings, state labels, and toolbar title text nodes to vertical HUG sizing."
+    ],
+    "sourceParity": {
+      "sourcePath": "apps/cms/src/components/atoms/search-input.tsx",
+      "height": "Visible 28px, represented with Auto Layout HUG plus token-bound 28px minimum sizing per coordination requirements; source remains fixed h-7.",
+      "horizontalPadding": "8px",
+      "iconGap": "6px",
+      "radius": "4px",
+      "border": "1px",
+      "focus": "Accent border plus 1px zero-offset outline; glyph inherits muted color.",
+      "width": "Component width is caller-assigned. The 220px instance is the RecordsToolbar.Search w-55 example, bounded by its parent.",
+      "error": "No invalid frame treatment; the Error specimen intentionally matches Default.",
+      "disabledReadOnly": "Caller-native input semantics only; surrounding frame and glyph remain unchanged.",
+      "apiSignature": "<SearchInput ariaLabel? className? inputRender? onChange value placeholder? />"
+    },
+    "nonOwnedChanges": [],
+    "ledgerEdited": false,
+    "productSourceEdited": false
+  },
+  "renderedChecks": {
+    "baselineScreenshot": "/tmp/three-acts-figma-triads/search_input/before.png",
+    "finalScreenshot": "/tmp/three-acts-figma-triads/search_input/final.png",
+    "finalScreenshotNodeId": "45:140",
+    "finalScreenshotDimensions": [
+      1048,
+      982
+    ],
+    "observations": [
+      "Documentation hierarchy and text are readable at the captured board size.",
+      "All five state rows align to the same 220x28 geometry; Default, Error, Disabled, and ReadOnly match visually.",
+      "Focus accent border and thin outline are visible without changing the field geometry.",
+      "Internal anatomy cards and the RecordsToolbar composition are present and fit within the board.",
+      "No grid layout or fixed-height documentation containers remain.",
+      "The API specimen now shows optional ariaLabel, className, and inputRender together with required onChange/value and optional placeholder; the expanded code block and measurement note remain readable.",
+      "After the placeholder property rename and text HUG repairs, the documentation remains unclipped and the board stays 1048×982.",
+      "Shared CMS/Well effect style is applied to the five variants with no visible change to the final board render."
+    ]
+  },
+  "verificationHandoff": {
+    "independentVerificationRequested": true,
+    "componentSetId": "7:276",
+    "variantIds": [
+      "7:251",
+      "54:165",
+      "54:170",
+      "54:175",
+      "7:271"
+    ],
+    "renderNodeId": "45:140",
+    "repairSummary": "Placeholder API property, text HUG sizing, and shared CMS/Well effect binding repairs applied; final screenshot refreshed."
+  }
+}

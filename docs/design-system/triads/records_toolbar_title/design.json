@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "task": "records_toolbar_title",
+  "role": "design",
+  "status": "complete",
+  "authority": "Scoped Figma documentation and contextual rendering for the public RecordsToolbar.Title part.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/records_toolbar_title/code.json",
+    "sha256": "3db65d44123975642d33f4ffff2ac7b8e020e8bf4df9bca8213bc9db4c602d77"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "page": {
+      "id": "6:273",
+      "name": "Components — Layout"
+    },
+    "documentationBoard": {
+      "id": "103:1648",
+      "name": "RecordsToolbar.Title",
+      "bounds": {
+        "x": 2200,
+        "y": 890,
+        "width": 1048,
+        "height": 356
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "padding": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "itemSpacing": 24
+      }
+    }
+  },
+  "inspectedNodeIds": [
+    "6:273",
+    "69:377",
+    "69:378",
+    "69:384",
+    "69:385",
+    "69:389",
+    "69:390",
+    "I69:390;12:90",
+    "12:89"
+  ],
+  "createdNodeIds": [
+    "103:1648",
+    "103:1649",
+    "103:1650",
+    "103:1651",
+    "I103:1651;56:10",
+    "I103:1651;56:11",
+    "I103:1651;56:12",
+    "103:1655",
+    "103:1656",
+    "I103:1656;38:57",
+    "103:1658",
+    "103:1659",
+    "I103:1659;69:143",
+    "I103:1659;69:143;104:2469"
+  ],
+  "changedNodeIds": [
+    "103:1648",
+    "103:1650",
+    "103:1651",
+    "I103:1651;56:10",
+    "I103:1651;56:11",
+    "I103:1651;56:12",
+    "103:1655",
+    "103:1656",
+    "I103:1656;38:57",
+    "103:1658",
+    "103:1659",
+    "I103:1659;69:143",
+    "I103:1659;69:143;104:2469"
+  ],
+  "removedDefaultSlotChildIds": [
+    "I103:1659;69:143;103:1676",
+    "I103:1659;69:143;103:1677",
+    "I103:1659;69:143;103:1680"
+  ],
+  "statePatch": {
+    "documentationBoard": {
+      "id": "103:1648",
+      "pageId": "6:273",
+      "fill": {
+        "color": "#1A1A19",
+        "boundVariableId": "VariableID:6:207",
+        "evidence": "Copied the existing RecordsToolbar category board fill; variable alias retained."
+      },
+      "heightBehavior": "HUG via primaryAxisSizingMode=AUTO",
+      "children": [
+        {
+          "id": "103:1649",
+          "name": "Title row — RecordsToolbar.Title",
+          "bounds": [
+            984,
+            28
+          ]
+        },
+        {
+          "id": "103:1655",
+          "name": "Description — RecordsToolbar.Title",
+          "bounds": [
+            984,
+            32
+          ]
+        },
+        {
+          "id": "103:1656",
+          "name": "Doc / Code example — RecordsToolbar.Title",
+          "bounds": [
+            984,
+            80
+          ]
+        },
+        {
+          "id": "103:1658",
+          "name": "Root context",
+          "bounds": [
+            984,
+            16
+          ]
+        },
+        {
+          "id": "103:1659",
+          "name": "RecordsToolbar.Root — Title context",
+          "bounds": [
+            984,
+            40
+          ]
+        }
+      ]
+    },
+    "titleDocumentation": {
+      "publicName": "RecordsToolbar.Title",
+      "kind": "Contextual part documentation; no standalone Figma master created",
+      "syncInstanceId": "103:1651",
+      "syncStatus": "Synced",
+      "sourcePath": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "descriptionNodeId": "103:1655",
+      "description": "Normal-mode collection heading. Root.title supplies fallback text through private context; non-nullish Title children override it. Render inside Root: outside it, a childless Title is blank. Selection mode uses SelectionTitle.",
+      "codeExampleInstanceId": "103:1656",
+      "exactJsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+      "contextualExample": {
+        "rootInstanceId": "103:1659",
+        "rootMasterId": "12:89",
+        "childrenSlotId": "I103:1659;69:143",
+        "titleTextNodeId": "I103:1659;69:143;104:2469",
+        "text": "Articles",
+        "slotChildrenAfterRepair": 1,
+        "rootMinHeight": 40
+      }
+    },
+    "sourceStyle": {
+      "textStyleName": "CMS/Title",
+      "textStyleId": "S:b53905df8afde4c10719bc4834ef8b98bce619e6,",
+      "fontFamily": "Inter",
+      "fontStyle": "Semi Bold",
+      "fontSize": 15,
+      "lineHeight": 20,
+      "weight": 600,
+      "sourceColor": "--color-cms-text #EFEFEE",
+      "textColorBoundVariableId": "VariableID:6:216"
+    },
+    "instanceOverrides": [
+      {
+        "nodeId": "I103:1659;69:143",
+        "property": "fills",
+        "value": [],
+        "reason": "Root master 12:89 has an unbound white Children-slot fill; the source Root inherits the dark workspace background. This override is limited to the new documentation sample instance."
+      },
+      {
+        "nodeId": "I103:1659;69:143;104:2469",
+        "property": "text fill and text style",
+        "value": "Copied from the existing RecordsToolbar.Root sample's h1; #EFEFEE bound to VariableID:6:216, CMS/Title 15/20 semibold."
+      }
+    ],
+    "parentFamilyBoard": {
+      "id": "69:377",
+      "changed": false,
+      "note": "Inspected for conventions and existing family context; its title, source, code example, and Root instance were left unchanged."
+    },
+    "noStandaloneTitleMaster": true,
+    "noGridLayout": true,
+    "manualStatusClaim": true
+  },
+  "checks": {
+    "renderedAsSemanticTitleInContext": true,
+    "actualCompoundApiShown": true,
+    "fallbackAndChildrenOverrideExplained": true,
+    "normalModeOnlyExplained": true,
+    "noTitleSpecificTitlePropInvented": true,
+    "noStandaloneTitleComponentInvented": true,
+    "noStandaloneChildlessTitleRendered": true,
+    "noNarrowTruncationClaim": true,
+    "sourceTypography": "Inter Semi Bold, 15px/20px, weight 600; text #EFEFEE via existing variable alias.",
+    "documentationTypography": "Reused category-board 20/28 title and 12/16 body styles; product heading remains 15/20.",
+    "layout": "The docs board height hugs content. Root sample uses the source-backed 40px minimum. Other document parts are content-sized.",
+    "visualReview": "Final screenshot at 1048x356. Dark category-board fill and text contrast are correct; title row, description, three-line JSX sample, and contextual Root render are readable with no clipping or overlap.",
+    "noParentCompositionMutation": true
+  },
+  "mismatchesAndExceptions": [
+    {
+      "nodeId": "12:89",
+      "finding": "The shared RecordsToolbar.Root master Children slot has a white fill with no bound variable, unlike source Root, which inherits the dark workspace surface.",
+      "handling": "Left the master unchanged and set the Children slot fill to empty only on this part's new contextual example instance. Reported the master issue to the orchestrator for the Root owner's review."
+    }
+  ],
+  "screenshots": {
+    "referenceFamilyBoard": "/tmp/three-acts-figma-triads/records_toolbar_title/before.png",
+    "final": "/tmp/three-acts-figma-triads/records_toolbar_title/after.png",
+    "preflightReference": "/tmp/preflight-property-list-reference.png"
+  },
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verificationAgent": "/root/component_triads/records_toolbar_title_verify"
+  }
+}

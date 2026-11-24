@@ -1,0 +1,173 @@
+{
+  "artifact": "code",
+  "task": "glyph_log_out",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "status": "source_contract_complete",
+  "scope": "Source-only contract for the existing Icon/LogOut glyph. No product source edits and no Figma calls.",
+  "component": {
+    "title": "Icon/LogOut",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "id": "17:230",
+      "identitySource": "output/figma/.triad-runtime/manifest.json task glyph_log_out; docs/design-system/figma-state.json components[\"Icon/LogOut\"]",
+      "identityStatus": "Ledger pointer only. This code role did not inspect native Figma state; preserve the existing ID and do not claim current-state confirmation."
+    }
+  },
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts"
+  },
+  "publicApi": {
+    "import": "import { LogOut } from \"lucide-react\";",
+    "catalogKey": "Icon/LogOut",
+    "publicExport": "LogOut",
+    "implementationExport": "LogOut",
+    "implementationExportIsAlias": false,
+    "publicAliases": [
+      "LogOutIcon",
+      "LucideLogOut"
+    ],
+    "sourceVectorName": "log-out",
+    "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; forwarded ref targets SVGSVGElement. LucideProps extends SVG SVG attributes and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "props": "Standard SVGSVGElement attributes (including width, height, color, stroke, strokeWidth, className, accessibility attributes, and children) plus Lucide size/absoluteStrokeWidth/nonScalingStroke props. Explicit width and height independently override size. Generic SVG children pass through; there is no curated child slot, variants, state, or interaction.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-log-out"
+      ]
+    },
+    "rendering": "LogOut is a React.forwardRef SVG component. size sets width and height unless either dimension is explicitly supplied. strokeWidth is in viewBox units by default; absoluteStrokeWidth and nonScalingStroke alter stroke scaling. Lucide adds aria-hidden=true when no children, aria-*, role, or title prop is provided; the current callsite explicitly sets aria-hidden=true."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "m16 17 5-5-5-5"
+      },
+      {
+        "element": "path",
+        "d": "M21 12H9"
+      },
+      {
+        "element": "path",
+        "d": "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-out\" aria-hidden=\"true\"><path d=\"m16 17 5-5-5-5\"></path><path d=\"M21 12H9\"></path><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"></path></svg>",
+    "sourceVectorProof": "All three path commands in node_modules/lucide-react/dist/esm/icons/log-out.mjs match the LogOut donor in scripts/figma/icons.json. Donor stroke=#000000 is static import serialization; Lucide React defaults to currentColor."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "lines": "2, 49-67",
+      "jsx": "import { LogOut } from \"lucide-react\";\n\n<Menu.Root>\n  <Menu.Trigger aria-label={`Account: ${user.name}`} className={cn(buttonVariants({ variant: \"ghost\" }), \"max-w-50 gap-1.5\")}>\n    <UserCircle aria-hidden=\"true\" size={15} />\n    <span className=\"hidden truncate sm:inline\">{user.name}</span>\n    <ChevronDown aria-hidden=\"true\" size={12} />\n  </Menu.Trigger>\n  <Menu.Portal>\n    <Menu.Positioner align=\"end\" className=\"z-60 outline-none\" sideOffset={4}>\n      <Menu.Popup className={cn(popupClass, \"min-w-52 p-1 text-ui\")}>\n        <div className=\"px-2 pb-1.5 pt-1\">\n          <p className=\"m-0 text-ui text-cms-subtle\">Signed in as</p>\n          <p className=\"m-0 truncate text-ui font-medium text-cms-text\">{user.email ?? user.name}</p>\n        </div>\n        <Menu.Separator className=\"mx-1 my-1 h-px bg-cms-line\" />\n        <Menu.Item className=\"flex cursor-default items-center gap-2 rounded-cms-sm px-2 py-1.5 outline-none data-highlighted:bg-cms-raised\" onClick={() => void onSignOut()}>\n          <LogOut aria-hidden=\"true\" size={13} />\n          Sign out\n        </Menu.Item>\n      </Menu.Popup>\n    </Menu.Positioner>\n  </Menu.Portal>\n</Menu.Root>",
+      "compositionBehavior": "This is the only product source import/use found for public LogOut. It is decorative (aria-hidden) beside the visible Sign out label in the account Menu.Item. The item owns menu semantics and invokes the caller's onSignOut callback; neither action nor accessible naming belongs to the glyph."
+    }
+  ],
+  "sizingAndColor": {
+    "sourceCallsiteSizePx": 13,
+    "sourceViewBox": "24x24",
+    "sourceStrokeWidthUserUnits": 2,
+    "nominalRenderedStrokePxAt13": 1.083333,
+    "sourceColor": "No explicit color/stroke prop. The icon uses currentColor and inherits the surrounding menu-item foreground.",
+    "canonicalDesignContract": {
+      "source": "output/figma/.triad-runtime/icons/design.json revision 3",
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "foregroundVariable": {
+        "name": "color/text",
+        "id": "VariableID:6:216"
+      },
+      "status": "The shared catalog contract is a canonical 16x16 master set with 1px stroke and one bound foreground variable. This is family-level design evidence, not a claim that the LogOut native node was inspected in this role or that React directly binds to this variable."
+    },
+    "reconciliation": "The shared catalog master target is 16x16 / 1px optical stroke; the product callsite is 13px in Lucide's 24-unit viewBox with 2-unit stroke (about 1.08px rendered). Keep the design/source size difference explicit until a shared source sizing rule changes. The icon itself has no padding or caller-control dimensions."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve the existing Icon/LogOut component identity recorded as 17:230; this source-only role did not inspect native Figma state.",
+    "Represent one decorative SVG glyph with the exact three LogOut paths, 24x24 source viewBox, round caps, and round joins; do not add variants, slots, state, action, or animation.",
+    "Keep source defaults (24x24, currentColor, strokeWidth 2) separate from the caller's explicit 13px size and the shared catalog target of 16x16 / 1px optical stroke.",
+    "The React callsite explicitly hides the icon from assistive technology; the visible Sign out text and Menu.Item provide the action's name and behavior.",
+    "Treat the shared catalog's Theme/color/text variable (VariableID:6:216) as a Figma foreground choice. Product React color remains currentColor inherited from the caller.",
+    "Do not model the glyph as the account button, menu item, sign-out callback, or control hit target. These behaviors belong to TopBar composition.",
+    "The asset is referenced by a live source callsite; its existence alone is not a defect. This code role made no Figma calls and no product source edits."
+  ],
+  "evidence": [
+    {
+      "path": "output/figma/.triad-runtime/manifest.json",
+      "locator": "tasks[id=\"glyph_log_out\"]: source paths, Icon/LogOut key, and ledger ID 17:230."
+    },
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "locator": "lines 1-5, 59-60: installed package identity, version, module entry, and license."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/log-out.mjs",
+      "locator": "lines 10-22: source vector name, 24-unit size, exact three path nodes, generated component, and module export."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "locator": "line 1097: public LogOut, LogOutIcon, and LucideLogOut aliases map to the same implementation."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "locator": "lines 26-42, 12733-12743: SVG attributes/ref props, Lucide-specific props, and LogOut public declaration."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "locator": "lines 16-65: forwarded SVG rendering, dimension/size precedence, currentColor default, accessibility fallback, and generic child passthrough."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "locator": "lines 8-18: 24x24 viewBox, fill none, currentColor, strokeWidth 2, round caps, and round joins defaults."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "locator": "JSON key LogOut: 24x24 donor SVG with exact three paths and static black stroke."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "locator": "lines 2, 49-67: only LogOut import/use found; size 13, aria-hidden, visible Sign out text, and caller-owned onSignOut action."
+    },
+    {
+      "path": "output/figma/.triad-runtime/icons/design.json",
+      "locator": "revision 3, lines 134-140 and 313-328: family-level 16x16/1px glyph and foreground-variable contract."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "locator": "components[\"Icon/LogOut\"] maps to 17:230; this role used the ledger pointer only."
+    }
+  ],
+  "sha256": {
+    "node_modules/lucide-react/package.json": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814",
+    "node_modules/lucide-react/dist/esm/icons/log-out.mjs": "feeab2489f451fe63a0810ae173ac91a5af4e29e07d67143b01a6c024b18c28a",
+    "node_modules/lucide-react/dist/esm/Icon.mjs": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c",
+    "node_modules/lucide-react/dist/esm/createLucideIcon.mjs": "6f297f05af57cee3666003c8abd9cbe06e4ee87d91bd16e4f028ad423dfd4dcf",
+    "node_modules/lucide-react/dist/esm/lucide-react.mjs": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37",
+    "node_modules/lucide-react/dist/lucide-react.d.ts": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16",
+    "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471",
+    "scripts/figma/icons.json": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd",
+    "apps/cms/src/components/workspace/top-bar.tsx": "0ff52a1b518f772323b62a296ddd30eab31e658afc0732da0bd83ae45a3e85ae",
+    "output/figma/.triad-runtime/icons/design.json": "8dc032892d40421efe38bacabb85bbd91b3217cbaf1bfaa7a49b75b878de691a",
+    "docs/design-system/figma-state.json": "c2b0946e19cae1a75bb8fdd2aab515d1b265ebaf1ac1a573be335f6c8ede41c5"
+  },
+  "workNotes": [
+    "No product source files were changed.",
+    "No Figma calls were made.",
+    "No tests were run, per task instruction."
+  ]
+}

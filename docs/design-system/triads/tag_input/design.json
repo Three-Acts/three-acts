@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "task": "tag_input",
+  "role": "design",
+  "status": "ready_for_verification",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/tag_input/code.json",
+    "sha256": "405afb907a437423134ae509455093b319eaebd50708a283c09420253eb77188",
+    "sourcePath": "apps/cms/src/components/atoms/tag-input.tsx"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "documentationPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "pageScopeAssertion": {
+      "asserted": true,
+      "scope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+      "nodes": [
+        "67:1387",
+        "112:2627",
+        "I112:2627;7:307",
+        "112:2673",
+        "67:1394",
+        "112:2686"
+      ],
+      "ancestryEvidence": "Each target resolves to PAGE 6:272 (Components — Fields) immediately before the final screenshot."
+    },
+    "masterPageScopeAssertion": {
+      "asserted": true,
+      "scope": "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+      "nodes": [
+        "21:205",
+        "7:306",
+        "7:307"
+      ],
+      "ancestryEvidence": "TagInput, Tag, and Tag label resolve to PAGE 60:2 (Masters)."
+    }
+  },
+  "componentMapping": {
+    "TagInput": {
+      "nodeId": "21:205",
+      "role": "Only public React export; controlled composite string field."
+    },
+    "Tag": {
+      "nodeId": "7:306",
+      "role": "Internal <li> token anatomy only; not a named React export or standalone public component."
+    },
+    "sharedIcon": {
+      "nodeId": "17:12",
+      "instanceId": "103:2525",
+      "usage": "Read-only shared Icon/X master instance at source size 11px."
+    }
+  },
+  "masterChanges": {
+    "mutatedNodeIds": [
+      "21:205",
+      "21:206",
+      "21:211",
+      "21:216",
+      "7:306",
+      "7:308",
+      "I103:2525;17:14",
+      "I103:2525;17:15",
+      "7:307"
+    ],
+    "createdNodeIds": [
+      "103:2525"
+    ],
+    "deletedNodeIds": [
+      "7:309",
+      "7:310"
+    ],
+    "summary": [
+      "Tag uses a 20px source-backed fine-pointer height, 8px leading padding, 2px label-to-remove gap, 3px radius, and a 20×20 remove-button frame.",
+      "TagInput is a 28px minimum-height HUG field with 8px horizontal and 2px vertical padding, 4px wrapping gap, FILL width, and a 96px minimum draft width.",
+      "The local X vectors were replaced with an instance of the shared Icon/X master and scaled to the source's 11px use size; the shared icon master was not changed.",
+      "TagInput master description now states focus-visible and FormField-owned invalid behavior without inventing a focus or error prop.",
+      "Nested TagInput tokens 21:206 and 21:211 were reset to inherit the Tag master gap (2px), trailing padding (0px), and radius (3px); only the Branding label's content width/height remain overridden.",
+      "Standalone internal Tag specimens are fixed to the source-backed 20px height.",
+      "The Tag remove icon instance overrides only its two vector strokes to Theme/color/muted at rest; the shared Icon/X master and 1px stroke remain unchanged. Source hover switches the icon to cms-text and is documented as an interaction.",
+      "Tag label uses single-line ENDING truncation; the Figma master documents that source max-w-full is relative while Figma maxWidth is numeric.",
+      "TagInput master binds the existing CMS/Well effect style. Editable instances inherit it; the empty read-only display binds the same style.",
+      "Tag master description now names its internal list-item role in readable prose."
+    ],
+    "nestedTagInstances": [
+      {
+        "id": "21:206",
+        "itemSpacing": 2,
+        "paddingLeft": 8,
+        "paddingRight": 0,
+        "radius": 3,
+        "height": 20,
+        "overrides": []
+      },
+      {
+        "id": "21:211",
+        "itemSpacing": 2,
+        "paddingLeft": 8,
+        "paddingRight": 0,
+        "radius": 3,
+        "height": 20,
+        "overrides": [
+          "height",
+          "width"
+        ]
+      }
+    ],
+    "iconRestState": {
+      "instanceId": "103:2525",
+      "masterId": "17:12",
+      "renderedSize": "11×11",
+      "vectorNodeIds": [
+        "I103:2525;17:14",
+        "I103:2525;17:15"
+      ],
+      "restColorVariable": "VariableID:6:217",
+      "hoverColorVariable": "VariableID:6:216",
+      "hoverStateRepresented": "Documented in Tag master description; native specimen shows the source rest state."
+    },
+    "labelTruncation": {
+      "tagMasterId": "7:306",
+      "labelNodeId": "7:307",
+      "textTruncation": "ENDING",
+      "maxLines": 1,
+      "defaultLabelSizing": "HUG; no arbitrary fixed width on the reusable master",
+      "responsiveLimit": "Source uses max-w-full; Figma cannot express the relative cap on this nested instance."
+    },
+    "wellEffect": {
+      "styleName": "CMS/Well",
+      "styleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+      "masterId": "21:205",
+      "editableInstances": [
+        "67:1400",
+        "112:2634",
+        "112:2650"
+      ],
+      "readOnlyEmptyId": "112:2686",
+      "effect": "INNER_SHADOW, black 15%, x0/y2, blur6, spread0"
+    }
+  },
+  "documentation": {
+    "frameId": "67:1387",
+    "canvasBounds": {
+      "x": 0,
+      "y": 7573,
+      "width": 1048,
+      "height": 512
+    },
+    "layout": {
+      "width": "FIXED 1048px page-level section frame",
+      "height": "HUG",
+      "layoutMode": "VERTICAL",
+      "childGap": 10,
+      "actualGrid": false,
+      "examplesPanel": {
+        "id": "112:2666",
+        "layoutMode": "HORIZONTAL",
+        "layoutWrap": "WRAP",
+        "columnCount": 3,
+        "exampleCardWidth": 304,
+        "cardHeight": "HUG",
+        "actualGrid": false
+      },
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "HUG"
+    },
+    "codeSync": {
+      "instanceId": "67:1390",
+      "status": "Synced",
+      "sourceTextNodeId": "I67:1390;56:12",
+      "sourceText": "apps/cms/src/components/atoms/tag-input.tsx"
+    },
+    "summaryNodeId": "67:1394",
+    "codeExample": {
+      "instanceId": "67:1395",
+      "textNodeId": "I67:1395;38:57",
+      "text": "<FormField error={error} description={field.helpText} label={field.label} required={fieldReadOnly ? undefined : field.required}>\n  <TagInput onChange={(next) => onUpdateValue(field.key, next)}\n    readOnly={fieldReadOnly} required={field.required} value={String(value ?? \"\")} />\n</FormField>",
+      "source": "apps/cms/src/components/editor/field-control.tsx:327-332"
+    },
+    "examples": [
+      {
+        "id": "67:1400",
+        "kind": "populated editable",
+        "values": [
+          "Editorial",
+          "Branding"
+        ],
+        "width": "FILL"
+      },
+      {
+        "id": "112:2634",
+        "kind": "wrapped editable with visible draft",
+        "draft": "events",
+        "width": 240,
+        "observedHeight": 46
+      },
+      {
+        "id": "112:2650",
+        "kind": "empty editable with Add a tag… placeholder",
+        "width": "FILL"
+      },
+      {
+        "id": "112:2627",
+        "kind": "internal Tag anatomy",
+        "publicComponent": false,
+        "height": 20,
+        "longLabel": {
+          "text": "Community storytelling and strategy",
+          "specimenTextWidth": 44,
+          "textTruncation": "ENDING",
+          "maxLines": 1,
+          "visibleBehavior": "Single-line ellipsis in the inherited instance text slot."
+        }
+      },
+      {
+        "id": "112:2680",
+        "kind": "read-only populated static list (no outer field)",
+        "tags": [
+          "Editorial",
+          "Branding"
+        ],
+        "outerFrame": false,
+        "gap": 4,
+        "height": 20
+      },
+      {
+        "id": "112:2686",
+        "kind": "read-only empty display",
+        "content": "—",
+        "effectStyle": "CMS/Well"
+      },
+      {
+        "id": "128:2091",
+        "kind": "duplicate-matched internal token",
+        "border": "Theme/color/draft",
+        "notice": "Already added",
+        "height": 20,
+        "timingAnnotation": "Matching token highlight lasts 2s"
+      }
+    ],
+    "createdRootNodeIds": [
+      "112:2627",
+      "112:2634",
+      "112:2650",
+      "112:2666",
+      "112:2667",
+      "112:2669",
+      "112:2671",
+      "112:2674",
+      "112:2676",
+      "112:2680",
+      "112:2686",
+      "128:2091",
+      "128:2098",
+      "128:2099",
+      "128:2100",
+      "132:3911"
+    ],
+    "changedNodeIds": [
+      "112:2627",
+      "112:2634",
+      "112:2650",
+      "112:2666",
+      "112:2667",
+      "112:2669",
+      "112:2671",
+      "112:2672",
+      "112:2674",
+      "112:2675",
+      "112:2676",
+      "112:2677",
+      "112:2679",
+      "112:2680",
+      "112:2686",
+      "128:2091",
+      "128:2098",
+      "128:2100",
+      "132:3911",
+      "21:205",
+      "21:206",
+      "21:211",
+      "67:1387",
+      "67:1394",
+      "67:1395",
+      "67:1399",
+      "67:1400",
+      "I103:2525;17:14",
+      "I103:2525;17:15",
+      "I112:2634;21:216",
+      "I67:1390;56:12",
+      "I67:1395;38:57",
+      "112:2673",
+      "I112:2627;7:307"
+    ],
+    "neighborCheck": {
+      "nextSectionTop": 8115,
+      "sectionBottom": 8085,
+      "gap": 30,
+      "overlap": false
+    },
+    "deletedNodeIds": [
+      "112:2679"
+    ],
+    "summaryReadOnly": "Populated read-only is shown as a bare wrapping static list of muted raised tokens with 4px gap; empty read-only uses the display-tone input frame containing an em dash.",
+    "summaryText": "Controlled comma-separated string. Enter, comma, blur, or delimited paste adds trimmed tags; output joins with comma + space. Duplicates are rejected case-insensitively; the visible note is “Already added” with a 2s token highlight, while the polite live region names added, duplicate, and removed tags. Backspace on an empty draft removes the last tag; remove-button activation removes a tag and returns focus to the draft. Required applies to an empty draft only. Focus-visible styles the outer frame; FormField owns label, help, and invalid state.",
+    "truncationNote": "The internal Tag specimen has a long label that ellipsizes in its inherited 44px text slot. Source max-w-full is a responsive parent-relative cap; Figma can only show a numeric specimen width.",
+    "effectStyle": {
+      "styleName": "CMS/Well",
+      "styleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+      "editableInstancesInheritFromMaster": [
+        "67:1400",
+        "112:2634",
+        "112:2650"
+      ],
+      "readOnlyEmptyId": "112:2686"
+    }
+  },
+  "sourceParity": {
+    "publicApi": [
+      "value",
+      "onChange",
+      "placeholder",
+      "readOnly",
+      "required"
+    ],
+    "unsupportedPropsRemainUnsupported": [
+      "children",
+      "className",
+      "disabled",
+      "name",
+      "id",
+      "label",
+      "error",
+      "helper text",
+      "size",
+      "tone"
+    ],
+    "serialization": "Controlled comma-separated string; accepted additions/removals serialize with comma + space.",
+    "interactions": [
+      "Enter, comma, blur, and delimited paste commit trimmed values.",
+      "Duplicate matching is case-insensitive; the visible inline note says “Already added” and the matching token highlights for 2 seconds. The polite live region separately announces added tags, duplicate tags, and removals with tag-specific text (for example, “Editorial is already added.” and “Removed Editorial.”).",
+      "Backspace removes the final token when the draft is empty; remove-button activation removes a token and returns focus to the draft input.",
+      "required is applied to the inner draft input only when there are no tokens.",
+      "Read-only shows static tokens or an em dash and has no editing affordance.",
+      "Clicking the outer frame focuses the draft input; :focus-visible produces the accent border and 3px outline.",
+      "FormField owns the label, help, required marker, error text, and invalid border."
+    ],
+    "coarsePointer": "Source uses 40px minimum token/remove targets on coarse pointers; the reusable Tag master demonstrates the normal 20px fine-pointer geometry and documents the coarse-pointer rule."
+  },
+  "tokensAndBindings": {
+    "colors": {
+      "surface": "VariableID:6:208",
+      "raised": "VariableID:6:209",
+      "lineStrong": "VariableID:6:211",
+      "text": "VariableID:6:216",
+      "muted": "VariableID:6:217",
+      "subtle": "VariableID:6:218",
+      "accent": "VariableID:6:220",
+      "draft": "VariableID:6:225"
+    },
+    "geometry": {
+      "inputMinHeight28": "VariableID:6:242",
+      "spacing2xs2": "VariableID:6:259",
+      "spacingXs4": "VariableID:6:260",
+      "spacingSm8": "VariableID:6:261",
+      "spacingMd12": "VariableID:6:262",
+      "spacingLg16": "VariableID:6:263",
+      "radiusSmall3": "VariableID:6:252",
+      "radiusDefault4": "VariableID:6:253",
+      "borderWeight1": "VariableID:6:255",
+      "baseNumber20": "VariableID:6:160"
+    },
+    "notes": [
+      "Editable TagInput master uses source-backed semantic colors, 28px minimum height, 8px horizontal/2px vertical padding, 4px gap, and 4px radius.",
+      "Tag uses raised fill, strong border, text color, small radius, and source-backed 20px geometry. Duplicate feedback uses the draft color.",
+      "Read-only specimen fields and tokens use the existing semantic surface, raised, strong-border, muted-text, spacing, radius, and geometry variables.",
+      "Draft TextNode min-width is a direct 96px source-backed value because the Figma Plugin API does not support binding minWidth on TextNode.",
+      "Editable TagInput master and editable examples use the existing CMS/Well effect style; empty read-only display uses the same style.",
+      "Tag label is single-line ENDING. The doc specimen uses the inherited 44px instance slot to show ellipsis; responsive max-w-full cannot be represented as a relative Figma width."
+    ],
+    "iconRest": {
+      "variableId": "VariableID:6:217",
+      "sourceRestClass": "text-cms-muted",
+      "sourceHoverClass": "group-hover:text-cms-text",
+      "sharedIconMaster": "17:12",
+      "ownedOverrideInstance": "103:2525"
+    }
+  },
+  "exceptionsAndLimits": [
+    "Populated read-only tag chips are a bare wrapping Auto Layout list styled to the source DOM; no input border, surface fill, or wrapper padding. Empty read-only uses the source display-tone field. There is no public read-only Tag component to instantiate.",
+    "Tag is represented as internal <li> anatomy and a duplicate-highlighted instance solely for documentation; neither is exposed as a React API.",
+    "Preflight's screenshot reference was inspected locally. The earlier get_design_context attempt returned 'You currently have nothing selected'; native structure was read with official use_figma and final appearance captured with the official screenshot tool.",
+    "The shared Icon/X master remains text-colored; only its Tag-owned nested instance stroke paints are overridden to muted for source-matching rest state. The source hover-to-text change is recorded in the Tag master description because the Figma instance is static.",
+    "Tag label truncation is represented by single-line ENDING. Figma cannot encode source max-w-full as a responsive parent-relative cap on this nested instance; the documentation instance therefore demonstrates ellipsis in its inherited 44px text slot.",
+    "CMS/Well is bound to the TagInput master and its editable examples; the read-only empty display binds CMS/Well directly."
+  ],
+  "evidence": {
+    "before": "/tmp/three-acts-figma-triads/tag_input/before.png",
+    "masters": "/tmp/three-acts-figma-triads/tag_input/masters-after.png",
+    "documentation": "/tmp/three-acts-figma-triads/tag_input/after.png",
+    "finalScreenshotDimensions": "1048×512",
+    "masterScreenshotDimensions": "1000×28"
+  },
+  "globalLedger": {
+    "modified": false,
+    "statePatch": {
+      "TagInput": "21:205",
+      "Tag": "7:306",
+      "Documentation/Components — Fields/TagInput": "67:1387",
+      "ExamplesPanel": "112:2666",
+      "Tag/RemoveIconRestColor": "Theme/color/muted via the Tag-owned Icon/X instance only"
+    }
+  },
+  "handoff": {
+    "verifier": "/root/component_triads/tag_input_verify",
+    "independentReviewRequested": true
+  }
+}

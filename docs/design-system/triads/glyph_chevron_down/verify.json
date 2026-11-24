@@ -1,0 +1,107 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_chevron_down",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "The existing Icon/ChevronDown master independently passes source, geometry, identity, linked-reference, sizing, and color-alias review. It is a 16×16 component with one correctly mapped rounded vector and a live Theme/color/text binding. No Figma or product changes were needed.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "module": "node_modules/lucide-react/dist/esm/icons/chevron-down.mjs exports ChevronDown; source data is name chevron-down, size 24, one path `m6 9 6 6 6-6`.",
+      "defaults": "The shared Lucide SVG contract is fill none, stroke currentColor, strokeWidth 2, round caps and joins; the installed CJS generated module and scripts/figma/icons.json donor agree with the ESM path.",
+      "runtimeCallsites": [
+        "apps/cms/src/components/workspace/top-bar.tsx:54 and :82 use size={12}; the second icon rotates with the popup state.",
+        "apps/cms/src/components/atoms/split-button.tsx:39 uses size={14} and :78 uses size={13}.",
+        "apps/cms/src/components/atoms/number-input.tsx:41 uses size={11}."
+      ],
+      "sizingReconciliation": "The 16×16/1px Figma catalog target is Design ahead of Lucide's 24×24/2-unit default and the inspected 11–14px callsites. Their nominal rendered source strokes are 0.917–1.167px; the 12px use is exactly 1px. The shared Icons board truthfully records this distinction and remains Design ahead."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "inspection": "Official Figma use_figma, read-only, under the serialized page lock; cross-page instance references were read under the global lock.",
+      "target": {
+        "id": "17:18",
+        "name": "Icon/ChevronDown",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16,
+        "properties": {},
+        "prototypeReactions": 0,
+        "actualAncestorPage": {
+          "id": "46:79",
+          "name": "Icons"
+        },
+        "ancestry": [
+          "17:18 COMPONENT Icon/ChevronDown",
+          "47:17 FRAME Icon/ChevronDown",
+          "102:910 FRAME Icon row 1",
+          "47:12 FRAME Icon catalog",
+          "47:2 FRAME Icons",
+          "46:79 PAGE Icons"
+        ]
+      },
+      "vector": {
+        "id": "17:20",
+        "name": "Vector",
+        "boundsInComponent": {
+          "x": 4,
+          "y": 6,
+          "width": 8,
+          "height": 4
+        },
+        "pathRelativeToVectorBounds": "M 0 0 L 4 4 L 8 0",
+        "equivalentPathIn16pxFrame": "M 4 6 L 8 10 L 12 6",
+        "sourceMapping": "Exact 2/3 scale of the source path m6 9 6 6 6-6 in its 24×24 viewBox.",
+        "strokeWeight": 1,
+        "strokeAlign": "CENTER",
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "fillCount": 0,
+        "strokeCount": 1
+      },
+      "foregroundVariable": {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "collectionId": "VariableCollectionId:6:97",
+        "collectionName": "Theme",
+        "resolvedType": "COLOR",
+        "darkModeAlias": "VariableID:6:109 · color/neutral/efefee",
+        "lightModeAlias": "VariableID:6:100 · color/neutral/1a1a19",
+        "liveNodeBinding": "17:20 boundVariables.strokes and the single stroke paint color both alias VariableID:6:216."
+      },
+      "linkedReferences": {
+        "getInstancesAsyncRecords": 34,
+        "allReturnedMainComponentIds": "17:18",
+        "pageAncestors": [
+          "Components — Fields (6:272)",
+          "Screens (6:275)",
+          "Masters (60:2)"
+        ],
+        "reportedInstanceBounds": "All returned instances are 11×11; they remain linked to the canonical 16×16 master.",
+        "catalogPage": "The Icons catalog directly contains the master component; its page-local INSTANCE scan found no separate duplicate instance."
+      },
+      "render": {
+        "capture": "Official inline component.screenshot({ scale: 8 }) from the live 16×16 component, rendered at 128×128 and visually reviewed.",
+        "result": "The single downward chevron is centered and fully visible, with round terminals and no extra geometry or clipping.",
+        "sharedCatalogRender": "/tmp/three-acts-figma-triads/icons/after-review.png — shared Icons verification PASS confirms this labeled master remains visible in the catalog."
+      }
+    }
+  },
+  "checks": {
+    "SourceExportAndGeometry": "PASS — installed 1.43.0 ESM/CJS and SVG donor all specify one open ChevronDown path with the stated 24×24 source geometry.",
+    "ComponentIdentityAndLinkedReferences": "PASS — node 17:18 resolves as Icon/ChevronDown; all 34 cross-page reference records report it as main component.",
+    "Canonical16pxBoundsAnd1pxOpticalStroke": "PASS — live master is 16×16, with a single 1px centered stroke vector at x=4,y=6,w=8,h=4.",
+    "PathMappingAndPrimitiveCount": "PASS — the local vector path maps exactly to the Lucide path by uniform 2/3 scaling; one source primitive remains one vector.",
+    "ForegroundAliasAndThemeModes": "PASS — live stroke binds to Theme/color/text; Dark and Light modes alias to the recorded neutral colors.",
+    "DesignAheadDisclosure": "PASS — shared Icons documentation explains the 16px/1px catalog target versus 24px/2 source defaults and 11–14px callsites.",
+    "NonInteractiveDecorativeGlyph": "PASS — no component properties or prototype reactions; containing controls own accessible labels and behavior.",
+    "RenderedGlyph": "PASS — live component screenshot is centered and unclipped; shared Icons render shows the labeled catalog cell."
+  },
+  "findings": [],
+  "limitations": [
+    "The isolated live screenshot was returned inline by the official Figma tool rather than saved as a separate local PNG; the shared full-catalog PNG is available at the recorded path."
+  ]
+}

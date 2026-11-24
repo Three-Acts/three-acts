@@ -1,0 +1,370 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_grip_vertical",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "sharedIconsCodeRevision": 2,
+  "sharedIconsDesignRevision": 3,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/GripVertical source data, live native geometry, 16x16 bounds, 1px optical stroke, Theme/color/text binding, current master identity, and cross-page instance links independently pass review. The glyph remains Design ahead of source sizing.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "implementation": "node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs exports GripVertical as a named React SVG component and default; public export GripVertical is not an implementation alias. The package also provides GripVerticalIcon and LucideGripVertical aliases.",
+      "defaults": {
+        "width": 24,
+        "height": 24,
+        "viewBox": "0 0 24 24",
+        "fill": "none",
+        "stroke": "currentColor",
+        "strokeWidth": 2,
+        "strokeLinecap": "round",
+        "strokeLinejoin": "round"
+      },
+      "primitives": [
+        {
+          "element": "circle",
+          "cx": 9,
+          "cy": 12,
+          "r": 1
+        },
+        {
+          "element": "circle",
+          "cx": 9,
+          "cy": 5,
+          "r": 1
+        },
+        {
+          "element": "circle",
+          "cx": 9,
+          "cy": 19,
+          "r": 1
+        },
+        {
+          "element": "circle",
+          "cx": 15,
+          "cy": 12,
+          "r": 1
+        },
+        {
+          "element": "circle",
+          "cx": 15,
+          "cy": 5,
+          "r": 1
+        },
+        {
+          "element": "circle",
+          "cx": 15,
+          "cy": 19,
+          "r": 1
+        }
+      ],
+      "callsites": {
+        "count": 3,
+        "explicitSizePx": 13,
+        "files": [
+          "apps/cms/src/components/editor/multi-reference-control.tsx:60-69",
+          "apps/cms/src/components/editor/structured-control.tsx:188-197"
+        ],
+        "nominalStrokeAt13Px": 1.083,
+        "behavior": "All callsites mark the SVG aria-hidden. SortableList and the enclosing button provide accessible instructions, pointer drag handling, keyboard reorder, and disabled state."
+      }
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "liveReads": [
+        {
+          "scope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+          "purpose": "Assert the target node's actual ancestor PAGE and stable master identity."
+        },
+        {
+          "scope": "*",
+          "purpose": "Inspect nested vector nodes, shared variable binding, and cross-page references."
+        }
+      ],
+      "target": {
+        "id": "17:35",
+        "name": "Icon/GripVertical",
+        "type": "COMPONENT",
+        "componentKey": "61226887e5ebf2a9525cd3d88b9583109d5ee0fb",
+        "width": 16,
+        "height": 16
+      },
+      "actualAncestorPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestorChain": [
+        {
+          "id": "17:35",
+          "name": "Icon/GripVertical",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "47:23",
+          "name": "Icon/GripVertical",
+          "type": "FRAME"
+        },
+        {
+          "id": "102:910",
+          "name": "Icon row 1",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:12",
+          "name": "Icon catalog",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:2",
+          "name": "Icons",
+          "type": "FRAME"
+        },
+        {
+          "id": "46:79",
+          "name": "Icons",
+          "type": "PAGE"
+        }
+      ],
+      "vectorContainer": {
+        "id": "17:36",
+        "type": "FRAME",
+        "width": 16,
+        "height": 16,
+        "visibleFill": false,
+        "strokeCount": 0
+      },
+      "nativeVectors": [
+        {
+          "id": "17:37",
+          "bounds": {
+            "x": 5.333308,
+            "y": 7.333327,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "center": {
+            "x": 6,
+            "y": 8
+          },
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:38",
+          "bounds": {
+            "x": 5.333308,
+            "y": 2.666673,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "center": {
+            "x": 6,
+            "y": 3.33334
+          },
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:39",
+          "bounds": {
+            "x": 5.333308,
+            "y": 12,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "center": {
+            "x": 6,
+            "y": 12.666667
+          },
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:40",
+          "bounds": {
+            "x": 9.333308,
+            "y": 7.333327,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "center": {
+            "x": 10,
+            "y": 8
+          },
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:41",
+          "bounds": {
+            "x": 9.333308,
+            "y": 2.666673,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "center": {
+            "x": 10,
+            "y": 3.33334
+          },
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:42",
+          "bounds": {
+            "x": 9.333308,
+            "y": 12,
+            "width": 1.333333,
+            "height": 1.333333
+          },
+          "center": {
+            "x": 10,
+            "y": 12.666667
+          },
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        }
+      ],
+      "geometryMapping": "The native six circles preserve the source centers scaled by 16/24: x=6/10; y≈3.333/8/12.667; each source radius 1 becomes radius≈0.667 and a 1.333px path box. Native strokeWeight is deliberately 1px.",
+      "boundVariable": {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "collection": "Theme",
+        "collectionId": "VariableCollectionId:6:97",
+        "resolvedType": "COLOR",
+        "modes": [
+          "Dark",
+          "Light"
+        ],
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ],
+        "modeAliases": [
+          {
+            "mode": "Dark",
+            "targetId": "VariableID:6:109",
+            "targetName": "color/neutral/efefee"
+          },
+          {
+            "mode": "Light",
+            "targetId": "VariableID:6:100",
+            "targetName": "color/neutral/1a1a19"
+          }
+        ]
+      },
+      "references": {
+        "resolvedCount": 38,
+        "allResolvedToMainComponentId": "17:35",
+        "pageCounts": {
+          "Screens (6:275)": 13,
+          "Components — Core (6:271)": 3,
+          "Components — Fields (6:272)": 11,
+          "Masters (60:2)": 11
+        },
+        "instanceIdsByPage": {
+          "Screens": [
+            "I14:498;10:491;62:655;99:1545",
+            "I14:498;10:514;62:655;99:1545",
+            "I14:819;10:491;62:655;99:1545",
+            "I14:819;10:514;62:655;99:1545",
+            "I14:1118;10:316;62:582;99:1545",
+            "I14:1118;10:337;62:582;99:1545",
+            "I14:1118;10:358;62:582;99:1545",
+            "I14:2085;22:314;62:809;99:1545",
+            "I14:2085;22:315;62:809;99:1545",
+            "I14:2085;22:316;62:809;99:1545",
+            "I14:2213;22:314;62:809;99:1545",
+            "I14:2213;22:315;62:809;99:1545",
+            "I14:2213;22:316;62:809;99:1545"
+          ],
+          "Components — Core": [
+            "I132:3733;10:316;62:582;99:1545",
+            "I132:3733;10:337;62:582;99:1545",
+            "I132:3733;10:358;62:582;99:1545"
+          ],
+          "Components — Fields": [
+            "I67:644;62:582;99:1545",
+            "I67:671;10:316;62:582;99:1545",
+            "I67:671;10:337;62:582;99:1545",
+            "I67:671;10:358;62:582;99:1545",
+            "I67:755;62:809;99:1545",
+            "I67:782;22:314;62:809;99:1545",
+            "I67:782;22:315;62:809;99:1545",
+            "I67:782;22:316;62:809;99:1545",
+            "I67:1134;62:655;99:1545",
+            "I67:1176;10:491;62:655;99:1545",
+            "I67:1176;10:514;62:655;99:1545"
+          ],
+          "Masters": [
+            "I62:582;99:1545",
+            "I10:316;62:582;99:1545",
+            "I10:337;62:582;99:1545",
+            "I10:358;62:582;99:1545",
+            "I62:809;99:1545",
+            "I22:314;62:809;99:1545",
+            "I22:315;62:809;99:1545",
+            "I22:316;62:809;99:1545",
+            "I62:655;99:1545",
+            "I10:491;62:655;99:1545",
+            "I10:514;62:655;99:1545"
+          ]
+        }
+      },
+      "stableReferenceSource": "docs/design-system/figma-state.json maps Icon/GripVertical to 17:35; glyph code/design artifacts preserve the same node ID."
+    },
+    "render": {
+      "source": "/tmp/three-acts-figma-triads/glyph_grip_vertical/grip-vertical-live.png",
+      "capturedBy": "Official Figma screenshot of node 17:35, contentsOnly=true; 16x16 PNG.",
+      "reviewed": true,
+      "result": "The icon renders as six evenly spaced dots in two columns and three rows with no clipping at 16px."
+    },
+    "sharedCatalog": {
+      "report": "/tmp/three-acts-figma-triads/icons/verify.json",
+      "status": "PASS",
+      "corroboration": "All 39 icons resolve to expected keys, preserve source primitive counts, use 16x16/1px masters, and bind to VariableID:6:216."
+    }
+  },
+  "checks": {
+    "ExactLucideContract": "PASS — installed v1.43.0 source confirms six source circles, their viewBox coordinates, radius, stroke defaults, caps/joins, public export, and decorative usage contract.",
+    "StableMasterIdentityAndActualPage": "PASS — live node 17:35 is the Icon/GripVertical COMPONENT with stable component key; actual ancestor PAGE is Icons 46:79.",
+    "SourceGeometryAndPrimitiveParity": "PASS — six live closed-circle vector paths map to the six Lucide source circles at scale 16/24.",
+    "CanonicalBoundsAndOpticalStroke": "PASS — master 16×16; all six vectors use 1px center strokes, ROUND caps and joins, and no fills.",
+    "BoundColorAlias": "PASS — every vector stroke is bound to Theme/color/text (VariableID:6:216), which aliases Dark/Light values to Base neutral tokens.",
+    "CrossPageReferences": "PASS — global live read resolved 38 current instances across Screens, Components — Core, Components — Fields, and Masters; each instance resolves to main component 17:35.",
+    "ActualRender": "PASS — independently reviewed the official live 16×16 node screenshot; all dots are visible without clipping.",
+    "SourceDesignReconciliation": "PASS — docs remain Design ahead; Lucide defaults to 24×24/strokeWidth 2 and app callsites use 13px (nominal stroke≈1.083px). Figma's 16×16/1px target is documented as ahead of source sizing.",
+    "HostBehaviorAndAccessibility": "PASS — glyph is decorative/aria-hidden; drag and reorder behavior belongs to the host button and SortableList."
+  },
+  "findings": [],
+  "limitations": []
+}

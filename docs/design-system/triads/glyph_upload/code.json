@@ -1,0 +1,187 @@
+{
+  "artifact": "code",
+  "task": "glyph_upload",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/Upload",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:89",
+      "source": "/tmp/three-acts-figma-triads/manifest.json task glyph_upload",
+      "ownership": "preserve the existing master/component ID; this source role did not inspect or mutate Figma"
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 2-5, 27-28; installed lucide-react 1.43.0 package, ESM and declaration entries"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/upload.mjs",
+      "evidence": "lines 10-22; Upload data name, 24-unit source size, exact three path records and generated default export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; creates a React forwardRef component and forwards SVG props to Icon"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; default size 24, stroke width 2, color currentColor, width/height precedence, accessibility and forwarded SVG attributes"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42 and export declaration line 27377; LucideProps/LucideIcon ref contract and named Upload export"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1, Upload key at character offset 4698; matching raw 24x24 SVG donor geometry, serialized with black stroke; supplemental design donor, not a product wrapper"
+    },
+    {
+      "path": "scripts/figma/icons-and-core-finish.js",
+      "evidence": "lines 1-3; source catalog setup creates an Icon/Upload master from the Upload SVG donor"
+    },
+    {
+      "path": "scripts/figma/rebuild-icons.js",
+      "evidence": "line 2; canonical catalog conversion resizes existing icon geometry to 16x16 / 1px optical stroke and records design-ahead sizing note"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "evidence": "lines 3 and 118-120; Upload is a decorative 12px glyph inside the Browse files Button"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "evidence": "lines 2 and 162-168; Upload is a 13px child of the Import Button"
+    },
+    {
+      "path": "apps/cms/src/components/import/import-dialog.tsx",
+      "evidence": "lines 3 and 260-263; Upload is a 14px decorative child of the CSV file-label button"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/code.json",
+      "evidence": "shared catalog contract revision 2; source Lucide defaults, explicit application size range, canonical 16px/1px design scale and Design-ahead reconciliation"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/design.json",
+      "evidence": "revision 3; existing masters retain IDs and bind shared Theme/color/text VariableID:6:216"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Upload",
+    "import": "import { Upload } from \"lucide-react\";",
+    "publicExport": "Upload",
+    "implementationExport": "Upload as default from the icon module; named package export re-exports Upload",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "upload",
+    "type": "LucideIcon: React ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "SVGSVGElement props, including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children; plus size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean.",
+    "defaultAccessibility": "Lucide adds aria-hidden=true when no accessibility prop, role, title or children is supplied. All CMS Upload callsites explicitly use aria-hidden=true except the Import toolbar; that callsite is still inside a button whose visible Import text supplies its accessible name. The glyph itself has no state or action behavior.",
+    "slotContract": "No curated child slot, compound API, app-specific wrapper, or variants. Generic SVG children can be forwarded, but are not an icon composition API."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M12 3v12"
+      },
+      {
+        "element": "path",
+        "d": "m17 8-5-5-5 5"
+      },
+      {
+        "element": "path",
+        "d": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+      }
+    ],
+    "sourceVectorProof": "node_modules/lucide-react/dist/esm/icons/upload.mjs lines 13-16 contains these exact three path records. scripts/figma/icons.json line 1 Upload entry contains matching path geometry but serializes stroke as #000000; React source renders stroke=currentColor."
+  },
+  "sizing": {
+    "default": "24x24 CSS px at a 24x24 viewBox; default strokeWidth=2 SVG units.",
+    "sizeProp": "size sets SVG width and height; explicit width/height override it independently. strokeWidth is expressed in viewBox units unless absoluteStrokeWidth/nonScalingStroke behavior is requested.",
+    "currentUploadCallsites": [
+      {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "lines": "119-120",
+        "jsx": "<Upload aria-hidden=\"true\" size={12} />",
+        "sizePx": 12,
+        "nominalRenderedStrokePx": 1,
+        "context": "Inside the Browse files Button rendered by FileDropZone."
+      },
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "lines": "162-167",
+        "jsx": "<Upload size={13} />",
+        "sizePx": 13,
+        "nominalRenderedStrokePx": 1.083,
+        "context": "Leading glyph in RecordsToolbar.Import's Button, followed by visible text Import."
+      },
+      {
+        "path": "apps/cms/src/components/import/import-dialog.tsx",
+        "lines": "260-263",
+        "jsx": "<Upload size={14} />",
+        "sizePx": 14,
+        "nominalRenderedStrokePx": 1.167,
+        "context": "Leading glyph in the Choose CSV file label styled with the medium primary button classes."
+      }
+    ],
+    "designMaster": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1
+    },
+    "status": "Design ahead: existing icon catalog masters use 16x16 / 1px optical stroke; production Upload calls render at 12px, 13px, and 14px from 24-viewBox Lucide geometry at strokeWidth 2. Preserve and document this reconciliation rather than implying all source calls render at the master size."
+  },
+  "colorAndTokens": {
+    "sourceColor": "No CMS Upload wrapper or Upload-specific source color token. SVG stroke=currentColor inherits from the immediate control's text color; FileDropZone's Browse files icon inherits the Button foreground, and each other callsite likewise inherits its button/label foreground.",
+    "sourceGlyphSpacing": "Upload contributes no padding, gap, alignment, border, or responsive sizing of its own; its enclosing Button/label layout establishes spacing.",
+    "designVariableFromSharedIconsContract": {
+      "id": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "role": "shared foreground variable used by existing icon catalog masters",
+      "sourceEquivalence": "Design binds an explicit semantic foreground variable; source SVG uses currentColor and inherits caller styling."
+    }
+  },
+  "callerComposition": {
+    "primary": {
+      "export": "FileDropZone",
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "props": "FileDropZoneProps: accept?, multiple?, inputId (required), disabled?, isUploading?, uploadingLabel?, title (required), subtitle?, icon?: ReactNode, onFiles: (files: File[]) => void (required), onRejected?, describedBy?, browseButtonRef?, className?. The Upload glyph is internal composition and is not exposed as a separate FileDropZone prop.",
+      "behavior": "The Browse files Button calls the hidden input's click handler. The Upload SVG is decorative; visible Browse files text labels the button. Upload icon does not itself handle file selection or upload state.",
+      "exactSourceShapedAssembly": "import { Upload } from \"lucide-react\";\nimport { Button } from \"./button\";\n\n<Button aria-describedby={describedBy} className=\"mt-1\" disabled={disabled} onClick={() => inputRef.current?.click()} ref={browseButtonRef}>\n  <Upload aria-hidden=\"true\" size={12} />\n  Browse files\n</Button>"
+    },
+    "otherCallers": [
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "export": "RecordsToolbar.Import",
+        "jsx": "<Button {...props}>\n  <Upload size={13} />\n  Import\n</Button>",
+        "composition": "Upload glyph and visible Import label form a single toolbar action; the Button provides interactive behavior and accessible name."
+      },
+      {
+        "path": "apps/cms/src/components/import/import-dialog.tsx",
+        "jsx": "<label className={cn(buttonVariants({ size: \"md\", variant: \"primary\" }), \"cursor-pointer\", fileLabelFocusRing)}>\n  <Upload size={14} />\n  Choose CSV file\n  <input accept=\".csv,text/csv\" aria-label=\"Choose CSV file\" className=\"sr-only\" onChange={handleFile} type=\"file\" />\n</label>",
+        "composition": "The visible icon and text share a file-selection label; the hidden file input handles selection. The glyph is not an interactive control."
+      }
+    ],
+    "semanticBoundary": "The icon’s meaning and geometry are Upload, but browse/import/select behavior, accessible label, focus and disabled states belong to the containing control."
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/atoms/file-drop-zone.tsx:118-121",
+    "jsx": "import { Upload } from \"lucide-react\";\nimport { Button } from \"./button\";\n\n<Button aria-describedby={describedBy} className=\"mt-1\" disabled={disabled} onClick={() => inputRef.current?.click()} ref={browseButtonRef}>\n  <Upload aria-hidden=\"true\" size={12} />\n  Browse files\n</Button>"
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve Figma Icon/Upload target component ID 17:89 and verify the existing SVG contains the same three source paths: M12 3v12; m17 8-5-5-5 5; M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4. Do not redraw the glyph or introduce extra internal parts.",
+    "Keep the glyph as one decorative, non-interactive SVG component with no project-specific props, state, control role, or composed child slot. FileDropZone, RecordsToolbar.Import, and ImportDialog own the file selection/action semantics.",
+    "Compare catalog sizing honestly: existing design target is 16x16 / 1px optical stroke; actual source calls are size 12, 13, and 14 with 2px strokeWidth in a 24-unit viewBox. Keep Design ahead status until the product callsites and catalog policy match.",
+    "Preserve inherited foreground color behavior. Existing icon masters use Theme/color/text VariableID:6:216; source uses currentColor and follows each surrounding button or label.",
+    "Do not conflate the file drop zone, toolbar button, or CSV chooser composition with the Icon/Upload master; verify each rendered master glyph separately from its control context."
+  ]
+}

@@ -1,0 +1,823 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_control",
+  "role": "verify",
+  "status": "PASS",
+  "checkedAt": "2026-11-08T01:32:26.850Z",
+  "verdict": "PASS. The distinct AssetControl docs/composition frame matches its source API and linked dependencies, has HUG/no-GRID layout with only source-grounded square preview exceptions, and its current render was visually reviewed. The two AssetControl-owned build leftovers were removed; a focused independent post-cleanup read confirms both are absent, the board remains on Fields page, and both dependency instance links remain correct.",
+  "authority": "Independent native verification through the parent-approved shared desktop broker. The first read reviewed the full board tree and current export; after reported cleanup, a second focused read-only call verified the exact owned orphan IDs, current page child inventory, board ancestry/size and linked masters. No verifier mutations or tests were performed.",
+  "sourceReview": {
+    "codeArtifact": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/code.json",
+      "sha256": "4593ca16fdac3f3dbfb9244da6731af01baf2775267142c045f63ba4f39e0010"
+    },
+    "currentSourceHashes": {
+      "apps/cms/src/components/atoms/asset-field.tsx": {
+        "expected": "4c241f42376c12dcd4d1a4d818a2d481df35689e23a25dd637413455a2c5cae8",
+        "actual": "4c241f42376c12dcd4d1a4d818a2d481df35689e23a25dd637413455a2c5cae8",
+        "match": true
+      },
+      "apps/cms/src/components/atoms/file-drop-zone.tsx": {
+        "expected": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195",
+        "actual": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195",
+        "match": true
+      },
+      "apps/cms/src/components/atoms/asset-tile.tsx": {
+        "expected": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+        "actual": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+        "match": true
+      },
+      "apps/cms/src/components/editor/field-control.tsx": {
+        "expected": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "actual": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "match": true
+      }
+    },
+    "exactEditableCodeComparisons": [
+      {
+        "name": "FieldControl caller",
+        "exact": true,
+        "characters": 436
+      },
+      {
+        "name": "Empty writable branch",
+        "exact": true,
+        "characters": 576
+      },
+      {
+        "name": "Populated branch",
+        "exact": true,
+        "characters": 1844
+      }
+    ],
+    "api": {
+      "export": "AssetControl",
+      "source": "apps/cms/src/components/atoms/asset-field.tsx:70-194",
+      "barrel": "apps/cms/src/components/atoms/editor.ts:5",
+      "privatePropsType": true,
+      "childrenOrSlots": false,
+      "distinctFromFileDropZoneAndAssetTile": true
+    },
+    "sourceBehaviorVerified": [
+      "FieldControl caller nests AssetControl in FormField; FormField owns visible label/help/error/required.",
+      "Empty writable references FileDropZone and separately documents RejectedNote.",
+      "Empty read-only shows only No asset.",
+      "Populated writable includes AssetTile preview/details/meta/open/actions; read-only has no action row.",
+      "Upload is caller-owned; local rejection/media/dimension behavior is explained.",
+      "URL extension wins for populated media kind; accept selects empty kind."
+    ]
+  },
+  "nativeReview": {
+    "transport": "scripts/figma/triads/desktop-call.mjs through shared persistent desktop broker",
+    "requestFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/verify.request.json",
+    "requestSha256": "0db698833bd053a4c3f87170a4dec0c95c60afc1e725a068fee78c50bdedb6a2",
+    "responseId": "0001794101119531-c09808df-cf0a-4f59-92f0-49c6a0485876",
+    "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101119531-c09808df-cf0a-4f59-92f0-49c6a0485876.json",
+    "responseSha256": "74f06c290f2e5b9b8cb138fa9bcaed158ccb889f1ac456f8571874ad23efe772",
+    "responseSummaryFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101119531-c09808df-cf0a-4f59-92f0-49c6a0485876.json.summary",
+    "responseSummary": {
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101119531-c09808df-cf0a-4f59-92f0-49c6a0485876.json",
+      "isError": false,
+      "images": [
+        "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101119531-c09808df-cf0a-4f59-92f0-49c6a0485876-0.png"
+      ],
+      "preview": [
+        "{\"_mcp\":\"figma-console-mcp\",\"success\":true,\"result\":{\"success\":true,\"checkedAt\":\"2026-11-08T01:25:20.009Z\",\"fileKey\":\"KYhh7BX4OwVVbUPkaRwN7Z\",\"page\":{\"id\":\"6:272\",\"name\":\"Components — Fields\",\"type\":\"PAGE\",\"ancestry\":[{\"id\":\"6:272\",\"name\":\"Components — Fields\",\"type\":\"PAGE\"},{\"id\":\"0:0\",\"name\":\"Three Acts\",\"type\":\"DOCUMENT\"}]},\"board\":{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\",\"x\":2240,\"y\":3014,\"width\":1048,\"height\":2718,\"right\":3288,\"bottom\":5732,\"layoutMode\":\"VERTICAL\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"layoutSizingVertical\":\"HUG\",\"ancestry\":[{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\"},{\"id\":\"6:272\",\"name\":\"Components — Fields\",\"type\":\"PAGE\"},{\"id\":\"0:0\",\"name\":\"Three Acts\",\"type\":\"DOCUMENT\"}],\"componentKey\":null},\"ownership\":{\"distinctFrame\":true,\"isComponent\":false,\"ancestorPageId\":\"6:272\",\"dependencyMasters\":{\"fileDropMaster\":{\"id\":\"10:409\",\"name\":\"FileDropZone\",\"type\":\"COMPONENT\",\"mainId\":\"10:409\",\"mainName\":\"FileDropZone\",\"mainType\":\"COMPONENT\",\"ancestry\":[{\"id\":\"10:409\",\"name\":\"FileDropZone\",\"type\":\"COMPONENT\"},{\"id\":\"67:929\",\"name\":\"FileDropZone / Master\",\"type\":\"FRAME\"},{\"id\":\"60:2\",\"name\":\"Masters\",\"type\":\"PAGE\"},{\"id\":\"0:0\",\"name\":\"Three Acts\",\"type\":\"DOCUMENT\"}]},\"assetTileMaster\":{\"id\":\"62:3313\",\"name\":\"AssetTile.Root\",\"type\":\"COMPONENT\",\"mainId\":\"62:3313\",\"mainName\":\"AssetTile.Root\",\"mainType\":\"COMPONENT\",\"ancestry\":[{\"id\":\"62:3313\",\"name\":\"AssetTile.Root\",\"type\":\"COMPONENT\"},{\"id\":\"71:1291\",\"name\":\"AssetTile / Master\",\"type\":\"FRAME\"},{\"id\":\"60:2\",\"name\":\"Masters\",\"type\":\"PAGE\"},{\"id\":\"0:0\",\"name\":\"Three Acts\",\"type\":\"DOCUMENT\"}]}},\"linkedInstances\":{\"fileDropInstance\":{\"id\":\"170:7051\",\"name\":\"FileDropZone instance · AssetControl empty writable branch\",\"type\":\"INSTANCE\",\"mainId\":\"10:409\",\"mainName\":\"FileDropZone\",\"mainType\":\"COMPONENT\",\"ancestry\":[{\"id\":\"170:7051\",\"name\":\"FileDropZone instance · AssetControl empty writable branch\",\"type\":\"INSTANCE\"},{\"id\":\"170:7074\",\"name\":\"AssetControl empty writable\",\"type\":\"FRAME\"},{\"id\":\"170:7023\",\"name\":\"Empty states · horizontal Auto Layout\",\"type\":\"FRAME\"},{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\"},{\"id\":\"6:272\",\"name\":\"Components — Fields\",\"type\":\"PAGE\"},{\"id\":\"0:0\",\"name\":\"Three Acts\",\"type\":\"DOCUMENT\"}]},\"tileWritable\":{\"id\":\"170:7155\",\"name\":\"AssetTile.Root · AssetControl populated writable\",\"type\":\"INSTANCE\",\"mainId\":\"62:3313\",\"mainName\":\"AssetTile.Root\",\"mainType\":\"COMPONENT\",\"ancestry\":[{\"id\":\"170:7155\",\"name\":\"AssetTile.Root · AssetControl populated writable\",\"type\":\"INSTANCE\"},{\"id\":\"170:7218\",\"name\":\"AssetControl populated writable\",\"type\":\"FRAME\"},{\"id\":\"170:7127\",\"name\":\"Populated states · horizontal Auto Layout\",\"type\":\"FRAME\"},{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\"},{\"id\":\"6:272\",\"name\":\"Components — Fields\",\"type\":\"PAGE\"},{\"id\":\"0:0\",\"name\":\"Three Acts\",\"type\":\"DOCUMENT\"}]},\"tileReadOnly\":{\"id\":\"170:7244\",\"name\":\"AssetTile.Root · AssetControl populated read-only\",\"type\":\"INSTANCE\",\"mainId\":\"62:3313\",\"mainName\":\"AssetTile.Root\",\"mainType\":\"COMPONENT\",\"ancestry\":[{\"id\":\"170:7244\",\"name\":\"AssetTile.Root · AssetControl populated read-only\",\"type\":\"INSTANCE\"},{\"id\":\"170:7305\",\"name\":\"AssetControl populated read-only\",\"type\":\"FRAME\"},{\"id\":\"170:7127\",\"name\":\"Populated states · horizontal Auto Layout\",\"type\":\"FRAME\"},{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\"},{\"id\":\"6:272\",\"name\":\"Components — Fields\",\"type\":\"PAGE\"},{\"id\":\"0:0\",\"name\":\"Three Acts\",\"type\":\"DOCUMENT\"}]}},\"assetTileInstances\":[{\"id\":\"170:7155\",\"name\":\"AssetTile.Root · AssetControl populated writable\",\"type\":\"INSTANCE\",\"layoutMode\":\"HORIZONTAL\",\"width\":484,\"height\":114,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"AUTO\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7155;62:3314;170:7157\",\"name\":\"AssetTile.Preview\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":96,\"height\":96,\"layoutSizingHorizontal\":\"FIXED\",\"layoutSizingVertical\":\"FIXED\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7155;62:3314;170:7158\",\"name\":\"AssetTile.Details\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":362,\"height\":84,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7155;62:3314;170:7158;62:3318;170:7167\",\"name\":\"AssetTile.Title\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":362,\"height\":16,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7155;62:3314;170:7158;62:3318;170:7168\",\"name\":\"AssetTile.Meta\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":362,\"height\":16,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7155;62:3314;170:7158;62:3318;170:7170\",\"name\":\"AssetTile.Actions\",\"type\":\"INSTANCE\",\"layoutMode\":\"HORIZONTAL\",\"width\":362,\"height\":24,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"AUTO\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"170:7244\",\"name\":\"AssetTile.Root · AssetControl populated read-only\",\"type\":\"INSTANCE\",\"layoutMode\":\"HORIZONTAL\",\"width\":484,\"height\":114,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"AUTO\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7244;62:3314;170:7246\",\"name\":\"AssetTile.Preview\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":96,\"height\":96,\"layoutSizingHorizontal\":\"FIXED\",\"layoutSizingVertical\":\"FIXED\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7244;62:3314;170:7247\",\"name\":\"AssetTile.Details\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":362,\"height\":32,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7244;62:3314;170:7247;62:3318;170:7256\",\"name\":\"AssetTile.Title\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":362,\"height\":16,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7244;62:3314;170:7247;62:3318;170:7257\",\"name\":\"AssetTile.Meta\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":362,\"height\":16,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null}],\"componentNodes\":[]},\"directSiblings\":[{\"id\":\"62:3303\",\"name\":\"AssetTile\",\"type\":\"FRAME\",\"x\":0,\"y\":0,\"width\":1048,\"height\":6000,\"right\":1048,\"bottom\":6000},{\"id\":\"67:539\",\"name\":\"FormField\",\"type\":\"FRAME\",\"x\":1120,\"y\":5832,\"width\":1048,\"height\":1128,\"right\":2168,\"bottom\":6960},{\"id\":\"67:572\",\"name\":\"Textarea\",\"type\":\"FRAME\",\"x\":0,\"y\":916,\"width\":1048,\"height\":412,\"right\":1048,\"bottom\":1328},{\"id\":\"67:588\",\"name\":\"NumberInput\",\"type\":\"FRAME\",\"x\":1120,\"y\":744,\"width\":1048,\"height\":584,\"right\":2168,\"bottom\":1328},{\"id\":\"67:607\",\"name\":\"ReferenceControl\",\"type\":\"FRAME\",\"x\":0,\"y\":1332,\"width\":1048,\"height\":308,\"right\":1048,\"bottom\":1640},{\"id\":\"67:631\",\"name\":\"MultiReferenceControl\",\"type\":\"FRAME\",\"x\":1120,\"y\":1332,\"width\":1048,\"height\":936,\"right\":2168,\"bottom\":2268},{\"id\":\"67:865\",\"name\":\"LinkControl\",\"type\":\"FRAME\",\"x\":0,\"y\":2348,\"width\":1048,\"height\":619,\"right\":1048,\"bottom\":2967},{\"id\":\"67:901\",\"name\":\"SlugField\",\"type\":\"FRAME\",\"x\":1120,\"y\":2348,\"width\":1048,\"height\":350,\"right\":2168,\"bottom\":2698},{\"id\":\"67:919\",\"name\":\"FileDropZone\",\"type\":\"FRAME\",\"x\":0,\"y\":3014,\"width\":1048,\"height\":1586,\"right\":1048,\"bottom\":4600},{\"id\":\"67:942\",\"name\":\"ImageCard\",\"type\":\"FRAME\",\"x\":1120,\"y\":3014,\"width\":1048,\"height\":988,\"right\":2168,\"bottom\":4002},{\"id\":\"67:1063\",\"name\":\"VideoControl\",\"type\":\"FRAME\",\"x\":0,\"y\":4910,\"width\":1048,\"height\":388,\"right\":1048,\"bottom\":5298},{\"id\":\"67:1091\",\"name\":\"FileControl\",\"type\":\"FRAME\",\"x\":1120,\"y\":4910,\"width\":1048,\"height\":388,\"right\":2168,\"bottom\":5298},{\"id\":\"67:1121\",\"name\":\"StructuredControl\",\"type\":\"FRAME\",\"x\":0,\"y\":5362,\"width\":1048,\"height\":1357,\"right\":1048,\"bottom\":6719},{\"id\":\"67:1263\",\"name\":\"RichTextEditor\",\"type\":\"FRAME\",\"x\":1120,\"y\":5362,\"width\":1048,\"height\":406,\"right\":2168,\"bottom\":5768},{\"id\":\"67:1331\",\"name\":\"MarkdownControl\",\"type\":\"FRAME\",\"x\":0,\"y\":6963,\"width\":1048,\"height\":1186,\"right\":1048,\"bottom\":8149},{\"id\":\"67:1351\",\"name\":\"RecordRelations\",\"type\":\"FRAME\",\"x\":1120,\"y\":6963,\"width\":1048,\"height\":360,\"right\":2168,\"bottom\":7323},{\"id\":\"67:1387\",\"name\":\"TagInput\",\"type\":\"FRAME\",\"x\":0,\"y\":7573,\"width\":1048,\"height\":512,\"right\":1048,\"bottom\":8085},{\"id\":\"67:1412\",\"name\":\"CodeEditor\",\"type\":\"FRAME\",\"x\":1120,\"y\":7573,\"width\":1048,\"height\":2030,\"right\":2168,\"bottom\":9603},{\"id\":\"67:1430\",\"name\":\"ImageGalleryControl\",\"type\":\"FRAME\",\"x\":0,\"y\":8115,\"width\":1048,\"height\":530,\"right\":1048,\"bottom\":8645},{\"id\":\"98:2023\",\"name\":\"Input\",\"type\":\"FRAME\",\"x\":1120,\"y\":8115,\"width\":1048,\"height\":516,\"right\":2168,\"bottom\":8631},{\"id\":\"170:6643\",\"name\":\"Empty states · horizontal Auto Layout\",\"type\":\"FRAME\",\"x\":32,\"y\":862,\"width\":984,\"height\":160,\"right\":1016,\"bottom\":1022},{\"id\":\"170:6944\",\"name\":\"Open · AssetTile.OpenLink text content\",\"type\":\"TEXT\",\"x\":0,\"y\":0,\"width\":30,\"height\":16,\"right\":30,\"bottom\":16},{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\",\"x\":2240,\"y\":3014,\"width\":1048,\"height\":2718,\"right\":3288,\"bottom\":5732},{\"id\":\"170:7342\",\"name\":\"FieldControl\",\"type\":\"FRAME\",\"x\":2240,\"y\":0,\"width\":1048,\"height\":514,\"right\":3288,\"bottom\":514},{\"id\":\"170:7428\",\"name\":\"Title row\",\"type\":\"FRAME\",\"x\":0,\"y\":0,\"width\":984,\"height\":28,\"right\":984,\"bottom\":28},{\"id\":\"170:7452\",\"name\":\"ImageControl\",\"type\":\"FRAME\",\"x\":0,\"y\":8723,\"width\":1048,\"height\":1428,\"right\":1048,\"bottom\":10151}],\"overlaps\":[],\"layoutAudit\":{\"recursiveNodeCount\":108,\"gridNodes\":[],\"fixedHeightContainers\":[{\"id\":\"I170:7155;62:3314;170:7157\",\"name\":\"AssetTile.Preview\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":96,\"height\":96,\"layoutSizingHorizontal\":\"FIXED\",\"layoutSizingVertical\":\"FIXED\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7244;62:3314;170:7246\",\"name\":\"AssetTile.Preview\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":96,\"height\":96,\"layoutSizingHorizontal\":\"FIXED\",\"layoutSizingVertical\":\"FIXED\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null}],\"layoutNodes\":[{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\",\"layoutMode\":\"VERTICAL\",\"width\":1048,\"height\":2718,\"layoutSizingHorizontal\":\"FIXED\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"170:7009\",\"name\":\"AssetControl title and Doc Code sync\",\"type\":\"FRAME\",\"layoutMode\":\"HORIZONTAL\",\"width\":984,\"height\":28,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"AUTO\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"170:7011\",\"name\":\"Doc / Code sync\",\"type\":\"INSTANCE\",\"layoutMode\":\"HORIZONTAL\",\"width\":360,\"height\":20,\"layoutSizingHorizontal\":\"HUG\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"AUTO\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"I170:7011;56:14\",\"name\":\"Sync status\",\"type\":\"FRAME\",\"layoutMode\":\"HORIZONTAL\",\"width\":87,\"height\":20,\"layoutSizingHorizontal\":\"HUG\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"AUTO\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"170:7019\",\"name\":\"AssetControl · exact FieldControl FormField caller JSX\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":984,\"height\":242,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"170:7023\",\"name\":\"Empty states · horizontal Auto Layout\",\"type\":\"FRAME\",\"layoutMode\":\"HORIZONTAL\",\"width\":984,\"height\":190,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"FIXED\",\"counterAxisSizingMode\":\"AUTO\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"170:7074\",\"name\":\"AssetControl empty writable\",\"type\":\"FRAME\",\"layoutMode\":\"VERTICAL\",\"width\":484,\"height\":190,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"characters\":null},{\"id\":\"170:7051\",\"name\":\"FileDropZone instance · AssetControl empty writable branch\",\"type\":\"INSTANCE\",\"layoutMode\":\"VERTICAL\",\"width\":484,\"height\":126,\"layoutSizingHorizontal\":\"FILL\",\"layoutSizingVertical\":\"HUG\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"minWidth\":null,\"maxWi [preview truncated; full response retained]"
+      ]
+    },
+    "nativeSuccess": true,
+    "figmaFileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "checkedAt": "2026-11-08T01:25:20.009Z",
+    "figmaCallsByVerifier": 1,
+    "currentBoardAfterCleanup": {
+      "id": "170:6945",
+      "name": "AssetControl",
+      "type": "FRAME",
+      "parentId": "6:272",
+      "bounds": {
+        "x": 2240,
+        "y": 3014,
+        "width": 1048,
+        "height": 2718
+      },
+      "layoutMode": "VERTICAL",
+      "layoutSizingVertical": "HUG",
+      "ancestry": [
+        {
+          "id": "170:6945",
+          "name": "AssetControl",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE",
+          "parentId": "0:0"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ]
+    }
+  },
+  "ownership": {
+    "manifestMapping": "No AssetControl Figma key/master is declared. FileDropZone 10:409 is a dependency reference only.",
+    "board": {
+      "id": "170:6945",
+      "name": "AssetControl",
+      "type": "FRAME",
+      "isComponent": false,
+      "componentKey": null,
+      "ancestorPageId": "6:272",
+      "pageAncestry": [
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ],
+      "bounds": {
+        "x": 2240,
+        "y": 3014,
+        "width": 1048,
+        "height": 2718
+      },
+      "overlapCount": 0
+    },
+    "dependencyMasters": {
+      "fileDropMaster": {
+        "id": "10:409",
+        "name": "FileDropZone",
+        "type": "COMPONENT",
+        "mainId": "10:409",
+        "mainName": "FileDropZone",
+        "mainType": "COMPONENT",
+        "ancestry": [
+          {
+            "id": "10:409",
+            "name": "FileDropZone",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "67:929",
+            "name": "FileDropZone / Master",
+            "type": "FRAME"
+          },
+          {
+            "id": "60:2",
+            "name": "Masters",
+            "type": "PAGE"
+          },
+          {
+            "id": "0:0",
+            "name": "Three Acts",
+            "type": "DOCUMENT"
+          }
+        ]
+      },
+      "assetTileMaster": {
+        "id": "62:3313",
+        "name": "AssetTile.Root",
+        "type": "COMPONENT",
+        "mainId": "62:3313",
+        "mainName": "AssetTile.Root",
+        "mainType": "COMPONENT",
+        "ancestry": [
+          {
+            "id": "62:3313",
+            "name": "AssetTile.Root",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "71:1291",
+            "name": "AssetTile / Master",
+            "type": "FRAME"
+          },
+          {
+            "id": "60:2",
+            "name": "Masters",
+            "type": "PAGE"
+          },
+          {
+            "id": "0:0",
+            "name": "Three Acts",
+            "type": "DOCUMENT"
+          }
+        ]
+      }
+    },
+    "linkedInstances": {
+      "fileDropInstance": {
+        "id": "170:7051",
+        "name": "FileDropZone instance · AssetControl empty writable branch",
+        "type": "INSTANCE",
+        "mainId": "10:409",
+        "mainName": "FileDropZone",
+        "mainType": "COMPONENT",
+        "ancestry": [
+          {
+            "id": "170:7051",
+            "name": "FileDropZone instance · AssetControl empty writable branch",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "170:7074",
+            "name": "AssetControl empty writable",
+            "type": "FRAME"
+          },
+          {
+            "id": "170:7023",
+            "name": "Empty states · horizontal Auto Layout",
+            "type": "FRAME"
+          },
+          {
+            "id": "170:6945",
+            "name": "AssetControl",
+            "type": "FRAME"
+          },
+          {
+            "id": "6:272",
+            "name": "Components — Fields",
+            "type": "PAGE"
+          },
+          {
+            "id": "0:0",
+            "name": "Three Acts",
+            "type": "DOCUMENT"
+          }
+        ]
+      },
+      "tileWritable": {
+        "id": "170:7155",
+        "name": "AssetTile.Root · AssetControl populated writable",
+        "type": "INSTANCE",
+        "mainId": "62:3313",
+        "mainName": "AssetTile.Root",
+        "mainType": "COMPONENT",
+        "ancestry": [
+          {
+            "id": "170:7155",
+            "name": "AssetTile.Root · AssetControl populated writable",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "170:7218",
+            "name": "AssetControl populated writable",
+            "type": "FRAME"
+          },
+          {
+            "id": "170:7127",
+            "name": "Populated states · horizontal Auto Layout",
+            "type": "FRAME"
+          },
+          {
+            "id": "170:6945",
+            "name": "AssetControl",
+            "type": "FRAME"
+          },
+          {
+            "id": "6:272",
+            "name": "Components — Fields",
+            "type": "PAGE"
+          },
+          {
+            "id": "0:0",
+            "name": "Three Acts",
+            "type": "DOCUMENT"
+          }
+        ]
+      },
+      "tileReadOnly": {
+        "id": "170:7244",
+        "name": "AssetTile.Root · AssetControl populated read-only",
+        "type": "INSTANCE",
+        "mainId": "62:3313",
+        "mainName": "AssetTile.Root",
+        "mainType": "COMPONENT",
+        "ancestry": [
+          {
+            "id": "170:7244",
+            "name": "AssetTile.Root · AssetControl populated read-only",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "170:7305",
+            "name": "AssetControl populated read-only",
+            "type": "FRAME"
+          },
+          {
+            "id": "170:7127",
+            "name": "Populated states · horizontal Auto Layout",
+            "type": "FRAME"
+          },
+          {
+            "id": "170:6945",
+            "name": "AssetControl",
+            "type": "FRAME"
+          },
+          {
+            "id": "6:272",
+            "name": "Components — Fields",
+            "type": "PAGE"
+          },
+          {
+            "id": "0:0",
+            "name": "Three Acts",
+            "type": "DOCUMENT"
+          }
+        ]
+      }
+    },
+    "componentNodesWithinBoard": [],
+    "postCleanupDependencies": [
+      {
+        "id": "170:7051",
+        "name": "FileDropZone instance · AssetControl empty writable branch",
+        "type": "INSTANCE",
+        "parentId": "170:7074",
+        "mainId": "10:409",
+        "mainName": "FileDropZone",
+        "mainType": "COMPONENT"
+      },
+      {
+        "id": "170:7155",
+        "name": "AssetTile.Root · AssetControl populated writable",
+        "type": "INSTANCE",
+        "parentId": "170:7218",
+        "mainId": "62:3313",
+        "mainName": "AssetTile.Root",
+        "mainType": "COMPONENT"
+      },
+      {
+        "id": "170:7244",
+        "name": "AssetTile.Root · AssetControl populated read-only",
+        "type": "INSTANCE",
+        "parentId": "170:7305",
+        "mainId": "62:3313",
+        "mainName": "AssetTile.Root",
+        "mainType": "COMPONENT"
+      }
+    ]
+  },
+  "content": {
+    "stateCards": [
+      {
+        "name": "Empty writable",
+        "cardId": "170:7074",
+        "childInstanceId": "170:7051",
+        "mainComponentId": "10:409"
+      },
+      {
+        "name": "Empty read-only",
+        "cardId": "170:7101",
+        "childInstanceId": null,
+        "mainComponentId": null
+      },
+      {
+        "name": "Populated writable",
+        "cardId": "170:7218",
+        "childInstanceId": "170:7155",
+        "mainComponentId": "62:3313"
+      },
+      {
+        "name": "Populated read-only",
+        "cardId": "170:7305",
+        "childInstanceId": "170:7244",
+        "mainComponentId": "62:3313"
+      }
+    ],
+    "editableCodeInstanceIds": [
+      "170:7019",
+      "170:7335",
+      "170:7338"
+    ],
+    "exactCodeComparisons": [
+      {
+        "name": "FieldControl caller",
+        "exact": true,
+        "characters": 436
+      },
+      {
+        "name": "Empty writable branch",
+        "exact": true,
+        "characters": 576
+      },
+      {
+        "name": "Populated branch",
+        "exact": true,
+        "characters": 1844
+      }
+    ],
+    "docSync": {
+      "utility": "existing Doc / Code sync instance",
+      "sourcePath": "apps/cms/src/components/atoms/asset-field.tsx",
+      "status": "Design ahead",
+      "mode": "manual editable status, not automatic Git/Figma sync or Code Connect"
+    },
+    "sourceNotesPresent": [
+      "Empty kind follows accept; populated URL extension before query/hash takes precedence with accept fallback.",
+      "AssetControl forwards the first File to its caller; caller owns upload persistence and upload state.",
+      "RejectedNote is a separate sibling; accepted selection and stored-value change clear rejection state.",
+      "Image/video failure replaces media with the kind icon; value change clears media failure; successful image load supplies natural dimensions.",
+      "A 6px source grid gap is represented by nested horizontal/vertical Auto Layout; no Figma GRID is used.",
+      "The board reports Design ahead because Figma uses 16px library icon geometry while the source upload/replacement/deletion glyph sizes are 12px/13px."
+    ]
+  },
+  "layoutAudit": {
+    "recursiveNodeCount": 108,
+    "gridNodes": [],
+    "fixedHeightContainers": [
+      {
+        "id": "I170:7155;62:3314;170:7157",
+        "name": "AssetTile.Preview",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 96,
+        "height": 96,
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null,
+        "characters": null
+      },
+      {
+        "id": "I170:7244;62:3314;170:7246",
+        "name": "AssetTile.Preview",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 96,
+        "height": 96,
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null,
+        "characters": null
+      }
+    ],
+    "interpretation": "No native GRID nodes. The only two fixed-height layout containers are linked AssetTile.Preview instances at 96×96, consistent with the dependency’s square h-24 preview. The docs frame and all content/source examples use HUG height; fixed width belongs to the documentation canvas.",
+    "rootSizing": {
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingVertical": "HUG"
+    }
+  },
+  "renderEvidence": {
+    "kind": "Fresh independent native 1× export of board 170:6945 in the same read-only call; viewed visually.",
+    "imageFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101119531-c09808df-cf0a-4f59-92f0-49c6a0485876-0.png",
+    "imageSha256": "6c9251cd2a3ea508d51ab3ebbdba5f875b57b703f95b36457247dce5502bd00d",
+    "imageBytes": 268141,
+    "matchedHandoffExportSha256": true,
+    "visualReview": "All four state samples, caller example, editable source examples, and notes are visible without clipping. The board is readable and the populated writable/read-only action difference is clear.",
+    "postCleanupScreenshot": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/asset_control-current-screenshot.png",
+      "sha256": "9c409d6d499246d71f72b9a11b4a46f7fc4b84685af312c0baf780d79da17d1a",
+      "bytes": 125174,
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/board-screenshot-after-cleanup-native-result.json",
+      "responseSha256": "76dab34655fcbc1f246d90a5ce678887aea9e4fa2dc364a3939035ec789a9ab1",
+      "note": "Designer captured this fresh screenshot after cleanup. It matches the independently exported 1× board PNG hash reviewed in the full read."
+    }
+  },
+  "unresolvedOutOfScopeSiblings": {
+    "status": "resolved",
+    "items": [
+      {
+        "id": "170:6643",
+        "name": "Empty states · horizontal Auto Layout",
+        "origin": "AssetControl designer traced to a failed owned build request",
+        "resolution": "removed by AssetControl designer; absent in independent post-cleanup page inventory"
+      },
+      {
+        "id": "170:6944",
+        "name": "Open · AssetTile.OpenLink text content",
+        "origin": "AssetControl designer traced to a failed owned build request",
+        "resolution": "removed by AssetControl designer; absent in independent post-cleanup page inventory"
+      },
+      {
+        "id": "170:7428",
+        "name": "Title row",
+        "origin": "Empty orphan sibling from another triad",
+        "resolution": "removed by image_control_design; absent in independent post-cleanup page inventory"
+      }
+    ],
+    "impact": "No known orphan siblings remain. The post-cleanup inventory contains the distinct AssetControl board and other named Fields documentation boards; the AssetControl board remains at its audited bounds."
+  },
+  "limitations": [
+    "The verifier made one live read-only check and did not perform a second read after handoff.",
+    "Current existence and parentage of out-of-board siblings are confirmed, but creation history is not present in the response.",
+    "The sync utility is a manual editable design-ahead status, not automatic sync.",
+    "Static Figma examples do not execute React state, file input, network media failure or keyboard interaction."
+  ],
+  "requiredFollowup": null,
+  "postCleanupReview": {
+    "transport": "scripts/figma/triads/desktop-call.mjs through shared persistent desktop broker",
+    "requestFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/verify-post-cleanup.request.json",
+    "requestSha256": "ae2685a35f288c2a91403824c0ce7d639b1fe009dfbc79e35f16a94051062cd9",
+    "responseId": "0001794101546700-d317bb14-133f-4310-85eb-943952f9b450",
+    "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101546700-d317bb14-133f-4310-85eb-943952f9b450.json",
+    "responseSha256": "419670e3bcce8043bf3f4c7f595bbca5376b7c5e7f4fd567d03b97c42d8512a4",
+    "responseSummaryFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101546700-d317bb14-133f-4310-85eb-943952f9b450.json.summary",
+    "responseSummary": {
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101546700-d317bb14-133f-4310-85eb-943952f9b450.json",
+      "isError": false,
+      "images": [],
+      "preview": [
+        "{\"_mcp\":\"figma-console-mcp\",\"success\":true,\"result\":{\"success\":true,\"checkedAt\":\"2026-11-08T01:32:26.850Z\",\"page\":{\"id\":\"6:272\",\"name\":\"Components — Fields\",\"type\":\"PAGE\",\"parentId\":\"0:0\"},\"board\":{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\",\"parentId\":\"6:272\",\"x\":2240,\"y\":3014,\"width\":1048,\"height\":2718,\"layoutMode\":\"VERTICAL\",\"layoutSizingVertical\":\"HUG\"},\"removedOwnedPartials\":[{\"id\":\"170:6643\",\"exists\":false,\"parentId\":null,\"name\":null,\"type\":null},{\"id\":\"170:6944\",\"exists\":false,\"parentId\":null,\"name\":null,\"type\":null}],\"directChildren\":[{\"id\":\"62:3303\",\"name\":\"AssetTile\",\"type\":\"FRAME\",\"x\":0,\"y\":0,\"width\":1048,\"height\":6000},{\"id\":\"67:539\",\"name\":\"FormField\",\"type\":\"FRAME\",\"x\":1120,\"y\":5832,\"width\":1048,\"height\":1128},{\"id\":\"67:572\",\"name\":\"Textarea\",\"type\":\"FRAME\",\"x\":0,\"y\":916,\"width\":1048,\"height\":412},{\"id\":\"67:588\",\"name\":\"NumberInput\",\"type\":\"FRAME\",\"x\":1120,\"y\":744,\"width\":1048,\"height\":584},{\"id\":\"67:607\",\"name\":\"ReferenceControl\",\"type\":\"FRAME\",\"x\":0,\"y\":1332,\"width\":1048,\"height\":308},{\"id\":\"67:631\",\"name\":\"MultiReferenceControl\",\"type\":\"FRAME\",\"x\":1120,\"y\":1332,\"width\":1048,\"height\":936},{\"id\":\"67:865\",\"name\":\"LinkControl\",\"type\":\"FRAME\",\"x\":0,\"y\":2348,\"width\":1048,\"height\":619},{\"id\":\"67:901\",\"name\":\"SlugField\",\"type\":\"FRAME\",\"x\":1120,\"y\":2348,\"width\":1048,\"height\":350},{\"id\":\"67:919\",\"name\":\"FileDropZone\",\"type\":\"FRAME\",\"x\":0,\"y\":3014,\"width\":1048,\"height\":1586},{\"id\":\"67:942\",\"name\":\"ImageCard\",\"type\":\"FRAME\",\"x\":1120,\"y\":3014,\"width\":1048,\"height\":988},{\"id\":\"67:1063\",\"name\":\"VideoControl\",\"type\":\"FRAME\",\"x\":0,\"y\":4910,\"width\":1048,\"height\":388},{\"id\":\"67:1091\",\"name\":\"FileControl\",\"type\":\"FRAME\",\"x\":1120,\"y\":4910,\"width\":1048,\"height\":388},{\"id\":\"67:1121\",\"name\":\"StructuredControl\",\"type\":\"FRAME\",\"x\":0,\"y\":5362,\"width\":1048,\"height\":1357},{\"id\":\"67:1263\",\"name\":\"RichTextEditor\",\"type\":\"FRAME\",\"x\":1120,\"y\":5362,\"width\":1048,\"height\":406},{\"id\":\"67:1331\",\"name\":\"MarkdownControl\",\"type\":\"FRAME\",\"x\":0,\"y\":6963,\"width\":1048,\"height\":1186},{\"id\":\"67:1351\",\"name\":\"RecordRelations\",\"type\":\"FRAME\",\"x\":1120,\"y\":6963,\"width\":1048,\"height\":360},{\"id\":\"67:1387\",\"name\":\"TagInput\",\"type\":\"FRAME\",\"x\":0,\"y\":7573,\"width\":1048,\"height\":512},{\"id\":\"67:1412\",\"name\":\"CodeEditor\",\"type\":\"FRAME\",\"x\":1120,\"y\":7573,\"width\":1048,\"height\":2030},{\"id\":\"67:1430\",\"name\":\"ImageGalleryControl\",\"type\":\"FRAME\",\"x\":0,\"y\":8115,\"width\":1048,\"height\":764},{\"id\":\"98:2023\",\"name\":\"Input\",\"type\":\"FRAME\",\"x\":1120,\"y\":8115,\"width\":1048,\"height\":516},{\"id\":\"170:6945\",\"name\":\"AssetControl\",\"type\":\"FRAME\",\"x\":2240,\"y\":3014,\"width\":1048,\"height\":2718},{\"id\":\"170:7342\",\"name\":\"FieldControl\",\"type\":\"FRAME\",\"x\":2240,\"y\":0,\"width\":1048,\"height\":514},{\"id\":\"170:7452\",\"name\":\"ImageControl\",\"type\":\"FRAME\",\"x\":0,\"y\":8723,\"width\":1048,\"height\":1428}],\"dependencyInstances\":[{\"id\":\"170:7051\",\"name\":\"FileDropZone instance · AssetControl empty writable branch\",\"type\":\"INSTANCE\",\"parentId\":\"170:7074\",\"mainId\":\"10:409\",\"mainName\":\"FileDropZone\",\"mainType\":\"COMPONENT\"},{\"id\":\"170:7155\",\"name\":\"AssetTile.Root · AssetControl populated writable\",\"type\":\"INSTANCE\",\"parentId\":\"170:7218\",\"mainId\":\"62:3313\",\"mainName\":\"AssetTile.Root\",\"mainType\":\"COMPONENT\"},{\"id\":\"170:7244\",\"name\":\"AssetTile.Root · AssetControl populated read-only\",\"type\":\"INSTANCE\",\"parentId\":\"170:7305\",\"mainId\":\"62:3313\",\"mainName\":\"AssetTile.Root\",\"mainType\":\"COMPONENT\"}]},\"resultAnalysis\":{\"type\":\"object\",\"isNull\":false,\"isUndefined\":false,\"isEmpty\":false,\"warning\":null},\"fileContext\":{\"fileName\":\"Three Acts\",\"fileKey\":\"KYhh7BX4OwVVbUPkaRwN7Z\"},\"timestamp\":1794101546870}"
+      ]
+    },
+    "nativeSuccess": true,
+    "checkedAt": "2026-11-08T01:32:26.850Z",
+    "page": {
+      "id": "6:272",
+      "name": "Components — Fields",
+      "type": "PAGE",
+      "parentId": "0:0"
+    },
+    "board": {
+      "id": "170:6945",
+      "name": "AssetControl",
+      "type": "FRAME",
+      "parentId": "6:272",
+      "x": 2240,
+      "y": 3014,
+      "width": 1048,
+      "height": 2718,
+      "layoutMode": "VERTICAL",
+      "layoutSizingVertical": "HUG"
+    },
+    "knownOrphanChecks": [
+      {
+        "id": "170:6643",
+        "exists": false,
+        "parentId": null,
+        "name": null,
+        "type": null
+      },
+      {
+        "id": "170:6944",
+        "exists": false,
+        "parentId": null,
+        "name": null,
+        "type": null
+      }
+    ],
+    "directChildren": [
+      {
+        "id": "62:3303",
+        "name": "AssetTile",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "width": 1048,
+        "height": 6000
+      },
+      {
+        "id": "67:539",
+        "name": "FormField",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 5832,
+        "width": 1048,
+        "height": 1128
+      },
+      {
+        "id": "67:572",
+        "name": "Textarea",
+        "type": "FRAME",
+        "x": 0,
+        "y": 916,
+        "width": 1048,
+        "height": 412
+      },
+      {
+        "id": "67:588",
+        "name": "NumberInput",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 744,
+        "width": 1048,
+        "height": 584
+      },
+      {
+        "id": "67:607",
+        "name": "ReferenceControl",
+        "type": "FRAME",
+        "x": 0,
+        "y": 1332,
+        "width": 1048,
+        "height": 308
+      },
+      {
+        "id": "67:631",
+        "name": "MultiReferenceControl",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 1332,
+        "width": 1048,
+        "height": 936
+      },
+      {
+        "id": "67:865",
+        "name": "LinkControl",
+        "type": "FRAME",
+        "x": 0,
+        "y": 2348,
+        "width": 1048,
+        "height": 619
+      },
+      {
+        "id": "67:901",
+        "name": "SlugField",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 2348,
+        "width": 1048,
+        "height": 350
+      },
+      {
+        "id": "67:919",
+        "name": "FileDropZone",
+        "type": "FRAME",
+        "x": 0,
+        "y": 3014,
+        "width": 1048,
+        "height": 1586
+      },
+      {
+        "id": "67:942",
+        "name": "ImageCard",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 3014,
+        "width": 1048,
+        "height": 988
+      },
+      {
+        "id": "67:1063",
+        "name": "VideoControl",
+        "type": "FRAME",
+        "x": 0,
+        "y": 4910,
+        "width": 1048,
+        "height": 388
+      },
+      {
+        "id": "67:1091",
+        "name": "FileControl",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 4910,
+        "width": 1048,
+        "height": 388
+      },
+      {
+        "id": "67:1121",
+        "name": "StructuredControl",
+        "type": "FRAME",
+        "x": 0,
+        "y": 5362,
+        "width": 1048,
+        "height": 1357
+      },
+      {
+        "id": "67:1263",
+        "name": "RichTextEditor",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 5362,
+        "width": 1048,
+        "height": 406
+      },
+      {
+        "id": "67:1331",
+        "name": "MarkdownControl",
+        "type": "FRAME",
+        "x": 0,
+        "y": 6963,
+        "width": 1048,
+        "height": 1186
+      },
+      {
+        "id": "67:1351",
+        "name": "RecordRelations",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 6963,
+        "width": 1048,
+        "height": 360
+      },
+      {
+        "id": "67:1387",
+        "name": "TagInput",
+        "type": "FRAME",
+        "x": 0,
+        "y": 7573,
+        "width": 1048,
+        "height": 512
+      },
+      {
+        "id": "67:1412",
+        "name": "CodeEditor",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 7573,
+        "width": 1048,
+        "height": 2030
+      },
+      {
+        "id": "67:1430",
+        "name": "ImageGalleryControl",
+        "type": "FRAME",
+        "x": 0,
+        "y": 8115,
+        "width": 1048,
+        "height": 764
+      },
+      {
+        "id": "98:2023",
+        "name": "Input",
+        "type": "FRAME",
+        "x": 1120,
+        "y": 8115,
+        "width": 1048,
+        "height": 516
+      },
+      {
+        "id": "170:6945",
+        "name": "AssetControl",
+        "type": "FRAME",
+        "x": 2240,
+        "y": 3014,
+        "width": 1048,
+        "height": 2718
+      },
+      {
+        "id": "170:7342",
+        "name": "FieldControl",
+        "type": "FRAME",
+        "x": 2240,
+        "y": 0,
+        "width": 1048,
+        "height": 514
+      },
+      {
+        "id": "170:7452",
+        "name": "ImageControl",
+        "type": "FRAME",
+        "x": 0,
+        "y": 8723,
+        "width": 1048,
+        "height": 1428
+      }
+    ],
+    "dependencyInstances": [
+      {
+        "id": "170:7051",
+        "name": "FileDropZone instance · AssetControl empty writable branch",
+        "type": "INSTANCE",
+        "parentId": "170:7074",
+        "mainId": "10:409",
+        "mainName": "FileDropZone",
+        "mainType": "COMPONENT"
+      },
+      {
+        "id": "170:7155",
+        "name": "AssetTile.Root · AssetControl populated writable",
+        "type": "INSTANCE",
+        "parentId": "170:7218",
+        "mainId": "62:3313",
+        "mainName": "AssetTile.Root",
+        "mainType": "COMPONENT"
+      },
+      {
+        "id": "170:7244",
+        "name": "AssetTile.Root · AssetControl populated read-only",
+        "type": "INSTANCE",
+        "parentId": "170:7305",
+        "mainId": "62:3313",
+        "mainName": "AssetTile.Root",
+        "mainType": "COMPONENT"
+      }
+    ],
+    "knownOrphanIdsAbsent": true
+  },
+  "designArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/design.json",
+    "sha256": "e0f43093162f620cfe0bc889ecdfbb04b4c4d786bf9c94d45608dfe3e8b8d7d4",
+    "status": "ready_for_independent_verification"
+  }
+}

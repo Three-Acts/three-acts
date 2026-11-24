@@ -1,0 +1,241 @@
+{
+  "agent": "toggle_code",
+  "scope": "read_only_product_source",
+  "component": {
+    "name": "Toggle / Switch",
+    "module": "apps/cms/src/components/atoms/toggle.tsx",
+    "directExport": "export function Toggle",
+    "exportBarrel": "apps/cms/src/components/atoms/editor.ts",
+    "exportBarrelName": "Toggle",
+    "exportBoundary": "Editor-only atoms barrel; Toggle is not re-exported by apps/cms/src/components/atoms/index.ts. The ToggleProps type is private and not exported.",
+    "props": {
+      "checked": {
+        "type": "boolean",
+        "required": true,
+        "behavior": "Controlled state; supplied to Switch.Root.checked. Toggle keeps no local state and has no defaultChecked prop."
+      },
+      "onChange": {
+        "type": "(checked: boolean) => void",
+        "required": true,
+        "behavior": "Receives the next boolean from Base UI Switch.Root.onCheckedChange. The caller must update checked to render the new state."
+      },
+      "children": "None; no children/slot or custom label API.",
+      "otherProps": "ToggleProps declares only checked and onChange; the function destructures only those and does not spread native props or expose className, disabled, readOnly, required, name, or value."
+    },
+    "exactImplementation": "import { Switch } from \"@base-ui/react/switch\";\nimport { focusRing } from \"./styles\";\n\ntype ToggleProps = {\n  checked: boolean;\n  onChange: (checked: boolean) => void;\n};\n\n// Base UI Switch associates itself with a surrounding Field label automatically.\nexport function Toggle({ checked, onChange }: ToggleProps) {\n  return (\n    <label className=\"inline-flex w-fit cursor-pointer items-center gap-2 text-ui text-cms-text\">\n      <Switch.Root\n        checked={checked}\n        className={`relative h-4.5 w-8 shrink-0 rounded-full bg-cms-track p-0.75 transition-colors data-checked:bg-cms-accent ${focusRing}`}\n        onCheckedChange={(value) => onChange(value)}\n      >\n        {/* Thumb carries the same ink token as buttons, keeping the on-state consistent with the accent action language. */}\n        <Switch.Thumb className=\"block size-3 rounded-full bg-cms-text transition-transform data-checked:translate-x-3.5 data-checked:bg-cms-accent-ink\" />\n      </Switch.Root>\n      <span className=\"text-cms-muted\">{checked ? \"On\" : \"Off\"}</span>\n    </label>\n  );\n}"
+  },
+  "layout": {
+    "assembly": "A single inline-flex label wraps the switch track and its state text; items are vertically centered. The label is intrinsic width (w-fit). The track has fixed width and height; the thumb is fixed-size and translated in the checked state.",
+    "track": {
+      "width": "32px (w-8; Layout/switch/width)",
+      "height": "18px (h-4.5; Layout/switch/height)",
+      "radius": "Fully rounded (rounded-full)",
+      "padding": "3px on all sides (p-0.75)",
+      "background": {
+        "off": "Theme/color/track (#525252)",
+        "on": "Theme/color/accent (#2064EC) via data-checked:bg-cms-accent"
+      },
+      "border": "None at rest.",
+      "shrink": "shrink-0; track does not shrink in the inline-flex row."
+    },
+    "thumb": {
+      "width": "12px (size-3; Layout/switch/thumb)",
+      "height": "12px (size-3; Layout/switch/thumb)",
+      "radius": "Fully rounded (rounded-full)",
+      "offset": "3px track padding at rest; translate-x-3.5 moves it 14px when checked so it remains inset by 3px on the other side.",
+      "background": {
+        "off": "Theme/color/text (#EFEFEE)",
+        "on": "Theme/color/accent-ink (#FFFFFF) via data-checked:bg-cms-accent-ink"
+      },
+      "transition": "transition-transform; no component-specific duration is declared."
+    },
+    "stateText": {
+      "content": "Off when checked=false; On when checked=true.",
+      "placement": "After the track, 8px gap (gap-2; Spacing/sm), vertically centered.",
+      "color": "Theme/color/muted (#A8A8A7).",
+      "font": "text-ui: 11.5px / 16px; inherits the CMS sans family (Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif). No Toggle-specific weight or line-height override.",
+      "dynamic": "The label text updates from the checked prop; it is not a separately configurable label."
+    },
+    "responsive": "No breakpoints, width overrides, coarse-pointer minimum, or responsive rules. Track remains 32x18; the overall row hugs the switch and state text."
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css and apps/cms/src/components/atoms/styles.ts; Figma IDs from docs/design-system/figma-state.json and values/aliases from docs/design-system/figma-variables.json.",
+    "sourceTheme": "The product CSS defines a dark CMS theme. The shared Figma Theme collection also has Light mode, but the Toggle source has no product Light-mode palette/state mapping.",
+    "colors": {
+      "trackOff": {
+        "css": "--color-cms-track: #525252",
+        "figma": "Theme/color/track",
+        "variableId": "VariableID:6:212"
+      },
+      "trackOn": {
+        "css": "--color-cms-accent: #2064EC",
+        "figma": "Theme/color/accent",
+        "variableId": "VariableID:6:220"
+      },
+      "thumbOff": {
+        "css": "--color-cms-text: #EFEFEE",
+        "figma": "Theme/color/text",
+        "variableId": "VariableID:6:216"
+      },
+      "thumbOn": {
+        "css": "--color-cms-accent-ink: #FFFFFF",
+        "figma": "Theme/color/accent-ink",
+        "variableId": "VariableID:6:223"
+      },
+      "stateLabel": {
+        "css": "--color-cms-muted: #A8A8A7",
+        "figma": "Theme/color/muted",
+        "variableId": "VariableID:6:217"
+      },
+      "focus": {
+        "css": "--color-cms-accent: #2064EC",
+        "figma": "Theme/color/accent",
+        "variableId": "VariableID:6:220"
+      }
+    },
+    "layout": {
+      "trackWidth": {
+        "value": "32px",
+        "figma": "Layout/switch/width",
+        "variableId": "VariableID:7:6"
+      },
+      "trackHeight": {
+        "value": "18px",
+        "figma": "Layout/switch/height",
+        "variableId": "VariableID:7:7"
+      },
+      "thumb": {
+        "value": "12px",
+        "figma": "Layout/switch/thumb",
+        "variableId": "VariableID:7:8"
+      },
+      "stateTextGap": {
+        "value": "8px",
+        "figma": "Spacing/sm",
+        "variableId": "VariableID:6:261"
+      },
+      "trackPadding": "3px from p-0.75; no matching Layout/switch/padding token exists in the current ledger.",
+      "thumbTravel": "14px from translate-x-3.5; this is derived from track geometry (32 - 3 padding - 12 thumb - 3 padding = 14px)."
+    },
+    "typography": {
+      "family": {
+        "value": "Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif",
+        "figma": "Base/typography/family/sans",
+        "variableId": "VariableID:6:186"
+      },
+      "size": {
+        "value": "11.5px",
+        "figma": "Base/typography/size/11_5",
+        "variableId": "VariableID:6:190"
+      },
+      "lineHeight": {
+        "value": "16px",
+        "figma": "Base/typography/line-height/16",
+        "variableId": "VariableID:6:197"
+      }
+    },
+    "focusRing": "focusRing = focus-visible 2px solid Theme/color/accent outline with 2px offset; imported from apps/cms/src/components/atoms/styles.ts."
+  },
+  "interaction": {
+    "semantics": "Base UI Switch.Root renders a role=switch control with aria-checked reflecting checked and a hidden checkbox input. It associates to the surrounding Base UI Field label automatically; the Toggle also wraps the visual row in a label element.",
+    "keyboard": "Base UI's non-native switch root is focusable and handles Space and Enter activation; focus-visible styling is the shared 2px accent outline with 2px offset.",
+    "pointer": "The cursor is pointer across the row. Clicking the switch root dispatches activation through Base UI; wrapping label makes the visual state text part of the row click target.",
+    "checkedState": "Base UI supplies data-checked / data-unchecked state attributes. Checked changes track fill to accent, thumb translation to 14px and fill to accent-ink; visible text changes to On. Off uses track token, text token thumb at origin, and Off text.",
+    "disabled": "Toggle has no disabled prop or disabled styling in its own API/class list. A surrounding Base UI Field may propagate disabled state; do not invent a Toggle disabled variant without a sourced caller.",
+    "loading": "No loading state or busy behavior.",
+    "transitions": "Track uses transition-colors; thumb uses transition-transform. No reduced-motion override is declared in this module."
+  },
+  "compositionExamples": [
+    {
+      "kind": "FormField Boolean control",
+      "source": "apps/cms/src/components/editor/field-control.tsx:390-394",
+      "jsx": "<FormField error={error} description={field.helpText} label={field.label} required={field.required}>\n  <Toggle checked={Boolean(value)} onChange={(checked) => onUpdateValue(field.key, checked)} />\n</FormField>",
+      "assembly": "FormField owns the schema field's external label, description, required marker and error. Toggle owns the switch row and the dynamic On/Off state text. Boolean values are passed as controlled state and updates are forwarded to the record field callback."
+    },
+    {
+      "kind": "Read-only mode demo control",
+      "source": "apps/cms/src/screens/field-controls-page.tsx:143-145",
+      "jsx": "<FormField className=\"mb-0\" label=\"Read-only mode\">\n  <Toggle checked={readOnly} onChange={setReadOnly} />\n</FormField>",
+      "assembly": "A real screen composition with the Field label above and Toggle below. The parent owns the label and readOnly state; Toggle's visible Off/On text reflects the supplied checked prop."
+    }
+  ],
+  "currentFigmaLedger": {
+    "source": "docs/design-system/figma-state.json",
+    "documentationFrame": "Switch -> 61:186",
+    "master": "Switch -> 61:221",
+    "variants": {
+      "Switch/Off": "61:196",
+      "Switch/On": "61:200"
+    },
+    "sourceMap": "docs/design-system/component-source-map.json maps Switch/Off and Switch/On to apps/cms/src/components/atoms/toggle.tsx."
+  },
+  "designAcceptance": [
+    "Use exactly the two public source states represented by the ledger: checked=false (Off) and checked=true (On); preserve state label text.",
+    "Track is exactly 32x18px, thumb is 12x12px, track inset is 3px, and checked translation is 14px; use Layout/switch width/height/thumb variables where appropriate.",
+    "Bind off/on fills and label colors to Theme/color/track, Theme/color/accent, Theme/color/text, Theme/color/accent-ink, and Theme/color/muted. Preserve the 2px accent focus ring with 2px offset.",
+    "Show the row as content-hugging; source has no responsive width, disabled state, loading state, size prop, label prop, or caller className API.",
+    "Keep documentation examples source-shaped: compose Toggle inside a surrounding FormField for its accessible form label; do not imply Toggle accepts children or a label prop."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/toggle.tsx",
+      "lines": "1-24",
+      "supports": "Toggle props, controlled behavior, exact JSX, classes, state text and Base UI Field-label note."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "1-13",
+      "supports": "Toggle is exported only by the editor-only atoms barrel."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "lines": "1-25",
+      "supports": "Shell atoms barrel does not export Toggle."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "10-16",
+      "supports": "Shared focus-visible outline, accent, width and offset."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/form-field.tsx",
+      "lines": "35-55",
+      "supports": "FormField's Base UI Field label/description context and wrapper composition."
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "390-394",
+      "supports": "Boolean field call site and controlled record update."
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls-page.tsx",
+      "lines": "143-145",
+      "supports": "Read-only mode field demo caller."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-38, 58-65",
+      "supports": "Dark theme color and typography values."
+    },
+    {
+      "path": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.ts",
+      "lines": "1-76",
+      "supports": "Installed Base UI switch API, controlled checked prop and change callback."
+    },
+    {
+      "path": "node_modules/@base-ui/react/switch/root/SwitchRoot.js",
+      "lines": "35-176",
+      "supports": "Installed Base UI role=switch, aria-checked, label association and hidden checkbox input implementation."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "lines": "323-324, 569, 623",
+      "supports": "Current Switch variant, documentation frame and master IDs."
+    },
+    {
+      "path": "docs/design-system/figma-variables.json",
+      "supports": "Current switch geometry, color, spacing and typography variable aliases."
+    }
+  ],
+  "verification": "Product source was read only. No product code, Figma file, tests, or build outputs were changed or run."
+}

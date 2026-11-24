@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_title",
+  "title": "AssetTile.Title",
+  "role": "verify",
+  "status": "PASS",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_title/code.json",
+    "sha256": "1c05095e4892904598d2cfcf2344a7b4294999c8e2a6291d3ed997c449bab5c0",
+    "reviewedSource": [
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "lines": "80-82, 188-201"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/editor.ts",
+        "lines": "5-8"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "170-174"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/image-card.tsx",
+        "lines": "117-121"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/media-controls.tsx",
+        "lines": "73-77, 166-170"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "10, 23, 63-64"
+      }
+    ]
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_title/design.json",
+    "revision": 1,
+    "screenshot": "/tmp/three-acts-figma-triads/asset_tile_title/final.png",
+    "screenshotSource": "Designer-provided official get_screenshot for 134:3202 after contrast repair; reused, not duplicated.",
+    "screenshotDimensions": {
+      "width": 984,
+      "height": 414
+    }
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "readOnly": true,
+    "actualPageAssertions": [
+      {
+        "nodeId": "62:3336",
+        "name": "AssetTile.Title",
+        "type": "COMPONENT",
+        "pageId": "60:2",
+        "pageName": "Masters"
+      },
+      {
+        "nodeId": "134:3202",
+        "name": "AssetTile.Title — part documentation",
+        "type": "FRAME",
+        "pageId": "6:272",
+        "pageName": "Components — Fields",
+        "parentId": "62:3303"
+      },
+      {
+        "nodeId": "62:3303",
+        "name": "AssetTile",
+        "type": "FRAME",
+        "pageId": "6:272",
+        "pageName": "Components — Fields"
+      }
+    ],
+    "lockScopesUsed": [
+      "KYhh7BX4OwVVbUPkaRwN7Z/*",
+      "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+      "KYhh7BX4OwVVbUPkaRwN7Z/6:272"
+    ],
+    "toolingNote": "A first oversized read-only page-tree response exceeded the return-size limit; it made no canvas edits and was safely retried with a compact descendant summary. Every Figma lease was released in a finally path."
+  },
+  "checks": [
+    {
+      "id": "source-api",
+      "status": "PASS",
+      "evidence": "The repo exports AssetTile as a compound object, including Title; Title and its inline props type are private. children: ReactNode is required and is rendered inside a native <p>. There are no title, className, sizing or interaction props. The documented usage and source implementation match the source and real callers."
+    },
+    {
+      "id": "live-master",
+      "status": "PASS",
+      "evidence": "62:3336 is the existing COMPONENT under 71:1291 on Masters page 60:2 and was not mutated. Its only descendant is TEXT 62:3337. Component and text both HUG vertically; the component fills width, has no padding or fixed height, and the child uses HEIGHT auto-resize, ENDING truncation, maxLines=1. Native text style CMS/Label is Inter Medium 500 at 11.5px/16px. Actual fill is #EFEFEE, bound to Theme/color/text (VariableID:6:216); font family, size, line-height and weight bind to Base typography variables 6:186, 6:190, 6:197 and 6:204."
+    },
+    {
+      "id": "public-property-shape",
+      "status": "PASS",
+      "evidence": "The master has an editable TEXT property named Label, used only for native Figma text specimens. Documentation correctly identifies the code contract as AssetTile.Title children (ReactNode), labels the function implementation module-private, and does not advertise Label or a standalone Title export as a source prop/API."
+    },
+    {
+      "id": "documentation-ancestry-and-status",
+      "status": "PASS",
+      "evidence": "The 134:3202 subtree is a child of family board 62:3303 on Fields page 6:272. Its Doc/Code sync instance 134:3205 maps to component 56:9 and exposes editable Status=Synced plus Source=apps/cms/src/components/atoms/asset-tile.tsx. The displayed source path and status are correct."
+    },
+    {
+      "id": "editable-code-examples",
+      "status": "PASS",
+      "evidence": "The public-use and internal-implementation specimens are editable Doc/CodeExample instances (main component 38:56, Code#38:5 property). Their values reproduce the actual AssetTile.Details caller composition and exact private Title function from source. The internal sample is explicitly labeled module-private; caller-owned min-w-0 px-0.5 stays on the wrapper."
+    },
+    {
+      "id": "tokens-and-type-ramp",
+      "status": "PASS",
+      "evidence": "Live token/style lookups confirm CMS/Doc/Title 20/28, CMS/Doc/Body 12/16, CMS/Doc/Code JetBrains Mono 11.5/18, component CMS/Label Inter Medium 11.5/16 and CMS/UI 11.5/16. Referenced variables belong to the existing Base, Theme, Layout and Spacing collections and use matching property scopes (for example FONT_SIZE, LINE_HEIGHT, FONT_WEIGHT, FONT_FAMILY, TEXT_FILL, GAP, CORNER_RADIUS and STROKE_FLOAT). Theme/color/text is a Dark/Light Theme variable; the master’s resolved dark fill is #EFEFEE."
+    },
+    {
+      "id": "layout-audit",
+      "status": "PASS",
+      "evidence": "Independent recursive inspection found 31 nodes in owned documentation subtree 134:3202, zero GRID nodes and zero vertical FIXED nodes. The master has two nodes, also without GRID or vertical FIXED sizing. Content heights HUG; the docs root and examples fill only their bounded parent widths. No exception was needed."
+    },
+    {
+      "id": "responsive-text-examples",
+      "status": "PASS",
+      "evidence": "Both example instances 134:3228 and 134:3230 are linked to master 62:3336 and fill 462px specimen interiors at HUG height. The short property value is courtyard.jpg and remains fully visible. The constrained specimen keeps the full cedar-house-courtyard-large-original-2026-11-07-approved-production-asset-archive-hero-image-retouched-web-delivery-v03.tiff value in its editable Label property; its one-line view ends in an ellipsis."
+    },
+    {
+      "id": "visual-review",
+      "status": "PASS",
+      "evidence": "Reviewed designer-provided final render at 984×414 against the dark Preflight reference. The final image is readable and unclipped: part title, Synced source row, API/source copy, editable code panels, short title and long-title ellipsis are visible. The initial export had opaque white structural fills behind light text; the designer cleared the new wrapper fills and refreshed final.png before handoff."
+    }
+  ],
+  "nonBlockingObservations": [
+    "The unchanged Title master binds Spacing/xs to its vertical auto-layout itemSpacing (4px) despite having only one direct Text child; that gap is inert in the current component and both rendered examples, so it creates no output drift. It is pre-existing and outside this documentation-only change."
+  ],
+  "mismatches": [],
+  "mutationsByVerifier": [],
+  "limitations": [
+    "The truncation interaction is verified from the source CSS and live native one-line specimen; the Figma specimen is static, so browser rendering was not exercised."
+  ],
+  "handoff": {
+    "readyForParentMerge": true,
+    "designer": "/root/component_triads/asset_tile_title_design",
+    "parent": "/root/component_triads"
+  }
+}

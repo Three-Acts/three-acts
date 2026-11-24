@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "task": "tooltip_provider",
+  "role": "design",
+  "status": "verified_pass",
+  "authority": "Scoped documentation-only Figma change. No product code, shared masters, Tooltip board, or global design ledger were edited.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/tooltip_provider/code.json",
+    "sha256": "867f19f20844d18ae1e6fa93ddab6d0399cd91b6fb03e0bd508016663b126344"
+  },
+  "manifest": {
+    "entry": "tooltip_provider",
+    "kind": "component",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/tooltip.tsx"
+    ],
+    "figmaKeys": []
+  },
+  "summary": "Added a dedicated TooltipProvider API document beside Tooltip on the Components — Core page. Reused Doc / Code sync and Doc / Code example instances, set the sync state to Code ahead, and showed a separate exact App root composition. The final board contains no Tooltip specimen or provider master.",
+  "inspectedIds": {
+    "page": "6:271",
+    "existingTooltipDocumentation": "45:208",
+    "existingTooltipMaster": "22:46",
+    "docCodeSyncSyncedVariant": "56:9",
+    "docCodeExampleMaster": "38:56"
+  },
+  "createdIds": [
+    "131:2984",
+    "131:2999",
+    "131:3000"
+  ],
+  "changedIds": [
+    "131:2984",
+    "131:2986",
+    "131:2987",
+    "131:2988",
+    "I131:2989;38:57",
+    "131:2999",
+    "131:3000",
+    "I131:3000;38:57",
+    "I131:2987;56:20"
+  ],
+  "removedIds": [
+    "131:2990"
+  ],
+  "location": {
+    "pageId": "6:271",
+    "section": "TooltipProvider",
+    "x": 2240,
+    "y": 1882,
+    "width": 1048,
+    "height": 576,
+    "widthBehavior": "Fixed documentation column width matching the existing Core-page sections.",
+    "heightBehavior": "HUG content height; the board is a vertical Auto Layout frame."
+  },
+  "documentationPatch": {
+    "title": "TooltipProvider",
+    "sourcePathLabel": "apps/cms/src/components/atoms/tooltip.tsx",
+    "syncState": "Code ahead",
+    "syncRationale": "The public API exists in source, but TooltipProvider has no visual counterpart or Figma master; Code ahead accurately marks that source-only gap.",
+    "providerApiText": "API — required children: ReactNode only; the CMS wrapper passes them to Base UI with delay={400}. Base UI owns the grouped-delay context and its timeout defaults to 400ms; this wrapper does not set closeDelay or timeout. It renders no CMS DOM node or styling.",
+    "providerExample": "<TooltipProvider>\n  {children}\n</TooltipProvider>",
+    "appCompositionIntro": "Production App nests TooltipProvider inside ToastProvider around the loading, workspace, and login branches:",
+    "appComposition": "<ToastProvider>\n  <TooltipProvider>\n    {status === \"initializing\" ? (\n      <div className=\"grid min-h-screen place-items-center bg-cms-bg text-cms-muted\" role=\"status\">\n        Loading…\n      </div>\n    ) : user ? (\n      <CmsWorkspace onSignOut={signOut} user={user} />\n    ) : (\n      <LoginScreen error={error} isLoading={isLoading} onSignIn={signIn} />\n    )}\n  </TooltipProvider>\n</ToastProvider>",
+    "sourceReferences": [
+      "apps/cms/src/components/atoms/tooltip.tsx:14-16",
+      "apps/cms/src/app.tsx:6-24"
+    ]
+  },
+  "sourceParity": {
+    "children": "Required ReactNode, forwarded unchanged to BaseTooltip.Provider.",
+    "delay": "Fixed by the wrapper at 400ms; it is not an exposed TooltipProvider prop.",
+    "libraryContext": "Base UI owns the private grouped-delay context and its timeout default of 400ms. The CMS wrapper does not set closeDelay or timeout.",
+    "headless": "No CMS DOM node, CSS classes, style, local state, hooks, handlers, or effects.",
+    "composition": "TooltipProvider is inside ToastProvider around the App loading, workspace, and login branches. The development-only FieldControlsPage path remains separate and is not represented as an App branch."
+  },
+  "styleAndTokens": {
+    "reused": [
+      "Existing Doc / Code sync instance and Code ahead status variant.",
+      "Existing Doc / Code example instances.",
+      "Existing documentation typography, spacing, and dark-surface styling, inherited from the copied section."
+    ],
+    "newBindings": [],
+    "newTokens": [],
+    "sharedMasterEdits": [],
+    "newVisualComponent": false
+  },
+  "statePatch": {
+    "figmaState": "No component-state mapping patch: TooltipProvider has no figmaKeys and no visual master. Only the scoped documentation frame and its text/status/CodeExample instance overrides changed."
+  },
+  "visualEvidence": {
+    "screenshot": "/tmp/three-acts-figma-triads/tooltip_provider/design.png",
+    "dimensions": "1048x576",
+    "screenshotResult": "The provider API text, source-status row, provider-only example, and separate App root example are readable and fully visible. No Tooltip popup or other provider visual is present.",
+    "checks": [
+      "Figma write returned the section's title, API text, sync instance, two CodeExample instances, and measured bounds.",
+      "The sync instance reports Status=Code ahead and displays the full source label apps/cms/src/components/atoms/tooltip.tsx; the text override expanded to 241px and the sync row to 327px within the 984px title row.",
+      "The new documentation frame is at x=2240, y=1882 beside the existing Tooltip section and does not overlap the inspected Core-page sections.",
+      "The duplicate Tooltip instance created by copying the documentation pattern was removed before completing the write; the final structure contains only documentation text and Doc utility instances.",
+      "One post-composition screenshot was captured and inspected; all JSX lines are visible.",
+      "A fresh post-correction screenshot confirms the full source path is legible with no clipping."
+    ]
+  },
+  "limitations": [
+    "TooltipProvider's Base UI provider semantics are represented as API documentation only; no runtime interaction or rendered UI is simulated.",
+    "Tooltip trigger and popup anatomy remains with the separate Tooltip manifest task."
+  ],
+  "figmaSessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+  "verificationArtifact": "/tmp/three-acts-figma-triads/tooltip_provider/verify.json"
+}

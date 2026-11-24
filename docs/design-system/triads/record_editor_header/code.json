@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_header",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for public RecordEditor.Header, its private layout implementation, and current caller compositions. Product source and Figma were not changed.",
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "files": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c"
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8"
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d"
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "sha256": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+      },
+      {
+        "path": "apps/cms/src/styles.css",
+        "sha256": "f03eecd21d4cb2e2199cdc282c29f5bb5de6528aa926db3b48329ce5fa4bf6af"
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "sha256": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0"
+      },
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "sha256": "6087378edd477872ec06e79acddfb9a7897686a95d23993fc1e69ebbbca47161"
+      }
+    ]
+  },
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "kind": "public part",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor.tsx"
+    ],
+    "figmaKeys": [
+      "EditorHeader"
+    ],
+    "figmaNodes": {
+      "EditorHeader": "12:99"
+    },
+    "ownershipNote": "This artifact covers only RecordEditor.Header. The RecordEditor.Root family owner handles the common family introduction; this part owns its API, source anatomy, behavior, and truthful child composition."
+  },
+  "component": {
+    "title": "RecordEditor.Header",
+    "kind": "public context-aware semantic header wrapper",
+    "implementation": {
+      "publicAdapter": {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "484-492",
+        "export": "export function Header({ className, ...props }: ComponentPropsWithRef<\"header\">)",
+        "behavior": "Reads compact state from editor UI context, delegates to private Layout.Header, merges compact utilities and optional className, and forwards other native header props. It sets data-compact when compact.",
+        "context": "Must render within RecordEditor.Root or RecordEditor.Scope because it calls useEditorUi(). Root derives compact state from useCompactEditor(); Scope accepts compact?: boolean and defaults it to false.",
+        "barrel": "apps/cms/src/components/editor/index.ts exports the record-editor module as the RecordEditor namespace. The public symbol is RecordEditor.Header; record-editor-layout.tsx is private and not directly exported from this barrel."
+      },
+      "underlyingLayout": {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "lines": "23-48",
+        "export": "export function Header({ className, ref, ...props }: ComponentPropsWithRef<\"header\">)",
+        "rendering": "Base UI useRender with defaultTagName=\"header\". Declared props are native semantic header props and ref; a Base UI render prop is not exposed. The native ref is composed with an internal HTMLElement ref.",
+        "responsibility": "Supplies semantic header tag and base styles, observes intrinsic header height, and publishes it to the immediate parent frame."
+      }
+    },
+    "api": {
+      "propsType": "React.ComponentPropsWithRef<\"header\"> inherited from the semantic HTML header element.",
+      "acceptedNativeProps": "Children, className, ref, ordinary header/global HTML attributes, and event handlers are forwarded. There are no Header-specific props, variants, named slots, controlled state, or callbacks.",
+      "children": "Passed through unchanged into the semantic header. Children are optional in the TypeScript type; caller supplies the layout and content.",
+      "ref": "Optional native header ref is forwarded to Layout.Header and composed with its private measurement ref.",
+      "semantics": "Renders <header>. No accessible name or custom ARIA role is added; the caller supplies child content and any required accessible labeling.",
+      "compositionBoundary": "Heading and Actions are separate RecordEditor exports, not Header slots or content generated by Header. Back, Title, StatusLine, save/status controls, and action controls are also separate compound parts."
+    }
+  },
+  "layout": {
+    "baseClasses": [
+      "flex",
+      "shrink-0",
+      "flex-wrap",
+      "items-center",
+      "justify-between",
+      "gap-x-3",
+      "gap-y-2",
+      "border-b",
+      "border-cms-line",
+      "px-3",
+      "py-2"
+    ],
+    "baseMeasurements": {
+      "direction": "Horizontal row with wrapping; children align center and distribute across the row.",
+      "horizontalGap": "gap-x-3 = 12px on the 4px spacing scale.",
+      "verticalGap": "gap-y-2 = 8px on the 4px spacing scale.",
+      "paddingInline": "px-3 = 12px per side.",
+      "paddingBlock": "py-2 = 8px per side.",
+      "border": "1px bottom border using border-cms-line.",
+      "height": "Content-driven/HUG. No explicit height, min-height, or max-height; wraps can increase its height. shrink-0 prevents shrinking on the flex parent's main axis.",
+      "width": "No explicit width or max-width; parent sizing and child content determine available width and wraps.",
+      "overflow": "No overflow clipping or scrolling is set on Header."
+    },
+    "compactBehavior": {
+      "condition": "Root's useCompactEditor uses window.matchMedia(\"(max-width: 1023px), (max-height: 699px)\"); SSR snapshot is false. Scope can set compact explicitly and defaults false.",
+      "classes": [
+        "sticky",
+        "top-0",
+        "z-20",
+        "flex-wrap",
+        "gap-x-2",
+        "gap-y-1",
+        "bg-cms-bg",
+        "py-2"
+      ],
+      "metrics": "Pinned to the top edge with z-index 20; x-gap becomes 8px and y-gap becomes 4px. The 12px inline padding and 8px block padding remain. Header height remains intrinsic, without a fixed row count.",
+      "children": "Heading returns display:contents in compact mode and Actions is a no-wrap cluster. Title is ordered last, spans full basis, and line-clamps to two lines. The caller's controls can occupy the first row and title the next; the Header wrapper does not hardcode two-row geometry.",
+      "attribute": "Adapter sets data-compact=\"\" in compact mode and leaves it absent otherwise. Because {...props} follows the generated attribute, a caller-supplied data-compact can override it like any forwarded native prop."
+    },
+    "sourceTokens": {
+      "border": {
+        "utility": "border-cms-line",
+        "cssVariable": "--color-cms-line",
+        "value": "#2A2929"
+      },
+      "compactBackground": {
+        "utility": "bg-cms-bg",
+        "cssVariable": "--color-cms-bg",
+        "value": "#1A1A19",
+        "applies": "Compact RecordEditor.Header adapter only; base Layout.Header has no background."
+      },
+      "typography": "Header declares no font size, line height, weight, or text color. CMS :root applies font-sans and text-cms-text globally; child parts may define their own typography. Do not claim an 11.5px Header style.",
+      "spacing": "Tailwind numeric spacing utilities on the 4px grid; the Header class list references no named spacing variable.",
+      "figmaBindingCaveat": "These are source semantic tokens. Figma variable binding needs independent native inspection; token names in source do not prove a native binding."
+    }
+  },
+  "behavior": {
+    "compactContext": "Header calls useEditorUi(), which throws outside Root or Scope. Root returns null with no open record; otherwise RootContent provides editor context. Scope provides the context outside the editor frame and allows compact to be set explicitly.",
+    "heightPublication": "Layout.Header's useLayoutEffect reads its rendered header and immediate parent. It writes header.offsetHeight in px to the parent's --cms-editor-header-h custom property on mount and ResizeObserver updates. Cleanup disconnects the observer and removes the property when ResizeObserver exists.",
+    "consumerOfPublishedHeight": "The rich-text formatting toolbar uses max-lg:[#record-editor_&]:top-(--cms-editor-header-h,0px) so it sits below the compact workspace header while the page scrolls. Workspace narrow behavior uses max-width 1023px.",
+    "resize": "ResizeObserver tracks intrinsic size changes caused by wraps, title/status content, or viewport changes. Header owns no user interaction or internal UI state.",
+    "className": "Optional className is merged by cn with compact adapter utilities, then with base layout styles. Other native props are forwarded; ref composition and height measurement are owned by Layout.Header.",
+    "observerCaveat": "Current code publishes the first measurement before checking ResizeObserver. Without ResizeObserver it returns before registering effect cleanup, so the immediate parent's inline custom property is not removed on cleanup. Preserve and report this implementation fact; it is not a design feature."
+  },
+  "callers": [
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx:10-36",
+      "role": "Primary workspace usage.",
+      "headerChildren": "Heading contains Back and Title with StatusLine (SaveState, LiveState, CompactIssueNavigation); Actions contains Status, PublishActions, SaveButton, MoreActions. Header is inside RecordEditor.Root id=record-editor.",
+      "compactRelevance": "Primary composition exercising Root's width/height compact query and sticky compact header."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx:297-321",
+      "role": "Editor hosted in a settings view with an explicit RecordEditor.Provider and Root.",
+      "headerChildren": "Heading contains Back and Title with SaveState in StatusLine; Actions contains SaveButton and MoreActions."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:1087-1117",
+      "role": "RecordEditor.DefaultLayout source composition.",
+      "headerChildren": "Same arrangement as the workspace editor: Heading with Back, Title, save/live/issue line; Actions with Status, PublishActions, SaveButton, MoreActions."
+    }
+  ],
+  "truthfulExamples": {
+    "adapter": {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:489-492",
+      "jsx": "export function Header({ className, ...props }: ComponentPropsWithRef<\"header\">) {\n  const { compact } = useEditorUi();\n  return <Layout.Header className={cn(compact && \"sticky top-0 z-20 flex-wrap gap-x-2 gap-y-1 bg-cms-bg py-2\", className)} data-compact={compact ? \"\" : undefined} {...props} />;\n}"
+    },
+    "primaryComposition": {
+      "source": "apps/cms/src/screens/editor-pane.tsx:10-36",
+      "jsx": "<RecordEditor.Root id=\"record-editor\">\n  <RecordEditor.Header>\n    <RecordEditor.Heading>\n      <RecordEditor.Back />\n      <RecordEditor.Title>\n        <RecordEditor.StatusLine>\n          <RecordEditor.SaveState />\n          <RecordEditor.LiveState />\n          <RecordEditor.CompactIssueNavigation />\n        </RecordEditor.StatusLine>\n      </RecordEditor.Title>\n    </RecordEditor.Heading>\n    <RecordEditor.Actions>\n      <RecordEditor.Status />\n      <RecordEditor.PublishActions />\n      <RecordEditor.SaveButton />\n      <RecordEditor.MoreActions />\n    </RecordEditor.Actions>\n  </RecordEditor.Header>\n  <RecordEditor.Alerts />\n  <RecordEditor.Content />\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>"
+    }
+  },
+  "designAcceptance": [
+    "Document public RecordEditor.Header as an adapter and identify Layout.Header only as its private implementation; do not imply record-editor-layout is in the public barrel.",
+    "Show a semantic wrapper with caller-provided children. Do not invent Header variants, labels, named slots, or generated Heading/Actions content.",
+    "Represent the base layout faithfully: wrapping horizontal flow, 12px x-gap, 8px y-gap, 12px inline padding, 8px block padding, 1px cms-line bottom border, shrink-0; width and height remain parent/content driven.",
+    "Show compact context at max-width 1023px OR max-height 699px in Root (Scope can be explicitly compact): sticky top, z-index 20, cms-bg, 8px/4px gaps and data-compact. Keep height intrinsic and content wrap-capable.",
+    "Preserve native ref composition and Layout.Header's observed offsetHeight publication to --cms-editor-header-h, consumed by the compact rich-text formatting toolbar.",
+    "Describe cms-line and compact-only cms-bg source tokens honestly; do not claim base background, Header typography, or a Figma binding without native evidence.",
+    "Use the exact EditorPane composition as the public content example, with actual RecordEditor API names. Present the individual Header wrapper separately from composed usage."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "32, 41-54, 164-177, 195-198, 238-241, 381-445, 448-492, 501-512, 564-585, 1086-1117",
+      "supports": "Compound public API, compact query and context, Root/Scope behavior, Header adapter, Heading/Actions/Title responsive arrangement and DefaultLayout composition."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "lines": "23-48",
+      "supports": "Private semantic header render, native props/ref composition, base classes, height measurement and ResizeObserver."
+    },
+    {
+      "path": "apps/cms/src/components/editor/index.ts",
+      "lines": "1",
+      "supports": "RecordEditor namespace export and no direct public Layout export."
+    },
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx",
+      "lines": "10-36",
+      "supports": "Primary exact child composition and Root context."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "lines": "297-321",
+      "supports": "Secondary exact Header consumer with provider-owned state."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-25, 58-75",
+      "supports": "CMS semantic color/font variables and dense typography scale; Header itself has no typography classes."
+    },
+    {
+      "path": "apps/cms/src/styles.css",
+      "lines": "4-9",
+      "supports": "Global root inheritance of font-sans and text-cms-text."
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "lines": "397-407",
+      "supports": "Formatting toolbar sticky offset consumes the measured Header CSS property."
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "lines": "38-47",
+      "supports": "Workspace narrow-width breakpoint at 1023px."
+    }
+  ],
+  "verification": "Re-inspected current source and callers after reboot; verified exact source hashes and validated the contract JSON. No Figma calls, product source changes, tests, or build output changed or run."
+}

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "task": "form_field",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract. Product code and Figma were not changed.",
+  "manifest": {
+    "path": "docs/design-system/triad-manifest.json",
+    "kind": "component",
+    "figmaKeys": [
+      "Field/Default",
+      "Field/Required",
+      "Field/Error",
+      "Field/ReadOnly"
+    ],
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/form-field.tsx"
+    ],
+    "ledgerLookupOnly": {
+      "source": "docs/design-system/figma-state.json",
+      "ids": {
+        "Field/Default": "10:247",
+        "Field/Required": "10:251",
+        "Field/Error": "10:255",
+        "Field/ReadOnly": "10:260"
+      },
+      "warning": "Lookup context only; designer and verifier must inspect the current live nodes."
+    }
+  },
+  "api": {
+    "kind": "Single React wrapper around Base UI Field.Root; child controls are supplied by callers.",
+    "export": {
+      "name": "FormField",
+      "path": "apps/cms/src/components/atoms/form-field.tsx:40-79",
+      "barrel": "apps/cms/src/components/atoms/index.ts:11",
+      "refForwarding": false
+    },
+    "props": {
+      "children": "Required ReactNode. Rendered after optional label and description and before the field error. Supports one or more child nodes; there is no named FormField control slot or render prop.",
+      "className": "Optional string merged onto Field.Root after the source classes with cn(); callers use it to adjust the wrapper, for example className=\"mb-0\".",
+      "description": "Optional string help text. If truthy, renders Field.Description; associated automatically by Base UI for discoverable Base UI controls.",
+      "htmlFor": "Optional string forwarded to Field.Label. Needed for controls Base UI cannot discover itself, such as a raw file input.",
+      "labelId": "Optional explicit id forwarded to Field.Label, used by external controls such as CodeMirror with aria-labelledby.",
+      "descriptionId": "Optional explicit id forwarded to Field.Description, used when an external control needs an explicit aria-describedby association.",
+      "label": "Required ReactNode. Plain text is usual; a ReactNode can include visually hidden context or other inline content.",
+      "required": "Optional boolean; when truthy adds a visible * to the label. The source comment requires callers also set required on the child control for native constraint validation.",
+      "error": "Optional string for an externally supplied error. A truthy value sets Field.Root invalid and is always rendered in Field.Error; the markup adds data-field-error=\"\".",
+      "messages": "Optional Partial<Record<ValidityKey,string>> for Base UI constraint validation. ValidityKey is a private type containing valueMissing, typeMismatch, patternMismatch, tooShort, tooLong. Messages replace browser generic wording and render on Base UI validation (Form submit or blur) rather than in native browser bubbles. Field.Error nodes match each key."
+    },
+    "defaults": "No explicit default label text, width, height, spacing override, read-only state, disabled state, or control. `required`, `error`, `messages`, and `description` are absent unless supplied by the caller. Field.Root always uses validationMode=\"onBlur\".",
+    "state": "No React state, handlers, forwarded ref, or internal control. Base UI Field.Root supplies field validation/association state.",
+    "childrenOrSlots": "The only child API is required children: ReactNode. A child can be Input, Select, Switch/Toggle, NumberField content, a composite editor, or ordinary nodes. Do not invent FormField.Root/Label/Control/Description sub-exports; Field.* are private Base UI parts used by this wrapper.",
+    "publicBoundary": "FormField is the only FormField export. FormFieldProps, ValidityKey, and Base UI Field parts are not exported. FormField is a caller-side wrapper, not an input component.",
+    "exactImplementation": "export function FormField({ children, className, description, descriptionId, error, htmlFor, label, labelId, messages, required }: FormFieldProps) {\n  return (\n    <Field.Root\n      className={cn(\n        \"mb-4 grid gap-1.5 last:mb-0\",\n        \"data-invalid:[&_.cms-control-frame]:border-cms-danger data-invalid:[&_.cms-rich-text]:border-cms-danger\",\n        className\n      )}\n      invalid={error ? true : undefined}\n      validationMode=\"onBlur\"\n    >\n      <Field.Label className=\"flex items-center gap-1 text-ui font-medium text-cms-muted\" htmlFor={htmlFor} id={labelId}>\n        {label}\n        {required ? <span aria-hidden=\"true\" className=\"text-cms-danger\">*</span> : null}\n      </Field.Label>\n      {description ? <Field.Description className=\"m-0 text-ui text-cms-subtle\" id={descriptionId}>{description}</Field.Description> : null}\n      {children}\n      {error ? (\n        <Field.Error className=\"m-0 text-ui text-cms-danger\" data-field-error=\"\" match>{error}</Field.Error>\n      ) : messages ? (\n        (Object.entries(messages) as Array<[ValidityKey, string]>).map(([key, message]) => (\n          <Field.Error className=\"m-0 text-ui text-cms-danger\" key={key} match={key}>{message}</Field.Error>\n        ))\n      ) : (\n        <Field.Error className=\"m-0 text-ui text-cms-danger\" />\n      )}\n    </Field.Root>\n  );\n}",
+    "noExtraApi": "Do not add a FormField readOnly or disabled prop, a variant prop, a child control API, or an independently exported Label/Error part. Read-only and disabled semantics belong to the supplied child/caller."
+  },
+  "anatomyAndBehavior": {
+    "layout": "Field.Root is a vertical CSS grid with `gap-1.5` (6px) between rendered children. It has `mb-4` (16px) except when last child (`last:mb-0`). No width, max-width, min-height, or fixed height is set by the wrapper; its height is content-driven. Child width and minimum control geometry come from the supplied child component/caller.",
+    "order": [
+      "Field.Label (always)",
+      "Field.Description (only when description is truthy)",
+      "children",
+      "Field.Error (validation result if matched; external `error` is rendered when truthy)"
+    ],
+    "label": "Inline flex row, vertically centered, 4px gap; text-ui, medium weight, cms-muted. Required star is appended after label content and colored cms-danger, with aria-hidden=true. Label is always rendered, even when label content is a fragment.",
+    "description": "Optional Field.Description after the label and before children; m-0, text-ui and cms-subtle. This wrapper makes one string description; caller children can include additional Field.Description content as shown by SeoTextField.",
+    "externalError": "A truthy error prop sets Field.Root invalid=true. It outranks messages in rendering and produces a Field.Error with match and data-field-error=\"\"; it is always shown regardless of native validation. Root data-invalid selectors turn `.cms-control-frame` and `.cms-rich-text` descendant borders to cms-danger for composite controls. Base UI controls receive Field invalid state for their own invalid style.",
+    "messages": "If no truthy external error and messages is supplied, map entries to Field.Error with match=<validity key>. Base UI Field validation is configured onBlur; a containing Base UI Form also validates on submit. If neither error nor messages is supplied, render an empty Field.Error whose matched message can be provided by Base UI validation. The source does not show native browser validation bubbles.",
+    "associations": "Base UI Input, Select, Switch and NumberField parts associate with Field label/description automatically. For raw or external controls use htmlFor and/or explicit labelId and descriptionId, then wire the control to those IDs. FormField itself does not emit IDs by default.",
+    "required": "The star is presentation only. Caller must set `required` on the control too for native constraint validation. Read-only field callers usually omit FormField required because the required marker is meaningless when nothing can be edited; this is caller policy, not FormField behavior.",
+    "readOnly": "FormField has no readOnly prop or read-only style. A supplied child may use native/Base UI readOnly (e.g. Input); FormField label/help/spacing are otherwise unchanged. The editor has a separate caller-owned display treatment for read-only data using inputVariants({tone:\"display\"}); do not ascribe that treatment to FormField."
+  },
+  "tokensAndGeometry": {
+    "sourceClasses": {
+      "root": [
+        "mb-4",
+        "grid",
+        "gap-1.5",
+        "last:mb-0",
+        "data-invalid descendant border selectors",
+        "className merged last via cn()"
+      ],
+      "label": [
+        "flex",
+        "items-center",
+        "gap-1",
+        "text-ui",
+        "font-medium",
+        "text-cms-muted"
+      ],
+      "requiredMarker": [
+        "text-cms-danger",
+        "aria-hidden=true",
+        "literal *"
+      ],
+      "description": [
+        "m-0",
+        "text-ui",
+        "text-cms-subtle"
+      ],
+      "error": [
+        "m-0",
+        "text-ui",
+        "text-cms-danger"
+      ]
+    },
+    "values": {
+      "rootGap": "6px (gap-1.5, Tailwind spacing scale)",
+      "followingMargin": "16px bottom (mb-4), except last child = 0",
+      "labelMarkerGap": "4px (gap-1)",
+      "wrapperWidth": "Unconstrained by FormField; follows its parent. No max-width or fixed width.",
+      "wrapperHeight": "Intrinsic/content HUG; no fixed or minimum height.",
+      "wrapperSurface": "None; no wrapper background, border, radius or shadow.",
+      "fontFamily": "CMS sans stack: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif.",
+      "labelAndHelperType": "text-ui = 11.5px / 16px; label uses font-medium (500).",
+      "labelColor": "cms-muted #A8A8A7.",
+      "descriptionColor": "cms-subtle #9A9A98.",
+      "errorAndRequiredColor": "cms-danger #E4715C.",
+      "childControl": "Not sized/styled by FormField. Typical Input child is independently min-height 28px and w-full, but this is owned by inputVariants, not this wrapper."
+    },
+    "tokenSource": "apps/cms/src/theme.css:10-12, 23-25, 43, 63-64, 76-79; Tailwind spacing utilities in form-field.tsx:44,54,58,63,66,71,76.",
+    "note": "No FormField component-specific border or control token exists. Keep child input/control token mapping sourced from its own component triad."
+  },
+  "states": {
+    "Field/Default": "Required FormField label, no required star, no optional description/error unless passed, one supplied child (example uses Input). Wrapper remains an intrinsic vertical stack; empty Field.Error is not visible unless Base UI validation matches.",
+    "Field/Required": "Same wrapper anatomy with literal aria-hidden danger `*` after label. Example child also has required so a native/Base UI constraint can be enforced; the star alone does not validate.",
+    "Field/Error": "Example uses a truthy external `error`, which makes Field.Root invalid, exposes Field.Error with data-field-error, and styles associated/custom child frames invalid. For native keyed validation, use messages instead and show a matched Field.Error after blur or Form submit; external error takes precedence.",
+    "Field/ReadOnly": "No FormField prop/state change. Example supplies a native readOnly Input child; the label, spacing, wrapper and Input appearance remain source-equivalent to default. If showing the record editor display-style value instead, identify inputVariants({tone:\"display\"}) and trailing lock hint as separate caller-owned content, not FormField behavior."
+  },
+  "exactJsxExamples": {
+    "default": "<FormField label=\"Name\" description=\"Shown on the public site.\">\n  <Input placeholder=\"Enter a name\" />\n</FormField>",
+    "required": "<FormField label=\"Email\" required>\n  <Input autoComplete=\"email\" required type=\"email\" value={email} onChange={(event) => setEmail(event.target.value)} />\n</FormField>",
+    "externalError": "<FormField error=\"Enter a valid email address.\" label=\"Email\">\n  <Input type=\"email\" value={email} onChange={(event) => setEmail(event.target.value)} />\n</FormField>",
+    "nativeMessages": "<FormField label=\"Email\" messages={{ valueMissing: \"Enter your email address.\", typeMismatch: \"Enter a full email address, like name@studio.com.\" }} required>\n  <Input autoComplete=\"email\" required type=\"email\" value={email} onChange={(event) => setEmail(event.target.value)} />\n</FormField>",
+    "readOnly": "<FormField label=\"Record ID\" description=\"Assigned by the system.\">\n  <Input readOnly value=\"rec_01HZX4\" />\n</FormField>",
+    "manualAssociation": "<FormField description={field.helpText} descriptionId={descriptionId} htmlFor={uploadId} label={field.label} labelId={labelId}>\n  <CodeEditor id={uploadId} labelledBy={labelId} describedBy={field.helpText ? descriptionId : undefined} readOnly={fieldReadOnly} value={String(value)} />\n</FormField>"
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/screens/login-screen.tsx:42-67",
+      "fact": "Email and password fields are inside a Base UI Form. FormField gets required and keyed messages; the Input also gets native required. Submission validation displays messages below the field and focuses the first invalid control.",
+      "exactJsx": "<FormField label=\"Email\" messages={{ valueMissing: \"Enter your email address.\", typeMismatch: \"Enter a full email address, like name@studio.com.\" }} required>\n  <Input autoComplete=\"email\" onChange={(event) => setEmail(event.target.value)} required type=\"email\" value={email} />\n</FormField>"
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx:377-386",
+      "fact": "Model-driven textarea field passes help, external error, label, and required through FormField; native required and controlled value go to Textarea. Textarea minimum height is caller-selected and not imposed by FormField.",
+      "exactJsx": "<FormField error={error} description={field.helpText} label={field.label} required={field.required}>\n  <Textarea className={cn(\"resize-y\", fieldSize(field) === \"long\" ? \"min-h-72\" : \"min-h-22\")} onChange={(event) => onUpdateValue(field.key, event.target.value)} required={field.required} value={String(value)} />\n</FormField>"
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx:275-300",
+      "fact": "CodeEditor is an external composite. Caller threads htmlFor, labelId, and descriptionId explicitly; it separately receives the matching id, labelledBy, describedBy, readOnly and required props.",
+      "exactJsx": "<FormField error={error} description={field.helpText} descriptionId={descriptionId} htmlFor={uploadId} label={field.label} labelId={labelId} required={fieldReadOnly ? undefined : field.required}>\n  <CodeEditor id={uploadId} labelledBy={labelId} describedBy={field.helpText ? descriptionId : undefined} readOnly={fieldReadOnly} required={field.required} value={fieldReadOnly ? formatJsonDisplay(value) : String(value)} />\n</FormField>"
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx:335-370",
+      "fact": "The generic read-only display branch omits `required`; its child is a caller-composed div using inputVariants({tone:\"display\"}), whitespace-preserving text, and a trailing lock/calculator tooltip icon. The visual display treatment is not produced by FormField.",
+      "exactJsx": "<FormField error={error} description={field.helpText} label={field.label}>\n  <div className={cn(inputVariants({ tone: \"display\" }), \"min-w-0 whitespace-pre-wrap pr-8\", field.type === \"textarea\" && \"min-h-13 items-start py-1.5\")}>\n    {readOnlyDisplay(field, shown)}\n  </div>\n</FormField>"
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls-page.tsx:143-145",
+      "fact": "A separate setting labels a Toggle as “Read-only mode”; this controls a page-wide read-only prop and is not a FormField readOnly state."
+    }
+  ],
+  "acceptanceChecks": [
+    "Preserve exactly the four manifest keys and inspect the current native variants; the shared state names are documentation labels, not a React variant prop.",
+    "Represent the public API as one FormField wrapper with label, optional description/error/required/messages/association IDs/className and caller-supplied children only.",
+    "Show vertical HUG/content sizing and source spacing: 6px stack gap, 16px bottom margin except last child, 4px star-label gap. Do not freeze wrapper height or invent width/border/surface.",
+    "Keep label/help/error at 11.5px/16px; muted label, subtle description and danger required marker/error; label is medium weight.",
+    "Required specimen sets required both on FormField and on a control; star is literal, danger-colored and aria-hidden.",
+    "Error specimen preserves external-error precedence, Field.Root invalid state, data-field-error marker, and matching descendant invalid styling. Native messages show under Base UI validation and are not a browser bubble.",
+    "ReadOnly is shown as a caller child state. Do not invent FormField readOnly styling; demonstrate unchanged wrapper and accurately sourced child readOnly/display treatment.",
+    "Documentation JSX must be valid caller composition using exported FormField and a real child control; do not publish FormFieldProps, ValidityKey, Field parts, or fabricated subcomponents."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/form-field.tsx",
+      "lines": "5-80",
+      "supports": "Public props, internal Base UI Field composition, styling, associations, validation, required marker, and exact error precedence."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "lines": "11",
+      "supports": "FormField is the only public barrel export for this wrapper."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "10-12,23-25,43,63-64,76-79",
+      "supports": "Font stacks, semantic colors, text-ui scale, radius context and spacing grid."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "133-155",
+      "supports": "Child control sizing/style context and separate caller-owned display tone; not FormField styling."
+    },
+    {
+      "path": "apps/cms/src/screens/login-screen.tsx",
+      "lines": "42-67",
+      "supports": "Required + keyed validation messages composition and child required attr."
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "275-300,335-370,377-386",
+      "supports": "External label/description association, read-only display, and model-driven child/control composition."
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls-page.tsx",
+      "lines": "143-145",
+      "supports": "FormField wrapping a Toggle; page-level read-only mode is distinct from a FormField prop."
+    }
+  ],
+  "verification": "Read-only inspection of the triad manifest, current Figma state ledger lookup, FormField implementation and barrel, theme tokens, shared child control styles, and relevant callers. No product source edits, Figma operations, tests, builds or Git operations were performed."
+}

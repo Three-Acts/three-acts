@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_layout_root",
+  "role": "verify",
+  "independent": true,
+  "status": "FAIL",
+  "reviewedAt": "2026-11-08",
+  "sourceSnapshot": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "codeArtifact": {
+      "path": "output/figma/.triad-runtime/editor_layout_root/code.json",
+      "sha256": "1af0847d1da51c4ccc716210ed3c7c459e471985215eeb036437671897560fb8"
+    },
+    "declaredSourceHashesMatched": true
+  },
+  "designSnapshot": {
+    "path": "output/figma/.triad-runtime/editor_layout_root/design.json",
+    "sha256": "4d490b45c012c9733dea2e934b3b1cdd172c776cfb56359598470609a516930c",
+    "masterResponse": "verify-master-response.json",
+    "docsResponse": "verify-docs-response.json",
+    "masterRender": "verify-master-board.png",
+    "rootRender": "verify-root-component.png",
+    "docsRender": "verify-docs-board.png",
+    "rootInstanceRender": "verify-root-instance.png"
+  },
+  "scope": "EditorLayout.Root primitive and Root-owned common intro/docs. Header, Body, Footer part anatomy and the RecordEditor.Root wrapper integration remain sibling/cross-triad scope.",
+  "checks": {
+    "sourceApi": {
+      "status": "PASS",
+      "evidence": "Current Root uses Base UI useRender with defaultTagName section; native section props and optional children are forwarded; optional ref supports a single section ref or an array of non-null section refs; className is merged after flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg. No custom props, named React slots, or EditorLayout barrel namespace are claimed."
+    },
+    "nativeStructureAndAncestry": {
+      "status": "PASS",
+      "evidence": "Live file key KYhh7BX4OwVVbUPkaRwN7Z. Master 170:7603 and component 170:7606 are on Masters 60:2; slot 170:7607 is inside the component. Docs 170:8081 and its Root specimen 170:8128 are on Components — Layout 6:273. Specimen instance links to main component 170:7606."
+    },
+    "slotAndVisual": {
+      "status": "PASS",
+      "evidence": "Component has one generic Children SLOT property and no variants/custom props. Slot is transparent with no fill/stroke or spacing/padding. Root background is bound to Theme/color/bg (VariableID:6:207), explicit Dark mode, resolving to #1A1A19; specimen uses the same master and alias."
+    },
+    "sizingAndRecursiveAudit": {
+      "status": "PASS",
+      "evidence": "Master component/slot and documentation content hug height; Root fills horizontally and hugs vertically in its unbounded sample parent. No fixed height, actual GRID, vertical fixed-size node, or vertical fixed-primary-axis Auto Layout frame was found in recursive master (6 nodes) or docs (20 nodes) audits."
+    },
+    "sourceAndSyncDocs": {
+      "status": "PASS",
+      "evidence": "Editable CodeSync source value is apps/cms/src/components/editor/record-editor-layout.tsx and status is Synced; the board truthfully states this is manually reviewed, not a live watcher. Internal Layout.Root JSX matches current source contract. Consumer composition is exact RecordEditor.Root code and does not claim a public EditorLayout namespace."
+    },
+    "sizingExplanation": {
+      "status": "FAIL",
+      "evidence": "The visible Root API note names flex-1 and says there is no fixed height, while the standalone specimen HUGs vertically. The note does not explain that flex-1 only grows within a bounded parent flex layout, leaving the live example insufficiently clear about parent-relative sizing."
+    },
+    "renderReadability": {
+      "status": "PASS_WITH_OPEN_DOC_FIX",
+      "evidence": "Fresh independent exports show the master and docs board without clipping or overlap. The open note is a content clarification and requires a refreshed docs render after repair."
+    }
+  },
+  "finding": {
+    "owner": "/root/component_triads/editor_layout_root_design",
+    "severity": "blocking for PASS",
+    "request": "Add a concise source-backed sizing sentence explaining that the standalone example HUGs because its parent is unbounded and flex growth applies in a bounded host; refresh design.json, the recursive audit and docs render for focused re-review.",
+    "handoffRefreshed": false
+  },
+  "pendingCrossTriadScope": "Actual RecordEditor.Root four-part wrapper/slot forwarding is a separate wrapper-triad gate per parent direction; it does not block this standalone primitive verification.",
+  "testsRun": false,
+  "mutationsByVerifier": false,
+  "nativeMethod": "Read-only calls via node scripts/figma/triads/desktop-call.mjs under the approved shared broker. No role-local MCP or manual lease used."
+}

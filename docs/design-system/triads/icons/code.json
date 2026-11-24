@@ -1,0 +1,502 @@
+{
+  "artifact": "code",
+  "task": "icons",
+  "revision": 2,
+  "inspectedAt": "2026-11-07",
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 25-29, 59-60; installed release and package entry/peer metadata"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 1-5, 121-130; no icon export/wrapper; shared icon-button boxes are 24px bare and 28px raised (40px pointer-coarse)"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/cjs/lucide-react.js",
+      "evidence": "lines 12-22, 31-68, 80-100, 218-231; default SVG attributes, prop overrides, decorative aria-hidden default, forwardRef component factory"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 1-40; LucideIcon/LucideProps API; package-wide exports include all catalog public names"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "supplemental vector donor; raw 24x24 SVG geometry for each owned Icon/* key; not a product source file"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "peerDependencies": {
+      "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+    }
+  },
+  "publicComponentApi": {
+    "exportForm": "Named import of a React.forwardRef SVG component; ref targets SVGSVGElement.",
+    "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "acceptedProps": "All SVG element props, including className, width, height, color, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title, and children; callers normally style via className/text color and explicitly mark decorative use aria-hidden=\"true\".",
+    "forwardingAndDefaults": "The icon component forwards props/ref to SVG. With no aria-* / role / title prop, Lucide adds aria-hidden=\"true\"; callers can override that with explicit props.",
+    "defaults": {
+      "xmlns": "http://www.w3.org/2000/svg",
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-<icon-name>"
+      ]
+    },
+    "sizingBehavior": "size sets SVG width and height; width/height can override independently; viewBox uses the icon data size (24x24 for catalog glyphs). strokeWidth is in SVG viewBox units unless absoluteStrokeWidth is enabled. At size=13 with strokeWidth=2, nominal screen stroke is about 2 × 13/24 = 1.08px.",
+    "shapeBehavior": "Each icon is an independent SVG component with child SVG primitives (path/circle/line/rect/ellipse). No state, variants, children slot contract, or interaction behavior is added by the icon itself."
+  },
+  "sourceAndDesignReconciliation": {
+    "canonicalDesignTarget": {
+      "width": 16,
+      "height": 16,
+      "opticalStrokePx": 1
+    },
+    "sourceCallsiteBaseline": {
+      "commonExplicitSizePx": 13,
+      "svgViewBox": "24x24",
+      "lucideStrokeWidthUserUnits": 2,
+      "nominalRenderedStrokePxAt13": 1.08,
+      "explicitSizeRangePx": {
+        "min": 11,
+        "max": 22
+      },
+      "rangeEvidence": [
+        {
+          "path": "apps/cms/src/components/atoms/number-input.tsx",
+          "line": 38,
+          "jsx": "<ChevronUp size={11} />"
+        },
+        {
+          "path": "apps/cms/src/components/atoms/media-controls.tsx",
+          "line": 162,
+          "jsx": "<FileText aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />"
+        }
+      ]
+    },
+    "packageDefault": {
+      "width": 24,
+      "height": 24,
+      "strokeWidth": 2
+    },
+    "status": "Design ahead of source/callsite sizing. The CMS has no icon wrapper or shared icon rule in styles.ts. A 16px, 1px optical catalog master is not a literal rendering of the common size={13} callsite; preserving exact source geometry/stroke would require an explicit rendering-size/stroke reconciliation."
+  },
+  "stylesContext": {
+    "file": "apps/cms/src/components/atoms/styles.ts",
+    "iconSpecificExports": "none",
+    "sharedContainers": [
+      {
+        "export": "iconButtonVariants",
+        "line": 121,
+        "tone": "bare",
+        "sizeClass": "size-6",
+        "cssPx": 24,
+        "pointerCoarseSizeCssPx": 40
+      },
+      {
+        "export": "iconButtonVariants",
+        "line": 121,
+        "tone": "raised",
+        "sizeClass": "size-7",
+        "cssPx": 28,
+        "pointerCoarseSizeCssPx": 40
+      }
+    ],
+    "meaning": "These values size the enclosing button, not the SVG glyph. Icon fill/stroke colors inherit currentColor by default and may be overridden by SVG props."
+  },
+  "catalog": [
+    {
+      "catalogKey": "Icon/Plus",
+      "import": "{ Plus } from \"lucide-react\"",
+      "publicExport": "Plus",
+      "implementationExport": "Plus",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "plus",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/X",
+      "import": "{ X } from \"lucide-react\"",
+      "publicExport": "X",
+      "implementationExport": "X",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "x",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/ChevronDown",
+      "import": "{ ChevronDown } from \"lucide-react\"",
+      "publicExport": "ChevronDown",
+      "implementationExport": "ChevronDown",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "chevron-down",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/ChevronsUpDown",
+      "import": "{ ChevronsUpDown } from \"lucide-react\"",
+      "publicExport": "ChevronsUpDown",
+      "implementationExport": "ChevronsUpDown",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "chevrons-up-down",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevrons-up-down\" aria-hidden=\"true\"><path d=\"m7 15 5 5 5-5\"></path><path d=\"m7 9 5-5 5 5\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/ArrowLeft",
+      "import": "{ ArrowLeft } from \"lucide-react\"",
+      "publicExport": "ArrowLeft",
+      "implementationExport": "ArrowLeft",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "arrow-left",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-left\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/GripVertical",
+      "import": "{ GripVertical } from \"lucide-react\"",
+      "publicExport": "GripVertical",
+      "implementationExport": "GripVertical",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "grip-vertical",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-grip-vertical\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"12\" r=\"1\"></circle><circle cx=\"9\" cy=\"5\" r=\"1\"></circle><circle cx=\"9\" cy=\"19\" r=\"1\"></circle><circle cx=\"15\" cy=\"12\" r=\"1\"></circle><circle cx=\"15\" cy=\"5\" r=\"1\"></circle><circle cx=\"15\" cy=\"19\" r=\"1\"></circle></svg>"
+    },
+    {
+      "catalogKey": "Icon/Search",
+      "import": "{ Search } from \"lucide-react\"",
+      "publicExport": "Search",
+      "implementationExport": "Search",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "search",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg>"
+    },
+    {
+      "catalogKey": "Icon/Link2",
+      "import": "{ Link2 } from \"lucide-react\"",
+      "publicExport": "Link2",
+      "implementationExport": "Link2",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "link-2",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-link-2\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"></path><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"></path><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"></line></svg>"
+    },
+    {
+      "catalogKey": "Icon/Database",
+      "import": "{ Database } from \"lucide-react\"",
+      "publicExport": "Database",
+      "implementationExport": "Database",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "database",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-database\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"></path><path d=\"M3 12A9 3 0 0 0 21 12\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/FileText",
+      "import": "{ FileText } from \"lucide-react\"",
+      "publicExport": "FileText",
+      "implementationExport": "FileText",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "file-text",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-file-text\" aria-hidden=\"true\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"></path><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Settings2",
+      "import": "{ Settings2 } from \"lucide-react\"",
+      "publicExport": "Settings2",
+      "implementationExport": "Settings2",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "settings-2",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings-2\" aria-hidden=\"true\"><path d=\"M14 17H5\"></path><path d=\"M19 7h-9\"></path><circle cx=\"17\" cy=\"17\" r=\"3\"></circle><circle cx=\"7\" cy=\"7\" r=\"3\"></circle></svg>"
+    },
+    {
+      "catalogKey": "Icon/Image",
+      "import": "{ Image } from \"lucide-react\"",
+      "publicExport": "Image",
+      "implementationExport": "Image",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "image",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-image\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect><circle cx=\"9\" cy=\"9\" r=\"2\"></circle><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Upload",
+      "import": "{ Upload } from \"lucide-react\"",
+      "publicExport": "Upload",
+      "implementationExport": "Upload",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "upload",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\" aria-hidden=\"true\"><path d=\"M12 3v12\"></path><path d=\"m17 8-5-5-5 5\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/RefreshCw",
+      "import": "{ RefreshCw } from \"lucide-react\"",
+      "publicExport": "RefreshCw",
+      "implementationExport": "RefreshCw",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "refresh-cw",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-refresh-cw\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Trash2",
+      "import": "{ Trash2 } from \"lucide-react\"",
+      "publicExport": "Trash2",
+      "implementationExport": "Trash",
+      "implementationExportIsAlias": true,
+      "sourceVectorName": "trash",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash lucide-trash-2\" aria-hidden=\"true\"><path d=\"M10 11v6\"></path><path d=\"M14 11v6\"></path><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"></path><path d=\"M3 6h18\"></path><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Check",
+      "import": "{ Check } from \"lucide-react\"",
+      "publicExport": "Check",
+      "implementationExport": "Check",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "check",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/CircleCheck",
+      "import": "{ CircleCheck } from \"lucide-react\"",
+      "publicExport": "CircleCheck",
+      "implementationExport": "CircleCheck",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "circle-check",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check lucide-check-circle-2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m16 9-5.5 5.5L8 12\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Clock",
+      "import": "{ Clock } from \"lucide-react\"",
+      "publicExport": "Clock",
+      "implementationExport": "Clock",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "clock",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6l4 2\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Pencil",
+      "import": "{ Pencil } from \"lucide-react\"",
+      "publicExport": "Pencil",
+      "implementationExport": "Pencil",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "pencil",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/EyeOff",
+      "import": "{ EyeOff } from \"lucide-react\"",
+      "publicExport": "EyeOff",
+      "implementationExport": "EyeOff",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "eye-off",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-eye-off\" aria-hidden=\"true\"><path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"></path><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"></path><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"></path><path d=\"m2 2 20 20\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Ellipsis",
+      "import": "{ Ellipsis } from \"lucide-react\"",
+      "publicExport": "Ellipsis",
+      "implementationExport": "Ellipsis",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "ellipsis",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-ellipsis lucide-more-horizontal\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1\"></circle><circle cx=\"19\" cy=\"12\" r=\"1\"></circle><circle cx=\"5\" cy=\"12\" r=\"1\"></circle></svg>"
+    },
+    {
+      "catalogKey": "Icon/Globe",
+      "import": "{ Globe } from \"lucide-react\"",
+      "publicExport": "Globe",
+      "implementationExport": "Globe",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "globe",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-globe\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"></path><path d=\"M2 12h20\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Bold",
+      "import": "{ Bold } from \"lucide-react\"",
+      "publicExport": "Bold",
+      "implementationExport": "Bold",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "bold",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bold\" aria-hidden=\"true\"><path d=\"M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Italic",
+      "import": "{ Italic } from \"lucide-react\"",
+      "publicExport": "Italic",
+      "implementationExport": "Italic",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "italic",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-italic\" aria-hidden=\"true\"><line x1=\"19\" x2=\"10\" y1=\"4\" y2=\"4\"></line><line x1=\"14\" x2=\"5\" y1=\"20\" y2=\"20\"></line><line x1=\"15\" x2=\"9\" y1=\"4\" y2=\"20\"></line></svg>"
+    },
+    {
+      "catalogKey": "Icon/List",
+      "import": "{ List } from \"lucide-react\"",
+      "publicExport": "List",
+      "implementationExport": "List",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "list",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list\" aria-hidden=\"true\"><path d=\"M3 5h.01\"></path><path d=\"M3 12h.01\"></path><path d=\"M3 19h.01\"></path><path d=\"M8 5h13\"></path><path d=\"M8 12h13\"></path><path d=\"M8 19h13\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Code",
+      "import": "{ Code } from \"lucide-react\"",
+      "publicExport": "Code",
+      "implementationExport": "Code",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "code",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-code\" aria-hidden=\"true\"><path d=\"m16 18 6-6-6-6\"></path><path d=\"m8 6-6 6 6 6\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Quote",
+      "import": "{ Quote } from \"lucide-react\"",
+      "publicExport": "Quote",
+      "implementationExport": "Quote",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "quote",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-quote\" aria-hidden=\"true\"><path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"></path><path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Undo",
+      "import": "{ Undo } from \"lucide-react\"",
+      "publicExport": "Undo",
+      "implementationExport": "Undo",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "undo",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-undo\" aria-hidden=\"true\"><path d=\"M3 7v6h6\"></path><path d=\"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Redo",
+      "import": "{ Redo } from \"lucide-react\"",
+      "publicExport": "Redo",
+      "implementationExport": "Redo",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "redo",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-redo\" aria-hidden=\"true\"><path d=\"M21 7v6h-6\"></path><path d=\"M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Type",
+      "import": "{ Type } from \"lucide-react\"",
+      "publicExport": "Type",
+      "implementationExport": "Type",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "type",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-type\" aria-hidden=\"true\"><path d=\"M12 4v16\"></path><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"></path><path d=\"M9 20h6\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/ExternalLink",
+      "import": "{ ExternalLink } from \"lucide-react\"",
+      "publicExport": "ExternalLink",
+      "implementationExport": "ExternalLink",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "external-link",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-external-link\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"></path><path d=\"M10 14 21 3\"></path><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Lock",
+      "import": "{ Lock } from \"lucide-react\"",
+      "publicExport": "Lock",
+      "implementationExport": "Lock",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "lock",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-lock\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"></rect><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Copy",
+      "import": "{ Copy } from \"lucide-react\"",
+      "publicExport": "Copy",
+      "implementationExport": "Copy",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "copy",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-copy\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/LogOut",
+      "import": "{ LogOut } from \"lucide-react\"",
+      "publicExport": "LogOut",
+      "implementationExport": "LogOut",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "log-out",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-out\" aria-hidden=\"true\"><path d=\"m16 17 5-5-5-5\"></path><path d=\"M21 12H9\"></path><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Menu",
+      "import": "{ Menu } from \"lucide-react\"",
+      "publicExport": "Menu",
+      "implementationExport": "Menu",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "menu",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-menu\" aria-hidden=\"true\"><path d=\"M4 5h16\"></path><path d=\"M4 12h16\"></path><path d=\"M4 19h16\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/CheckSquare",
+      "import": "{ CheckSquare } from \"lucide-react\"",
+      "publicExport": "CheckSquare",
+      "implementationExport": "SquareCheckBig",
+      "implementationExportIsAlias": true,
+      "sourceVectorName": "square-check-big",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-check-big lucide-check-square\" aria-hidden=\"true\"><path d=\"M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344\"></path><path d=\"m9 11 3 3L22 4\"></path></svg>"
+    },
+    {
+      "catalogKey": "Icon/Circle",
+      "import": "{ Circle } from \"lucide-react\"",
+      "publicExport": "Circle",
+      "implementationExport": "Circle",
+      "implementationExportIsAlias": false,
+      "sourceVectorName": "circle",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle></svg>"
+    },
+    {
+      "catalogKey": "Icon/AlertCircle",
+      "import": "{ AlertCircle } from \"lucide-react\"",
+      "publicExport": "AlertCircle",
+      "implementationExport": "CircleAlert",
+      "implementationExportIsAlias": true,
+      "sourceVectorName": "circle-alert",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-alert lucide-alert-circle\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"></line><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"></line></svg>"
+    },
+    {
+      "catalogKey": "Icon/Loader2",
+      "import": "{ Loader2 } from \"lucide-react\"",
+      "publicExport": "Loader2",
+      "implementationExport": "LoaderCircle",
+      "implementationExportIsAlias": true,
+      "sourceVectorName": "loader-circle",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle lucide-loader-2\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>"
+    }
+  ],
+  "acceptanceChecks": [
+    "All 39 Icon/* keys are named exports/importable from lucide-react 1.43.0 and use the matching supplied SVG donor geometry.",
+    "Master catalog geometry uses a 16x16 frame and optical 1px stroke as requested; report Design ahead of source and retain raw 24x24/2 user-unit vector evidence.",
+    "Do not infer the 24px or 28px icon-button container as the glyph size; source callsites commonly set size={13}, and inspected explicit callsite sizes range from 11px to 22px.",
+    "Use currentColor-based single-color line icons; preserve native path/circle/line/rect/ellipse geometry and round line caps/joins.",
+    "Icons remain decorative vector components, not stateful controls; accessibility label/role handling is a caller concern."
+  ],
+  "sourceCallsiteExamples": [
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "2, 172-177",
+      "importLine": "import { CheckSquare, Download, Plus, Trash2, Upload, X } from \"lucide-react\";",
+      "jsx": "<Button data-toolbar-action=\"create\" variant=\"primary\" {...props}>\n  <Plus size={13} />\n  New {label}\n</Button>",
+      "catalogKey": "Icon/Plus"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/search-input.tsx",
+      "lines": "2, 29",
+      "importLine": "import { Search } from \"lucide-react\";",
+      "jsx": "<Search size={14} aria-hidden=\"true\" />",
+      "catalogKey": "Icon/Search"
+    },
+    {
+      "path": "apps/cms/src/components/editor/reference-control.tsx",
+      "lines": "2, 60",
+      "importLine": "import { Link2 } from \"lucide-react\";",
+      "jsx": "<Link2 aria-hidden=\"true\" className=\"shrink-0 text-cms-connection\" size={13} />",
+      "catalogKey": "Icon/Link2"
+    }
+  ]
+}

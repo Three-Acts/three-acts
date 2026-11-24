@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_layout_footer",
+  "role": "design",
+  "revision": 2,
+  "status": "ready_for_independent_verification",
+  "sourceArtifact": {
+    "path": "output/figma/.triad-runtime/editor_layout_footer/code.json",
+    "revision": 1,
+    "sha256": "5c1bcf50831b15c1987af33d0c9f95443154e690926be69571b473a7bccb53fc"
+  },
+  "sourceParity": {
+    "status": "PASS_SOURCE_CONTRACT_AND_WORKTREE",
+    "currentWorktreeHash": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+    "footerSource": "apps/cms/src/components/editor/record-editor-layout.tsx:94-96",
+    "exactImplementation": "export function Footer({ className, ...props }: ComponentPropsWithRef<\"footer\">) {\n  return <footer className={cn(\"flex shrink-0 flex-wrap items-center gap-2 border-t border-cms-line px-3 py-2\", className)} {...props} />;\n}",
+    "api": "Semantic <footer> with native ComponentPropsWithRef<'footer'>, optional className, native ref/DOM props, and arbitrary optional children; no custom props, named slots, variants, local state or interaction.",
+    "sourceLayout": "Row flex, shrink-0, flex-wrap, items-center, gap 8px, border-top 1px, horizontal padding 12px and vertical padding 8px. Height is content-driven and grows with wrapping. No fixed/minimum height or explicit width, background, typography, radius or shadow.",
+    "sourcePaint": "border-cms-line is the only authored paint and uses --color-cms-line (#2A2929). The refreshed ledger maps Theme/color/line to VariableID:6:210; live binding remains unverified.",
+    "callerBoundary": "The public composition is RecordEditor.Footer with Duplicate, Discard and Delete children. Compact suppression is owned by RecordEditor.Footer, not this layout primitive; the controls are caller-owned children.",
+    "moduleBoundary": "No EditorLayout namespace is re-exported. Preserve the family heading/shared sync owner and sibling Root/Header/Body docs.",
+    "lastRechecked": "2026-11-08",
+    "footerImplementationUnchanged": true,
+    "notes": "The working tree contains unrelated Root/ref edits in the same source file; the Footer lines and full source hash match the code contract."
+  },
+  "scope": {
+    "owner": "Only the EditorLayout.Footer native component, its dedicated Masters parent frame, and its unique Layout docs board.",
+    "preserve": [
+      "The shared EditorLayout family intro and CodeSync authored by editor_layout_root",
+      "Root, Header and Body anatomy and sibling sections",
+      "Shared Doc/CodeSync, token collections, styles and action control masters",
+      "RecordEditor.Footer master and docs, including nodes 12:108, 69:414, 69:404, 69:469 and 69:470."
+    ],
+    "nativeLeadOnly": {
+      "ledgerComponentName": "EditorFooter",
+      "candidateNodeId": "12:108",
+      "ledgerSource": "docs/design-system/figma-state.json",
+      "status": "Unverified candidate only; its actual component identity and PAGE ancestor must be read live before any native claim or mutation."
+    },
+    "nativeOwnedNodes": {
+      "componentId": "170:8902",
+      "masterParentId": "170:8666",
+      "docsBoardId": "170:9162",
+      "componentPropertyDefinitions": {
+        "Children#63:1": {
+          "type": "SLOT",
+          "meaning": "Figma-only authoring area mapping to React native optional children; not an added named React prop."
+        }
+      }
+    }
+  },
+  "preparedDesign": {
+    "individualPart": "A single semantic generic footer wrapper copied into a separate EditorLayout.Footer component. The wrapper has a Figma Children slot populated with linked Button instances as an optional-caller-content example; the slot contents are not source defaults or Footer-owned actions.",
+    "compositionExample": "The docs show the real public call <RecordEditor.Footer><RecordEditor.Duplicate /><RecordEditor.Discard /><RecordEditor.Delete /></RecordEditor.Footer>. The visual sample uses linked generic Button instances as stand-ins for those caller-owned parts. RecordEditor.Footer owns compact suppression; the low-level Footer does not.",
+    "layout": {
+      "direction": "Horizontal Auto Layout",
+      "wrap": true,
+      "crossAxis": "CENTER",
+      "gapPx": 8,
+      "rowGapPx": 8,
+      "paddingPx": {
+        "top": 8,
+        "right": 12,
+        "bottom": 8,
+        "left": 12
+      },
+      "topBorderPx": 1,
+      "sideAndBottomBorderPx": 0,
+      "height": "HUG/content-driven, with no min/max height; grows when its Children slot wraps",
+      "width": "FILL inside a bounded vertical editor parent, matching cross-axis stretch",
+      "grid": "No native GRID"
+    },
+    "tokenReuse": "Footer top stroke is bound to Theme/color/line VariableID:6:210. Gap and vertical padding use Spacing/sm VariableID:6:261 (8px); horizontal padding uses Spacing/md VariableID:6:262 (12px); top weight uses Layout/border/default VariableID:6:255 (1px). The live Theme collection default is Dark mode 6:6 and resolves the line alias to #2A2929.",
+    "authoringBoundary": "The Figma Children slot represents the source React children prop only; it does not add a custom prop or named React slot. Duplicate, Discard and Delete are sample child instances and remain caller-owned."
+  },
+  "nativeReviewPlan": {
+    "required": [
+      "Verify the new Footer component and the unique docs board by live ID, with actual PAGE ancestry.",
+      "Recursively audit HUG/FILL, source-backed button minima, color and spacing bindings, zero actual GRID, and no fixed-height layout containers.",
+      "Review current master and docs exports independently against the Footer source contract."
+    ],
+    "transport": "Shared Desktop broker via node scripts/figma/triads/desktop-call.mjs; no role-local MCP or manual lease.",
+    "preparedScripts": [
+      "native-create-footer.js",
+      "native-resume-footer.js",
+      "native-resume-footer-request.json",
+      "native-resume-footer-preflight.json"
+    ],
+    "completed": [
+      "Read live Masters page 60:2 and Components — Layout page 6:273.",
+      "Confirmed legacy candidate 12:108 is RecordEditor.Footer under RecordEditor / Master 69:414, owned elsewhere and left untouched.",
+      "Resolved exact live Theme/Spacing/Layout variable aliases and default Dark mode.",
+      "Created and exported Footer master/component and unique Layout docs board."
+    ]
+  },
+  "nativeChanges": {
+    "figmaCallsMade": true,
+    "inspectedNodeIds": [
+      "60:2",
+      "6:273",
+      "12:108",
+      "69:414",
+      "170:8666",
+      "170:8902",
+      "170:8903",
+      "170:9162",
+      "38:56",
+      "41:365",
+      "41:443"
+    ],
+    "actualAncestorPageIds": [
+      "60:2",
+      "6:273"
+    ],
+    "createdNodeIds": [
+      "170:8666",
+      "170:8899",
+      "170:8900",
+      "170:8901",
+      "170:8902",
+      "170:8903",
+      "170:9144",
+      "I170:9144;41:366",
+      "I170:9144;41:366;17:7",
+      "I170:9144;41:366;17:8",
+      "I170:9144;41:366;17:9",
+      "I170:9144;41:370",
+      "170:9150",
+      "I170:9150;41:366",
+      "I170:9150;41:366;17:7",
+      "I170:9150;41:366;17:8",
+      "I170:9150;41:366;17:9",
+      "I170:9150;41:370",
+      "170:9156",
+      "I170:9156;41:444",
+      "I170:9156;41:444;17:7",
+      "I170:9156;41:444;17:8",
+      "I170:9156;41:444;17:9",
+      "I170:9156;41:448",
+      "170:9162",
+      "170:9163",
+      "170:9164",
+      "170:9165",
+      "170:9166",
+      "170:9167",
+      "170:9168",
+      "I170:9168;38:57",
+      "170:9170",
+      "170:9171",
+      "170:9172",
+      "170:9173",
+      "170:9174",
+      "170:9175",
+      "170:9176",
+      "170:9177",
+      "170:9178",
+      "170:9179",
+      "170:9180",
+      "170:9181",
+      "170:9182",
+      "170:9183",
+      "170:9184",
+      "I170:9184;38:57",
+      "170:9186",
+      "170:9187",
+      "170:9188",
+      "I170:9188;170:8903",
+      "I170:9188;170:9144",
+      "I170:9188;170:9144;41:366",
+      "I170:9188;170:9144;41:366;17:7",
+      "I170:9188;170:9144;41:366;17:8",
+      "I170:9188;170:9144;41:366;17:9",
+      "I170:9188;170:9144;41:370",
+      "I170:9188;170:9150",
+      "I170:9188;170:9150;41:366",
+      "I170:9188;170:9150;41:366;17:7",
+      "I170:9188;170:9150;41:366;17:8",
+      "I170:9188;170:9150;41:366;17:9",
+      "I170:9188;170:9150;41:370",
+      "I170:9188;170:9156",
+      "I170:9188;170:9156;41:444",
+      "I170:9188;170:9156;41:444;17:7",
+      "I170:9188;170:9156;41:444;17:8",
+      "I170:9188;170:9156;41:444;17:9",
+      "I170:9188;170:9156;41:448",
+      "170:9208"
+    ],
+    "mutatedNodeIds": [
+      "170:8666",
+      "170:8902",
+      "170:8903",
+      "170:9144",
+      "170:9150",
+      "170:9156",
+      "170:9162"
+    ],
+    "deletedNodeIds": [],
+    "removedOnlyNewCloneNodes": [
+      "170:8904",
+      "170:8905",
+      "170:8906"
+    ],
+    "tokenAndStyleBindings": [
+      {
+        "nodeId": "170:8902",
+        "field": "strokes[0].color",
+        "variableId": "VariableID:6:210",
+        "alias": "Theme/color/line",
+        "darkValue": "#2A2929"
+      },
+      {
+        "nodeId": "170:8902",
+        "field": "strokeTopWeight",
+        "variableId": "VariableID:6:255",
+        "alias": "Layout/border/default",
+        "value": 1
+      },
+      {
+        "nodeId": "170:8902",
+        "field": "itemSpacing and counterAxisSpacing",
+        "variableId": "VariableID:6:261",
+        "alias": "Spacing/sm",
+        "value": 8
+      },
+      {
+        "nodeId": "170:8902",
+        "field": "paddingTop and paddingBottom",
+        "variableId": "VariableID:6:261",
+        "alias": "Spacing/sm",
+        "value": 8
+      },
+      {
+        "nodeId": "170:8902",
+        "field": "paddingLeft and paddingRight",
+        "variableId": "VariableID:6:262",
+        "alias": "Spacing/md",
+        "value": 12
+      }
+    ],
+    "screenshots": [
+      "output/figma/.triad-runtime/editor_layout_footer/native-footer-master-final.png",
+      "output/figma/.triad-runtime/editor_layout_footer/native-footer-docs-final.png"
+    ],
+    "statePatches": [
+      {
+        "kind": "component",
+        "name": "EditorLayout.Footer",
+        "id": "170:8902"
+      },
+      {
+        "kind": "master-parent",
+        "name": "EditorLayout.Footer / Master",
+        "id": "170:8666",
+        "pageId": "60:2"
+      },
+      {
+        "kind": "docs-board",
+        "name": "EditorLayout.Footer",
+        "id": "170:9162",
+        "pageId": "6:273"
+      }
+    ],
+    "globalLedgerChanged": false,
+    "productSourceChanged": false,
+    "testsRun": false
+  },
+  "nativeEvidence": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "liveResponse": "output/figma/.triad-runtime/editor_layout_footer/native-resume-footer-broker-response.json",
+    "parsedResult": "output/figma/.triad-runtime/editor_layout_footer/native-resume-footer-result.json",
+    "request": "output/figma/.triad-runtime/editor_layout_footer/native-resume-footer-request.json",
+    "preflight": "output/figma/.triad-runtime/editor_layout_footer/native-resume-footer-preflight.json",
+    "responseNodeIds": {
+      "component": "170:8902",
+      "masterParent": "170:8666",
+      "docsBoard": "170:9162",
+      "childrenSlot": "170:8903",
+      "buttonExamples": [
+        "170:9144",
+        "170:9150",
+        "170:9156"
+      ]
+    },
+    "pageAncestry": {
+      "masterParent": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "component": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "docsBoard": {
+        "id": "6:273",
+        "name": "Components — Layout"
+      }
+    },
+    "component": {
+      "type": "COMPONENT",
+      "width": 1000,
+      "height": 41,
+      "layoutMode": "HORIZONTAL",
+      "layoutWrap": "WRAP",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "itemSpacing": 8,
+      "counterAxisSpacing": 8,
+      "padding": {
+        "top": 8,
+        "right": 12,
+        "bottom": 8,
+        "left": 12
+      },
+      "strokeWeights": {
+        "top": 1,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "minHeight": null,
+      "maxHeight": null,
+      "propertyDefinitions": {
+        "Children#63:1": {
+          "type": "SLOT"
+        }
+      },
+      "slot": {
+        "id": "170:8903",
+        "layoutMode": "HORIZONTAL",
+        "layoutWrap": "WRAP",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "itemSpacing": 8,
+        "counterAxisSpacing": 8
+      },
+      "buttons": [
+        {
+          "id": "170:9144",
+          "name": "Duplicate · caller child",
+          "type": "INSTANCE",
+          "mainComponentId": "41:365",
+          "mainComponentName": "Size=sm, Variant=Normal, State=Default",
+          "label": "Duplicate"
+        },
+        {
+          "id": "170:9150",
+          "name": "Discard · caller child",
+          "type": "INSTANCE",
+          "mainComponentId": "41:365",
+          "mainComponentName": "Size=sm, Variant=Normal, State=Default",
+          "label": "Discard"
+        },
+        {
+          "id": "170:9156",
+          "name": "Delete · caller child",
+          "type": "INSTANCE",
+          "mainComponentId": "41:443",
+          "mainComponentName": "Size=sm, Variant=Danger, State=Default",
+          "label": "Delete"
+        }
+      ]
+    },
+    "visualAudit": {
+      "component": {
+        "descendantCount": 20,
+        "gridNodes": [],
+        "fixedHeightContainers": [],
+        "positiveMinHeights": [
+          {
+            "id": "170:9144",
+            "name": "Duplicate · caller child",
+            "minHeight": 24,
+            "path": "EditorLayout.Footer / Children / Duplicate · caller child"
+          },
+          {
+            "id": "170:9150",
+            "name": "Discard · caller child",
+            "minHeight": 24,
+            "path": "EditorLayout.Footer / Children / Discard · caller child"
+          },
+          {
+            "id": "170:9156",
+            "name": "Delete · caller child",
+            "minHeight": 24,
+            "path": "EditorLayout.Footer / Children / Delete · caller child"
+          }
+        ],
+        "hugHeightCount": 11,
+        "fillHeightCount": 0
+      },
+      "docs": {
+        "descendantCount": 47,
+        "gridNodes": [],
+        "fixedHeightContainers": [],
+        "positiveMinHeights": [
+          {
+            "id": "I170:9188;170:9144",
+            "name": "Duplicate · caller child",
+            "minHeight": 24,
+            "path": "EditorLayout.Footer / Application composition / Footer visual example row / EditorLayout.Footer · caller children example / Children / Duplicate · caller child"
+          },
+          {
+            "id": "I170:9188;170:9150",
+            "name": "Discard · caller child",
+            "minHeight": 24,
+            "path": "EditorLayout.Footer / Application composition / Footer visual example row / EditorLayout.Footer · caller children example / Children / Discard · caller child"
+          },
+          {
+            "id": "I170:9188;170:9156",
+            "name": "Delete · caller child",
+            "minHeight": 24,
+            "path": "EditorLayout.Footer / Application composition / Footer visual example row / EditorLayout.Footer · caller children example / Children / Delete · caller child"
+          }
+        ],
+        "hugHeightCount": 38,
+        "fillHeightCount": 0
+      }
+    },
+    "masterExport": {
+      "path": "output/figma/.triad-runtime/editor_layout_footer/native-footer-master-final.png",
+      "sourceResponseImage": 0
+    },
+    "docsExport": {
+      "path": "output/figma/.triad-runtime/editor_layout_footer/native-footer-docs-final.png",
+      "sourceResponseImage": 1
+    }
+  },
+  "recoveryHistory": [
+    {
+      "event": "Initial component search and candidate inspection",
+      "outcome": "Candidate 12:108 resolved as RecordEditor.Footer; left untouched."
+    },
+    {
+      "event": "Read-only variable inspector used deprecated .mainComponent accessor",
+      "outcome": "Read failed before mutation; corrected to getMainComponentAsync."
+    },
+    {
+      "event": "Three write preconditions stopped before canvas creation",
+      "outcome": "Corrected page ancestry check and resolved Doc text styles by current ledger IDs."
+    },
+    {
+      "event": "Theme mode API stopped with partial owned Master frame/component",
+      "outcome": "Inspected live state; resumed the exact owned nodes 170:8666 and 170:8902. No duplicates or unrelated nodes were created."
+    }
+  ],
+  "independentVerification": {
+    "status": "pending",
+    "handoffTarget": "/root/component_triads/editor_layout_footer_verify",
+    "limitations": "The designer captured current native exports and recursive source-aligned layout audit. Independent verifier must re-read live node state and review both current renders before PASS."
+  }
+}

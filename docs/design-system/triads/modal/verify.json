@@ -1,0 +1,109 @@
+{
+  "artifact": "component-verification",
+  "componentId": "modal",
+  "task": "Modal",
+  "role": "verify",
+  "status": "PASS",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "codeArtifact": "/tmp/three-acts-figma-triads/modal/code.json",
+  "codeArtifactRevision": 1,
+  "designArtifact": "/tmp/three-acts-figma-triads/modal/design.json",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "masterPage": {
+      "id": "60:2",
+      "name": "Masters"
+    },
+    "docsPage": {
+      "id": "6:274",
+      "name": "Components — Overlays"
+    },
+    "masterBoard": "103:2757",
+    "component": "103:2760",
+    "docsBoard": "105:3698",
+    "composedExample": "105:3737",
+    "syncInstance": "105:3701"
+  },
+  "checks": [
+    {
+      "criterion": "Public API and internal anatomy",
+      "status": "PASS",
+      "evidence": "Source exports only Modal with required children, onClose, open, title and optional footer/className. The Figma component exposes only a title text property and visual slots for required children and optional footer; docs explain controlled open/onClose and show className only in the real caller example. Header, close action, body viewport and footer wrapper are labelled internal, with no separate public exports or invented size/loading props."
+    },
+    {
+      "criterion": "Open/close and focus behavior",
+      "status": "PASS",
+      "evidence": "Source passes controlled open to Dialog.Root and calls onClose when Base UI requests false; the native close button calls onClose directly. Installed @base-ui/react 1.9.0 declarations and implementation confirm modal=true by default, Escape and allowed outside/backdrop dismissal, focus management, scroll lock, and restoration behavior. The board says close, Escape and backdrop presses request closure and that the parent owns open. This is source/package inspection; no browser interaction was run."
+    },
+    {
+      "criterion": "Sizing and responsive HUG/FILL constraints",
+      "status": "PASS",
+      "evidence": "Live master Modal 103:2760 is 560px preferred width, vertical Auto Layout, HUG height, source maxHeight 765px. Header 103:2761 is HUG/minHeight 40; close BareIconButton 103:2763 is HUG on both axes with minWidth/minHeight 24 and remains attached to main component 99:1544. Body and footer slots, example content, footer controls, title and body text are HUG vertically; footer buttons HUG and FILL only their horizontal parent row. The 720px caller instance 105:3737 is HUG vertically and capped at 357px in its 420px viewport. Source viewport-width cap (viewport minus 48px) is documented. Fixed geometry is limited to the viewport and intrinsic icon/vector layers."
+    },
+    {
+      "criterion": "Tokens and shared styles",
+      "status": "PASS",
+      "evidence": "Live variable bindings resolve through Base, Theme, Layout and Spacing collections. The popup uses Theme background, border and text roles; Layout radius/border/chrome roles; Spacing values; and the shared CMS/Popup effect style. Title/body typography bindings resolve to the documented 13px/20 and 11.5px/16 scales."
+    },
+    {
+      "criterion": "Docs board and source alignment",
+      "status": "PASS",
+      "evidence": "The live Overlays page contains the Modal section, correct source path, reusable Doc/Code sync instance in Design ahead state, editable exact caller JSX, four internal anatomy cards, source sizing notes, alignment note, and the composed ImportDialog example. The code snippet passes onClose={canClose}; footer buttons are caller content. The Design ahead badge correctly reflects the shared 16px/1px Figma X versus source Lucide X at 15px/2px."
+    },
+    {
+      "criterion": "Auto Layout and GRID constraint",
+      "status": "PASS",
+      "evidence": "Recursive live audits of the Modal master and documentation board found no GRID nodes. Content and documentation rows use horizontal/vertical Auto Layout; the composed example's fixed backdrop frame is viewport overlay geometry."
+    },
+    {
+      "criterion": "Rendered composition",
+      "status": "PASS",
+      "evidence": "Independently captured the live docs board through the official Figma screenshot tool at 1048×1106. It matches the refreshed local final render: title/status/source are visible, code and anatomy notes are legible, and the centered 720px Modal shows its title, body copy, close control and both caller buttons without clipping."
+    }
+  ],
+  "sourceFollowup": {
+    "status": "DOCUMENTED",
+    "detail": "Source uses a plain aria-labeled BareIconButton rather than Dialog.Close. The design faithfully uses the BareIconButton master and does not claim Dialog.Close-specific semantics. Installed Base UI 1.9 recommends Dialog.Close for touch screen-reader escape; this remains a source-level follow-up, outside this design verification."
+  },
+  "limitations": [
+    "Open/close and focus behavior were checked against Modal source plus installed Base UI 1.9 declarations/implementation; this static Figma review did not exercise the CMS in a browser.",
+    "The responsive viewport cap is source-backed and documented; the live render is the 984×420 desktop composition, not a narrow viewport stress render."
+  ],
+  "evidence": {
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/modal.tsx",
+      "apps/cms/src/components/atoms/styles.ts",
+      "apps/cms/src/components/atoms/scroll-area.tsx",
+      "apps/cms/src/components/import/import-dialog.tsx",
+      "apps/cms/src/theme.css",
+      "apps/cms/src/styles.css",
+      "node_modules/@base-ui/react/dialog/root/DialogRoot.d.ts",
+      "node_modules/@base-ui/react/dialog/popup/DialogPopup.d.ts",
+      "node_modules/@base-ui/react/dialog/root/useDialogRoot.mjs",
+      "node_modules/@base-ui/react/dialog/popup/DialogPopup.mjs"
+    ],
+    "liveScreenshots": [
+      {
+        "nodeId": "105:3698",
+        "path": "/tmp/three-acts-figma-triads/modal/modal-docs-final.png",
+        "dimensions": "1048 × 1106",
+        "capture": "official Figma screenshot rechecked after the sizing repair"
+      }
+    ],
+    "repairRechecked": [
+      {
+        "nodeId": "103:2761",
+        "finding": "Header is HUG with minHeight 40px."
+      },
+      {
+        "nodeId": "103:2763",
+        "finding": "Close BareIconButton is HUG with minWidth/minHeight 24px and remains attached to 99:1544."
+      }
+    ],
+    "gridAudit": {
+      "master": [],
+      "documentation": []
+    }
+  }
+}

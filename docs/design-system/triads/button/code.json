@@ -1,0 +1,328 @@
+{
+  "agent": "button_code",
+  "scope": "read_only_product_source",
+  "component": {
+    "name": "Button",
+    "module": "apps/cms/src/components/atoms/button.tsx",
+    "barrelExport": "apps/cms/src/components/atoms/index.ts",
+    "barrelExportName": "Button",
+    "styleModule": "apps/cms/src/components/atoms/styles.ts",
+    "styleExport": "buttonVariants",
+    "props": {
+      "extends": "React.ComponentPropsWithRef<\"button\">",
+      "size": {
+        "type": "ButtonSize = \"sm\" | \"md\"",
+        "default": "sm"
+      },
+      "variant": {
+        "type": "ButtonVariant = \"normal\" | \"primary\" | \"danger\" | \"ghost\"",
+        "default": "normal"
+      },
+      "render": "Optional ReactElement<Record<string, unknown>> passed to Base UI for slot composition.",
+      "className": "Merged with the generated variant classes via cn().",
+      "type": "Native button type; defaults to \"button\".",
+      "children": "Native button content; inline icons and text are supplied by the caller.",
+      "nativeProps": "Ref, disabled, aria-*, data-*, onClick and other native button props are inherited. No first-class loading/icon/startIcon/endIcon prop exists."
+    },
+    "exports": [
+      "Button from ./button",
+      "ButtonSize and ButtonVariant type exports from ./styles, re-exported by atoms/index.ts",
+      "buttonVariants from ./styles, re-exported by atoms/index.ts"
+    ]
+  },
+  "layout": {
+    "axis": "inline-flex row; shrink-0; align and justify center",
+    "width": "Content-hugging/intrinsic by default; no desktop min-width or fixed width. Horizontal padding contributes 16px (sm) or 20px (md), plus content width. Caller className can set width (login uses w-full).",
+    "height": {
+      "sm": "24px fixed (h-6)",
+      "md": "28px fixed (h-7)",
+      "coarsePointer": "min-height 40px and min-width 40px at pointer-coarse; fixed size height yields to the 40px minimum. This minimum is a media-query behavior, not a separate size prop."
+    },
+    "paddingX": {
+      "sm": "8px (px-2)",
+      "md": "10px (px-2.5)"
+    },
+    "contentGap": "6px (gap-1.5)",
+    "radius": "4px (rounded-cms)",
+    "border": "No border in base Button variants.",
+    "shadow": "Filled variants use controlShadow; ghost has no shadow. Disabled filled controls remove the shadow.",
+    "containerGuidance": "Figma component instances should use horizontal auto layout, Hug contents width, and code-backed 24px/28px height. Document the coarse-pointer 40px minimum separately; do not imply a desktop min-width."
+  },
+  "typography": {
+    "family": "Sans: Inter, falling back to Avenir Next, ui-sans-serif, system-ui, sans-serif.",
+    "fontSize": "11.5px (text-ui), both sizes.",
+    "weight": "500 (font-medium).",
+    "lineHeight": "leading-none overrides the theme's 16px UI line-height with a 1em line box (about 11.5px). The content is vertically centered within the fixed-height control.",
+    "tracking": "No button-specific letter spacing.",
+    "iconComposition": "Caller-provided SVG is in the same inline-flex row, centered with a 6px gap. Product usages commonly pass Lucide icons at 13px, aria-hidden when decorative."
+  },
+  "variants": {
+    "normal": {
+      "default": {
+        "background": "Theme/color/surface (#232323)",
+        "foreground": "Theme/color/text (#EFEFEE)",
+        "shadow": "controlShadow"
+      },
+      "hover": {
+        "background": "Theme/color/raised (#2E2E2D)",
+        "foreground": "Theme/color/text (#EFEFEE)"
+      },
+      "pressed": "No explicit active color; hover styling remains the only state color change.",
+      "disabled": {
+        "background": "Theme/color/surface (#232323)",
+        "foreground": "Theme/color/subtle (#9A9A98)",
+        "shadow": "none"
+      }
+    },
+    "primary": {
+      "default": {
+        "background": "Theme/color/accent (#2064EC)",
+        "foreground": "Theme/color/accent-ink (#FFFFFF)",
+        "shadow": "controlShadow"
+      },
+      "hover": {
+        "background": "Theme/color/accent-hover (#2B6DF0)",
+        "foreground": "Theme/color/accent-ink (#FFFFFF)"
+      },
+      "pressed": {
+        "background": "Theme/color/accent-press (#1E4FAF)",
+        "foreground": "Theme/color/accent-ink (#FFFFFF)"
+      },
+      "disabled": {
+        "background": "Theme/color/surface (#232323)",
+        "foreground": "Theme/color/subtle (#9A9A98)",
+        "shadow": "none"
+      }
+    },
+    "danger": {
+      "default": {
+        "background": "Theme/color/danger-fill (#C92E39)",
+        "foreground": "Theme/color/accent-ink (#FFFFFF)",
+        "shadow": "controlShadow"
+      },
+      "hover": {
+        "background": "Theme/color/danger-fill-hover (#D4313E)",
+        "foreground": "Theme/color/accent-ink (#FFFFFF)"
+      },
+      "pressed": {
+        "background": "Theme/color/danger-fill-press (#AD2430)",
+        "foreground": "Theme/color/accent-ink (#FFFFFF)"
+      },
+      "disabled": {
+        "background": "Theme/color/surface (#232323)",
+        "foreground": "Theme/color/subtle (#9A9A98)",
+        "shadow": "none"
+      }
+    },
+    "ghost": {
+      "default": {
+        "background": "transparent",
+        "foreground": "Theme/color/muted (#A8A8A7)",
+        "shadow": "none"
+      },
+      "hover": {
+        "background": "Theme/color/raised (#2E2E2D)",
+        "foreground": "Theme/color/text (#EFEFEE)"
+      },
+      "pressed": "No explicit active styling; hover styling remains while hovered.",
+      "disabled": {
+        "background": "transparent",
+        "foreground": "Theme/color/subtle (#9A9A98)",
+        "shadow": "none"
+      }
+    }
+  },
+  "interaction": {
+    "focusVisible": "All tones: 2px solid Theme/color/accent outline with 2px offset (focusRing).",
+    "disabled": "Native disabled and Base UI data-disabled both set not-allowed cursor. Filled tones flatten to surface/subtle/no-shadow; ghost stays transparent/subtle. No opacity fade.",
+    "transition": "transition-colors utility; no component-specific duration is declared.",
+    "loading": "No component loading variant, spinner, or busy behavior. An app call site can separately disable the button and replace its child label (login does this).",
+    "pressedStateSupport": "Explicit active fill exists for primary and danger only. Normal and ghost have no active utility.",
+    "responsive": "No breakpoint or viewport-width rule. The only built-in responsive behavior is pointer-coarse min-height/min-width 40px; callers may add width/wrapping through className or their parent layout."
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css",
+    "themeIsDarkOnlyInProductSource": true,
+    "colors": {
+      "surface": {
+        "css": "--color-cms-surface: #232323",
+        "figma": "Theme/color/surface"
+      },
+      "raised": {
+        "css": "--color-cms-raised: #2E2E2D",
+        "figma": "Theme/color/raised"
+      },
+      "text": {
+        "css": "--color-cms-text: #EFEFEE",
+        "figma": "Theme/color/text"
+      },
+      "muted": {
+        "css": "--color-cms-muted: #A8A8A7",
+        "figma": "Theme/color/muted"
+      },
+      "subtle": {
+        "css": "--color-cms-subtle: #9A9A98",
+        "figma": "Theme/color/subtle"
+      },
+      "accent": {
+        "css": "--color-cms-accent: #2064EC",
+        "figma": "Theme/color/accent"
+      },
+      "accentHover": {
+        "css": "--color-cms-accent-hover: #2B6DF0",
+        "figma": "Theme/color/accent-hover"
+      },
+      "accentPress": {
+        "css": "--color-cms-accent-press: #1E4FAF",
+        "figma": "Theme/color/accent-press"
+      },
+      "accentInk": {
+        "css": "--color-cms-accent-ink: #FFFFFF",
+        "figma": "Theme/color/accent-ink"
+      },
+      "dangerFill": {
+        "css": "--color-cms-danger-fill: #C92E39",
+        "figma": "Theme/color/danger-fill"
+      },
+      "dangerFillHover": {
+        "css": "--color-cms-danger-fill-hover: #D4313E",
+        "figma": "Theme/color/danger-fill-hover"
+      },
+      "dangerFillPress": {
+        "css": "--color-cms-danger-fill-press: #AD2430",
+        "figma": "Theme/color/danger-fill-press"
+      }
+    },
+    "layout": {
+      "heightSm": "Layout/button/small/height = 24px (Tailwind h-6; theme comment calls button 24px)",
+      "heightMd": "Layout/button/medium/height = 28px (Tailwind h-7; aligns with 28px field control)",
+      "touchHeight": "Layout/button/touch/height = 40px (pointer-coarse:min-h-10)",
+      "radius": "Layout/radius/default = 4px (CSS --radius-cms)",
+      "gap": "Layout/button/gap = 6px (gap-1.5)",
+      "paddingXSm": "Layout/button/small/padding-x = 8px",
+      "paddingXMd": "Layout/button/medium/padding-x = 10px"
+    },
+    "typography": {
+      "family": "Base/typography/family/sans; CSS --font-sans starts with Inter",
+      "size": "Base/typography/size/11_5; CSS --text-ui = 11.5px",
+      "weight": "Base/typography/weight/500",
+      "cssLineHeightToken": "--text-ui--line-height = 16px, overridden on button by leading-none"
+    },
+    "effect": "controlShadow = --shadow-cms-control: inset 0 0.5px 0.5px rgb(255 255 255 / 0.1), 0 0.5px 1px rgb(0 0 0 / 0.8)."
+  },
+  "compositionExamples": [
+    {
+      "kind": "Button with decorative icon and label",
+      "source": "apps/cms/src/screens/field-controls-page.tsx:140",
+      "jsx": "<Button disabled={uploadingField !== null} onClick={() => loadValues()} size=\"md\"><RotateCcw aria-hidden=\"true\" size={13} /> Sample values</Button>",
+      "assembly": "Button owns spacing/alignment; caller owns icon, label, disabled state, and handler."
+    },
+    {
+      "kind": "Base UI close part rendered as Button",
+      "source": "apps/cms/src/components/atoms/confirm-dialog.tsx:37",
+      "jsx": "<AlertDialog.Close render={<Button />}>Cancel</AlertDialog.Close>",
+      "assembly": "The native button is supplied through Button.render so Base UI's dialog close part adds close behavior while Button provides its styling."
+    },
+    {
+      "kind": "Split primary action plus menu trigger",
+      "source": "apps/cms/src/components/atoms/split-button.tsx:27-40",
+      "jsx": "<div className=\"inline-flex\"><Button className=\"rounded-r-none\" variant=\"primary\">Publish</Button><Menu.Trigger className={buttonVariants({ variant: \"primary\" })} aria-label=\"More publish options\"><ChevronDown size={14} /></Menu.Trigger></div>",
+      "assembly": "A two-part product composition; the primary segment is Button and the trailing trigger uses the exported buttonVariants directly to make one joined control."
+    },
+    {
+      "kind": "Full-width medium primary",
+      "source": "apps/cms/src/screens/login-screen.tsx:68-70",
+      "jsx": "<Button className=\"mt-2 w-full\" disabled={isLoading} size=\"md\" type=\"submit\" variant=\"primary\">{isLoading ? \"Signing in…\" : \"Log in\"}</Button>",
+      "assembly": "Full width and app-level pending text come from call-site className/children; Button has no loading prop."
+    }
+  ],
+  "currentFigmaLedger": {
+    "source": "docs/design-system/figma-state.json",
+    "buttonSet": "41:677",
+    "documentationFrame": "41:355",
+    "master": "63:187",
+    "existingVariantPattern": "Ledger lookup enumerates 2 sizes (sm/md) x 4 variants (Normal/Primary/Danger/Ghost) x 6 states (Default/Hover/Pressed/Focus/Disabled/Loading).",
+    "existingLookupPrefix": "buttonLookup in the ledger; each state has an element id.",
+    "docCodeSyncInstances": {
+      "synced": "56:9",
+      "designAhead": "56:13",
+      "codeAhead": "56:17",
+      "notInCode": "38:51"
+    }
+  },
+  "mismatchRisks": [
+    "Current Figma variant set documents Loading for every size/tone, while the source Button has no loading state. Treat loading as documentation-only unless backed by a real caller-level demo (for example disabled plus changed text); do not imply a component prop/state that does not exist.",
+    "Product theme.css defines a dark palette only, while the existing Figma Theme collection has Dark and Light modes. Any Light Button samples are Figma documentation/design states, not a product source mode.",
+    "The shared text-ui style/token is 11.5px with 16px line height, but Button explicitly applies leading-none. A Figma text style set to 16px line height will not exactly encode Button's CSS line box even though the font family, size and weight match.",
+    "Designing only 24px/28px fixed-height states omits the code's pointer-coarse 40px min width and height behavior. Record this as a touch-target behavior; there is no independent touch size prop.",
+    "Only primary and danger define active/pressed fill changes. Normal and ghost Figma Pressed variants should reflect hover/pressed appearance without implying a distinct code fill token."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/button.tsx",
+      "lines": "1-15",
+      "supports": "Base UI delegation, props, defaults, class composition."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "10-13",
+      "supports": "Shared focus ring: 2px outline with 2px offset in accent."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "86-119",
+      "supports": "Filled disabled rules, all Button tone/state classes, sizes and defaults."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-37",
+      "supports": "Font and core neutral/accent values."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "43-47",
+      "supports": "Danger fill colors."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "58-79",
+      "supports": "Typography scale, compact grid and radii."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "94-96",
+      "supports": "Raised control shadow definition."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "lines": "5,25-43",
+      "supports": "Public atoms barrel exports Button and style helpers/types."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/confirm-dialog.tsx",
+      "lines": "37-45",
+      "supports": "Base UI render-slot composition and danger action."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/split-button.tsx",
+      "lines": "27-40",
+      "supports": "Button plus styled menu-trigger composition."
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls-page.tsx",
+      "lines": "140-141",
+      "supports": "Medium button with 13px decorative icon and label."
+    },
+    {
+      "path": "apps/cms/src/screens/login-screen.tsx",
+      "lines": "68-70",
+      "supports": "Full-width, disabled, app-owned pending label example."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "keys": "buttonSet, buttonLookup, documentation.Button, masters.Button",
+      "supports": "Current Figma ids and existing 2x4x6 variant family; use ledger as current state."
+    }
+  ],
+  "verification": "Source and current Figma ledger were read only. No product code, Figma file, tests, or build outputs were changed or run."
+}

@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "task": "image_control",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_control/code.json",
+    "revision": 1,
+    "sha256": "cfedfadd90724bf29acea6f0a16ae41e821a0e27e925c623a3b167f24baea28c"
+  },
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": {
+      "fields": {
+        "id": "6:272",
+        "name": "Components — Fields"
+      },
+      "masters": {
+        "id": "60:2",
+        "name": "Masters"
+      }
+    },
+    "board": {
+      "id": "170:7452",
+      "name": "ImageControl",
+      "bounds": [
+        0,
+        13169,
+        1048,
+        1650
+      ],
+      "layoutMode": "VERTICAL",
+      "ancestry": [
+        {
+          "id": "170:7452",
+          "type": "FRAME",
+          "name": "ImageControl"
+        },
+        {
+          "id": "6:272",
+          "type": "PAGE",
+          "name": "Components — Fields"
+        }
+      ]
+    }
+  },
+  "scope": {
+    "included": [
+      "New ImageControl documentation/composition board 170:7452 and local specimens"
+    ],
+    "excluded": [
+      "Product source and Git",
+      "FileDropZone master 10:409",
+      "ImageCard master 10:418",
+      "Icon/Image master 17:82",
+      "AssetTile family masters",
+      "Global docs/design-system/figma-state.json"
+    ]
+  },
+  "inspectedIds": [
+    "6:272",
+    "60:2",
+    "67:919",
+    "67:942",
+    "67:1430",
+    "10:409",
+    "10:418",
+    "17:82",
+    "38:56",
+    "56:13",
+    "VariableID:6:217",
+    "VariableID:6:218",
+    "VariableID:6:227"
+  ],
+  "changedNodeIds": [
+    "170:7453",
+    "170:7454",
+    "170:7455",
+    "I170:7455;56:14",
+    "I170:7455;56:15",
+    "I170:7455;56:16",
+    "170:7459",
+    "170:7460",
+    "I170:7460;38:57",
+    "170:7462",
+    "170:7463",
+    "170:7464",
+    "170:7465",
+    "170:7466",
+    "170:7467",
+    "170:7468",
+    "170:7469",
+    "170:7470",
+    "170:7471",
+    "170:7472",
+    "170:7473",
+    "I170:7473;132:3860",
+    "170:7485",
+    "I170:7473;10:414",
+    "I170:7473;10:415",
+    "I170:7473;132:3866",
+    "I170:7473;10:416",
+    "I170:7473;10:416;41:366",
+    "I170:7473;10:416;41:366;17:90",
+    "I170:7473;10:416;41:366;17:91",
+    "I170:7473;10:416;41:366;17:92",
+    "I170:7473;10:416;41:366;17:93",
+    "I170:7473;10:416;41:370",
+    "170:7496",
+    "170:7497",
+    "170:7498",
+    "170:7499",
+    "170:7500",
+    "I170:7500;132:3860",
+    "170:7512",
+    "I170:7500;10:414",
+    "I170:7500;10:415",
+    "I170:7500;132:3866",
+    "I170:7500;10:416",
+    "I170:7500;10:416;41:366",
+    "I170:7500;10:416;41:366;17:90",
+    "I170:7500;10:416;41:366;17:91",
+    "I170:7500;10:416;41:366;17:92",
+    "I170:7500;10:416;41:366;17:93",
+    "I170:7500;10:416;41:370",
+    "170:7523",
+    "170:7524",
+    "170:7525",
+    "170:7526",
+    "170:7527",
+    "I170:7527;65:433",
+    "I170:7527;65:433;62:3314",
+    "I170:7527;65:433;65:441",
+    "I170:7527;65:433;65:441;62:3341",
+    "I170:7527;65:433;65:441;158:850",
+    "I170:7527;65:433;65:446",
+    "I170:7527;65:433;65:446;62:3318",
+    "I170:7527;65:433;65:446;65:449",
+    "I170:7527;65:433;65:446;65:452",
+    "I170:7527;65:433;65:446;65:452;62:3337",
+    "I170:7527;65:433;65:446;65:455",
+    "I170:7527;65:433;65:446;65:455;62:3339",
+    "I170:7527;65:433;65:446;65:460",
+    "I170:7527;65:433;65:446;65:460;62:3322",
+    "I170:7527;65:433;65:446;65:460;65:463",
+    "I170:7527;65:433;65:446;65:460;65:466",
+    "I170:7527;65:433;65:446;65:460;65:466;61:275",
+    "I170:7527;65:433;65:446;65:472",
+    "I170:7527;65:433;65:446;65:472;62:3326",
+    "I170:7527;65:433;65:446;65:472;65:477",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:97",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:98",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:99",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:100",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:101",
+    "I170:7527;65:433;65:446;65:472;65:477;41:370",
+    "I170:7527;65:433;65:446;65:472;65:492",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:105",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:106",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:107",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:108",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:109",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:110",
+    "I170:7527;65:433;65:446;65:472;65:492;41:448",
+    "170:7564",
+    "170:7565",
+    "170:7566",
+    "170:7567",
+    "170:7568",
+    "170:7569",
+    "170:7570",
+    "170:7571",
+    "170:7452",
+    "170:7692",
+    "170:7698",
+    "I170:7473;132:3860;170:7697;17:83",
+    "I170:7500;132:3860;170:7703;17:83",
+    "I170:7473;132:3860;170:7697;17:84",
+    "I170:7473;132:3860;170:7697;17:85",
+    "I170:7473;132:3860;170:7697;17:86",
+    "I170:7500;132:3860;170:7703;17:84",
+    "I170:7500;132:3860;170:7703;17:85",
+    "I170:7500;132:3860;170:7703;17:86",
+    "170:9931",
+    "170:9932",
+    "170:9933",
+    "170:9972",
+    "170:9934",
+    "170:9971"
+  ],
+  "createdNodeIds": [
+    "170:7453",
+    "170:7454",
+    "170:7455",
+    "I170:7455;56:14",
+    "I170:7455;56:15",
+    "I170:7455;56:16",
+    "170:7459",
+    "170:7460",
+    "I170:7460;38:57",
+    "170:7462",
+    "170:7463",
+    "170:7464",
+    "170:7465",
+    "170:7466",
+    "170:7467",
+    "170:7468",
+    "170:7469",
+    "170:7470",
+    "170:7471",
+    "170:7472",
+    "170:7473",
+    "I170:7473;132:3860",
+    "170:7485",
+    "I170:7473;10:414",
+    "I170:7473;10:415",
+    "I170:7473;132:3866",
+    "I170:7473;10:416",
+    "I170:7473;10:416;41:366",
+    "I170:7473;10:416;41:366;17:90",
+    "I170:7473;10:416;41:366;17:91",
+    "I170:7473;10:416;41:366;17:92",
+    "I170:7473;10:416;41:366;17:93",
+    "I170:7473;10:416;41:370",
+    "170:7496",
+    "170:7497",
+    "170:7498",
+    "170:7499",
+    "170:7500",
+    "I170:7500;132:3860",
+    "170:7512",
+    "I170:7500;10:414",
+    "I170:7500;10:415",
+    "I170:7500;132:3866",
+    "I170:7500;10:416",
+    "I170:7500;10:416;41:366",
+    "I170:7500;10:416;41:366;17:90",
+    "I170:7500;10:416;41:366;17:91",
+    "I170:7500;10:416;41:366;17:92",
+    "I170:7500;10:416;41:366;17:93",
+    "I170:7500;10:416;41:370",
+    "170:7523",
+    "170:7524",
+    "170:7525",
+    "170:7526",
+    "170:7527",
+    "I170:7527;65:433",
+    "I170:7527;65:433;62:3314",
+    "I170:7527;65:433;65:441",
+    "I170:7527;65:433;65:441;62:3341",
+    "I170:7527;65:433;65:441;158:850",
+    "I170:7527;65:433;65:446",
+    "I170:7527;65:433;65:446;62:3318",
+    "I170:7527;65:433;65:446;65:449",
+    "I170:7527;65:433;65:446;65:452",
+    "I170:7527;65:433;65:446;65:452;62:3337",
+    "I170:7527;65:433;65:446;65:455",
+    "I170:7527;65:433;65:446;65:455;62:3339",
+    "I170:7527;65:433;65:446;65:460",
+    "I170:7527;65:433;65:446;65:460;62:3322",
+    "I170:7527;65:433;65:446;65:460;65:463",
+    "I170:7527;65:433;65:446;65:460;65:466",
+    "I170:7527;65:433;65:446;65:460;65:466;61:275",
+    "I170:7527;65:433;65:446;65:472",
+    "I170:7527;65:433;65:446;65:472;62:3326",
+    "I170:7527;65:433;65:446;65:472;65:477",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:97",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:98",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:99",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:100",
+    "I170:7527;65:433;65:446;65:472;65:477;41:366;17:101",
+    "I170:7527;65:433;65:446;65:472;65:477;41:370",
+    "I170:7527;65:433;65:446;65:472;65:492",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:105",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:106",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:107",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:108",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:109",
+    "I170:7527;65:433;65:446;65:472;65:492;41:444;17:110",
+    "I170:7527;65:433;65:446;65:472;65:492;41:448",
+    "170:7564",
+    "170:7565",
+    "170:7566",
+    "170:7567",
+    "170:7568",
+    "170:7569",
+    "170:7570",
+    "170:7571",
+    "170:7452",
+    "170:7692",
+    "170:7698",
+    "I170:7473;132:3860;170:7697;17:83",
+    "I170:7500;132:3860;170:7703;17:83",
+    "I170:7473;132:3860;170:7697;17:84",
+    "I170:7473;132:3860;170:7697;17:85",
+    "I170:7473;132:3860;170:7697;17:86",
+    "I170:7500;132:3860;170:7703;17:84",
+    "I170:7500;132:3860;170:7703;17:85",
+    "I170:7500;132:3860;170:7703;17:86",
+    "170:9931",
+    "170:9932",
+    "170:9933",
+    "170:9972",
+    "170:9934",
+    "170:9971"
+  ],
+  "removedNodeIds": [
+    "170:7427",
+    "170:7428",
+    "I170:7473;132:3860;170:7492",
+    "I170:7473;132:3860;170:7493",
+    "I170:7473;132:3860;170:7494",
+    "I170:7473;132:3860;170:7495",
+    "I170:7500;132:3860;170:7519",
+    "I170:7500;132:3860;170:7520",
+    "I170:7500;132:3860;170:7521",
+    "I170:7500;132:3860;170:7522",
+    "170:9735",
+    "170:9736",
+    "170:9737",
+    "170:9738"
+  ],
+  "dependencies": {
+    "fileDropZone": {
+      "id": "10:409",
+      "type": "COMPONENT",
+      "name": "FileDropZone",
+      "componentPropertyDefinitions": {
+        "Icon#132:31": {
+          "type": "SLOT",
+          "description": null,
+          "preferredValues": []
+        },
+        "Title#132:32": {
+          "type": "TEXT",
+          "defaultValue": "Drag your file here"
+        },
+        "Subtitle#132:33": {
+          "type": "TEXT",
+          "defaultValue": "or click to browse for a file"
+        },
+        "Show subtitle#132:34": {
+          "type": "BOOLEAN",
+          "defaultValue": true
+        }
+      },
+      "ancestry": [
+        {
+          "id": "10:409",
+          "type": "COMPONENT",
+          "name": "FileDropZone"
+        },
+        {
+          "id": "67:929",
+          "type": "FRAME",
+          "name": "FileDropZone / Master"
+        },
+        {
+          "id": "60:2",
+          "type": "PAGE",
+          "name": "Masters"
+        }
+      ]
+    },
+    "imageCard": {
+      "id": "10:418",
+      "type": "COMPONENT",
+      "name": "ImageCard",
+      "componentPropertyDefinitions": {},
+      "ancestry": [
+        {
+          "id": "10:418",
+          "type": "COMPONENT",
+          "name": "ImageCard"
+        },
+        {
+          "id": "67:952",
+          "type": "FRAME",
+          "name": "ImageCard / Master"
+        },
+        {
+          "id": "60:2",
+          "type": "PAGE",
+          "name": "Masters"
+        }
+      ]
+    }
+  },
+  "statePatch": {
+    "scope": "ImageControl board only",
+    "parentId": "6:272",
+    "boardId": "170:7452",
+    "finalPosition": {
+      "bounds": [
+        0,
+        13169,
+        1048,
+        1650
+      ],
+      "below": "67:1430",
+      "siblingName": "ImageGalleryControl",
+      "siblingBottom": 13097,
+      "clearance": 72
+    },
+    "overlapCheck": {
+      "overlaps": [],
+      "source": "final-live-audit.json"
+    }
+  },
+  "sourceParity": {
+    "status": "Design ahead",
+    "evidence": [
+      "Doc / Code sync is an editable instance with exact source path apps/cms/src/components/atoms/image-controls.tsx.",
+      "The reused FileDropZone includes the canonical Figma 16px Browse icon while React renders Upload size={12}; this inherited discrepancy is disclosed.",
+      "The source API has readOnly, but the live ImageCard master 10:418 exposes no readOnly Figma property. Populated read-only behavior is described from source with display-only alt text, without showing the editable card as read-only."
+    ]
+  },
+  "composition": {
+    "sourceStates": [
+      "Empty · writable",
+      "Empty · rejected file with external sibling note",
+      "Populated · writable",
+      "Empty · read-only",
+      "Populated · read-only source behavior documented; visual limitation disclosed",
+      "Populated · rejected replacement"
+    ],
+    "dependencies": [
+      {
+        "nodeId": "10:409",
+        "instanceIds": [
+          "170:7473",
+          "170:7500"
+        ],
+        "mainComponentLink": true
+      },
+      {
+        "nodeId": "10:418",
+        "mainComponentLink": true,
+        "instanceIds": [
+          "170:7527",
+          "170:9934"
+        ]
+      },
+      {
+        "nodeId": "17:82",
+        "instanceIds": [
+          "170:7692",
+          "170:7698"
+        ],
+        "mainComponentLink": true
+      }
+    ],
+    "rejectedNote": {
+      "id": "170:7523",
+      "parentId": "170:7499",
+      "characters": "That file type isn't accepted here.",
+      "boundVariable": "VariableID:6:227"
+    },
+    "callerOwnedFormField": {
+      "outsideImageControl": true
+    },
+    "populatedRejected": {
+      "stateId": "170:9931",
+      "stackId": "170:9972",
+      "stackLayoutMode": "VERTICAL",
+      "stackSpacing": 6,
+      "stackHorizontal": "FILL",
+      "stackVertical": "HUG",
+      "stackMinHeight": null,
+      "stackMaxHeight": null,
+      "children": [
+        {
+          "id": "170:9934",
+          "role": "linked ImageCard",
+          "mainComponentId": "10:418",
+          "parentId": "170:9972"
+        },
+        {
+          "id": "170:9971",
+          "role": "external sibling AssetTile.RejectedNote",
+          "parentId": "170:9972",
+          "characters": "That file type isn't accepted here.",
+          "boundVariable": "VariableID:6:227"
+        }
+      ]
+    },
+    "populatedRejectedNote": {
+      "id": "170:9971",
+      "parentId": "170:9972",
+      "characters": "That file type isn't accepted here.",
+      "boundVariable": "VariableID:6:227"
+    }
+  },
+  "sizingAndTokens": {
+    "noGrid": true,
+    "board": {
+      "id": "170:7452",
+      "name": "ImageControl",
+      "type": "FRAME",
+      "bounds": [
+        0,
+        13169,
+        1048,
+        1650
+      ],
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "HUG",
+      "itemSpacing": 24,
+      "padding": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "ancestry": [
+        {
+          "id": "170:7452",
+          "type": "FRAME",
+          "name": "ImageControl"
+        },
+        {
+          "id": "6:272",
+          "type": "PAGE",
+          "name": "Components — Fields"
+        }
+      ]
+    },
+    "ownedWrappers": [
+      {
+        "id": "170:7462",
+        "name": "Source behavior",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 112,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:7466",
+        "name": "Source states · examples",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 1058,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 18,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:7469",
+        "name": "State · Empty · writable",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 174,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:7472",
+        "name": "ImageControl · empty writable · vertical Auto Layout · 6px",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 126,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 6,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:7496",
+        "name": "State · Empty · rejected file",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 196,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:7499",
+        "name": "ImageControl · rejected · vertical Auto Layout · 6px",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 148,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 6,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:7524",
+        "name": "State · Populated · writable",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 182,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:7564",
+        "name": "State · Empty · read-only",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 64,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:7568",
+        "name": "State · Populated · read-only",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 80,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:9931",
+        "name": "State · Populated · rejected replacement",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 204,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      },
+      {
+        "id": "170:9972",
+        "name": "ImageControl · populated rejected · vertical Auto Layout · 6px",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 156,
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "itemSpacing": 6,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null
+      }
+    ],
+    "emptyMinimum": "FileDropZone child owns 112px; ImageControl wrappers add no min or fixed height.",
+    "tokenBindings": {
+      "imageIcon": "Theme/color/muted · VariableID:6:217",
+      "rejectedNote": "Theme/color/danger · VariableID:6:227",
+      "readOnlyText": "Theme/color/subtle · VariableID:6:218"
+    }
+  },
+  "evidence": {
+    "pageInventory": "explicit-target-probe.json",
+    "fieldsInspection": "inspection_fields.json",
+    "mastersInspection": "masters-live-response.json",
+    "docPattern": "doc_pattern.json",
+    "nativePreflight": "native-preflight-create.json",
+    "creationResponse": "create_image_control_board.response.json",
+    "finalAudit": "final-live-audit.json",
+    "currentRender": "final-board.png",
+    "currentCompositionRenderOnly": true,
+    "fullFieldsPageRender": "fields-after-position.png",
+    "placement": "placement-after-siblings-response.json",
+    "populatedRejectedComposition": "final-live-audit.json",
+    "recoveredCloneCleanup": "failed-clone-cleanup-response.json",
+    "populatedRejectedMutation": "add-populated-rejected-response.json",
+    "failedCloneInspection": "failed-clone-inspection-response.json"
+  },
+  "checks": {
+    "passed": [
+      "Live Fields page ancestry established.",
+      "Reusable instances resolve to the registered FileDropZone and ImageCard masters on Masters.",
+      "Icon/Image slot content links to 17:82 at 20×20 and all icon strokes bind to the muted token.",
+      "Wrapper stacks use vertical Auto Layout, 6px spacing, HUG height, no fixed/min height or max width.",
+      "RejectedNote is an external sibling with danger-token text at 11.5/16.",
+      "Recursive audit found no GRID nodes.",
+      "Fresh PNG render reviewed visually.",
+      "No child masters, product source, or global ledger were changed.",
+      "Final board position is x=0, y=13169, w=1048, h=1428, 72px below ImageGalleryControl bottom at y=13097.",
+      "Fresh full Fields page screenshot captured after placement; live audit reports no overlapping page siblings.",
+      "Populated rejected replacement state composes linked ImageCard 10:418 followed by an external RejectedNote sibling in a 6px vertical HUG stack.",
+      "Final recursive live audit confirms 0 GRID nodes, all owned stacks remain HUG with no added minimum/fixed height, and all linked child masters resolve.",
+      "A failed speculative clone was inspected and the exact stray duplicate row was removed before the final page screenshot."
+    ],
+    "pending": []
+  },
+  "productSourceChanged": false,
+  "globalLedgerChanged": false,
+  "testsRun": false,
+  "handoff": {
+    "verifier": "/root/component_triads/image_control_verify",
+    "status": "ready_for_independent_verification",
+    "request": "Re-review the added populated rejected replacement state as well as the final live page ancestry and placement, linked child master IDs, recursive HUG/no-GRID sizing, child reuse, source/sync metadata, token bindings, both rejected-note sibling placements, and current renders. Preserve the documented ImageCard readOnly property limitation and inherited Design ahead icon disclosure."
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_relations",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for the public RecordEditor.Relations part and its private incoming-reference renderer. No product source, Figma content, tests, or Git state were changed or inspected by this CODE role.",
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "title": "RecordEditor.Relations",
+    "kind": "public part",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor.tsx"
+    ],
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "mappedFigmaPointer": "10:586",
+    "ownershipBoundary": "This task owns the public Relations part's source anatomy. RecordEditor.Content, DefaultLayout, the workspace screen composition, and private RecordRelations/ReferenceUsesNote implementations retain their own composition/source ownership. Node 10:586 is only a supplied design pointer; CODE did not query or make claims about its current native state."
+  },
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "147-160, 201-206, 965-973, 999-1008, 1086-1116",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "facts": [
+        "Relations is exported as a zero-argument function. Its public API declares no props, children, ref, className, style, callback, variant, or named slot.",
+        "It reads collectionId, recordId, and referenceUses with narrow editor-session selectors, and reads actions from useEditorSource. collectionId and recordId are nullable selectors derived from view.collection?.id and view.record?.id; uses is the session's ReferenceUse[] | null value.",
+        "Relations returns null when either collectionId or recordId is absent. Otherwise it renders the private RecordRelations implementation and passes collectionId, recordId, uses, and actions.openReference as onOpen.",
+        "Selectors require an explicit RecordEditor.Provider source or a surrounding WorkspaceProvider. Relations itself does not call useEditorUi and does not declare a Root-specific API requirement.",
+        "The editor barrel re-exports record-editor.tsx as namespace RecordEditor, so consumers use <RecordEditor.Relations />.",
+        "Content's no-children body is Fields, Relations, Details in that order. Custom Content children replace the full default body. DefaultLayout uses Content, so it reuses Relations through that default body rather than exporting a new Relations API or rendering it directly."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/editor/record-relations.tsx",
+        "lines": "12-94",
+        "sha256": "dc7f9d3460a473404f7b555622464a66d02841d178766211ba4219b7f8a412ba",
+        "facts": [
+          "RecordRelations and ReferenceUsesNote are private implementation components in a separate module, not exports of the RecordEditor namespace. RecordRelationsProps (collectionId, recordId, uses, onOpen) must not be copied onto the public Relations API.",
+          "RecordRelations loads typed-reference sources from collectionRegistry, requests each source's records through useCmsBackend().data.listRecords, computes typed matches, and merges them with the session-provided legacy/value-based uses.",
+          "It suppresses results from a previous record by tagging typed state with collectionId:recordId and only using a matching source tag. Its effect cleanup ignores late results after identity/dependency changes.",
+          "A typed-source request failure retains any known incoming uses and shows a status message plus Retry. If there are no incoming uses and no typed lookup error, the entire Relations section returns null.",
+          "ReferenceUsesNote initially lists at most five uses; when there are more it exposes Show all N items / Show fewer. It shows each title and collection label, with title buttons only when optional onOpen exists."
+        ]
+      },
+      {
+        "path": "apps/cms/src/lib/typed-reference-uses.ts",
+        "lines": "4-48",
+        "sha256": "b97f0dad735755fdca0e8fa00458f1c15e8e6b49f6b11e5801c8511f6a07ac98",
+        "facts": [
+          "Typed source detection descends through object fields and finds reference fields targeting the current collection.",
+          "Typed matching handles single and multiple references, nested objects, working values, and live snapshots. Unreadable structured data cannot establish a typed match.",
+          "mergeReferenceUses deduplicates by collectionId:id; when the same item appears in more than one group, the later group's entry is retained."
+        ]
+      },
+      {
+        "path": "apps/cms/src/workspace/controller.ts",
+        "lines": "58-76, 188-205",
+        "sha256": "eabad9eeb3bc250bf7e9bfe02391b95957028b845bed8a83039becc03f419fb5",
+        "facts": [
+          "RecordSessionView exposes referenceUses as ReferenceUse[] | null; null means the incoming value-based uses are not known yet.",
+          "The workspace session view forwards sessionState.referenceUses into RecordSessionView."
+        ]
+      },
+      {
+        "path": "apps/cms/src/lib/reference-uses.ts",
+        "lines": "44-123",
+        "sha256": "98630e3eae6170d2b23b9ef808cc432f84d9d3faf29705bac834d03d584527b2",
+        "facts": [
+          "The session's value-based uses represent records pointing at the target's saved values, including both working values and live snapshots; null remains the unknown state while the index is unavailable.",
+          "RecordRelations coalesces a null session uses value to an empty list for display. This part has no dedicated loading placeholder for unknown value-based uses; typed lookup failures have their own retry status."
+        ]
+      },
+      {
+        "path": "packages/cms-schema/src/references.ts",
+        "lines": "22-34",
+        "sha256": "689634ef72295074a014eab81e0846fafaecd97b96c4cfb369f85c42e30a2ac6",
+        "facts": [
+          "ReferenceUse is { collectionId, collectionLabel, id, title }. Titles are derived from the source collection's title field, falling back to Untitled."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/editor-section.tsx",
+        "lines": "4-15",
+        "sha256": "4913fce0f7ed1e7b4efccb602a5fc660421634344edb579fa105d342e7052a8a",
+        "facts": [
+          "The rendered Relations section uses EditorSection level={3} and title Relations. EditorSection produces a semantic section with an h3 and source-defined border-b, horizontal/vertical padding, and last-section border behavior."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-1",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+        "facts": [
+          "The editor barrel exports record-editor.tsx as namespace RecordEditor."
+        ]
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "lines": "7-38",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+        "facts": [
+          "The workspace screen renders RecordEditor.Root and RecordEditor.Content with no custom children when a record is open; Content supplies the default Fields, Relations, Details body. No direct screen-level Relations call is needed in this composition."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "297-322",
+        "sha256": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56",
+        "facts": [
+          "The alternate settings composition supplies RecordEditor.Provider with its own source and renders Root plus Content without children, which reuses Relations through Content's default body."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/editor/record-relations.tsx": "dc7f9d3460a473404f7b555622464a66d02841d178766211ba4219b7f8a412ba",
+      "apps/cms/src/lib/typed-reference-uses.ts": "b97f0dad735755fdca0e8fa00458f1c15e8e6b49f6b11e5801c8511f6a07ac98",
+      "apps/cms/src/lib/reference-uses.ts": "98630e3eae6170d2b23b9ef808cc432f84d9d3faf29705bac834d03d584527b2",
+      "apps/cms/src/workspace/controller.ts": "eabad9eeb3bc250bf7e9bfe02391b95957028b845bed8a83039becc03f419fb5",
+      "packages/cms-schema/src/references.ts": "689634ef72295074a014eab81e0846fafaecd97b96c4cfb369f85c42e30a2ac6",
+      "apps/cms/src/components/editor/editor-section.tsx": "4913fce0f7ed1e7b4efccb602a5fc660421634344edb579fa105d342e7052a8a",
+      "apps/cms/src/components/editor/index.ts": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+      "apps/cms/src/screens/editor-pane.tsx": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+      "apps/cms/src/components/settings/redirect-settings-view.tsx": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56"
+    }
+  },
+  "publicApi": {
+    "name": "RecordEditor.Relations",
+    "export": "export function Relations()",
+    "import": "import { RecordEditor } from '../components/editor'; render <RecordEditor.Relations />.",
+    "propsType": "No parameter / no public props. The function takes no arguments.",
+    "children": "None. Relations produces session-derived content through its private RecordRelations child; it does not accept or expose children.",
+    "nativeProps": "No HTML tag props, className, style, ref, data attributes, variants, or callback props are declared or forwarded.",
+    "namedSlots": "None. RecordRelations and ReferenceUsesNote are private implementation components and do not define RecordEditor.Relations slots.",
+    "dynamicDataBoundary": "The open collection ID, record ID, and legacy/value-based ReferenceUse[] | null come from the current editor session. Typed relationships are looked up from the CMS registry/backend. Labels, titles, counts, list length, and error state are data-driven, not React props or fixed authored variants.",
+    "relatedComponentBoundary": "RecordRelations accepts private implementation props (collectionId, recordId, uses, optional onOpen). ReferenceUsesNote accepts uses and optional onOpen. Neither helper's props are the public RecordEditor.Relations API."
+  },
+  "behavior": {
+    "sourceContext": "Relations uses useEditorSource through its selectors. A surrounding WorkspaceProvider supplies the normal workspace source; RecordEditor.Provider source={...} supplies an alternate source. Without either source, useEditorSource throws. Relations does not call useEditorUi itself.",
+    "recordGate": "If collectionId or recordId is absent, Relations returns null before mounting RecordRelations. There is no Relations-specific loading placeholder.",
+    "incomingSources": "The private renderer combines legacy/value-based incoming uses supplied by the session with typed ID references found in registry source collections. Typed scanning handles nested object and multiple reference fields and considers working values plus live snapshots. Results deduplicate by collectionId:id.",
+    "unknownLegacyUses": "The session may supply null while value-based uses are unknown. The private renderer currently coalesces null to an empty list; it does not show a special unknown/loading message for that source. A later session update can supply the resolved list.",
+    "emptyState": "When the merged incoming use list is empty and typed lookup did not fail, the whole section returns null. There is no empty Relations heading or empty-state copy.",
+    "typedLookupError": "On a typed-source list failure, the section stays visible with the status message 'Some incoming relations could not be checked.' and a Retry button. Previously known incoming uses remain rendered. Retrying increments an attempt counter and re-runs the lookup.",
+    "itemList": "ReferenceUsesNote starts collapsed and displays up to five records. If there are more, a ghost button toggles between the first five and all records. Each row shows its title and collection label.",
+    "openReference": "The optional editor action is passed as onOpen. When present, each title becomes a button. The default workspace source guards navigation, selects the referenced collection, then selects that record ID. Alternate sources may omit openReference, in which case titles render as noninteractive text.",
+    "recordChange": "Typed results carry a collectionId:recordId source key; mismatched prior results are ignored. The effect cancels state updates from requests after cleanup.",
+    "noAuthoredVariantSet": "Visible content is determined by session data, registry schemas, backend results, and lookup failures. The public source defines no visual variant prop or fixed Relations state set."
+  },
+  "render": {
+    "element": "A private RecordRelations result: either null or EditorSection level 3 titled Relations. Relations itself adds no wrapper element.",
+    "jsx": "export function Relations() {\n  const { actions } = useEditorSource();\n  const collectionId = useEditor(selectCollectionId);\n  const recordId = useEditor(selectRecordId);\n  const uses = useEditor(selectReferenceUses);\n  if (!collectionId || !recordId) return null;\n  return <RecordRelations collectionId={collectionId} onOpen={actions.openReference} recordId={recordId} uses={uses} />;\n}",
+    "privateSection": "<EditorSection level={3} title=\"Relations\">\n  {incoming.length > 0 ? <ReferenceUsesNote key={source} onOpen={onOpen} uses={incoming} /> : null}\n  {current?.error ? (\n    <div className=\"mt-3 flex flex-wrap items-center gap-2\">\n      <p role=\"status\">Some incoming relations could not be checked.</p>\n      <Button onClick={() => setAttempt((value) => value + 1)}>Retry</Button>\n    </div>\n  ) : null}\n</EditorSection>",
+    "sectionStyle": "EditorSection provides a semantic section, h3, border-b border-cms-line px-4 py-4 last:border-b-0; heading mb-4 with eyebrowClass. ReferenceUsesNote uses text-ui text-cms-text and a 13px Link2 icon. Item titles use the connection color and underline when actionable; collection labels use subtle text.",
+    "sizing": "Relations declares no width, height, min/max size, overflow, gap, padding, or background. EditorSection and its descendants provide local spacing; Content/DefaultLayout supply the surrounding scroll body and available width.",
+    "contentStates": [
+      "no collection or record: no output",
+      "no incoming records and successful typed lookup: no output",
+      "incoming records: Relations section with count note and up to five rows",
+      "more than five records: list expansion control",
+      "typed lookup failure: status message and Retry, optionally alongside known records"
+    ]
+  },
+  "callers": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:999-1008",
+      "role": "Parent public composition boundary.",
+      "usage": "Content without caller children defaults to Fields, Relations, Details in that order. Custom Content children replace those three defaults; Content does not inject Relations alongside custom children."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:1087-1116",
+      "role": "DefaultLayout composition reuse.",
+      "usage": "DefaultLayout renders Content with no custom children, so Relations is reached through Content's default body. DefaultLayout does not recreate or pass props to Relations."
+    },
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx:7-38",
+      "role": "Primary workspace composition.",
+      "usage": "For an open record, EditorPane composes Root and Content without children; Relations appears through Content's default body."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx:297-322",
+      "role": "Alternate editor source composition.",
+      "usage": "The redirect settings view supplies RecordEditor.Provider source={editorSource}, then Root and Content without children; Relations appears through the same default body and may lack the optional openReference action."
+    }
+  ],
+  "designAcceptance": [
+    "Document only the zero-prop public <RecordEditor.Relations /> API. Do not add props for collectionId, recordId, uses, onOpen, error, loading, or expanded state.",
+    "Use node 10:586 only as the supplied pointer; it is not source evidence or a claim that the node currently exists or matches the implementation.",
+    "Show Relations as optional/data-driven incoming-record context. It is absent for an empty result, rather than an always-present empty section.",
+    "Keep source categories honest: the session supplies legacy/value-based uses and the private renderer fetches typed ID references. Do not model them as public toggles or selectable variants.",
+    "If illustrating multiple items, expansion, error, or navigation, label them as data/action states from the current session and backend. Title controls are interactive only when optional onOpen is supplied.",
+    "Preserve its level-3 EditorSection semantics and source spacing. Relations has no outer styled frame or fixed dimensions; parent Content and DefaultLayout own composition and scrolling."
+  ],
+  "evidenceLimits": [
+    "CODE role inspected repository source only; it did not inspect native Figma nodes, screenshots, variable bindings, or visual renders.",
+    "The manifest entry has figmaKeys=[] and figmaNodes={}; the pointer 10:586 is recorded solely as supplied task context. No claim is made about native master or documentation presence.",
+    "No test, build, Figma call, product-source write, or Git operation was performed."
+  ]
+}

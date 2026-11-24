@@ -1,0 +1,155 @@
+{
+  "artifact": "code",
+  "task": "glyph_plus",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/Plus",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:6",
+      "source": "docs/design-system/triad-manifest.json and docs/design-system/figma-state.json",
+      "ownership": "preserve existing master/component ID; source role did not inspect or mutate Figma"
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 26-29, 59-60; package release 1.43.0, module/type entries, React peer support"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/plus.mjs",
+      "evidence": "lines 10-21; source vector size/name, two path commands, Plus implementation creation and module default export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; icon is a forwardRef SVG component and spreads SVG props through to Lucide Icon"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 26-42, 26735; Lucide SVG prop/ref/type contract and public named export Plus"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1, Plus SVG donor entry; supplemental vector donor only, not a product source"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2; shared Lucide SVG default, currentColor, sizing and source/design reconciliation contract"
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3; existing 39 master set preserves IDs, uses 16x16 / 1px optical stroke and bound foreground variable; Icon/Plus maps to 17:6"
+    },
+    {
+      "path": "docs/design-system/triads/icons/verify.json",
+      "evidence": "PASS; independent source-vector count and existing 16x16/1px master checks passed for the icon family"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Plus",
+    "import": "import { Plus } from \"lucide-react\";",
+    "publicExport": "Plus",
+    "implementationExport": "Plus",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "plus",
+    "type": "LucideIcon: React forwardRef component accepting Omit<LucideProps, 'ref'> and RefAttributes<SVGSVGElement>; ref targets SVGSVGElement.",
+    "props": "Standard SVGSVGElement props, including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children, plus size?: string | number and deprecated absoluteStrokeWidth?: boolean / nonScalingStroke?: boolean.",
+    "defaultAccessibility": "Lucide supplies aria-hidden=true when no aria-*, role, or title prop is provided. Accessibility naming/interaction remains the caller's responsibility; the glyph has no state or action behavior.",
+    "slotContract": "No curated child slot, compound API or variants. SVG children are generic SVGProps passthrough, not an icon composition API."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M5 12h14"
+      },
+      {
+        "element": "path",
+        "d": "M12 5v14"
+      }
+    ],
+    "sourceVectorProof": "node_modules/lucide-react/dist/esm/icons/plus.mjs preserves the same two path commands as the Plus entry in scripts/figma/icons.json. That donor serializes stroke as #000; the actual React icon default is currentColor."
+  },
+  "sizing": {
+    "default": "24x24 CSS px at viewBox 24x24",
+    "sizeProp": "size sets SVG width and height; width/height can override separately; strokeWidth scales in the 24-unit viewBox unless absoluteStrokeWidth is enabled.",
+    "currentPlusCallsites": [
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "lines": "2, 171-178",
+        "jsx": "<Button data-toolbar-action=\"create\" variant=\"primary\" {...props}>\n  <Plus size={13} />\n  New {label}\n</Button>",
+        "sizePx": 13
+      },
+      {
+        "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+        "lines": "2, 35-40",
+        "jsx": "<BareIconButton aria-label={newLabel} onClick={onCreate}>\n  <Plus size={15} />\n</BareIconButton>",
+        "sizePx": 15
+      },
+      {
+        "path": "apps/cms/src/components/editor/structured-control.tsx",
+        "lines": "2, 270-277",
+        "jsx": "<Button type=\"button\" variant=\"normal\">\n  <Plus aria-hidden=\"true\" size={13} /> Add {field.label}\n</Button>",
+        "sizePx": 13
+      },
+      {
+        "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+        "lines": "2, 128-132",
+        "jsx": "<Button type=\"button\" variant=\"normal\">\n  <Plus aria-hidden=\"true\" size={13} /> Add {field.label.toLowerCase()}\n</Button>",
+        "sizePx": 13
+      }
+    ],
+    "plusExplicitSizeRangePx": {
+      "min": 13,
+      "max": 15
+    },
+    "nominalRenderedStrokeAtSize13Px": 1.083,
+    "nominalRenderedStrokeAtSize15Px": 1.25,
+    "note": "CMS-wide Lucide callsites commonly use 13px and the full explicit-size scan spans 11–22px; icon-button container sizes (24/28px, 40px coarse pointer) do not specify this glyph's size."
+  },
+  "colorAndTokens": {
+    "sourceColorAlias": "No CMS Plus wrapper or icon-specific source token. React uses stroke=currentColor, so caller text color resolves the stroke; explicit SVG props may override it.",
+    "callerTokenExamples": [
+      "Create primary button: text-cms-accent-ink from apps/cms/src/components/atoms/styles.ts:108",
+      "Normal buttons: text-cms-text from apps/cms/src/components/atoms/styles.ts:106",
+      "Bare icon button: text-cms-muted by iconButtonVariants from apps/cms/src/components/atoms/styles.ts:126"
+    ],
+    "designVariableFromSharedIconsContract": {
+      "id": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "role": "shared foreground/stroke variable used by the existing icon masters",
+      "sourceEquivalence": "Design binding is an explicit catalog foreground choice; React source remains currentColor and inherits each caller's text utility/token. Do not falsely describe every source callsite as Theme/color/text."
+    }
+  },
+  "sharedIconsContract": {
+    "sourceArtifact": "docs/design-system/triads/icons/code.json revision 2; shared design docs/design-system/triads/icons/design.json revision 3; independent family verification PASS",
+    "designTarget": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1
+    },
+    "sourceStatus": "Design ahead of source/callsite sizing rule: Lucide source remains 24x24 with strokeWidth 2 while the canonical design master is 16x16 / 1px optical stroke.",
+    "existingMasterEvidence": "The shared Icons design artifact maps Icon/Plus to node 17:6, states component IDs preserved, all 39 masters 16x16 / stroke 1, shared foreground VariableID:6:216, and sourceVectorsRedrawn: 0. Its independent verify artifact reports PASS for source primitive-count parity, existing geometry preservation, and master sizing/stroke checks.",
+    "handoffRecommendation": "Accept and retain the existing exact Plus vector and node 17:6 after confirming its two native path geometries correspond to source. Do not redraw, detach, rename, or alter the existing master. Include concrete readback evidence in the design artifact."
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/workspace/records-toolbar.tsx:171-178",
+    "jsx": "import { Plus } from \"lucide-react\";\n\nexport function Create({ label, ...props }: ActionProps & { label: string }) {\n  return (\n    <Button data-toolbar-action=\"create\" variant=\"primary\" {...props}>\n      <Plus size={13} />\n      New {label}\n    </Button>\n  );\n}"
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Keep the exact stable Figma target Icon/Plus node 17:6 and compare its native vector against the two source paths M5 12h14 and M12 5v14; the source and family artifacts already establish primitive parity, but source-role inspection is not live Figma proof.",
+    "Do not draw a new plus. Confirm the existing master is 16x16 with 1px optical stroke, round caps/joins, and shared Theme/color/text foreground variable VariableID:6:216; mark source status Design ahead with the 24x24 / strokeWidth 2 and actual callsite sizes documented.",
+    "Display at least one exact source-shaped caller snippet and preserve icon-only button's caller-owned accessible name; Plus itself defaults decorative and is not an interactive component.",
+    "Keep source file and product code unchanged; no Figma mutation was performed for this code artifact."
+  ]
+}

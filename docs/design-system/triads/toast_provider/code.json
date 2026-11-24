@@ -1,0 +1,167 @@
+{
+  "taskId": "toast_provider",
+  "title": "ToastProvider",
+  "artifact": "code",
+  "sourceRevision": "current workspace source inspected 2026-11-07",
+  "manifest": {
+    "entry": "toast_provider",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/toast.tsx"
+    ],
+    "figmaKeys": [],
+    "kind": "component",
+    "dependsOn": []
+  },
+  "implementationFinding": {
+    "summary": "ToastProvider is a provider plus an internal toast renderer. It is not a standalone visible Toast component API or a trigger/button API. The actual toast card is rendered privately by ToastList from Base UI manager state, in a portal viewport.",
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/atoms/toast.tsx",
+        "lines": "54-65",
+        "fact": "The exported ToastProvider wraps children in Toast.Provider and mounts Toast.Portal > Toast.Viewport > private ToastList."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/toast.tsx",
+        "lines": "67-99",
+        "fact": "ToastList and all Root/Title/Description/Close markup are private; no Toast card or trigger is exported."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "lines": "23-23",
+        "fact": "The atoms barrel exports ToastProvider, useToast, ToastOptions, and ToastTone only."
+      }
+    ],
+    "designDirection": "Document the public provider/hook contract and its actual rendered notification surface. Do not invent a public Toast component, trigger, action slot, or additional variants. The visible card is internal implementation anatomy, not a separately callable component."
+  },
+  "publicApi": {
+    "sourceExports": [
+      {
+        "name": "ToastProvider",
+        "kind": "component",
+        "signature": "ToastProvider({ children }: { children: ReactNode })",
+        "source": "apps/cms/src/components/atoms/toast.tsx:54-65",
+        "behavior": "Wraps the app subtree in Base UI Toast.Provider (timeout=0, limit=4), then mounts a portal viewport and internal list."
+      },
+      {
+        "name": "useToast",
+        "kind": "hook",
+        "signature": "useToast(): ToastApi",
+        "source": "apps/cms/src/components/atoms/toast.tsx:101-152",
+        "behavior": "Returns a referentially stable API with push, update, and dismiss. It consumes Toast.useToastManager and therefore must be used under ToastProvider."
+      },
+      {
+        "name": "ToastTone",
+        "kind": "type",
+        "signature": "'loading' | 'success' | 'error' | 'info'",
+        "source": "apps/cms/src/components/atoms/toast.tsx:9-9"
+      },
+      {
+        "name": "ToastOptions",
+        "kind": "type",
+        "signature": "{ tone?: ToastTone; title: string; description?: string; duration?: number }",
+        "source": "apps/cms/src/components/atoms/toast.tsx:11-17",
+        "fields": {
+          "tone": "Optional; defaults to info when mapped into Base UI. Accepted values loading, success, error, info.",
+          "title": "Required string.",
+          "description": "Optional string; description node is omitted when absent/falsy.",
+          "duration": "Optional milliseconds. Omitted maps to timeout 0 (persistent); positive durations auto-dismiss. For update, the hook schedules its own close timer because Base UI update does not restart a timer."
+        }
+      }
+    ],
+    "hookApi": {
+      "ToastApi": {
+        "visibility": "private type; returned by exported hook",
+        "source": "apps/cms/src/components/atoms/toast.tsx:19-23",
+        "methods": [
+          {
+            "name": "push",
+            "signature": "push(options: ToastOptions): string",
+            "behavior": "Adds toast using title, description, type=tone ?? info, timeout=duration ?? 0, and high priority only for error tone. Returns Base UI toast id."
+          },
+          {
+            "name": "update",
+            "signature": "update(id: string, options: ToastOptions): void",
+            "behavior": "Clears any scheduled hook timer for id, updates the Base UI toast with the mapped full options, then schedules close after duration only when duration > 0. Omitted/zero duration leaves it open."
+          },
+          {
+            "name": "dismiss",
+            "signature": "dismiss(id: string): void",
+            "behavior": "Clears any scheduled hook timer for id, then calls Base UI close(id)."
+          }
+        ],
+        "stabilityAndCleanup": "The API object is memoized against stable Base UI add/close/update methods. A per-hook-instance Map tracks update timers; an effect cleanup clears those timers on unmount. Source lines 105-152."
+      }
+    }
+  },
+  "internalRenderedAnatomy": {
+    "source": "apps/cms/src/components/atoms/toast.tsx:25-29,49-99",
+    "notPublicApi": true,
+    "container": {
+      "provider": "Toast.Provider timeout={0} limit={4}",
+      "portal": "Toast.Portal",
+      "viewport": "Toast.Viewport className='pointer-events-none fixed bottom-3.5 right-3.5 z-100 flex w-80 max-w-viewport-tight flex-col-reverse gap-2'",
+      "layout": "Fixed bottom-right stack, 14px corner offsets, 320px preferred width capped at viewport width minus 28px, 8px gap, reverse column order. Viewport itself ignores pointer events while each card opts back into pointer events. Base UI returns newest first; reverse column keeps the newest nearest the corner."
+    },
+    "toastCard": {
+      "root": "Toast.Root per manager item, keyed by toast.id, className combines popupSurfaceClass with pointer-events-auto flex items-start gap-2.5 px-3 py-2.5 text-ui transition-[opacity,translate] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0",
+      "surfaceTokens": "popupSurfaceClass = rounded-cms-lg border border-cms-line-strong bg-cms-surface text-cms-text shadow-cms-popup outline-none (apps/cms/src/components/atoms/styles.ts:64-64). CMS theme defines radius 8px, text-ui 11.5px/16px, popup shadow and dark surface tokens (apps/cms/src/theme.css:14-25,63-64,76-79,98-100).",
+      "toneIcon": "A 14px icon in a shrink-0 span with mt-px. loading=spinning Loader2/text-cms-pending; success=CheckCircle2/text-cms-success; error=XCircle/text-cms-danger; info=Info/text-cms-muted. Unknown Base UI type falls back to info.",
+      "content": "min-w-0 flex-1; Toast.Title with m-0 font-semibold; conditional Toast.Description with m-0 mt-0.5 text-cms-muted. Typography inherits text-ui (11.5px/16px). Card height is content-driven; no fixed card height in source.",
+      "close": "Toast.Close with aria-label='Dismiss notification', X icon size 13, shrink-0; compact -mr-1 -mt-0.5 p-0.5 rounded-cms-sm control, subtle text, raised hover background/text, and shared visible focusRing."
+    },
+    "interactions": [
+      "Base UI Root is documented in the source as swipe-dismissible; Toast.Close dismisses the item.",
+      "Starting toast fades in while translating upward from y=2; ending toast fades out. Transition is limited to opacity and translate, 200ms ease-out.",
+      "Provider caps displayed items at four.",
+      "Error tone receives high priority; all other tones use low priority."
+    ],
+    "accessibilityEvidence": "The internal renderer uses Base UI Toast.Root, Toast.Title, Toast.Description, and Toast.Close. The close control has the explicit accessible name 'Dismiss notification'; the source does not set an additional explicit aria-live/role attribute. Preserve Base UI primitives and that close label; do not fabricate a trigger or extra action."
+  },
+  "accurateAssembly": {
+    "providerOnly": "<ToastProvider>{children}</ToastProvider>",
+    "appComposition": {
+      "source": "apps/cms/src/app.tsx:6-24",
+      "jsx": "<ToastProvider>\n  <TooltipProvider>\n    {status === \"initializing\" ? (\n      <div className=\"grid min-h-screen place-items-center bg-cms-bg text-cms-muted\" role=\"status\">\n        Loading…\n      </div>\n    ) : user ? (\n      <CmsWorkspace onSignOut={signOut} user={user} />\n    ) : (\n      <LoginScreen error={error} isLoading={isLoading} onSignIn={signIn} />\n    )}\n  </TooltipProvider>\n</ToastProvider>"
+    },
+    "consumerExample": {
+      "source": "apps/cms/src/screens/cms-workspace.tsx:223-245",
+      "jsx": "function ErrorToasts() {\n  const toast = useToast();\n  const error = useWorkspaceState(selectError);\n  const { clearError } = useWorkspaceActions();\n\n  useEffect(() => {\n    if (!error) return;\n    const message = error;\n    window.setTimeout(() => {\n      toast.push({ tone: 'error', title: 'Something went wrong', description: message, duration: 8000 });\n    }, 0);\n    clearError();\n  }, [clearError, error, toast]);\n\n  return null;\n}",
+      "note": "This is an existing consumer pattern. The app defers push from an effect because Base UI add flushes synchronously. No visual trigger is rendered by the consumer."
+    }
+  },
+  "callerEvidence": [
+    {
+      "path": "apps/cms/src/app.tsx",
+      "lines": "6-24",
+      "fact": "ToastProvider wraps the full app including loading, workspace, and login branches; TooltipProvider is nested within it."
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "lines": "223-265",
+      "fact": "Private effect components call useToast and push error/success notices with durations of 8000ms/4000ms, and return null."
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings-view.tsx",
+      "lines": "36-40,82-91",
+      "fact": "A real error toast is pushed with error tone, title, description, and 6000ms duration after deferring out of the effect/update path."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "lines": "23-23",
+      "fact": "The public barrel surface is ToastProvider, useToast, ToastOptions, and ToastTone."
+    }
+  ],
+  "designAcceptanceCriteria": [
+    "Show a provider/hook documentation example and the runtime notification surface; never label the internal ToastList/Root anatomy as separately exported or expose an invented toast trigger/action API.",
+    "Represent only the four source tones (loading, success, error, info), with the matching 14px icon and pending/success/danger/muted accent; unknown types resolve to info.",
+    "Match the source viewport: portal, fixed bottom/right 14px, 320px preferred stack width, viewport-tight max width (100vw - 28px), four-item provider limit, 8px stack gap, reverse stack direction, newest nearest corner.",
+    "Render a content-height card with the shared popup surface, 10px icon/content/close gap, 12px horizontal and 10px vertical padding, title, optional description, and labeled close control; avoid fixed card height or unsupported slots.",
+    "Preserve push/update/dismiss duration rules: default persistent timeout 0, positive push duration auto-dismiss, positive update duration uses the hook timer, update with omitted/zero duration stays open, dismiss clears scheduled timer.",
+    "Preserve swipe and close-button dismissal, four-item cap, error high priority, and source enter/exit motion; preserve Toast.Title/Description and the explicit close accessible name.",
+    "Use existing CMS surface/text/status/radius/shadow bindings or source-equivalent tokens; do not invent light theme, action buttons, arbitrary type variants, or trigger visuals."
+  ],
+  "limitations": [
+    "No product source was edited and no builds/tests/Figma/Git operations were run, per role contract.",
+    "Base UI's default accessibility behavior is delegated through its Toast primitives; only source-explicit labels and markup are claimed here."
+  ]
+}

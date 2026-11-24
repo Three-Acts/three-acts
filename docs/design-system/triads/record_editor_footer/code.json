@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_footer",
+  "role": "code",
+  "status": "complete",
+  "authority": "Current read-only source contract for public RecordEditor.Footer. No Figma calls, tests, or product source edits were performed by this CODE role.",
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "title": "RecordEditor.Footer",
+    "kind": "public part",
+    "figmaKeys": [
+      "EditorFooter"
+    ],
+    "figmaNodes": {
+      "EditorFooter": "12:108"
+    },
+    "ownershipBoundary": "This task owns Footer only. RecordEditor.Root owns the shared RecordEditor family introduction. Footer's internal reusable layout primitive and the Duplicate, Discard, Delete and Button parts have their own owners."
+  },
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "169-199, 494-499, 515-546, 1024-1048, 1086-1117",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "facts": [
+        "Footer is a named public export through the RecordEditor namespace and accepts React.ComponentPropsWithRef<'footer'>.",
+        "Footer reads compact from the private EditorUi context. It must be beneath RecordEditor.Root; useEditorUi throws when that context is missing. Provider supplies record data but does not itself replace Root's UI context requirement.",
+        "Compact is the useSyncExternalStore snapshot for matchMedia('(max-width: 1023px), (max-height: 699px)'); SSR snapshot is false. Footer returns null whenever compact is true, so it renders no footer DOM node and does not mount its passed children or forward their footer props in compact mode.",
+        "At noncompact sizes Footer delegates to the internal Layout.Footer and forwards all native footer props, including children, className, event handlers, attributes and ref.",
+        "The only public Footer API is its native footer props and caller-supplied children; there are no custom props, visual variants, callback API, required named slots, or internal state beyond reading compact.",
+        "The default footer contents are Duplicate, Discard, Delete in that order. Duplicate and Discard conditionally return null based on record state; Delete remains present in the normal footer and opens the delete confirmation. All controls disable while the editor is busy.",
+        "Compact MoreActions is a distinct header menu. With a collection it provides Duplicate when editable and creatable, Discard changes when editable, explicit-save, dirty and discard-capable, and Delete; the menu trigger disables while busy.",
+        "The exact workspace composition appears in EditorPane. Redirect settings also uses the same Footer contents under Provider and Root. DefaultLayout composes the same sequence as a separate public composition helper."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "lines": "94-96",
+        "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+        "facts": [
+          "Internal Layout.Footer renders a semantic footer and merges native className with its base classes using cn.",
+          "Base classes are flex shrink-0 flex-wrap items-center gap-2 border-t border-cms-line px-3 py-2; all other native props pass through to the footer element."
+        ]
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "lines": "7-38",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+        "facts": [
+          "Main workspace caller composes Root, then Header, Alerts, Content and Footer; Footer children are Duplicate, Discard, Delete. The editor lives under the workspace source provider."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "295-323",
+        "sha256": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56",
+        "facts": [
+          "Alternate real caller supplies RecordEditor.Provider source={editorSource}, then Root; it composes the same Footer action order after Content."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-1",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+        "facts": [
+          "Editor barrel exports the record-editor module as namespace RecordEditor."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "98-119",
+        "sha256": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+        "facts": [
+          "Default Button size sm is h-6 px-2 text-ui; default variant is normal.",
+          "Button base is inline-flex shrink-0, items-center, with 6px icon/text gap, rounded-cms, font-medium, leading-none, and pointer-coarse minimum width and height 40px.",
+          "Delete supplies variant='danger' and className='ml-auto'; it pushes toward the row's far edge while horizontal room allows."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "9-25, 58-79",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "facts": [
+          "Source token --color-cms-line is #2A2929. Footer border is border-cms-line.",
+          "text-ui is 11.5px with 16px line height, and radius-cms is 4px. The Footer wrapper does not set its own text style, foreground, or background; child buttons provide their own text and fill tokens."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/editor/record-editor-layout.tsx": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+      "apps/cms/src/screens/editor-pane.tsx": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+      "apps/cms/src/components/settings/redirect-settings-view.tsx": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56",
+      "apps/cms/src/components/editor/index.ts": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+      "apps/cms/src/components/atoms/styles.ts": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+    }
+  },
+  "publicApi": {
+    "export": "export function Footer(props: ComponentPropsWithRef<'footer'>)",
+    "import": "import { RecordEditor } from '../components/editor'; use <RecordEditor.Footer>.",
+    "propsType": "React.ComponentPropsWithRef<'footer'>; Footer declares no custom type or props.",
+    "children": "Optional caller-composed React children; Footer does not inspect, reorder, transform, clone, or require them. Default screen compositions pass Duplicate, Discard, Delete in that order.",
+    "nativeProps": "When noncompact, native footer attributes, className, style, event handlers and ref are forwarded through Layout.Footer to the semantic <footer>. Layout.Footer merges className with the base classes. In compact mode no node is rendered and none of those props or children reach the DOM.",
+    "context": "Requires EditorUiContext from RecordEditor.Root; without Root the useEditorUi call throws. Root in turn requires a workspace source provider or explicit RecordEditor.Provider for parts that read the record source.",
+    "namedSlots": "None; caller-supplied ordinary children only.",
+    "customVariants": "None. Footer does not set a role, aria label, data attribute, style, width or background of its own."
+  },
+  "states": [
+    {
+      "when": "viewport width > 1023px AND viewport height > 699px",
+      "output": "Semantic footer rendered with supplied props/children."
+    },
+    {
+      "when": "viewport width <= 1023px OR viewport height <= 699px",
+      "output": "Footer returns null; no footer wrapper or child controls mount. In the normal composition, RecordEditor.MoreActions relocates equivalent record actions to the compact header menu, subject to each action's own availability conditions."
+    }
+  ],
+  "childrenBehavior": {
+    "Duplicate": "Returns null unless a collection exists, the collection is editable, and canCreate(collection). Otherwise a normal Button with Copy icon size 13 and label Duplicate; disabled while uploading or during an explicit-save operation that isSaving; invokes actions.duplicate().",
+    "Discard": "Returns null unless editable, not autosaving, dirty, and actions.discard exists. Otherwise a normal Button with RotateCcw icon size 13 and label Discard changes; disabled while busy; opens the discard confirmation.",
+    "Delete": "Always renders in the normal Footer composition, as a danger Button with Trash2 icon size 13 and label Delete, ml-auto, disabled while busy; opens the delete confirmation."
+  },
+  "layout": {
+    "semanticElement": "footer",
+    "renderedVia": "<Layout.Footer {...props} />",
+    "baseClasses": "flex shrink-0 flex-wrap items-center gap-2 border-t border-cms-line px-3 py-2",
+    "flow": "Horizontal flex layout, centered items, wrapping enabled; 8px gap; 12px left/right padding; 8px top/bottom padding; 1px top border; shrink-0 in the editor's vertical frame.",
+    "width": "Normal block/flex-item width fills the available parent width; no explicit width or max-width is declared on Footer.",
+    "height": "Intrinsic/hug based on children plus vertical padding and border. No fixed height, min-height, or flex-grow is declared. Child wrapping can increase row count. In the normal layout the Body scrolls internally and Footer follows it as a flex sibling; Footer itself is not position:sticky or fixed.",
+    "defaultButtonMetrics": "Child Button defaults to 24px high (h-6), with 8px horizontal padding and text-ui. Pointer-coarse styles impose min-height/min-width 40px. These are child control metrics, not a Footer height contract; children may be conditional or caller-supplied.",
+    "tokens": [
+      {
+        "class": "border-cms-line",
+        "variable": "--color-cms-line",
+        "value": "#2A2929"
+      },
+      {
+        "class": "gap-2 / px-3 / py-2",
+        "scale": "4px spacing grid",
+        "resolved": "8px gap / 12px inline padding / 8px block padding"
+      },
+      {
+        "child class": "text-ui",
+        "variable": "--text-ui / --text-ui--line-height",
+        "value": "11.5px / 16px"
+      },
+      {
+        "child class": "rounded-cms",
+        "variable": "--radius-cms",
+        "value": "4px"
+      }
+    ],
+    "notSourceDefined": [
+      "Footer fill/background",
+      "Footer-specific foreground or font",
+      "fixed or minimum height",
+      "sticky/fixed positioning",
+      "custom visual state or variant",
+      "explicit max-width"
+    ]
+  },
+  "callers": [
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx:31-35",
+      "context": "Workspace composition under Root; Footer receives Duplicate, Discard and Delete after Content."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx:316-320",
+      "context": "Alternate editor session under Provider and Root; passes the same three child actions."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:1110-1114",
+      "context": "DefaultLayout's explicit composition also passes Duplicate, Discard and Delete in that order. DefaultLayout is a public helper, not a Footer default tree."
+    }
+  ],
+  "exactJsx": {
+    "publicPart": "export function Footer(props: ComponentPropsWithRef<\"footer\">) {\n  const { compact } = useEditorUi();\n  if (compact) return null;\n  return <Layout.Footer {...props} />;\n}",
+    "layoutPart": "export function Footer({ className, ...props }: ComponentPropsWithRef<\"footer\">) {\n  return <footer className={cn(\"flex shrink-0 flex-wrap items-center gap-2 border-t border-cms-line px-3 py-2\", className)} {...props} />;\n}",
+    "realComposition": "<RecordEditor.Root>\n  {/* Header, Alerts and Content omitted here */}\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>"
+  },
+  "designAcceptanceChecks": [
+    "Document only the public RecordEditor.Footer composition API; no invented footer variants, named slots, callbacks, or required children.",
+    "The Footer specimen is nested under RecordEditor.Root. RecordEditor.Root owns the shared family introduction; this task owns only its Footer part section/specimen.",
+    "Show the noncompact footer as a semantic, full-width flex container with wrapping, centered alignment, source spacing, top divider, and HUG height. Do not set a fixed footer height.",
+    "Use source-bound border-cms-line and source spacing; Footer itself has no source-defined background or typography. Child controls retain their own button states/styles.",
+    "A real composition shows Duplicate, Discard, Delete order. Preserve conditional absence of Duplicate/Discard, and ml-auto far-edge alignment of Delete when room allows.",
+    "Show compact as absence of Footer; annotate that MoreActions presents corresponding actions from the header menu. Do not depict Footer as simply collapsed or claim the actions appear when MoreActions has no collection.",
+    "Use actual H/V Auto Layout rather than grid layout for documentation compositions; respect ownership of Root introduction and sibling child components."
+  ],
+  "evidenceLimits": [
+    "Source-only inspection; no Figma master, instance, screenshot, or render inspected by CODE.",
+    "No total footer height is asserted because caller children can vary, wrap, disappear, or be changed by pointer-coarse min-size rules.",
+    "Compact MoreActions rendering itself is outside Footer's subtree and must not be represented as a Footer child."
+  ]
+}

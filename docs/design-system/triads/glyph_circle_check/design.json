@@ -1,0 +1,258 @@
+{
+  "artifact": "design",
+  "task": "glyph_circle_check",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_master_without_changes",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "scopeResolution": {
+      "readScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "reason": "The task maps Icon/CircleCheck to 17:118, the Icons task registers page 46:79, and scope-registry.json validates this canonical fileKey/pageId. Live traversal confirmed the actual ancestor page before reviewing layout or render."
+    },
+    "target": {
+      "id": "17:118",
+      "name": "Icon/CircleCheck",
+      "type": "COMPONENT",
+      "width": 16,
+      "height": 16
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestry": [
+      {
+        "id": "17:118",
+        "type": "COMPONENT",
+        "name": "Icon/CircleCheck"
+      },
+      {
+        "id": "47:45",
+        "type": "FRAME",
+        "name": "Icon/CircleCheck"
+      },
+      {
+        "id": "102:912",
+        "type": "FRAME",
+        "name": "Icon row 3"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "inspectedIds": [
+      "17:118",
+      "17:119",
+      "17:120",
+      "17:121",
+      "47:45",
+      "102:912",
+      "47:12",
+      "47:2",
+      "46:79",
+      "VariableID:6:216"
+    ],
+    "changedIds": [],
+    "statePatches": [
+      {
+        "component": "Icon/CircleCheck",
+        "id": "17:118",
+        "pageId": "46:79",
+        "alreadyMapped": true
+      }
+    ],
+    "catalogCell": {
+      "id": "47:45",
+      "name": "Icon/CircleCheck",
+      "dimensions": "131×40",
+      "containsMasterDirectly": true,
+      "matchingInstanceCountOnIconsPage": 0
+    },
+    "screenshots": [
+      {
+        "file": "/tmp/three-acts-figma-triads/glyph_circle_check/live-catalog-cell.png",
+        "nodeId": "47:45",
+        "dimensions": "131×40",
+        "observed": "The CircleCheck glyph and its label render together in the existing catalog cell without clipping or extra visible geometry."
+      }
+    ]
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "publicExport": "CircleCheck",
+      "implementationExport": "CircleCheck",
+      "alias": "check-circle-2",
+      "viewBox": "0 0 24 24",
+      "defaultWidth": 24,
+      "defaultHeight": 24,
+      "defaultStrokeWidth": 2,
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "primitives": [
+        {
+          "element": "circle",
+          "cx": 12,
+          "cy": 12,
+          "r": 10
+        },
+        {
+          "element": "path",
+          "d": "m16 9-5.5 5.5L8 12"
+        }
+      ],
+      "staticSvgStroke": "#000000 (scripts/figma/icons.json donor serialization; runtime uses currentColor)"
+    },
+    "liveMaster": {
+      "componentId": "17:118",
+      "wrapper": {
+        "id": "17:119",
+        "type": "FRAME",
+        "width": 16,
+        "height": 16
+      },
+      "vectors": [
+        {
+          "id": "17:120",
+          "sourcePrimitive": "circle cx=12 cy=12 r=10",
+          "x": 1.333332,
+          "y": 1.333346,
+          "width": 13.333333,
+          "height": 13.333333,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeVariableId": "VariableID:6:216",
+          "path": "M 13.333333 6.666667 C 13.333333 10.348565 10.348565 13.333333 6.666667 13.333333 C 2.984768 13.333333 0 10.348565 0 6.666667 C 0 2.984768 2.984768 0 6.666667 0 C 10.348565 0 13.333333 2.984768 13.333333 6.666667 Z"
+        },
+        {
+          "id": "17:121",
+          "sourcePrimitive": "path m16 9-5.5 5.5L8 12",
+          "x": 5.333332,
+          "y": 6,
+          "width": 5.333333,
+          "height": 3.666667,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeVariableId": "VariableID:6:216",
+          "path": "M 5.333333 0 L 1.666667 3.666667 L 0 2"
+        }
+      ],
+      "primitiveCount": "2 source elements / 2 live vector nodes",
+      "geometryMapping": "At 16/24 scale, the source circle maps to a center at (8,8) with radius 6.667. The check path maps (16,9)→(10.5,14.5)→(8,12) to approximately (10.667,6)→(7,9.667)→(5.333,8). Live vector bounds and path coordinates match these contours."
+    },
+    "sourceStatus": "Design ahead of source sizing: Lucide defaults to a 24×24 viewBox with strokeWidth 2; inspected product callsites use size 12px directly and size 13px through the status mapping. Their nominal strokes are 1px and 1.08px respectively. The existing Figma catalog master is the shared 16×16/1px optical target."
+  },
+  "tokenBindings": [
+    {
+      "vectorId": "17:120",
+      "property": "stroke color",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text (color/text)"
+    },
+    {
+      "vectorId": "17:121",
+      "property": "stroke color",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text (color/text)"
+    }
+  ],
+  "layoutAudit": {
+    "targetInternalLayoutMode": "HORIZONTAL",
+    "targetSizing": {
+      "width": 16,
+      "height": 16,
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG"
+    },
+    "catalogCell": {
+      "id": "47:45",
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "width": 131,
+      "height": 40
+    },
+    "catalogRow": {
+      "id": "102:912",
+      "layoutMode": "HORIZONTAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "width": 1216,
+      "height": 40
+    },
+    "catalog": {
+      "id": "47:12",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "width": 1216,
+      "height": 328
+    },
+    "documentationBoard": {
+      "id": "47:2",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "HUG",
+      "width": 1280,
+      "height": 1890
+    },
+    "actualGridFramesOnIconsPage": 0,
+    "pageFrameCount": 111,
+    "sharedIconsVerification": "PASS — shared Icons verification confirms no actual GRID frames and HORIZONTAL/VERTICAL Auto Layout with HUG content heights across the catalog and examples.",
+    "fixedGeometryException": "The master and SVG wrapper retain intrinsic 16×16 glyph bounds. Catalog cell, row, catalog and documentation board use HUG vertical sizing; no content or flow-container height is fixed."
+  },
+  "ownership": {
+    "owned": [
+      "Icon/CircleCheck master 17:118 and its existing two vectors"
+    ],
+    "changedIds": [],
+    "preserved": [
+      "component ID 17:118",
+      "existing vectors 17:120 and 17:121",
+      "shared foreground binding VariableID:6:216",
+      "direct catalog membership and cell 47:45",
+      "all other masters, documentation, shared variables/styles and product source"
+    ],
+    "note": "This glyph is already present as a component in the shared icon catalog. No node was redrawn, detached, resized, renamed, or rebound. The shared Icons PASS remains the authority for full-catalog references and layout; this inspection found no target instances within the Icons page."
+  },
+  "validation": {
+    "codeRevisionInspected": "PASS — glyph_circle_check/code.json schema version 1 was read before Figma inspection.",
+    "targetResolvesAndNameMatches": "PASS — live node 17:118 is COMPONENT Icon/CircleCheck at 16×16.",
+    "requestedPageMatchesActualAncestor": "PASS — live target ancestry ends at PAGE 46:79 (Icons), matching the registered page scope.",
+    "sourceGeometryAndPrimitiveParity": "PASS — source circle and check path map to two live vectors at 16/24 scale.",
+    "canonicalBoundsAndStroke": "PASS — master is 16×16; both vectors have 1px strokes, ROUND caps and joins, and no fills.",
+    "sharedForegroundVariable": "PASS — both vector strokes alias VariableID:6:216; shared Icons PASS identifies this as the catalog foreground color/text variable.",
+    "sourceSizingMismatchTruthful": "PASS — Lucide defaults and actual 12px/13px caller sizes remain distinct from the catalog's 16px/1px target; status remains Design ahead.",
+    "hugAndNoGrid": "PASS — target HUG/HUG and its actual cell, row, catalog, and board ancestry use HUG vertical sizing; live page audit found 0 GRID frames among 111 frames.",
+    "actualRender": "PASS — fresh official render of catalog cell 47:45 at 131×40 shows the glyph and label without clipping.",
+    "identityAndReferences": "PASS — original component/vector IDs and direct catalog membership are preserved; no Figma node was mutated. Full-catalog component identity and reference integrity are covered by shared Icons verification PASS.",
+    "mutations": "None — all existing IDs, geometry, bindings and catalog membership remain intact."
+  },
+  "openIssues": []
+}

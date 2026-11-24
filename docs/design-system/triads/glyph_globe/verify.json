@@ -1,0 +1,258 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_globe",
+  "codeRevision": 1,
+  "designRevision": 3,
+  "verifiedAt": "2026-11-08",
+  "status": "PASS",
+  "summary": "Revision 3 passes independent source and live review. The original Icon/Globe master remains source-matched at 16×16 with 1px round strokes bound to Theme/color/text. The new Globe-owned section presents the real SearchResultPreview fallback behavior in an editable source excerpt, links the original 16px master inside a 24px favicon wrapper, truthfully marks Design ahead, and renders cleanly within the Icons board.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json:3 reports lucide-react 1.43.0.",
+      "implementation": "node_modules/lucide-react/dist/esm/icons/globe.mjs:10-22 defines the 24-unit Globe icon with circle cx=12/cy=12/r=10 and paths M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20 and M2 12h20.",
+      "donor": "scripts/figma/icons.json Globe SVG contains the same circle and two paths, with a serialized #000000 paint; the React runtime uses currentColor.",
+      "publicApi": "The installed Lucide declaration exposes named Globe as LucideIcon, a forward-ref SVG component targeting SVGSVGElement. There are no Globe-specific product variants or curated slots.",
+      "productCaller": "apps/cms/src/components/settings/page-settings/previews.tsx:28-49 exports SearchResultPreview. Lines 29 and 35-37 track a failed favicon and render <Globe aria-hidden=\"true\" className=\"text-cms-subtle\" size={12}/> if the favicon URL is absent or failed, inside the 24px circular wrapper at lines 34-38. Globe is decorative and inherits currentColor from text-cms-subtle.",
+      "sourceSizing": "The caller renders Globe at 12px with Lucide's default strokeWidth=2, nominally a 1px rendered stroke. This is accurately distinguished from the 16px catalog master in code.json and design.json."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "liveReads": [
+        {
+          "tool": "DesktopBridge figma_execute (read-only structure, property and token audit)",
+          "scope": "* global lock; acquired and released via scripts/figma/triads/lock.mjs",
+          "purpose": "Fresh independent audit of the master and vector paths, section ancestry, all section text and instance overrides, wrapper and linked instance, current board tree, layout/grid/orphan state, Theme variable and native PNG exports.",
+          "response": "/tmp/three-acts-figma-triads/console-bridge/responses/0001794088475267-b2e2dc2e-378c-4ee6-8e42-a5bb494f5f36.json",
+          "request": "/tmp/three-acts-figma-triads/glyph_globe/bridge-globe-verify-revision3-request.json"
+        }
+      ],
+      "actualAncestorPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestorChain": [
+        "17:151 COMPONENT Icon/Globe",
+        "47:55 FRAME Icon/Globe",
+        "102:912 FRAME Icon row 3",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "target": {
+        "id": "17:151",
+        "name": "Icon/Globe",
+        "type": "COMPONENT",
+        "bounds": "16×16",
+        "componentProperties": {},
+        "reactions": 0,
+        "currentInstanceCount": 1,
+        "currentInstanceIds": [
+          "152:6564"
+        ],
+        "identity": "Existing master and all three vector IDs are preserved; the one new instance is the intended documentation specimen."
+      },
+      "liveVectors": [
+        {
+          "id": "17:153",
+          "bounds": "x=1.3333 y=1.3333 w=13.3333 h=13.3333",
+          "source": "circle cx=12 cy=12 r=10 scaled by 16/24",
+          "fill": "none",
+          "stroke": "1px CENTER, ROUND cap/join",
+          "strokeVariableAlias": "VariableID:6:216"
+        },
+        {
+          "id": "17:154",
+          "bounds": "x=5.3333 y=1.3333 w=5.3333 h=13.3333",
+          "source": "meridian path M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20 scaled by 16/24",
+          "fill": "none",
+          "stroke": "1px CENTER, ROUND cap/join",
+          "strokeVariableAlias": "VariableID:6:216"
+        },
+        {
+          "id": "17:155",
+          "bounds": "x=1.3333 y=8 w=13.3333 h=0",
+          "source": "equator path M2 12h20 scaled by 16/24",
+          "fill": "none",
+          "stroke": "1px CENTER, ROUND cap/join",
+          "strokeVariableAlias": "VariableID:6:216"
+        }
+      ],
+      "sharedForegroundToken": {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "resolvedType": "COLOR",
+        "collection": "Theme (VariableCollectionId:6:97)",
+        "modes": [
+          "Dark (6:6)",
+          "Light (6:7)"
+        ],
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ],
+        "binding": "All master vector strokes and their solid stroke paints bind to VariableID:6:216; Dark and Light values are aliases."
+      },
+      "layout": {
+        "component": "HORIZONTAL Auto Layout; AUTO axes; HUG/HUG at 16x16.",
+        "intrinsicViewport": "Direct child 17:152 is a fixed 16x16 frame containing the three vectors; fixed sizing is limited to intrinsic SVG viewport geometry.",
+        "catalogCell": "47:55 is 131x40 HUG vertically and FILL horizontally, containing the component and Globe label.",
+        "gridFrames": 0
+      },
+      "sectionAncestry": [
+        "152:6554 FRAME Icon/Globe / SearchResultPreview favicon fallback",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "ownedSection": {
+        "id": "152:6554",
+        "name": "Icon/Globe / SearchResultPreview favicon fallback",
+        "bounds": "1216×648",
+        "actualPage": "46:79 Icons",
+        "layout": "VERTICAL, AUTO/HUG, FILL width, no GRID descendants and no fixed-height content containers except the explicitly intrinsic circle/icon geometry.",
+        "children": {
+          "editableSync": {
+            "id": "152:6556",
+            "mainComponentId": "56:13",
+            "status": "Design ahead",
+            "source": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/globe.mjs · apps/cms/src/components/settings/page-settings/previews.tsx"
+          },
+          "title": {
+            "id": "152:6555",
+            "text": "Icon/Globe · SearchResultPreview favicon fallback",
+            "typography": "20/28",
+            "fills": "Theme/color/text"
+          },
+          "behavior": {
+            "id": "152:6560",
+            "text": "SearchResultPreview shows Globe when faviconSrc is empty or matches failedFavicon. The img onError handler stores the failed URL, so the next render takes the fallback branch.",
+            "typography": "12/16"
+          },
+          "composition": {
+            "label": {
+              "id": "152:6561",
+              "text": "Composed example · Search result favicon fallback"
+            },
+            "wrapper": {
+              "id": "152:6563",
+              "bounds": "24×24",
+              "cornerRadius": 12,
+              "fillVariable": "VariableID:6:209"
+            },
+            "linkedIcon": {
+              "id": "152:6564",
+              "bounds": "16×16",
+              "mainComponentId": "17:151"
+            },
+            "siteAndUrlLabels": [
+              "Example site",
+              "example.com"
+            ]
+          },
+          "sourceSizingNote": {
+            "id": "152:6572",
+            "typography": "12/16",
+            "text": "The source caller uses a 24×24 rounded-full slot and Globe size={12}; source stroke 2 renders nominally 1px. This example keeps the linked 16×16 catalog master; Design ahead."
+          },
+          "editableSourceExample": {
+            "instanceId": "152:6573",
+            "mainComponentId": "38:56",
+            "textNodeId": "I152:6573;38:57",
+            "property": "Code#38:5",
+            "typography": "11.5/18",
+            "sourceMatch": "Matches previews.tsx lines 28–49: failedFavicon state; absent/failed URL branch; decorative Globe size={12}; favicon img onError update; site, breadcrumb, title and description."
+          }
+        },
+        "orphanAudit": {
+          "pageRootTaskNamedNodes": 0,
+          "extraTaskNamedNodes": 0,
+          "result": "No unparented partial Globe section/title or duplicate task-named nodes found. Every new source specimen node is under section 152:6554; catalog master nodes remain in the original catalog."
+        }
+      }
+    },
+    "documentation": {
+      "surface": "Globe-owned editable section 152:6554 nested in existing Icons board 47:2 on registered page 46:79.",
+      "status": {
+        "instance": "152:6556",
+        "sharedMain": "56:13",
+        "variant": "Design ahead",
+        "sourceOverride": "lucide-react@1.43.0 and actual Globe implementation/caller paths",
+        "truthful": "The catalog instance is 16px while source requests 12px; the note preserves that mismatch."
+      },
+      "codeExample": {
+        "instance": "152:6573",
+        "sharedMain": "38:56",
+        "editableOverride": "Code#38:5",
+        "actualSource": "SearchResultPreview from apps/cms/src/components/settings/page-settings/previews.tsx:28–49",
+        "checks": [
+          "failedFavicon state",
+          "missing or failed favicon branch",
+          "img onError stores failed URL",
+          "<Globe aria-hidden=\"true\" className=\"text-cms-subtle\" size={12} />",
+          "24px size-6 rounded-full wrapper"
+        ]
+      },
+      "composition": "The visual specimen shows Example site/example.com next to a 16px linked Icon/Globe master centered inside the 24px circular raised-color slot.",
+      "layouts": "The code example and documentation containers HUG vertically; board uses vertical Auto Layout/HUG. Zero actual GRID layouts in the new section or current Icons board."
+    },
+    "render": {
+      "provenance": "Fresh native DesktopBridge exportAsync PNGs produced by the independent read-only audit and reviewed outside the global lock.",
+      "section": {
+        "nodeId": "152:6554",
+        "size": "1216×648",
+        "image": "/tmp/three-acts-figma-triads/glyph_globe/verify-revision3-section.png",
+        "observations": [
+          "Title and editable Design ahead/source row are visible.",
+          "Fallback behavior, circular 24px sample and linked 16px Globe are clear.",
+          "The full editable code excerpt is readable and not clipped.",
+          "No overlap or unintended fixed-height content panels."
+        ]
+      },
+      "catalog": {
+        "nodeId": "47:12",
+        "size": "1216×328",
+        "image": "/tmp/three-acts-figma-triads/glyph_globe/verify-revision3-catalog.png",
+        "observations": [
+          "Globe remains present in the original catalog row with source geometry and label."
+        ]
+      },
+      "board": {
+        "nodeId": "47:2",
+        "size": "640×2044 at 0.5 scale",
+        "image": "/tmp/three-acts-figma-triads/glyph_globe/verify-revision3-board.png",
+        "observations": [
+          "Existing sibling examples remain visible around the Globe section.",
+          "Globe section appears within the current Icons board; no siblings were hidden or replaced."
+        ]
+      }
+    }
+  },
+  "checks": {
+    "SourcePathsAndAPI": "PASS — source package, public export, exact geometry, and current SearchResultPreview caller were checked independently.",
+    "LivePageAncestry": "PASS — master 17:151 and new section 152:6554 resolve to registered Icons page 46:79.",
+    "ComponentIdentityAndReferences": "PASS — master ID and vectors are unchanged; one new linked instance 152:6564 resolves to main component 17:151.",
+    "SourceGeometry": "PASS — three live vectors map to the exact source circle, meridian and equator at uniform 2/3 scale.",
+    "CanonicalSizeStrokeAndBinding": "PASS — master 16×16; all vectors use 1px center round strokes and Theme/color/text 6:216.",
+    "IntrinsicSizingAndNoGrid": "PASS — master root HUG/HUG; only intrinsic viewport, 24px wrapper and 16px icon are fixed; section and board have zero GRID layouts.",
+    "SourceFallbackAndEditability": "PASS — live code instance has an editable source override matching actual function text and behavior; Doc/Code sync instance is linked and has editable source/status overrides.",
+    "TruthfulSourceStatus": "PASS — Design ahead is editable and accurately documents the catalog 16px vs source 12px size.",
+    "ComposedExample": "PASS — visual example contains the 24px round wrapper, site/breadcrumb labels, and linked canonical 16px Globe; source text preserves size={12} and aria-hidden fallback semantics.",
+    "TokenBindings": "PASS — master strokes bind to Theme/color/text 6:216; wrapper fill is bound to variable 6:209; source callsite inherits text-cms-subtle/currentColor.",
+    "BoardAndRecoveryAudit": "PASS — new docs are under owned section on Icons page; page-root task-name audit finds no orphaned/partial Globe nodes.",
+    "RenderedProof": "PASS — fresh section, catalog and board exports show the new specimen clearly in page context.",
+    "ProductCodeChanged": false,
+    "FigmaNodesChangedByVerifier": false
+  },
+  "findings": [],
+  "limitations": [],
+  "provenance": {
+    "transport": "Restored local DesktopBridge per /tmp/three-acts-figma-triads/console-bridge/README.md. Official Figma MCP quota limit had been reached; no additional official Figma calls were made.",
+    "readOnly": true,
+    "request": "/tmp/three-acts-figma-triads/glyph_globe/bridge-globe-verify-revision3-request.json",
+    "response": "/tmp/three-acts-figma-triads/console-bridge/responses/0001794088475267-b2e2dc2e-378c-4ee6-8e42-a5bb494f5f36.json",
+    "lease": "Global * acquired and released after native read/export response.",
+    "verifierMutations": "None"
+  }
+}

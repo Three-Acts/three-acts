@@ -1,0 +1,205 @@
+{
+  "artifact": "design",
+  "task": "glyph_pencil",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_master_without_changes",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "requestedScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "target": {
+      "id": "17:130",
+      "name": "Icon/Pencil",
+      "type": "COMPONENT",
+      "width": 16,
+      "height": 16
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestry": [
+      {
+        "id": "17:130",
+        "type": "COMPONENT",
+        "name": "Icon/Pencil"
+      },
+      {
+        "id": "47:49",
+        "type": "FRAME",
+        "name": "Icon/Pencil"
+      },
+      {
+        "id": "102:912",
+        "type": "FRAME",
+        "name": "Icon row 3"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "inspectedIds": [
+      "17:130",
+      "17:131",
+      "17:132",
+      "17:133",
+      "47:49",
+      "102:912",
+      "47:12",
+      "47:2",
+      "46:79",
+      "127:2963"
+    ],
+    "changedIds": [],
+    "statePatches": [],
+    "instances": {
+      "count": 1,
+      "ids": [
+        "127:2963"
+      ],
+      "result": "Existing linked instance remains untouched; master identity 17:130 is preserved."
+    }
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "component": "Pencil",
+      "aliases": [
+        "PencilIcon",
+        "LucidePencil"
+      ],
+      "viewBox": "0 0 24 24",
+      "defaultSize": "24x24",
+      "defaultStrokeWidth": 2,
+      "fill": "none",
+      "stroke": "currentColor",
+      "linecap": "round",
+      "linejoin": "round",
+      "paths": [
+        "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+        "m15 5 4 4"
+      ],
+      "sourceLocation": "node_modules/lucide-react/dist/esm/icons/pencil.mjs:10-28"
+    },
+    "liveMaster": {
+      "dimensions": "16x16",
+      "vectors": [
+        {
+          "id": "17:132",
+          "bounds": {
+            "x": 1.333383,
+            "y": 1.333083,
+            "width": 13.333211,
+            "height": 13.333032
+          },
+          "pathData": "Captured from live Figma as one closed body outline; exact source SVG path is recorded above under source.paths.",
+          "primitiveCount": 1,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeBinding": "VariableID:6:216"
+        },
+        {
+          "id": "17:133",
+          "bounds": {
+            "x": 10,
+            "y": 3.333346,
+            "width": 2.666667,
+            "height": 2.666667
+          },
+          "path": "M 0 0 L 2.6666667461395264 2.6666667461395264",
+          "primitiveCount": 1,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "strokeBinding": "VariableID:6:216"
+        }
+      ],
+      "geometryMapping": "Both Lucide path geometries are preserved as separate editable vector nodes at a uniform 2/3 scale from 24-unit source space to the 16px catalog master. The second native vector starts at (10, 3.3333) and ends at (12.6667, 6), exactly matching source m15 5 4 4 scaled by 2/3. The body path begins at the correspondingly scaled source coordinate (14.116, 4.5413). No PencilLine rule was added."
+    },
+    "sourceStatus": "Design ahead of source sizing, not Synced: no app callsite renders Pencil; Lucide defaults to 24x24 and strokeWidth 2, while the canonical catalog target is 16x16 with a 1px optical stroke. Do not use the separate PencilLine draft-status caller as Pencil usage evidence.",
+    "colorSemantics": "The React component inherits currentColor. Both existing Figma strokes retain the catalog's shared color/text variable binding (VariableID:6:216, Theme collection VariableCollectionId:6:97); this is the pre-existing family convention, not a Pencil-specific source color token. The black stroke in scripts/figma/icons.json is only the static vector-donor placeholder."
+  },
+  "tokenBindings": [
+    {
+      "property": "stroke on vectors 17:132 and 17:133",
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "resolvedType": "COLOR",
+      "scope": "STROKE_COLOR",
+      "action": "Retained existing Icons-family binding; no new variable or token was created."
+    }
+  ],
+  "layout": {
+    "master": {
+      "id": "17:130",
+      "layoutMode": "HORIZONTAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "bounds": "16x16"
+    },
+    "intrinsicVectorFrame": {
+      "id": "17:131",
+      "layoutMode": "NONE",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "bounds": "16x16",
+      "reason": "Intrinsic icon geometry exception; it contains only the two vector strokes."
+    },
+    "catalogGrid": {
+      "status": "PASS inherited from Icons family verification",
+      "layout": "VERTICAL/HUG catalog with five HORIZONTAL/FILL/HUG rows (8, 8, 8, 8, 7)",
+      "actualGridFramesOnIconsPage": 0,
+      "evidence": "/tmp/three-acts-figma-triads/icons/verify.json liveStructuralAudit.catalog and checks.NoActualGridAndAutoLayout"
+    },
+    "mutation": "None; existing HUG root and intrinsic vector frame were retained."
+  },
+  "documentationAndUsage": {
+    "actualPencilCallsites": [],
+    "relatedButDistinctGlyph": {
+      "name": "PencilLine",
+      "source": "apps/cms/src/components/atoms/status-meta.ts:33-37",
+      "difference": "PencilLine adds M13 21h8 and is the draft-status glyph; Icon/Pencil is not."
+    },
+    "appComposition": "None. No Pencil caller exists, so no invented edit-button or status composition was added. The size-16 Pencil JSX snippet remains an API-only illustration in the source contract, not a live app example.",
+    "sharedDocumentation": "Icon catalog docs and sync status are owned by the Icons family task. Its independently verified state is Design ahead; no shared documentation node or Doc master was edited."
+  },
+  "screenshot": {
+    "file": "/tmp/three-acts-figma-triads/glyph_pencil/master-live.png",
+    "nodeId": "47:49",
+    "dimensions": "131x40",
+    "observed": "The live catalog cell shows the pencil glyph with its Pencil label; both are visible without clipping or stray geometry."
+  },
+  "checks": {
+    "actualAncestorMatchesRequestedPage": "PASS — target's live ancestry ends at PAGE 46:79 / Icons.",
+    "sourcePathCountAndGeometry": "PASS — two editable vectors preserve the two installed Lucide Pencil paths at a uniform 2/3 scale.",
+    "notPencilLine": "PASS — no third bottom-rule path; PencilLine remains a separate icon used by draft status.",
+    "canonicalSizeAndStroke": "PASS — component is 16x16; both vectors have 1px stroke, ROUND caps, and ROUND joins.",
+    "sharedForegroundBinding": "PASS — both strokes reference VariableID:6:216 / color/text.",
+    "currentColorAndDonorColor": "PASS — shared catalog binding retained; no claim that the black donor stroke is a source color.",
+    "hugAndNoGrid": "PASS — master HUG on both axes; intrinsic artwork is fixed 16x16; actual icon-page GRID count is 0.",
+    "identityAndInstances": "PASS — master 17:130 unchanged; its existing linked instance 127:2963 remains; no instances detached.",
+    "sourceStatus": "PASS — Design ahead stated truthfully; no app caller or source sizing parity claimed.",
+    "screenshotReview": "PASS — master-live.png shows the catalog cell clearly.",
+    "mutations": "None — only read operations were performed."
+  },
+  "openIssues": []
+}

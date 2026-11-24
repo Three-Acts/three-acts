@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "task": "toast_composition",
+  "role": "verify",
+  "status": "PASS",
+  "reviewedAt": "2026-11-07",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/toast_composition/code.json",
+      "sha256": "3dd41c704cc4294b62134082f7f3ac10485454e9ae8606945123fabb00630b83"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/toast_composition/design.json",
+      "sha256": "8454966cb972cba692ffc39666f86ab338e498051767eb80095554be081e5e62"
+    }
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "readOnly": true,
+    "pageAssertions": [
+      {
+        "nodeId": "13:124",
+        "name": "Toast",
+        "actualAncestorPageId": "60:2",
+        "pageName": "Masters",
+        "lockScope": "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+        "result": "PASS"
+      },
+      {
+        "nodeId": "134:5904",
+        "name": "Toast · Internal card composition",
+        "actualAncestorPageId": "6:274",
+        "pageName": "Components — Overlays",
+        "lockScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:274",
+        "result": "PASS"
+      }
+    ],
+    "tokenInspectionScope": "*",
+    "inspectedInstanceIds": [
+      "134:5965",
+      "134:5981"
+    ],
+    "sharedToastProviderBoard": {
+      "nodeId": "70:225",
+      "pageId": "6:274",
+      "untouchedByCompositionTask": true,
+      "sourcePath": "components/atoms/toast.tsx",
+      "status": "Code ahead"
+    },
+    "sharedStyleVerification": {
+      "id": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,",
+      "name": "CMS/Popup",
+      "type": "EFFECT",
+      "effect": {
+        "type": "DROP_SHADOW",
+        "offset": {
+          "x": 0,
+          "y": 16
+        },
+        "radius": 40,
+        "spread": 0,
+        "opacity": 0.55
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "Source and API boundary",
+      "status": "PASS",
+      "evidence": [
+        "apps/cms/src/components/atoms/toast.tsx:67-99 renders private ToastList/Toast.Root anatomy; atoms/index.ts exports ToastProvider, useToast, ToastOptions and ToastTone, not an individual Toast card.",
+        "The live master description and the internal composition board state that the card is internal. They do not claim an exported Toast component, compound API, action slot or caller-provided card children.",
+        "The existing Label#13:5 TEXT property is preserved as the sole master component property; Description remains ordinary internal text."
+      ]
+    },
+    {
+      "name": "Card anatomy and accessibility",
+      "status": "PASS",
+      "evidence": [
+        "Live master 13:124 contains a tone icon, required semibold title, optional description text, and an always-present close control named Dismiss notification.",
+        "The editable exact-source snippet includes conditional Toast.Description and aria-label=\"Dismiss notification\"; the master/documentation title text and source examples make the internal role clear.",
+        "The title-only linked instance 134:5965 renders at 484×38 HUG with no description; the title-plus-description instance 134:5981 renders at 484×56 HUG with the description visible. Both reference main component 13:124."
+      ]
+    },
+    {
+      "name": "Tone state coverage",
+      "status": "PASS",
+      "evidence": [
+        "The board presents loading, success, error and info as source runtime states, not Figma properties or exported variants.",
+        "Live 14×14 source-sized icon groups use pending 6:226, success 6:224, danger 6:227 and muted 6:217 aliases respectively; the master Info vectors are also bound to muted 6:217."
+      ]
+    },
+    {
+      "name": "Master layout and source geometry",
+      "status": "PASS",
+      "evidence": [
+        "Master 13:124 is 1000×56, HORIZONTAL, 10px gap, 12px horizontal/10px vertical padding, 8px corner radius, horizontal FILL in its wrapper and vertical HUG.",
+        "The Toast text stack and its title/description are HUG vertically; title and description text are 11.5px/16px with Inter Semi Bold 600 for the title and Inter Regular for the description.",
+        "After the reported repair, live close control 133:4221 is 17×17, HORIZONTAL Auto Layout with AUTO/AUTO primary and counter sizing and HUG/HUG child sizing. Its 13px X and 2px padding produce the source-derived bounds.",
+        "Close slot 133:4220 is a nonvisual, unclipped 17×15 shim for the 17px control minus source -mt-0.5 (2px). Its dimensions are documented as source geometry, not a card/content height."
+      ]
+    },
+    {
+      "name": "Token aliases, values and scopes",
+      "status": "PASS",
+      "evidence": [
+        "Live master aliases: surface 6:208, strong border 6:211, large radius 6:254, small radius 6:252, spacing/md 6:262, border/default 6:255, title text 6:216, description/info muted 6:217 and close subtle 6:218.",
+        "Live color variables belong to Theme with Dark/Light modes and resolve to the Dark CMS values. Radius variables belong to Layout and resolve to 8px/3px; spacing/md belongs to Spacing and resolves to 12px.",
+        "Live typography variables resolve to Inter, 11.5px, 16px line height and weight 600; title and description paints resolve to text and muted. Their Figma scopes and WEB code syntax match the Foundation mapping.",
+        "The live CMS/Popup shared effect style was resolved under global scope; its 16px vertical offset, 40px blur and 55% black shadow match the bound master effect and source token."
+      ]
+    },
+    {
+      "name": "Documentation, sync state and editable source",
+      "status": "PASS",
+      "evidence": [
+        "The live CodeSync instance 134:5907 is an editable Doc / Code sync instance with Source#38:4 = apps/cms/src/components/atoms/toast.tsx and Status=Code ahead.",
+        "The Code example instance 134:5958 has an editable Code#38:5 override. The actual live Code text compares exactly to code.json exactSourceJsx (27 lines).",
+        "Code ahead is truthful: documentation records that timeout scheduling, Base UI swipe/close behavior, the loading spin and the 200ms enter/exit animation remain runtime behavior in source.",
+        "The provider page board 70:225 remains separate and unchanged by this composition task."
+      ]
+    },
+    {
+      "name": "Layout constraints and rendered board",
+      "status": "PASS",
+      "evidence": [
+        "The internal board is 1048×1239 with VERTICAL Auto Layout, primaryAxisSizingMode=AUTO and vertical HUG; code and card examples are vertically HUG.",
+        "The live recursive scan found zero GRID layouts and zero vertically fixed content containers in the board subtree.",
+        "Visual review of the post-repair designer renders found no clipping or overlap; the master and board remain legible at the supplied screenshot sizes."
+      ]
+    }
+  ],
+  "resolvedFinding": {
+    "initialFinding": "The first live pass found the Close control fixed at 17×17 despite the button-HUG requirement.",
+    "repair": "Designer changed the control to AUTO/AUTO with HUG/HUG sizing while preserving 17×17 bounds and the source-derived -2px wrapper.",
+    "independentRecheck": "PASS; live Figma metadata after the repair confirms all four sizing values and renders show the same aligned control."
+  },
+  "screenshots": [
+    {
+      "path": "/tmp/three-acts-figma-triads/toast_composition/master-after.png",
+      "dimensions": "1048×104",
+      "sha256": "fa8484a8693ab0b1a15dd14d4ef6c5f3ca2714940f0a30fd1104fa5d1080a465",
+      "provenance": "Designer capture after final token binding and HUG sizing repair; reused because no Figma mutations occurred after capture and the verifier's live read confirmed the final state."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/toast_composition/internal-board.png",
+      "dimensions": "1048×1239",
+      "sha256": "2f5fbbe711e74cfa70191ddccf51215fae6cddff912d5b2202dea90a810a55e1",
+      "provenance": "Designer capture after final master mutation and updated HUG note; reused because the verifier's live read confirmed the same unchanged state."
+    }
+  ],
+  "limitations": [
+    "Figma remains a static specimen and does not model runtime timers, swipe interaction or the source loader/transition animation; the Code ahead status and board note disclose this.",
+    "Lucide SVG vector copies are local to the Toast card subtree; the shared icon catalog and CodeSync/DocCodeExample masters were not modified.",
+    "No product source or tests were changed."
+  ]
+}

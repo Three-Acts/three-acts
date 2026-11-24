@@ -1,0 +1,4138 @@
+{
+  "collections": {
+    "Base": {
+      "id": "VariableCollectionId:6:96",
+      "modes": [
+        {
+          "name": "Value",
+          "modeId": "6:5"
+        }
+      ],
+      "count": 139
+    },
+    "Theme": {
+      "id": "VariableCollectionId:6:97",
+      "modes": [
+        {
+          "name": "Dark",
+          "modeId": "6:6"
+        },
+        {
+          "name": "Light",
+          "modeId": "6:7"
+        }
+      ],
+      "count": 37
+    },
+    "Layout": {
+      "id": "VariableCollectionId:6:98",
+      "modes": [
+        {
+          "name": "Value",
+          "modeId": "6:8"
+        }
+      ],
+      "count": 40
+    },
+    "Spacing": {
+      "id": "VariableCollectionId:6:99",
+      "modes": [
+        {
+          "name": "Value",
+          "modeId": "6:9"
+        }
+      ],
+      "count": 12
+    }
+  },
+  "variables": {
+    "Base/color/neutral/1a1a19": "VariableID:6:100",
+    "Base/color/neutral/232323": "VariableID:6:101",
+    "Base/color/neutral/2e2e2d": "VariableID:6:102",
+    "Base/color/neutral/2a2929": "VariableID:6:103",
+    "Base/color/neutral/373736": "VariableID:6:104",
+    "Base/color/neutral/525252": "VariableID:6:105",
+    "Base/color/neutral/343432": "VariableID:6:106",
+    "Base/color/neutral/40403d": "VariableID:6:107",
+    "Base/color/neutral/6f6f6a": "VariableID:6:108",
+    "Base/color/neutral/efefee": "VariableID:6:109",
+    "Base/color/neutral/a8a8a7": "VariableID:6:110",
+    "Base/color/neutral/9a9a98": "VariableID:6:111",
+    "Base/color/orange/171512": "VariableID:6:112",
+    "Base/color/blue/2064ec": "VariableID:6:113",
+    "Base/color/blue/2b6df0": "VariableID:6:114",
+    "Base/color/blue/1e4faf": "VariableID:6:115",
+    "Base/color/neutral/ffffff": "VariableID:6:116",
+    "Base/color/green/7fd3a0": "VariableID:6:117",
+    "Base/color/orange/e7a15a": "VariableID:6:118",
+    "Base/color/blue/9cc2e8": "VariableID:6:119",
+    "Base/color/red/e4715c": "VariableID:6:120",
+    "Base/color/red/c92e39": "VariableID:6:121",
+    "Base/color/red/d4313e": "VariableID:6:122",
+    "Base/color/red/ad2430": "VariableID:6:123",
+    "Base/color/orange/2e1d19": "VariableID:6:124",
+    "Base/color/red/4a2a23": "VariableID:6:125",
+    "Base/color/red/a35d4e": "VariableID:6:126",
+    "Base/color/red/3d2420": "VariableID:6:127",
+    "Base/color/purple/c5a5ef": "VariableID:6:128",
+    "Base/color/purple/2d2538": "VariableID:6:129",
+    "Base/color/purple/70528f": "VariableID:6:130",
+    "Base/color/purple/392c49": "VariableID:6:131",
+    "Base/color/neutral/f5f5f4": "VariableID:6:132",
+    "Base/color/neutral/eaeae8": "VariableID:6:133",
+    "Base/color/neutral/e4e4e2": "VariableID:6:134",
+    "Base/color/neutral/d2d2cf": "VariableID:6:135",
+    "Base/color/neutral/b8b8b4": "VariableID:6:136",
+    "Base/color/neutral/ddddd9": "VariableID:6:137",
+    "Base/color/neutral/999993": "VariableID:6:138",
+    "Base/color/neutral/5e5e59": "VariableID:6:139",
+    "Base/color/neutral/686862": "VariableID:6:140",
+    "Base/color/green/217a47": "VariableID:6:141",
+    "Base/color/orange/925217": "VariableID:6:142",
+    "Base/color/blue/275f98": "VariableID:6:143",
+    "Base/color/red/a83c2b": "VariableID:6:144",
+    "Base/color/red/fff0ed": "VariableID:6:145",
+    "Base/color/red/e2aa9e": "VariableID:6:146",
+    "Base/color/orange/fbe2da": "VariableID:6:147",
+    "Base/color/purple/7040a0": "VariableID:6:148",
+    "Base/color/purple/f3ebfc": "VariableID:6:149",
+    "Base/color/purple/b89bd4": "VariableID:6:150",
+    "Base/color/purple/e9dbf7": "VariableID:6:151",
+    "Base/number/0": "VariableID:6:152",
+    "Base/number/1": "VariableID:6:153",
+    "Base/number/2": "VariableID:6:154",
+    "Base/number/3": "VariableID:6:155",
+    "Base/number/4": "VariableID:6:156",
+    "Base/number/8": "VariableID:6:157",
+    "Base/number/12": "VariableID:6:158",
+    "Base/number/13": "VariableID:7:2",
+    "Base/number/14": "VariableID:7:3",
+    "Base/number/16": "VariableID:6:159",
+    "Base/number/18": "VariableID:7:4",
+    "Base/number/20": "VariableID:6:160",
+    "Base/number/24": "VariableID:6:161",
+    "Base/number/28": "VariableID:6:162",
+    "Base/number/32": "VariableID:6:163",
+    "Base/number/40": "VariableID:6:164",
+    "Base/number/48": "VariableID:6:165",
+    "Base/number/56": "VariableID:6:166",
+    "Base/number/64": "VariableID:6:167",
+    "Base/number/80": "VariableID:6:168",
+    "Base/number/96": "VariableID:6:169",
+    "Base/number/128": "VariableID:6:170",
+    "Base/number/160": "VariableID:6:171",
+    "Base/number/192": "VariableID:6:172",
+    "Base/number/224": "VariableID:6:173",
+    "Base/number/248": "VariableID:6:174",
+    "Base/number/256": "VariableID:6:175",
+    "Base/number/288": "VariableID:6:176",
+    "Base/number/320": "VariableID:6:177",
+    "Base/number/384": "VariableID:6:178",
+    "Base/number/448": "VariableID:6:179",
+    "Base/number/512": "VariableID:6:180",
+    "Base/number/640": "VariableID:6:181",
+    "Base/number/768": "VariableID:6:182",
+    "Base/number/1024": "VariableID:6:183",
+    "Base/number/1280": "VariableID:6:184",
+    "Base/number/1440": "VariableID:6:185",
+    "Base/typography/family/sans": "VariableID:6:186",
+    "Base/typography/family/mono": "VariableID:6:187",
+    "Base/typography/family/display": "VariableID:6:188",
+    "Base/typography/size/10": "VariableID:6:189",
+    "Base/typography/size/11_5": "VariableID:6:190",
+    "Base/typography/size/13": "VariableID:6:191",
+    "Base/typography/size/14": "VariableID:6:192",
+    "Base/typography/size/15": "VariableID:6:193",
+    "Base/typography/size/18": "VariableID:6:194",
+    "Base/typography/size/26": "VariableID:6:195",
+    "Base/typography/line-height/14": "VariableID:6:196",
+    "Base/typography/line-height/16": "VariableID:6:197",
+    "Base/typography/line-height/18": "VariableID:6:198",
+    "Base/typography/line-height/20": "VariableID:6:199",
+    "Base/typography/line-height/22": "VariableID:6:200",
+    "Base/typography/line-height/24": "VariableID:6:201",
+    "Base/typography/line-height/30": "VariableID:6:202",
+    "Base/typography/weight/400": "VariableID:6:203",
+    "Base/typography/weight/500": "VariableID:6:204",
+    "Base/typography/weight/600": "VariableID:6:205",
+    "Base/typography/weight/700": "VariableID:6:206",
+    "Theme/color/bg": "VariableID:6:207",
+    "Theme/color/surface": "VariableID:6:208",
+    "Theme/color/raised": "VariableID:6:209",
+    "Theme/color/line": "VariableID:6:210",
+    "Theme/color/line-strong": "VariableID:6:211",
+    "Theme/color/track": "VariableID:6:212",
+    "Theme/color/action-bg": "VariableID:6:213",
+    "Theme/color/action-hover": "VariableID:6:214",
+    "Theme/color/action-line": "VariableID:6:215",
+    "Theme/color/text": "VariableID:6:216",
+    "Theme/color/muted": "VariableID:6:217",
+    "Theme/color/subtle": "VariableID:6:218",
+    "Theme/color/scrim": "VariableID:6:219",
+    "Theme/color/accent": "VariableID:6:220",
+    "Theme/color/accent-hover": "VariableID:6:221",
+    "Theme/color/accent-press": "VariableID:6:222",
+    "Theme/color/accent-ink": "VariableID:6:223",
+    "Theme/color/success": "VariableID:6:224",
+    "Theme/color/draft": "VariableID:6:225",
+    "Theme/color/pending": "VariableID:6:226",
+    "Theme/color/danger": "VariableID:6:227",
+    "Theme/color/danger-fill": "VariableID:6:228",
+    "Theme/color/danger-fill-hover": "VariableID:6:229",
+    "Theme/color/danger-fill-press": "VariableID:6:230",
+    "Theme/color/danger-surface": "VariableID:6:231",
+    "Theme/color/danger-line": "VariableID:6:232",
+    "Theme/color/danger-action-line": "VariableID:6:233",
+    "Theme/color/danger-action-hover": "VariableID:6:234",
+    "Theme/color/connection": "VariableID:6:235",
+    "Theme/color/connection-surface": "VariableID:6:236",
+    "Theme/color/connection-line": "VariableID:6:237",
+    "Theme/color/connection-hover": "VariableID:6:238",
+    "Layout/button/small/height": "VariableID:6:239",
+    "Layout/button/medium/height": "VariableID:6:240",
+    "Layout/button/touch/height": "VariableID:6:241",
+    "Layout/input/min-height": "VariableID:6:242",
+    "Layout/chrome/height": "VariableID:6:243",
+    "Layout/sidebar/item-height": "VariableID:6:244",
+    "Layout/sidebar/width": "VariableID:6:245",
+    "Layout/record-list/width": "VariableID:6:246",
+    "Layout/table/row-min-height": "VariableID:6:247",
+    "Layout/table/header-height": "VariableID:6:248",
+    "Layout/popup/publish-width": "VariableID:6:249",
+    "Layout/icon/control": "VariableID:6:250",
+    "Layout/icon/field": "VariableID:6:251",
+    "Layout/radius/small": "VariableID:6:252",
+    "Layout/radius/default": "VariableID:6:253",
+    "Layout/radius/large": "VariableID:6:254",
+    "Layout/border/default": "VariableID:6:255",
+    "Layout/editor/padding": "VariableID:6:256",
+    "Layout/card/padding": "VariableID:6:257",
+    "Layout/checkbox/size": "VariableID:7:5",
+    "Layout/switch/width": "VariableID:7:6",
+    "Layout/switch/height": "VariableID:7:7",
+    "Layout/switch/thumb": "VariableID:7:8",
+    "Layout/card/object/padding": "VariableID:7:9",
+    "Layout/card/link/padding": "VariableID:7:10",
+    "Spacing/none": "VariableID:6:258",
+    "Spacing/2xs": "VariableID:6:259",
+    "Spacing/xs": "VariableID:6:260",
+    "Spacing/sm": "VariableID:6:261",
+    "Spacing/md": "VariableID:6:262",
+    "Spacing/lg": "VariableID:6:263",
+    "Spacing/xl": "VariableID:6:264",
+    "Spacing/2xl": "VariableID:6:265",
+    "Spacing/3xl": "VariableID:6:266",
+    "Spacing/4xl": "VariableID:6:267",
+    "Spacing/5xl": "VariableID:6:268",
+    "Spacing/6xl": "VariableID:6:269",
+    "Base/number/6": "VariableID:8:2",
+    "Base/number/10": "VariableID:8:3",
+    "Layout/button/gap": "VariableID:8:4",
+    "Layout/button/small/padding-x": "VariableID:8:5",
+    "Layout/button/medium/padding-x": "VariableID:8:6",
+    "Base/number/88": "VariableID:11:146",
+    "Layout/textarea/min-height": "VariableID:11:147",
+    "Base/number/140": "VariableID:16:61",
+    "Layout/table/column-min-width": "VariableID:16:62",
+    "Base/typography/size/24": "VariableID:18:18",
+    "Base/typography/size/30": "VariableID:18:20",
+    "Base/typography/line-height/37_5": "VariableID:18:21",
+    "Base/typography/size/16": "VariableID:18:23",
+    "Base/typography/line-height/28": "VariableID:18:24",
+    "Base/number/168": "VariableID:20:2461",
+    "Layout/filter/width": "VariableID:20:2462",
+    "Base/number/240": "VariableID:23:110",
+    "Layout/table/title-min-width": "VariableID:23:111",
+    "Base/number/200": "VariableID:23:112",
+    "Layout/table/status-width": "VariableID:23:113",
+    "Layout/table/author-width": "VariableID:23:114",
+    "Base/number/130": "VariableID:23:115",
+    "Layout/table/category-width": "VariableID:23:116",
+    "Base/number/100": "VariableID:23:117",
+    "Layout/table/featured-width": "VariableID:23:118",
+    "Base/number/170": "VariableID:23:119",
+    "Layout/table/published-width": "VariableID:23:120",
+    "Layout/table/modified-width": "VariableID:23:121",
+    "Base/typography/size/12": "VariableID:38:31",
+    "Base/typography/size/20": "VariableID:38:32",
+    "Base/color/doc/synced/dark": "VariableID:43:52",
+    "Base/color/doc/synced/light": "VariableID:43:53",
+    "Theme/color/doc-synced-surface": "VariableID:43:54",
+    "Base/color/doc/design-ahead/dark": "VariableID:43:55",
+    "Base/color/doc/design-ahead/light": "VariableID:43:56",
+    "Theme/color/doc-design-ahead-surface": "VariableID:43:57",
+    "Base/color/doc/code-ahead/dark": "VariableID:43:58",
+    "Base/color/doc/code-ahead/light": "VariableID:43:59",
+    "Theme/color/doc-code-ahead-surface": "VariableID:43:60",
+    "Base/color/doc/not-in-code/dark": "VariableID:43:61",
+    "Base/color/doc/not-in-code/light": "VariableID:43:62",
+    "Theme/color/doc-not-in-code-surface": "VariableID:43:63",
+    "Base/color/neutral/000000": "VariableID:104:2062",
+    "Theme/color/public-ink": "VariableID:104:2063",
+    "Base/typography/line-height/11_5": "VariableID:104:2064",
+    "Base/number/36": "VariableID:101:1537",
+    "Layout/table/select-col-width": "VariableID:101:1538",
+    "Base/number/112": "VariableID:134:3798",
+    "Layout/dropzone/min-height": "VariableID:134:3799"
+  },
+  "pages": {
+    "Start here": "0:1",
+    "Foundations": "6:270",
+    "Components — Core": "6:271",
+    "Components — Fields": "6:272",
+    "Components — Layout": "6:273",
+    "Components — Overlays": "6:274",
+    "Screens": "6:275",
+    "Icons": "46:79",
+    "Documentation": "46:80",
+    "Masters": "60:2",
+    "PanelHeader": "6:273",
+    "RecordEditor.MoreActions/master": "60:2",
+    "RecordEditor.MoreActions/documentation": "6:273"
+  },
+  "styles": {
+    "UI": "S:ddc47078027102e79287d7c81312c57e352377dc,",
+    "Field": "S:cb7203b065024ef5c7771ced74131a265b76a636,",
+    "Label": "S:072892f0111ea659e6059bece236f9bc5ad21ccc,",
+    "Heading": "S:f346679f027a89f443b2cbd65ab822352fd267a0,",
+    "Title": "S:b53905df8afde4c10719bc4834ef8b98bce619e6,",
+    "Micro": "S:b9b95feddd224cac70e18593b056d8e7472cf95b,",
+    "Mono": "S:419007588aa2b7d1ddec8a8225afe175b812a448,",
+    "Display": "S:ea4aaa6a78035efbdeae28e21890373f4d4f59be,",
+    "UI/Body": "S:bf461ce8f8bd5502d923a8952b9bb81dc64a30aa,",
+    "UI/Label": "S:03d862e8410416cdafedfa15b30b70bc5ee0bbcd,",
+    "UI/Section eyebrow": "S:9dcd9d7195a8f9d4d5e695376590f358c5ef91ba,",
+    "UI/Panel heading": "S:af7c8dd2d54ef5719777ff319efd7d82bd43b060,",
+    "UI/Page title": "S:85b2374fe0b70084c187261882dfb96e63335c17,",
+    "UI/Record title": "S:80341acb2eef678b62e5645490370bc522859c1b,",
+    "UI/Field value": "S:1df5af341c65008cd099bc491b08de62ad361e0d,",
+    "UI/Micro": "S:2a337e2e75a5ea31e875bb623e9f1fb7bbd603ba,",
+    "UI/Identifier": "S:6fa7b256c0ac02874f6b8580a222b34bd853a197,",
+    "UI/Code": "S:5c6c05ae49de86c4bd17d046484a2d1879b9685b,",
+    "Login/Display": "S:54bc667f3c9960e210288422ad35de6229a9c02a,",
+    "Prose/Body": "S:3af7d7affe04e7e92c7a0cf0fd230a545db7ada9,",
+    "Prose/H2": "S:73fba330dca61fc1645e451aa373248fc868bdf0,",
+    "Prose/H3": "S:5fc9fca6cb92448ddae8624b328129935f5d3f83,",
+    "Markdown/Preview": "S:7dfdd6af1d01bcec38f12fd0d4c70ec77e456305,",
+    "Preview/Title narrow": "S:7f640887ae96a852b32f9bc658a5033100f8d8bd,",
+    "Preview/Title sm+": "S:f28f8c0b7b6852d1a0f6246fe47f8b3a49aa84e4,",
+    "Preview/Lede": "S:55099a73903283a69502be8beb634406326fdacc,",
+    "Doc/Title": "S:4eb19cf29c15f6246cc38aa9d5947d757eb12c84,",
+    "Doc/Body": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+    "Doc/Code": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,"
+  },
+  "counts": {
+    "variables": 228,
+    "styles": 29
+  },
+  "components": {
+    "Button/Normal": "41:365",
+    "Button/Primary": "41:404",
+    "Button/Danger": "41:443",
+    "Button/Ghost": "41:482",
+    "IconButton/Bare": "99:1544",
+    "IconButton/Raised": "100:1560",
+    "Checkbox/Off": "60:67",
+    "Checkbox/On": "60:69",
+    "Switch/Off": "61:196",
+    "Switch/On": "61:200",
+    "Input/Default": "61:274",
+    "Input/Focus": "61:276",
+    "Input/Error": "61:278",
+    "Input/Disabled": "61:280",
+    "Input/ReadOnly": "61:282",
+    "Select/Default": "61:326",
+    "Select/Focus": "61:331",
+    "Select/Error": "61:336",
+    "Select/Disabled": "61:341",
+    "Select/ReadOnly": "61:346",
+    "Search/Default": "7:251",
+    "Search/Focus": "54:165",
+    "Search/Error": "54:170",
+    "Search/Disabled": "54:175",
+    "Search/ReadOnly": "7:271",
+    "Status/Published": "7:280",
+    "Status/Draft": "7:285",
+    "Status/Queued": "7:290",
+    "Status/Unpublished": "7:295",
+    "Tab/Default": "7:302",
+    "Tab/Active": "7:304",
+    "Tag": "7:306",
+    "Field/Default": "10:247",
+    "Field/Required": "10:251",
+    "Field/Error": "10:255",
+    "Field/ReadOnly": "10:260",
+    "Textarea": "10:265",
+    "NumberInput": "10:269",
+    "SegmentedSwitch": "10:275",
+    "ReferenceControl": "10:283",
+    "ReferenceRow": "10:293",
+    "MultiReferenceControl": "10:314",
+    "LinkControl": "10:384",
+    "SlugField": "10:401",
+    "FileDropZone": "10:409",
+    "ImageCard": "10:418",
+    "VideoCard": "10:435",
+    "FileCard": "10:448",
+    "ObjectCard": "10:466",
+    "RepeatedObjects": "10:489",
+    "RichTextEditor": "10:542",
+    "MarkdownControl": "10:579",
+    "Relations": "10:586",
+    "SidebarItem/Default": "12:5",
+    "SidebarItem/Hover": "12:8",
+    "SidebarItem/Active": "12:11",
+    "CollectionSidebar": "12:15",
+    "TopBar": "12:73",
+    "RecordsToolbar": "12:89",
+    "EditorHeader": "12:99",
+    "EditorFooter": "12:108",
+    "TableHeader": "12:117",
+    "TableRow/Default": "12:120",
+    "TableRow/Hover": "12:127",
+    "TableRow/Selected": "12:134",
+    "RecordListRow": "12:141",
+    "EditorSection": "12:146",
+    "ItemDetails": "12:153",
+    "MenuItem/Default": "13:5",
+    "MenuItem/Hover": "13:10",
+    "MenuItem/Danger": "13:15",
+    "MenuItem/Disabled": "13:23",
+    "ContextMenu": "13:28",
+    "PublishReview": "13:50",
+    "ConfirmDialog": "13:82",
+    "ImportDialog": "13:94",
+    "Notice": "13:118",
+    "Toast": "13:124",
+    "EmptyState": "13:130",
+    "LoadingState": "13:136",
+    "RecordListHeader": "16:821",
+    "Icon/Plus": "17:6",
+    "Icon/X": "17:12",
+    "Icon/ChevronDown": "17:18",
+    "Icon/ChevronsUpDown": "17:23",
+    "Icon/ArrowLeft": "17:29",
+    "Icon/GripVertical": "17:35",
+    "Icon/Search": "17:45",
+    "Icon/Link2": "17:51",
+    "Icon/Database": "17:58",
+    "Icon/FileText": "17:65",
+    "Icon/Settings2": "17:74",
+    "Icon/Image": "17:82",
+    "Icon/Upload": "17:89",
+    "Icon/RefreshCw": "17:96",
+    "Icon/Trash2": "17:104",
+    "Icon/Check": "17:113",
+    "Icon/CircleCheck": "17:118",
+    "Icon/Clock": "17:124",
+    "Icon/Pencil": "17:130",
+    "Icon/EyeOff": "17:136",
+    "Icon/Ellipsis": "17:144",
+    "Icon/Globe": "17:151",
+    "Icon/Bold": "17:158",
+    "Icon/Italic": "17:163",
+    "Icon/List": "17:170",
+    "Icon/Code": "17:180",
+    "Icon/Quote": "17:186",
+    "Icon/Undo": "17:192",
+    "Icon/Redo": "17:198",
+    "Icon/Type": "17:204",
+    "Icon/ExternalLink": "17:211",
+    "Icon/Lock": "17:218",
+    "Icon/Copy": "17:224",
+    "Icon/LogOut": "17:230",
+    "Icon/Menu": "17:237",
+    "Icon/CheckSquare": "17:244",
+    "Icon/Circle": "17:250",
+    "Icon/AlertCircle": "17:255",
+    "Icon/Loader2": "17:262",
+    "Icon/Brand": "17:267",
+    "TagInput": "21:205",
+    "CodeEditor": "21:217",
+    "ImageGalleryControl": "21:222",
+    "ImageCard/Narrow": "21:249",
+    "SplitButton": "22:36",
+    "MenuButton": "22:42",
+    "Tooltip": "22:46",
+    "ReferenceRow/Touch": "22:287",
+    "MultiReferenceControl/Touch": "22:312",
+    "TopBar/Touch": "23:129",
+    "SiteSettingsSidebar": "23:1030",
+    "PageSettingsSidebar": "23:1041",
+    "Status/Draft/Live": "25:30",
+    "Status/Queued/Live": "25:36",
+    "Brand/Wordmark": "29:435",
+    "SettingsHeader": "35:85",
+    "ImageCard/NoAlt": "36:413",
+    "Doc/CodeSync/Synced": "56:9",
+    "Doc/CodeSync/Design ahead": "56:13",
+    "Doc/CodeSync/Code ahead": "56:17",
+    "Doc/CodeSync/Not in code": "38:51",
+    "Doc/CodeExample": "38:56",
+    "AssetTile/Root": "62:3313",
+    "AssetTile/Details": "62:3317",
+    "AssetTile/Caption": "62:3321",
+    "AssetTile/Actions": "62:3325",
+    "AssetTile/Title": "62:3336",
+    "AssetTile/Meta": "62:3338",
+    "AssetTile/Preview": "62:3340",
+    "RecordEditor/Root": "63:1659",
+    "AssetTile/RootStacked": "74:744",
+    "ScrollArea": "104:2068",
+    "PanelHeader": "132:3858",
+    "MarkdownPreview": "170:7735",
+    "RecordEditor/MoreActions": "170:7420"
+  },
+  "effects": {
+    "Control": "S:519e5ffbaa3d67b8c0381df0acd9a69315d5ec2d,",
+    "Well": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+    "Popup": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,"
+  },
+  "screens": {
+    "CMS / Articles / Dark": "14:2",
+    "CMS / Articles / Light": "14:213",
+    "CMS / Composer example / Dark": "14:380",
+    "CMS / Composer example / Light": "14:702",
+    "CMS / Article editor / Dark": "14:938",
+    "CMS / Site settings / Dark": "14:1292",
+    "CMS / Page settings / Dark": "14:1411",
+    "CMS / Redirects / Dark": "14:1531",
+    "CMS / Publish options / Dark": "14:1640",
+    "CMS / Import review / Dark": "14:1838",
+    "CMS / Login / Dark": "14:2040",
+    "CMS / Mobile references / Dark": "14:2061",
+    "CMS / Mobile references / Light": "14:2189"
+  },
+  "foundationSections": [
+    {
+      "id": "18:25",
+      "name": "Foundation architecture",
+      "width": 1040,
+      "height": 300
+    },
+    {
+      "id": "18:36",
+      "name": "Semantic colors",
+      "width": 1040,
+      "height": 892
+    },
+    {
+      "id": "18:119",
+      "name": "Typography",
+      "width": 1040,
+      "height": 1014
+    },
+    {
+      "id": "18:176",
+      "name": "Numbers, spacing and layout",
+      "width": 1040,
+      "height": 1240
+    }
+  ],
+  "startBoard": "18:307",
+  "docBoard": "38:36",
+  "buttonSet": "41:677",
+  "buttonLookup": {
+    "sm/Normal/Default": "41:365",
+    "sm/Normal/Hover": "41:371",
+    "sm/Normal/Pressed": "41:377",
+    "sm/Normal/Focus": "41:383",
+    "sm/Normal/Disabled": "41:389",
+    "sm/Normal/Loading": "41:395",
+    "sm/Primary/Default": "41:404",
+    "sm/Primary/Hover": "41:410",
+    "sm/Primary/Pressed": "41:416",
+    "sm/Primary/Focus": "41:422",
+    "sm/Primary/Disabled": "41:428",
+    "sm/Primary/Loading": "41:434",
+    "sm/Danger/Default": "41:443",
+    "sm/Danger/Hover": "41:449",
+    "sm/Danger/Pressed": "41:455",
+    "sm/Danger/Focus": "41:461",
+    "sm/Danger/Disabled": "41:467",
+    "sm/Danger/Loading": "41:473",
+    "sm/Ghost/Default": "41:482",
+    "sm/Ghost/Hover": "41:488",
+    "sm/Ghost/Pressed": "41:494",
+    "sm/Ghost/Focus": "41:500",
+    "sm/Ghost/Disabled": "41:506",
+    "sm/Ghost/Loading": "41:512",
+    "md/Normal/Default": "41:521",
+    "md/Normal/Hover": "41:527",
+    "md/Normal/Pressed": "41:533",
+    "md/Normal/Focus": "41:539",
+    "md/Normal/Disabled": "41:545",
+    "md/Normal/Loading": "41:551",
+    "md/Primary/Default": "41:560",
+    "md/Primary/Hover": "41:566",
+    "md/Primary/Pressed": "41:572",
+    "md/Primary/Focus": "41:578",
+    "md/Primary/Disabled": "41:584",
+    "md/Primary/Loading": "41:590",
+    "md/Danger/Default": "41:599",
+    "md/Danger/Hover": "41:605",
+    "md/Danger/Pressed": "41:611",
+    "md/Danger/Focus": "41:617",
+    "md/Danger/Disabled": "41:623",
+    "md/Danger/Loading": "41:629",
+    "md/Ghost/Default": "41:638",
+    "md/Ghost/Hover": "41:644",
+    "md/Ghost/Pressed": "41:650",
+    "md/Ghost/Focus": "41:656",
+    "md/Ghost/Disabled": "41:662",
+    "md/Ghost/Loading": "41:668"
+  },
+  "documentation": {
+    "Button": "41:355",
+    "IconButton": "61:72",
+    "Checkbox": "60:57",
+    "Switch": "61:186",
+    "Input": "61:264",
+    "Select": "61:316",
+    "SearchInput": "45:140",
+    "StatusBadge": "45:158",
+    "Tag token": "45:168",
+    "WorkspaceTabs": "45:178",
+    "SplitButton": "45:188",
+    "MenuButton": "45:198",
+    "Tooltip": "45:208",
+    "Brand": "45:218",
+    "Icons": "47:2",
+    "Doc / Code sync": "48:2",
+    "Doc / Code example": "48:20",
+    "AssetTile": "62:3303",
+    "FormField": "67:539",
+    "Textarea": "67:572",
+    "NumberInput": "67:588",
+    "ReferenceControl": "67:607",
+    "MultiReferenceControl": "67:631",
+    "LinkControl": "67:865",
+    "SlugField": "67:901",
+    "FileDropZone": "67:919",
+    "ImageCard": "67:942",
+    "VideoControl": "67:1063",
+    "FileControl": "67:1091",
+    "StructuredControl": "67:1121",
+    "RichTextEditor": "67:1263",
+    "MarkdownControl": "67:1331",
+    "RecordRelations": "67:1351",
+    "TagInput": "67:1387",
+    "CodeEditor": "67:1412",
+    "ImageGalleryControl": "67:1430",
+    "SidebarItem": "69:223",
+    "CollectionSidebar": "69:259",
+    "TopBar": "69:327",
+    "RecordsToolbar": "69:377",
+    "RecordEditor": "69:404",
+    "RecordTable": "69:494",
+    "RecordListPane": "69:582",
+    "EditorSection": "69:606",
+    "SettingsNavigation": "69:625",
+    "SettingsHeader": "69:667",
+    "Menu": "70:37",
+    "PublishReview": "70:96",
+    "ConfirmDialog": "70:140",
+    "ImportDialog": "70:167",
+    "Alerts": "70:206",
+    "Toast": "70:225",
+    "Empty state": "70:244",
+    "Loading": "70:263",
+    "id": "67:942",
+    "ScrollArea": "105:3461",
+    "RecordsToolbar.Separator": "105:3377",
+    "DetailRow": "132:3358",
+    "selectBoard": "61:316",
+    "pageId": "6:272",
+    "AssetTile.OpenLink": "133:3572",
+    "AssetTile.Preview part documentation": "133:3523",
+    "Toast · Internal card composition": "134:5904",
+    "Icon/ArrowLeft · Back to table": "137:5767",
+    "Glyph documentation · Icon/Check": "142:53",
+    "Icon/Globe · SearchResultPreview favicon fallback": "152:6554",
+    "Glyph documentation · Icon/Italic": "152:6675",
+    "codeSync": "67:945",
+    "descriptionNode": "67:949",
+    "codeExampleNode": "67:950",
+    "editableStatusNodeId": "67:1433",
+    "removedRedundantHeadingId": "67:1442",
+    "MarkdownPreview": "170:8166",
+    "RecordEditor.MoreActions": "170:7867",
+    "ObjectCard": "170:9089",
+    "Glyph documentation · Icon/Undo": "170:7572",
+    "Glyph documentation · Icon/Type": "170:7429"
+  },
+  "masters": {
+    "0": "10:466",
+    "1": "21:249",
+    "2": "36:413",
+    "IconButton": "61:123",
+    "Switch": "61:221",
+    "Input": "61:285",
+    "Select": "61:352",
+    "Button": "63:187",
+    "Search": "63:445",
+    "FormField": "67:549",
+    "Textarea": "67:582",
+    "NumberInput": "67:598",
+    "ReferenceControl": "67:617",
+    "MultiReferenceControl": "67:641",
+    "LinkControl": "67:875",
+    "SlugField": "67:911",
+    "FileDropZone": "67:929",
+    "ImageCard": "67:952",
+    "VideoControl": "67:1073",
+    "FileControl": "67:1101",
+    "StructuredControl": "67:1131",
+    "RichTextEditor": "67:1273",
+    "MarkdownControl": "67:1341",
+    "RecordRelations": "67:1361",
+    "TagInput": "67:1397",
+    "CodeEditor": "67:1422",
+    "ImageGalleryControl": "21:222",
+    "SidebarItem": "69:233",
+    "CollectionSidebar": "69:269",
+    "TopBar": "69:337",
+    "RecordsToolbar": "69:387",
+    "RecordEditor": "69:414",
+    "RecordTable": "69:504",
+    "RecordListPane": "69:592",
+    "EditorSection": "69:616",
+    "SettingsNavigation": "69:635",
+    "SettingsHeader": "69:677",
+    "Menu": "70:47",
+    "PublishReview": "70:106",
+    "ConfirmDialog": "13:82",
+    "ImportDialog": "70:177",
+    "Alerts": "70:216",
+    "Toast": "70:235",
+    "Empty state": "70:254",
+    "Loading": "70:273",
+    "AssetTile": "71:1291",
+    "Doc / Code sync": "73:3311",
+    "Checkbox": "60:85",
+    "Checkbox/Off": "60:67",
+    "Checkbox/On": "60:69",
+    "selectMaster": "61:352",
+    "componentSet": "61:351",
+    "AssetTile.Details": "62:3317",
+    "MarkdownPreview": "170:7425",
+    "RecordEditor.MoreActions": "170:7387"
+  },
+  "triadHandoffs": {
+    "button": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/button/design.json",
+      "statePatch": {
+        "buttonSet": "41:677",
+        "buttonLookup": {
+          "sm/Normal/Default": "41:365",
+          "sm/Normal/Hover": "41:371",
+          "sm/Normal/Pressed": "41:377",
+          "sm/Normal/Focus": "41:383",
+          "sm/Normal/Disabled": "41:389",
+          "sm/Normal/Loading": "41:395",
+          "sm/Primary/Default": "41:404",
+          "sm/Primary/Hover": "41:410",
+          "sm/Primary/Pressed": "41:416",
+          "sm/Primary/Focus": "41:422",
+          "sm/Primary/Disabled": "41:428",
+          "sm/Primary/Loading": "41:434",
+          "sm/Danger/Default": "41:443",
+          "sm/Danger/Hover": "41:449",
+          "sm/Danger/Pressed": "41:455",
+          "sm/Danger/Focus": "41:461",
+          "sm/Danger/Disabled": "41:467",
+          "sm/Danger/Loading": "41:473",
+          "sm/Ghost/Default": "41:482",
+          "sm/Ghost/Hover": "41:488",
+          "sm/Ghost/Pressed": "41:494",
+          "sm/Ghost/Focus": "41:500",
+          "sm/Ghost/Disabled": "41:506",
+          "sm/Ghost/Loading": "41:512",
+          "md/Normal/Default": "41:521",
+          "md/Normal/Hover": "41:527",
+          "md/Normal/Pressed": "41:533",
+          "md/Normal/Focus": "41:539",
+          "md/Normal/Disabled": "41:545",
+          "md/Normal/Loading": "41:551",
+          "md/Primary/Default": "41:560",
+          "md/Primary/Hover": "41:566",
+          "md/Primary/Pressed": "41:572",
+          "md/Primary/Focus": "41:578",
+          "md/Primary/Disabled": "41:584",
+          "md/Primary/Loading": "41:590",
+          "md/Danger/Default": "41:599",
+          "md/Danger/Hover": "41:605",
+          "md/Danger/Pressed": "41:611",
+          "md/Danger/Focus": "41:617",
+          "md/Danger/Disabled": "41:623",
+          "md/Danger/Loading": "41:629",
+          "md/Ghost/Default": "41:638",
+          "md/Ghost/Hover": "41:644",
+          "md/Ghost/Pressed": "41:650",
+          "md/Ghost/Focus": "41:656",
+          "md/Ghost/Disabled": "41:662",
+          "md/Ghost/Loading": "41:668"
+        },
+        "documentation": {
+          "Button": "41:355"
+        },
+        "masters": {
+          "Button": "63:187"
+        },
+        "componentSetVariantAxis": {
+          "name": "Variant",
+          "values": [
+            "Normal",
+            "Primary",
+            "Danger",
+            "Ghost"
+          ]
+        },
+        "buttonDocumentationExamples": {
+          "root": "94:387",
+          "iconChildren": {
+            "previewFrame": "94:389",
+            "codeExample": "94:401"
+          },
+          "baseUiRender": {
+            "previewFrame": "94:403",
+            "codeExample": "94:412"
+          }
+        },
+        "tokenBindings": {
+          "buttonSmallMinHeight": "VariableID:6:239",
+          "buttonMediumMinHeight": "VariableID:6:240",
+          "buttonTextLineHeight": "VariableID:104:2064"
+        },
+        "note": "Do not overwrite docs/design-system/figma-state.json directly. Merge these scoped node ID/property patches into the parent ledger.",
+        "buttonLabelTextNodeIds": [
+          "41:526",
+          "41:565",
+          "41:604",
+          "41:643",
+          "41:532",
+          "41:571",
+          "41:610",
+          "41:649",
+          "41:538",
+          "41:577",
+          "41:616",
+          "41:655",
+          "41:544",
+          "41:583",
+          "41:622",
+          "41:661",
+          "41:550",
+          "41:589",
+          "41:628",
+          "41:667",
+          "41:559",
+          "41:598",
+          "41:637",
+          "41:676",
+          "41:370",
+          "41:409",
+          "41:448",
+          "41:487",
+          "41:376",
+          "41:415",
+          "41:454",
+          "41:493",
+          "41:382",
+          "41:421",
+          "41:460",
+          "41:499",
+          "41:388",
+          "41:427",
+          "41:466",
+          "41:505",
+          "41:394",
+          "41:433",
+          "41:472",
+          "41:511",
+          "41:403",
+          "41:442",
+          "41:481",
+          "41:520"
+        ]
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/button/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.056Z",
+        "verify": "2026-11-07T22:11:47.068Z"
+      }
+    },
+    "code_sync": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_sync/design.json",
+      "statePatch": {
+        "preservedMappings": {
+          "Doc/CodeSync/Synced": "56:9",
+          "Doc/CodeSync/Design ahead": "56:13",
+          "Doc/CodeSync/Code ahead": "56:17",
+          "Doc/CodeSync/Not in code": "38:51",
+          "Doc / Code sync": "48:2"
+        },
+        "componentSet": {
+          "id": "38:55",
+          "variantCount": 4,
+          "variantNames": [
+            "Status=Synced",
+            "Status=Design ahead",
+            "Status=Code ahead",
+            "Status=Not in code"
+          ],
+          "properties": {
+            "Status": {
+              "type": "VARIANT",
+              "options": [
+                "Synced",
+                "Design ahead",
+                "Code ahead",
+                "Not in code"
+              ],
+              "defaultValue": "Not in code"
+            },
+            "Source#38:4": {
+              "type": "TEXT",
+              "defaultValue": "path/to/source.tsx"
+            }
+          }
+        },
+        "updates": {
+          "masterSourceDefault": {
+            "from": "components/atoms/button.tsx",
+            "to": "path/to/source.tsx"
+          },
+          "titleRowSource": {
+            "from": "docs/design-system/sync-protocol.md",
+            "to": "docs/design-system/rebuild-contract.md"
+          },
+          "sampleInstanceSourcePaths": "Set to path/to/source.tsx with an explicit note that examples are placeholders.",
+          "statusDescriptions": "Rewrote Synced, Design ahead, Code ahead, and Not in code as conservative manual review meanings; includes the contract's new 16px/1px icon master example.",
+          "instructionBlock": "Replaced status boilerplate with an editable metadata template. It states that status is manually reviewed and nothing scans or synchronizes automatically."
+        },
+        "layoutRepair": {
+          "from": "GRID",
+          "to": "VERTICAL",
+          "strategy": "Direct component variants remain children of the native set. The set uses vertical Auto Layout with HUG height; no variants were removed or moved out.",
+          "gap": 16,
+          "padding": {
+            "top": 16,
+            "right": 16,
+            "bottom": 16,
+            "left": 16
+          },
+          "componentSetId": "38:55",
+          "variantIds": [
+            "56:9",
+            "56:13",
+            "56:17",
+            "38:51"
+          ]
+        },
+        "textLayerRename": {
+          "id": "I48:10;38:57",
+          "from": "<Button variant=\"primary\">Publish</Button>",
+          "to": "Manual status metadata"
+        },
+        "defaultStatusRepair": {
+          "from": "Synced",
+          "to": "Not in code",
+          "defaultVariantId": "38:51",
+          "method": "Moved the existing Not in code component to the first/top position in the native set. No variants, names, options, or instances were removed."
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_sync/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.045Z",
+        "verify": "2026-11-07T22:11:47.047Z"
+      }
+    },
+    "record_editor_provider": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_provider/design.json",
+      "statePatch": {
+        "figmaState": "No component-state mapping patch: the manifest has no figmaKeys and Provider has no visual master. The existing documentation text node update is recorded above; global figma-state.json was not edited."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_provider/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:51.148Z",
+        "verify": "2026-11-07T22:11:51.153Z"
+      }
+    },
+    "icon_button": {
+      "status": "PASS",
+      "provisionalAliasPatch": true,
+      "evidence": "44 references migrated,23 icon swaps,8 touch targets,4 vector-paint overrides; nested Header Back traced to ArrowLeft17:29 and Theme/muted",
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icon_button/design.json",
+      "statePatch": {
+        "components": {
+          "IconButton/Bare": "99:1544",
+          "IconButton/Raised": "100:1560"
+        },
+        "componentSets": {
+          "BareIconButton": "99:1565",
+          "IconButton": "100:1581"
+        },
+        "masters": {
+          "IconButton": "61:123"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icon_button/verify.json",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.125Z",
+        "verify": "2026-11-07T22:11:47.127Z"
+      }
+    },
+    "foundations": {
+      "status": "PASS",
+      "variableCountReported": 226,
+      "newSharedTokenIds": [
+        "VariableID:104:2062",
+        "VariableID:104:2063",
+        "VariableID:104:2064"
+      ],
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/foundations/design.json",
+      "statePatch": {
+        "collections": {
+          "Base": {
+            "count": 139,
+            "added": {
+              "Base/number/36": "VariableID:101:1537",
+              "Base/color/neutral/000000": "VariableID:104:2062",
+              "Base/number/112": "VariableID:134:3798"
+            }
+          },
+          "Theme": {
+            "count": 37,
+            "added": {
+              "Theme/color/public-ink": "VariableID:104:2063"
+            }
+          },
+          "Layout": {
+            "count": 40,
+            "added": {
+              "Layout/table/select-col-width": "VariableID:101:1538",
+              "Layout/dropzone/min-height": "VariableID:134:3799"
+            }
+          },
+          "Spacing": {
+            "count": 12
+          }
+        },
+        "counts": {
+          "variables": 228,
+          "styles": 29
+        },
+        "effects": {
+          "Control": "S:519e5ffbaa3d67b8c0381df0acd9a69315d5ec2d,",
+          "Well": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+          "Popup": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,"
+        },
+        "foundationNote": {
+          "nodeId": "18:31",
+          "text": "In Figma, CMS semantic colors alias primitives. Dark matches apps/cms @theme; Light is a proposal only. Public ink maps separately to apps/web and stays black."
+        },
+        "variables": {
+          "Base/number/36": "VariableID:101:1537",
+          "Layout/table/select-col-width": "VariableID:101:1538",
+          "Base/color/neutral/000000": "VariableID:104:2062",
+          "Theme/color/public-ink": "VariableID:104:2063",
+          "Base/typography/line-height/11_5": "VariableID:104:2064",
+          "Base/number/112": "VariableID:134:3798",
+          "Layout/dropzone/min-height": "VariableID:134:3799"
+        },
+        "foundationSections": [
+          {
+            "id": "18:25",
+            "name": "Foundation architecture",
+            "width": 1040,
+            "height": 316
+          },
+          {
+            "id": "18:36",
+            "name": "Semantic colors",
+            "width": 1040,
+            "height": 1372
+          },
+          {
+            "id": "18:119",
+            "name": "Typography",
+            "width": 1040,
+            "height": 1014
+          },
+          {
+            "id": "18:176",
+            "name": "Numbers, spacing and layout",
+            "width": 1040,
+            "height": 1448
+          }
+        ],
+        "codeSyntaxCleared": [
+          {
+            "name": "Theme/color/doc-synced-surface",
+            "id": "VariableID:43:54",
+            "previousWeb": "var(--color-doc-synced-surface)"
+          },
+          {
+            "name": "Theme/color/doc-design-ahead-surface",
+            "id": "VariableID:43:57",
+            "previousWeb": "var(--color-doc-design-ahead-surface)"
+          },
+          {
+            "name": "Theme/color/doc-code-ahead-surface",
+            "id": "VariableID:43:60",
+            "previousWeb": "var(--color-doc-code-ahead-surface)"
+          },
+          {
+            "name": "Theme/color/doc-not-in-code-surface",
+            "id": "VariableID:43:63",
+            "previousWeb": "var(--color-doc-not-in-code-surface)"
+          }
+        ],
+        "bindings": [
+          {
+            "nodeId": "10:409",
+            "property": "minHeight",
+            "variable": "Layout/dropzone/min-height",
+            "variableId": "VariableID:134:3799",
+            "resolvedValue": 112
+          }
+        ]
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/foundations/verify.json",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:46.945Z",
+        "verify": "2026-11-07T22:11:46.950Z"
+      },
+      "pendingRevision2": {
+        "reportedCount": 228,
+        "status": "PASS; focused addendum recorded",
+        "addedIds": [
+          "VariableID:134:3798",
+          "VariableID:134:3799"
+        ],
+        "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/foundations/verify.json"
+      }
+    },
+    "form_field": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/form_field/design.json",
+      "statePatch": {
+        "components": {
+          "Field/Default": {
+            "id": "10:247",
+            "rootGapPx": 6,
+            "verticalSizing": "HUG",
+            "heightPx": 72,
+            "descriptionProperty": "Description#98:5",
+            "childControl": "61:274"
+          },
+          "Field/Required": {
+            "id": "10:251",
+            "rootGapPx": 6,
+            "verticalSizing": "HUG",
+            "heightPx": 72,
+            "descriptionProperty": "Description#98:6",
+            "labelRow": "98:3208",
+            "labelGapPx": 4,
+            "requiredMarker": "98:3209",
+            "childControl": "61:274"
+          },
+          "Field/Error": {
+            "id": "10:255",
+            "rootGapPx": 6,
+            "verticalSizing": "HUG",
+            "heightPx": 94,
+            "descriptionProperty": "Description#98:7",
+            "errorProperty": "Error#98:8",
+            "childControl": "61:278"
+          },
+          "Field/ReadOnly": {
+            "id": "10:260",
+            "rootGapPx": 6,
+            "verticalSizing": "HUG",
+            "heightPx": 72,
+            "descriptionProperty": "Description#98:9",
+            "childControl": "61:282"
+          }
+        },
+        "masters": {
+          "FormField": {
+            "id": "67:549",
+            "page": "60:2",
+            "x": 0,
+            "y": 5964,
+            "width": 1048,
+            "height": 482,
+            "verticalSizing": "HUG"
+          }
+        },
+        "documentation": {
+          "FormField": {
+            "id": "67:539",
+            "page": "6:272",
+            "x": 1120,
+            "y": 5832,
+            "width": 1048,
+            "height": 1128,
+            "verticalSizing": "HUG",
+            "status": "Synced",
+            "source": "apps/cms/src/components/atoms/form-field.tsx",
+            "code": "<FormField label=\"Name\" description=\"Shown on the public site.\">\n  <Input placeholder=\"Enter a name\" value={name} onChange={(event) => setName(event.target.value)} />\n</FormField>\n<FormField label=\"Email\" required>\n  <Input autoComplete=\"email\" required type=\"email\" value={email} onChange={(event) => setEmail(event.target.value)} />\n</FormField>",
+            "composition": {
+              "heading": "Composed example · 16px between sibling fields (mb-4, last:mb-0)",
+              "stack": {
+                "id": "113:1452",
+                "layoutMode": "VERTICAL",
+                "itemSpacingPx": 16,
+                "spacingToken": "Spacing/lg",
+                "spacingVariable": "VariableID:6:263",
+                "width": 984,
+                "height": 160,
+                "verticalSizing": "HUG"
+              },
+              "fields": [
+                {
+                  "id": "113:1453",
+                  "inputId": "I113:1453;62:572",
+                  "component": "Field/Default",
+                  "label": "Name",
+                  "description": "Shown on the public site.",
+                  "childControl": "Input/Default"
+                },
+                {
+                  "id": "113:1459",
+                  "inputId": "I113:1459;62:574",
+                  "component": "Field/Required",
+                  "label": "Email",
+                  "description": "A work email is required to sign in.",
+                  "childControl": "Input/Default"
+                }
+              ]
+            }
+          }
+        },
+        "sharedControls": {
+          "Input/Default": "61:274",
+          "Input/Error": "61:278",
+          "Input/ReadOnly": "61:282",
+          "changedByThisTask": false
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/form_field/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:48.491Z",
+        "verify": "2026-11-07T22:11:48.493Z"
+      }
+    },
+    "icons": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icons/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "documentation": {
+          "Icons": "47:2"
+        },
+        "components": {
+          "Icon/Plus": "17:6",
+          "Icon/X": "17:12",
+          "Icon/ChevronDown": "17:18",
+          "Icon/ChevronsUpDown": "17:23",
+          "Icon/ArrowLeft": "17:29",
+          "Icon/GripVertical": "17:35",
+          "Icon/Search": "17:45",
+          "Icon/Link2": "17:51",
+          "Icon/Database": "17:58",
+          "Icon/FileText": "17:65",
+          "Icon/Settings2": "17:74",
+          "Icon/Image": "17:82",
+          "Icon/Upload": "17:89",
+          "Icon/RefreshCw": "17:96",
+          "Icon/Trash2": "17:104",
+          "Icon/Check": "17:113",
+          "Icon/CircleCheck": "17:118",
+          "Icon/Clock": "17:124",
+          "Icon/Pencil": "17:130",
+          "Icon/EyeOff": "17:136",
+          "Icon/Ellipsis": "17:144",
+          "Icon/Globe": "17:151",
+          "Icon/Bold": "17:158",
+          "Icon/Italic": "17:163",
+          "Icon/List": "17:170",
+          "Icon/Code": "17:180",
+          "Icon/Quote": "17:186",
+          "Icon/Undo": "17:192",
+          "Icon/Redo": "17:198",
+          "Icon/Type": "17:204",
+          "Icon/ExternalLink": "17:211",
+          "Icon/Lock": "17:218",
+          "Icon/Copy": "17:224",
+          "Icon/LogOut": "17:230",
+          "Icon/Menu": "17:237",
+          "Icon/CheckSquare": "17:244",
+          "Icon/Circle": "17:250",
+          "Icon/AlertCircle": "17:255",
+          "Icon/Loader2": "17:262"
+        },
+        "nodes": {
+          "Icons/catalog": "47:12",
+          "Icons/composedExample": "102:915",
+          "Icons/catalogRows": [
+            "102:910",
+            "102:911",
+            "102:912",
+            "102:913",
+            "102:914"
+          ]
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icons/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:46.989Z",
+        "verify": "2026-11-07T22:11:46.995Z"
+      }
+    },
+    "input": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/input/design.json",
+      "statePatch": [
+        {
+          "variant": "Input/Default",
+          "componentId": "61:274",
+          "textId": "61:275",
+          "component": {
+            "clipsContent": true,
+            "height": 28,
+            "minHeight": 28,
+            "counterAxisSizingMode": "AUTO",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "effectStyleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+            "effects": [
+              {
+                "type": "INNER_SHADOW",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0.15
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 2
+                },
+                "radius": 6,
+                "spread": 0,
+                "visible": true,
+                "blendMode": "NORMAL"
+              }
+            ],
+            "padding": {
+              "left": 8,
+              "right": 8,
+              "top": 4,
+              "bottom": 4
+            },
+            "paddingBindings": {
+              "paddingLeft": "VariableID:6:261",
+              "paddingRight": "VariableID:6:261",
+              "paddingTop": "VariableID:6:260",
+              "paddingBottom": "VariableID:6:260"
+            }
+          },
+          "valueText": {
+            "textAutoResize": "WIDTH_AND_HEIGHT",
+            "textTruncation": "DISABLED",
+            "maxLines": null,
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "lineHeight": 18
+          }
+        },
+        {
+          "variant": "Input/Focus",
+          "componentId": "61:276",
+          "textId": "61:277",
+          "component": {
+            "clipsContent": true,
+            "height": 28,
+            "minHeight": 28,
+            "counterAxisSizingMode": "AUTO",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "focusOutline": {
+              "representation": "DROP_SHADOW",
+              "offset": {
+                "x": 0,
+                "y": 0
+              },
+              "radius": 0,
+              "spread": 3,
+              "alpha": 0.2,
+              "colorVariable": "VariableID:6:220 (Theme/color/accent)",
+              "visible": true
+            },
+            "effectStyleId": "",
+            "effects": [
+              {
+                "type": "INNER_SHADOW",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0.15
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 2
+                },
+                "radius": 6,
+                "spread": 0,
+                "visible": true,
+                "blendMode": "NORMAL"
+              },
+              {
+                "type": "DROP_SHADOW",
+                "colorVariable": "VariableID:6:220 (Theme/color/accent)",
+                "alpha": 0.2,
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "radius": 0,
+                "spread": 3,
+                "visible": true,
+                "blendMode": "NORMAL"
+              }
+            ],
+            "padding": {
+              "left": 8,
+              "right": 8,
+              "top": 4,
+              "bottom": 4
+            },
+            "paddingBindings": {
+              "paddingLeft": "VariableID:6:261",
+              "paddingRight": "VariableID:6:261",
+              "paddingTop": "VariableID:6:260",
+              "paddingBottom": "VariableID:6:260"
+            }
+          },
+          "valueText": {
+            "textAutoResize": "WIDTH_AND_HEIGHT",
+            "textTruncation": "DISABLED",
+            "maxLines": null,
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "lineHeight": 18
+          }
+        },
+        {
+          "variant": "Input/Error",
+          "componentId": "61:278",
+          "textId": "61:279",
+          "component": {
+            "clipsContent": true,
+            "height": 28,
+            "minHeight": 28,
+            "counterAxisSizingMode": "AUTO",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "effectStyleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+            "effects": [
+              {
+                "type": "INNER_SHADOW",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0.15
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 2
+                },
+                "radius": 6,
+                "spread": 0,
+                "visible": true,
+                "blendMode": "NORMAL"
+              }
+            ],
+            "padding": {
+              "left": 8,
+              "right": 8,
+              "top": 4,
+              "bottom": 4
+            },
+            "paddingBindings": {
+              "paddingLeft": "VariableID:6:261",
+              "paddingRight": "VariableID:6:261",
+              "paddingTop": "VariableID:6:260",
+              "paddingBottom": "VariableID:6:260"
+            }
+          },
+          "valueText": {
+            "textAutoResize": "WIDTH_AND_HEIGHT",
+            "textTruncation": "DISABLED",
+            "maxLines": null,
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "lineHeight": 18
+          }
+        },
+        {
+          "variant": "Input/Disabled",
+          "componentId": "61:280",
+          "textId": "61:281",
+          "component": {
+            "clipsContent": true,
+            "height": 28,
+            "minHeight": 28,
+            "counterAxisSizingMode": "AUTO",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "effectStyleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+            "effects": [
+              {
+                "type": "INNER_SHADOW",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0.15
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 2
+                },
+                "radius": 6,
+                "spread": 0,
+                "visible": true,
+                "blendMode": "NORMAL"
+              }
+            ],
+            "padding": {
+              "left": 8,
+              "right": 8,
+              "top": 4,
+              "bottom": 4
+            },
+            "paddingBindings": {
+              "paddingLeft": "VariableID:6:261",
+              "paddingRight": "VariableID:6:261",
+              "paddingTop": "VariableID:6:260",
+              "paddingBottom": "VariableID:6:260"
+            }
+          },
+          "valueText": {
+            "textAutoResize": "WIDTH_AND_HEIGHT",
+            "textTruncation": "DISABLED",
+            "maxLines": null,
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "lineHeight": 18
+          }
+        },
+        {
+          "variant": "Input/ReadOnly",
+          "componentId": "61:282",
+          "textId": "61:283",
+          "component": {
+            "clipsContent": true,
+            "height": 28,
+            "minHeight": 28,
+            "counterAxisSizingMode": "AUTO",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "effectStyleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+            "effects": [
+              {
+                "type": "INNER_SHADOW",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0.15
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 2
+                },
+                "radius": 6,
+                "spread": 0,
+                "visible": true,
+                "blendMode": "NORMAL"
+              }
+            ],
+            "padding": {
+              "left": 8,
+              "right": 8,
+              "top": 4,
+              "bottom": 4
+            },
+            "paddingBindings": {
+              "paddingLeft": "VariableID:6:261",
+              "paddingRight": "VariableID:6:261",
+              "paddingTop": "VariableID:6:260",
+              "paddingBottom": "VariableID:6:260"
+            }
+          },
+          "valueText": {
+            "textAutoResize": "WIDTH_AND_HEIGHT",
+            "textTruncation": "DISABLED",
+            "maxLines": null,
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "lineHeight": 18,
+            "fillVariable": "VariableID:6:216 (color/text)"
+          }
+        }
+      ],
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/input/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.178Z",
+        "verify": "2026-11-07T22:11:47.181Z"
+      }
+    },
+    "logo": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/logo/design.json",
+      "statePatch": {
+        "components": {
+          "Icon/Brand": {
+            "id": "17:267",
+            "size": [
+              24,
+              24
+            ],
+            "layoutSizing": [
+              "HUG",
+              "HUG"
+            ],
+            "descriptionUpdated": true,
+            "geometryUpdated": false
+          },
+          "Brand/Wordmark": {
+            "id": "29:435",
+            "size": [
+              95.1724,
+              36
+            ],
+            "layoutSizing": [
+              "HUG",
+              "HUG"
+            ],
+            "vectorIds": [
+              "29:437",
+              "29:438",
+              "29:439",
+              "29:440",
+              "29:441",
+              "29:442",
+              "29:443",
+              "29:444"
+            ],
+            "colorVariable": "VariableID:104:2063",
+            "geometryUpdated": false,
+            "name": "Brand/Wordmark",
+            "previousName": "Brand / Wordmark"
+          }
+        },
+        "documentation": {
+          "Brand": {
+            "id": "45:218",
+            "pageId": "6:271",
+            "sourcePaths": [
+              "apps/cms/src/components/atoms/logo.tsx",
+              "apps/web/src/components/brand/wordmark.astro"
+            ],
+            "exampleRow": "104:2053"
+          }
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/logo/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.107Z",
+        "verify": "2026-11-07T22:11:50.110Z"
+      }
+    },
+    "record_editor_scope": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_scope/design.json",
+      "statePatch": {
+        "figmaState": "No component-state mapping patch: manifest figmaKeys is empty and Scope has no visual master. The global docs/design-system/figma-state.json ledger was not edited. The existing family Doc / Code sync badge remains Design ahead; no false Synced status was applied."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_scope/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:51.185Z",
+        "verify": "2026-11-07T22:11:51.187Z"
+      }
+    },
+    "records_toolbar_title": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_title/design.json",
+      "statePatch": {
+        "documentationBoard": {
+          "id": "103:1648",
+          "pageId": "6:273",
+          "fill": {
+            "color": "#1A1A19",
+            "boundVariableId": "VariableID:6:207",
+            "evidence": "Copied the existing RecordsToolbar category board fill; variable alias retained."
+          },
+          "heightBehavior": "HUG via primaryAxisSizingMode=AUTO",
+          "children": [
+            {
+              "id": "103:1649",
+              "name": "Title row — RecordsToolbar.Title",
+              "bounds": [
+                984,
+                28
+              ]
+            },
+            {
+              "id": "103:1655",
+              "name": "Description — RecordsToolbar.Title",
+              "bounds": [
+                984,
+                32
+              ]
+            },
+            {
+              "id": "103:1656",
+              "name": "Doc / Code example — RecordsToolbar.Title",
+              "bounds": [
+                984,
+                80
+              ]
+            },
+            {
+              "id": "103:1658",
+              "name": "Root context",
+              "bounds": [
+                984,
+                16
+              ]
+            },
+            {
+              "id": "103:1659",
+              "name": "RecordsToolbar.Root — Title context",
+              "bounds": [
+                984,
+                40
+              ]
+            }
+          ]
+        },
+        "titleDocumentation": {
+          "publicName": "RecordsToolbar.Title",
+          "kind": "Contextual part documentation; no standalone Figma master created",
+          "syncInstanceId": "103:1651",
+          "syncStatus": "Synced",
+          "sourcePath": "apps/cms/src/components/workspace/records-toolbar.tsx",
+          "descriptionNodeId": "103:1655",
+          "description": "Normal-mode collection heading. Root.title supplies fallback text through private context; non-nullish Title children override it. Render inside Root: outside it, a childless Title is blank. Selection mode uses SelectionTitle.",
+          "codeExampleInstanceId": "103:1656",
+          "exactJsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+          "contextualExample": {
+            "rootInstanceId": "103:1659",
+            "rootMasterId": "12:89",
+            "childrenSlotId": "I103:1659;69:143",
+            "titleTextNodeId": "I103:1659;69:143;104:2469",
+            "text": "Articles",
+            "slotChildrenAfterRepair": 1,
+            "rootMinHeight": 40
+          }
+        },
+        "sourceStyle": {
+          "textStyleName": "CMS/Title",
+          "textStyleId": "S:b53905df8afde4c10719bc4834ef8b98bce619e6,",
+          "fontFamily": "Inter",
+          "fontStyle": "Semi Bold",
+          "fontSize": 15,
+          "lineHeight": 20,
+          "weight": 600,
+          "sourceColor": "--color-cms-text #EFEFEE",
+          "textColorBoundVariableId": "VariableID:6:216"
+        },
+        "instanceOverrides": [
+          {
+            "nodeId": "I103:1659;69:143",
+            "property": "fills",
+            "value": [],
+            "reason": "Root master 12:89 has an unbound white Children-slot fill; the source Root inherits the dark workspace background. This override is limited to the new documentation sample instance."
+          },
+          {
+            "nodeId": "I103:1659;69:143;104:2469",
+            "property": "text fill and text style",
+            "value": "Copied from the existing RecordsToolbar.Root sample's h1; #EFEFEE bound to VariableID:6:216, CMS/Title 15/20 semibold."
+          }
+        ],
+        "parentFamilyBoard": {
+          "id": "69:377",
+          "changed": false,
+          "note": "Inspected for conventions and existing family context; its title, source, code example, and Root instance were left unchanged."
+        },
+        "noStandaloneTitleMaster": true,
+        "noGridLayout": true,
+        "manualStatusClaim": true
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_title/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:51.635Z",
+        "verify": "2026-11-07T22:11:51.642Z"
+      }
+    },
+    "search_input": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/search_input/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/search_input/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.234Z",
+        "verify": "2026-11-07T22:11:47.235Z"
+      }
+    },
+    "toggle": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toggle/design.json",
+      "statePatch": {
+        "preservedMappings": {
+          "Switch/Off": "61:196",
+          "Switch/On": "61:200",
+          "Switch documentation": "61:186",
+          "Switch master frame": "61:221"
+        },
+        "componentSet": {
+          "id": "61:220",
+          "variantCount": 4,
+          "properties": {
+            "Checked": [
+              "false",
+              "true"
+            ],
+            "State": [
+              "Default",
+              "Focus"
+            ]
+          }
+        },
+        "removedUnsupportedState": {
+          "state": "Disabled",
+          "variantIds": [
+            "61:212",
+            "61:216"
+          ],
+          "disabledInstancesInDocs": 0
+        },
+        "documentation": {
+          "id": "61:186",
+          "source": "apps/cms/src/components/atoms/toggle.tsx",
+          "status": "Synced",
+          "heightPx": 488,
+          "verticalSizing": "HUG"
+        },
+        "stateLabelTypography": {
+          "nodeIds": [
+            "61:199",
+            "61:203",
+            "61:207",
+            "61:211"
+          ],
+          "family": "Inter",
+          "weight": "Regular (400)",
+          "sizePx": 11.5,
+          "lineHeightPx": 16,
+          "textStyleBinding": "CMS/UI/Body",
+          "textStyleId": "S:bf461ce8f8bd5502d923a8952b9bb81dc64a30aa,"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toggle/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.152Z",
+        "verify": "2026-11-07T22:11:47.153Z"
+      }
+    },
+    "textarea": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/textarea/design.json",
+      "statePatch": {
+        "masters": {
+          "Textarea": "67:582"
+        },
+        "components": {
+          "Textarea": "10:265"
+        },
+        "documentation": {
+          "Textarea": "67:572"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/textarea/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.210Z",
+        "verify": "2026-11-07T22:11:47.212Z"
+      }
+    },
+    "status": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/status/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/status/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:48.118Z",
+        "verify": "2026-11-07T22:11:48.124Z"
+      }
+    },
+    "modal": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/modal/design.json",
+      "statePatch": {
+        "component": "103:2760",
+        "masterBoard": "103:2757",
+        "documentationBoard": "105:3698",
+        "status": "Design ahead",
+        "canonicalCloseIcon": "99:1544"
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/modal/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.369Z",
+        "verify": "2026-11-07T22:11:50.382Z"
+      }
+    },
+    "scroll_area": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/scroll_area/design.json",
+      "statePatch": {
+        "masterBoard": {
+          "id": "104:2065",
+          "pageId": "60:2",
+          "size": [
+            1048,
+            364
+          ],
+          "contentHeight": "HUG",
+          "sizingNote": {
+            "id": "104:2067",
+            "bounds": [
+              24,
+              68,
+              1000,
+              32
+            ],
+            "layoutSizing": [
+              "FILL",
+              "HUG"
+            ],
+            "textAutoResize": "HEIGHT"
+          }
+        },
+        "components": {
+          "ScrollArea": {
+            "id": "104:2068",
+            "pageId": "60:2",
+            "key": "4cdb8b49c768ee15c829be13dba9e06fe0dc2c9a",
+            "slotId": "104:2069",
+            "sampleBounds": [
+              248,
+              224
+            ],
+            "sampleBoundsAreDefaults": false,
+            "scrollbarIds": [
+              "104:2070",
+              "104:2072"
+            ],
+            "thumbIds": [
+              "104:2071",
+              "104:2073"
+            ],
+            "cornerId": "104:2074"
+          }
+        },
+        "documentation": {
+          "ScrollArea": {
+            "id": "105:3461",
+            "pageId": "6:271",
+            "source": "apps/cms/src/components/atoms/scroll-area.tsx",
+            "status": "Synced",
+            "codeInstance": "105:3473",
+            "callerCodeInstance": "105:3509",
+            "previewInstance": "105:3517",
+            "contentHeight": "HUG",
+            "viewportSizing": [
+              "FILL",
+              "FILL"
+            ]
+          }
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/scroll_area/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.659Z",
+        "verify": "2026-11-07T22:11:50.660Z"
+      }
+    },
+    "records_toolbar_separator": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_separator/design.json",
+      "statePatch": {
+        "documentation": {
+          "RecordsToolbar.Separator": "105:3377"
+        },
+        "masters": {},
+        "figmaNodes": {},
+        "note": "Add only this documentation mapping when merging the global ledger. No new Figma component key or component master was created."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_separator/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:51.654Z",
+        "verify": "2026-11-07T22:11:51.656Z"
+      }
+    },
+    "checkbox": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/checkbox/design.json",
+      "statePatch": {
+        "documentation": {
+          "Checkbox": "60:57"
+        },
+        "masters": {
+          "Checkbox": "60:85",
+          "Checkbox/Off": "60:67",
+          "Checkbox/On": "60:69"
+        },
+        "checkboxFocusVariants": {
+          "Checkbox/Off Focus": "60:73",
+          "Checkbox/On Focus": "60:75"
+        },
+        "checkboxDocumentationExamples": {
+          "root": "60:57",
+          "comparison": "60:88",
+          "sourceOnlyIndeterminate": "110:2314",
+          "recordTableComposition": "110:2323",
+          "headerCheckboxInstance": "110:2329",
+          "compositionCode": "110:2336"
+        },
+        "noGlobalLedgerOverwrite": true
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/checkbox/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.136Z",
+        "verify": "2026-11-07T22:11:47.139Z"
+      }
+    },
+    "number_input": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/number_input/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/number_input/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.246Z",
+        "verify": "2026-11-07T22:11:47.248Z"
+      }
+    },
+    "code_editor": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_editor/design.json",
+      "statePatch": [
+        {
+          "nodeId": "21:217",
+          "summary": "Viewport repair: root clips content at its 360px max while retaining vertical overflow. Actual PAGE ancestry was checked as 60:2 Masters before mutation. Nested Source frame 21:220 retains its source frame clipping."
+        },
+        {
+          "nodeId": "21:217",
+          "summary": "Source-backed controlled JSON editor master; 180–360px vertical scrolling viewport; content-driven HUG outer height; internal fold/line gutters and divider; JSON syntax token colors; source focus treatment documented without a Figma prop or variant."
+        },
+        {
+          "nodeIds": [
+            "104:1664",
+            "104:1665",
+            "104:1666",
+            "104:1667",
+            "104:1668"
+          ],
+          "summary": "Added the internal fold gutter row, source-shaped chevron SVG, and 1px gutter divider."
+        },
+        {
+          "nodeId": "67:1412",
+          "summary": "Documentation frame is 1048px wide by 2030px high, vertical Auto Layout, HUG height, with no min/max height and no Grid."
+        },
+        {
+          "nodeId": "67:1415",
+          "summary": "Doc status Code ahead and editable source path apps/cms/src/components/atoms/code-editor.tsx."
+        },
+        {
+          "nodeIds": [
+            "67:1419",
+            "67:1420"
+          ],
+          "summary": "Source-accurate behavior summary and real named CodeEditor JSX API example."
+        },
+        {
+          "nodeIds": [
+            "67:1425",
+            "112:2731"
+          ],
+          "summary": "Editable JSON and read-only empty No value CodeEditor instances; FILL width and 180–360px height bounds inherited from master."
+        },
+        {
+          "nodeIds": [
+            "112:2746",
+            "112:2763"
+          ],
+          "summary": "Actual FormField Required and Error compositions use Control INSTANCE_SWAP to CodeEditor master 21:217; help/error copy is JSON-specific."
+        },
+        {
+          "nodeIds": [
+            "I112:2746;98:3207",
+            "I112:2763;98:3224",
+            "I112:2763;10:259"
+          ],
+          "summary": "Replaced inherited email-specific example copy with Provide a JSON value, Paste a JSON object, and This value must be valid JSON."
+        }
+      ],
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_editor/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.311Z",
+        "verify": "2026-11-07T22:11:47.313Z"
+      }
+    },
+    "doc_code_example": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/doc_code_example/design.json",
+      "statePatch": {
+        "preservedMappings": {
+          "Doc/CodeExample": "38:56",
+          "Doc / Code example": "48:20"
+        },
+        "component": {
+          "id": "38:56",
+          "name": "Doc / Code example",
+          "type": "COMPONENT",
+          "size": [
+            1000,
+            80
+          ],
+          "layout": {
+            "mode": "VERTICAL",
+            "primaryAxisSizingMode": "AUTO",
+            "horizontalSizing": "FILL",
+            "verticalSizing": "HUG"
+          },
+          "properties": {
+            "Code#38:5": {
+              "type": "TEXT",
+              "defaultValue": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>"
+            }
+          },
+          "children": [
+            {
+              "id": "38:57",
+              "name": "Code",
+              "type": "TEXT",
+              "characters": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+              "bounds": [
+                974,
+                54
+              ],
+              "textAutoResize": "HEIGHT",
+              "font": {
+                "family": "JetBrains Mono",
+                "style": "Regular",
+                "size": 11.5,
+                "lineHeight": 18
+              }
+            }
+          ],
+          "pageId": "60:2"
+        },
+        "documentationBoard": {
+          "id": "48:20",
+          "size": [
+            1048,
+            236
+          ],
+          "layout": {
+            "mode": "VERTICAL",
+            "primaryAxisSizingMode": "AUTO",
+            "verticalSizing": "HUG"
+          },
+          "exampleInstance": {
+            "id": "73:3345",
+            "mainComponentId": "38:56",
+            "size": [
+              984,
+              80
+            ],
+            "horizontalSizing": "FILL",
+            "verticalSizing": "HUG",
+            "codeTextNodeId": "I73:3345;38:57",
+            "componentPropertyValue": {
+              "Code#38:5": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>"
+            },
+            "note": "Editable Code#38:5 TEXT property mirrors the master default; it is not a distinct local override."
+          },
+          "pageId": "46:80",
+          "sourceMetadataInstance": {
+            "id": "48:23",
+            "mainComponentId": "38:51",
+            "status": "Not in code",
+            "sourceProperty": "Source#38:4",
+            "sourceValue": "docs/design-system/rebuild-contract.md",
+            "sourceLayerId": "I48:23;38:54",
+            "sourceLayerName": "Source path",
+            "note": "Board-local instance override; the CodeSync status variants and all other CodeSync instances are unchanged."
+          }
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/doc_code_example/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.567Z",
+        "verify": "2026-11-07T22:11:52.568Z"
+      }
+    },
+    "toast_provider": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_provider/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_provider/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.796Z",
+        "verify": "2026-11-07T22:11:50.798Z"
+      }
+    },
+    "tag_input": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tag_input/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tag_input/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.257Z",
+        "verify": "2026-11-07T22:11:47.259Z"
+      }
+    },
+    "tooltip_provider": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip_provider/design.json",
+      "statePatch": {
+        "figmaState": "No component-state mapping patch: TooltipProvider has no figmaKeys and no visual master. Only the scoped documentation frame and its text/status/CodeExample instance overrides changed."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip_provider/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.810Z",
+        "verify": "2026-11-07T22:11:50.816Z"
+      }
+    },
+    "select": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/select/design.json",
+      "statePatch": {
+        "masters": {
+          "selectMaster": "61:352",
+          "componentSet": "61:351",
+          "layoutMode": "VERTICAL",
+          "variantOrder": [
+            "Default",
+            "Focus",
+            "Error",
+            "Disabled",
+            "ReadOnly"
+          ]
+        },
+        "documentation": {
+          "selectBoard": "61:316",
+          "pageId": "6:271",
+          "sourcePath": "apps/cms/src/components/atoms/select.tsx",
+          "status": "Design ahead"
+        },
+        "componentProperties": {
+          "Label#61:20": {
+            "defaultValue": "Published",
+            "references": [
+              "61:327",
+              "61:332",
+              "61:337",
+              "61:342",
+              "61:347"
+            ]
+          },
+          "Selected option icon#132:10": {
+            "type": "INSTANCE_SWAP",
+            "defaultComponentId": "17:118",
+            "references": [
+              "125:2240",
+              "125:2249",
+              "125:2259",
+              "125:2269",
+              "125:2278"
+            ]
+          },
+          "Show selected option icon#132:16": {
+            "type": "BOOLEAN",
+            "defaultValue": true,
+            "references": [
+              "125:2240",
+              "125:2249",
+              "125:2259",
+              "125:2269",
+              "125:2278"
+            ]
+          }
+        },
+        "noGlobalLedgerEdit": true
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/select/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:47.221Z",
+        "verify": "2026-11-07T22:11:47.224Z"
+      }
+    },
+    "detail_row": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/detail_row/design.json",
+      "statePatch": {
+        "documentation": {
+          "DetailRow": "132:3358"
+        },
+        "masters": {},
+        "figmaNodes": {},
+        "note": "Merge this documentation mapping only. The global figma-state.json was not modified."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/detail_row/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.970Z",
+        "verify": "2026-11-07T22:11:50.976Z"
+      }
+    },
+    "file_drop_zone": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:47:21.202Z",
+        "verify": "2026-11-08T01:46:40.314Z"
+      }
+    },
+    "sortable_list": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/sortable_list/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/sortable_list/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.729Z",
+        "verify": "2026-11-07T22:11:50.732Z"
+      }
+    },
+    "asset_tile_root": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_root/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_root/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:51.665Z",
+        "verify": "2026-11-07T22:11:51.666Z"
+      }
+    },
+    "asset_tile_meta": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_meta/design.json",
+      "statePatch": {
+        "componentNodeId": "62:3338",
+        "documentationBoardId": "62:3303",
+        "documentationSectionId": "133:3035",
+        "note": "Patch is local to this task artifact; docs/design-system/figma-state.json was not overwritten."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_meta/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.348Z",
+        "verify": "2026-11-07T22:11:52.349Z"
+      }
+    },
+    "asset_tile_caption": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_caption/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_caption/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.355Z",
+        "verify": "2026-11-07T22:11:52.367Z"
+      }
+    },
+    "asset_tile_replace": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_replace/design.json",
+      "statePatch": {
+        "componentNodeId": null,
+        "documentationBoardId": "62:3303",
+        "documentationSectionId": "133:3495",
+        "note": "Manifest figmaKeys is empty for AssetTile.Replace. This artifact records documentation IDs only; the global figma-state.json was not overwritten."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_replace/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.415Z",
+        "verify": "2026-11-07T22:11:52.416Z"
+      }
+    },
+    "asset_tile_open_link": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_open_link/design.json",
+      "statePatch": {
+        "documentation": {
+          "AssetTile.OpenLink": "133:3572"
+        },
+        "masters": {},
+        "figmaNodes": {},
+        "note": "Merge this documentation mapping only. The global docs/design-system/figma-state.json was not modified."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_open_link/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.450Z",
+        "verify": "2026-11-07T22:11:52.550Z"
+      }
+    },
+    "asset_tile_preview": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_preview/design.json",
+      "statePatch": {
+        "components": {
+          "AssetTile/Preview": "62:3340"
+        },
+        "documentation": {
+          "AssetTile.Preview part documentation": "133:3523"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_preview/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:51.685Z",
+        "verify": "2026-11-07T22:11:51.690Z"
+      }
+    },
+    "asset_tile_actions": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_actions/design.json",
+      "statePatch": {
+        "existingComponentMap": {
+          "AssetTile/Actions": "62:3325"
+        },
+        "newDocumentationRoot": {
+          "name": "AssetTile.Actions / Part docs",
+          "id": "133:4200",
+          "parentId": "62:3303",
+          "pageId": "6:272"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_actions/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.392Z",
+        "verify": "2026-11-07T22:11:52.394Z"
+      }
+    },
+    "confirm_dialog": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/confirm_dialog/design.json",
+      "statePatch": {
+        "documentation": {
+          "ConfirmDialog": "70:140"
+        },
+        "masters": {
+          "ConfirmDialog": "13:82"
+        },
+        "figmaNodes": {},
+        "note": "Scoped metadata only. The existing mapped master 13:82 was refined; parent can merge this page/component patch into the global ledger. No global figma-state.json was overwritten."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/confirm_dialog/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:49.125Z",
+        "verify": "2026-11-07T22:11:49.127Z"
+      }
+    },
+    "panel_header": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/panel_header/design.json",
+      "statePatch": {
+        "components": {
+          "PanelHeader": "132:3858"
+        },
+        "documentationBoard": {
+          "PanelHeader": "133:4068"
+        },
+        "pages": {
+          "PanelHeader": "6:273"
+        },
+        "note": "Do not overwrite docs/design-system/figma-state.json in this task; parent merges this patch."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/panel_header/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.586Z",
+        "verify": "2026-11-07T22:11:50.632Z"
+      }
+    },
+    "asset_tile_icon": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_icon/design.json",
+      "statePatch": {
+        "documentationNodes": {
+          "AssetTile.Icon": "133:4266",
+          "AssetTile.Icon/Preview specimen": "133:4274"
+        },
+        "componentKeyPatch": null,
+        "note": "No standalone component key/master exists for AssetTile.Icon."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_icon/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:51.715Z",
+        "verify": "2026-11-07T22:11:51.717Z"
+      }
+    },
+    "asset_tile_delete": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_delete/design.json",
+      "statePatch": {
+        "documentation": {
+          "AssetTile.Delete": {
+            "boardId": "62:3303",
+            "sectionId": "134:3247",
+            "pageId": "6:272",
+            "status": "Synced"
+          }
+        },
+        "masters": {},
+        "figmaNodes": {},
+        "note": "This task-local patch adds only the documentation section mapping; the global figma-state.json was not overwritten."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_delete/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.425Z",
+        "verify": "2026-11-07T22:11:52.431Z"
+      }
+    },
+    "glyph_plus": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_plus/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_plus/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.721Z",
+        "verify": "2026-11-07T22:11:52.725Z"
+      }
+    },
+    "link_control": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/link_control/design.json",
+      "statePatch": {
+        "components": {
+          "LinkControl": "10:384",
+          "SegmentedSwitch": "10:275"
+        },
+        "componentSets": {
+          "LinkControl": "132:1686"
+        },
+        "documentation": {
+          "LinkControl": "67:865"
+        },
+        "masters": {
+          "LinkControl": "67:875"
+        },
+        "componentVariantInfo": {
+          "LinkControl": {
+            "setId": "132:1686",
+            "axis": "Mode",
+            "values": [
+              "Edit",
+              "Read only"
+            ],
+            "variants": {
+              "Edit": "10:384",
+              "Read only": "132:1655"
+            }
+          }
+        },
+        "note": "Merge these scoped LinkControl mappings into the global ledger. SegmentedSwitch remains an internal target-radio master, not a standalone product export."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/link_control/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:49.867Z",
+        "verify": "2026-11-07T22:11:49.869Z"
+      }
+    },
+    "asset_tile_title": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_title/design.json",
+      "statePatch": {
+        "documentationParts": {
+          "AssetTile.Title": "134:3202"
+        },
+        "masters": {},
+        "variables": {},
+        "note": "Do not edit the global figma-state.json here; the parent orchestrator merges the part documentation ID."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_title/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.214Z",
+        "verify": "2026-11-07T22:11:52.216Z"
+      }
+    },
+    "glyph_chevron_down": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevron_down/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevron_down/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.748Z",
+        "verify": "2026-11-07T22:11:53.050Z"
+      }
+    },
+    "asset_tile_details": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_details/design.json",
+      "statePatch": {
+        "documentationParts": {
+          "AssetTile.Details": "133:4237"
+        },
+        "masters": {
+          "AssetTile.Details": "62:3317"
+        },
+        "variables": {},
+        "note": "This artifact records the assigned part only. Do not edit the global figma-state.json; the parent orchestrator merges the part documentation ID."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_details/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.030Z",
+        "verify": "2026-11-07T22:11:52.031Z"
+      }
+    },
+    "asset_tile_rejected_note": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_rejected_note/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_rejected_note/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.556Z",
+        "verify": "2026-11-07T22:11:52.560Z"
+      }
+    },
+    "glyph_x": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_x/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_x/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.731Z",
+        "verify": "2026-11-07T22:11:52.733Z"
+      }
+    },
+    "glyph_chevrons_up_down": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevrons_up_down/design.json",
+      "statePatch": {
+        "components": {
+          "Icon/ChevronsUpDown": "17:23"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevrons_up_down/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.080Z",
+        "verify": "2026-11-07T22:11:53.082Z"
+      }
+    },
+    "toast_composition": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_composition/design.json",
+      "statePatch": {
+        "documentation": {
+          "Toast · Internal card composition": "134:5904"
+        },
+        "existingToastProviderDocumentation": {
+          "Toast": "70:225",
+          "preserve": true
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_composition/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:52.583Z",
+        "verify": "2026-11-07T22:11:52.584Z"
+      }
+    },
+    "glyph_grip_vertical": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_grip_vertical/design.json",
+      "statePatch": {
+        "components": {
+          "Icon/GripVertical": "17:35"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_grip_vertical/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.128Z",
+        "verify": "2026-11-07T22:11:53.130Z"
+      }
+    },
+    "editor_section": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_section/design.json",
+      "statePatch": {
+        "components": {
+          "EditorSection": "12:146"
+        },
+        "documentation": {
+          "EditorSection": "69:606"
+        },
+        "masterParent": {
+          "EditorSection / Master": "69:616"
+        },
+        "pages": {
+          "Masters": "60:2",
+          "Components — Layout": "6:273"
+        },
+        "createdNodeIds": [
+          "134:5997",
+          "134:5998",
+          "134:6008",
+          "136:3070",
+          "136:3071",
+          "136:3072",
+          "136:3073",
+          "136:3074",
+          "136:3075",
+          "136:3076",
+          "136:3077",
+          "136:3078",
+          "136:3079",
+          "136:3080",
+          "136:3081",
+          "136:3082",
+          "136:3083",
+          "136:3088",
+          "136:3092",
+          "136:3097"
+        ],
+        "removedNodeIds": [
+          "12:148",
+          "I69:619;134:5998;136:3068",
+          "I136:3083;134:5998;136:3090",
+          "I136:3092;134:5998;136:3099"
+        ]
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_section/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.994Z",
+        "verify": "2026-11-07T22:11:50.996Z"
+      }
+    },
+    "glyph_search": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_search/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "components": {
+          "Icon/Search": "17:45"
+        },
+        "nodes": {
+          "Icons/catalog": "47:12",
+          "Icons/searchCatalogCell": "47:25"
+        },
+        "patchType": "identity confirmation only; no ledger mutation required"
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_search/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.147Z",
+        "verify": "2026-11-07T22:11:53.148Z"
+      }
+    },
+    "glyph_file_text": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_file_text/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_file_text/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.416Z",
+        "verify": "2026-11-07T22:11:53.418Z"
+      }
+    },
+    "glyph_settings2": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_settings2/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_settings2/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.429Z",
+        "verify": "2026-11-07T22:11:53.433Z"
+      }
+    },
+    "glyph_image": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:19:59.142Z",
+        "verify": "2026-11-08T01:40:53.875Z"
+      }
+    },
+    "glyph_link2": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_link2/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_link2/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.162Z",
+        "verify": "2026-11-07T22:11:53.383Z"
+      }
+    },
+    "glyph_refresh_cw": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_refresh_cw/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "components": {
+          "Icon/RefreshCw": "17:96"
+        },
+        "nodes": {
+          "Icons/catalog": "47:12",
+          "Icons/refreshCwCatalogCell": "47:39"
+        },
+        "patchType": "identity confirmation only; no ledger mutation required"
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_refresh_cw/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.462Z",
+        "verify": "2026-11-07T22:11:53.463Z"
+      }
+    },
+    "glyph_trash2": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_trash2/design.json",
+      "statePatch": {
+        "components": {
+          "Icon/Trash2": "17:104"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_trash2/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.474Z",
+        "verify": "2026-11-07T22:11:53.480Z"
+      }
+    },
+    "glyph_check": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_check/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "documentation": {
+          "Icons": "47:2",
+          "Glyph documentation · Icon/Check": "142:53"
+        },
+        "components": {
+          "Icon/Check": "17:113",
+          "Checkbox/On": "60:69"
+        },
+        "nodes": {
+          "Icons/catalog": "47:12",
+          "Icons/checkCatalogCell": "47:43",
+          "GlyphCheck/CheckboxComposition": "142:69",
+          "GlyphCheck/checkedStateRow": "152:6525",
+          "GlyphCheck/CheckboxOnInstance": "152:6526"
+        },
+        "masterMutation": false,
+        "patchType": "documentation composition instance only; no shared master or global ledger mutation"
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_check/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.494Z",
+        "verify": "2026-11-07T22:11:53.496Z"
+      }
+    },
+    "split_button": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/split_button/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/split_button/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:50.761Z",
+        "verify": "2026-11-07T22:11:50.766Z"
+      }
+    },
+    "glyph_arrow_left": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_arrow_left/design.json",
+      "statePatch": {
+        "components": {
+          "Icon/ArrowLeft": "17:29"
+        },
+        "documentation": {
+          "Icon/ArrowLeft · Back to table": "137:5767"
+        },
+        "masterMutation": false
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_arrow_left/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.119Z",
+        "verify": "2026-11-07T22:11:53.121Z"
+      }
+    },
+    "glyph_database": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_database/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_database/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.390Z",
+        "verify": "2026-11-07T22:11:53.408Z"
+      }
+    },
+    "glyph_circle_check": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_circle_check/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_circle_check/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.521Z",
+        "verify": "2026-11-07T22:11:53.525Z"
+      }
+    },
+    "glyph_clock": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_clock/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "components": {
+          "Icon/Clock": "17:124"
+        },
+        "nodes": {
+          "Icons/catalog": "47:12",
+          "Icons/clockCatalogCell": "47:47",
+          "StatusBadge/queuedInstance": "73:339",
+          "StatusBadge/queuedLiveInstance": "73:357"
+        },
+        "patchType": "identity confirmation only; no ledger mutation required"
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_clock/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.534Z",
+        "verify": "2026-11-07T22:11:53.537Z"
+      }
+    },
+    "glyph_pencil": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_pencil/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_pencil/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.544Z",
+        "verify": "2026-11-07T22:11:53.545Z"
+      }
+    },
+    "glyph_eye_off": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_eye_off/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_eye_off/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.552Z",
+        "verify": "2026-11-07T22:11:53.557Z"
+      }
+    },
+    "glyph_globe": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_globe/design.json",
+      "statePatch": {
+        "components": {
+          "Icon/Globe": "17:151"
+        },
+        "documentation": {
+          "Icon/Globe · SearchResultPreview favicon fallback": "152:6554"
+        },
+        "pages": {
+          "Icons": "46:79"
+        },
+        "boards": {
+          "Icons": "47:2"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_globe/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.828Z",
+        "verify": "2026-11-07T22:11:53.830Z"
+      }
+    },
+    "asset_control": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/design.json",
+      "statePatch": {
+        "documentationBoards": {
+          "AssetControl": "170:6945"
+        },
+        "masters": {},
+        "figmaKeys": [],
+        "figmaNodes": {},
+        "referenceNodes": {
+          "FileDropZone": "10:409",
+          "AssetTile.Root": "62:3313"
+        },
+        "note": "Task-scoped handoff only. Parent owns merge into shared registries/ledger."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:34:31.575Z",
+        "verify": "2026-11-08T01:33:25.584Z"
+      }
+    },
+    "asset_tile": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile/design.json",
+      "statePatch": {
+        "familyBoard": "62:3303",
+        "familyHeader": {
+          "id": "62:3306",
+          "source": "apps/cms/src/components/atoms/asset-tile.tsx",
+          "status": "Design ahead",
+          "provenance": "Updated under parent-authorized temporary scope by asset_tile_root_design; confirmed live after handoff."
+        },
+        "components": {
+          "AssetTile/Root": "62:3313",
+          "AssetTile/Preview": "62:3340",
+          "AssetTile/Details": "62:3317",
+          "AssetTile/Title": "62:3336",
+          "AssetTile/Meta": "62:3338",
+          "AssetTile/Caption": "62:3321",
+          "AssetTile/Actions": "62:3325"
+        },
+        "examples": {
+          "AssetTile.Root": "71:1300",
+          "Preview.instance": "I71:1300;62:3314;71:1302",
+          "Preview.slot": "I71:1300;62:3314;71:1302;62:3341",
+          "callerMedia": "I71:1300;62:3314;71:1302;62:3341;139:1675",
+          "callerMediaVectors": [
+            "I71:1300;62:3314;71:1302;62:3341;139:1676",
+            "I71:1300;62:3314;71:1302;62:3341;139:1677",
+            "I71:1300;62:3314;71:1302;62:3341;139:1678",
+            "I71:1300;62:3314;71:1302;62:3341;139:1679"
+          ]
+        },
+        "render": "/tmp/three-acts-figma-triads/asset_tile/family-composed-final.png",
+        "familyIntro": {
+          "id": "62:3310",
+          "name": "AssetTile family introduction"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:48.863Z",
+        "verify": "2026-11-07T22:11:48.915Z"
+      }
+    },
+    "glyph_ellipsis": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_ellipsis/design.json",
+      "statePatch": {
+        "components": {
+          "Icon/Ellipsis": "17:144"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_ellipsis/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.567Z",
+        "verify": "2026-11-07T22:11:53.581Z"
+      }
+    },
+    "image_card": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/design.json",
+      "statePatch": {
+        "masters": [
+          {
+            "id": "10:418",
+            "name": "ImageCard",
+            "ancestry": [
+              "10:418 ImageCard",
+              "67:952 ImageCard / Master",
+              "60:2 Masters"
+            ],
+            "boundsPx": [
+              1000,
+              134
+            ],
+            "layoutMode": "VERTICAL",
+            "horizontalSizing": "FILL",
+            "verticalSizing": "HUG",
+            "recursiveNodeCount": 37,
+            "gridCount": 0,
+            "mainRoot": {
+              "id": "62:3313",
+              "name": "AssetTile.Root"
+            },
+            "preview": {
+              "instanceId": "I65:433;62:3314;65:441",
+              "boundsPx": [
+                185.60000610351562,
+                116
+              ],
+              "ratio": 1.600000052616514,
+              "mainComponent": {
+                "id": "62:3340",
+                "name": "AssetTile.Preview"
+              },
+              "childId": "I65:433;62:3314;65:441;62:3341;158:850",
+              "imageHash": "cbdd72f4f710ab55d10a0f6b496c4812467a34d0",
+              "scaleMode": "FIT"
+            }
+          },
+          {
+            "id": "21:249",
+            "name": "ImageCard / Narrow",
+            "ancestry": [
+              "21:249 ImageCard / Narrow",
+              "67:952 ImageCard / Master",
+              "60:2 Masters"
+            ],
+            "boundsPx": [
+              1000,
+              242
+            ],
+            "layoutMode": "VERTICAL",
+            "horizontalSizing": "FILL",
+            "verticalSizing": "HUG",
+            "recursiveNodeCount": 37,
+            "gridCount": 0,
+            "mainRoot": {
+              "id": "74:744",
+              "name": "AssetTile.Root / Stacked"
+            },
+            "stackedHelperInstance": {
+              "id": "76:745",
+              "name": "AssetTile.Root / Stacked · Figma internal",
+              "mainComponentId": "74:744"
+            },
+            "preview": {
+              "instanceId": "I76:745;74:745;76:753",
+              "boundsPx": [
+                160,
+                100
+              ],
+              "ratio": 1.6,
+              "mainComponent": {
+                "id": "62:3340",
+                "name": "AssetTile.Preview"
+              },
+              "childId": "I76:745;74:745;76:753;62:3341;158:853",
+              "imageHash": "cbdd72f4f710ab55d10a0f6b496c4812467a34d0",
+              "scaleMode": "FIT"
+            }
+          },
+          {
+            "id": "36:413",
+            "name": "ImageCard / No alt text",
+            "ancestry": [
+              "36:413 ImageCard / No alt text",
+              "67:952 ImageCard / Master",
+              "60:2 Masters"
+            ],
+            "boundsPx": [
+              1000,
+              80
+            ],
+            "layoutMode": "VERTICAL",
+            "horizontalSizing": "FILL",
+            "verticalSizing": "HUG",
+            "recursiveNodeCount": 32,
+            "gridCount": 0,
+            "mainRoot": {
+              "id": "62:3313",
+              "name": "AssetTile.Root"
+            },
+            "preview": {
+              "instanceId": "I65:505;62:3314;65:513",
+              "boundsPx": [
+                99.19999694824219,
+                62
+              ],
+              "ratio": 1.5999999507780998,
+              "mainComponent": {
+                "id": "62:3340",
+                "name": "AssetTile.Preview"
+              },
+              "childId": "I65:505;62:3314;65:513;62:3341;158:856",
+              "imageHash": "cbdd72f4f710ab55d10a0f6b496c4812467a34d0",
+              "scaleMode": "FIT"
+            }
+          }
+        ],
+        "allActionIcons": {
+          "Replace": {
+            "mainComponentId": "17:96",
+            "name": "Icon/RefreshCw",
+            "instanceFramePx": [
+              16,
+              16
+            ]
+          },
+          "Delete": {
+            "mainComponentId": "17:104",
+            "name": "Icon/Trash2",
+            "instanceFramePx": [
+              16,
+              16
+            ]
+          },
+          "sourceSizeQualification": "The React callsites use Lucide size=13; the shared Figma icon library uses 16×16 frames / 1px optical stroke. This explicit canonical icon size difference remains Design ahead and is reflected by CodeSync; the glyph identities are source-correct in all three masters."
+        },
+        "documentation": {
+          "id": "67:942",
+          "pageId": "6:272",
+          "ancestry": [
+            "67:942 ImageCard",
+            "6:272 Components — Fields",
+            "0:0 Three Acts"
+          ],
+          "boundsPx": [
+            1048,
+            988
+          ],
+          "layoutMode": "VERTICAL",
+          "verticalSizing": "HUG",
+          "recursiveNodeCount": 119,
+          "gridCount": 0,
+          "examples": [
+            {
+              "id": "67:955",
+              "name": "ImageCard",
+              "boundsPx": [
+                984,
+                134
+              ],
+              "horizontalSizing": "FILL",
+              "verticalSizing": "HUG",
+              "mainComponentId": "10:418"
+            },
+            {
+              "id": "67:993",
+              "name": "ImageCard / Narrow",
+              "boundsPx": [
+                242,
+                242
+              ],
+              "horizontalSizing": "FIXED",
+              "verticalSizing": "HUG",
+              "mainComponentId": "21:249"
+            },
+            {
+              "id": "67:1031",
+              "name": "ImageCard / No alt text",
+              "boundsPx": [
+                984,
+                80
+              ],
+              "horizontalSizing": "FILL",
+              "verticalSizing": "HUG",
+              "mainComponentId": "36:413"
+            }
+          ],
+          "codeSync": {
+            "id": "67:945",
+            "status": "Design ahead",
+            "source": "apps/cms/src/components/atoms/image-card.tsx",
+            "statusVariantId": "56:13",
+            "isManualStatus": true
+          },
+          "descriptionNode": {
+            "id": "67:949",
+            "boundsPx": [
+              984,
+              48
+            ],
+            "sizing": [
+              "FILL",
+              "HUG"
+            ],
+            "text": "One ImageCard export composed from AssetTile.Root: Preview, then Details with Title, optional Meta, Caption and Actions. It stacks at ≤520px. The Narrow sample uses a private Figma-only Stacked helper to show this source CSS behavior; the helper is not a React export or prop. NoAlt hides the visible caption with showAltText={false}; img alt stays unchanged."
+          },
+          "codeExampleNode": {
+            "id": "67:950",
+            "name": "Doc / Code example",
+            "boundsPx": [
+              984,
+              152
+            ],
+            "text": "<ImageCard\n  image={image}\n  onAltChange={setAlt}\n  onReplace={replaceImage}\n  replaceInputId=\"cover-image\"\n  onDelete={clearImage}\n/>"
+          }
+        },
+        "fixedGeometryExceptions": {
+          "masters": "Only 16×16 canonical action/icon frames and the Narrow 160×100 Preview viewport. No fixed outer or content card heights.",
+          "documentation": "Only the same 16×16 canonical action/icon frames and the Narrow 160×100 Preview viewport. Docs root and all card examples are HUG vertically."
+        },
+        "narrowActionButtons": {
+          "parentMasterId": "21:249",
+          "replace": {
+            "buttonId": "I76:745;74:745;76:758;62:3318;76:784;62:3326;76:789",
+            "showIconProperty": "Show icon#41:292",
+            "showIcon": true,
+            "leadingIconVisible": true,
+            "iconMainComponentId": "17:96",
+            "iconName": "Icon/RefreshCw",
+            "iconFramePx": [
+              16,
+              16
+            ]
+          },
+          "delete": {
+            "buttonId": "I76:745;74:745;76:758;62:3318;76:784;62:3326;76:799",
+            "showIconProperty": "Show icon#41:292",
+            "showIcon": true,
+            "leadingIconVisible": true,
+            "iconMainComponentId": "17:104",
+            "iconName": "Icon/Trash2",
+            "iconFramePx": [
+              16,
+              16
+            ]
+          },
+          "nativeResponseId": "0001794101084024-bc8b73de-aabd-460e-8d94-23ddaebec249"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:27:37.161Z",
+        "verify": "2026-11-08T01:32:26.461Z"
+      }
+    },
+    "image_control": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_control/design.json",
+      "statePatch": {
+        "scope": "ImageControl board only",
+        "parentId": "6:272",
+        "boardId": "170:7452",
+        "finalPosition": {
+          "bounds": [
+            0,
+            13169,
+            1048,
+            1650
+          ],
+          "below": "67:1430",
+          "siblingName": "ImageGalleryControl",
+          "siblingBottom": 13097,
+          "clearance": 72
+        },
+        "overlapCheck": {
+          "overlaps": [],
+          "source": "final-live-audit.json"
+        }
+      },
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T02:05:26.717Z",
+        "verify": null
+      }
+    },
+    "image_gallery_control": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/design.json",
+      "statePatch": {
+        "publicNode": {
+          "id": "21:222",
+          "name": "ImageGalleryControl",
+          "description": null,
+          "layout": {
+            "mode": "VERTICAL",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisSizingMode": "FIXED",
+            "horizontal": "FILL",
+            "vertical": "HUG",
+            "minimumHeight": null,
+            "itemSpacingPx": 8,
+            "itemSpacingVariableId": "VariableID:6:261"
+          },
+          "children": [
+            {
+              "id": "170:7630",
+              "name": "Upload area · dropzone and conditional rejection",
+              "layout": "VERTICAL AUTO/FILL, horizontal FILL, vertical HUG",
+              "itemSpacingPx": 6,
+              "variableId": "VariableID:8:2",
+              "childInstanceId": "21:223"
+            },
+            {
+              "id": "170:7631",
+              "name": "ImageCard items · ordered role=list",
+              "layout": "VERTICAL AUTO/FILL, horizontal FILL, vertical HUG",
+              "itemSpacingPx": 8,
+              "variableId": "VariableID:6:261",
+              "childInstanceId": "21:232"
+            }
+          ]
+        },
+        "documentation": {
+          "status": "Manual CodeSync Design ahead because inherited Replace/Delete action icon masters stay 16px while source callsites request 13px; Upload stays 16px while source requests 12px.",
+          "editableSourcePath": "apps/cms/src/components/atoms/image-controls.tsx",
+          "editableStatusNodeId": "67:1433",
+          "body": "Source-local prop shape (not an exported type), canonical JSON/parser contract, exact component JSX, exact FieldControl caller JSX, source states/interactions, layout/token/responsive notes, linked parts and a real FormField composition.",
+          "stateSpecimens": [
+            {
+              "id": "67:1443",
+              "state": "populated editable; linked public master"
+            },
+            {
+              "id": "170:8914",
+              "state": "empty editable; static linked-instance docs snapshot"
+            },
+            {
+              "id": "170:8972",
+              "state": "read-only populated; static linked-instance docs snapshot"
+            },
+            {
+              "id": "170:9067",
+              "state": "read-only empty; source copy “No images”"
+            }
+          ],
+          "specimenOrder": [
+            {
+              "id": "67:1431",
+              "name": "Title row",
+              "type": "FRAME",
+              "y": 32,
+              "width": 984,
+              "height": 28
+            },
+            {
+              "id": "67:1437",
+              "name": "Overview · controlled gallery value and ownership",
+              "type": "TEXT",
+              "y": 84,
+              "width": 984,
+              "height": 32
+            },
+            {
+              "id": "170:8080",
+              "name": "Public API heading",
+              "type": "TEXT",
+              "y": 140,
+              "width": 319,
+              "height": 16
+            },
+            {
+              "id": "67:1438",
+              "name": "Source-local props contract · not exported",
+              "type": "INSTANCE",
+              "y": 180,
+              "width": 984,
+              "height": 260
+            },
+            {
+              "id": "170:8005",
+              "name": "Value and parser contract",
+              "type": "TEXT",
+              "y": 464,
+              "width": 984,
+              "height": 48
+            },
+            {
+              "id": "170:8006",
+              "name": "Rendered source JSX heading",
+              "type": "TEXT",
+              "y": 536,
+              "width": 218,
+              "height": 16
+            },
+            {
+              "id": "170:8007",
+              "name": "Source JSX · image-controls.tsx:225–303",
+              "type": "INSTANCE",
+              "y": 576,
+              "width": 984,
+              "height": 1466
+            },
+            {
+              "id": "170:8009",
+              "name": "FieldControl caller heading",
+              "type": "TEXT",
+              "y": 2066,
+              "width": 272,
+              "height": 16
+            },
+            {
+              "id": "170:8010",
+              "name": "Caller JSX · field-control.tsx:167–214",
+              "type": "INSTANCE",
+              "y": 2106,
+              "width": 984,
+              "height": 890
+            },
+            {
+              "id": "170:8012",
+              "name": "Caller ownership",
+              "type": "TEXT",
+              "y": 3020,
+              "width": 984,
+              "height": 32
+            },
+            {
+              "id": "170:8013",
+              "name": "States and interactions heading",
+              "type": "TEXT",
+              "y": 3076,
+              "width": 236,
+              "height": 16
+            },
+            {
+              "id": "170:8014",
+              "name": "States and interactions",
+              "type": "TEXT",
+              "y": 3116,
+              "width": 984,
+              "height": 496
+            },
+            {
+              "id": "170:8015",
+              "name": "Sizing, spacing, responsiveness and linked parts",
+              "type": "TEXT",
+              "y": 3636,
+              "width": 984,
+              "height": 48
+            },
+            {
+              "id": "170:8016",
+              "name": "Populated component specimen heading",
+              "type": "TEXT",
+              "y": 3708,
+              "width": 260,
+              "height": 16
+            },
+            {
+              "id": "67:1443",
+              "name": "ImageGalleryControl · populated editable",
+              "type": "INSTANCE",
+              "y": 3748,
+              "width": 984,
+              "height": 268
+            },
+            {
+              "id": "170:8017",
+              "name": "Production composition heading",
+              "type": "TEXT",
+              "y": 4040,
+              "width": 309,
+              "height": 16
+            },
+            {
+              "id": "170:8019",
+              "name": "FormField / ImageGalleryControl · populated editable",
+              "type": "INSTANCE",
+              "y": 4080,
+              "width": 984,
+              "height": 312
+            },
+            {
+              "id": "170:8018",
+              "name": "Linked child parts and manual synchronization",
+              "type": "TEXT",
+              "y": 4416,
+              "width": 984,
+              "height": 48
+            },
+            {
+              "id": "170:8911",
+              "name": "Runtime state specimens heading",
+              "type": "TEXT",
+              "y": 4488,
+              "width": 251,
+              "height": 16
+            },
+            {
+              "id": "170:8912",
+              "name": "State specimen note",
+              "type": "TEXT",
+              "y": 4528,
+              "width": 984,
+              "height": 16
+            },
+            {
+              "id": "170:8913",
+              "name": "Empty editable state heading",
+              "type": "TEXT",
+              "y": 4568,
+              "width": 206,
+              "height": 16
+            },
+            {
+              "id": "170:8914",
+              "name": "ImageGalleryControl / Empty editable · docs snapshot",
+              "type": "INSTANCE",
+              "y": 4608,
+              "width": 984,
+              "height": 126
+            },
+            {
+              "id": "170:8971",
+              "name": "Read-only populated state heading",
+              "type": "TEXT",
+              "y": 4758,
+              "width": 229,
+              "height": 16
+            },
+            {
+              "id": "170:8972",
+              "name": "ImageGalleryControl / Read-only populated · docs snapshot",
+              "type": "INSTANCE",
+              "y": 4798,
+              "width": 984,
+              "height": 72
+            },
+            {
+              "id": "170:9066",
+              "name": "Read-only empty state heading",
+              "type": "TEXT",
+              "y": 4894,
+              "width": 177,
+              "height": 16
+            },
+            {
+              "id": "170:9067",
+              "name": "No images · read-only empty source branch",
+              "type": "TEXT",
+              "y": 4934,
+              "width": 984,
+              "height": 16
+            }
+          ],
+          "removedRedundantHeadingId": "67:1442",
+          "compositionSizingRepair": {
+            "fieldId": "170:8019",
+            "fromHeightPx": 72,
+            "toHeightPx": 312,
+            "nestedControlId": "I170:8019;62:572",
+            "nestedControlHeightPx": 268,
+            "layoutSizingVertical": "HUG"
+          }
+        },
+        "noPublicVariantsOrInventedAPI": true,
+        "childrenRemainLinkedInstances": true
+      },
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:52:42.175Z",
+        "verify": null
+      }
+    },
+    "video_control": {
+      "designArtifact": "/tmp/three-acts-figma-triads/video_control/design.json",
+      "statePatch": [],
+      "verificationArtifact": "/tmp/three-acts-figma-triads/video_control/verify.json",
+      "status": "INCONCLUSIVE",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T21:05:45.762Z",
+        "verify": "2026-11-07T21:08:36.040Z"
+      }
+    },
+    "file_control": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/verify.json",
+      "status": "FAIL",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:04:36.075Z",
+        "verify": "2026-11-08T01:23:15.850Z"
+      }
+    },
+    "tooltip": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:46:39.302Z",
+        "verify": "2026-11-08T02:05:52.132Z"
+      }
+    },
+    "field_control": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:47:24.784Z",
+        "verify": "2026-11-08T01:50:12.178Z"
+      }
+    },
+    "markdown_preview": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_preview/design.json",
+      "statePatch": {
+        "components": {
+          "MarkdownPreview": "170:7735"
+        },
+        "documentation": {
+          "MarkdownPreview": "170:8166"
+        },
+        "masters": {
+          "MarkdownPreview": "170:7425"
+        },
+        "nodes": {
+          "MarkdownPreview/Rendered example": "170:8179",
+          "MarkdownPreview/Code example": "170:8176",
+          "MarkdownPreview/Code sync": "170:8169"
+        },
+        "patchType": "Additive source-backed component/master/documentation mapping for the empty MarkdownPreview manifest entry.",
+        "masterMutation": true,
+        "globalLedgerEdited": false,
+        "globalTokensChanged": false
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_preview/verify.json",
+      "status": "FAIL",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:49:30.177Z",
+        "verify": "2026-11-08T02:06:22.505Z"
+      }
+    },
+    "editor_layout_root": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_root/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_root/verify.json",
+      "status": "FAIL",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:43:05.489Z",
+        "verify": "2026-11-08T02:01:03.019Z"
+      }
+    },
+    "editor_layout_header": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_header/design.json",
+      "statePatch": {
+        "globalLedger": "No shared global ledger write was made. Parent may merge the live mapping into the manifest/ledger after verification."
+      },
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T02:00:30.018Z",
+        "verify": null
+      }
+    },
+    "editor_layout_footer": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:50:31.776Z",
+        "verify": "2026-11-08T02:05:53.961Z"
+      }
+    },
+    "record_editor_header": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/design.json",
+      "statePatch": {},
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:49:46.651Z",
+        "verify": null
+      }
+    },
+    "record_editor_footer": {
+      "designArtifact": "/tmp/three-acts-figma-triads/record_editor_footer/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/tmp/three-acts-figma-triads/record_editor_footer/verify.json",
+      "status": "INCONCLUSIVE",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T21:16:55.813Z",
+        "verify": "2026-11-07T21:17:54.005Z"
+      }
+    },
+    "glyph_upload": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_upload/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "documentation": {
+          "Icons": "47:2"
+        },
+        "components": {
+          "Icon/Upload": "17:89"
+        },
+        "nodes": {
+          "Icons/Upload/FileDropZoneExample": "138:849",
+          "Icons/Upload/CodeExample": "138:866"
+        }
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_upload/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:11:53.452Z",
+        "verify": "2026-11-07T22:11:53.454Z"
+      }
+    },
+    "editor_layout_body": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_body/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_body/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:50:38.117Z",
+        "verify": "2026-11-08T01:50:37.054Z"
+      }
+    },
+    "record_editor_root": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/design.json",
+      "statePatch": [
+        {
+          "nodeId": "63:1659",
+          "key": "RecordEditor/Root",
+          "parentChain": [
+            "69:414",
+            "60:2"
+          ],
+          "layout": {
+            "mode": "VERTICAL",
+            "horizontal": "FILL",
+            "vertical": "HUG",
+            "noGrid": true
+          },
+          "fill": {
+            "variableId": "VariableID:6:207",
+            "variableName": "color/bg",
+            "sourceAlias": "Theme/color/bg",
+            "color": "#1A1A19"
+          },
+          "componentDescription": "Session-aware semantic section for a selected record; reads EditorSource and renders caller children with shared editor state."
+        },
+        {
+          "boardId": "69:404",
+          "pageId": "6:273",
+          "changedNodeIds": [
+            "69:407",
+            "I69:407;56:16",
+            "69:411",
+            "69:412",
+            "I69:412;38:57"
+          ],
+          "familyIntro": "WorkspaceProvider supplies the default EditorSource. For a screen-owned session, use <RecordEditor.Provider source={source}>; Provider requires source and children, gives an explicit source precedence, and adds no DOM or editor UI context. Root returns null without an open record, accepts ordinary children, and provides shared editor UI state plus confirmation behavior. Screens choose the composition and order; Root does not insert DefaultLayout. Content includes Fields, Relations, and Details by default.",
+          "sourcePath": "apps/cms/src/components/editor/record-editor.tsx",
+          "syncStatus": "Design ahead",
+          "exactComposition": "<RecordEditor.Root id=\"record-editor\">\n  <RecordEditor.Header>\n    <RecordEditor.Heading>\n      <RecordEditor.Back />\n      <RecordEditor.Title>\n        <RecordEditor.StatusLine>\n          <RecordEditor.SaveState />\n          <RecordEditor.LiveState />\n          <RecordEditor.CompactIssueNavigation />\n        </RecordEditor.StatusLine>\n      </RecordEditor.Title>\n    </RecordEditor.Heading>\n    <RecordEditor.Actions>\n      <RecordEditor.Status />\n      <RecordEditor.PublishActions />\n      <RecordEditor.SaveButton />\n      <RecordEditor.MoreActions />\n    </RecordEditor.Actions>\n  </RecordEditor.Header>\n  <RecordEditor.Alerts />\n  <RecordEditor.Content />\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>"
+        }
+      ],
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:45:34.375Z",
+        "verify": null
+      }
+    },
+    "record_editor_heading": {
+      "designArtifact": "/tmp/three-acts-figma-triads/record_editor_heading/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/tmp/three-acts-figma-triads/record_editor_heading/verify.json",
+      "status": "INCONCLUSIVE",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T21:23:13.795Z",
+        "verify": "2026-11-07T21:24:10.968Z"
+      }
+    },
+    "record_editor_actions": {
+      "designArtifact": "/tmp/three-acts-figma-triads/record_editor_actions/design.json",
+      "statePatch": [],
+      "verificationArtifact": "/tmp/three-acts-figma-triads/record_editor_actions/verify.json",
+      "status": "INCONCLUSIVE",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T21:21:15.361Z",
+        "verify": "2026-11-07T21:22:09.910Z"
+      }
+    },
+    "markdown_control": {
+      "designArtifact": "/tmp/three-acts-figma-triads/markdown_control/design.json",
+      "statePatch": {},
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T21:36:07.958Z",
+        "verify": null
+      }
+    },
+    "menu_button": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/design.json",
+      "statePatch": {
+        "components": {
+          "MenuButton": "22:42"
+        },
+        "documentation": {
+          "MenuButton": "45:198"
+        },
+        "masterMutation": true,
+        "patchType": "Existing component/document identities retained; source-icon stroke binding repaired and four duplicate MenuButton page-root drafts removed; no global ledger write."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:35:12.628Z",
+        "verify": "2026-11-08T01:38:50.179Z"
+      }
+    },
+    "glyph_italic": {
+      "designArtifact": "/tmp/three-acts-figma-triads/glyph_italic/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "documentation": {
+          "Icons": "47:2",
+          "Glyph documentation · Icon/Italic": "152:6675"
+        },
+        "components": {
+          "Icon/Italic": "17:163"
+        },
+        "nodes": {
+          "Icon/Italic/individualExample": "152:6688",
+          "Icon/Italic/toolbarButton": "152:6698",
+          "Icon/Italic/toolbarIcon": "152:6699",
+          "Icon/Italic/codeExample": "152:6706"
+        },
+        "masterMutation": false,
+        "patchType": "Owned documentation and linked instances only; no ledger write"
+      },
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-07T22:07:14.520Z",
+        "verify": null
+      }
+    },
+    "record_editor_more_actions": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/design.json",
+      "statePatch": {
+        "components": {
+          "RecordEditor/MoreActions": "170:7420"
+        },
+        "documentation": {
+          "RecordEditor.MoreActions": "170:7867"
+        },
+        "masters": {
+          "RecordEditor.MoreActions": "170:7387"
+        },
+        "pages": {
+          "RecordEditor.MoreActions/master": "60:2",
+          "RecordEditor.MoreActions/documentation": "6:273"
+        },
+        "tokenBindings": {
+          "triggerSurface": "VariableID:6:208",
+          "triggerInkAndIcon": "VariableID:6:216",
+          "triggerMinHeight": "VariableID:6:239",
+          "triggerRadius": "VariableID:6:253",
+          "popupSurface": "VariableID:6:208",
+          "popupStroke": "VariableID:6:211",
+          "popupRadius": "VariableID:6:254",
+          "popupBorder": "VariableID:6:255",
+          "menuItemRadius": "VariableID:6:252"
+        },
+        "note": "Scoped proposal for the parent to merge after verification. This design role did not edit docs/design-system/figma-state.json."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/verify.json",
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:53:51.782Z",
+        "verify": "2026-11-08T02:08:02.577Z"
+      }
+    },
+    "object_card": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/design.json",
+      "statePatch": {
+        "patchType": "ObjectCard-only scoped patch for parent ledger merge; design role did not edit figma-state.json.",
+        "components": {
+          "ObjectCard": "10:466"
+        },
+        "documentation": {
+          "ObjectCard": "170:9089"
+        },
+        "masters": [
+          {
+            "id": "10:466",
+            "name": "ObjectCard",
+            "ancestry": [
+              "10:466 ObjectCard",
+              "67:1131 StructuredControl / Master",
+              "60:2 Masters"
+            ],
+            "boundsPx": [
+              1000,
+              319
+            ],
+            "layoutMode": "VERTICAL",
+            "horizontalSizing": "FILL",
+            "verticalSizing": "HUG",
+            "rootGapPx": 8,
+            "slotCount": 0,
+            "componentPropertyDefinitions": [
+              "Item title#10:21"
+            ],
+            "childSchemaFrameId": "170:8239"
+          }
+        ],
+        "removedNodeIds": [
+          "62:3343"
+        ],
+        "createdNodeIds": [
+          "170:8239",
+          "170:9089",
+          "170:9247",
+          "170:9248",
+          "170:9249",
+          "170:9256",
+          "170:9257",
+          "170:9259",
+          "170:9260",
+          "170:9261",
+          "170:9262",
+          "170:9309",
+          "170:9310"
+        ],
+        "preservedInstanceIds": [
+          "67:1134",
+          "I67:1176;10:491",
+          "I67:1176;10:514"
+        ],
+        "links": {
+          "ObjectCard": "10:466",
+          "DocCodeSyncDesignAhead": "56:13",
+          "DocCodeExample": "38:56"
+        },
+        "parentCompositionBoard": {
+          "id": "67:1121",
+          "mutatedByThisRole": false,
+          "observedHeightAfterChildReflowPx": 1369
+        }
+      },
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:57:21.004Z",
+        "verify": null
+      }
+    },
+    "repeatable_objects": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/design.json",
+      "statePatch": {},
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T02:05:59.994Z",
+        "verify": null
+      }
+    },
+    "glyph_undo": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "components": {
+          "Icon/Undo": "17:192"
+        },
+        "documentation": {
+          "Glyph documentation · Icon/Undo": "170:7572"
+        },
+        "nodes": {
+          "Icon/Undo/linkedCatalogSpecimen": "170:7599",
+          "Icon/Undo/standaloneApiExample": "170:7589"
+        },
+        "patchType": "Scoped identity/documentation addition only. The existing global ledger was not overwritten; parent merges this scoped patch."
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:48:27.659Z",
+        "verify": "2026-11-08T01:47:05.716Z"
+      }
+    },
+    "glyph_redo": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/design.json",
+      "statePatch": {},
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:41:25.473Z",
+        "verify": "2026-11-08T01:45:45.509Z"
+      }
+    },
+    "glyph_type": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_type/design.json",
+      "statePatch": {
+        "pages": {
+          "Icons": "46:79"
+        },
+        "documentation": {
+          "Icons": "47:2",
+          "Glyph documentation · Icon/Type": "170:7429"
+        },
+        "components": {
+          "Icon/Type": "17:204"
+        },
+        "nodes": {
+          "GlyphType/IndividualInstance": "170:7441",
+          "GlyphType/CodeExample": "170:7450"
+        },
+        "masterMutation": false,
+        "patchType": "documentation section and linked example only; no master geometry or global ledger mutation"
+      },
+      "verificationArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_type/verify.json",
+      "status": "PASS",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T01:28:36.564Z",
+        "verify": "2026-11-08T01:35:06.128Z"
+      }
+    },
+    "glyph_copy": {
+      "designArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_copy/design.json",
+      "statePatch": {
+        "documentation": {
+          "Icons": "47:2"
+        },
+        "glyphDocumentationSections": {
+          "Icon/Copy": "170:9979"
+        },
+        "components": {
+          "Icon/Copy": "17:224"
+        }
+      },
+      "verificationArtifact": null,
+      "status": "awaiting-independent-verification",
+      "artifactUpdatedAt": {
+        "design": "2026-11-08T02:07:25.944Z",
+        "verify": null
+      }
+    }
+  },
+  "componentSetVariantAxis": {
+    "name": "Variant",
+    "values": [
+      "Normal",
+      "Primary",
+      "Danger",
+      "Ghost"
+    ]
+  },
+  "buttonDocumentationExamples": {
+    "root": "94:387",
+    "iconChildren": {
+      "previewFrame": "94:389",
+      "codeExample": "94:401"
+    },
+    "baseUiRender": {
+      "previewFrame": "94:403",
+      "codeExample": "94:412"
+    }
+  },
+  "componentSets": {
+    "BareIconButton": "99:1565",
+    "IconButton": "100:1581"
+  }
+}

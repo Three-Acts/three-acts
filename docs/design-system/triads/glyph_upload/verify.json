@@ -1,0 +1,205 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_upload",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/Upload remains the same linked 16×16 component. Its three live vector paths, 1px round strokes, actual Icons-page ancestry, Theme/color/text bindings, and linked Browse files example match the source and canonical icon contract. The Upload documentation is editable and accurately marked Design ahead. The supplied final render includes the complete owned section; a fresh screenshot request was rejected by Figma's plan call limit after an unrelated sibling section had expanded the page.",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/glyph_upload/code.json",
+      "revision": 1,
+      "sha256": "449f25ddc53042957c284b30947437e8dcb5aa2a5d8069ca745aa05727891fe7"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/glyph_upload/design.json",
+      "revision": 1,
+      "sha256": "f778cf709902dc6a992453492ed5200ff1fdbebb88b2ddde1f2d7ea993b6a612"
+    }
+  },
+  "evidence": {
+    "source": {
+      "package": "Independently checked node_modules/lucide-react/package.json; installed version is 1.43.0.",
+      "iconModule": "node_modules/lucide-react/dist/esm/icons/upload.mjs contains the Upload 24-unit data and the three path records: M12 3v12; m17 8-5-5-5 5; M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4.",
+      "defaults": "Lucide's default SVG attributes are 24×24, viewBox 0 0 24 24, fill none, stroke currentColor, strokeWidth 2, and round caps/joins.",
+      "callerScan": "Read the source callsites in apps/cms/src/components/atoms/file-drop-zone.tsx:118-121 (size 12), apps/cms/src/components/workspace/records-toolbar.tsx:162-167 (size 13), and apps/cms/src/components/import/import-dialog.tsx:260-263 (size 14)."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "registeredScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "inspectionMethod": "One read-only official mcp__codex_apps__figma_use_figma structural read, serialized under the exact registered Icons page scope. A separate official mcp__codex_apps__figma_get_screenshot call was attempted under the same scope and released in finally; the Figma server rejected it with its current plan call-limit error.",
+      "actualPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "target": {
+        "id": "17:89",
+        "name": "Icon/Upload",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16,
+        "parentId": "47:37"
+      },
+      "ancestry": [
+        "17:89 COMPONENT Icon/Upload",
+        "47:37 FRAME Icon/Upload",
+        "102:911 FRAME Icon row 2",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "inspectedIds": [
+        "46:79",
+        "17:89",
+        "17:90",
+        "17:91",
+        "17:92",
+        "17:93",
+        "47:2",
+        "47:12",
+        "138:849",
+        "138:851",
+        "138:852",
+        "I138:852;41:366",
+        "138:865",
+        "138:866",
+        "I138:866;38:57",
+        "47:5"
+      ]
+    },
+    "geometry": {
+      "sourceViewBox": "0 0 24 24",
+      "masterBounds": "16×16",
+      "sourceToMasterScale": "16/24 = 2/3",
+      "sourcePrimitives": 3,
+      "liveVectorNodes": [
+        {
+          "id": "17:91",
+          "positionAndBounds": {
+            "x": 8,
+            "y": 2,
+            "width": 0,
+            "height": 8
+          },
+          "localPath": "M 0 0 L 0 8",
+          "globalPath": "(8,2) to (8,10), equivalent to M12 3v12 scaled by 2/3",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fills": [],
+          "strokeAlias": "VariableID:6:216"
+        },
+        {
+          "id": "17:92",
+          "positionAndBounds": {
+            "x": 4.666691780090332,
+            "y": 2,
+            "width": 6.666666507720947,
+            "height": 3.3333332538604736
+          },
+          "localPath": "M 6.666666507720947 3.3333332538604736 L 3.3333332538604736 0 L 0 3.3333332538604736",
+          "globalPath": "(11.3333,5.3333) to (8,2) to (4.6667,5.3333), equivalent to m17 8-5-5-5 5 scaled by 2/3",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fills": [],
+          "strokeAlias": "VariableID:6:216"
+        },
+        {
+          "id": "17:93",
+          "positionAndBounds": {
+            "x": 2,
+            "y": 10,
+            "width": 12,
+            "height": 4
+          },
+          "localPath": "M 12 0 L 12 2.6667 C … L 0 2.6667 L 0 0",
+          "globalPath": "Bounds x=2..14/y=10..14; the rounded tray corners are serialized as cubic segments, matching the third source path's 2-unit arcs scaled to 1.3333 units.",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fills": [],
+          "strokeAlias": "VariableID:6:216"
+        }
+      ],
+      "primitiveParity": "Exactly three VECTOR nodes under the existing 16×16 wrapper FRAME 17:90; no extra geometry or fills."
+    },
+    "tokenBinding": {
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "collectionName": "Theme",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "liveBindings": "All three vector strokes have the same bound alias in boundVariables.strokes and in their solid stroke paint."
+    },
+    "componentIdentityAndReferences": {
+      "componentIdPreserved": "17:89",
+      "description": "The Figma description was updated to name all three current 12px/13px/14px callers; component identity and geometry remain unchanged.",
+      "componentPropertyDefinitions": {},
+      "componentProperties": null,
+      "reactions": 0,
+      "linkedInstances": {
+        "count": 7,
+        "evidence": "getInstancesAsync() returned seven instances. Five samples had mainComponentId=17:89, including new documentation instance I138:852;41:366."
+      }
+    },
+    "documentationComposition": {
+      "pageAndBoard": "Target master 17:89, Icons board 47:2, and the new composition section all resolve to PAGE 46:79.",
+      "section": {
+        "id": "138:849",
+        "bounds": "x=32,y=1882,w=1216,h=216",
+        "layout": "VERTICAL / AUTO / FILL width / HUG height"
+      },
+      "row": {
+        "id": "138:851",
+        "bounds": "w=1216,h=32",
+        "layout": "HORIZONTAL / FILL width / HUG height",
+        "itemSpacing": 12
+      },
+      "linkedButton": "Button instance 138:852 uses main component/variant 41:365 with Size=sm, Variant=Normal, State=Default, Label=Browse files, and Icon instance-swap value 17:89. The nested icon instance resolves to main component 17:89 at 16×16.",
+      "sourceNote": "138:865 explains that Button/FileDropZone owns browsing and the accessible label, and clearly names the 16×16 Figma size versus the 12px React callsite.",
+      "editableExample": "Code example 138:866 resolves to shared Doc / Code example 38:56. Code#38:5 is editable; nested text I138:866;38:57 references that property and contains the exact source-shaped Upload/Button JSX, including imports, aria-hidden, size=12, click handler, ref, and Browse files label.",
+      "syncStatus": "Shared Doc / Code sync instance 47:5 is marked Design ahead, not Synced.",
+      "newSectionGrids": 0,
+      "newContentHeights": "Section, row, Button instance and code example use HUG heights; no fixed content height or GRID was introduced."
+    },
+    "render": {
+      "reviewedFile": "/tmp/three-acts-figma-triads/glyph_upload/final.png",
+      "sha256": "4e50dfef6508dde1fe8cefdfd45203ffc87ec8b363548772dbccd03e44e589f0",
+      "dimensions": "1280×2130",
+      "review": "The official final render shows the existing dark Icons catalog with Upload at 16px and the separate Browse files composition, source note, and JSX example. The owned Upload section is fully present without visible overlap or clipping."
+    },
+    "pageReflow": {
+      "liveBoardBoundsAtStructuralRead": "1280×2562; the board is VERTICAL/HUG.",
+      "captureBounds": "1280×2130.",
+      "cause": "The designer confirmed another glyph agent appended a sibling documentation section after the final capture.",
+      "ownedSectionUnchanged": "The live read still found section 138:849 at y=1882 with h=216; this full region appears in final.png.",
+      "freshScreenshot": "Unavailable: official get_screenshot was rejected by the Figma MCP plan call limit."
+    }
+  },
+  "checks": {
+    "TargetIdentityAndRegisteredPageAncestry": "PASS — exact target 17:89 is the Icon/Upload COMPONENT on the actual registered Icons PAGE 46:79.",
+    "SourceVectorGeometryAndPrimitiveCount": "PASS — all three native vector paths map to the three Upload source paths under uniform 2/3 scaling.",
+    "CanonicalBoundsAndOpticalStroke": "PASS — 16×16 master; all three vectors are strokeWeight 1 with ROUND caps and joins.",
+    "SharedForegroundAlias": "PASS — all three live strokes bind to Theme/color/text VariableID:6:216, whose scopes include STROKE_COLOR.",
+    "ReferenceIntegrity": "PASS — component ID is unchanged and seven linked instances are present, including the intended new documentation instance.",
+    "NoUnexpectedComponentApi": "PASS — empty property definitions, no properties and no reactions; one 16×16 wrapper and exactly three vectors.",
+    "TruthfulSourceSizingAndSync": "PASS — live description, source note and Doc / Code sync accurately say Design ahead for 12px/13px/14px source usage versus the 16×16 master.",
+    "EditableComposition": "PASS — the Browse files example uses the shared Button variant and linked Upload master; Code#38:5 is editable and matches the real source JSX.",
+    "LayoutAndRender": "PASS — the new section/row use HUG content sizing, no actual GRID is present in the owned section, and the supplied final render visibly includes the complete section.",
+    "FreshScreenshotCapture": "LIMITATION — an independent current screenshot could not be generated because Figma rejected the official screenshot-tool call at its plan call limit. The supplied official final render was reviewed; its relevant section region is unchanged in the live structural read."
+  },
+  "findings": [],
+  "limitations": [
+    "The independent official screenshot API call was rejected by the Figma MCP plan call limit. The designer-provided official render was reviewed instead; a sibling section appended afterwards increased the full board height to 2562px, but the owned Upload section remains at the same y-position and height and is fully included in the 2130px render."
+  ],
+  "mutationScope": "Read-only verification. No Figma nodes, code, or repository files were changed."
+}

@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "task": "object_card",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for the internal ObjectCard composition rendered by StructuredControl for object fields with cardinality=\"multiple\". This handoff is limited to ObjectCard master/node 10:466 and its documentation subsection; StructuredControl owns the parent composition. No product source was modified by this role.",
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "revision": {
+      "commit": "bef0c41925f563d8d7686595e7f156df4099c83e",
+      "worktree": "apps/cms/src/components/editor/structured-control.tsx was already modified in the worktree when this role began. Its current SHA and current-source diff are recorded below; this role did not edit product source."
+    },
+    "primary": {
+      "path": "apps/cms/src/components/editor/structured-control.tsx",
+      "lines": "25-46, 50-97, 141-197, 200-255, 262-279",
+      "sha256": "a9c86a2605ff14da585f7b695e38d90e26ac3aad9bc9a934e846839b7419d095",
+      "facts": [
+        "StructuredControl is the real source owner of the card markup. ObjectCard is not a separately defined React component.",
+        "Only `field.type === \"object\" && field.cardinality === \"multiple\"` gets the bordered card and visible Item N header. A single object uses the ordinary top-border fieldset path.",
+        "Each item is parsed with parseObjectValue. Its object id is the React/list identity; invalid serialized objects render an alert instead of a card.",
+        "The card is one fieldset with an accessible field label, a screen-reader-only Item N legend, an optional drag handle, visible Item N text, and a remove action; child field controls render in schema order inside the same fieldset.",
+        "The card uses fill-width and content-driven layout: `w-full`, `min-w-0`, grid gaps and padding; no fixed card height is declared.",
+        "Card data changes update the parent field through `onUpdateValue(field.key, ...)`, serializing repeated values as a JSON array. The card has no independent save or persistence API.",
+        "Add creates an object with a crypto.randomUUID identity. On add, the new item remove button receives focus. On remove, focus moves to the next item at that position, otherwise the preceding item, otherwise the Add button; focus uses preventScroll.",
+        "The parent list is disabled for readOnly, upload busy, or parseError. Read-only hides drag, remove and add actions. The fieldset itself is disabled for readOnly or busy.",
+        "The add button is shown while editable if the field is multiple or currently empty; maxItems disables it at capacity. An empty new object can fail required child validation until the required children are filled."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "34-59, 145-153",
+        "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "facts": [
+          "FieldControlProps supplies field, working/live values, recordId, readOnly, onUpdateValue, upload callbacks and external error; ObjectCard adds no props of its own.",
+          "FieldControl sends multiple references to MultiReferenceControl first; other multiple fields and all object fields use StructuredControl. This ObjectCard master is specifically the multiple-object branch inside that owner."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/sortable-list.tsx",
+        "lines": "1-23, 49-85",
+        "sha256": "b148b6816deca5b541c7d479ef1d8698fee166e71caea953ce09b07adef2692b",
+        "facts": [
+          "SortableList supplies the actual grip button props, including its accessible Drag item N label and keyboard reorder description.",
+          "Arrow Up/Down, Home and End reorder; pointer/touch dragging uses the same commit. It owns the reordering interaction, not the card."
+        ]
+      },
+      {
+        "path": "packages/cms-schema/src/types.ts",
+        "lines": "75-84, 238-240",
+        "sha256": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+        "facts": [
+          "ObjectField is FieldBase<\"object\"> plus an ordered `fields: CmsField[]` child schema. Base fields can include cardinality, maxItems, itemRequired, required and helpText."
+        ]
+      },
+      {
+        "path": "packages/cms-schema/src/studio.ts",
+        "lines": "67-79",
+        "sha256": "5b1bf0ccec5c74fe7df02ef5da6d389c57d56f4fec2b2fe0496896e89dafbbf7",
+        "facts": [
+          "Live caller `Composer examples.results` is an object array with maxItems 5, required Result label and Change (%) children, plus optional Context and Verified children. This exact field drives the browser proof."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "1-7, 14-25, 58-80",
+        "facts": [
+          "The CMS is a dark-only product theme. Card classes use existing surface, line, line-strong and text utility tokens; UI text is 11.5px/16px and the CMS radius token is 4px.",
+          "CSS values are sourced from this theme; no Light appearance is shipped by product code."
+        ],
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-4",
+        "facts": [
+          "The editor barrel re-exports FieldControl but does not re-export StructuredControl; ObjectCard is not part of an editor public compound API."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/editor/structured-control.tsx": "a9c86a2605ff14da585f7b695e38d90e26ac3aad9bc9a934e846839b7419d095",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "apps/cms/src/components/atoms/sortable-list.tsx": "b148b6816deca5b541c7d479ef1d8698fee166e71caea953ce09b07adef2692b",
+      "packages/cms-schema/src/types.ts": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+      "packages/cms-schema/src/studio.ts": "5b1bf0ccec5c74fe7df02ef5da6d389c57d56f4fec2b2fe0496896e89dafbbf7",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+    }
+  },
+  "family": {
+    "namespace": null,
+    "publicExport": false,
+    "purpose": "A source-backed visual card for one item in a multiple object field. It groups the object’s schema-defined child controls and gives the item stable identity, reorder and remove affordances.",
+    "compositionModel": "Internal render branch inside StructuredControl’s SortableList renderItem. No ObjectCard React export, independent prop type, arbitrary children slot, or card-level persistence exists. The outer FormField label/help text and list/add behavior belong to StructuredControl.",
+    "visualParts": [
+      "fieldset/card surface",
+      "screen-reader Item N legend",
+      "item header",
+      "SortableList drag handle",
+      "Item N visible label",
+      "remove icon button",
+      "ordered FieldControl children"
+    ],
+    "ownership": "ObjectCard child triad owns only the repeated-object card visual, its true anatomy and its own doc subsection on node 10:466. Parent StructuredControl owns the outer field label/help text/list/add row and composes this card without rewriting its master."
+  },
+  "api": {
+    "publicName": null,
+    "moduleExport": null,
+    "actualOwner": "StructuredControl (internal render branch)",
+    "dispatch": "FieldControl at apps/cms/src/components/editor/field-control.tsx:151 renders StructuredControl when cardinality is multiple or type is object; multiple references are handled before this branch. `objectList = field.type === \"object\" && multiple` selects the card markup.",
+    "propsType": null,
+    "props": {},
+    "compositionInputs": {
+      "field": "ObjectField; parent field label, cardinality and fields are read from the schema.",
+      "value": "Parent working value is a serialized array; each member is parsed as an object with stable id and values.",
+      "children": "The card renders one FieldControl per schema field, in schema order. These are source-generated children, not arbitrary React children or Figma slots.",
+      "callbacks": "Child edits and card add/remove/move operations call the parent FieldControlProps.onUpdateValue; the record editor owns autosave/server persistence."
+    },
+    "accessibility": {
+      "group": "fieldset aria-label is `${field.label} ${index+1}` for multiple fields; the legend is sr-only `Item N`.",
+      "header": "The visible Item N label is text in the header. The sortable handle receives the aria-label `Drag item N to reorder` and an aria-description with keyboard instructions.",
+      "remove": "Remove button aria-label is `Remove ${field.label} item ${index+1}` for multiple items; the X glyph is aria-hidden.",
+      "focus": "After add, focus lands on the new item’s remove button. After remove, focus lands on the next item at the removed index or previous item if the last item was removed; when none remain, focus returns to Add. Calls preventScroll."
+    },
+    "states": [
+      {
+        "name": "Editable multiple object",
+        "condition": "field.type === \"object\" && field.cardinality === \"multiple\" && !readOnly && !busy && !parseError",
+        "effects": "Bordered full-width card with Item N header, grip, remove and schema children; Add is present until maxItems."
+      },
+      {
+        "name": "Read only",
+        "condition": "readOnly",
+        "effects": "No grip, remove or add actions; card contents render as field controls with readOnly passed through and fieldset disabled."
+      },
+      {
+        "name": "Uploading/busy",
+        "condition": "busy",
+        "effects": "Sortable list and card fieldset are disabled; child controls receive readOnly and current uploadingField."
+      },
+      {
+        "name": "Parse error",
+        "condition": "Multiple/object value parsing throws",
+        "effects": "Items list is empty, list is disabled, and the owner shows a role=alert parse message; Add is hidden."
+      },
+      {
+        "name": "At maxItems",
+        "condition": "field.maxItems !== undefined && items.length >= field.maxItems",
+        "effects": "Add remains visible but is disabled."
+      },
+      {
+        "name": "Single object",
+        "condition": "field.type === \"object\" && field.cardinality !== \"multiple\"",
+        "effects": "Not an ObjectCard: uses the simpler top-border fieldset, no Item N visible header."
+      },
+      {
+        "name": "New item missing required child",
+        "condition": "A newly added object has blank required child values",
+        "effects": "ObjectCard renders and remains editable, but record validation refuses save until required fields are filled; required-field issue is shown by the owning editor."
+      }
+    ],
+    "variants": "No source variants, component properties or card-level props. Render differences come from actual field schema, index, readOnly/busy/parse state and child controls."
+  },
+  "render": {
+    "element": "fieldset (native semantic group)",
+    "sourceBranch": "apps/cms/src/components/editor/structured-control.tsx:153, 178-199, 200-255",
+    "exactSource": "<fieldset\n  aria-label={`${field.label}${multiple ? ` ${index + 1}` : \"\"}`}\n  className={objectList\n    ? \"grid min-w-0 w-full gap-2 rounded-cms border border-cms-line-strong bg-cms-surface p-2\"\n    : \"grid min-w-0 gap-2 border-0 border-t border-cms-line p-0 pt-2\"}\n  disabled={Boolean(readOnly || busy)}\n  key={identity}\n>\n  <legend className=\"sr-only\">{objectList ? `Item ${index + 1}` : field.label}</legend>\n  {objectList ? (\n    <div className=\"flex min-w-0 items-center gap-2 border-b border-cms-line pb-1.5\">\n      {!readOnly ? <BareIconButton {...handleProps}><GripVertical aria-hidden=\"true\" size={13} /></BareIconButton> : null}\n      <span className=\"min-w-0 flex-1 text-ui font-medium text-cms-text\">Item {index + 1}</span>\n      {!readOnly ? removeAction : null}\n    </div>\n  ) : !readOnly ? (\n    <div className=\"flex items-center justify-between gap-2\">\n      {multiple ? <BareIconButton {...handleProps}><GripVertical aria-hidden=\"true\" size={13} /></BareIconButton> : <span />}\n      {removeAction}\n    </div>\n  ) : null}\n  {children.map(({ field: child, value: childValue, live: childLive }) => {\n    /* Child props bind schema/value to the actual FieldControl; see source lines 200-255. */\n    return <FieldControl key={child.key} {...childProps} />;\n  })}\n</fieldset>",
+    "exactChildRender": "return <FieldControl key={child.key} {...childProps} />;",
+    "layout": {
+      "width": "Fill parent width: card fieldset has `w-full min-w-0`.",
+      "height": "Content-driven/hug height: source has no fixed height or max height; each card grows with child control heights and gaps.",
+      "spacing": "Card and inter-row layout use `gap-2`; root card uses `p-2`; header uses `gap-2`, a bottom border and `pb-1.5`.",
+      "alignment": "Header is a horizontal flex row with centered items; the label takes remaining width; grip and remove remain at the ends.",
+      "cssLayout": "Source CSS uses grid for the card content and flex for the header. Figma documentation should express this with nested vertical/horizontal Auto Layout, not an actual Figma GRID layout.",
+      "radius": "`rounded-cms` resolves to the CMS 4px radius token in theme.css.",
+      "typography": "Visible Item N uses the dense CMS text-ui style (11.5px/16px) and font-medium."
+    },
+    "sourceClasses": [
+      "grid",
+      "min-w-0",
+      "w-full",
+      "gap-2",
+      "rounded-cms",
+      "border",
+      "border-cms-line-strong",
+      "bg-cms-surface",
+      "p-2",
+      "flex",
+      "items-center",
+      "border-b",
+      "border-cms-line",
+      "pb-1.5",
+      "text-ui",
+      "font-medium",
+      "text-cms-text"
+    ]
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css",
+    "mode": "Dark-only in current product source; a Light Figma appearance is design-ahead and must be labeled as such.",
+    "css": {
+      "surface": "#232323 (--color-cms-surface)",
+      "cardLine": "#373736 (--color-cms-line-strong)",
+      "headerLine": "#2A2929 (--color-cms-line)",
+      "text": "#EFEFEE (--color-cms-text)",
+      "bodyLabel": "#A8A8A7 (--color-cms-muted)",
+      "uiType": "11.5px / 16px (--text-ui)",
+      "radius": "4px (--radius-cms)"
+    },
+    "notes": [
+      "Reuse source utility/token mapping for product appearance. Do not invent a React card prop or Light-coded state.",
+      "Plus, X and GripVertical are Lucide icons at 13px in this source branch; do not inflate them to the 16px icon-catalog master geometry."
+    ]
+  },
+  "browserCheck": {
+    "artifact": "output/figma/.triad-runtime/object_card/evidence/live-check.json",
+    "status": "PASS",
+    "scope": "One focused live browser read of the current CMS object-card path: initial render, add/focus, required-child validation, saved object value, remove/focus, hard reload and re-open. Not a full CMS test suite.",
+    "provenance": "Fresh API file store under output/figma/.triad-runtime/object_card/store/data; first-access seed from the repo’s shared dev dataset. No old /tmp database was restored or used.",
+    "currentRecord": "composer-example-nested-fields, Composer examples.results; initially two seed items.",
+    "summary": [
+      "At the Playwright CLI viewport 1200x919, each card measured 920x379 CSS px in the open record editor; card controls stayed within fieldset width. Browser element screenshot and fresh post-reload snapshot are in evidence/.",
+      "Clicking Add rendered Item 3 and put focus on `Remove Repeatable result objects item 3`.",
+      "The newly added empty object showed a required Result label validation issue and initial REST save attempts returned 400. After entering Result label `Source audit object` and Change (%) `12`, the editor showed Saved and the isolated file store contained the third object; newly generated id observed: `54f13dfa-ecd5-4b07-935b-60222628bac2`.",
+      "Removing Item 3 saved successfully and focus landed on `Remove Repeatable result objects item 2`.",
+      "After a hard reload and re-opening the same record, the editor showed the two baseline result cards. The isolated file `persisted-after-remove.json` contains the two seed items; no source-audit item remains."
+    ],
+    "priorEvidence": {
+      "path": "output/playwright/cms-object-cards",
+      "date": "2026-11-07",
+      "note": "Existing probe asserted two-card width/content-height, visible item numbers, header grip/remove and controls within card bounds. It was read before this current live run and is historical relative to current source. It did not cover add/remove focus or persistence."
+    },
+    "evidenceFiles": [
+      "output/figma/.triad-runtime/object_card/evidence/before-add-two-cards.yml",
+      "output/figma/.triad-runtime/object_card/evidence/after-add-empty-validation.yml",
+      "output/figma/.triad-runtime/object_card/evidence/after-remove-focus-saved.yml",
+      "output/figma/.triad-runtime/object_card/evidence/after-reload-reopen-two-cards.yml",
+      "output/figma/.triad-runtime/object_card/evidence/current-card-1.png",
+      "output/figma/.triad-runtime/object_card/evidence/persisted-after-remove.json"
+    ]
+  },
+  "designAcceptance": [
+    "Document ObjectCard as an internal composition of StructuredControl; do not present a public ObjectCard export, React props, free children API or card-level save behavior.",
+    "Show the actual multiple-object card only: fill-width surface, content-height fieldset, Item N header, source-size grip and remove controls, schema-generated FieldControl children.",
+    "Keep the parent FormField label/help text, Add button, list reordering and record autosave outside the card master; parent StructuredControl composes them.",
+    "Use the source token mapping and dark product appearance. If a Light proposal is shown, label it design-ahead.",
+    "Preserve fieldset/legend and control accessibility semantics in documentation; list the real focus and required-field validation behavior.",
+    "When making the source-excerpt doc section, use the exact source markup/snippet above or an explicitly scoped excerpt; distinguish internal markup from public React API."
+  ]
+}

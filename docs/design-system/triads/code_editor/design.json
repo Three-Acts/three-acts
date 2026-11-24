@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "task": "code_editor",
+  "role": "design",
+  "status": "ready_for_rereview",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/code_editor/code.json",
+    "status": "complete",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/code-editor.tsx",
+      "apps/cms/src/components/atoms/form-field.tsx",
+      "apps/cms/src/components/editor/field-control.tsx"
+    ]
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": [
+      {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      {
+        "id": "6:272",
+        "name": "Components — Fields"
+      }
+    ],
+    "codeEditorMaster": {
+      "id": "21:217",
+      "name": "CodeEditor",
+      "layoutMode": "HORIZONTAL",
+      "width": 1000,
+      "height": 182,
+      "verticalSizing": "HUG",
+      "minHeight": 180,
+      "maxHeight": 360,
+      "overflowDirection": "VERTICAL",
+      "pageId": "60:2",
+      "clipsContent": true
+    },
+    "documentationFrame": {
+      "id": "67:1412",
+      "name": "CodeEditor",
+      "width": 1048,
+      "height": 2030,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "layoutSizingVertical": "HUG",
+      "minHeight": null,
+      "maxHeight": null,
+      "pageId": "6:272"
+    }
+  },
+  "inspectedIds": [
+    "21:217",
+    "67:1412",
+    "67:1415",
+    "67:1419",
+    "67:1420",
+    "67:1424",
+    "67:1425",
+    "10:251",
+    "10:255",
+    "38:56",
+    "104:1664",
+    "104:1665",
+    "104:1666",
+    "104:1667",
+    "104:1668"
+  ],
+  "changedIds": [
+    "21:217",
+    "104:1664",
+    "104:1665",
+    "104:1666",
+    "104:1667",
+    "104:1668",
+    "67:1412",
+    "67:1415",
+    "67:1419",
+    "67:1420",
+    "67:1424",
+    "67:1425",
+    "112:2731",
+    "112:2742",
+    "112:2746",
+    "112:2763",
+    "I112:2763;62:576;21:221",
+    "I112:2763;62:576;21:219",
+    "I112:2731;21:221",
+    "I112:2731;21:219",
+    "I112:2746;98:3207",
+    "I112:2763;98:3224",
+    "I112:2763;10:259"
+  ],
+  "createdOrClonedIds": [
+    "104:1664",
+    "104:1665",
+    "104:1666",
+    "104:1667",
+    "104:1668",
+    "112:2731",
+    "I112:2731;104:1664",
+    "I112:2731;104:1665",
+    "I112:2731;21:218",
+    "I112:2731;21:219",
+    "I112:2731;104:1668",
+    "I112:2731;21:220",
+    "I112:2731;21:221",
+    "112:2742",
+    "I112:2742;38:57",
+    "112:2746",
+    "I112:2746;98:3208",
+    "I112:2746;10:252",
+    "I112:2746;98:3209",
+    "I112:2746;98:3207",
+    "I112:2746;62:574",
+    "I112:2746;62:574;104:1664",
+    "I112:2746;62:574;104:1665",
+    "I112:2746;62:574;104:1666",
+    "I112:2746;62:574;104:1667",
+    "I112:2746;62:574;21:218",
+    "I112:2746;62:574;21:219",
+    "I112:2746;62:574;104:1668",
+    "I112:2746;62:574;21:220",
+    "I112:2746;62:574;21:221",
+    "112:2763",
+    "I112:2763;10:256",
+    "I112:2763;98:3224",
+    "I112:2763;62:576",
+    "I112:2763;62:576;104:1664",
+    "I112:2763;62:576;104:1665",
+    "I112:2763;62:576;104:1666",
+    "I112:2763;62:576;104:1667",
+    "I112:2763;62:576;21:218",
+    "I112:2763;62:576;21:219",
+    "I112:2763;62:576;104:1668",
+    "I112:2763;62:576;21:220",
+    "I112:2763;62:576;21:221",
+    "I112:2763;10:259",
+    "112:2730",
+    "112:2741",
+    "112:2744",
+    "112:2745",
+    "112:2762"
+  ],
+  "statePatches": [
+    {
+      "nodeId": "21:217",
+      "summary": "Viewport repair: root clips content at its 360px max while retaining vertical overflow. Actual PAGE ancestry was checked as 60:2 Masters before mutation. Nested Source frame 21:220 retains its source frame clipping."
+    },
+    {
+      "nodeId": "21:217",
+      "summary": "Source-backed controlled JSON editor master; 180–360px vertical scrolling viewport; content-driven HUG outer height; internal fold/line gutters and divider; JSON syntax token colors; source focus treatment documented without a Figma prop or variant."
+    },
+    {
+      "nodeIds": [
+        "104:1664",
+        "104:1665",
+        "104:1666",
+        "104:1667",
+        "104:1668"
+      ],
+      "summary": "Added the internal fold gutter row, source-shaped chevron SVG, and 1px gutter divider."
+    },
+    {
+      "nodeId": "67:1412",
+      "summary": "Documentation frame is 1048px wide by 2030px high, vertical Auto Layout, HUG height, with no min/max height and no Grid."
+    },
+    {
+      "nodeId": "67:1415",
+      "summary": "Doc status Code ahead and editable source path apps/cms/src/components/atoms/code-editor.tsx."
+    },
+    {
+      "nodeIds": [
+        "67:1419",
+        "67:1420"
+      ],
+      "summary": "Source-accurate behavior summary and real named CodeEditor JSX API example."
+    },
+    {
+      "nodeIds": [
+        "67:1425",
+        "112:2731"
+      ],
+      "summary": "Editable JSON and read-only empty No value CodeEditor instances; FILL width and 180–360px height bounds inherited from master."
+    },
+    {
+      "nodeIds": [
+        "112:2746",
+        "112:2763"
+      ],
+      "summary": "Actual FormField Required and Error compositions use Control INSTANCE_SWAP to CodeEditor master 21:217; help/error copy is JSON-specific."
+    },
+    {
+      "nodeIds": [
+        "I112:2746;98:3207",
+        "I112:2763;98:3224",
+        "I112:2763;10:259"
+      ],
+      "summary": "Replaced inherited email-specific example copy with Provide a JSON value, Paste a JSON object, and This value must be valid JSON."
+    }
+  ],
+  "documentation": {
+    "sourcePath": "apps/cms/src/components/atoms/code-editor.tsx",
+    "status": "Code ahead",
+    "sourceStatusEditable": true,
+    "api": {
+      "props": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "purpose": "ID applied to CodeMirror content attributes"
+        },
+        "labelledBy": {
+          "type": "string",
+          "required": true,
+          "purpose": "ID referenced by aria-labelledby on the editor content"
+        },
+        "describedBy": {
+          "type": "string",
+          "required": false,
+          "purpose": "Optional ID referenced by aria-describedby"
+        },
+        "value": {
+          "type": "string",
+          "required": true,
+          "purpose": "Controlled editor value"
+        },
+        "onChange": {
+          "type": "(value: string) => void",
+          "required": true,
+          "purpose": "Receives edited text"
+        },
+        "readOnly": {
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "purpose": "Sets both CodeMirror readOnly and editable flags; changes placeholder and active-line setup"
+        },
+        "required": {
+          "type": "boolean",
+          "required": false,
+          "purpose": "Sets aria-required on editor content; this component does not add a native required attribute"
+        }
+      },
+      "controlled": true,
+      "childrenOrSlots": "None",
+      "classNameProp": false,
+      "disabledProp": false,
+      "sourceEvidence": "apps/cms/src/components/atoms/code-editor.tsx:68-79"
+    },
+    "composition": "<FormField error={error} description={field.helpText} descriptionId={descriptionId} htmlFor={uploadId} label={field.label} labelId={labelId} required={fieldReadOnly ? undefined : field.required}>\n  <Suspense fallback={<div className=\"grid min-h-45 place-items-center rounded-cms border border-cms-line-strong text-ui text-cms-muted\" role=\"status\">Loading code editor…</div>}>\n    <CodeEditor\n      describedBy={field.helpText ? descriptionId : undefined}\n      id={uploadId}\n      key={uploadId}\n      labelledBy={labelId}\n      onChange={(next) => onUpdateValue(field.key, next)}\n      readOnly={fieldReadOnly}\n      required={field.required}\n      value={fieldReadOnly ? formatJsonDisplay(value) : String(value)}\n    />\n  </Suspense>\n</FormField>",
+    "figmaControlSwapNote": "Figma authoring aid for FormField React children; not a CodeEditor prop.",
+    "directCodeSnippet": "<CodeEditor\n  id={uploadId}\n  labelledBy={labelId}\n  describedBy={field.helpText ? descriptionId : undefined}\n  value={fieldReadOnly ? formatJsonDisplay(value) : String(value)}\n  onChange={(next) => onUpdateValue(field.key, next)}\n  readOnly={fieldReadOnly}\n  required={field.required}\n/>",
+    "compositionSnippet": "<FormField\n  error={error}\n  description={field.helpText}\n  descriptionId={descriptionId}\n  htmlFor={uploadId}\n  label={field.label}\n  labelId={labelId}\n  required={fieldReadOnly ? undefined : field.required}\n>\n  <Suspense fallback={<div className=\"grid min-h-45 place-items-center rounded-cms border border-cms-line-strong text-ui text-cms-muted\" role=\"status\">Loading code editor…</div>}>\n    <CodeEditor\n      describedBy={field.helpText ? descriptionId : undefined}\n      id={uploadId}\n      key={uploadId}\n      labelledBy={labelId}\n      onChange={(next) => onUpdateValue(field.key, next)}\n      readOnly={fieldReadOnly}\n      required={field.required}\n      value={fieldReadOnly ? formatJsonDisplay(value) : String(value)}\n    />\n  </Suspense>\n</FormField>",
+    "readOnlyEmpty": {
+      "id": "112:2731",
+      "placeholder": "No value"
+    },
+    "requiredExample": {
+      "id": "112:2746",
+      "codeEditorMainComponent": "21:217",
+      "helperText": "Provide a JSON value."
+    },
+    "errorExample": {
+      "id": "112:2763",
+      "codeEditorMainComponent": "21:217",
+      "helperText": "Paste a JSON object.",
+      "errorText": "This value must be valid JSON.",
+      "invalidJson": "{\n  \"enabled\": tru\n}"
+    }
+  },
+  "tokenUsage": {
+    "font": "JetBrains Mono, 11.5px, 20px line height",
+    "colorVariableIds": [
+      "VariableID:6:207",
+      "VariableID:6:208",
+      "VariableID:6:209",
+      "VariableID:6:211",
+      "VariableID:6:216",
+      "VariableID:6:217",
+      "VariableID:6:218",
+      "VariableID:6:220",
+      "VariableID:6:224",
+      "VariableID:6:225",
+      "VariableID:6:226",
+      "VariableID:6:227"
+    ],
+    "layoutVariableIds": [
+      "VariableID:6:253",
+      "VariableID:6:255",
+      "VariableID:6:261"
+    ],
+    "documentationTextStyleId": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb",
+    "sharedIconsMutated": false,
+    "sharedVariablesMutated": false
+  },
+  "behaviorChecks": {
+    "controlledStringAndOnChangeDocumented": true,
+    "jsonModeFixedNoLanguageProp": true,
+    "readOnlySameFrameNoActiveLineAndNoValuePlaceholder": true,
+    "requiredOnlyAriaRequiredNoVisibleCodeEditorMark": true,
+    "formFieldOwnsLabelDescriptionRequiredAndError": true,
+    "focusTreatmentDocumentedWithoutFocusVariant": true,
+    "noDisabledVariantOrProp": true,
+    "viewportMinMaxSourceParity": "180–360px",
+    "outerHeightContentDriven": true,
+    "actualGridLayouts": 0,
+    "noGrid": true,
+    "docFrameHugHeight": true,
+    "editableInstance": {
+      "id": "67:1425",
+      "width": 984,
+      "height": 182,
+      "minHeight": 180,
+      "maxHeight": 360,
+      "widthSizing": "FILL",
+      "heightSizing": "HUG"
+    },
+    "readOnlyPlaceholder": "No value",
+    "fieldControlsPointToCodeEditor": true,
+    "jsonSpecificErrorCopy": true,
+    "viewportClipsAt360": true,
+    "masterRoot": {
+      "id": "21:217",
+      "clipsContent": true,
+      "maxHeight": 360,
+      "overflowDirection": "VERTICAL"
+    }
+  },
+  "iterations": [
+    {
+      "summary": "Updated CodeEditor master and internal fold anatomy using source token colors, min/max viewport, and HUG outer sizing."
+    },
+    {
+      "summary": "Added editable, read-only, Required FormField, Error FormField, and caller JSX examples. Removed unsupported nested instance minHeight override; bounds inherit from master."
+    },
+    {
+      "summary": "Visual review found inherited email-specific FormField copy; corrected documentation-only overrides and recaptured."
+    },
+    {
+      "summary": "Verifier found that the bounded root viewport did not clip content. Set CodeEditor root 21:217 clipsContent=true on verified Masters page 60:2 while preserving maxHeight360/vertical overflow; captured a fresh master render."
+    }
+  ],
+  "sourceReconciliation": {
+    "matches": [
+      "Named CodeEditor export and source props only; fixed JSON language; controlled string value/onChange; required/readOnly semantics; FormField owns label/help/required/error; source sizing and focus details."
+    ],
+    "exceptions": [
+      "Static Figma does not execute CodeMirror editing, ARIA, focus, search or wrapping; those are described from source. Fold gutter and syntax colors are internal anatomy. Error remains a FormField parent state, not a CodeEditor prop."
+    ]
+  },
+  "screenshots": [
+    {
+      "capturedWith": "mcp__codex_apps__figma_get_screenshot",
+      "nodeId": "67:1412",
+      "width": 826,
+      "height": 1600,
+      "originalWidth": 1048,
+      "originalHeight": 2030,
+      "url": "https://www.figma.com/api/mcp/asset/5b8c110c-3058-4032-a94c-b4d15e236d2d.png",
+      "localPath": "/tmp/code_editor_documentation_final.png",
+      "visualResult": "PASS: editable JSON, read-only empty placeholder, Required and Error FormField compositions visible; JSON-specific helper and error copy; HUG documentation frame with no Grid.",
+      "pageId": "6:272"
+    },
+    {
+      "capturedWith": "mcp__codex_apps__figma_get_screenshot",
+      "nodeId": "21:217",
+      "pageId": "60:2",
+      "width": 1000,
+      "height": 182,
+      "originalWidth": 1000,
+      "originalHeight": 182,
+      "url": "https://www.figma.com/api/mcp/asset/ebae2262-3124-4081-ac39-a9e15b8b31fa.png",
+      "localPath": "/tmp/code_editor_master_clipped.png",
+      "visualResult": "PASS: syntax colors, line numbers, fold gutter, and divider remain intact after enabling root clipping; 180px minimum content viewport remains visible."
+    }
+  ],
+  "scope": {
+    "owned": [
+      "CodeEditor master 21:217",
+      "CodeEditor documentation frame 67:1412"
+    ],
+    "excluded": [
+      "product React source",
+      "global docs/design-system/figma-state.json",
+      "FormField master nodes",
+      "shared icon/variable definitions"
+    ]
+  }
+}

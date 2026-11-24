@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "task": "records_toolbar_title",
+  "role": "verify",
+  "status": "PASS",
+  "reviewedAt": "2026-11-07T18:55:00.000Z",
+  "reviewedScope": "RecordsToolbar.Title-owned documentation and its contextual Root instance; PASS does not approve the separate RecordsToolbar.Root master.",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/records_toolbar_title/code.json",
+      "sha256": "3db65d44123975642d33f4ffff2ac7b8e020e8bf4df9bca8213bc9db4c602d77"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/records_toolbar_title/design.json",
+      "sha256": "a71ae46682e70582c952a8a6e16de0e2af74abb49ea93829a38f24904ef98264"
+    }
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "6:273",
+      "name": "Components — Layout"
+    },
+    "documentationBoard": {
+      "id": "103:1648",
+      "name": "RecordsToolbar.Title",
+      "type": "FRAME",
+      "bounds": [
+        2200,
+        890,
+        1048,
+        356
+      ],
+      "layout": "VERTICAL Auto Layout; primary axis AUTO; height HUG; no GRID; existing dark surface fill bound to VariableID:6:207"
+    },
+    "independentRead": "Official Figma use_figma read-only query of the current board and exact child/instance IDs. The read succeeded after narrowing output below the tool's 48 KB response cap; it made no canvas edits."
+  },
+  "checks": [
+    {
+      "name": "Public API and source parity",
+      "status": "PASS",
+      "evidence": [
+        "Source exports Title from apps/cms/src/components/workspace/records-toolbar.tsx:41-43; it is exposed through the RecordsToolbar namespace and renders a native h1.",
+        "The board describes Root.title context fallback, non-nullish children override, blank childless Title outside Root, and SelectionTitle for selection mode. It invents no Title-specific title prop or standalone RecordsToolbarTitle export.",
+        "The code instance property is exactly <RecordsToolbar.Root title=\"Articles\">\\n  <RecordsToolbar.Title />\\n</RecordsToolbar.Root>."
+      ]
+    },
+    {
+      "name": "Editable code-sync metadata",
+      "status": "PASS",
+      "evidence": [
+        "Sync instance 103:1651 uses the existing Doc/Code sync master 56:9.",
+        "Its editable Source text property equals apps/cms/src/components/workspace/records-toolbar.tsx; its Status variant is Synced. The claim is scoped to the Title documentation."
+      ]
+    },
+    {
+      "name": "Title rendering and tokens",
+      "status": "PASS",
+      "evidence": [
+        "The contextual Root instance 103:1659 uses master 12:89 and contains one Children slot child: text node I103:1659;69:143;104:2469 with text Articles.",
+        "The h1 text node is HUG/HUG, Inter Semi Bold 600, 15px with 20px line height, and binds its text fill to VariableID:6:216 (#EFEFEE). It uses CMS/Title text style S:b53905df8afde4c10719bc4834ef8b98bce619e6,.",
+        "The Children slot instance fill is empty (fills=[]), so the white unbound fill on the shared Root master does not obscure the text in this Title example."
+      ]
+    },
+    {
+      "name": "Sizing, truncation, and visual anatomy",
+      "status": "PASS",
+      "evidence": [
+        "Documentation board height is HUG; it is vertically arranged with Auto Layout. Content widths fill the 984px inner column.",
+        "The sample Root instance is 984x40 with 4px vertical padding; its slot and h1 text are HUG vertically. The short Articles sample is not clipped.",
+        "The Title text node has WIDTH_AND_HEIGHT text auto-resize and truncation disabled, with no fixed width. The board makes no claim about long-title truncation at narrow widths, consistent with the source's shrink-0/truncate classes and the code artifact's caveat.",
+        "Independently inspected final render /tmp/three-acts-figma-triads/records_toolbar_title/after.png: title row, editable status/source, description, exact JSX, and contextual h1 are readable with no visible overlap or clipping."
+      ]
+    },
+    {
+      "name": "Page ownership and new exports",
+      "status": "PASS",
+      "evidence": [
+        "The new part-specific board is on the existing Components — Layout category page with the RecordsToolbar family; the manifest has no standalone Title Figma key.",
+        "No standalone Title component master was created. The only contextual product master used is RecordsToolbar.Root 12:89."
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "inherited-records-toolbar-root-layout",
+      "severity": "parent follow-up",
+      "status": "reported; outside Title-owned changes",
+      "nodeId": "12:89",
+      "evidence": "The live Root master is 1000x40 with counterAxisSizingMode FIXED; the Title example instance reports itemSpacing 4. Source Root uses h-auto min-h-10 flex-wrap gap-2 py-1 (records-toolbar.tsx:29-34), with gap-2.5 overridden by gap-2 in PanelHeader (atoms/styles.ts:60-61).",
+      "impact": "This may prevent the shared Root master from growing for wrapped content and differs from the source 8px gap. The one-child Title sample does not visually expose the gap. The Title triad left the shared master untouched; the finding was sent to the orchestrator and designer."
+    }
+  ],
+  "parentScope": {
+    "familyBoardId": "69:377",
+    "designChangeListExcludesParentBoardAndRootMaster": true,
+    "rootMainComponentReferencedLive": "12:89",
+    "currentFamilyBoardRescreenshot": "Not captured; the Title task changed-node list excludes 69:377 and 12:89, and the provided before.png is the pre-change family-board render. No parent-board visual claim is included in this PASS."
+  },
+  "screenshots": {
+    "independentlyViewedFinalTitleBoard": "/tmp/three-acts-figma-triads/records_toolbar_title/after.png",
+    "providedPreChangeFamilyBoard": "/tmp/three-acts-figma-triads/records_toolbar_title/before.png"
+  }
+}

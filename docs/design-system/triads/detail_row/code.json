@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "task": "detail_row",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for the exported DetailRow label/value pattern.",
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/editor/detail-row.tsx",
+      "lines": "1-9",
+      "facts": [
+        "The module exports one named function, DetailRow. Its only public props are required label: string and required children: ReactNode.",
+        "The function renders a div with two span children in source order: label, then value children.",
+        "Root classes are grid min-w-0 gap-1. The label span uses text-ui text-cms-subtle. The value span uses truncate text-ui text-cms-muted.",
+        "This is a small rendered presentational component, not a provider, hook, interactive control, or compound API. There are no variants, state, callbacks, refs, className, aria-label, or other public props."
+      ]
+    },
+    "barrel": {
+      "path": "apps/cms/src/components/editor/index.ts",
+      "lines": "1-4",
+      "facts": [
+        "The editor barrel re-exports DetailRow as a named export.",
+        "RecordEditor itself is exported as a namespace; DetailRow is a separate editor-barrel named export."
+      ]
+    },
+    "styling": {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-25,58-70",
+      "facts": [
+        "text-ui uses the shared sans stack and 11.5px font size / 16px line height.",
+        "text-cms-subtle resolves to #9A9A98 in the product CMS theme; text-cms-muted resolves to #A8A8A7.",
+        "gap-1 is 4px; the matching shared geometry token in the current token file is Base/number/4 (VariableID:6:156).",
+        "Product CMS CSS currently defines the dark palette; it does not specify a DetailRow-specific light-mode treatment."
+      ]
+    },
+    "callers": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "18,946-962",
+        "use": "Details renders an Item details section with a one-column grid that becomes two columns at sm, gap-x-6/gap-y-4. It composes Publish status (conditional), Created, Modified and Item ID rows. Timestamp values use tabular-nums; Item ID is supplied in a code element with break-all."
+      },
+      {
+        "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+        "lines": "13,300-309",
+        "use": "Site settings' Item details section uses a two-column grid with gap-x-6/gap-y-4 and two DetailRows: Publish status with StatusBadge, and Modified with tabular-nums. This sits after the settings sections; DetailRow is not used to render Search engines/SEO fields."
+      }
+    ]
+  },
+  "api": {
+    "publicName": "DetailRow",
+    "moduleExport": "export function DetailRow",
+    "barrelExport": "export { DetailRow } from './detail-row'",
+    "propsType": "{ children: ReactNode; label: string }",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true,
+        "use": "Displayed as the first, subtle line."
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "use": "Rendered as the second, muted value line; callers may provide text or composed elements such as a status badge or code."
+      }
+    },
+    "semantics": "Generic div and spans with no explicit ARIA roles or label/value relationship. It is informational display, not a form label or definition-list API. Reading order is label followed by the value. Any nested child semantics remain supplied by the child component."
+  },
+  "render": {
+    "exactSource": "export function DetailRow({ children, label }: { children: ReactNode; label: string }) {\n  return (\n    <div className=\"grid min-w-0 gap-1\">\n      <span className=\"text-ui text-cms-subtle\">{label}</span>\n      <span className=\"truncate text-ui text-cms-muted\">{children}</span>\n    </div>\n  );\n}",
+    "layout": {
+      "outer": "CSS grid with implicit auto-sized rows, min-width 0 and 4px row gap. No width, height, padding, border, background, column-gap, or minimum size is declared. Height follows its content.",
+      "label": "Natural text wrapping; no truncate, nowrap, or min-width override is applied to this span.",
+      "value": "The outer value span has Tailwind truncate behavior (overflow hidden, text-overflow ellipsis, white-space nowrap) and can shrink inside the root. Its displayed text is single-line and clipped with ellipsis when constrained; the component exposes no title/tooltip for the full value.",
+      "compositionWidth": "DetailRow itself does not set width. In actual caller grids it takes the available grid cell width; min-w-0 allows that cell content to shrink rather than force the parent wider. It declares no responsive breakpoint; the record/settings parent owns column changes.",
+      "intrinsicHeight": "No fixed/min-height. Normal text line boxes are 16px, with a 4px gap when content occupies one line per span. Wrapped labels or taller nested children increase row height naturally."
+    },
+    "typography": {
+      "fontFamily": "Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif.",
+      "size": "11.5px (text-ui).",
+      "lineHeight": "16px (text-ui).",
+      "labelColor": "#9A9A98 (--color-cms-subtle).",
+      "valueColor": "#A8A8A7 (--color-cms-muted).",
+      "weight": "No font-weight utility; inherits the surrounding text weight."
+    }
+  },
+  "compositionExamples": [
+    {
+      "kind": "Item ID row",
+      "source": "apps/cms/src/components/editor/record-editor.tsx:959",
+      "jsx": "<DetailRow label=\"Item ID\"><code className=\"break-all\">{id}</code></DetailRow>",
+      "assembly": "Caller supplies a code child; DetailRow still applies truncate to the enclosing value span."
+    },
+    {
+      "kind": "Record Item details composition",
+      "source": "apps/cms/src/components/editor/record-editor.tsx:954-960",
+      "jsx": "<EditorSection level={3} title=\"Item details\">\n  <div className=\"grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2\">\n    {publishable && status ? <DetailRow label=\"Publish status\"><StatusPill live={hasLive} status={status} /></DetailRow> : null}\n    <DetailRow label=\"Created\"><span className=\"tabular-nums\">{formatDateTime(createdAt)}</span></DetailRow>\n    <DetailRow label=\"Modified\"><span className=\"tabular-nums\">{formatDateTime(modifiedAt)}</span></DetailRow>\n    <DetailRow label=\"Item ID\"><code className=\"break-all\">{id}</code></DetailRow>\n  </div>\n</EditorSection>",
+      "assembly": "Actual composition. The parent owns the two-column breakpoint and 24px horizontal / 16px vertical gaps. Do not assign these parent properties to DetailRow."
+    },
+    {
+      "kind": "Settings Item details composition",
+      "source": "apps/cms/src/components/settings/site-settings-view.tsx:300-309",
+      "jsx": "<EditorSection title=\"Item details\">\n  <div className=\"grid grid-cols-2 gap-x-6 gap-y-4\">\n    <DetailRow label=\"Publish status\"><StatusBadge live={Boolean(draft.liveValues)} status={draft.publishStatus} /></DetailRow>\n    <DetailRow label=\"Modified\"><span className=\"tabular-nums\">{formatDateTime(draft.modifiedAt)}</span></DetailRow>\n  </div>\n</EditorSection>",
+      "assembly": "Actual settings composition. SiteSettingsView uses DetailRow for item metadata only; its Search engines/SEO fields are separate settings fields."
+    }
+  ],
+  "figmaMapping": {
+    "manifest": "Manifest entry detail_row has figmaKeys: [] and figmaNodes: {}.",
+    "ledger": "The refreshed docs/design-system/figma-state.json component and masters maps contain no DetailRow entry.",
+    "conclusion": "There is no mapped DetailRow master in the current manifest/ledger. An unregistered native node is not ruled out by this code-source pass. The design agent should check the live Components — Layout and Masters pages before presenting a new master. If no native DetailRow exists, a docs-only anatomy/composition example is truthful and avoids inventing a public mapped master."
+  },
+  "designAcceptance": [
+    "Represent exactly one required label string and one required ReactNode value. Do not add props, variants, slots, interaction states, or public subcomponent exports.",
+    "Show internal anatomy as a two-row grid: label first, value second. Keep this internal anatomy distinct from caller-owned multi-column grids.",
+    "Use text-ui 11.5px/16px for both lines, subtle color for label, muted color for value, 4px gap, min-width 0, and no fixed/minimum height.",
+    "Show value-side single-line ellipsis truncation and label-side natural wrapping. Do not imply a tooltip or expand affordance; there is none in the component.",
+    "Keep width and responsive columns with the actual parent composition; DetailRow has no width or breakpoint API.",
+    "Use a source-faithful composed example with Item details and actual row children (status badge/pill, tabular timestamps and/or Item ID code), not a hypothetical SEO-specific prop/state.",
+    "No mapped master is present in the current manifest/ledger. Inspect the live Figma pages for an unregistered existing master before creating a new one; docs-only is truthful if none exists."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/editor/detail-row.tsx",
+      "lines": "1-9",
+      "supports": "Exact public props, markup, class names, truncation, spacing, and basic semantics."
+    },
+    {
+      "path": "apps/cms/src/components/editor/index.ts",
+      "lines": "1-4",
+      "supports": "Public DetailRow editor-barrel export."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "18,946-962",
+      "supports": "Direct import and complete actual record metadata composition."
+    },
+    {
+      "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+      "lines": "13,300-309",
+      "supports": "Settings-barrel import and actual two-row Item details composition after settings fields."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-25,58-70",
+      "supports": "Source font family, UI font scale and semantic muted/subtle CMS colors."
+    },
+    {
+      "path": "docs/design-system/figma-variables.json",
+      "lines": "Base/number/4 entry",
+      "supports": "Shared 4px geometry token ID VariableID:6:156."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/manifest.json",
+      "lines": "1068-1085",
+      "supports": "No Figma key or node mapped to this task."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "lines": "276-350,632-680",
+      "supports": "Current page/component/master maps have no DetailRow registration."
+    }
+  ],
+  "verification": "Read-only source and current-ledger inspection; no product source, Figma content, tests, or build output changed or run."
+}

@@ -1,0 +1,333 @@
+{
+  "artifact": "design",
+  "task": "glyph_clock",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_clock_master_without_changes; reused passing Icons and Status evidence",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "target": {
+      "id": "17:124",
+      "name": "Icon/Clock",
+      "type": "COMPONENT",
+      "width": 16,
+      "height": 16,
+      "componentPropertyDefinitions": {}
+    },
+    "scope": {
+      "initialActualAncestryRead": "global lock (*) because the ancestor page was not yet confirmed",
+      "actualPage": {
+        "id": "46:79",
+        "name": "Icons",
+        "registeredScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79"
+      },
+      "followUpScreenshotScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "statusExampleInspectionScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:271"
+    },
+    "actualAncestry": [
+      {
+        "id": "17:124",
+        "type": "COMPONENT",
+        "name": "Icon/Clock",
+        "width": 16,
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "47:47",
+        "type": "FRAME",
+        "name": "Icon/Clock",
+        "width": 131,
+        "height": 40,
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "102:912",
+        "type": "FRAME",
+        "name": "Icon row 3",
+        "width": 1216,
+        "height": 40,
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog",
+        "width": 1216,
+        "height": 328,
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons",
+        "width": 1280,
+        "height": 1526,
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ]
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "component": "Clock",
+      "publicExport": "Clock",
+      "viewBox": "0 0 24 24",
+      "width": 24,
+      "height": 24,
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "lineCap": "round",
+      "lineJoin": "round",
+      "primitives": [
+        {
+          "tag": "circle",
+          "attributes": {
+            "cx": "12",
+            "cy": "12",
+            "r": "10"
+          }
+        },
+        {
+          "tag": "path",
+          "attributes": {
+            "d": "M12 6v6l4 2"
+          }
+        }
+      ],
+      "donorStrokeCaveat": "scripts/figma/icons.json serializes #000000 as a static SVG export placeholder; React source uses currentColor. The placeholder is not a CMS status color."
+    },
+    "liveMaster": {
+      "id": "17:124",
+      "bounds": {
+        "width": 16,
+        "height": 16
+      },
+      "componentIdentity": "Existing master ID 17:124 preserved; no detach, replacement, or component-property change.",
+      "vectors": [
+        {
+          "id": "17:126",
+          "bounds": {
+            "x": 1.333327,
+            "y": 1.333346,
+            "width": 13.333333,
+            "height": 13.333333
+          },
+          "sourcePrimitive": "circle cx=12 cy=12 r=10, scaled by 16/24",
+          "geometry": "One closed cubic contour; its native path bounds are consistent with the source circle scaled to 16px."
+        },
+        {
+          "id": "17:127",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "width": 2.666667,
+            "height": 5.333333
+          },
+          "sourcePrimitive": "path M12 6v6l4 2, scaled by 16/24",
+          "nativePath": "M 0 0 L 0 4.0000001192092896 L 2.6666667461395264 5.333333492279053"
+        }
+      ],
+      "primitiveCount": "2 source primitives / 2 native VECTOR nodes",
+      "stroke": "Both vectors are 1px with ROUND caps and ROUND joins.",
+      "colorBinding": {
+        "variableId": "VariableID:6:216",
+        "name": "color/text",
+        "collectionId": "VariableCollectionId:6:97",
+        "collection": "Theme",
+        "resolvedColorInCurrentDarkMode": "#EFEFEE",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ],
+        "meaning": "Shared foreground/currentColor equivalent; both vector stroke paints bind this token."
+      }
+    },
+    "sizingStatus": "Design ahead of shared source sizing: catalog master is 16×16 with 1px optical stroke. Product status callers render Clock at 13px with default Lucide strokeWidth=2, nominally 1.083px; the 24×24/2 source geometry itself is scaled into the catalog without changing its meaning."
+  },
+  "statusCompositionEvidence": {
+    "sourceCorrectExistingInstance": {
+      "source": "Existing StatusBadge documentation and verified component, reused read-only; no Status board changes.",
+      "documentationBoard": {
+        "id": "45:158",
+        "name": "StatusBadge",
+        "pageId": "6:271",
+        "pageName": "Components — Core"
+      },
+      "queuedInstance": {
+        "id": "73:339",
+        "name": "Queued",
+        "mainComponent": {
+          "id": "7:290",
+          "name": "Queued"
+        },
+        "size": "122×16",
+        "labelProperty": {
+          "key": "Label#7:77",
+          "value": "Queued to publish"
+        },
+        "labelTextNode": {
+          "id": "I73:339;7:294",
+          "characters": "Queued to publish"
+        },
+        "clockSlotId": "7:291",
+        "clockArtworkId": "98:2308",
+        "statusColorVariableId": "VariableID:6:226"
+      },
+      "queuedLiveInstance": {
+        "id": "73:357",
+        "name": "Status / Queued / Live",
+        "mainComponent": {
+          "id": "25:36",
+          "name": "Status / Queued / Live"
+        },
+        "size": "122×16",
+        "labelProperty": {
+          "key": "Label#7:77",
+          "value": "Queued to publish"
+        },
+        "labelTextNode": {
+          "id": "I73:357;25:40",
+          "characters": "Queued to publish"
+        },
+        "clockSlotId": "25:37",
+        "clockArtworkId": "98:2320",
+        "statusColorVariableId": "VariableID:6:226"
+      },
+      "accessibility": "The Clock SVG is aria-hidden in the non-compact StatusBadge. The visible status label supplies accessible meaning; at narrow breakpoints it displays ‘Queued’ plus screen-reader-only ‘ to publish’, while wide layout renders ‘Queued to publish’. The live dot has its own aria-label only when present."
+    },
+    "sourceComposition": {
+      "mapping": "statusGlyphs.queued_to_publish = Clock; toneGlyphs.pending = Clock",
+      "sourceLayoutAndColor": "statusTextVariants maps queued_to_publish to text-cms-pending; toneTextVariants maps pending to text-cms-pending. StatusBadge includes a 13px aria-hidden Clock and caller/status label.",
+      "sourceEvidence": [
+        "apps/cms/src/components/atoms/status-meta.ts:33-38, 57-66",
+        "apps/cms/src/components/atoms/styles.ts:157-181",
+        "apps/cms/src/components/atoms/status.tsx:61-99"
+      ],
+      "statusColorToken": {
+        "name": "Theme/color/pending",
+        "variableId": "VariableID:6:226",
+        "darkValue": "#9CC2E8",
+        "sourceCssVariable": "--color-cms-pending"
+      },
+      "callerSizes": "Source StatusGlyph/StatusBadge render at 13px; centered wrapper size is 16px; standard status text uses 11.5px/16px with 6px gap."
+    },
+    "relatedRecordComposition": {
+      "id": "105:3344",
+      "name": "Status / editorial record composition",
+      "boardId": "45:158",
+      "existingStatusBadgeInstance": {
+        "id": "105:3351",
+        "mainComponentId": "25:30",
+        "name": "StatusBadge / Draft with live version"
+      },
+      "callerOwnedAccessibleDescription": {
+        "id": "105:3350",
+        "characters": "Edited today · Draft, live version on the site"
+      },
+      "note": "This proves the existing larger record composition; the Clock-specific queued/pending state is shown by instances 73:339 and 73:357 above."
+    },
+    "familyEvidence": {
+      "iconsVerification": "/tmp/three-acts-figma-triads/icons/verify.json",
+      "iconsVerificationStatus": "PASS — 39/39 canonical masters preserved; 16×16/1px, shared foreground variable, no actual GRID on the Icons page, H/V Auto Layout/HUG catalog, and editable family documentation.",
+      "statusVerification": "/tmp/three-acts-figma-triads/status/verify.json",
+      "statusVerificationStatus": "PASS — queued status component uses source-matched Clock artwork, pending semantic token, visible label, six source states, HUG sizing, and no actual GRID."
+    }
+  },
+  "layoutAndContentSizing": {
+    "targetMaster": "HORIZONTAL Auto Layout; both axes AUTO; master HUG/HUG at 16×16.",
+    "intrinsicChildren": "Internal 16×16 frame and its vector bounds are FIXED intrinsic glyph geometry, the documented icon exception; no content container received a fixed height.",
+    "catalogContent": "Clock cell 131×40 is HUG vertically; its row 1216×40 and catalog 1216×328 are HUG vertically; the enclosing Icons frame 1280×1526 is HUG vertically.",
+    "noGrid": "No Figma layout grid was introduced. Existing Icons page verification reports zero GRID frames; Status documentation verification also reports no GRID descendants. Both catalog and documentation sections use H/V Auto Layout and content-hugging height."
+  },
+  "documentationAndOwnership": {
+    "decision": "Reuse the family-level Icons documentation and the source-correct StatusBadge queued/pending examples. No per-glyph documentation, duplicate status specimen, shared catalog edits, or product source changes were made.",
+    "instanceIdentity": "No changes to existing component/vector IDs, component links, or instances. The existing queued and queued-live StatusBadge instances remain linked to masters 7:290 and 25:36.",
+    "productSourceChanged": false,
+    "globalFigmaStateOverwritten": false
+  },
+  "visualReview": {
+    "glyphCatalogScreenshot": {
+      "file": "/tmp/three-acts-figma-triads/glyph_clock/live-master.png",
+      "nodeId": "47:47",
+      "dimensions": "131×40",
+      "observations": [
+        "The 16px Clock glyph and Clock label render in the existing catalog cell.",
+        "The circle and two-segment hand are visible at the 1px optical stroke without clipping or stray content."
+      ]
+    },
+    "reusedStatusScreenshot": {
+      "file": "/tmp/three-acts-figma-triads/status/verify-live.png",
+      "nodeId": "45:158",
+      "dimensions": "1048×1212",
+      "observations": [
+        "Queued to publish and Queued / Live render as blue Clock badges with the source label.",
+        "The board also shows its separate caller-owned accessible-text example and a composed editorial record with Draft / Live."
+      ]
+    }
+  },
+  "changes": {
+    "createdNodeIds": [],
+    "mutatedNodeIds": [],
+    "deletedNodeIds": [],
+    "reason": "The existing master, geometry, token bindings, catalog cell, family documentation, and queued/pending component examples already satisfy the glyph-specific scope and source contract; no reconstruction was needed."
+  },
+  "statePatch": {
+    "pages": {
+      "Icons": "46:79"
+    },
+    "components": {
+      "Icon/Clock": "17:124"
+    },
+    "nodes": {
+      "Icons/catalog": "47:12",
+      "Icons/clockCatalogCell": "47:47",
+      "StatusBadge/queuedInstance": "73:339",
+      "StatusBadge/queuedLiveInstance": "73:357"
+    },
+    "patchType": "identity confirmation only; no ledger mutation required"
+  },
+  "checks": {
+    "sourcePrimitiveAndBoundsParity": "PASS — both Lucide primitives map to the two existing vectors; exact 16/24 geometry scaling matches the native bounds and paths.",
+    "catalogSizeStrokeCapsAndJoins": "PASS — 16×16 master; both strokes are 1px with ROUND cap/join.",
+    "foregroundTokenBinding": "PASS — both strokes bind Theme/color/text (VariableID:6:216), currentColor equivalent.",
+    "queuedPendingStatusComposition": "PASS — existing live StatusBadge instance 73:339 shows ‘Queued to publish’ with Clock artwork and Theme/color/pending (VariableID:6:226); queued-live instance 73:357 is also source-matched.",
+    "accessibleMeaning": "PASS — non-compact glyph is aria-hidden and the status label supplies text; responsive source keeps the accessible words ‘to publish’ when visible label shortens to ‘Queued’.",
+    "designAheadStatus": "PASS — the design record keeps the shared 16px/1px master distinct from 13px source callers and their nominal 1.083px default stroke.",
+    "hugNoGridAndIntrinsicSizing": "PASS — target master/content parents HUG; fixed sizing is limited to intrinsic 16px icon geometry. Icons and Status family verification report no actual GRID frames.",
+    "identityAndInstancesPreserved": "PASS — no Figma mutations; master, vectors, queued badge instances and links are untouched.",
+    "actualRender": "PASS — inspected the live catalog cell and reused the passing live Status documentation render."
+  },
+  "openIssues": []
+}

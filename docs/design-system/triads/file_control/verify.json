@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "role": "verify",
+  "task": "file_control",
+  "status": "FAIL",
+  "phase": "independent_current_native_review_complete_repairs_pending",
+  "finalVerdict": "FAIL",
+  "triadFinalReviewStarted": true,
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "sourceContract": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/code.json",
+    "artifactRevision": 3,
+    "sha256": "e61731287b479c51bab765cf22b045048d0fcd4ce1ce12437b8b1daffcc1fbca",
+    "allSourceHashesMatch": true,
+    "sourceHashCount": 12,
+    "sourceHashes": {
+      "apps/cms/src/components/atoms/media-controls.tsx": {
+        "expected": "dbbdab639e6c0319fd243e76ad96c059fac8b03b23146553f72997b2d05b8b13",
+        "observed": "dbbdab639e6c0319fd243e76ad96c059fac8b03b23146553f72997b2d05b8b13",
+        "matches": true
+      },
+      "apps/cms/src/components/atoms/editor.ts": {
+        "expected": "f97bfb6101a522ebe190ac00b1d4f25751c513bae4dfdf434ed95243761decb9",
+        "observed": "f97bfb6101a522ebe190ac00b1d4f25751c513bae4dfdf434ed95243761decb9",
+        "matches": true
+      },
+      "apps/cms/src/components/editor/field-control.tsx": {
+        "expected": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "observed": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "matches": true
+      },
+      "apps/cms/src/components/atoms/link-control.tsx": {
+        "expected": "93ac24504438d0c70e9f0e23e98238df8716526290afe1e2087645b962d4cf4e",
+        "observed": "93ac24504438d0c70e9f0e23e98238df8716526290afe1e2087645b962d4cf4e",
+        "matches": true
+      },
+      "apps/cms/src/components/atoms/asset-tile.tsx": {
+        "expected": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+        "observed": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+        "matches": true
+      },
+      "apps/cms/src/components/atoms/file-drop-zone.tsx": {
+        "expected": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195",
+        "observed": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195",
+        "matches": true
+      },
+      "apps/cms/src/components/atoms/file-utils.ts": {
+        "expected": "10e2bc7dfc05e18f09e3dd60cd140fe478ceac0f23165afcef7dfd8512ac1b99",
+        "observed": "10e2bc7dfc05e18f09e3dd60cd140fe478ceac0f23165afcef7dfd8512ac1b99",
+        "matches": true
+      },
+      "apps/cms/src/components/atoms/form-field.tsx": {
+        "expected": "a430b03a01429f6ca590e5c2c1a5295c25fcfada0f4139ad12c2ea35359601ae",
+        "observed": "a430b03a01429f6ca590e5c2c1a5295c25fcfada0f4139ad12c2ea35359601ae",
+        "matches": true
+      },
+      "apps/cms/src/components/atoms/styles.ts": {
+        "expected": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+        "observed": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+        "matches": true
+      },
+      "apps/cms/src/theme.css": {
+        "expected": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "observed": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "matches": true
+      },
+      "packages/cms-schema/src/types.ts": {
+        "expected": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+        "observed": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+        "matches": true
+      },
+      "packages/cms-schema/src/files.ts": {
+        "expected": "e25a446cd72080d15cc18029c6e4529eabd8fb2f605271d95fcf113e8a779496",
+        "observed": "e25a446cd72080d15cc18029c6e4529eabd8fb2f605271d95fcf113e8a779496",
+        "matches": true
+      }
+    },
+    "fileNameBehavior": {
+      "result": "PASS",
+      "evidence": "apps/cms/src/components/atoms/file-utils.ts:63-76",
+      "finding": "Verified against current source: trim() is used only to test blankness; a nonblank stored filename is returned verbatim, else the decoded final URL path segment is returned after query/hash removal."
+    }
+  },
+  "sourceAcceptanceCriteria": [
+    "Treat FileControl as the actual named React export mapped to the native FileCard key; FileCard is not a React export. FileControl is a single wrapper with no public slots or subcomponents.",
+    "Use the exact FileControl JSX from code.json. AssetTile and FileDropZone are real separate helpers composed internally; show their anatomy truthfully and do not claim their members as FileControl API.",
+    "Verify the editable empty, empty uploading, empty rejected, populated editable, populated uploading, populated read-only, empty read-only, and drag-over states against the source contract.",
+    "Preserve the 96px square populated file icon well, 112px minimum dropzone, source spacing/radius, 11.5px/16px product UI type and semantic CMS palette. FileControl has no thumbnail preview.",
+    "Keep card layout two-column at narrow widths, with min-width-zero/truncating details. Use native H/V Auto Layout, no actual GRID, HUG content heights, and only source-backed minima.",
+    "Verify the FileCard master component/instance links, nested slots and actual PAGE ancestry; verify the FileControl doc board with editable CodeSync path/status/source and real individual plus FormField composed examples.",
+    "Compare the current native design and fresh render against the source contract; report any source/design status truthfully, including design-ahead icon geometry if present."
+  ],
+  "sourceReview": {
+    "exportAndProps": "PASS: current source contains the named FileControl export, module-private props, editor-only re-export, and no FileControl children/slot/ref/className API.",
+    "callers": "PASS: source contract callers are unchanged by hash; field-control and file-link callers compose FormField around FileControl; caller label/help/required/error remain outside FileControl.",
+    "filenameAndMetadata": "PASS: filename behavior matches; current source metaLabel orders optional formatted size first, then contentType joined with “ • ”.",
+    "statesAndAccessibility": "PASS as source criteria: current code supports the contract states, first selected file, accept validation, rejection note role/association, Open target/rel/label, Replace and Delete labels.",
+    "tokensAndSizing": "PASS as source criteria: dark CMS palette; populated preview 96px square with 22px FileText; root 8px padding/gap, details/actions 6px, radius 4px; UI 11.5px/16px; empty dropzone 112px minimum."
+  },
+  "designHandoffReview": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/design.json",
+    "sha256": "1e306232622a06a0a3c358ce29689f3f659b15e146ac4e181b09f9be6bac6eab",
+    "status": "blocked_desktop_bridge_connection",
+    "codeArtifactRevisionAndHashMatch": true,
+    "handoffAuthority": "Source-grounded design plan only. The configured Figma Desktop Bridge did not return native node data. Do not treat the manifest or prior state ledger as live inspection.",
+    "nativeDataReturned": false,
+    "nativeMutations": 0,
+    "renderHandoff": null,
+    "independentReadCapturedCurrentNativeState": true,
+    "note": "Design handoff itself recorded only the Desktop Bridge failure and no changes; the verifier then obtained the current read-only native snapshot and fresh renders through the approved shared broker."
+  },
+  "liveReview": {
+    "status": "FAIL_CURRENT_NATIVE_STATE",
+    "reviewedAt": null,
+    "transport": "approved shared-native-desktop broker; all Figma requests carried {name,arguments} shape and broker owned the GLOBAL lease.",
+    "nativeSuccess": true,
+    "nativeFailure": false,
+    "figmaMutationsMade": false,
+    "evidence": "file_control/evidence/native-summary.json",
+    "nativeStructureResponse": "file_control/evidence/verified-structure-native.json",
+    "nativeTokenLinkResponse": "file_control/evidence/verified-tokens-native.json",
+    "images": [
+      {
+        "role": "FileCard target 10:448",
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/evidence/verified-structure-native-0.png",
+        "sha256": "3191b032ce1101fbd0dbeabdd43be481b8676e624c98132a04bcfb9ed7c2fbc6"
+      },
+      {
+        "role": "FileControl documentation 67:1091",
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/evidence/verified-structure-native-1.png",
+        "sha256": "ea5e86fd11e2b31c68f96a2449831aefa4dc59604a75525dde655bda3bda0b55"
+      },
+      {
+        "role": "FileControl master frame 67:1101",
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/evidence/verified-structure-native-2.png",
+        "sha256": "b6bc6295aa85d55e379d0814e4a7f073e9014a2114b7f27dff99d95d830d6cf9"
+      }
+    ],
+    "sourceApiAndFilename": "PASS: code revision 3, current SHA-256 and all 12 recorded source files match; native target FileCard is the manifest key and not a React export. FileCard has no component properties; source component API has no compound slots.",
+    "nodeAndLinkIntegrity": "PASS: docs instance 67:1104 resolves directly to component 10:448; 10:448 ancestry is `10:448 → 67:1101 → 60:2 Masters`; docs 67:1091 ancestry is `67:1091 → 6:272 Components — Fields`; no direct page-sibling overlap.",
+    "recursiveSizing": "PASS with documented intrinsic exceptions: target/docs/master content roots are HUG vertically, no actual GRID or layout grid found; button/icon vectors retain fixed intrinsic geometry. Native icon geometry is itself out of source parity, captured below.",
+    "tokenReview": "FAIL: resolved Spacing/xs `VariableID:6:260` = 4px on root card where source requires 8px; Spacing/sm `VariableID:6:261` = 8px on details and actions where source requires 6px. Root padding 8px, radius 4px, dark surface/border/text/muted/subtle color bindings, title/meta 11.5px with 16px line-height, and small button 24px minimum are aligned.",
+    "sourceParityFindings": [
+      {
+        "severity": "blocking",
+        "nodes": [
+          "10:448",
+          "67:1104"
+        ],
+        "finding": "Card renders only a 24×24 FileText frame instead of the source 96×96 square cms-bg preview well containing a 22px glyph; current icon frame/vector is 24×24 with 16×20 path geometry."
+      },
+      {
+        "severity": "blocking",
+        "nodes": [
+          "10:448",
+          "10:455",
+          "10:458"
+        ],
+        "finding": "Populated-card gaps are 4px at root and 8px in Details/Actions; source requires 8px, 6px and 6px respectively."
+      },
+      {
+        "severity": "blocking",
+        "nodes": [
+          "10:455",
+          "67:1104"
+        ],
+        "finding": "Open link is absent between metadata and actions, although current FileControl source always renders Open for a populated file."
+      },
+      {
+        "severity": "blocking",
+        "nodes": [
+          "10:459",
+          "10:461"
+        ],
+        "finding": "Figma action instances have Show icon=false and render text-only Replace/Delete; source renders RefreshCw and Trash2 icons at 13px alongside those labels."
+      },
+      {
+        "severity": "major",
+        "nodes": [
+          "10:457",
+          "67:1104"
+        ],
+        "finding": "Metadata is `TXT · 646 B`; source metaLabel emits formatted size first, then contentType, so this sample should be `646 B • TXT`."
+      },
+      {
+        "severity": "blocking",
+        "nodes": [
+          "67:1091",
+          "67:1104"
+        ],
+        "finding": "Documentation shows one populated specimen and a self-closing FileControl usage tag only. It omits exact nested JSX assembly, empty/dropzone, read-only, uploading, rejected and drag-over examples, and a separate real FormField → FileControl caller composition."
+      },
+      {
+        "severity": "major",
+        "nodes": [
+          "67:1094"
+        ],
+        "finding": "Editable Doc/Code sync status is Synced while the current native specimen visibly diverges from source on preview, Open, action icons, spacing and metadata. The reviewed status claim must be corrected after design repair/review."
+      }
+    ],
+    "requiredAction": "Designer repair and fresh durable design.json/render handoff; independent recheck remains required before acceptance."
+  }
+}

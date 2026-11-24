@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "task": "panel_header",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only product-source contract for the public PanelHeader visual primitive. No product source was changed.",
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/atoms/panel-header.tsx",
+      "lines": "1-20",
+      "facts": [
+        "The module exports one named function, PanelHeader; it has no default export, internal subparts, compound namespace, context, or state.",
+        "PanelHeader is a visual reusable layout primitive rather than a headless provider: it always adds the shared header-band class string and defaults to a semantic header element.",
+        "The public props are React.ComponentPropsWithRef<\"header\"> plus optional render?: ReactElement<Record<string, unknown>>. This includes native header attributes, className, children, and ref; there are no custom visual variant props.",
+        "The optional render element is passed to Base UI useRender as an element-composition override (comment example: <Toolbar.Root />); repository call sites do not use render.",
+        "Ordinary native props and ref are forwarded through useRender. The computed className is cn(panelHeaderClass, callerClassName), so caller classes can tune or override base Tailwind utilities.",
+        "Children are caller-composed React content; PanelHeader does not prescribe title, icon, action, or other child parts. No built-in interactive behavior, hover/focus state, loading state, or responsive breakpoint exists."
+      ]
+    },
+    "exports": [
+      "PanelHeader is re-exported as a named export by apps/cms/src/components/atoms/index.ts:13."
+    ],
+    "related": [
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "60-61",
+        "facts": [
+          "panelHeaderClass is exactly: flex h-10 shrink-0 items-center gap-2.5 border-b border-cms-line px-3.",
+          "The source comment names this as shared 40px chrome for top bar, sidebar, records toolbar, list pane, and editor."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "9-25,58-70",
+        "facts": [
+          "Source color token --color-cms-line is #2A2929; PanelHeader uses it for its 1px bottom border. The base component declares no background or text color.",
+          "The CMS theme is dark-only in product source. The header component itself declares no font styling; each caller controls child typography. The UI text scale is 11.5px/16px and the title scale is 15px/20px when callers choose text-ui or text-title."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "lines": "13",
+        "facts": [
+          "The atoms barrel exposes PanelHeader; no additional PanelHeader subparts or prop types are exported."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "lines": "6-38,40-63,65-83",
+        "facts": [
+          "RecordsToolbar.Root is a distinct compound component. It requires title:string and children:ReactNode, accepts PanelHeader props/ref, provides title via private context, then wraps children in PanelHeader.",
+          "Root adds h-auto min-h-10 flex-wrap gap-2 py-1, overriding the base fixed h-10 and enabling content-driven multirow wrapping; its Actions part is a separate flex group with ml-auto, max-w-full, flex-wrap and gap-1.5.",
+          "RecordsToolbar.Title and SelectionTitle are separate child parts; Search and the action buttons are child parts. These are not PanelHeader variants or anatomy props."
+        ]
+      },
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "lines": "385-463",
+        "facts": [
+          "The actual workspace composes RecordsToolbar.Root in normal mode (Title, Actions with Search, selection, export, optional import/create) and selection mode (SelectionTitle, optional query chip, bulk actions, CancelSelection). The header chooses children based on application state; PanelHeader itself has no state."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+        "lines": "31-47",
+        "facts": [
+          "A direct PanelHeader call uses justify-between with a 15px title heading and an optional 15px Plus icon button."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/workspace/collection-sidebar.tsx",
+        "lines": "17-24",
+        "facts": [
+          "A direct unmodified PanelHeader holds the Collections label in text-ui-lg 13px semibold; the outer aside supplies the dark surface and sidebar width."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/workspace/top-bar.tsx",
+        "lines": "38-56,79-85",
+        "facts": [
+          "The top-bar caller overrides the base to h-auto min-h-10, wraps on narrow widths, adds py-1, stronger bottom border and bg-cms-bg; at sm with fine pointer it returns to h-10 and no-wrap. Logo/tabs and account/publish controls are caller children."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/settings/page-settings-view.tsx",
+        "lines": "121-141",
+        "facts": [
+          "A settings detail toolbar uses h-auto min-h-10, flex-wrap, justify-between, gap-y-2, and py-1 to hold publish actions/title content; the child component owns its contents."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+        "lines": "347-350,387-395",
+        "facts": [
+          "The site settings sidebar uses the unmodified base header with a 13px semibold label. SettingsShell has a separately wrapped responsive header using h-auto min-h-10, flex-wrap, justify-between, gap-y-2, py-1."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+        "lines": "42-50",
+        "facts": [
+          "The desktop pages list uses justify-between around a 15px heading, then a separate 32px column-header band."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "1056-1069",
+        "facts": [
+          "PanelHeader is used directly in the editor loading/error placeholder with only a back icon button child."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "484-492",
+        "facts": [
+          "The normal record editor header is RecordEditor.Header, not PanelHeader. It delegates to RecordEditorLayout.Header and adds compact sticky/two-row overrides; do not depict it as a PanelHeader public part or as an exact PanelHeader instance."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "lines": "15-40",
+        "facts": [
+          "RecordEditorLayout.Header is a separate header layout. Its base classes are flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-cms-line px-3 py-2 and it measures/publishes its own height; it is not PanelHeader."
+        ]
+      },
+      {
+        "path": "packages/utils/src/class-names.ts",
+        "lines": "1-28",
+        "facts": [
+          "cn uses tailwind-merge with project text/spacing/tracking extensions; caller conflicts can remove the corresponding base utility."
+        ]
+      }
+    ]
+  },
+  "component": {
+    "name": "PanelHeader",
+    "kind": "visual layout primitive",
+    "props": {
+      "extends": "React.ComponentPropsWithRef<\"header\">",
+      "render": "Optional ReactElement<Record<string, unknown>> passed to Base UI useRender; no repository call site uses it.",
+      "className": "Optional native header className merged with the shared base string using cn/tailwind-merge; callers use it for alignment, responsive wrapping, backgrounds and sizing overrides.",
+      "children": "Optional native header children supplied by the caller; no built-in title or icon slot.",
+      "refAndNativeProps": "Native header ref, id, role, aria/data attributes, event handlers and other DOM props are forwarded through useRender."
+    },
+    "variants": [],
+    "states": [],
+    "anatomy": [
+      {
+        "part": "Root header band",
+        "public": true,
+        "implementation": "Single named PanelHeader export, renders <header> by default; content is the caller-provided children slot."
+      },
+      {
+        "part": "Internal child arrangement",
+        "public": false,
+        "implementation": "Base is a single horizontal flex row; child hierarchy and contents are not owned by PanelHeader. Do not create title/action/icon props or compound parts."
+      }
+    ]
+  },
+  "layout": {
+    "axis": "Horizontal flex row; items vertically centered.",
+    "width": "No width utility is declared. A block-level header fills its normal-flow containing block; parent sizing and caller classes determine any constraint.",
+    "sourceHeight": "Base source uses h-10 = 40px and shrink-0. The source has responsive/caller compositions that replace this with h-auto min-h-10 and vertical padding so the header can grow with wrapped content.",
+    "gap": "gap-2.5 = 10px between direct children by default; caller classes can override.",
+    "padding": "px-3 = 12px left/right; no vertical padding in the base; callers add py-1 (4px) or py-2 (8px) for wrapped/taller headers.",
+    "border": "1px bottom border using border-cms-line / --color-cms-line (#2A2929); callers may override it (the top bar uses border-cms-line-strong).",
+    "background": "None in the base; caller/parent supplies any background.",
+    "shrink": "shrink-0; the header band does not shrink in its flex parent.",
+    "defaultWrapping": "No flex-wrap class in the base. Wrapping is a caller-level choice; RecordsToolbar.Root and narrow top-bar/settings headers enable it.",
+    "nativeDesignConstraint": "For the native Figma layout, use horizontal Auto Layout, FILL width in its bounded parent, vertical HUG with a 40px minimum, and allow content-driven growth. Coordination forbids fixed-height layout/content containers; record the source parity difference that the default CSS currently has fixed h-10, while responsive caller compositions explicitly use h-auto/min-h-10.",
+    "noComponentBehavior": "No event logic, state, breakpoint, focus treatment, or interaction behavior is owned by PanelHeader."
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css",
+    "sourceIsDarkOnly": true,
+    "sourceColor": {
+      "border": {
+        "cssVariable": "--color-cms-line",
+        "value": "#2A2929"
+      }
+    },
+    "sourceMeasurements": {
+      "height": "40px (h-10)",
+      "horizontalPadding": "12px per side (px-3)",
+      "childGap": "10px (gap-2.5)",
+      "bottomBorder": "1px"
+    },
+    "font": "No font/token on the root; children inherit or set their own styles. Examples use text-ui-lg (13px/20px) in sidebar and text-title (15px/20px) in list headings.",
+    "figmaMapping": "The manifest assigns no Figma key to PanelHeader. Do not claim a mapped node or invent token IDs; bind only to existing Figma variables/styles after the designer inspects them."
+  },
+  "compositionExamples": [
+    {
+      "kind": "Direct base header with sidebar label",
+      "source": "apps/cms/src/components/workspace/collection-sidebar.tsx:20-22",
+      "jsx": "<PanelHeader>\n  <span className=\"text-ui-lg font-semibold text-cms-text\">Collections</span>\n</PanelHeader>",
+      "assembly": "PanelHeader owns the band geometry and border; the sidebar owns the label styling and the surrounding aside owns width/background."
+    },
+    {
+      "kind": "Direct base header with title and optional action",
+      "source": "apps/cms/src/components/workspace/record-list-pane.tsx:33-42",
+      "jsx": "<PanelHeader className=\"justify-between\">\n  <h1 className=\"min-w-0 flex-1 truncate text-title font-semibold text-cms-text\">{collection.label}</h1>\n  {canCreate(collection) ? (\n    <Tooltip content={newLabel}>\n      <BareIconButton aria-label={newLabel} onClick={onCreate}>\n        <Plus size={15} />\n      </BareIconButton>\n    </Tooltip>\n  ) : null}\n</PanelHeader>",
+      "assembly": "The caller provides the heading/action and changes only child distribution to justify-between."
+    },
+    {
+      "kind": "Responsive compound records toolbar",
+      "source": "apps/cms/src/components/workspace/records-toolbar.tsx:29-38 and apps/cms/src/screens/cms-workspace.tsx:385-463",
+      "jsx": "<RecordsToolbar.Root ref={toolbarRef} title={collection.label}>\n  <RecordsToolbar.Title />\n  <RecordsToolbar.Actions>\n    <RecordsToolbar.Search onChange={list.setSearch} value={search} />\n    <RecordsToolbar.StartSelection onClick={startSelection} />\n    <RecordsToolbar.ExportView onClick={exportView} />\n    {canCreate(collection) ? (\n      <>\n        <RecordsToolbar.Import onClick={openImport} />\n        <RecordsToolbar.Create label={singularize(collection.label)} onClick={createRecord} />\n      </>\n    ) : null}\n  </RecordsToolbar.Actions>\n</RecordsToolbar.Root>",
+      "assembly": "RecordsToolbar is a separate composable family which internally wraps PanelHeader, adds h-auto/min-h-10 wrapping layout, and owns title context. This example records the shape of the actual normal mode; handler expressions are shortened for readability. The children above are not PanelHeader props or variants."
+    }
+  ],
+  "acceptanceCriteria": [
+    "Represent exactly one visual root component named PanelHeader; do not add variants, title/action/icon props, compound parts, or an invented public child API.",
+    "The root renders a semantic header by default and exposes native header props/ref, optional children, and optional render element as source describes.",
+    "Use a single horizontal Auto Layout band. Match source measurements: 40px base height, 12px horizontal insets, 10px direct-child gap, 1px bottom border in cms-line; no base fill or root typography.",
+    "Honor the coordination sizing rule in Figma: vertical HUG with source-backed 40px minimum, while documenting the default source h-10 fixed-height implementation and the h-auto/min-h-10 growing caller compositions.",
+    "Keep caller content editable as the one native children slot; show one default direct composition and one separate responsive RecordsToolbar composition, labeling RecordsToolbar as the distinct compound family that consumes PanelHeader internally.",
+    "Do not depict the main RecordEditor.Header as PanelHeader. The editor header is a different layout primitive; only the editor Loading placeholder uses PanelHeader directly.",
+    "Bind border to an existing line token only if its identity is verified; do not invent Figma IDs or claim a Figma key because this manifest entry has figmaKeys: [].",
+    "Show no component-owned states or interactions. Caller children may independently be interactive."
+  ]
+}

@@ -1,0 +1,5522 @@
+{
+  "schemaVersion": 1,
+  "task": "image_gallery_control",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "completedAt": "2026-11-08",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/code.json",
+    "revision": "current source-contract snapshot",
+    "sha256": "d3ccf9354b9e521b93a30bf8a837ad8763054d84422cf85e1d14c200346586bc",
+    "sourceFilesMatch": true,
+    "sourceRevision": "Current workspace snapshot; no parser/API behavior changes in this role.",
+    "primarySource": {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "sha256": "704ccb0333624e76ea4a911713553731062c00ba9d25f7510adb45109902bad4",
+      "lines": "128-303"
+    }
+  },
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "publicComponent": {
+      "id": "21:222",
+      "name": "ImageGalleryControl",
+      "type": "COMPONENT",
+      "parentWrapper": {
+        "id": "67:1440",
+        "name": "ImageGalleryControl / Master",
+        "type": "FRAME"
+      },
+      "page": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "ancestry": [
+        {
+          "id": "21:222",
+          "name": "ImageGalleryControl",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "67:1440",
+          "name": "ImageGalleryControl / Master",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        }
+      ]
+    },
+    "documentationBoard": {
+      "id": "67:1430",
+      "name": "ImageGalleryControl",
+      "type": "FRAME",
+      "page": {
+        "id": "6:272",
+        "name": "Components — Fields"
+      },
+      "ancestry": [
+        {
+          "id": "67:1430",
+          "name": "ImageGalleryControl",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        }
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 8115,
+        "width": 1048,
+        "height": 4982,
+        "bottom": 13097
+      }
+    }
+  },
+  "scope": {
+    "owned": [
+      "Public ImageGalleryControl component 21:222 nested composition/layout/description",
+      "ImageGalleryControl docs board 67:1430 and its local documentation/state specimens"
+    ],
+    "excluded": [
+      "Parent wrapper 67:1440",
+      "FileDropZone master 10:409",
+      "ImageCard master 10:418",
+      "AssetTile family masters",
+      "Icon/Image master 17:82",
+      "FormField master 10:247",
+      "global tokens/styles and docs/design-system/figma-state.json"
+    ],
+    "actualPagesAsserted": [
+      "Target ancestry resolves to Masters 60:2",
+      "Docs ancestry resolves to Components — Fields 6:272"
+    ],
+    "transport": "Shared native Desktop Bridge broker via scripts/figma/triads/desktop-call.mjs; no per-role MCP server or manual lock."
+  },
+  "inspectedNodeIds": [
+    "21:222",
+    "67:1440",
+    "60:2",
+    "67:1430",
+    "6:272",
+    "21:223",
+    "10:409",
+    "21:232",
+    "10:418",
+    "17:82",
+    "10:247",
+    "38:55",
+    "38:56",
+    "67:1433",
+    "VariableID:6:261",
+    "VariableID:8:2",
+    "VariableID:6:260",
+    "VariableID:6:217",
+    "VariableID:6:218",
+    "VariableID:6:190",
+    "VariableID:6:197"
+  ],
+  "changedNodeIds": [
+    "21:222",
+    "21:223",
+    "21:232",
+    "170:7630",
+    "170:7631",
+    "170:7623",
+    "67:1430",
+    "67:1433",
+    "67:1437",
+    "67:1438",
+    "67:1443",
+    "170:8080",
+    "170:8005",
+    "170:8006",
+    "170:8007",
+    "170:8009",
+    "170:8010",
+    "170:8012",
+    "170:8013",
+    "170:8014",
+    "170:8015",
+    "170:8016",
+    "170:8017",
+    "170:8018",
+    "170:8019",
+    "170:8911",
+    "170:8912",
+    "170:8913",
+    "170:8914",
+    "170:8971",
+    "170:8972",
+    "170:9066",
+    "170:9067",
+    "I170:8019;62:572"
+  ],
+  "createdNodeIds": [
+    "170:7630",
+    "170:7631",
+    "170:7623",
+    "170:8080",
+    "170:8005",
+    "170:8006",
+    "170:8007",
+    "170:8009",
+    "170:8010",
+    "170:8012",
+    "170:8013",
+    "170:8014",
+    "170:8015",
+    "170:8016",
+    "170:8017",
+    "170:8018",
+    "170:8019",
+    "170:8911",
+    "170:8912",
+    "170:8913",
+    "170:8914",
+    "170:8971",
+    "170:8972",
+    "170:9066",
+    "170:9067"
+  ],
+  "removedNodeIds": [
+    "67:1442"
+  ],
+  "dependencies": [
+    {
+      "instanceId": "21:223",
+      "name": "FileDropZone",
+      "mainComponentId": "10:409"
+    },
+    {
+      "instanceId": "21:232",
+      "name": "ImageCard",
+      "mainComponentId": "10:418"
+    },
+    {
+      "instanceId": "170:7623",
+      "name": "ImageIcon · source size 20",
+      "mainComponentId": "17:82",
+      "sizePx": [
+        20,
+        20
+      ]
+    },
+    {
+      "instanceId": "170:8019",
+      "name": "FormField / ImageGalleryControl · populated editable",
+      "mainComponentId": "10:247"
+    },
+    {
+      "nestedInstanceId": "I170:8019;62:572",
+      "mainComponentId": "21:222",
+      "sizePx": [
+        984,
+        268
+      ]
+    },
+    {
+      "codeExamplesMainComponentId": "38:56",
+      "syncSetId": "38:55",
+      "syncInstanceId": "67:1433"
+    }
+  ],
+  "statePatch": {
+    "publicNode": {
+      "id": "21:222",
+      "name": "ImageGalleryControl",
+      "description": null,
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "minimumHeight": null,
+        "itemSpacingPx": 8,
+        "itemSpacingVariableId": "VariableID:6:261"
+      },
+      "children": [
+        {
+          "id": "170:7630",
+          "name": "Upload area · dropzone and conditional rejection",
+          "layout": "VERTICAL AUTO/FILL, horizontal FILL, vertical HUG",
+          "itemSpacingPx": 6,
+          "variableId": "VariableID:8:2",
+          "childInstanceId": "21:223"
+        },
+        {
+          "id": "170:7631",
+          "name": "ImageCard items · ordered role=list",
+          "layout": "VERTICAL AUTO/FILL, horizontal FILL, vertical HUG",
+          "itemSpacingPx": 8,
+          "variableId": "VariableID:6:261",
+          "childInstanceId": "21:232"
+        }
+      ]
+    },
+    "documentation": {
+      "status": "Manual CodeSync Design ahead because inherited Replace/Delete action icon masters stay 16px while source callsites request 13px; Upload stays 16px while source requests 12px.",
+      "editableSourcePath": "apps/cms/src/components/atoms/image-controls.tsx",
+      "editableStatusNodeId": "67:1433",
+      "body": "Source-local prop shape (not an exported type), canonical JSON/parser contract, exact component JSX, exact FieldControl caller JSX, source states/interactions, layout/token/responsive notes, linked parts and a real FormField composition.",
+      "stateSpecimens": [
+        {
+          "id": "67:1443",
+          "state": "populated editable; linked public master"
+        },
+        {
+          "id": "170:8914",
+          "state": "empty editable; static linked-instance docs snapshot"
+        },
+        {
+          "id": "170:8972",
+          "state": "read-only populated; static linked-instance docs snapshot"
+        },
+        {
+          "id": "170:9067",
+          "state": "read-only empty; source copy “No images”"
+        }
+      ],
+      "specimenOrder": [
+        {
+          "id": "67:1431",
+          "name": "Title row",
+          "type": "FRAME",
+          "y": 32,
+          "width": 984,
+          "height": 28
+        },
+        {
+          "id": "67:1437",
+          "name": "Overview · controlled gallery value and ownership",
+          "type": "TEXT",
+          "y": 84,
+          "width": 984,
+          "height": 32
+        },
+        {
+          "id": "170:8080",
+          "name": "Public API heading",
+          "type": "TEXT",
+          "y": 140,
+          "width": 319,
+          "height": 16
+        },
+        {
+          "id": "67:1438",
+          "name": "Source-local props contract · not exported",
+          "type": "INSTANCE",
+          "y": 180,
+          "width": 984,
+          "height": 260
+        },
+        {
+          "id": "170:8005",
+          "name": "Value and parser contract",
+          "type": "TEXT",
+          "y": 464,
+          "width": 984,
+          "height": 48
+        },
+        {
+          "id": "170:8006",
+          "name": "Rendered source JSX heading",
+          "type": "TEXT",
+          "y": 536,
+          "width": 218,
+          "height": 16
+        },
+        {
+          "id": "170:8007",
+          "name": "Source JSX · image-controls.tsx:225–303",
+          "type": "INSTANCE",
+          "y": 576,
+          "width": 984,
+          "height": 1466
+        },
+        {
+          "id": "170:8009",
+          "name": "FieldControl caller heading",
+          "type": "TEXT",
+          "y": 2066,
+          "width": 272,
+          "height": 16
+        },
+        {
+          "id": "170:8010",
+          "name": "Caller JSX · field-control.tsx:167–214",
+          "type": "INSTANCE",
+          "y": 2106,
+          "width": 984,
+          "height": 890
+        },
+        {
+          "id": "170:8012",
+          "name": "Caller ownership",
+          "type": "TEXT",
+          "y": 3020,
+          "width": 984,
+          "height": 32
+        },
+        {
+          "id": "170:8013",
+          "name": "States and interactions heading",
+          "type": "TEXT",
+          "y": 3076,
+          "width": 236,
+          "height": 16
+        },
+        {
+          "id": "170:8014",
+          "name": "States and interactions",
+          "type": "TEXT",
+          "y": 3116,
+          "width": 984,
+          "height": 496
+        },
+        {
+          "id": "170:8015",
+          "name": "Sizing, spacing, responsiveness and linked parts",
+          "type": "TEXT",
+          "y": 3636,
+          "width": 984,
+          "height": 48
+        },
+        {
+          "id": "170:8016",
+          "name": "Populated component specimen heading",
+          "type": "TEXT",
+          "y": 3708,
+          "width": 260,
+          "height": 16
+        },
+        {
+          "id": "67:1443",
+          "name": "ImageGalleryControl · populated editable",
+          "type": "INSTANCE",
+          "y": 3748,
+          "width": 984,
+          "height": 268
+        },
+        {
+          "id": "170:8017",
+          "name": "Production composition heading",
+          "type": "TEXT",
+          "y": 4040,
+          "width": 309,
+          "height": 16
+        },
+        {
+          "id": "170:8019",
+          "name": "FormField / ImageGalleryControl · populated editable",
+          "type": "INSTANCE",
+          "y": 4080,
+          "width": 984,
+          "height": 312
+        },
+        {
+          "id": "170:8018",
+          "name": "Linked child parts and manual synchronization",
+          "type": "TEXT",
+          "y": 4416,
+          "width": 984,
+          "height": 48
+        },
+        {
+          "id": "170:8911",
+          "name": "Runtime state specimens heading",
+          "type": "TEXT",
+          "y": 4488,
+          "width": 251,
+          "height": 16
+        },
+        {
+          "id": "170:8912",
+          "name": "State specimen note",
+          "type": "TEXT",
+          "y": 4528,
+          "width": 984,
+          "height": 16
+        },
+        {
+          "id": "170:8913",
+          "name": "Empty editable state heading",
+          "type": "TEXT",
+          "y": 4568,
+          "width": 206,
+          "height": 16
+        },
+        {
+          "id": "170:8914",
+          "name": "ImageGalleryControl / Empty editable · docs snapshot",
+          "type": "INSTANCE",
+          "y": 4608,
+          "width": 984,
+          "height": 126
+        },
+        {
+          "id": "170:8971",
+          "name": "Read-only populated state heading",
+          "type": "TEXT",
+          "y": 4758,
+          "width": 229,
+          "height": 16
+        },
+        {
+          "id": "170:8972",
+          "name": "ImageGalleryControl / Read-only populated · docs snapshot",
+          "type": "INSTANCE",
+          "y": 4798,
+          "width": 984,
+          "height": 72
+        },
+        {
+          "id": "170:9066",
+          "name": "Read-only empty state heading",
+          "type": "TEXT",
+          "y": 4894,
+          "width": 177,
+          "height": 16
+        },
+        {
+          "id": "170:9067",
+          "name": "No images · read-only empty source branch",
+          "type": "TEXT",
+          "y": 4934,
+          "width": 984,
+          "height": 16
+        }
+      ],
+      "removedRedundantHeadingId": "67:1442",
+      "compositionSizingRepair": {
+        "fieldId": "170:8019",
+        "fromHeightPx": 72,
+        "toHeightPx": 312,
+        "nestedControlId": "I170:8019;62:572",
+        "nestedControlHeightPx": 268,
+        "layoutSizingVertical": "HUG"
+      }
+    },
+    "noPublicVariantsOrInventedAPI": true,
+    "childrenRemainLinkedInstances": true
+  },
+  "sourceParity": {
+    "export": "Named editor-only ImageGalleryControl export; source-local ImageGalleryControlProps is not exported; no children/render/slot API.",
+    "value": "ImageValue[] JSON or empty string. parseImageGallery returns [] for raw non-JSON URL; legacy raw URL parsing is only in ImageControl.",
+    "behavior": "Caller owns upload persistence and serialization; maxItems gates additions; minItems is publish-time validation. Editable dropzone/rejection/max helper and ordered ImageCard list; read-only populated omits uploader/actions; read-only empty says “No images”. Reorder works via ArrowUp/ArrowDown and native drag with aria-live announcement.",
+    "sourceContractPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/code.json",
+    "sourceContractSha256": "d3ccf9354b9e521b93a30bf8a837ad8763054d84422cf85e1d14c200346586bc"
+  },
+  "composition": {
+    "component": {
+      "id": "21:222",
+      "widthPx": 1000,
+      "heightPx": 268,
+      "state": "populated editable example with linked FileDropZone and ImageCard"
+    },
+    "formField": {
+      "id": "170:8019",
+      "widthPx": 984,
+      "heightPx": 312,
+      "horizontal": "FILL",
+      "vertical": "HUG",
+      "masterId": "10:247",
+      "galleryInstanceId": "I170:8019;62:572",
+      "galleryBoundsPx": [
+        984,
+        268
+      ]
+    },
+    "staticDocsStates": "Documented static snapshots made from linked instances; they do not claim real Figma variants or extra React props."
+  },
+  "sizingAndTokens": {
+    "componentRoot": {
+      "width": "FILL",
+      "height": "HUG",
+      "minHeight": null,
+      "mode": "VERTICAL",
+      "gapPx": 8,
+      "binding": "Spacing/sm",
+      "variableId": "VariableID:6:261",
+      "aliasTarget": "Base/number/8, VariableID:6:157"
+    },
+    "uploadStack": {
+      "width": "FILL",
+      "height": "HUG",
+      "gapPx": 6,
+      "binding": "Base/number/6",
+      "variableId": "VariableID:8:2"
+    },
+    "fileDropZone": {
+      "instanceId": "21:223",
+      "width": "FILL",
+      "height": "HUG",
+      "sourceMinHeightPx": 112,
+      "measuredMinHeightPx": 112,
+      "innerGapPx": 4,
+      "innerGapBinding": "Spacing/xs, VariableID:6:260"
+    },
+    "imageList": {
+      "id": "170:7631",
+      "width": "FILL",
+      "height": "HUG",
+      "verticalGapPx": 8,
+      "variableId": "VariableID:6:261"
+    },
+    "docsComposition": {
+      "id": "170:8019",
+      "width": "FILL",
+      "height": "HUG",
+      "heightPx": 312
+    },
+    "typography": {
+      "staticReadOnlyText": "11.5px / 16px bound to VariableID:6:190 and VariableID:6:197"
+    },
+    "palette": {
+      "mutedImageIconInstance": "Vector strokes bound to Theme/color/muted (VariableID:6:217)",
+      "readOnlyAltColor": "Theme/color/subtle (VariableID:6:218)"
+    },
+    "gridNodeCount": 0,
+    "gridNodes": [],
+    "recursiveLayoutAudit": [
+      {
+        "id": "21:222",
+        "name": "ImageGalleryControl",
+        "type": "COMPONENT",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 268,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "170:7630",
+        "name": "Upload area · dropzone and conditional rejection",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:2"
+          }
+        }
+      },
+      {
+        "id": "21:223",
+        "name": "FileDropZone",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 112,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:134:3799"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I21:223;132:3860",
+        "name": "Icon",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "170:7623",
+        "name": "ImageIcon · source size 20",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FIXED",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 5,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I21:223;132:3866",
+        "name": "Browse files · source mt-1 spacing",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 966,
+        "height": 28,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I21:223;10:416",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 105,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I21:223;10:416;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "170:7631",
+        "name": "ImageCard items · ordered role=list",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 134,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "21:232",
+        "name": "ImageCard",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 134,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          }
+        }
+      },
+      {
+        "id": "I21:232;65:433",
+        "name": "AssetTile.Root",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 1000,
+        "height": 134,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I21:232;65:433;62:3314",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 982,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;65:441",
+        "name": "AssetTile.Preview",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 185.60000610351562,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:207"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I21:232;65:433;62:3314;170:7749;62:3341",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 185.60000610351562,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;65:446",
+        "name": "AssetTile.Details",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 116,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;65:446;62:3318",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 116,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:449",
+        "name": "Asset summary",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 32,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:452",
+        "name": "AssetTile.Title",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:455",
+        "name": "AssetTile.Meta",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:460",
+        "name": "AssetTile.Caption",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 48,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;62:3314;170:7750;62:3318;170:7743;62:3322",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 48,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;62:3314;170:7750;62:3318;170:7743;62:3322;170:7747",
+        "name": "Input",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 788.4000244140625,
+        "height": 28,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 28,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:242"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:211"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:472",
+        "name": "AssetTile.Actions",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 788.4000244140625,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:472;62:3326",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 788.4000244140625,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:472;65:477",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 82,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:472;65:477;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:472;65:492",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 74,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:228"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I21:232;65:433;65:446;65:472;65:492;41:444",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "67:1430",
+        "name": "ImageGalleryControl",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 1048,
+        "height": 4982,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 24,
+        "boundVariables": {
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:207"
+            }
+          ]
+        }
+      },
+      {
+        "id": "67:1431",
+        "name": "Title row",
+        "type": "FRAME",
+        "layoutMode": "HORIZONTAL",
+        "width": 984,
+        "height": 28,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 12,
+        "boundVariables": {}
+      },
+      {
+        "id": "67:1433",
+        "name": "Doc / Code sync",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 384,
+        "height": 20,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1433;56:14",
+        "name": "Sync status",
+        "type": "FRAME",
+        "layoutMode": "HORIZONTAL",
+        "width": 87,
+        "height": 20,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:43:57"
+            }
+          ]
+        }
+      },
+      {
+        "id": "67:1438",
+        "name": "Source-local props contract · not exported",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 260,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:210"
+            }
+          ]
+        }
+      },
+      {
+        "id": "170:8007",
+        "name": "Source JSX · image-controls.tsx:225–303",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 1466,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:210"
+            }
+          ]
+        }
+      },
+      {
+        "id": "170:8010",
+        "name": "Caller JSX · field-control.tsx:167–214",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 890,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:262"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:210"
+            }
+          ]
+        }
+      },
+      {
+        "id": "67:1443",
+        "name": "ImageGalleryControl · populated editable",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 268,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;170:7630",
+        "name": "Upload area · dropzone and conditional rejection",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:2"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;21:223",
+        "name": "FileDropZone",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 112,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:134:3799"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I67:1443;21:223;132:3860",
+        "name": "Icon",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:223;170:7629",
+        "name": "ImageIcon · source size 20",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FIXED",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 5,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;21:223;132:3866",
+        "name": "Browse files · source mt-1 spacing",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 950,
+        "height": 28,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;21:223;10:416",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 105,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I67:1443;21:223;10:416;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;170:7631",
+        "name": "ImageCard items · ordered role=list",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 134,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;21:232",
+        "name": "ImageCard",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 134,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433",
+        "name": "AssetTile.Root",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 984,
+        "height": 134,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433;62:3314",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 966,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7749",
+        "name": "AssetTile.Preview",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 185.60000610351562,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:207"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7749;62:3341",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 185.60000610351562,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750",
+        "name": "AssetTile.Details",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 116,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;62:3318",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 116,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7740",
+        "name": "Asset summary",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 32,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7741",
+        "name": "AssetTile.Title",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7742",
+        "name": "AssetTile.Meta",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7743",
+        "name": "AssetTile.Caption",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 48,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7743;62:3322",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 48,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7743;170:7747",
+        "name": "Input",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 772.4000244140625,
+        "height": 28,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 28,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:242"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:211"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7744",
+        "name": "AssetTile.Actions",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 772.4000244140625,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7744;62:3326",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 772.4000244140625,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7744;170:7737",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 82,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7744;170:7737;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7744;170:7738",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 74,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:228"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I67:1443;21:232;65:433;170:7750;170:7744;170:7738;41:444",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "170:8019",
+        "name": "FormField / ImageGalleryControl · populated editable",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 312,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572",
+        "name": "ImageGalleryControl",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 268,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;170:7630",
+        "name": "Upload area · dropzone and conditional rejection",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:2"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:223",
+        "name": "FileDropZone",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 112,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:134:3799"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:223;132:3860",
+        "name": "Icon",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:223;170:7629",
+        "name": "ImageIcon · source size 20",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FIXED",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 5,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:223;132:3866",
+        "name": "Browse files · source mt-1 spacing",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 950,
+        "height": 28,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:223;10:416",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 105,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:223;10:416;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;170:7631",
+        "name": "ImageCard items · ordered role=list",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 134,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232",
+        "name": "ImageCard",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 134,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433",
+        "name": "AssetTile.Root",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 984,
+        "height": 134,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;62:3314",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 966,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7749",
+        "name": "AssetTile.Preview",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 185.60000610351562,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:207"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7749;62:3341",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 185.60000610351562,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750",
+        "name": "AssetTile.Details",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 116,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;62:3318",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 116,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7740",
+        "name": "Asset summary",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 32,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7741",
+        "name": "AssetTile.Title",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7742",
+        "name": "AssetTile.Meta",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7743",
+        "name": "AssetTile.Caption",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 48,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7743;62:3322",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 772.4000244140625,
+        "height": 48,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7743;170:7747",
+        "name": "Input",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 772.4000244140625,
+        "height": 28,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 28,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:242"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:211"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7744",
+        "name": "AssetTile.Actions",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 772.4000244140625,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7744;62:3326",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 772.4000244140625,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7744;170:7737",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 82,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7744;170:7737;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7744;170:7738",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 74,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:228"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8019;62:572;21:232;65:433;170:7750;170:7744;170:7738;41:444",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "170:8914",
+        "name": "ImageGalleryControl / Empty editable · docs snapshot",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;170:7630",
+        "name": "Upload area · dropzone and conditional rejection",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:2"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;21:223",
+        "name": "FileDropZone",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 112,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:134:3799"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8914;21:223;132:3860",
+        "name": "Icon",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:223;170:7629",
+        "name": "ImageIcon · source size 20",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FIXED",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 5,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;21:223;132:3866",
+        "name": "Browse files · source mt-1 spacing",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 950,
+        "height": 28,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;21:223;10:416",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 105,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8914;21:223;10:416;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;170:7631",
+        "name": "ImageCard items · ordered role=list",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 134,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;21:232",
+        "name": "ImageCard",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 134,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433",
+        "name": "AssetTile.Root",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 1000,
+        "height": 134,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433;62:3314",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 982,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7749",
+        "name": "AssetTile.Preview",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 185.60000610351562,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:207"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7749;62:3341",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 185.60000610351562,
+        "height": 116,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750",
+        "name": "AssetTile.Details",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 116,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;62:3318",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 116,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7740",
+        "name": "Asset summary",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 32,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7741",
+        "name": "AssetTile.Title",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7742",
+        "name": "AssetTile.Meta",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7743",
+        "name": "AssetTile.Caption",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 48,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7743;62:3322",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 788.4000244140625,
+        "height": 48,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7743;170:7747",
+        "name": "Input",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 788.4000244140625,
+        "height": 28,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 28,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:242"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:211"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7744",
+        "name": "AssetTile.Actions",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 788.4000244140625,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7744;62:3326",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 788.4000244140625,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7744;170:7737",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 82,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7744;170:7737;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7744;170:7738",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 74,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:228"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8914;21:232;65:433;170:7750;170:7744;170:7738;41:444",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "170:8972",
+        "name": "ImageGalleryControl / Read-only populated · docs snapshot",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 72,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;170:7630",
+        "name": "Upload area · dropzone and conditional rejection",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:2"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;21:223",
+        "name": "FileDropZone",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 1000,
+        "height": 126,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 112,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:134:3799"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8972;21:223;132:3860",
+        "name": "Icon",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:223;170:7629",
+        "name": "ImageIcon · source size 20",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 20,
+        "height": 20,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FIXED",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 5,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;21:223;132:3866",
+        "name": "Browse files · source mt-1 spacing",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 966,
+        "height": 28,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;21:223;10:416",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 105,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8972;21:223;10:416;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;170:7631",
+        "name": "ImageCard items · ordered role=list",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 72,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;21:232",
+        "name": "ImageCard",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 984,
+        "height": 72,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;21:232;65:433",
+        "name": "AssetTile.Root",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 984,
+        "height": 72,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8972;21:232;65:433;62:3314",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 966,
+        "height": 54,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7749",
+        "name": "AssetTile.Preview",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 86.4000015258789,
+        "height": 54,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FIXED",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:207"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8972;21:232;65:433;62:3314;170:9042;62:3341",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 86.4000015258789,
+        "height": 54,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "FILL",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7750",
+        "name": "AssetTile.Details",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 871.5999755859375,
+        "height": 54,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7750;62:3318",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 871.5999755859375,
+        "height": 54,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7750;170:7740",
+        "name": "Asset summary",
+        "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "width": 871.5999755859375,
+        "height": 32,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7750;170:7741",
+        "name": "AssetTile.Title",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 871.5999755859375,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7750;170:7742",
+        "name": "AssetTile.Meta",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 871.5999755859375,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7750;170:7743",
+        "name": "AssetTile.Caption",
+        "type": "INSTANCE",
+        "layoutMode": "VERTICAL",
+        "width": 871.5999755859375,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7750;170:7743;62:3322",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "VERTICAL",
+        "width": 871.5999755859375,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;170:7750;170:7744",
+        "name": "AssetTile.Actions",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 823.5999755859375,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FIXED",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;21:232;65:433;62:3314;170:9043;62:3318;170:9037;62:3326",
+        "name": "Children",
+        "type": "SLOT",
+        "layoutMode": "HORIZONTAL",
+        "width": 823.5999755859375,
+        "height": 24,
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "h": "FILL",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {}
+      },
+      {
+        "id": "I170:8972;21:232;65:433;62:3314;170:9043;62:3318;170:9037;62:3326;170:9039",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 82,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8972;21:232;65:433;62:3314;170:9043;62:3318;170:9037;62:3326;170:9039;41:366",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      },
+      {
+        "id": "I170:8972;21:232;65:433;62:3314;170:9043;62:3318;170:9037;62:3326;170:9040",
+        "name": "Button",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 74,
+        "height": 24,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": 24,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:4"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:5"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:239"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:228"
+            }
+          ]
+        }
+      },
+      {
+        "id": "I170:8972;21:232;65:433;62:3314;170:9043;62:3318;170:9037;62:3326;170:9040;41:444",
+        "name": "Leading icon",
+        "type": "INSTANCE",
+        "layoutMode": "HORIZONTAL",
+        "width": 16,
+        "height": 16,
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "h": "HUG",
+        "v": "HUG",
+        "minWidth": null,
+        "minHeight": null,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          }
+        }
+      }
+    ],
+    "variableReadback": [
+      {
+        "id": "VariableID:6:261",
+        "name": "sm",
+        "collectionId": "VariableCollectionId:6:99",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "6:9": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:157"
+          }
+        }
+      },
+      {
+        "id": "VariableID:8:2",
+        "name": "number/6",
+        "collectionId": "VariableCollectionId:6:96",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "6:5": 6
+        }
+      },
+      {
+        "id": "VariableID:6:218",
+        "name": "color/subtle",
+        "collectionId": "VariableCollectionId:6:97",
+        "resolvedType": "COLOR",
+        "valuesByMode": {
+          "6:6": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:111"
+          },
+          "6:7": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:140"
+          }
+        }
+      },
+      {
+        "id": "VariableID:6:190",
+        "name": "typography/size/11_5",
+        "collectionId": "VariableCollectionId:6:96",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "6:5": 11.5
+        }
+      },
+      {
+        "id": "VariableID:6:197",
+        "name": "typography/line-height/16",
+        "collectionId": "VariableCollectionId:6:96",
+        "resolvedType": "FLOAT",
+        "valuesByMode": {
+          "6:5": 16
+        }
+      }
+    ],
+    "keyGeometryReadback": [
+      {
+        "id": "21:222",
+        "name": "ImageGalleryControl",
+        "type": "COMPONENT",
+        "width": 1000,
+        "height": 268,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        },
+        "parentId": "67:1440"
+      },
+      {
+        "id": "170:7630",
+        "name": "Upload area · dropzone and conditional rejection",
+        "type": "FRAME",
+        "width": 1000,
+        "height": 126,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:8:2"
+          }
+        },
+        "parentId": "21:222"
+      },
+      {
+        "id": "21:223",
+        "name": "FileDropZone",
+        "type": "INSTANCE",
+        "width": 1000,
+        "height": 126,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": 112,
+        "itemSpacing": 4,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:260"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:263"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "strokeTopWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeBottomWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeLeftWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "strokeRightWeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:255"
+          },
+          "minHeight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:134:3799"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:208"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:212"
+            }
+          ]
+        },
+        "parentId": "170:7630"
+      },
+      {
+        "id": "170:7631",
+        "name": "ImageCard items · ordered role=list",
+        "type": "FRAME",
+        "width": 1000,
+        "height": 134,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        },
+        "parentId": "21:222"
+      },
+      {
+        "id": "21:232",
+        "name": "ImageCard",
+        "type": "INSTANCE",
+        "width": 1000,
+        "height": 134,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": null,
+        "itemSpacing": 0,
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:253"
+          }
+        },
+        "parentId": "170:7631"
+      },
+      {
+        "id": "170:8019",
+        "name": "FormField / ImageGalleryControl · populated editable",
+        "type": "INSTANCE",
+        "width": 984,
+        "height": 312,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": null,
+        "itemSpacing": 6,
+        "boundVariables": {},
+        "parentId": "67:1430"
+      },
+      {
+        "id": "I170:8019;62:572",
+        "name": "ImageGalleryControl",
+        "type": "INSTANCE",
+        "width": 984,
+        "height": 268,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        },
+        "parentId": "170:8019"
+      },
+      {
+        "id": "170:8914",
+        "name": "ImageGalleryControl / Empty editable · docs snapshot",
+        "type": "INSTANCE",
+        "width": 984,
+        "height": 126,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        },
+        "parentId": "67:1430"
+      },
+      {
+        "id": "170:8972",
+        "name": "ImageGalleryControl / Read-only populated · docs snapshot",
+        "type": "INSTANCE",
+        "width": 984,
+        "height": 72,
+        "h": "FILL",
+        "v": "HUG",
+        "minHeight": null,
+        "itemSpacing": 8,
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:261"
+          }
+        },
+        "parentId": "67:1430"
+      }
+    ]
+  },
+  "evidence": {
+    "finalNativeResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/final-audit.response.json",
+    "compositionSizingResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/composition-sizing.response.json",
+    "docsReorderResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/final-design.response.json",
+    "iconInstanceColorResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/icon-instance-color.response.json",
+    "visualRenders": {
+      "component": {
+        "nodeId": "21:222",
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/component-final.png",
+        "dimensionsPx": [
+          1000,
+          268
+        ],
+        "method": "Native Figma node export at 1x in final-audit broker response."
+      },
+      "documentation": {
+        "nodeId": "67:1430",
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/docs-final.png",
+        "dimensionsPx": [
+          1048,
+          4982
+        ],
+        "method": "Native Figma node export at 1x in final-audit broker response."
+      }
+    },
+    "renderNodeIds": [
+      "21:222",
+      "67:1430"
+    ],
+    "nativeEditedMasters": [],
+    "exportEvidence": "Figma node exportAsync(PNG, 1x), included in shared broker response; full responses and exported PNGs are saved in this task directory."
+  },
+  "checks": [
+    {
+      "name": "Target ancestry",
+      "result": "PASS",
+      "evidence": "21:222 → 67:1440 → Masters page 60:2."
+    },
+    {
+      "name": "Documentation ancestry",
+      "result": "PASS",
+      "evidence": "67:1430 → Components — Fields page 6:272."
+    },
+    {
+      "name": "Linked dependencies",
+      "result": "PASS",
+      "evidence": "FileDropZone→10:409, ImageCard→10:418, ImageIcon→17:82, FormField→10:247; public FormField control links back to 21:222."
+    },
+    {
+      "name": "HUG/FILL and minima",
+      "result": "PASS",
+      "evidence": "Recursive 147-node Auto Layout audit saved; Gallery root and list HUG/FILL with no minimum; FileDropZone retains 112px source minimum."
+    },
+    {
+      "name": "No GRID",
+      "result": "PASS",
+      "evidence": "Zero GRID nodes among all target/docs descendants in final audit."
+    },
+    {
+      "name": "Documentation render and flow",
+      "result": "PASS",
+      "evidence": "Final screenshot visually inspected. Reordered static examples follow their headings; FormField specimen expanded to 312px to avoid overlap."
+    },
+    {
+      "name": "Sync truth",
+      "result": "PASS with disclosed difference",
+      "evidence": "Editable manual source path/status says Design ahead due inherited action icon dimensions; no auto sync claim."
+    },
+    {
+      "name": "Code contract currentness",
+      "result": "PASS",
+      "evidence": "All source hashes in code.json match current workspace files."
+    },
+    {
+      "name": "Product tests",
+      "result": "NOT RUN",
+      "evidence": "No tests were added or run in this design role."
+    }
+  ],
+  "productSourceChangedByDesignRole": false,
+  "codeRoleProductSourceChange": "The separate code role made the parent-authorized value prop comment correction. Parser behavior and API are unchanged; current source hash is recorded in code.json.",
+  "globalLedgerChanged": false,
+  "testsRun": false,
+  "limitations": [
+    "Static Figma examples document conditional states; they are not interactive runtime simulations or component variants.",
+    "Native 12px/13px action-icon sizes remain 16px because their nested icon sizing cannot be overridden in those linked instances. This inherited visual discrepancy is disclosed by the manual Design ahead status.",
+    "No product runtime/accessibility interaction tests were performed by the design role."
+  ],
+  "handoff": {
+    "verifier": "/root/component_triads/image_gallery_control_verify",
+    "requiredAction": "Independently verify the final live native state and PNGs, current ancestry, link integrity, HUG/min/no-GRID, variable bindings, documentation text/sync and source parity.",
+    "parentAction": "Merge only this scoped state patch/evidence; do not overwrite the global ledger from this role."
+  }
+}

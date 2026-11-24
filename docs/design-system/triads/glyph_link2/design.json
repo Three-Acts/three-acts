@@ -1,0 +1,359 @@
+{
+  "artifact": "design",
+  "task": "glyph_link2",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_link2_master_and_added_a_small_source-backed_callsite_example",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "requestedScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "page": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "target": {
+      "id": "17:51",
+      "name": "Icon/Link2",
+      "type": "COMPONENT",
+      "width": 16,
+      "height": 16,
+      "parent": {
+        "id": "47:27",
+        "name": "Icon/Link2",
+        "type": "FRAME"
+      },
+      "absoluteRenderBounds": {
+        "x": 1117,
+        "y": 350,
+        "width": 16,
+        "height": 16
+      },
+      "descriptionPreserved": "Canonical16px glyph /1px optical stroke. Source: lucide-react Link2. Design ahead of existing13px CMS call sites. Swap this instance; do not redraw or change stroke per usage."
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestry": [
+      {
+        "id": "17:51",
+        "type": "COMPONENT",
+        "name": "Icon/Link2"
+      },
+      {
+        "id": "47:27",
+        "type": "FRAME",
+        "name": "Icon/Link2"
+      },
+      {
+        "id": "102:910",
+        "type": "FRAME",
+        "name": "Icon row 1"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "inspectedIds": [
+      "46:79",
+      "47:2",
+      "47:12",
+      "102:910",
+      "47:27",
+      "17:51",
+      "17:52",
+      "17:53",
+      "17:54",
+      "17:55",
+      "VariableID:6:216",
+      "VariableCollectionId:6:97"
+    ],
+    "changedIds": [
+      "47:2",
+      "137:5755",
+      "137:5757",
+      "137:5758",
+      "137:5756",
+      "137:5763",
+      "137:5764",
+      "I137:5764;38:57",
+      "137:5766"
+    ],
+    "statePatch": {
+      "components": {
+        "Icon/Link2": "17:51"
+      },
+      "documentation": {
+        "Icons": "47:2",
+        "Link2 callsite · LinkControl URL option": "137:5755"
+      }
+    }
+  },
+  "liveVectorProof": {
+    "primitiveCount": 3,
+    "sourcePrimitives": [
+      "path M9 17H7A5 5 0 0 1 7 7h2",
+      "path M15 7h2a5 5 0 1 1 0 10h-2",
+      "line x1=8 x2=16 y1=12 y2=12"
+    ],
+    "mappedTo16pxFrame": [
+      {
+        "nodeId": "17:53",
+        "type": "VECTOR",
+        "bounds": {
+          "x": 1.3333834409713745,
+          "y": 4.666672706604004,
+          "width": 4.6666669845581055,
+          "height": 6.666666507720947
+        },
+        "pathStartInFrame": {
+          "x": 6,
+          "y": 11.33333921432495
+        },
+        "sourceStartScaled2over3": {
+          "x": 6,
+          "y": 11.333333333333334
+        },
+        "mapping": "The native left Link2 path matches source path 1 uniformly scaled from its 24×24 viewBox by 2/3."
+      },
+      {
+        "nodeId": "17:54",
+        "type": "VECTOR",
+        "bounds": {
+          "x": 10,
+          "y": 4.666672706604004,
+          "width": 4.6666669845581055,
+          "height": 6.666666507720947
+        },
+        "pathStartInFrame": {
+          "x": 10,
+          "y": 4.666672706604004
+        },
+        "sourceStartScaled2over3": {
+          "x": 10,
+          "y": 4.666666666666667
+        },
+        "mapping": "The native right Link2 path matches source path 2 uniformly scaled from its 24×24 viewBox by 2/3."
+      },
+      {
+        "nodeId": "17:55",
+        "type": "VECTOR",
+        "bounds": {
+          "x": 5.333383560180664,
+          "y": 8,
+          "width": 5.333333492279053,
+          "height": 0
+        },
+        "lineInFrame": {
+          "x1": 5.333383560180664,
+          "x2": 10.666717052459717,
+          "y1": 8,
+          "y2": 8
+        },
+        "sourceLineScaled2over3": {
+          "x1": 5.333333333333333,
+          "x2": 10.666666666666666,
+          "y1": 8,
+          "y2": 8
+        },
+        "mapping": "The centered native connector maps to the source line x1=8, x2=16, y1=y2=12 scaled by 2/3."
+      }
+    ],
+    "stroke": {
+      "weight": 1,
+      "align": "CENTER",
+      "cap": "ROUND",
+      "join": "ROUND",
+      "allThreeVectorsBoundTo": "VariableID:6:216"
+    },
+    "sharedVariable": {
+      "id": "VariableID:6:216",
+      "name": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "collectionName": "Theme"
+    },
+    "sourceParity": "All three primitives match the Lucide Link2 path and line geometry at 2/3 scale; the 16×16 master preserves round caps/joins and the shared icon foreground binding."
+  },
+  "sourceAndDesignReconciliation": {
+    "source": {
+      "package": "lucide-react 1.43.0",
+      "viewBox": "0 0 24 24",
+      "defaultStrokeWidth": 2,
+      "runtimeStroke": "currentColor",
+      "decorativeDefault": "Lucide sets aria-hidden when no aria-*, role or title is provided."
+    },
+    "observedSourceCallsites": [
+      {
+        "path": "apps/cms/src/components/atoms/link-control.tsx",
+        "lines": "11-19",
+        "sizesPx": [
+          13
+        ],
+        "use": "URL LinkType option"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/link-control.tsx",
+        "lines": "188-193",
+        "sizesPx": [
+          12
+        ],
+        "use": "resolved URL summary; text-cms-subtle currentColor"
+      },
+      {
+        "path": "apps/cms/src/components/editor/reference-control.tsx",
+        "lines": "54-61, 129-143",
+        "sizesPx": [
+          12,
+          13
+        ],
+        "use": "decorative relationship option and popup heading; text-cms-connection"
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-relations.tsx",
+        "lines": "18-23",
+        "sizesPx": [
+          13
+        ],
+        "use": "decorative incoming-reference marker; text-cms-connection"
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "lines": "327-340",
+        "sizesPx": [
+          15
+        ],
+        "use": "decorative icon inside the accessible Link/Edit link toolbar action"
+      }
+    ],
+    "canonicalDesignTarget": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "sharedForegroundVariable": "VariableID:6:216 / Theme/color/text"
+    },
+    "status": "Design ahead. The Figma master intentionally remains 16×16/1px; source retains Lucide's 24×24 viewBox and 2-unit stroke, with Link2 callers requesting 12px, 13px, or 15px and inheriting currentColor. No Synced claim is made."
+  },
+  "documentationAndComposition": {
+    "sharedIconsPass": {
+      "designArtifact": "/tmp/three-acts-figma-triads/icons/design.json",
+      "verificationArtifact": "/tmp/three-acts-figma-triads/icons/verify.json",
+      "status": "PASS",
+      "relevantEvidence": "39/39 masters have source primitive parity, 16×16 dimensions, 1px rounded strokes and VariableID:6:216; Icons page has no GRID frames. The catalog and Workspace tabs example remain intact."
+    },
+    "addedCallsiteExample": {
+      "sectionId": "137:5755",
+      "sectionName": "Link2 callsite · LinkControl URL option",
+      "sectionLayout": "VERTICAL / AUTO / HUG; 1216px fill width. Appended after existing Icons content; board 47:2 grows by Auto Layout rather than a fixed height.",
+      "titleId": "137:5756",
+      "rowId": "137:5757",
+      "rowLayout": "HORIZONTAL / AUTO / HUG, 6px gap from Select source gap-1.5.",
+      "iconInstanceId": "137:5758",
+      "iconMainComponentId": "17:51",
+      "iconInstanceSize": "16×16 canonical master; not resized to source's 13px callsite size.",
+      "labelId": "137:5763",
+      "labelText": "URL",
+      "labelColorBinding": "VariableID:6:216 / Theme/color/text, matching the source currentColor foreground shown in the example.",
+      "codeExampleInstanceId": "137:5764",
+      "codeTextLayerId": "I137:5764;38:57",
+      "codeExampleContent": "The LinkControl typeOptions excerpt from apps/cms/src/components/atoms/link-control.tsx, including iconProps with aria-hidden=true and size=13 and the real URL option object.",
+      "sourceNoteId": "137:5766",
+      "sourceNote": "Records that Select renders SelectOption.icon beside its label in both the trigger and option row, owns selection, and that the specimen retains the linked canonical master while the source uses 13px and currentColor.",
+      "interactionBoundary": "The visible row documents the URL option fragment only; no fake button, state, hit area, selection behavior, or accessible name was added. Select owns the source interaction."
+    },
+    "syncStatus": "The existing Icons board remains marked Design ahead; the new code panel shows the real LinkControl source excerpt and the sample note preserves the sizing/currentColor mismatch."
+  },
+  "tokenAndStyleBindings": [
+    {
+      "property": "master vector strokes",
+      "nodeIds": [
+        "17:53",
+        "17:54",
+        "17:55"
+      ],
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collection": "Theme"
+    },
+    {
+      "property": "sample label fill",
+      "nodeId": "137:5763",
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collection": "Theme"
+    },
+    {
+      "property": "documentation styles",
+      "evidence": "Title and source note clone the existing Inter 12px documentation text style; source excerpt clones the existing Doc / Code example instance and retains its JetBrains Mono code style."
+    }
+  ],
+  "renderEvidence": {
+    "master": {
+      "file": "/tmp/three-acts-figma-triads/glyph_link2/live-master.png",
+      "dimensions": "16×16",
+      "observation": "The existing Link2 master renders as the expected paired chain glyph."
+    },
+    "board": {
+      "file": "/tmp/three-acts-figma-triads/glyph_link2/after.png",
+      "dimensions": "1280×1136",
+      "source": "Official Figma MCP screenshot of Icons board 47:2 after the final label binding fix.",
+      "observation": "The existing catalog remains visible, the LinkControl URL fragment appears below the Workspace tabs example, code and source notes are readable, and the board has no clipping or overlap."
+    }
+  },
+  "mutations": {
+    "createdNodeIds": [
+      "137:5755",
+      "137:5757",
+      "137:5758",
+      "137:5756",
+      "137:5763",
+      "137:5764",
+      "137:5766"
+    ],
+    "mutatedNodeIds": [
+      "47:2",
+      "137:5757",
+      "137:5756",
+      "137:5763",
+      "137:5764",
+      "I137:5764;38:57",
+      "137:5766"
+    ],
+    "preserved": [
+      "Master 17:51, its source vectors, name, description, component identity and original catalog placement were not mutated or detached.",
+      "Existing Icons title, Doc / Code sync instance, family-level source note, shared Workspace tabs example and all 39 catalog masters remain intact."
+    ],
+    "sharedTokensOrStylesChanged": false,
+    "productSourceChanged": false,
+    "globalStateLedgerChanged": false
+  },
+  "validation": {
+    "actualPageAncestryMatchesRequestedScope": "PASS — live parent traversal terminates at PAGE 46:79, Icons.",
+    "targetResolvesAndNameMatches": "PASS — 17:51 remains COMPONENT Icon/Link2.",
+    "sourceGeometryAndPrimitiveCount": "PASS — three live vectors map to both source paths plus the center line at 2/3 scale.",
+    "canonical16px1pxRoundStroke": "PASS — 16×16 component; all vector children use CENTER, 1px, ROUND cap and ROUND join.",
+    "sharedForegroundBinding": "PASS — each master vector stroke is bound to VariableID:6:216; the URL sample label shares that primary text token.",
+    "linkedCallsiteComposition": "PASS — created an Icon/Link2 instance whose mainComponentId is 17:51, beside URL in a source-gap-sized horizontal Auto Layout row.",
+    "editableSourceAndTruthfulSyncStatus": "PASS — the reusable Code example instance contains the LinkControl typeOptions excerpt; the Icons board continues to say Design ahead.",
+    "layoutAndRender": "PASS — added section is vertical HUG with FILL width; no GRID or fixed content height; final screenshot shows readable content without clipping/overlap.",
+    "noUnownedChanges": "PASS — no shared icon family master, token/style foundation, product source or global ledger was changed."
+  },
+  "limitations": [
+    "The callsite row uses the canonical 16px linked Figma master for identity; the actual LinkControl URL option passes size=13 to Lucide. This difference is explicitly documented and the family remains Design ahead.",
+    "The composed visual documents only the SelectOption icon/label fragment. Actual popup/trigger states, focus, selection and accessible control behavior remain owned by the Select component and were not replicated here."
+  ]
+}

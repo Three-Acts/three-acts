@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_actions",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for AssetTile.Actions. Product source and Figma were not changed.",
+  "manifest": {
+    "id": "asset_tile_actions",
+    "kind": "public part",
+    "figmaKeys": [
+      "AssetTile/Actions"
+    ],
+    "figmaNodes": {
+      "AssetTile/Actions": "62:3325"
+    },
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/asset-tile.tsx"
+    ],
+    "sourceScope": "Inspected asset-tile.tsx and direct callers in image-card.tsx, asset-field.tsx, and media-controls.tsx only."
+  },
+  "api": {
+    "publicName": "AssetTile.Actions",
+    "export": {
+      "compoundExport": "AssetTile",
+      "compoundExportPath": "apps/cms/src/components/atoms/asset-tile.tsx:188-201",
+      "partImplementation": "Actions",
+      "partPath": "apps/cms/src/components/atoms/asset-tile.tsx:92-94",
+      "namedPartExport": false,
+      "fact": "AssetTile is the named module export; Actions is only a property of that compound object."
+    },
+    "propsType": "{ children: ReactNode }",
+    "props": {
+      "children": "Required caller-supplied ReactNode. Any renderable node is accepted; no child type or order is enforced.",
+      "unsupported": "No className, style, ref, event, variant, disabled, or arbitrary div props are declared or forwarded."
+    },
+    "childrenOrSlots": "One children prop; no named slots, render prop, context, or child validation. Current callers commonly place AssetTile.Replace followed by AssetTile.Delete inside.",
+    "exactRenderedJsx": "function Actions({ children }: { children: ReactNode }) {\n  return <div className=\"flex flex-wrap gap-1.5\">{children}</div>;\n}",
+    "behavior": [
+      "Stateless plain div; no handlers, ARIA, focusability, conditional logic, or internal state.",
+      "Horizontal flex row that wraps when child widths exceed available width. gap-1.5 creates 6px gaps between items and wrapped rows.",
+      "No surface, border, radius, padding, typography, color, or intrinsic control styling is added by Actions. Children own those."
+    ],
+    "semantics": "Plain div with no role or accessible name. Surrounding Root owns the card/article label; action children own control semantics."
+  },
+  "sizingAndTokens": {
+    "sourceClasses": [
+      "flex",
+      "flex-wrap",
+      "gap-1.5"
+    ],
+    "width": "No explicit width or max-width. As a block div in AssetTile.Details it fills the available Details column width; actual width depends on Root and caller layout.",
+    "height": "Content-driven/HUG with no fixed or minimum height. Height grows if children wrap.",
+    "spacing": "gap-1.5 = 0.375rem (6px), a general Tailwind spacing utility, not a component-specific token.",
+    "directionAndAlignment": "Horizontal flex, wrapping enabled. No explicit justify-content, align-items, or self-alignment utility.",
+    "ownTypographyOrColorTokens": "None.",
+    "childIconNote": "Replace and Delete each use a Lucide icon at source size 13px. These are child-control details, not Actions properties. The canonical design icon catalog is 16px; disclose this source mismatch if representing those children."
+  },
+  "childParts": {
+    "Replace": {
+      "publicName": "AssetTile.Replace",
+      "source": "apps/cms/src/components/atoms/asset-tile.tsx:96-137",
+      "propsType": "{ accept?: string; describedBy?: string; inputId: string; isUploading?: boolean; object?: string; onFile: (file: File) => void; onRejected?: () => void }",
+      "visible": "RefreshCw icon (13px) and Replace text; a visually hidden file input is inside a clickable label.",
+      "behavior": "Uses buttonVariants({ variant: \"normal\" }) and the file-label focus ring. When uploading, the input is disabled and the label shows cursor-not-allowed/opacity-50; otherwise it is pointer-enabled. On file selection, matchesAccept checks the first selected file; accepted files invoke onFile, rejected files invoke optional onRejected, and the input value resets. Optional object sets aria-label to Replace {object}; describedBy becomes aria-describedby."
+    },
+    "Delete": {
+      "publicName": "AssetTile.Delete",
+      "source": "apps/cms/src/components/atoms/asset-tile.tsx:139-150",
+      "propsType": "{ onClick?: () => void; label?: string; object?: string }",
+      "defaults": "label defaults to Delete; object is optional.",
+      "behavior": "Returns null without onClick. Otherwise renders imported Button with variant=\"danger\", decorative Trash2 icon (13px), and visible label. If object is provided, aria-label is \"{label} {object}\"."
+    }
+  },
+  "callerCompositions": [
+    {
+      "kind": "Video asset row",
+      "source": "apps/cms/src/components/atoms/media-controls.tsx:81-99",
+      "jsx": "{canReplace || canDelete ? (\n  <AssetTile.Actions>\n    {canReplace ? (\n      <AssetTile.Replace\n        accept={field.accept}\n        describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n        inputId={inputId}\n        isUploading={isUploading}\n        object={assetObjectName(field.label, \"video\")}\n        onFile={(file) => {\n          setHasRejectedFile(false);\n          onFile(file);\n        }}\n        onRejected={() => setHasRejectedFile(true)}\n      />\n    ) : null}\n    <AssetTile.Delete object={assetObjectName(field.label, \"video\")} onClick={canDelete ? onClear : undefined} />\n  </AssetTile.Actions>\n) : null}",
+      "note": "Actual composition: the caller omits the whole row unless at least one action is available; Replace is conditional and Delete may return null. Those policies are not part of Actions."
+    },
+    {
+      "kind": "Image card action row",
+      "source": "apps/cms/src/components/atoms/image-card.tsx:143-158",
+      "note": "Same caller-owned canReplace || canDelete gate; the row follows optional Caption within Details. Caller sets Replace/Delete props."
+    },
+    {
+      "kind": "Editable single-asset row",
+      "source": "apps/cms/src/components/atoms/asset-field.tsx:176-189",
+      "note": "AssetControl omits Actions when readOnly; otherwise it supplies Replace and Delete. These conditions are caller policy."
+    },
+    {
+      "kind": "File asset row",
+      "source": "apps/cms/src/components/atoms/media-controls.tsx:174-192",
+      "note": "Same optional row and child pattern as VideoControl, with caller-specific file name and callbacks."
+    }
+  ],
+  "designAcceptance": [
+    "Represent only AssetTile.Actions, without a standalone named export or invented className/variant/disabled props.",
+    "Use a plain div with flex, flex-wrap, and gap-1.5 (6px); horizontal children may wrap at available width.",
+    "Keep height content-driven. Add no fixed/minimum height, padding, surface, border, radius, typography, color, or interaction to Actions itself.",
+    "Use caller-supplied action children; do not encode Replace/Delete or caller conditions as required slots or Actions variants.",
+    "The AssetTile family triad owns the shared intro and composed example. This part owns only the Actions master and its unique docs subtree."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "92-94, 188-201",
+      "supports": "Exact Actions JSX and public compound export."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "96-150",
+      "supports": "Replace/Delete child APIs and behavior."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "143-158",
+      "supports": "ImageCard conditional action row."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "176-189",
+      "supports": "Editable-only asset action row."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "81-99, 174-192",
+      "supports": "Actual video/file action rows."
+    }
+  ],
+  "verification": "Read source and direct callers only; wrote this contract artifact. No Figma calls, product code edits, tests, or builds."
+}

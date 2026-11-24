@@ -1,0 +1,249 @@
+{
+  "task": "select",
+  "role": "verify",
+  "reviewedAt": "2026-11-07 20:02:08 UTC",
+  "status": "PASS",
+  "verdict": "The live Select component and documentation pass after the designer bound CMS/UI and CMS/Field typography and applied the shared CMS/Popup effect.",
+  "sourceEvidence": [
+    {
+      "path": "apps/cms/src/components/atoms/select.tsx",
+      "lines": "86-92, 94-114",
+      "facts": [
+        "Popup uses popupClass, which includes shadow-cms-popup.",
+        "Popup typography is text-field (11.5px/18px); option descriptions use text-ui (11.5px/16px)."
+      ]
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "63-67, 134-145",
+      "facts": [
+        "popupSurfaceClass includes shadow-cms-popup.",
+        "inputVariants provides a 28px minimum, 11.5px text-field, source focus/error styling, and 50% disabled opacity."
+      ]
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-filters.tsx",
+      "lines": "38-42",
+      "facts": [
+        "The actual Status Field.Label uses text-ui; Select width is w-42 (168px)."
+      ]
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "63-72, 98-100",
+      "facts": [
+        "text-ui is 11.5px/16px; text-field is 11.5px/18px.",
+        "shadow-cms-popup is 0 16px 40px rgb(0 0 0 / 0.55)."
+      ]
+    }
+  ],
+  "liveFigmaEvidence": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "documentation": {
+      "nodeId": "61:316",
+      "pageId": "6:271",
+      "pageName": "Components — Core",
+      "liveScreenshot": "/tmp/three-acts-figma-triads/select/live-doc.png",
+      "screenshotSize": "1048x1060",
+      "docSyncInstance": "61:319",
+      "sourceProperty": "Source#38:4",
+      "sourcePathValue": "apps/cms/src/components/atoms/select.tsx",
+      "statusProperty": "Status",
+      "statusValue": "Design ahead",
+      "rootLayout": {
+        "layout": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG"
+      },
+      "screenshotSha256": "43208ab75e7c1b3ac24d4aae5c4d45561b052346ad1350dc40db12ac603e8645"
+    },
+    "master": {
+      "masterFrame": "61:352",
+      "pageId": "60:2",
+      "setId": "61:351",
+      "liveScreenshot": "/tmp/three-acts-figma-triads/select/live-master.png",
+      "screenshotSize": "1048x320",
+      "variantIds": [
+        "61:326",
+        "61:331",
+        "61:336",
+        "61:341",
+        "61:346"
+      ],
+      "order": [
+        "Default",
+        "Focus",
+        "Error",
+        "Disabled",
+        "ReadOnly"
+      ]
+    },
+    "textMeasurements": [
+      {
+        "id": "127:2944",
+        "name": "Status",
+        "fontSize": 11.5,
+        "lineHeight": "16px",
+        "textStyleId": "S:ddc47078027102e79287d7c81312c57e352377dc,"
+      },
+      {
+        "id": "127:2961",
+        "name": "All statuses",
+        "fontSize": 11.5,
+        "lineHeight": "18px",
+        "textStyleId": "S:cb7203b065024ef5c7771ced74131a265b76a636,"
+      },
+      {
+        "id": "127:2968",
+        "name": "Draft",
+        "fontSize": 11.5,
+        "lineHeight": "18px",
+        "textStyleId": "S:cb7203b065024ef5c7771ced74131a265b76a636,"
+      },
+      {
+        "id": "127:2969",
+        "name": "Draft description",
+        "fontSize": 11.5,
+        "lineHeight": "16px",
+        "textStyleId": "S:ddc47078027102e79287d7c81312c57e352377dc,"
+      },
+      {
+        "id": "127:2976",
+        "name": "Published",
+        "fontSize": 11.5,
+        "lineHeight": "18px",
+        "textStyleId": "S:cb7203b065024ef5c7771ced74131a265b76a636,"
+      },
+      {
+        "id": "127:2977",
+        "name": "Published description",
+        "fontSize": 11.5,
+        "lineHeight": "16px",
+        "textStyleId": "S:ddc47078027102e79287d7c81312c57e352377dc,"
+      },
+      {
+        "id": "127:2987",
+        "name": "Queued to publish",
+        "fontSize": 11.5,
+        "lineHeight": "18px",
+        "textStyleId": "S:cb7203b065024ef5c7771ced74131a265b76a636,"
+      },
+      {
+        "id": "127:2988",
+        "name": "Queued description",
+        "fontSize": 11.5,
+        "lineHeight": "16px",
+        "textStyleId": "S:ddc47078027102e79287d7c81312c57e352377dc,"
+      }
+    ],
+    "popupEffect": {
+      "nodeId": "127:2958",
+      "layoutSizingVertical": "HUG",
+      "effectStyleId": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,",
+      "effect": {
+        "type": "DROP_SHADOW",
+        "visible": true,
+        "radius": 40,
+        "offset": {
+          "x": 0,
+          "y": 16
+        },
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.55
+        },
+        "spread": 0
+      }
+    }
+  },
+  "checks": [
+    {
+      "area": "API and source syntax",
+      "status": "PASS",
+      "evidence": "Live doc code instance 61:324 contains a controlled, source-shaped Field.Root/Field.Label + Select assembly and a real SelectOption example. It does not invent readOnly/error props or compound Select exports."
+    },
+    {
+      "area": "Contextual states and label/edit properties",
+      "status": "PASS",
+      "evidence": "Live set 61:351 exposes State variants Default/Focus/Error/Disabled/ReadOnly plus Label, selected-option icon swap, and visibility properties. Every master and documentation Select label references Label#61:20, default Published. ReadOnly is explicitly labeled not in code and visually matches Default."
+    },
+    {
+      "area": "Master sizing, layout and token bindings",
+      "status": "PASS",
+      "evidence": "Set is vertical Auto Layout, FILL width/HUG height; five variants are 1000x28 with FILL width/HUG height, 28px min-height binding, 4px vertical and 8px horizontal padding, radius/border/surface/state-color variables. Focus uses a 3px accent outline; Error uses danger at 25% opacity; Disabled is 50% opacity. Value frames are HUG in height. No GRID layout was found."
+    },
+    {
+      "area": "Documentation composition and layout",
+      "status": "PASS",
+      "evidence": "Doc frame 61:316 is vertical Auto Layout/HUG height, with an editable source property, editable Design ahead status, exact source path, source-shaped assembly, state matrix and caller-shaped 168px status field plus portal option rows. Composed content and popup height are HUG; no GRID layout was found."
+    },
+    {
+      "area": "Actual rendered states and readability",
+      "status": "PASS",
+      "evidence": "Inspected current official live screenshots: the five states remain legible and the refreshed 1048x1060 documentation render shows correct typography and visible popup shadow."
+    },
+    {
+      "area": "Documentation product typography",
+      "status": "PASS",
+      "evidence": "Re-read the live nodes: Status and descriptions are CMS/UI 11.5/16; popup option titles are CMS/Field 11.5/18. The exact shared textStyleIds and PIXELS line heights match source."
+    },
+    {
+      "area": "Popup shadow",
+      "status": "PASS",
+      "evidence": "Popup node 127:2958 now uses shared CMS/Popup effect style S:28208abf3f103e89bf81c9b43639e121f59f33d0, with visible DROP_SHADOW radius 40 and offset 0,16; this matches source shadow-cms-popup."
+    },
+    {
+      "area": "Known intentional differences",
+      "status": "PASS",
+      "evidence": "The 16px shared catalog icons versus 13px source Lucide icons are visibly rendered and disclosed as Design ahead. Manifest-only ReadOnly is likewise explicitly disclosed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "TYPO-1",
+      "severity": "major",
+      "status": "resolved",
+      "nodes": [
+        "127:2944",
+        "127:2961",
+        "127:2968",
+        "127:2969",
+        "127:2976",
+        "127:2977",
+        "127:2987",
+        "127:2988"
+      ],
+      "repair": "Bind Status and option descriptions to shared UI style (11.5/16); bind option titles to shared Field style (11.5/18).",
+      "resolution": "Live nodes now use CMS/UI 11.5/16 and CMS/Field 11.5/18 styles."
+    },
+    {
+      "id": "SHADOW-1",
+      "severity": "major",
+      "status": "resolved",
+      "nodes": [
+        "127:2958"
+      ],
+      "repair": "Apply existing CMS/Popup effect style S:28208abf3f103e89bf81c9b43639e121f59f33d0,.",
+      "resolution": "Live popup 127:2958 now uses the shared CMS/Popup effect style with source-matching shadow parameters."
+    }
+  ],
+  "reReview": "PASS. Verified corrected text style IDs and line heights, CMS/Popup effectStyleId and visible shadow, updated live screenshot, source path/status properties, component states, sizing and Auto Layout.",
+  "reviewHistory": [
+    {
+      "reviewedAt": "2026-11-07 19:54:49 UTC",
+      "status": "FAIL",
+      "findings": [
+        "TYPO-1",
+        "SHADOW-1"
+      ]
+    },
+    {
+      "reviewedAt": "2026-11-07 20:02:08 UTC",
+      "status": "PASS",
+      "evidence": "Both findings repaired and rechecked on current live nodes and screenshot."
+    }
+  ]
+}

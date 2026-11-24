@@ -1,0 +1,120 @@
+{
+  "task": "sortable_list",
+  "role": "verify",
+  "revision": 1,
+  "verdict": "PASS",
+  "codeArtifact": "/tmp/three-acts-figma-triads/sortable_list/code.json",
+  "designArtifact": "/tmp/three-acts-figma-triads/sortable_list/design.json",
+  "verificationMethod": {
+    "sourceRead": "Independently read the current SortableList implementation and both production callers after the design handoff.",
+    "liveFigmaRead": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "pageId": "6:271",
+      "sectionId": "132:3684",
+      "result": "Fresh serialized structural traversal of the complete section subtree; no Figma edits."
+    },
+    "screenshot": {
+      "path": "/tmp/three-acts-figma-triads/sortable_list/after.png",
+      "dimensions": [
+        1048,
+        2192
+      ],
+      "provenance": "Reused designer's official Figma screenshot of node 132:3684, captured after the final source excerpt, source-line note, and autoscroll detail edits. No duplicate screenshot was captured.",
+      "review": "The API and exact source return block are legible; the internal anatomy is separate from the actual MultiReferenceControl composition; no clipping or overlap is visible."
+    }
+  },
+  "sourceContract": {
+    "status": "PASS",
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/atoms/sortable-list.tsx",
+        "lines": "1-105",
+        "finding": "Named generic SortableList<T>; file-private Props<T>; controlled readonly items; getKey(item,index); onMove(from,to); optional disabled; required renderItem(item,index,ButtonHTMLAttributes<HTMLButtonElement>). No exported row/handle API."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/sortable-list.tsx",
+        "lines": "19-54, 66-101",
+        "finding": "4px pointer threshold, primary pointer capture, nearest row-center targeting, cancel without commit, ArrowUp/ArrowDown/Home/End with clamped destinations, disabled guards, focus restoration after items update, and polite positional announcement only after a real move."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/sortable-list.tsx",
+        "lines": "24-48",
+        "finding": "Autoscroll requires an ancestor marked data-scroll-viewport; it scrolls 10px per animation frame within 32px of an edge when movement continues past the gesture start in that direction."
+      },
+      {
+        "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+        "lines": "55-103, 105-133",
+        "finding": "Production composition supplies the row, handle, reference picker, optional remove action, and separate Add control; sorting is disabled for read-only or fewer than two items."
+      },
+      {
+        "path": "apps/cms/src/components/editor/structured-control.tsx",
+        "lines": "79-85, 136-199, 262-279",
+        "finding": "Second caller supplies structured object/primitive rows and handles; disabled is caller-owned and reflects read-only, upload-busy, and parse-error states."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "121-130",
+        "finding": "Bare icon targets are 24px square for fine pointers and 40px for coarse pointers, matching the composition exception."
+      }
+    ]
+  },
+  "designChecks": {
+    "apiAndDocumentation": "PASS — code-sync source path and Design ahead status are editable properties. The private props signature and source lines 55-105 are separate from a real MultiReferenceControl caller example. No SortableList master or invented SortableRow/SortableHandle export is present; no COMPONENT or COMPONENT_SET exists in the owned subtree.",
+    "sourceComposition": "PASS — the example uses the existing MultiReferenceControl composition with three ReferenceRow instances, caller-owned drag/remove buttons, reference controls, and an Add action. The generic anatomy describes only the source wrapper and render prop.",
+    "interactionSemantics": "PASS — pointer/keyboard reorder, disabled behavior, cancellation, transient feedback, focus restoration, positional announcement, and marked-viewport autoscroll match the source contract. The design makes clear that committed order is owned by the caller.",
+    "renderAndTypography": "PASS — final screenshot shows a readable source excerpt, compact interaction notes, and separated caller composition. Live text styles include Inter 20/28 title, Inter 12/16 and 11.5/16 UI text, Inter 13/20 section headings, and JetBrains Mono 11.5/18 code. The one 11.5/11.5 caller button label matches the source `leading-none` button style.",
+    "iconsAndSyncTruth": "PASS — the source uses Lucide icons at 13px while the reused design specimen uses canonical 16px GripVertical/X and 12px ChevronsUpDown masters. This mismatch is disclosed beside the composition and status remains Design ahead.",
+    "tokens": {
+      "status": "PASS",
+      "uniqueBoundVariableIds": 37,
+      "collectionCounts": {
+        "Base": 19,
+        "Theme": 10,
+        "Layout": 5,
+        "Spacing": 3
+      },
+      "crossCheck": "All 37 live-bound IDs match the updated design artifact and the names in docs/design-system/figma-state.json; no unmapped IDs or name mismatches. Includes Theme/color/success for the source live-status dot and Theme/color/connection for the caller row."
+    },
+    "layoutAudit": {
+      "status": "PASS",
+      "recursiveSceneNodeCount": 135,
+      "types": {
+        "FRAME": 31,
+        "TEXT": 40,
+        "INSTANCE": 24,
+        "VECTOR": 39,
+        "ELLIPSE": 1
+      },
+      "gridNodes": 0,
+      "root": {
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG",
+        "bounds": [
+          1048,
+          2192
+        ]
+      },
+      "layoutAndTextContentNodes": 95,
+      "fixedVerticalNodeCount": 58,
+      "fixedExceptions": {
+        "6 source-backed BareIconButton targets at 24px fine-pointer size; source switches them to 40px on coarse pointers": 6,
+        "6 shared 16px GripVertical/X icon frames, with source's 13px Lucide mismatch disclosed": 6,
+        "3 source-matching 13px Link2 SVG frames": 3,
+        "3 shared 12px ChevronsUpDown icon frames, with source's 13px Lucide mismatch disclosed": 3,
+        "39 intrinsic icon vector paths under GripVertical, Link2, ChevronsUpDown, and X": 39,
+        "1 source-backed 6px live-snapshot status dot using Theme/color/success": 1
+      },
+      "contentSizing": "All text, section, row, source, and caller content nodes are HUG. The remaining fixed nodes are the enumerated source/intrinsic button, icon/SVG, vector-path, and status-dot geometry. The full 135-node sizing list and every fixed node ID are in design.json revision 2."
+    }
+  },
+  "resolvedReviewNote": "The initial design artifact omitted the nested vector-path and live-status-dot geometry from its fixed-node inventory. The designer updated revision 2 after this independent traversal; the final artifact now enumerates all 135 nodes and all 58 fixed nodes, and its bound-variable inventory includes all 37 live IDs.",
+  "findings": [],
+  "limitations": [
+    "The manifest has no mapped SortableList Figma key, so verification covers source truthfulness and the documented caller composition rather than a nonexistent component master.",
+    "No runtime interaction test was run; pointer, keyboard, focus, announcement, and autoscroll claims were checked against the current implementation and its callers."
+  ],
+  "productCodeChanged": false,
+  "testsRun": false
+}

@@ -1,0 +1,413 @@
+{
+  "artifact": "design",
+  "task": "icons",
+  "revision": 3,
+  "codeRevision": 2,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "name": "Icons",
+      "id": "46:79"
+    },
+    "documentationBoard": {
+      "id": "47:2",
+      "name": "Icons"
+    },
+    "catalogFrame": {
+      "id": "47:12",
+      "name": "Icon catalog"
+    }
+  },
+  "sourceAndDesignReconciliation": {
+    "package": "lucide-react 1.43.0",
+    "svgDefaults": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 2
+    },
+    "designTarget": {
+      "width": 16,
+      "height": 16,
+      "opticalStrokePx": 1
+    },
+    "commonSourceCallsite": {
+      "sizePx": 13,
+      "nominalStrokePx": 1.08
+    },
+    "otherExplicitCallsites": "11–22px",
+    "iconButtonContainerSizes": {
+      "barePx": 24,
+      "raisedPx": 28,
+      "pointerCoarsePx": 40
+    },
+    "sourceStatus": "Design ahead of the shared source sizing rule. The catalog is a canonical 16px master set; current React components keep the Lucide 24px viewBox and callers set their own size.",
+    "publicExportAliases": {
+      "Icon/Trash2": "Trash2 (implementation export Trash)",
+      "Icon/CheckSquare": "CheckSquare (implementation export SquareCheckBig)",
+      "Icon/AlertCircle": "AlertCircle (implementation export CircleAlert)",
+      "Icon/Loader2": "Loader2 (implementation export LoaderCircle)"
+    }
+  },
+  "changes": {
+    "catalogLayout": {
+      "before": {
+        "layoutMode": "GRID",
+        "columns": 8,
+        "cellCount": 39
+      },
+      "after": {
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG",
+        "rows": [
+          {
+            "id": "102:910",
+            "layoutMode": "HORIZONTAL",
+            "childCount": 8,
+            "width": 1216,
+            "height": 40
+          },
+          {
+            "id": "102:911",
+            "layoutMode": "HORIZONTAL",
+            "childCount": 8,
+            "width": 1216,
+            "height": 40
+          },
+          {
+            "id": "102:912",
+            "layoutMode": "HORIZONTAL",
+            "childCount": 8,
+            "width": 1216,
+            "height": 40
+          },
+          {
+            "id": "102:913",
+            "layoutMode": "HORIZONTAL",
+            "childCount": 8,
+            "width": 1216,
+            "height": 40
+          },
+          {
+            "id": "102:914",
+            "layoutMode": "HORIZONTAL",
+            "childCount": 7,
+            "width": 1216,
+            "height": 40
+          }
+        ],
+        "rowGapPx": 32,
+        "cellGapPx": 24
+      }
+    },
+    "documentation": {
+      "syncStatus": "Design ahead",
+      "source": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "body": "39 named Lucide glyphs, shown here at a 16px master size with a 1px optical stroke. The React SVG source remains 24×24 with strokeWidth 2; current CMS callsites commonly request size={13} (about 1.08px rendered), with other explicit uses from 11–22px. Bare and raised icon buttons are 24px and 28px containers (40px for coarse pointers), not glyph sizes. The Figma catalog is Design ahead of the shared source sizing rule.",
+      "editableCodeExample": "import { Database, FileText, Settings2 } from \\\"lucide-react\\\";\\n\\n{tabs.map(({ id, label, icon: Icon }) => (\\n  <button key={id} type=\\\"button\\\">\\n    <Icon size={14} />\\n    {label}\\n  </button>\\n))}",
+      "compositionExample": {
+        "id": "102:915",
+        "name": "Composed example · Workspace tabs",
+        "source": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+        "items": [
+          "Database / CMS",
+          "Settings2 / Site",
+          "FileText / Page"
+        ],
+        "layout": "HUG vertical section containing a HUG horizontal Auto Layout row; icons are editable instances of catalog masters."
+      },
+      "instanceOverrides": {
+        "sourceLayer": {
+          "id": "I47:5;56:16",
+          "name": "Source paths",
+          "value": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx"
+        },
+        "codeLayer": {
+          "id": "I47:10;38:57",
+          "name": "Code example",
+          "charactersPreserved": true
+        }
+      }
+    },
+    "glyphMasters": {
+      "count": 39,
+      "componentIdsPreserved": true,
+      "all16x16": true,
+      "allStroke1": true,
+      "sharedStrokeColorVariableId": "VariableID:6:216",
+      "sourceVectorsRedrawn": 0
+    }
+  },
+  "createdNodeIds": [
+    "102:910",
+    "102:911",
+    "102:912",
+    "102:913",
+    "102:914",
+    "102:915",
+    "102:916",
+    "102:917",
+    "102:918",
+    "102:919",
+    "102:924",
+    "102:925",
+    "102:926",
+    "102:932",
+    "102:933",
+    "102:934",
+    "102:941"
+  ],
+  "mutatedNodeIds": [
+    "47:2",
+    "47:12",
+    "47:9",
+    "47:5",
+    "47:10",
+    "47:13",
+    "47:15",
+    "47:17",
+    "47:19",
+    "47:21",
+    "47:23",
+    "47:25",
+    "47:27",
+    "47:29",
+    "47:31",
+    "47:33",
+    "47:35",
+    "47:37",
+    "47:39",
+    "47:41",
+    "47:43",
+    "47:45",
+    "47:47",
+    "47:49",
+    "47:51",
+    "47:53",
+    "47:55",
+    "47:57",
+    "47:59",
+    "47:61",
+    "47:63",
+    "47:65",
+    "47:67",
+    "47:69",
+    "47:71",
+    "47:73",
+    "47:75",
+    "47:77",
+    "47:79",
+    "47:81",
+    "47:83",
+    "47:85",
+    "47:87",
+    "47:89",
+    "I47:5;56:16",
+    "I47:10;38:57"
+  ],
+  "statePatch": {
+    "pages": {
+      "Icons": "46:79"
+    },
+    "documentation": {
+      "Icons": "47:2"
+    },
+    "components": {
+      "Icon/Plus": "17:6",
+      "Icon/X": "17:12",
+      "Icon/ChevronDown": "17:18",
+      "Icon/ChevronsUpDown": "17:23",
+      "Icon/ArrowLeft": "17:29",
+      "Icon/GripVertical": "17:35",
+      "Icon/Search": "17:45",
+      "Icon/Link2": "17:51",
+      "Icon/Database": "17:58",
+      "Icon/FileText": "17:65",
+      "Icon/Settings2": "17:74",
+      "Icon/Image": "17:82",
+      "Icon/Upload": "17:89",
+      "Icon/RefreshCw": "17:96",
+      "Icon/Trash2": "17:104",
+      "Icon/Check": "17:113",
+      "Icon/CircleCheck": "17:118",
+      "Icon/Clock": "17:124",
+      "Icon/Pencil": "17:130",
+      "Icon/EyeOff": "17:136",
+      "Icon/Ellipsis": "17:144",
+      "Icon/Globe": "17:151",
+      "Icon/Bold": "17:158",
+      "Icon/Italic": "17:163",
+      "Icon/List": "17:170",
+      "Icon/Code": "17:180",
+      "Icon/Quote": "17:186",
+      "Icon/Undo": "17:192",
+      "Icon/Redo": "17:198",
+      "Icon/Type": "17:204",
+      "Icon/ExternalLink": "17:211",
+      "Icon/Lock": "17:218",
+      "Icon/Copy": "17:224",
+      "Icon/LogOut": "17:230",
+      "Icon/Menu": "17:237",
+      "Icon/CheckSquare": "17:244",
+      "Icon/Circle": "17:250",
+      "Icon/AlertCircle": "17:255",
+      "Icon/Loader2": "17:262"
+    },
+    "nodes": {
+      "Icons/catalog": "47:12",
+      "Icons/composedExample": "102:915",
+      "Icons/catalogRows": [
+        "102:910",
+        "102:911",
+        "102:912",
+        "102:913",
+        "102:914"
+      ]
+    }
+  },
+  "visualReview": {
+    "beforeScreenshot": "/tmp/three-acts-figma-triads/icons/before.png",
+    "afterScreenshot": "/tmp/three-acts-figma-triads/icons/after.png",
+    "renderSize": "1280×782",
+    "observations": [
+      "All 39 labels and glyphs remain visible and legible at the page render size.",
+      "Five evenly spaced horizontal rows replace the prior eight-column GRID; row and cell alignment is consistent.",
+      "The 16px glyphs retain their 1px optical stroke and existing shared theme color binding.",
+      "The Workspace tabs composition sits below the individual icon catalog with no overlap or clipping.",
+      "The explicit package and app repository paths fit in the editable source line; the Design ahead status and 13px callsite mismatch remain visible in the body.",
+      "The WorkspaceTabs JSX remains unchanged; its local nested layer is named Code example."
+    ]
+  },
+  "checks": {
+    "iconCount": "39/39 components found on live Icons page",
+    "geometry": "All masters are 16×16; all stroked vectors are strokeWeight 1",
+    "autoLayout": "Catalog is VERTICAL/HUG; 5 HORIZONTAL/HUG rows contain 8,8,8,8,7 cells",
+    "actualGridFramesOnPage": 0,
+    "docStatusTruthful": true,
+    "sourcePathsAndAliases": "Reconciled with icons/code.json revision 1",
+    "productSourceChanged": false,
+    "globalFigmaStateOverwritten": false,
+    "documentationInstanceOverrides": {
+      "source": {
+        "id": "I47:5;56:16",
+        "layerName": "Source paths",
+        "value": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx"
+      },
+      "code": {
+        "id": "I47:10;38:57",
+        "layerName": "Code example",
+        "workspaceTabsSnippetPreserved": true
+      }
+    }
+  },
+  "openIssues": [],
+  "liveStructuralAudit": {
+    "auditedAt": "2026-11-07",
+    "page": {
+      "id": "46:79",
+      "name": "Icons",
+      "childCount": 1
+    },
+    "iconMasters": {
+      "count": 39,
+      "allKeysFound": true,
+      "all16x16": true,
+      "allStroke1": true,
+      "roundCaps": true,
+      "roundJoins": true,
+      "oneBoundForegroundVariable": {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "resolvedType": "COLOR"
+      },
+      "svgPrimitiveCountParity": {
+        "matched": 39,
+        "total": 39,
+        "source": "scripts/figma/icons.json"
+      },
+      "nodeIdsPreserved": true,
+      "vectorsRedrawnOrModified": 0
+    },
+    "catalog": {
+      "id": "47:12",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingVertical": "HUG",
+      "gridFramesOnIconsPage": 0,
+      "rows": [
+        {
+          "id": "102:910",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "childCount": 8
+        },
+        {
+          "id": "102:911",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "childCount": 8
+        },
+        {
+          "id": "102:912",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "childCount": 8
+        },
+        {
+          "id": "102:913",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "childCount": 8
+        },
+        {
+          "id": "102:914",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "childCount": 7
+        }
+      ]
+    },
+    "documentation": {
+      "syncStatus": "Design ahead",
+      "editableSourceProperty": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "composition": {
+        "id": "102:915",
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "childCount": 2
+      },
+      "bodyAndCodePropertiesResolved": true,
+      "board": {
+        "id": "47:2",
+        "height": 782,
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG"
+      },
+      "instanceOverrideNames": {
+        "source": {
+          "id": "I47:5;56:16",
+          "name": "Source paths"
+        },
+        "code": {
+          "id": "I47:10;38:57",
+          "name": "Code example"
+        }
+      }
+    },
+    "acceptanceChecklist": {
+      "all39ExportsAndKeys": "PASS — source contract covers the public imports and aliases; all 39 matching masters remain linked.",
+      "16pxBy1pxCanonicalDesign": "PASS — all 39 masters are 16×16 and every stroked vector is weight 1.",
+      "rawLucideVersusCallsites": "PASS — 24×24/2 source defaults, common size=13 (~1.08px), other explicit 11–22px uses, and 24/28/40px button containers are stated without conflation.",
+      "currentColorSingleColorGeometry": "PASS — one bound foreground variable, round caps and joins, and source primitive counts match 39/39. Existing vector geometry was preserved.",
+      "decorativeNonInteractiveGlyphs": "PASS — icons are documented as caller-labeled, non-stateful SVG components; no Figma variants or controls were introduced."
+    }
+  }
+}

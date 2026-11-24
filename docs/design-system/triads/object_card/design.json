@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "artifactRevision": 1,
+  "task": "object_card",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "authority": "Source-backed native Figma handoff for the registered ObjectCard master and its dedicated documentation section. StructuredControl remains the owning source component and parent composition.",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "createdAt": "2026-11-08T01:57:21.000Z",
+  "sourceContract": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/code.json",
+    "artifactRevision": 1,
+    "sha256": "b85d5e772ea43fdd4700867dbd49ef4f84f9cf4eebcb81461f9a56f1cc295ee1",
+    "primarySource": {
+      "path": "apps/cms/src/components/editor/structured-control.tsx",
+      "sha256": "a9c86a2605ff14da585f7b695e38d90e26ac3aad9bc9a934e846839b7419d095",
+      "lines": "25-46, 50-97, 141-197, 200-255, 262-279"
+    },
+    "relatedSourceHashes": {
+      "apps/cms/src/components/editor/structured-control.tsx": "a9c86a2605ff14da585f7b695e38d90e26ac3aad9bc9a934e846839b7419d095",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "apps/cms/src/components/atoms/sortable-list.tsx": "b148b6816deca5b541c7d479ef1d8698fee166e71caea953ce09b07adef2692b",
+      "packages/cms-schema/src/types.ts": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+      "packages/cms-schema/src/studio.ts": "5b1bf0ccec5c74fe7df02ef5da6d389c57d56f4fec2b2fe0496896e89dafbbf7",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+    },
+    "manifestPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "manifestSha256": "a643e986f5131a5bf2c9b3a4ed615860aa5bbf0874aa29c5ff36da26ceb42c3a",
+    "manifestTask": {
+      "id": "object_card",
+      "title": "Object card",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/structured-control.tsx"
+      ],
+      "figmaKeys": [
+        "ObjectCard"
+      ],
+      "kind": "internal composition",
+      "dependsOn": [],
+      "roles": [
+        "code",
+        "design",
+        "verify"
+      ],
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh",
+      "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card",
+      "figmaNodes": {
+        "ObjectCard": "10:466"
+      },
+      "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page60:2.",
+      "ownershipNote": "SINGLE MASTER OWNER: this leaf triad owns ObjectCard master10:466 and its own part docs. StructuredControl composition reuses it as an instance; it must not rewrite this master."
+    }
+  },
+  "execution": {
+    "transport": "shared-native-desktop",
+    "tool": "figma_execute",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "provenance": "Every live Figma call went through scripts/figma/triads/desktop-call.mjs as /root/component_triads/object_card_design. The shared broker owned the GLOBAL lease and saved full responses and extracted images. No role-local Figma MCP or manual lease was used.",
+    "nativeSuccess": true,
+    "latestCurrentRender": {
+      "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/doc-layout-correction-success.json",
+      "callId": "0001794102584039-3c5d3a21-33e7-4b01-b263-42ade715dd74",
+      "sha256": "b590faa844cb64dbac6b4a991184c7e33cf17a788bc7c4fd21975ffc7a07e34f",
+      "render": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/object-card-doc-board.png",
+      "renderSha256": "c56326c5984ebe14b27287e3b4c8452bb170501ffcc9b8000de5ad21554c72c3",
+      "fullFieldsPageRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/fields-page-final.png",
+      "fullFieldsPageRenderSha256": "cde79adee1c2b7c4a53fbd51ed11cd721bc580b6208e663b72f6fb89adb3dd72"
+    },
+    "successfulResponses": [
+      {
+        "callId": "0001794101305821-6517cf43-2013-471d-9afc-f5c9cdee79f4",
+        "label": "Read-only live master ancestry, tokens, tree and baseline render",
+        "owner": "/root/component_triads/object_card_design",
+        "transport": "shared-native-desktop",
+        "capturedAt": "2026-11-08T01:28:26.519Z",
+        "nativeSuccess": true,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/master-before.json",
+        "sha256": "431b85dfce036459f4d6261c70715f0ad2abcc8ee519d55bc70661502b3b604a"
+      },
+      {
+        "callId": "0001794101879627-3d8bccc7-87ff-43b9-b505-63a9730ea530",
+        "label": "Replace source-inaccurate SLOT with a schema-ordered frame, preserve child IDs, correct8px root gap",
+        "owner": "/root/component_triads/object_card_design",
+        "transport": "shared-native-desktop",
+        "capturedAt": "2026-11-08T01:38:00.315Z",
+        "nativeSuccess": true,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/master-repair-success.json",
+        "sha256": "952d834c386d882ed9c34ee0cc42ff3d078935de35060e011a029591d0a250e5"
+      },
+      {
+        "callId": "0001794101987159-8674bd4b-377e-4076-8923-d9366d72cab8",
+        "label": "Confirm parent ObjectCard and RepeatedObjects instances still link to the registered master",
+        "owner": "/root/component_triads/object_card_design",
+        "transport": "shared-native-desktop",
+        "capturedAt": "2026-11-08T01:39:47.571Z",
+        "nativeSuccess": true,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/structured-control-after-master.json",
+        "sha256": "8970e00d2d9be8bbc1d703b784d3c854d76dc1839f2912271c54516ae25202dd"
+      },
+      {
+        "callId": "0001794102466775-3419d4e9-bc67-4c46-8f60-bda59759ee2f",
+        "label": "Build the dedicated ObjectCard docs section and linked schema specimen",
+        "owner": "/root/component_triads/object_card_design",
+        "transport": "shared-native-desktop",
+        "capturedAt": "2026-11-08T01:47:47.746Z",
+        "nativeSuccess": true,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/doc-board-build-success.json",
+        "sha256": "ac76166ce539de122ff4172fc243a396a602586645d72acabe78091b5732b567"
+      },
+      {
+        "callId": "0001794102584039-3c5d3a21-33e7-4b01-b263-42ade715dd74",
+        "label": "Apply validated32px board padding/24px section gap and export the current board and page",
+        "owner": "/root/component_triads/object_card_design",
+        "transport": "shared-native-desktop",
+        "capturedAt": "2026-11-08T01:49:44.761Z",
+        "nativeSuccess": true,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/doc-layout-correction-success.json",
+        "sha256": "b590faa844cb64dbac6b4a991184c7e33cf17a788bc7c4fd21975ffc7a07e34f"
+      }
+    ],
+    "failedCalls": [
+      {
+        "callId": "0001794101799398-82cb73e6-8726-4641-8d76-fc587162731a",
+        "nativeSuccess": false,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/first-master-attempt-failure.json",
+        "sha256": "b3d05348104cb33efefe9875d3838df0001eb5b06f5e9deaab49f409cb922eab",
+        "outcome": "FILL was set before the replacement frame entered its Auto Layout parent. Inspection found the master unchanged; the empty frame created by the failed call was fingerprinted and removed in a separate successful cleanup."
+      },
+      {
+        "callId": "0001794101916733-89bf1caf-88c9-4bec-a2e1-69c35e10b91e",
+        "nativeSuccess": false,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/icon-resize-native-failure.json",
+        "sha256": "6101995b1de03ae33740e571067a973ac273fb87f05b3b45b8b1e417318b8a15",
+        "outcome": "Figma rejected a size override on an Icon instance nested inside the shared BareIconButton instance. A fresh read confirmed both linked glyphs remained16×16; no further master size patch was attempted."
+      },
+      {
+        "callId": "0001794102304871-718ae6ab-6b63-4ede-ad5d-522b272ac7c3",
+        "nativeSuccess": false,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/first-doc-board-attempt-failure.json",
+        "sha256": "ebf2d4c9515e0091dd8838ae7a27d4a782254a48d9be4e1c5cd896d9a0d2f32f",
+        "outcome": "Explicit theme-mode assignment rejected a collection ID in incremental mode. Inspection found an empty ObjectCard frame and no child clones; that frame was reused with inherited Dark page appearance."
+      },
+      {
+        "callId": "0001794102554713-1237ed3a-6da4-4e7a-8968-3cf55d0040fb",
+        "nativeSuccess": false,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/doc-inspection-syntax-failure.json",
+        "sha256": "e747a4ee900b5012e16ee6b27bf0cf2d9283a25241ceb849bb82e31b9a90b0af",
+        "outcome": "Read-only audit request had a JavaScript syntax error; no native mutation occurred."
+      },
+      {
+        "callId": "0001794102630908-0c7126c9-b330-4d4a-a6fa-8d33b584d0f1",
+        "nativeSuccess": false,
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses/final-inspection-dynamic-page-failure.json",
+        "sha256": "701cd8706031836c09695237c59302bb42f1880bc4f426323c9308011b7f111a",
+        "outcome": "Read-only audit request used a synchronous mainComponent getter in dynamic-page mode; no native mutation occurred. Current geometry and render are included in the preceding successful response."
+      }
+    ]
+  },
+  "scope": {
+    "owned": {
+      "master": {
+        "id": "10:466",
+        "name": "ObjectCard",
+        "type": "COMPONENT",
+        "ancestry": [
+          "10:466 ObjectCard",
+          "67:1131 StructuredControl / Master",
+          "60:2 Masters"
+        ]
+      },
+      "documentationBoard": {
+        "id": "170:9089",
+        "name": "ObjectCard",
+        "type": "FRAME",
+        "ancestry": [
+          "170:9089 ObjectCard",
+          "6:272 Components — Fields"
+        ],
+        "boundsPx": [
+          1048,
+          1385
+        ],
+        "positionPx": [
+          2240,
+          8580
+        ],
+        "horizontalSizing": "FIXED bounded documentation width",
+        "verticalSizing": "HUG"
+      }
+    },
+    "reusedOnly": [
+      "BareIconButton State=Default master99:1544",
+      "Icon/GripVertical master17:35",
+      "Icon/X master17:12",
+      "FieldControl child examples",
+      "Input master61:274",
+      "NumberInput master10:269",
+      "Textarea master10:265",
+      "Switch master61:200",
+      "Doc / Code sync master56:9 and Design ahead state56:13",
+      "Doc / Code example master38:56",
+      "existing Base, Theme, Layout and Spacing variables"
+    ],
+    "excluded": [
+      "StructuredControl parent documentation board67:1121 and parent master",
+      "RepeatedObjects master10:489 and its independent documentation task",
+      "BareIconButton and shared Icon masters",
+      "global docs/design-system/figma-state.json",
+      "product source files"
+    ]
+  },
+  "componentTruth": {
+    "masterId": "10:466",
+    "sourceExport": null,
+    "sourceOwner": "StructuredControl internal render branch",
+    "publicExport": false,
+    "condition": "field.type === \"object\" && field.cardinality === \"multiple\"",
+    "reactProps": {},
+    "componentProperties": [
+      {
+        "name": "Item title#10:21",
+        "type": "TEXT",
+        "defaultValue": "Item 1",
+        "purpose": "Figma-only authoring override for the specimen index label. Product code derives Item N from list position; this is not a React prop."
+      }
+    ],
+    "removedFakeSlot": {
+      "property": "Fields · schema-driven#62:7",
+      "formerNodeId": "62:3343",
+      "reason": "ObjectField children are generated FieldControl instances from the schema; the source has no arbitrary React children API or Figma slot."
+    },
+    "variants": [],
+    "saveBehavior": "No card-level save or persistence. StructuredControl updates the serialized object array; RecordEditor owns persistence."
+  },
+  "changesAndPreservation": [
+    {
+      "id": "10:466",
+      "change": "Kept the registered ObjectCard component ID. Corrected its source-coded root gap from4px to8px and retained the existing8px padding,4px radius,1px border, Theme color aliases, fill-width sizing and hug-height sizing."
+    },
+    {
+      "id": "62:3343",
+      "change": "Removed the native SLOT child and its SLOT property. Replaced it with ordinary vertical FILL/HUG frame170:8239 “FieldControl children · schema order”; source-linked child wrapper IDs11:148,11:152,11:160 and11:165 and their linked controls were preserved."
+    },
+    {
+      "id": "10:467",
+      "change": "Preserved the source-aligned horizontal item header, two24px BareIconButton actions, Item 1 text,8px header gap,6px bottom padding and1px bottom rule."
+    },
+    {
+      "id": "67:1121",
+      "change": "Parent StructuredControl documentation board was not edited. Read-only reinspection confirms its ObjectCard instance67:1134 and nested RepeatedObjects instances I67:1176;10:491 and I67:1176;10:514 still link to10:466; Item1 and Item2 label overrides remain. Parent board height reflowed from1357px to1369px after the child gap correction."
+    },
+    {
+      "id": "170:9089",
+      "change": "Created a dedicated ObjectCard documentation section with manual Code sync status Design ahead, an exact internal JSX excerpt, source ownership/API notes, a linked ObjectCard specimen, schema context and accessibility/state/focus behavior. The board is vertical Auto Layout,1048px fixed bounded width, hug-height,32px padding and24px section spacing; live page bounds contain no sibling overlap."
+    }
+  ],
+  "sourceParity": [
+    {
+      "check": "Internal multiple-object branch; no invented React export or card props",
+      "status": "pass",
+      "evidence": "The master description and dedicated documentation identify the StructuredControl internal branch; the Figma component is one COMPONENT with only a clearly labeled specimen text override."
+    },
+    {
+      "check": "Card surface, spacing, border, radius, fill-width and content-height geometry",
+      "status": "pass",
+      "evidence": "Master10:466 is VERTICAL,1000×319,FILL/HUG,8px root gap and8px padding; source uses gap-2/p-2/rounded-cms. Surface, border and radius aliases remain bound."
+    },
+    {
+      "check": "Schema-generated FieldControl children in order without a fake Slot",
+      "status": "pass",
+      "evidence": "Native SLOT/property removed; plain frame170:8239 contains the four preserved child wrappers and linked controls."
+    },
+    {
+      "check": "No actual GRID in the master or dedicated docs board",
+      "status": "pass",
+      "evidence": "Nested H/V Auto Layout represents the source grid utility. Board tree audit found no GRID; current page overlap audit is empty."
+    },
+    {
+      "check": "Source theme, border, radius and spacing token bindings",
+      "status": "pass",
+      "evidence": "Surface6:208, card line6:211, header line6:210, radius6:253, border weight6:255 and card padding/root gap6:261 remain bound. Documentation uses Spacing/2xl6:265 and Spacing/xl6:264."
+    },
+    {
+      "check": "Accessible group semantics, read-only/busy/error behavior, focus routing and persistence ownership",
+      "status": "pass",
+      "evidence": "Docs explicitly describe fieldset/legend, SortableList handle and keyboard behavior, Remove naming, readOnly/busy/parse-error behavior, add/remove focus, parent array updates and record editor persistence."
+    },
+    {
+      "check": "GripVertical and X match the source icon geometry",
+      "status": "design_ahead",
+      "evidence": "Source calls Lucide icons at13px with2px stroke; linked Figma glyph instances remain16px/1px. The native design and sync status disclose this difference; the nested shared instance rejected size overrides."
+    }
+  ],
+  "visualContract": {
+    "appearance": "Dark CMS appearance inherited from Components — Fields. Product source is Dark-only; no Light presentation was added.",
+    "card": {
+      "layout": "Vertical Auto Layout; root gap8px; padding8px; fill parent width; hug child-driven height; no card minimum or fixed content height.",
+      "header": "Horizontal Auto Layout; centered24px BareIconButton controls,8px gap, Item N at11.5px/16px Medium,1px bottom rule and6px bottom padding.",
+      "childFields": "Plain vertical FILL/HUG frame with8px gap and schema-generated field instances in schema order."
+    },
+    "typography": {
+      "docsTitle": "20px/28px Inter",
+      "docsBody": "12px/16px Inter",
+      "code": "11.5px/18px JetBrains Mono",
+      "itemLabel": "11.5px/16px Medium"
+    },
+    "documentation": {
+      "root": "1048px bounded width; HUG height;32px padding;24px vertical section gap"
+    },
+    "tokens": {
+      "surface": {
+        "name": "Theme/color/surface",
+        "id": "VariableID:6:208"
+      },
+      "cardLine": {
+        "name": "Theme/color/line-strong",
+        "id": "VariableID:6:211"
+      },
+      "headerLine": {
+        "name": "Theme/color/line",
+        "id": "VariableID:6:210"
+      },
+      "text": {
+        "name": "Theme/color/text",
+        "id": "VariableID:6:216"
+      },
+      "muted": {
+        "name": "Theme/color/muted",
+        "id": "VariableID:6:217"
+      },
+      "cardRadius": {
+        "name": "Layout/radius/default",
+        "id": "VariableID:6:253",
+        "valuePx": 4
+      },
+      "border": {
+        "name": "Layout/border/default",
+        "id": "VariableID:6:255",
+        "valuePx": 1
+      },
+      "cardPaddingAndRootGap": {
+        "name": "Spacing/sm",
+        "id": "VariableID:6:261",
+        "valuePx": 8
+      },
+      "docsPadding": {
+        "name": "Spacing/2xl",
+        "id": "VariableID:6:265",
+        "valuePx": 32
+      },
+      "docsSectionGap": {
+        "name": "Spacing/xl",
+        "id": "VariableID:6:264",
+        "valuePx": 24
+      }
+    }
+  },
+  "recursiveAudit": {
+    "master": {
+      "id": "10:466",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG",
+      "widthPx": 1000,
+      "heightPx": 319,
+      "rootGapPx": 8,
+      "slotCount": 0,
+      "gridCount": 0
+    },
+    "schemaFrame": {
+      "id": "170:8239",
+      "layoutMode": "VERTICAL",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG",
+      "gapPx": 8,
+      "childCount": 4
+    },
+    "documentation": {
+      "id": "170:9089",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "horizontalSizing": "FIXED bounded width",
+      "verticalSizing": "HUG",
+      "widthPx": 1048,
+      "heightPx": 1385,
+      "rootGapPx": 24,
+      "gridCount": 0,
+      "overlappingPageSiblings": []
+    },
+    "fixedIntrinsicControlGeometry": "The recursive audit reported fixed geometry only for linked controls/icons (24px BareIconButton,28px Input/NumberInput,16px canonical glyph,18px Switch Control). These are intrinsic control sizes, not fixed-height content containers."
+  },
+  "screenshots": [
+    {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/master-before.png",
+      "label": "ObjectCard component render before the source-truthful repair",
+      "sha256": "96ae1154d3ae751644f8f68f14390079b867d8eb62b4a3cd6a561ddd22a6caf9"
+    },
+    {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/master-after-repair.png",
+      "label": "Current ObjectCard master render after SLOT removal and8px root-gap correction",
+      "sha256": "828ae685827e992d60daec08b65992bb109d481807f6a0a01f8b69b1b0befdc9"
+    },
+    {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/structured-control-parent-after-master.png",
+      "label": "Parent StructuredControl board after native instance reflow",
+      "sha256": "c975980045acfbe4d0e63e0bf4cff7945d601c6ef5bcf40d2d9b8ceb5c378dae"
+    },
+    {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/object-card-doc-board.png",
+      "label": "Current dedicated ObjectCard documentation board at1x",
+      "sha256": "c56326c5984ebe14b27287e3b4c8452bb170501ffcc9b8000de5ad21554c72c3"
+    },
+    {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/fields-page-final.png",
+      "label": "Current Components — Fields page after doc-board placement and reflow",
+      "sha256": "cde79adee1c2b7c4a53fbd51ed11cd721bc580b6208e663b72f6fb89adb3dd72"
+    },
+    {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/current-card-1.png",
+      "label": "Current CMS browser specimen captured by the CODE role; not a Figma export",
+      "sha256": "6493c616e297601c6fb768d127d390b38415b93b7cab38cb9aab55a7f684a6ef"
+    }
+  ],
+  "evidence": {
+    "nativeResponsesDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/native-responses",
+    "requestAndScriptFiles": [
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/inspect-master.figjs",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/inspect-master.request.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/inspect-fields-page.figjs",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/inspect-fields-page.request.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/inspect-structured-control-board.figjs",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/inspect-structured-control-board.request.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/repair-master-r2.figjs",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/repair-master-r2.request.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/resize-source-icons.figjs",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/resize-source-icons.request.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/build-doc-board-resume.figjs",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/build-doc-board-resume.request.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/fix-doc-layout.figjs",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/fix-doc-layout.request.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/inspect-doc-final.figjs",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/inspect-doc-final.request.json"
+    ],
+    "sourceBrowserCheck": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/evidence/live-check.json",
+      "status": "PASS",
+      "summary": [
+        "At the Playwright CLI viewport 1200x919, each card measured 920x379 CSS px in the open record editor; card controls stayed within fieldset width. Browser element screenshot and fresh post-reload snapshot are in evidence/.",
+        "Clicking Add rendered Item 3 and put focus on `Remove Repeatable result objects item 3`.",
+        "The newly added empty object showed a required Result label validation issue and initial REST save attempts returned 400. After entering Result label `Source audit object` and Change (%) `12`, the editor showed Saved and the isolated file store contained the third object; newly generated id observed: `54f13dfa-ecd5-4b07-935b-60222628bac2`.",
+        "Removing Item 3 saved successfully and focus landed on `Remove Repeatable result objects item 2`.",
+        "After a hard reload and re-opening the same record, the editor showed the two baseline result cards. The isolated file `persisted-after-remove.json` contains the two seed items; no source-audit item remains."
+      ],
+      "provenance": "Fresh API file store under output/figma/.triad-runtime/object_card/store/data; first-access seed from the repo’s shared dev dataset. No old /tmp database was restored or used."
+    }
+  },
+  "statePatch": {
+    "patchType": "ObjectCard-only scoped patch for parent ledger merge; design role did not edit figma-state.json.",
+    "components": {
+      "ObjectCard": "10:466"
+    },
+    "documentation": {
+      "ObjectCard": "170:9089"
+    },
+    "masters": [
+      {
+        "id": "10:466",
+        "name": "ObjectCard",
+        "ancestry": [
+          "10:466 ObjectCard",
+          "67:1131 StructuredControl / Master",
+          "60:2 Masters"
+        ],
+        "boundsPx": [
+          1000,
+          319
+        ],
+        "layoutMode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "rootGapPx": 8,
+        "slotCount": 0,
+        "componentPropertyDefinitions": [
+          "Item title#10:21"
+        ],
+        "childSchemaFrameId": "170:8239"
+      }
+    ],
+    "removedNodeIds": [
+      "62:3343"
+    ],
+    "createdNodeIds": [
+      "170:8239",
+      "170:9089",
+      "170:9247",
+      "170:9248",
+      "170:9249",
+      "170:9256",
+      "170:9257",
+      "170:9259",
+      "170:9260",
+      "170:9261",
+      "170:9262",
+      "170:9309",
+      "170:9310"
+    ],
+    "preservedInstanceIds": [
+      "67:1134",
+      "I67:1176;10:491",
+      "I67:1176;10:514"
+    ],
+    "links": {
+      "ObjectCard": "10:466",
+      "DocCodeSyncDesignAhead": "56:13",
+      "DocCodeExample": "38:56"
+    },
+    "parentCompositionBoard": {
+      "id": "67:1121",
+      "mutatedByThisRole": false,
+      "observedHeightAfterChildReflowPx": 1369
+    }
+  },
+  "limitations": [
+    "Source calls GripVertical and X at13px with2px Lucide stroke; linked Figma glyph masters remain16px/1px within shared BareIconButton instances. Figma rejected nested size overrides. Shared children were preserved, the discrepancy is labeled Design ahead, and the independent verifier should keep it explicit unless the IconButton owner resolves it.",
+    "The last attempted final read-only tree request used synchronous mainComponent access in dynamic-page mode and failed without mutation. The current render, board bounds and sibling coordinates are in the immediately preceding successful response; the preceding successful build response contains the full board tree and recursive audit.",
+    "No global ledger write, product source edit, tests or independent verification were performed by this design role."
+  ],
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verifier": "/root/component_triads/object_card_verify",
+    "parent": "/root/component_triads",
+    "awaitingIndependentNativeAudit": true
+  }
+}

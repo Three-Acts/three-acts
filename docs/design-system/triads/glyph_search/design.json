@@ -1,0 +1,176 @@
+{
+  "artifact": "design",
+  "task": "glyph_search",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "46:79",
+      "name": "Icons",
+      "registryEntry": "KYhh7BX4OwVVbUPkaRwN7Z/46:79"
+    },
+    "actualAncestry": [
+      {
+        "id": "17:45",
+        "name": "Icon/Search",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:25",
+        "name": "Icon/Search",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:910",
+        "name": "Icon row 1",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "pageAssertion": "PASS — actual ancestor page of 17:45 is 46:79 (Icons)."
+  },
+  "master": {
+    "id": "17:45",
+    "name": "Icon/Search",
+    "type": "COMPONENT",
+    "bounds": {
+      "width": 16,
+      "height": 16
+    },
+    "directChild": {
+      "id": "17:46",
+      "name": "Icon/Search",
+      "type": "FRAME",
+      "width": 16,
+      "height": 16
+    },
+    "instanceIdentity": "Preserved. No master, component, instance, or vector IDs were changed or replaced.",
+    "componentProperties": "None added; the glyph remains a static decorative icon with no state or interaction API.",
+    "sourceGeometry": {
+      "viewBox": "0 0 24 24",
+      "primitives": [
+        {
+          "element": "path",
+          "d": "m21 21-4.34-4.34"
+        },
+        {
+          "element": "circle",
+          "cx": 11,
+          "cy": 11,
+          "r": 8
+        }
+      ],
+      "sourceStatus": "lucide-react 1.43.0 Search exports a React forwardRef SVG with default 24×24 size, strokeWidth 2, stroke=currentColor, and round caps/joins. The product SearchInput callsite explicitly uses size={14} and aria-hidden=true."
+    },
+    "liveVectors": [
+      {
+        "id": "17:47",
+        "bounds": {
+          "x": 11.10667,
+          "y": 11.10667,
+          "width": 2.89333,
+          "height": 2.89333
+        },
+        "vectorPathCount": 1,
+        "vectorPath": "M 2.8933334350585938 2.8933334350585938 L 0 0",
+        "sourcePrimitive": "path handle / stem segment, scaled to 16px from 24px"
+      },
+      {
+        "id": "17:48",
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "width": 10.66667,
+          "height": 10.66667
+        },
+        "vectorPathCount": 1,
+        "vectorPath": "cubic contour of the source circle, scaled to 16px from 24px",
+        "sourcePrimitive": "circle cx=11, cy=11, r=8"
+      }
+    ],
+    "geometryAssessment": "PASS — exactly two live VECTOR descendants represent the source stem and circle. Their scaled bounds and the screenshot are consistent with the source geometry. Family-level Icons verification independently records 39/39 source primitive-count parity and zero redrawn or modified source vectors.",
+    "strokeAndTokenBindings": {
+      "allVectorStrokes": "1px, ROUND caps, ROUND joins",
+      "boundStrokeVariable": {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "collectionId": "VariableCollectionId:6:97",
+        "resolvedType": "COLOR",
+        "paintBindings": "Both live vector stroke paints bind color to this variable."
+      },
+      "designStatus": "Design ahead — Figma catalog master is 16×16 / 1px optical stroke, while Lucide defaults to 24×24 / strokeWidth 2 and the current SearchInput requests 14px (nominal 1.17px stroke)."
+    }
+  },
+  "documentation": {
+    "surface": {
+      "id": "47:2",
+      "name": "Icons",
+      "pageId": "46:79"
+    },
+    "decision": "Reuse the existing Icons catalog documentation already verified PASS for the 39-glyph family. It names Search, records source-vs-design sizing, exposes the editable full-package/source paths, and remains truthfully marked Design ahead. No per-glyph documentation subtree or source text was added.",
+    "noGrid": "The prior family verification confirms the Icons page has zero GRID frames; catalog uses vertical Auto Layout and five horizontal Auto Layout rows. No layout changes were needed for this glyph."
+  },
+  "changes": {
+    "createdNodeIds": [],
+    "mutatedNodeIds": [],
+    "deletedNodeIds": [],
+    "reason": "Existing master, vector geometry, variable binding, catalog row, and documentation already satisfy the component-specific contract and Icons family PASS. Rebuilding or detaching would break preserved component and instance identity without fixing a defect.",
+    "productSourceFilesChanged": false,
+    "globalFigmaStateOverwritten": false
+  },
+  "statePatch": {
+    "pages": {
+      "Icons": "46:79"
+    },
+    "components": {
+      "Icon/Search": "17:45"
+    },
+    "nodes": {
+      "Icons/catalog": "47:12",
+      "Icons/searchCatalogCell": "47:25"
+    },
+    "patchType": "identity confirmation only; no ledger mutation required"
+  },
+  "visualReview": {
+    "liveScreenshot": "/tmp/three-acts-figma-triads/glyph_search/master-live.png",
+    "nodeId": "47:25",
+    "size": "131×40",
+    "observations": [
+      "The editable Search glyph and its Search label are visible in their existing catalog cell.",
+      "The magnifier has the circular lens and diagonal handle from the Lucide source; no clipping or overlapping content appears.",
+      "Master canvas remains a 16×16 intrinsic icon; no content container height or sizing was changed."
+    ],
+    "reusedFamilyRender": "/tmp/three-acts-figma-triads/icons/after-review.png",
+    "reusedFamilyEvidence": "The family-level render review shows the full 39-icon catalog and its document status / source context."
+  },
+  "checks": {
+    "livePageAncestry": "PASS — actual page ID 46:79 equals the registered Icons page.",
+    "componentIdAndInstancesPreserved": "PASS — master 17:45 remains the existing component; no IDs changed.",
+    "sourcePrimitiveShape": "PASS — live component contains the stem and circular lens; exact source source-path and circle are documented in code.json revision 1.",
+    "16pxAnd1pxOpticalStroke": "PASS — master 16×16; both vectors use 1px stroke with round cap and join.",
+    "themeColorBinding": "PASS — both stroke paints bind to Theme/color/text VariableID:6:216.",
+    "decorativeNoInteraction": "PASS — no new states, actions, button role, or child-slot API introduced.",
+    "sourceSizingReconciliation": "PASS — status remains Design ahead and accurately states 24px/2 source defaults and the 14px SearchInput callsite.",
+    "noNewGridOrContentFixedSizing": "PASS — no Figma mutation; existing catalog family audit confirms H/V Auto Layout and no GRID frames. Fixed dimensions are only the source-backed icon/vector geometry.",
+    "documentationReuse": "PASS — reused the existing family-level, editable source / status documentation."
+  },
+  "openIssues": []
+}

@@ -1,0 +1,350 @@
+{
+  "artifact": "design",
+  "task": "glyph_redo",
+  "revision": 5,
+  "codeRevision": 3,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-08",
+  "decision": "accepted_existing_redo_master_without_changes_and_added_owned_glyph_documentation_section",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "target": {
+      "id": "17:198",
+      "name": "Icon/Redo",
+      "type": "COMPONENT",
+      "bounds": {
+        "width": 16,
+        "height": 16
+      },
+      "absoluteRenderBounds": {
+        "x": 652,
+        "y": 566,
+        "width": 16,
+        "height": 16
+      }
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestry": [
+      {
+        "id": "17:198",
+        "name": "Icon/Redo",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "47:69",
+        "name": "Icon/Redo",
+        "type": "FRAME",
+        "width": 131,
+        "height": 40,
+        "layoutMode": "VERTICAL",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "102:913",
+        "name": "Icon row 4",
+        "type": "FRAME",
+        "width": 1216,
+        "height": 40,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME",
+        "width": 1216,
+        "height": 328,
+        "layoutMode": "VERTICAL",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME",
+        "width": 1280,
+        "height": 7254,
+        "layoutMode": "VERTICAL",
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "requestedPageAssertion": "PASS — live master ancestry resolves to PAGE 46:79 (Icons), matching the registered Icons page.",
+    "inspectedAtLive": "The final master read was current when this handoff was written; this role did not alter the master. The linked documentation section is separately re-read after its final text edit."
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "component": "Redo",
+      "publicExport": "Redo",
+      "implementationExport": "Redo",
+      "implementationExportIsAlias": false,
+      "viewBox": "0 0 24 24",
+      "width": 24,
+      "height": 24,
+      "fill": "none",
+      "stroke": "currentColor",
+      "defaultStrokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "paths": [
+        "M21 7v6h-6",
+        "M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"
+      ]
+    },
+    "liveMaster": {
+      "id": "17:198",
+      "dimensions": {
+        "width": 16,
+        "height": 16
+      },
+      "layoutSizing": {},
+      "vectors": [
+        {
+          "id": "17:200",
+          "bounds": {
+            "x": 10,
+            "y": 4.666654109954834,
+            "width": 4,
+            "height": 4
+          },
+          "path": "M 4 0 L 4 4 L 0 4",
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:201",
+          "bounds": {
+            "x": 2,
+            "y": 5.333345890045166,
+            "width": 12,
+            "height": 6
+          },
+          "path": "M 0 6 C 5.921189464667501e-16 4.408701101938884 0.6321409543355305 2.882577419281006 1.757359186808268 1.757359186808268 C 2.882577419281006 0.6321409543355305 4.408701101938884 2.3684757858670005e-15 6 0 C 7.476585229237874 0.0015036365948617458 8.900764544804892 0.5474391778310139 10 1.5333334604899087 L 12 3.333333333333333",
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeVariableId": "VariableID:6:216"
+        }
+      ],
+      "geometryMapping": [
+        "Source path M21 7v6h-6 scales by 16/24 to (14,4.667) → (14,8.667) → (10,8.667), exactly represented by vector 17:200 at x=10,y=4.6667 with local path M 4 0 L 4 4 L 0 4.",
+        "Source path M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7 scales to (2,11.333) → (8,5.333) → (12,6.867) → (14,8.667). Vector 17:201 represents the same two circular arcs as cubic segments and the final straight segment. The two source paths remain two native vectors."
+      ]
+    },
+    "sourceStatus": "Design ahead of shared source adoption and sizing: installed Lucide is 24×24 with strokeWidth 2; this canonical Figma master is 16×16 with a 1px optical stroke. The CMS does not directly use Redo; the related rich-text action imports the distinct Redo2 export at size 15.",
+    "distinction": "Redo and Redo2 are separate Lucide exports with different vectors. This master and specimen correspond only to Redo."
+  },
+  "tokenBindings": [
+    {
+      "nodeId": "17:200",
+      "property": "stroke color",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text",
+      "sourceOfName": "Current docs/design-system/figma-state.json maps Theme/color/text to VariableID:6:216; live native stroke alias read confirms the same id. The shared Icons report previously resolves the variable as a COLOR with STROKE_COLOR scope."
+    },
+    {
+      "nodeId": "17:201",
+      "property": "stroke color",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text",
+      "sourceOfName": "Current docs/design-system/figma-state.json maps Theme/color/text to VariableID:6:216; live native stroke alias read confirms the same id. The shared Icons report previously resolves the variable as a COLOR with STROKE_COLOR scope."
+    }
+  ],
+  "documentation": {
+    "decision": "Added an owned Icon/Redo documentation section by cloning the existing linked glyph-doc pattern. The section contains the actual linked Icon/Redo specimen and an exact, explicitly related Redo2 caller excerpt. It does not invent a direct Redo product callsite or imply Redo2 is the mapped glyph.",
+    "sourceStatus": "Design ahead",
+    "sourceStatusReason": "The canonical Figma catalog master uses 16×16 / 1px optical geometry while the source package default is 24×24 / 2 user units; the mapped Redo export has no direct CMS callsite. The related toolbar caller is separate Redo2 at 15px.",
+    "section": {
+      "id": "170:7390",
+      "name": "Glyph documentation · Icon/Redo",
+      "parentId": "47:2",
+      "actualAncestorPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "bounds": {
+        "x": 32,
+        "y": 6382,
+        "width": 1216,
+        "height": 334
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "itemSpacing": 12
+      },
+      "titleAndStatus": {
+        "rowId": "170:7391",
+        "titleTextId": "170:7392",
+        "title": "Icon/Redo",
+        "statusInstanceId": "170:7393",
+        "statusMainComponentId": "56:13",
+        "status": "Design ahead",
+        "sourcePathsTextId": "I170:7393;56:16",
+        "editableSourceProperty": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/redo.mjs · apps/cms/src/components/rich-text/rich-text-editor.tsx (related Redo2)"
+      },
+      "sourceAndSizingNoteId": "170:7394",
+      "mappedGlyphExample": {
+        "rowId": "170:7395",
+        "columnId": "170:7396",
+        "linkedMasterInstanceId": "170:7414",
+        "masterId": "17:198",
+        "mainComponentId": "17:198",
+        "specimenDescription": "Icon/Redo · 16×16 · decorative"
+      },
+      "relatedSourceBoundary": {
+        "columnId": "170:7401",
+        "headingId": "170:7402",
+        "heading": "Current related product action",
+        "explanationId": "170:7406",
+        "description": "RichTextToolbar currently imports Redo2, a separate Lucide export with different vectors. This exact source excerpt documents the related action, not a use of Icon/Redo. The Toolbar.Button owns its accessible name, shortcut, disabled state and redo behavior; the SVG stays decorative."
+      },
+      "codeExample": {
+        "instanceId": "170:7407",
+        "mainComponentId": "38:56",
+        "textId": "I170:7407;38:57",
+        "source": "apps/cms/src/components/rich-text/rich-text-editor.tsx:10,467-471",
+        "sourceAccuracy": "The editable code includes the exact current icon import line and related Redo2 toolbar JSX. It is explicitly not represented as an Icon/Redo caller.",
+        "lines": 7
+      },
+      "sourceAndCodeInstancesRemainLinked": true,
+      "screenshotReview": "PASS — live section screenshot shows editable source/status, the linked Redo glyph specimen, the Redo2 source boundary, and the code block without clipping."
+    },
+    "scopeAtCapture": {
+      "boardId": "47:2",
+      "boardLayout": "VERTICAL Auto Layout; HUG height; no GRID",
+      "boardHeight": 7254,
+      "boardChildCount": 19,
+      "lastSiblingAtCapture": {
+        "id": "170:7572",
+        "name": "Glyph documentation · Icon/Undo",
+        "x": 32,
+        "y": 6976,
+        "width": 1216,
+        "height": 246
+      },
+      "note": "Other owners appended their separate Type/Undo sections after this one. Their flow changes are auto-laid-out; this role did not move or edit those sibling sections."
+    }
+  },
+  "ownership": {
+    "owned": [
+      "Icon/Redo master 17:198 and existing vectors 17:200–17:201 (inspected; unchanged)",
+      "Glyph documentation · Icon/Redo section 170:7390 and its cloned/owned content"
+    ],
+    "createdNodeIds": [
+      "170:7390",
+      "170:7391",
+      "170:7392",
+      "170:7393",
+      "170:7394",
+      "170:7395",
+      "170:7396",
+      "170:7397",
+      "170:7398",
+      "170:7400",
+      "170:7401",
+      "170:7402",
+      "170:7406",
+      "170:7407",
+      "170:7414",
+      "I170:7393;56:14",
+      "I170:7393;56:15",
+      "I170:7393;56:16",
+      "I170:7407;38:57"
+    ],
+    "changedIds": [
+      "47:2",
+      "170:7390",
+      "170:7391",
+      "170:7392",
+      "170:7393",
+      "170:7394",
+      "170:7395",
+      "170:7396",
+      "170:7397",
+      "170:7398",
+      "170:7400",
+      "170:7401",
+      "170:7402",
+      "170:7406",
+      "170:7407",
+      "170:7414",
+      "I170:7393;56:14",
+      "I170:7393;56:15",
+      "I170:7393;56:16",
+      "I170:7407;38:57"
+    ],
+    "notChanged": [
+      "Icon/Redo master/vector geometry and bindings",
+      "shared icon/foundation variables and styles",
+      "other glyph masters and sections",
+      "product source files"
+    ],
+    "mutationSummary": "Appended an owned vertical/HUG section to Icons board 47:2, cloned the existing reusable Doc/CodeSync Design ahead instance and Doc/CodeExample, linked a new Icon/Redo specimen instance, removed the copied Checkbox specimen from the clone, and replaced cloned editable text. The existing master, shared library definitions and product source were not modified."
+  },
+  "validation": {
+    "targetResolvesAndNameMatches": "PASS — current live node 17:198 is COMPONENT Icon/Redo at 16×16.",
+    "requestedPageMatchesActualAncestor": "PASS — actual page is 46:79 Icons.",
+    "exactSourceGeometryAndPrimitiveCount": "PASS — the native arrow path exactly maps the source; the arc path is represented by two cubic arc segments and a final line; 2 source paths / 2 native vectors.",
+    "canonicalDimensionsAndOpticalStroke": "PASS — master bounds are 16×16; both live vectors use 1px center strokes, round caps and joins, with no fills.",
+    "sharedForegroundVariable": "PASS — both live vector stroke paints alias VariableID:6:216 / Theme/color/text.",
+    "sectionIdentityAndHierarchy": "PASS — section 170:7390 is a child of board 47:2 on page 46:79; it uses vertical Auto Layout, fill width and HUG height.",
+    "linkedParts": "PASS — the CodeSync instance resolves to 56:13, the CodeExample instance to 38:56, and the specimen instance main component to 17:198.",
+    "documentationTruth": "PASS — editable code and notes identify the actual Redo2 source action as distinct; no direct Icon/Redo product caller is claimed.",
+    "render": "PASS — reviewed fresh live exports for the catalog cell and glyph documentation section.",
+    "mutations": "Master unchanged; only the new owned docs section was added to the shared Icons board."
+  },
+  "evidence": {
+    "sourceContract": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/code.json",
+    "sourceProof": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/source-proof.json",
+    "liveMasterNativeResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/responses/inspect-master-current.response.json",
+    "liveMasterNativeRead": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/reads/inspect-master-current.native.json",
+    "liveSectionNativeResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/responses/inspect-final-section-latest.response.json",
+    "liveSectionNativeRead": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/reads/inspect-final-section-current.native.json",
+    "renders": {
+      "catalogCell": {
+        "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/renders/live-master.png",
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/responses/master-screenshot-current.response.json",
+        "dimensions": "524×160",
+        "nativeNodeId": "47:69",
+        "observation": "Current catalog cell shows the Redo arrow and label without clipping."
+      },
+      "glyphDocumentation": {
+        "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/renders/glyph-doc-section.png",
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/responses/section-screenshot-latest.response.json",
+        "dimensions": "1568×431",
+        "nativeNodeId": "170:7390",
+        "observation": "Current section render displays the mapped glyph and source note; related Redo2 code wraps inside the source block with no clipping."
+      }
+    }
+  },
+  "limitations": [
+    "The current CMS has no direct Redo import or JSX callsite. The section intentionally documents the separately exported Redo2 toolbar action as related source and labels that distinction in both editable text and its code panel.",
+    "The standalone glyph master is not a product toolbar composition; the source-supported composition shown is the real Redo2 toolbar excerpt."
+  ]
+}

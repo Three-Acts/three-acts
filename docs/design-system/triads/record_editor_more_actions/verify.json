@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_more_actions",
+  "role": "verify",
+  "agent": "/root/component_triads/record_editor_more_actions_verify",
+  "status": "inconclusive_pending_canonical_glyph",
+  "updatedAt": "2026-11-08T02:08:02Z",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+  "sourceContract": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/code.json",
+    "sha256": "e41076df152fcc478b79a483f34964afa7d8ad818527bce0e72dcc8e6c7056c5",
+    "sourceHashesMatch": true,
+    "api": "RecordEditor.MoreActions is a zero-prop contextual part exported through the RecordEditor namespace; no public menu subparts or open-state props."
+  },
+  "designContract": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/design.json",
+    "statusAtRead": "ready_for_independent_verification",
+    "codeArtifactHashMatches": true
+  },
+  "nativeEvidence": {
+    "method": "One read-only snapshot through scripts/figma/triads/desktop-call.mjs using shared broker; no direct MCP or manual lease.",
+    "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794103390792-d5436c9e-a913-4218-a608-229fcbb0e0ce.json",
+    "nativeSuccess": true,
+    "pageSwitch": "Components — Layout (6:273)",
+    "mutations": 0,
+    "limitations": [
+      "Icons page recursive traversal has an unrelated stale sublayer I152:6536;17:83; the named target Icon/Ellipsis 17:144 and all owned MoreActions trees were readable.",
+      "Canonical Icon/EllipsisVertical master is still pending its separate design handoff and is not yet linked."
+    ]
+  },
+  "checks": {
+    "sourceBehavior": "pass: compact and collection visibility, duplicate/discard/delete gates and callbacks, busy disabled trigger all match code contract and docs.",
+    "publicApiAndContexts": "pass: no invented props/children/slots; docs accurately identify EditorSource and Root/Scope context needs.",
+    "linkedMaster": "pass: exactly one MoreActions master 170:7420 under master board 170:7387 on Masters 60:2; named component renders as vertical 15px three-dot control. Pending correction: internal dots 170:7421-7424 are private vectors rather than a linked canonical Icon/EllipsisVertical instance.",
+    "linkedInstances": "pass: closed, open-state and composition triggers resolve to MoreActions master 170:7420; Root and Header composition resolve to 63:1659 and 12:99.",
+    "canonicalGlyph": "pending: current master must link to the separate Icon/EllipsisVertical component after its design handoff. Existing horizontal Icon/Ellipsis 17:144 is separately named and preserved.",
+    "ancestry": "pass: documentation 170:7867 is on Components — Layout 6:273; component is on Masters 60:2. Existing family board 69:404 is on Components — Layout 6:273.",
+    "documentation": "pass: distinct named section; source status/path are editable instance properties, status says Synced (manual), code instance reflects actual redirect-settings caller; no duplicated MoreActions family header found.",
+    "syncTruth": "pass: Source property is apps/cms/src/components/editor/record-editor.tsx; status is explicitly represented by a manual Doc / Code sync instance. Code example matches actual local Provider caller.",
+    "recursiveLayout": "pass: recursive GRID audit empty for owned board, component, docs, family board and composition. Popup and items use HUG sizing; popup min-width160; no fixed/max height; row dimensions 28px.",
+    "tokensAndStyles": "pass: existing aliases/bindings observed for surface/text/min-height/radii/borders/spacing and CMS/Popup effect style; no token/style mutation reported.",
+    "render": "pass pending glyph linkage: fresh live screenshots are readable and composed correctly; trigger has correct vertical dots, menu alignment and labels. Re-capture after linking canonical master.",
+    "duplicatesAndOverlap": "pass: no MoreActions section exists inside existing family board; exactly one MoreActions master found on Masters; no sibling overlap around owned docs/master boards."
+  },
+  "blockingFinding": {
+    "severity": "required dependency / incomplete acceptance",
+    "node": "170:7420",
+    "detail": "The current trigger’s dots are a private vector frame (170:7421 with ellipses 170:7422–170:7424); no linked Icon/EllipsisVertical main component exists in this snapshot. Parent identified the separate canonical glyph task and instructed verifier not to PASS until the linked master is present and rechecked.",
+    "requiredRecheck": [
+      "Check each current MoreActions instance resolves its nested glyph to the new Icon/EllipsisVertical master.",
+      "Freshly inspect and render master, docs and popup after link.",
+      "Confirm original horizontal Icon/Ellipsis master 17:144 remains untouched."
+    ]
+  },
+  "screenshots": [
+    "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/verify-master-board.png",
+    "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/verify-component.png",
+    "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/verify-documentation.png",
+    "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/verify-popup.png"
+  ],
+  "finalVerdict": "INCONCLUSIVE pending Icon/EllipsisVertical design handoff and linked-instance recheck. No product source, tests, Git or Figma mutations."
+}

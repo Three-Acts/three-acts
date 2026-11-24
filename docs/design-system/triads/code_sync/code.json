@@ -1,0 +1,117 @@
+{
+  "agent": "code_sync_code",
+  "scope": "read_only_source_and_contract_research",
+  "component": {
+    "name": "Doc / Code sync",
+    "kind": "Figma documentation component; no product React implementation found",
+    "contractSource": "docs/design-system/rebuild-contract.md",
+    "productSourceExport": null,
+    "runtimeProps": null,
+    "runtimeJsx": null,
+    "sourceFinding": "The repository contract defines the reusable Figma documentation treatment and its manual status semantics, but no application component/API for Doc / Code sync. Do not invent a JSX component or imply runtime, GitHub, or automatic Figma synchronization."
+  },
+  "figmaContract": {
+    "titleRow": "Each public component/family board has a title row containing this reusable status doc.",
+    "statusChoices": [
+      "Synced",
+      "Design ahead",
+      "Code ahead",
+      "Not in code"
+    ],
+    "sourcePaths": "Editable source-path text is required.",
+    "claimModel": "Status is a manually reviewed claim; it does not report automatic Figma/GitHub sync.",
+    "nativeCodeConnect": "Unavailable on the current Figma plan; keep distinct from this manual documentation component."
+  },
+  "statusSemantics": {
+    "evidenceBoundary": "The contract explicitly names all four choices and calls status a reviewed claim. It does not formally define every label. The operational meanings below are conservative interpretations for consistent manual review, not source API or automation behavior.",
+    "Synced": {
+      "operationalMeaning": "After comparing the current design against the linked current source, no material API, geometry, state, or behavior mismatch remains for the documented scope.",
+      "evidenceType": "Interpretation of the reviewed-claim requirement."
+    },
+    "Design ahead": {
+      "operationalMeaning": "The documented design includes an intended/accepted change that has not yet been reconciled in corresponding source usage.",
+      "explicitContractExample": "New 16px/1px icon-master geometry is Design ahead until the corresponding code usage is reconciled; source-specific 12/13/14px instances retain explicit code geometry until updated.",
+      "evidenceType": "Directly specified in rebuild-contract.md lines 21-24."
+    },
+    "Code ahead": {
+      "operationalMeaning": "Current source already implements a public API, visual state, or behavior that the linked design documentation does not yet represent.",
+      "evidenceType": "Interpretation of the status label and reviewed-claim requirement; no automatic detection is specified."
+    },
+    "Not in code": {
+      "operationalMeaning": "The documented Figma item is design-only or illustrative and has no current application-source counterpart; this is not by itself a claim that implementation is overdue.",
+      "evidenceType": "Interpretation of the status label and contract requirement that the claim be reviewed."
+    }
+  },
+  "documentationStyleConstraints": {
+    "title": "20px font / 28px line-height",
+    "body": "12px font / 16px line-height",
+    "productUi": "11.5px, dense; do not change product UI typography to match documentation styles.",
+    "source": "docs/design-system/rebuild-contract.md lines 25-26",
+    "statusSizing": "No status-chip or source-path dimensions are specified in product source. Keep labels and editable path text content-hugging; do not claim a code-backed fixed size."
+  },
+  "sourceExamplesAndExceptions": {
+    "buttonLoading": {
+      "finding": "Button has no loading prop or component Loading state. A loading presentation is caller composition: the login call site disables Button and swaps its child label while isLoading is true.",
+      "exactJsx": "<Button className=\"mt-2 w-full\" disabled={isLoading} size=\"md\" type=\"submit\" variant=\"primary\">{isLoading ? \"Signing in…\" : \"Log in\"}</Button>",
+      "source": "apps/cms/src/screens/login-screen.tsx:68-70",
+      "apiEvidence": "apps/cms/src/components/atoms/button.tsx:6-14 defines native button props plus render, size, and variant; no loading prop."
+    }
+  },
+  "currentLedgerReferences": {
+    "source": "docs/design-system/figma-state.json",
+    "keys": {
+      "Doc/CodeSync/Synced": "56:9",
+      "Doc/CodeSync/Design ahead": "56:13",
+      "Doc/CodeSync/Code ahead": "56:17",
+      "Doc/CodeSync/Not in code": "38:51",
+      "Doc / Code sync": "48:2"
+    },
+    "note": "Ledger IDs provide lookup context only; the designer/verifier must inspect the live current artifact before relying on them."
+  },
+  "acceptanceChecks": [
+    "Expose exactly the four manual status choices named by the contract.",
+    "Make source-path text directly editable.",
+    "Avoid language, visual indicators, or examples that imply automatic synchronization or native Code Connect.",
+    "Do not label a status Synced without reviewing current linked source against the documented design; record genuine differences honestly.",
+    "Represent Button Loading only as a caller-level composition such as disabled plus conditional children; do not add or document a Button loading prop/state.",
+    "Keep the status/path documentation content-hugging; use contract typography for docs and preserve 11.5px product UI."
+  ],
+  "evidence": [
+    {
+      "path": "docs/design-system/rebuild-contract.md",
+      "lines": "14-16",
+      "supports": "The four labels, editable source paths, and explicitly manual/reviewed claim model."
+    },
+    {
+      "path": "docs/design-system/rebuild-contract.md",
+      "lines": "21-24",
+      "supports": "Source/design geometry boundary and an explicit Design ahead example for icon masters."
+    },
+    {
+      "path": "docs/design-system/rebuild-contract.md",
+      "lines": "25-28",
+      "supports": "Documentation and product typography hierarchy plus general content sizing constraints."
+    },
+    {
+      "path": "docs/design-system/rebuild-contract.md",
+      "lines": "30-38",
+      "supports": "Review proof requirements and the separate plan-blocked Code Connect capability."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/button.tsx",
+      "lines": "6-14",
+      "supports": "Button's declared props/defaults and absence of a loading prop."
+    },
+    {
+      "path": "apps/cms/src/screens/login-screen.tsx",
+      "lines": "68-70",
+      "supports": "Loading as caller composition: disabled plus conditional child label."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "lines": "453-456, 581-582",
+      "supports": "Current ledger lookup IDs for the status components and documentation component."
+    }
+  ],
+  "verification": "Read-only source and contract inspection only. No product code, Figma content, tests, or build output changed or run."
+}

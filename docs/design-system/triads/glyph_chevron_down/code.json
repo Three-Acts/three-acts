@@ -1,0 +1,146 @@
+{
+  "artifact": "code",
+  "task": "glyph_chevron_down",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/ChevronDown",
+    "nodeId": "17:18",
+    "name": "Icon/ChevronDown",
+    "kind": "single decorative vector glyph"
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 2-5, 26-29; installed version 1.43.0 and package entry points"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 569; named ESM export ChevronDown re-exports ./icons/chevron-down.mjs"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/chevron-down.mjs",
+      "evidence": "lines 10-18; icon data name, 24-unit size, one path and generated forwardRef export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-25; factory returns a React.forwardRef component and sets displayName from the icon name"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-53; size/context defaults, width-height handling, stroke and aria prop forwarding"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; SVG defaults including currentColor and round line caps/joins"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-18, 23-49; viewBox, effective stroke width and SVG attribute construction"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "ChevronDown entry; supplied raw 24x24 single-path SVG donor geometry (line 1, JSON is one line)"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "evidence": "lines 54 and 82; two decorative 12px uses, second rotates while popup is open"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/split-button.tsx",
+      "evidence": "lines 30-40 and 72-79; 14px SplitButton glyph and 13px MenuButton glyph"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/number-input.tsx",
+      "evidence": "lines 34-42; 11px decrement glyph inside NumberField.Decrement"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "esmEntry": "dist/esm/lucide-react.mjs",
+    "perIconModule": "dist/esm/icons/chevron-down.mjs",
+    "peerReact": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "publicComponentApi": {
+    "import": "import { ChevronDown } from \"lucide-react\";",
+    "export": "Named public export ChevronDown; implementation export is also ChevronDown (not an alias). React.forwardRef SVG component; ref target SVGSVGElement.",
+    "props": "LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. SVG attributes such as width, height, strokeWidth, color, className, aria-hidden, aria-label, role, and title are forwarded.",
+    "childrenAndState": "No state, variants, interaction or caller content slot is required for the glyph. It accepts SVG children through the generic Lucide wrapper; product callers use ChevronDown as an icon child and give the containing control its accessible name.",
+    "a11y": "If no accessible prop/title/children is supplied, Lucide renders aria-hidden=\"true\". Several callsites set aria-hidden explicitly; otherwise the wrapper default keeps the glyph decorative. The interactive menu/button owns labeling and behavior."
+  },
+  "sourceVector": {
+    "name": "chevron-down",
+    "viewBox": "0 0 24 24",
+    "sizeData": {
+      "width": 24,
+      "height": 24
+    },
+    "primitives": [
+      {
+        "type": "path",
+        "d": "m6 9 6 6 6-6",
+        "geometry": "One open chevron stroke: (6,9)→(12,15)→(18,9)."
+      }
+    ],
+    "svgDefaults": {
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "effectiveScreenStroke": "At normal scaling, stroke px = 2 × rendered SVG px / 24. size={11}: 0.917px; size={12}: 1px; size={13}: 1.083px; size={14}: 1.167px. absoluteStrokeWidth changes that scaling when requested; it is not used at inspected callsites.",
+    "designContract": {
+      "frame": "16×16px",
+      "opticalStroke": "1px",
+      "geometry": "Preserve the supplied path and source proportions, mapping the 24×24 source coordinate space uniformly to the 16×16 Figma frame (2/3 scale). The resulting path occupies x=4–12, y=6–10 before stroke expansion; do not redraw the chevron.",
+      "sourceDesignReconciliation": "Design ahead of default Lucide runtime size 24px/2-unit stroke. Source uses size 11–14px at the inspected callsites; the 12px callsite happens to render a nominal 1px stroke, while the catalog contract remains 16px/1px."
+    },
+    "color": {
+      "runtime": "currentColor; inherits parent CSS text color unless color/stroke is explicitly overridden.",
+      "figmaAlias": "Theme/color/text (VariableID:6:216), shared Icons catalog foreground binding; Dark mode aliases to color/neutral/efefee. The alias is a theme choice in Figma; runtime glyphs can inherit any caller text color."
+    }
+  },
+  "runtimeCallsites": [
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "line": 54,
+      "jsx": "<ChevronDown aria-hidden=\"true\" size={12} />",
+      "context": "Account menu trigger"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "line": 82,
+      "jsx": "<ChevronDown aria-hidden=\"true\" className=\"transition-transform group-data-popup-open:rotate-180\" size={12} />",
+      "context": "Publish button popup indicator; rotates on open"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/split-button.tsx",
+      "line": 39,
+      "jsx": "<ChevronDown size={14} />",
+      "context": "SplitButton menu trigger"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/split-button.tsx",
+      "line": 78,
+      "jsx": "<ChevronDown size={13} />",
+      "context": "MenuButton trigger"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/number-input.tsx",
+      "line": 41,
+      "jsx": "<ChevronDown size={11} />",
+      "context": "NumberField decrement control; accessible label is on the parent control"
+    }
+  ],
+  "usageExample": "import { ChevronDown } from \"lucide-react\";\n\n<Menu.Trigger aria-label=\"More publish options\">\n  <ChevronDown size={14} />\n</Menu.Trigger>",
+  "acceptanceChecks": [
+    "Keep node 17:18 linked as Icon/ChevronDown; this glyph has no variants, properties, state or independent interaction.",
+    "Preserve exactly one path with d=\"m6 9 6 6 6-6\", source viewBox 0 0 24 24, fill none, currentColor stroke, 2-unit source stroke and round cap/join.",
+    "Meet the shared Figma glyph target at 16×16px with 1px optical stroke, bound to Theme/color/text (VariableID:6:216); preserve Dark alias color/neutral/efefee and exact path proportions.",
+    "Treat inspected runtime sizes 11px, 12px, 13px and 14px as caller sizing, not the canonical Figma master size. Explicitly report the 16px/1px catalog as Design ahead of the React defaults/callsites.",
+    "Keep caller behavior/accessibility on the composed button/menu: source glyph is decorative and Lucide defaults aria-hidden when no accessible prop is supplied."
+  ]
+}

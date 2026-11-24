@@ -1,0 +1,103 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_x",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "sharedIconsCodeRevision": 2,
+  "sharedIconsDesignRevision": 3,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/X source geometry, live Figma master, shared foreground binding, references, and rendered catalog cell independently match the documented 16×16/1px design-ahead contract.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "iconModule": "node_modules/lucide-react/dist/esm/icons/x.mjs exports the public X component data with size 24 and two paths: M18 6 6 18; m6 6 12 12.",
+      "publicExport": "node_modules/lucide-react/dist/esm/lucide-react.mjs:1807 exports X from ./icons/x.mjs (not an alias to a different implementation).",
+      "runtimeDefaults": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs:8-17 sets 24×24, viewBox 0 0 24 24, fill none, stroke currentColor, stroke-width 2, round cap and join.",
+      "callerScan": "Independent scan found 9 X callsites in apps/cms/src; explicit sizes span 11–15px (mostly 13px). The code artifact's RecordEditor example at lines 828-832 renders X size 14 inside an aria-labeled BareIconButton."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "readScope": "*",
+      "scopeReason": "The single read-only call enumerated shared component instances across pages and resolved the shared color variable; global scope protects that cross-page/shared-resource read.",
+      "target": {
+        "id": "17:12",
+        "name": "Icon/X",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16
+      },
+      "actualAncestorPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestry": [
+        "17:12 COMPONENT Icon/X",
+        "47:15 FRAME Icon/X",
+        "102:910 FRAME Icon row 1",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "nativeVectors": [
+        {
+          "id": "17:14",
+          "localBounds": "x=4,y=4,w=8,h=8",
+          "path": "M 8 0 L 0 8",
+          "strokeWeight": 1,
+          "cap": "ROUND",
+          "join": "ROUND",
+          "fills": 0,
+          "strokeColorVariable": "VariableID:6:216"
+        },
+        {
+          "id": "17:15",
+          "localBounds": "x=4,y=4,w=8,h=8",
+          "path": "M 0 0 L 8 8",
+          "strokeWeight": 1,
+          "cap": "ROUND",
+          "join": "ROUND",
+          "fills": 0,
+          "strokeColorVariable": "VariableID:6:216"
+        }
+      ],
+      "geometryMapping": "At 16/24 scale, source M18 6 6 18 maps to (12,4)→(4,12), represented by vector 17:14; source m6 6 12 12 maps to (4,4)→(12,12), represented by vector 17:15.",
+      "boundVariable": {
+        "id": "VariableID:6:216",
+        "collection": "Theme",
+        "name": "color/text",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ]
+      },
+      "instances": {
+        "resolvedCount": 48,
+        "allMainComponentIdsMatch": true,
+        "mainComponentId": "17:12"
+      },
+      "callMethod": "One official use_figma read-only call under the global lock; it asserted target ancestry ends at PAGE 46:79 and made no mutations.",
+      "render": {
+        "file": "/tmp/three-acts-figma-triads/glyph_x/live-master.png",
+        "dimensions": "131×40",
+        "result": "Reviewed the catalog cell: visible X glyph and label, without clipping or stray geometry."
+      }
+    },
+    "sharedIconsReport": "The shared Icons independent verification is PASS for all 39 masters, confirms expected keys resolve, preserved source-vector primitive counts, 16×16/1px masters, and shared foreground VariableID:6:216. The live read here separately verified both X vectors and its 48 current references."
+  },
+  "checks": {
+    "SourceExportViewBoxAndNativeStroke": "PASS — package ESM source and runtime defaults directly confirm X export, 24×24 viewBox, two source path commands, 2-unit stroke, currentColor, and round caps/joins.",
+    "StableMasterIdentityAndActualPage": "PASS — live node 17:12 is COMPONENT Icon/X; ancestry ends at PAGE 46:79 (Icons), matching the declared target.",
+    "SourceGeometryAndPrimitiveParity": "PASS — both live vector paths map exactly to the two source diagonals at 16/24 scale; 2 source paths / 2 native vectors.",
+    "CanonicalBoundsAndOpticalStroke": "PASS — component is 16×16; both vectors use 1px round strokes and no fills.",
+    "BoundColorAlias": "PASS — both stroke paint aliases resolve live to VariableID:6:216 / Theme/color/text, with STROKE_COLOR scope.",
+    "ComponentReferences": "PASS — all 48 returned instances resolve back to mainComponentId 17:12.",
+    "ActualRender": "PASS — reviewed the live catalog-cell screenshot supplied with the no-change design handoff; glyph and label render without clipping.",
+    "NoMutation": "PASS — the verifier made no Figma or product-source changes."
+  },
+  "findings": [],
+  "limitations": []
+}

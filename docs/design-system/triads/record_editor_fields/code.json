@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_fields",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for public RecordEditor.Fields and its schema-driven mapping into private per-field controls. No product source, Figma content, or tests were changed/run by this CODE role.",
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "title": "RecordEditor.Fields",
+    "kind": "public part",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor.tsx"
+    ],
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "ownershipBoundary": "This task owns the public Fields part and its source anatomy. RecordEditor.Content, the workspace composition, and DefaultLayout reuse Fields through Content; they retain their own composition ownership. FieldSlot and FieldControl are implementation details or separately owned components, not Fields slots/props."
+  },
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "gitHead": "bef0c41925f563d8d7686595e7f156df4099c83e",
+    "primary": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "881-903, 905-943",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "facts": [
+        "Fields is exported as a zero-argument function. It reads collection, record presence, statusIssue, and fieldErrors through the editor session selectors; it declares no props, children parameter, ref, custom callback, or named slot.",
+        "Fields returns null when there is no collection or no record. With an active record it groups collection.fields using isEditable(collection), builds a field-key to message map, and returns a fragment containing one EditorSection per nonempty group.",
+        "Status-issue messages are inserted first and fieldErrors second; when both name the same key, the fieldErrors message is the final value passed to that FieldSlot.",
+        "Each generated section uses level={3} and group.title. Its fields are mapped in group order to private FieldSlot instances, keyed by field.key; no public FieldSlot element or component API is exported.",
+        "FieldSlot subscribes separately to the selected record id, collection id, current field value, live snapshot value, upload state, title-linked slug state, and references to a slug. It returns null without a record id; otherwise it memo-renders FieldControl with session actions and those derived values.",
+        "Fields itself does not call useEditorUi. Its session selectors require useEditorSource, which uses an explicit RecordEditor.Provider source when present or the surrounding WorkspaceProvider source. The real callers render Fields through Content under Root; this contract does not invent a Fields-specific Root prop or requirement.",
+        "The public editor barrel re-exports the module as the RecordEditor namespace. The consumer symbol is <RecordEditor.Fields />."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/editor/field-groups.ts",
+        "lines": "1-29",
+        "sha256": "8c1d91bf476f58693488ad619ab544a1bf4cfa0beb92984ac561962b87175f28",
+        "facts": [
+          "groupEditorFields keeps registry order within each destination group.",
+          "For a noneditable collection, it returns one Details group containing all fields, or no groups when the schema is empty.",
+          "For an editable collection, fields whose key starts with seo, meta, og, search, canonical, or schema (case-sensitive regex /^(seo|meta|og|search|canonical|schema)/) go to Search and sharing first; media types asset, image, image-gallery, video, and file go to Media; keys author, category, tags, publishedAt, readingTime, featured, and sortOrder go to Publishing; all remaining fields go to Content.",
+          "Editable group order is Content, Media, Publishing, Search and sharing. Empty groups are removed. These headings are calculated from schema data and editability, not public variants or caller props."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "34-60, 139-153, 155-475",
+        "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "facts": [
+          "FieldControl is a separate renderer for one CmsField. Its FieldControlProps (field, fields, value, liveValue, recordId, readOnly, error, uploadingField, callbacks, slug/reference metadata and optional collection metadata) belong to FieldControl and are not props on RecordEditor.Fields.",
+          "FieldControl selects its control from the current CmsField type, cardinality, format, and read-only conditions: reference/multiple and structured/object controls; markdown; link, image/gallery, video/file, asset; JSON/JSON-LD, rich-text and tags formats; read-only display; and primitive textarea, boolean, number, select, slug, datetime or text controls.",
+          "Whole-collection read-only comes from Fields' editable result; FieldControl also applies isReadOnlyField(field), so an individually computed/read-only field may display without editing in an otherwise editable collection.",
+          "FieldControl is memoized as MemoFieldControl in the parent module. Lazy controls may expose their own loading states; they are implementation details of a chosen schema field, not named Fields states or variants."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/editor-section.tsx",
+        "lines": "4-15",
+        "sha256": "4913fce0f7ed1e7b4efccb602a5fc660421634344edb579fa105d342e7052a8a",
+        "facts": [
+          "Each Fields group is a semantic section with a level-3 h3 heading. EditorSection base classes are border-b border-cms-line px-4 py-4 last:border-b-0; the heading uses mb-4 and eyebrowClass; children follow unchanged."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/form-field.tsx",
+        "lines": "40-76",
+        "sha256": "a430b03a01429f6ca590e5c2c1a5295c25fcfada0f4139ad12c2ea35359601ae",
+        "facts": [
+          "Most field-control branches wrap their label, optional description, control, and validation message in FormField. Its root is a grid with gap-1.5, mb-4 and last:mb-0; individual composite controls can provide their own nested layout.",
+          "When a FieldSlot passes an external field error, FormField marks its Base UI Field.Root invalid and renders the error message below that control."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "70-70",
+        "sha256": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+        "facts": [
+          "EditorSection's eyebrowClass is text-ui font-medium uppercase tracking-label text-cms-text; this is the section-heading style, not a Fields-level typography prop."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-1",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+        "facts": [
+          "The editor barrel exports record-editor.tsx as namespace RecordEditor."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "999-1020, 1087-1116",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+        "facts": [
+          "Content defaults its body to Fields, Relations, and Details, in that order. If caller children are supplied, they replace this default body; Content does not inject Fields alongside them.",
+          "DefaultLayout uses Content, so it reaches Fields through Content's default body rather than rendering Fields directly."
+        ]
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "lines": "8-36",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+        "facts": [
+          "The main workspace caller composes Root and RecordEditor.Content with no custom children; therefore Content supplies Fields, Relations, and Details by default."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "297-322",
+        "sha256": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56",
+        "facts": [
+          "The alternate settings caller supplies RecordEditor.Provider source={editorSource}, then Root and Content with no custom children; Content supplies the same Fields default under that explicit source."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "9-25, 58-79",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "facts": [
+          "Source tokens used by the grouped child UI include --color-cms-line #2A2929, --color-cms-text #EFEFEE, and text-ui at 11.5px/16px. These are source token semantics; native Figma variable bindings require native verification."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/editor/field-groups.ts": "8c1d91bf476f58693488ad619ab544a1bf4cfa0beb92984ac561962b87175f28",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "apps/cms/src/components/editor/editor-section.tsx": "4913fce0f7ed1e7b4efccb602a5fc660421634344edb579fa105d342e7052a8a",
+      "apps/cms/src/components/atoms/form-field.tsx": "a430b03a01429f6ca590e5c2c1a5295c25fcfada0f4139ad12c2ea35359601ae",
+      "apps/cms/src/components/atoms/styles.ts": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "apps/cms/src/components/editor/index.ts": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+      "apps/cms/src/screens/editor-pane.tsx": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+      "apps/cms/src/components/settings/redirect-settings-view.tsx": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+    }
+  },
+  "publicApi": {
+    "name": "RecordEditor.Fields",
+    "export": "export function Fields()",
+    "import": "import { RecordEditor } from '../components/editor'; render <RecordEditor.Fields />.",
+    "propsType": "No parameter / no public props. The function takes no arguments.",
+    "children": "None. Fields produces its own session-derived sequence of grouped sections; it does not accept, inspect, clone, reorder, or expose field children.",
+    "nativeProps": "No native HTML tag props, className, style, ref, data attributes, variants, or callback props are declared or forwarded.",
+    "namedSlots": "None. Private FieldSlot is an internal mapping function, not a composable export or slot API.",
+    "dynamicDataBoundary": "Field names, types, labels, descriptions, options, required markers, values, live values, upload state, read-only status, and issue messages are read from the current record session and collection schema. They are not supplied as Fields props. A native Figma sample schema/value set is specimen authoring data only, not a React component property API.",
+    "relatedComponentBoundary": "FieldControl and FieldControlProps are a distinct one-field renderer API. Fields internally supplies their data/actions through private FieldSlot. Do not copy FieldControl's props onto RecordEditor.Fields."
+  },
+  "behavior": {
+    "sourceContext": "Selectors call useEditorSource. The surrounding app's WorkspaceProvider supplies the workspace source, or RecordEditor.Provider source={...} supplies an explicit alternate source. Fields does not call useEditorUi itself. Its two real screen compositions render it through Content beneath Root.",
+    "recordGate": "If collection is null/undefined or view.record is null, Fields returns null. There is no loading/error placeholder in Fields; the parent screen/editor handles those states.",
+    "editableCollection": "isEditable(collection) controls schema grouping and passes readOnly={!editable} to each FieldControl.",
+    "schemaGrouping": "Editable schema fields are partitioned into Content, Media, Publishing, and Search and sharing in that order, with empty sections omitted. The mapping uses field type and field key; it preserves each destination group's schema order. Noneditable schemas use a single Details group, preserving the entire schema order.",
+    "issueMessages": "Inline error map combines statusIssue.fields and fieldErrors keyed by field name. fieldErrors is inserted second and takes precedence for duplicate keys. The resolved error is passed to the matching FieldControl/FormField.",
+    "perFieldSubscriptions": "FieldSlot separately selects current value, live snapshot value, upload marker, and slug/reference-derived state for each field. The MemoFieldControl wrapper prevents unrelated field-value changes from forcing all field-control components to render.",
+    "readOnlyNuance": "Collection-wide noneditable mode is passed to FieldControl, which also applies isReadOnlyField(field). Thus individual schema-computed/read-only fields can be displayed read-only in an otherwise editable group. Some media controls manage their own read-only presentation.",
+    "noAuthoredVariantSet": "The source defines session/schema-driven content and gates, not a visual variant prop or fixed Fields states. Editable/read-only, empty, error, and schema-control combinations are states arising from current session data."
+  },
+  "render": {
+    "element": "A React fragment with zero or more EditorSection components; no Fields-level wrapper element.",
+    "jsx": "export function Fields() {\n  const collection = useEditor(selectCollection);\n  const hasRecord = useEditor(selectHasRecord);\n  const issue = useEditor(selectStatusIssue);\n  const fieldErrors = useEditor(selectFieldErrors);\n  if (!collection || !hasRecord) return null;\n  const editable = isEditable(collection);\n  const errors = new Map<string, string>();\n  for (const item of issue?.fields ?? []) errors.set(item.field, item.message);\n  for (const item of fieldErrors) errors.set(item.field, item.message);\n  return (\n    <>\n      {groupEditorFields(collection.fields, editable).map((group) => (\n        <EditorSection key={group.title} level={3} title={group.title}>\n          {group.fields.map((field) => (\n            <FieldSlot editable={editable} error={errors.get(field.key)} field={field} fields={collection.fields} key={field.key} />\n          ))}\n        </EditorSection>\n      ))}\n    </>\n  );\n}",
+    "fieldSlotJsx": "<MemoFieldControl collectionId={collectionId ?? undefined} error={error} field={field} fields={fields} onAssetUpload={actions.uploadAsset} onGalleryItemUpload={actions.uploadGalleryItem} onGalleryUpload={actions.uploadGallery} onUpdateValue={actions.updateValue} liveValue={liveValue} readOnly={!editable} recordId={recordId} references={references ?? undefined} slugFromTitle={slugFromTitle} uploadingField={uploading} value={value} />",
+    "groupWrapper": {
+      "element": "<section> containing a level-3 <h3> and the mapped field controls",
+      "classes": "border-b border-cms-line px-4 py-4 last:border-b-0; heading mb-4 with eyebrowClass",
+      "headingStyle": "text-ui font-medium uppercase tracking-label text-cms-text",
+      "fieldLabelWrapper": "Most FieldControl branches use FormField, whose root is mb-4 grid gap-1.5 last:mb-0; selected composite controls add their own structure.",
+      "fieldsWidthHeight": "Fields declares no width, height, min/max sizing, overflow, padding, or gap. Section and selected field-control descendants provide their own source-backed layout; overall available width/height comes from the parent composition.",
+      "typography": "No Fields-level type style. EditorSection sets the group heading style; field controls and CMS ambient styles set their own text.",
+      "background": "Fields and EditorSection declare no background fill."
+    }
+  },
+  "callers": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:999-1007",
+      "role": "Parent composition boundary.",
+      "usage": "Content without caller children defaults to Fields, Relations, and Details in that order. Custom Content children replace all three default parts, so Fields is not injected in addition to custom content."
+    },
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx:8-36",
+      "role": "Primary workspace composition.",
+      "usage": "When a record is open, EditorPane composes Root and <RecordEditor.Content /> with no children, so the Fields group list is part of the normal Write body. If no record is open, the screen renders RecordEditor.Loading instead."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx:297-322",
+      "role": "Alternate session composition.",
+      "usage": "When draft exists, a custom source is passed to RecordEditor.Provider; Root contains Content with no children, which defaults to Fields, Relations and Details."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:1087-1116",
+      "role": "DefaultLayout composition reuse.",
+      "usage": "DefaultLayout composes Content rather than Fields directly. Its composition depends on the Content default body; Fields remains independently exported as a public part."
+    }
+  ],
+  "designAcceptance": [
+    "Document only the public zero-prop <RecordEditor.Fields /> API; do not invent field, group, editable, readOnly, schema, className, callback, or slot props.",
+    "Keep the section contents dynamic. Group names/order are produced from current schema keys/types and collection editability; do not model the names as selectable component variants or a configurable group prop.",
+    "A Figma specimen may show representative field labels, values, errors, and field-type controls as authored sample session/schema data. Label those as specimen content rather than API properties.",
+    "Show the source-backed group rule: noneditable collection gives one Details section; editable grouping uses Content, Media, Publishing, Search and sharing and omits empty groups while retaining schema order within groups.",
+    "Use semantic EditorSection group wrappers and accurate child FieldControl dependencies. Do not turn private FieldSlot or FieldControlProps into Fields slots/props.",
+    "The parent RecordEditor.Content and DefaultLayout/workspace compositions reuse Fields; preserve their ownership and do not rewrite the shared family composition when documenting this part.",
+    "Fields has no outer styled frame or fixed dimensions. Preserve intrinsic content, section spacing/border, control-dependent field layout, and parent-provided scrolling/width. Use source semantic tokens and verify any Figma binding natively."
+  ],
+  "evidenceLimits": [
+    "CODE role inspected repository source only; it did not inspect native Figma nodes, screenshots, variable bindings, or visual renders.",
+    "No React state is authored inside Fields; the visible controls depend on the current EditorSource session and the selected collection schema.",
+    "The manifest has figmaKeys=[] and figmaNodes={}; this CODE contract makes no claim that a native master or documentation node exists or is absent.",
+    "Fields wrapper's ordinary calls are through Content in the two checked screen compositions and DefaultLayout. No direct screen-level <RecordEditor.Fields /> call appears in the checked apps/cms source."
+  ]
+}

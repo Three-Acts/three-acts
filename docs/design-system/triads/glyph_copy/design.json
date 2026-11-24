@@ -1,0 +1,241 @@
+{
+  "artifact": "design",
+  "task": "glyph_copy",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-08",
+  "decision": "preserved_existing_master_and_added_owned_glyph_documentation",
+  "scope": "Icon/Copy component 17:224 and the owned Icon/Copy subsection appended to the existing Icons documentation board. No other glyph masters, product sources, shared catalog content, tokens, or siblings were changed.",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "target": {
+      "id": "17:224",
+      "name": "Icon/Copy",
+      "type": "COMPONENT",
+      "identityStatus": "Existing mapped ID retained."
+    },
+    "page": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "documentationBoard": {
+      "id": "47:2",
+      "name": "Icons"
+    },
+    "actualAncestorPage": {
+      "target": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "documentationSection": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "assertion": "PASS — the live target ancestry is Icon/Copy → Icon/Copy catalog cell → Icon row 5 → Icon catalog → Icons board → Icons page. The new section ancestry is Glyph documentation · Icon/Copy → Icons board → Icons page."
+    },
+    "currentPageAtFinalAudit": {
+      "id": "46:79",
+      "name": "Icons"
+    }
+  },
+  "sourceAndDesignReconciliation": {
+    "package": "lucide-react 1.43.0",
+    "sourceVector": {
+      "viewBox": "0 0 24 24",
+      "primitives": [
+        "rect width=14 height=14 x=8 y=8 rx=2 ry=2",
+        "path d=M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+      ],
+      "strokeWidth": 2,
+      "stroke": "currentColor",
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "canonicalMaster": {
+      "width": 16,
+      "height": 16,
+      "vectorIds": [
+        "17:226",
+        "17:227"
+      ],
+      "vectorPrimitiveCount": 2,
+      "strokeWeight": 1,
+      "strokeCap": "ROUND",
+      "strokeJoin": "ROUND",
+      "foregroundVariableId": "VariableID:6:216",
+      "geometryChanged": false
+    },
+    "sourceCallsite": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "locator": "lines 3 and 1024–1029 per glyph_copy/code.json revision 1",
+      "jsx": "return <Button disabled={busy} onClick={actions.duplicate}><Copy aria-hidden=\"true\" size={13} />Duplicate</Button>;",
+      "usage": "Copy is decorative inside the Duplicate button. The Button provides the accessible name, action and disabled state. The SVG inherits the button foreground through currentColor.",
+      "requestedSizePx": 13,
+      "nominalDefaultStrokePx": 1.08
+    },
+    "reconciliation": "The catalog master remains the canonical 16×16 / 1px design ahead of this observed 13px React callsite. The linked specimen is kept at the master size. No master resize or redraw was performed."
+  },
+  "documentation": {
+    "section": {
+      "id": "170:9979",
+      "name": "Glyph documentation · Icon/Copy",
+      "parentBoardId": "47:2",
+      "layout": "VERTICAL Auto Layout; width FILL; height HUG; measured 1216×192."
+    },
+    "titleAndStatus": {
+      "titleTextId": "170:9981",
+      "title": "Icon/Copy",
+      "syncInstanceId": "170:9973",
+      "syncMainComponentId": "56:13",
+      "status": "Design ahead",
+      "editableSourceTextId": "I170:9973;56:16",
+      "editableSourceText": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/copy.mjs · scripts/figma/icons.json · apps/cms/src/components/editor/record-editor.tsx"
+    },
+    "sourceNoteId": "170:9982",
+    "linkedGlyphSpecimen": {
+      "instanceId": "170:9987",
+      "mainComponentId": "17:224",
+      "size": "16×16",
+      "labelId": "170:9991",
+      "label": "16×16 catalog master · 1px optical stroke"
+    },
+    "callsiteColumn": {
+      "columnId": "170:9992",
+      "labelId": "170:9993",
+      "noteId": "170:9994",
+      "note": "record-editor.tsx · size={13} · nominal Lucide stroke ≈ 1.08px"
+    },
+    "editableCallsiteExample": {
+      "instanceId": "170:9977",
+      "mainComponentId": "38:56",
+      "textId": "I170:9977;38:57",
+      "characters": "return <Button disabled={busy} onClick={actions.duplicate}><Copy aria-hidden=\"true\" size={13} />Duplicate</Button>;"
+    },
+    "sourcesAndCodeEditable": true,
+    "productSourceFilesChanged": false
+  },
+  "changes": {
+    "createdNodeIds": [
+      "170:9979",
+      "170:9980",
+      "170:9981",
+      "170:9973",
+      "I170:9973;56:14",
+      "I170:9973;56:15",
+      "I170:9973;56:16",
+      "170:9982",
+      "170:9983",
+      "170:9984",
+      "170:9985",
+      "170:9986",
+      "170:9987",
+      "I170:9987;17:225",
+      "I170:9987;17:226",
+      "I170:9987;17:227",
+      "170:9991",
+      "170:9992",
+      "170:9993",
+      "170:9994",
+      "170:9977",
+      "I170:9977;38:57"
+    ],
+    "mutatedNodeIds": [
+      "47:2",
+      "170:9979",
+      "170:9973",
+      "170:9977"
+    ],
+    "preservedMasterIds": [
+      "17:224",
+      "17:226",
+      "17:227"
+    ],
+    "reason": "Appended one source-backed Copy subsection to the existing Icons documentation board, with a reusable Design ahead status instance, editable source path, linked component specimen, and exact current Duplicate callsite excerpt. The shared master and siblings remain unchanged.",
+    "masterMutation": false,
+    "globalFigmaStateOverwritten": false
+  },
+  "layoutAndRenderAudit": {
+    "auditedAt": "2026-11-08",
+    "scope": "Recursive audit of the owned Icon/Copy documentation subsection; board and actual PAGE ancestry checked directly.",
+    "sectionRecursiveNodeCount": 22,
+    "layoutMode": "VERTICAL",
+    "sectionVerticalSizing": "HUG",
+    "boardVerticalSizing": "HUG",
+    "gridNodesInOwnedSection": [],
+    "verticalSizingExceptions": [
+      {
+        "id": "I170:9987;17:225",
+        "name": "Icon/Copy",
+        "type": "FRAME",
+        "layoutSizingVertical": "FIXED",
+        "height": 16,
+        "reason": "Expected intrinsic geometry inside the linked vector master; the linked instance and all documentation containers remain HUG. Its two vector paths retain fixed intrinsic bounds."
+      }
+    ],
+    "linkedInstanceMasterId": "17:224",
+    "sourceStatusAndEditableText": "PASS — Design ahead remains selected and the source path is editable.",
+    "editableJSX": "PASS — code text is an editable instance override matching the current Copy callsite JSX.",
+    "tokenBinding": "PASS — both native vectors remain bound to VariableID:6:216.",
+    "visualReview": {
+      "image": "live-docs.png",
+      "request": "live-doc-screenshot-final.request.json",
+      "response": "live-doc-screenshot-final.response.json",
+      "dimensions": "1568×248",
+      "export": "Fresh plugin export of section 170:9979. Requested scale 2; bridge capped at 1.289× for readable image limits.",
+      "observations": [
+        "The title, Design ahead status, complete source path and body copy remain legible without clipping.",
+        "A live linked 16×16 Copy specimen appears beside its canonical size label; the adjacent column records the 13px current source callsite and nominal 1.08px source stroke.",
+        "The exact Duplicate button JSX is editable and visible in the code example panel."
+      ]
+    }
+  },
+  "evidence": {
+    "sourceContract": "output/figma/.triad-runtime/glyph_copy/code.json",
+    "preflight": [
+      "live-inspect.preflight.json",
+      "inspect-templates.preflight.json",
+      "create-docs.preflight.json",
+      "fix-code.preflight.json",
+      "final-audit.preflight.json"
+    ],
+    "nativeRequests": [
+      "live-inspect.request.json",
+      "inspect-templates.request.json",
+      "create-docs.request.json",
+      "fix-code.request.json",
+      "final-audit.request.json",
+      "live-doc-screenshot-final.request.json"
+    ],
+    "nativeResponses": [
+      "live-inspect.response.json",
+      "inspect-templates.response.json",
+      "create-docs.response.json",
+      "fix-code.response.json",
+      "final-audit.response.json",
+      "live-doc-screenshot-final.response.json"
+    ],
+    "renders": [
+      "live-docs.png",
+      "live-docs-before-exact-source-snippet.png"
+    ],
+    "recoverableNativeReadFailure": {
+      "response": "final-audit.failed.response.json",
+      "cause": "The first broad PAGE.findAll attempt encountered stale unrelated instance sublayer I152:6536;17:83 in another icon section. No mutation was made by this failed read. The final scoped recursive audit of Icon/Copy completed successfully.",
+      "fileWideGridClaim": false
+    }
+  },
+  "openIssues": [],
+  "statePatch": {
+    "documentation": {
+      "Icons": "47:2"
+    },
+    "glyphDocumentationSections": {
+      "Icon/Copy": "170:9979"
+    },
+    "components": {
+      "Icon/Copy": "17:224"
+    }
+  }
+}

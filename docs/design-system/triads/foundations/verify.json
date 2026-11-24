@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": 1,
+  "task": "foundations",
+  "role": "verify",
+  "status": "PASS",
+  "checkedAt": "2026-11-07 19:26:09 UTC",
+  "source": {
+    "path": "apps/cms/src/theme.css",
+    "lines": "1-101",
+    "audit": "62 declarations represented by 56 grouped tokens plus six line-height companion variables; the CMS theme is dark-only and exposes no React/JSX Foundations API."
+  },
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageId": "6:270",
+    "pageName": "Foundations",
+    "foundationsFrames": [
+      {
+        "id": "18:25",
+        "name": "Foundation architecture",
+        "width": 1040,
+        "height": 316
+      },
+      {
+        "id": "18:36",
+        "name": "Semantic colors",
+        "width": 1040,
+        "height": 1372
+      },
+      {
+        "id": "18:119",
+        "name": "Typography",
+        "width": 1040,
+        "height": 1014
+      },
+      {
+        "id": "18:176",
+        "name": "Numbers, spacing and layout",
+        "width": 1040,
+        "height": 1448
+      }
+    ]
+  },
+  "checks": {
+    "collectionInventory": {
+      "result": "PASS",
+      "totalVariables": 226,
+      "collections": [
+        {
+          "name": "Base",
+          "count": 138,
+          "modes": [
+            "Value"
+          ],
+          "allScopes": 0
+        },
+        {
+          "name": "Theme",
+          "count": 37,
+          "modes": [
+            "Dark",
+            "Light"
+          ],
+          "allScopes": 0
+        },
+        {
+          "name": "Layout",
+          "count": 39,
+          "modes": [
+            "Value"
+          ],
+          "allScopes": 0
+        },
+        {
+          "name": "Spacing",
+          "count": 12,
+          "modes": [
+            "Value"
+          ],
+          "allScopes": 0
+        }
+      ],
+      "textStyles": 29,
+      "allScopesCount": 0,
+      "themeModes": [
+        "Dark",
+        "Light"
+      ]
+    },
+    "cmsColorParity": {
+      "result": "PASS",
+      "checked": 32,
+      "passed": 32,
+      "exactFields": [
+        "Dark value",
+        "Theme variable name",
+        "Base alias",
+        "WEB code syntax",
+        "scopes"
+      ],
+      "tokens": [
+        {
+          "sourceToken": "--color-cms-bg",
+          "sourceValue": "#1A1A19",
+          "figmaVariable": "Theme/color/bg",
+          "figmaId": "VariableID:6:207",
+          "darkPrimitiveAlias": "color/neutral/1a1a19",
+          "webCodeSyntax": "var(--color-cms-bg)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-surface",
+          "sourceValue": "#232323",
+          "figmaVariable": "Theme/color/surface",
+          "figmaId": "VariableID:6:208",
+          "darkPrimitiveAlias": "color/neutral/232323",
+          "webCodeSyntax": "var(--color-cms-surface)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-raised",
+          "sourceValue": "#2E2E2D",
+          "figmaVariable": "Theme/color/raised",
+          "figmaId": "VariableID:6:209",
+          "darkPrimitiveAlias": "color/neutral/2e2e2d",
+          "webCodeSyntax": "var(--color-cms-raised)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-line",
+          "sourceValue": "#2A2929",
+          "figmaVariable": "Theme/color/line",
+          "figmaId": "VariableID:6:210",
+          "darkPrimitiveAlias": "color/neutral/2a2929",
+          "webCodeSyntax": "var(--color-cms-line)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-line-strong",
+          "sourceValue": "#373736",
+          "figmaVariable": "Theme/color/line-strong",
+          "figmaId": "VariableID:6:211",
+          "darkPrimitiveAlias": "color/neutral/373736",
+          "webCodeSyntax": "var(--color-cms-line-strong)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-track",
+          "sourceValue": "#525252",
+          "figmaVariable": "Theme/color/track",
+          "figmaId": "VariableID:6:212",
+          "darkPrimitiveAlias": "color/neutral/525252",
+          "webCodeSyntax": "var(--color-cms-track)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-action-bg",
+          "sourceValue": "#343432",
+          "figmaVariable": "Theme/color/action-bg",
+          "figmaId": "VariableID:6:213",
+          "darkPrimitiveAlias": "color/neutral/343432",
+          "webCodeSyntax": "var(--color-cms-action-bg)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-action-hover",
+          "sourceValue": "#40403D",
+          "figmaVariable": "Theme/color/action-hover",
+          "figmaId": "VariableID:6:214",
+          "darkPrimitiveAlias": "color/neutral/40403d",
+          "webCodeSyntax": "var(--color-cms-action-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-action-line",
+          "sourceValue": "#6F6F6A",
+          "figmaVariable": "Theme/color/action-line",
+          "figmaId": "VariableID:6:215",
+          "darkPrimitiveAlias": "color/neutral/6f6f6a",
+          "webCodeSyntax": "var(--color-cms-action-line)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-text",
+          "sourceValue": "#EFEFEE",
+          "figmaVariable": "Theme/color/text",
+          "figmaId": "VariableID:6:216",
+          "darkPrimitiveAlias": "color/neutral/efefee",
+          "webCodeSyntax": "var(--color-cms-text)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-muted",
+          "sourceValue": "#A8A8A7",
+          "figmaVariable": "Theme/color/muted",
+          "figmaId": "VariableID:6:217",
+          "darkPrimitiveAlias": "color/neutral/a8a8a7",
+          "webCodeSyntax": "var(--color-cms-muted)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-subtle",
+          "sourceValue": "#9A9A98",
+          "figmaVariable": "Theme/color/subtle",
+          "figmaId": "VariableID:6:218",
+          "darkPrimitiveAlias": "color/neutral/9a9a98",
+          "webCodeSyntax": "var(--color-cms-subtle)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-scrim",
+          "sourceValue": "#171512",
+          "figmaVariable": "Theme/color/scrim",
+          "figmaId": "VariableID:6:219",
+          "darkPrimitiveAlias": "color/orange/171512",
+          "webCodeSyntax": "var(--color-cms-scrim)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-accent",
+          "sourceValue": "#2064EC",
+          "figmaVariable": "Theme/color/accent",
+          "figmaId": "VariableID:6:220",
+          "darkPrimitiveAlias": "color/blue/2064ec",
+          "webCodeSyntax": "var(--color-cms-accent)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-accent-hover",
+          "sourceValue": "#2B6DF0",
+          "figmaVariable": "Theme/color/accent-hover",
+          "figmaId": "VariableID:6:221",
+          "darkPrimitiveAlias": "color/blue/2b6df0",
+          "webCodeSyntax": "var(--color-cms-accent-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-accent-press",
+          "sourceValue": "#1E4FAF",
+          "figmaVariable": "Theme/color/accent-press",
+          "figmaId": "VariableID:6:222",
+          "darkPrimitiveAlias": "color/blue/1e4faf",
+          "webCodeSyntax": "var(--color-cms-accent-press)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-accent-ink",
+          "sourceValue": "#FFFFFF",
+          "figmaVariable": "Theme/color/accent-ink",
+          "figmaId": "VariableID:6:223",
+          "darkPrimitiveAlias": "color/neutral/ffffff",
+          "webCodeSyntax": "var(--color-cms-accent-ink)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-success",
+          "sourceValue": "#7fd3a0",
+          "figmaVariable": "Theme/color/success",
+          "figmaId": "VariableID:6:224",
+          "darkPrimitiveAlias": "color/green/7fd3a0",
+          "webCodeSyntax": "var(--color-cms-success)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-draft",
+          "sourceValue": "#e7a15a",
+          "figmaVariable": "Theme/color/draft",
+          "figmaId": "VariableID:6:225",
+          "darkPrimitiveAlias": "color/orange/e7a15a",
+          "webCodeSyntax": "var(--color-cms-draft)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-pending",
+          "sourceValue": "#9cc2e8",
+          "figmaVariable": "Theme/color/pending",
+          "figmaId": "VariableID:6:226",
+          "darkPrimitiveAlias": "color/blue/9cc2e8",
+          "webCodeSyntax": "var(--color-cms-pending)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-danger",
+          "sourceValue": "#e4715c",
+          "figmaVariable": "Theme/color/danger",
+          "figmaId": "VariableID:6:227",
+          "darkPrimitiveAlias": "color/red/e4715c",
+          "webCodeSyntax": "var(--color-cms-danger)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-danger-fill",
+          "sourceValue": "#C92E39",
+          "figmaVariable": "Theme/color/danger-fill",
+          "figmaId": "VariableID:6:228",
+          "darkPrimitiveAlias": "color/red/c92e39",
+          "webCodeSyntax": "var(--color-cms-danger-fill)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-danger-fill-hover",
+          "sourceValue": "#D4313E",
+          "figmaVariable": "Theme/color/danger-fill-hover",
+          "figmaId": "VariableID:6:229",
+          "darkPrimitiveAlias": "color/red/d4313e",
+          "webCodeSyntax": "var(--color-cms-danger-fill-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-danger-fill-press",
+          "sourceValue": "#AD2430",
+          "figmaVariable": "Theme/color/danger-fill-press",
+          "figmaId": "VariableID:6:230",
+          "darkPrimitiveAlias": "color/red/ad2430",
+          "webCodeSyntax": "var(--color-cms-danger-fill-press)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-danger-surface",
+          "sourceValue": "#2e1d19",
+          "figmaVariable": "Theme/color/danger-surface",
+          "figmaId": "VariableID:6:231",
+          "darkPrimitiveAlias": "color/orange/2e1d19",
+          "webCodeSyntax": "var(--color-cms-danger-surface)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-danger-line",
+          "sourceValue": "#4a2a23",
+          "figmaVariable": "Theme/color/danger-line",
+          "figmaId": "VariableID:6:232",
+          "darkPrimitiveAlias": "color/red/4a2a23",
+          "webCodeSyntax": "var(--color-cms-danger-line)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-danger-action-line",
+          "sourceValue": "#A35D4E",
+          "figmaVariable": "Theme/color/danger-action-line",
+          "figmaId": "VariableID:6:233",
+          "darkPrimitiveAlias": "color/red/a35d4e",
+          "webCodeSyntax": "var(--color-cms-danger-action-line)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-danger-action-hover",
+          "sourceValue": "#3D2420",
+          "figmaVariable": "Theme/color/danger-action-hover",
+          "figmaId": "VariableID:6:234",
+          "darkPrimitiveAlias": "color/red/3d2420",
+          "webCodeSyntax": "var(--color-cms-danger-action-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-connection",
+          "sourceValue": "#C5A5EF",
+          "figmaVariable": "Theme/color/connection",
+          "figmaId": "VariableID:6:235",
+          "darkPrimitiveAlias": "color/purple/c5a5ef",
+          "webCodeSyntax": "var(--color-cms-connection)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-connection-surface",
+          "sourceValue": "#2D2538",
+          "figmaVariable": "Theme/color/connection-surface",
+          "figmaId": "VariableID:6:236",
+          "darkPrimitiveAlias": "color/purple/2d2538",
+          "webCodeSyntax": "var(--color-cms-connection-surface)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-connection-line",
+          "sourceValue": "#70528F",
+          "figmaVariable": "Theme/color/connection-line",
+          "figmaId": "VariableID:6:237",
+          "darkPrimitiveAlias": "color/purple/70528f",
+          "webCodeSyntax": "var(--color-cms-connection-line)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        },
+        {
+          "sourceToken": "--color-cms-connection-hover",
+          "sourceValue": "#392C49",
+          "figmaVariable": "Theme/color/connection-hover",
+          "figmaId": "VariableID:6:238",
+          "darkPrimitiveAlias": "color/purple/392c49",
+          "webCodeSyntax": "var(--color-cms-connection-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "TEXT_FILL"
+          ],
+          "exactMatch": true
+        }
+      ]
+    },
+    "typography": {
+      "result": "PASS",
+      "fontFamiliesChecked": {
+        "checked": 3,
+        "passed": 3
+      },
+      "sizeAndLineHeightPairsChecked": {
+        "checked": 12,
+        "passed": 12
+      },
+      "mappings": [
+        {
+          "sourceName": "--text-micro",
+          "size": "10px",
+          "sizeVariable": "Base/typography/size/10",
+          "sizeVariableId": "VariableID:6:189",
+          "sourceLineHeight": "14px",
+          "lineHeightVariable": "Base/typography/line-height/14",
+          "lineHeightVariableId": "VariableID:6:196",
+          "sizeSyntax": "var(--text-micro)",
+          "lineHeightSyntax": "var(--text-micro--line-height)",
+          "sharedPrimitive": null
+        },
+        {
+          "sourceName": "--text-ui",
+          "size": "11.5px",
+          "sizeVariable": "Base/typography/size/11_5",
+          "sizeVariableId": "VariableID:6:190",
+          "sourceLineHeight": "16px",
+          "lineHeightVariable": "Base/typography/line-height/16",
+          "lineHeightVariableId": "VariableID:6:197",
+          "sizeSyntax": "var(--text-ui)",
+          "lineHeightSyntax": "var(--text-ui--line-height)",
+          "sharedPrimitive": "11.5px is also --text-field; its 18px line-height uses Base/typography/line-height/18."
+        },
+        {
+          "sourceName": "--text-ui-lg",
+          "size": "13px",
+          "sizeVariable": "Base/typography/size/13",
+          "sizeVariableId": "VariableID:6:191",
+          "sourceLineHeight": "20px",
+          "lineHeightVariable": "Base/typography/line-height/20",
+          "lineHeightVariableId": "VariableID:6:199",
+          "sizeSyntax": "var(--text-ui-lg)",
+          "lineHeightSyntax": "var(--text-ui-lg--line-height)",
+          "sharedPrimitive": "20px is also --text-title--line-height."
+        },
+        {
+          "sourceName": "--text-title",
+          "size": "15px",
+          "sizeVariable": "Base/typography/size/15",
+          "sizeVariableId": "VariableID:6:193",
+          "sourceLineHeight": "20px",
+          "lineHeightVariable": "Base/typography/line-height/20",
+          "lineHeightVariableId": "VariableID:6:199",
+          "sizeSyntax": "var(--text-title)",
+          "lineHeightSyntax": "var(--text-ui-lg--line-height)",
+          "sharedPrimitive": "20px is also --text-title--line-height."
+        },
+        {
+          "sourceName": "--text-field",
+          "size": "11.5px",
+          "sizeVariable": "Base/typography/size/11_5",
+          "sizeVariableId": "VariableID:6:190",
+          "sourceLineHeight": "18px",
+          "lineHeightVariable": "Base/typography/line-height/18",
+          "lineHeightVariableId": "VariableID:6:198",
+          "sizeSyntax": "var(--text-ui)",
+          "lineHeightSyntax": "var(--text-field--line-height)",
+          "sharedPrimitive": "11.5px is also --text-field; its 18px line-height uses Base/typography/line-height/18."
+        },
+        {
+          "sourceName": "--text-display",
+          "size": "26px",
+          "sizeVariable": "Base/typography/size/26",
+          "sizeVariableId": "VariableID:6:195",
+          "sourceLineHeight": "30px",
+          "lineHeightVariable": "Base/typography/line-height/30",
+          "lineHeightVariableId": "VariableID:6:202",
+          "sizeSyntax": "var(--text-display)",
+          "lineHeightSyntax": "var(--text-display--line-height)",
+          "sharedPrimitive": null
+        }
+      ],
+      "exceptions": [
+        "Base size 11.5 is shared by --text-ui and --text-field; the primitive code syntax points to --text-ui and its description documents the shared value. CMS/Field and CMS/UI styles retain their distinct line heights.",
+        "Base line-height 20 is shared by --text-ui-lg--line-height and --text-title--line-height; its description documents both."
+      ]
+    },
+    "radiiAndLayout": {
+      "result": "PASS",
+      "radii": [
+        {
+          "sourceName": "--radius-cms-sm",
+          "sourceValue": "3px",
+          "sourceLine": 77,
+          "figmaVariable": "Layout/radius/small",
+          "figmaId": "VariableID:6:252",
+          "webCodeSyntax": "var(--radius-cms-sm)"
+        },
+        {
+          "sourceName": "--radius-cms",
+          "sourceValue": "4px",
+          "sourceLine": 78,
+          "figmaVariable": "Layout/radius/default",
+          "figmaId": "VariableID:6:253",
+          "webCodeSyntax": "var(--radius-cms)"
+        },
+        {
+          "sourceName": "--radius-cms-lg",
+          "sourceValue": "8px",
+          "sourceLine": 79,
+          "figmaVariable": "Layout/radius/large",
+          "figmaId": "VariableID:6:254",
+          "webCodeSyntax": "var(--radius-cms-lg)"
+        }
+      ],
+      "widths": [
+        {
+          "sourceName": "--spacing-pane",
+          "sourceValue": "15.5rem (248px)",
+          "figmaVariable": "Layout/sidebar/width",
+          "figmaId": "VariableID:6:245",
+          "webCodeSyntax": "var(--spacing-pane)"
+        },
+        {
+          "sourceName": "--spacing-select-col",
+          "sourceValue": "2.25rem (36px)",
+          "figmaVariable": "Layout/table/select-col-width",
+          "figmaId": "VariableID:101:1538",
+          "primitive": "Base/number/36",
+          "primitiveId": "VariableID:101:1537",
+          "webCodeSyntax": "var(--spacing-select-col)"
+        },
+        {
+          "sourceName": "--spacing-col-min",
+          "sourceValue": "8.75rem (140px)",
+          "figmaVariable": "Layout/table/column-min-width",
+          "figmaId": "VariableID:16:62",
+          "webCodeSyntax": "var(--spacing-col-min)"
+        }
+      ],
+      "newVariableIds": {
+        "Base/number/36": "VariableID:101:1537",
+        "Layout/table/select-col-width": "VariableID:101:1538",
+        "Base/color/neutral/000000": "VariableID:104:2062",
+        "Theme/color/public-ink": "VariableID:104:2063",
+        "Base/typography/line-height/11_5": "VariableID:104:2064"
+      }
+    },
+    "publicSiteInk": {
+      "result": "PASS",
+      "checked": {
+        "checked": 2,
+        "passed": 2
+      },
+      "mappings": [
+        {
+          "sourceToken": "--color-black",
+          "sourceValue": "#000000",
+          "figmaVariable": "Base/color/neutral/000000",
+          "figmaId": "VariableID:104:2062",
+          "webCodeSyntax": "var(--color-black)"
+        },
+        {
+          "sourceToken": "--color-ink",
+          "sourceValue": "var(--color-black)",
+          "figmaVariable": "Theme/color/public-ink",
+          "figmaId": "VariableID:104:2063",
+          "darkAndLightAlias": "Base/color/neutral/000000",
+          "webCodeSyntax": "var(--color-ink)"
+        }
+      ]
+    },
+    "documentationStatusSyntax": {
+      "result": "PASS",
+      "designOnlyVariables": [
+        {
+          "name": "color/doc-synced-surface",
+          "syntax": null
+        },
+        {
+          "name": "color/doc-design-ahead-surface",
+          "syntax": null
+        },
+        {
+          "name": "color/doc-code-ahead-surface",
+          "syntax": null
+        },
+        {
+          "name": "color/doc-not-in-code-surface",
+          "syntax": null
+        }
+      ]
+    },
+    "effects": {
+      "result": "PASS",
+      "styles": [
+        {
+          "sourceName": "--shadow-cms-control",
+          "styleName": "CMS/Control",
+          "id": "S:519e5ffbaa3d67b8c0381df0acd9a69315d5ec2d,",
+          "exact": true,
+          "effects": 2
+        },
+        {
+          "sourceName": "--shadow-cms-well",
+          "styleName": "CMS/Well",
+          "id": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+          "exact": true,
+          "effects": 1
+        },
+        {
+          "sourceName": "--shadow-cms-popup",
+          "styleName": "CMS/Popup",
+          "id": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,",
+          "exact": true,
+          "effects": 1
+        }
+      ],
+      "sourceValues": [
+        {
+          "token": "--shadow-cms-control",
+          "value": "inset 0 0.5px 0.5px rgb(255 255 255 / 0.1), 0 0.5px 1px rgb(0 0 0 / 0.8)"
+        },
+        {
+          "token": "--shadow-cms-well",
+          "value": "inset 0px 2px 6px rgb(0 0 0 / 0.15)"
+        },
+        {
+          "token": "--shadow-cms-popup",
+          "value": "0 16px 40px rgb(0 0 0 / 0.55)"
+        }
+      ]
+    },
+    "documentationTextStyles": {
+      "result": "PASS",
+      "docs": [
+        {
+          "name": "CMS/Doc/Title",
+          "id": "S:4eb19cf29c15f6246cc38aa9d5947d757eb12c84,",
+          "spec": "20px / 28px"
+        },
+        {
+          "name": "CMS/Doc/Body",
+          "id": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+          "spec": "12px / 16px"
+        },
+        {
+          "name": "CMS/Doc/Code",
+          "id": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,",
+          "spec": "11.5px / 18px"
+        }
+      ]
+    },
+    "lightModeHonesty": {
+      "result": "PASS",
+      "detail": "CMS source is dark-only; Light values are explicitly Figma proposals, not CMS code-synced values."
+    },
+    "accessibility": {
+      "result": "PASS",
+      "method": "WCAG relative luminance contrast ratio, white text over source CMS action fills.",
+      "ratios": {
+        "accentRest": "5.13:1",
+        "accentHover": "4.62:1",
+        "accentPress": "7.52:1",
+        "dangerRest": "5.34:1",
+        "dangerHover": "4.87:1",
+        "dangerPress": "6.84:1"
+      },
+      "threshold": "All six exceed 4.5:1 for normal text."
+    },
+    "layoutAndGrid": {
+      "result": "PASS",
+      "details": "All four foundation section roots use vertical Auto Layout with HUG height; traversal found zero GRID nodes and zero absolute multi-child containers.",
+      "frames": [
+        {
+          "id": "18:25",
+          "name": "Foundation architecture",
+          "width": 1040,
+          "height": 316,
+          "layoutMode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "verticalSizing": "HUG",
+          "gridCount": 0,
+          "absoluteContainerCount": 0,
+          "themeColorBindings": 3,
+          "fixedHeightCount": 0,
+          "fixedHeightReason": "None."
+        },
+        {
+          "id": "18:36",
+          "name": "Semantic colors",
+          "width": 1040,
+          "height": 1372,
+          "layoutMode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "verticalSizing": "HUG",
+          "gridCount": 0,
+          "absoluteContainerCount": 0,
+          "themeColorBindings": 32,
+          "fixedHeightCount": 64,
+          "fixedHeightReason": "Empty 200×32 Dark/Light color sample frames only."
+        },
+        {
+          "id": "18:119",
+          "name": "Typography",
+          "width": 1040,
+          "height": 1014,
+          "layoutMode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "verticalSizing": "HUG",
+          "gridCount": 0,
+          "absoluteContainerCount": 0,
+          "themeColorBindings": 3,
+          "fixedHeightCount": 0,
+          "fixedHeightReason": "None."
+        },
+        {
+          "id": "18:176",
+          "name": "Numbers, spacing and layout",
+          "width": 1040,
+          "height": 1448,
+          "layoutMode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "verticalSizing": "HUG",
+          "gridCount": 0,
+          "absoluteContainerCount": 0,
+          "themeColorBindings": 3,
+          "fixedHeightCount": 0,
+          "fixedHeightReason": "None."
+        }
+      ]
+    },
+    "architectureCopy": {
+      "result": "PASS",
+      "texts": [
+        {
+          "id": "18:31",
+          "name": "Semantic colors alias primitives. Dark matches the running C",
+          "text": "In Figma, CMS semantic colors alias primitives. Dark matches apps/cms @theme; Light is a proposal only. Public ink maps separately to apps/web and stays black."
+        },
+        {
+          "id": "18:29",
+          "name": "Primitive colors · font family, size, line height and weight",
+          "text": "Primitive colors, fonts, sizes, line heights, weights and numeric scale. CMS source names a 4px grid: button (24px), field (28px), row (32px), header (40px). Optical exceptions are separate."
+        },
+        {
+          "id": "18:33",
+          "name": "Role-specific sizes: button24/28, field minimum28, chrome40,",
+          "text": "Role sizes: buttons (24px, 28px); field minimum (28px); rows and headers (32px); chrome (40px); pane (248px); selection column (36px). Rows and controls fill available width."
+        },
+        {
+          "id": "18:35",
+          "name": "Generic size aliases: none,2xs,xs,sm,md,lg,xl… Use these for",
+          "text": "Generic size aliases: none, 2xs, xs, sm, md, lg, xl. Use them for gaps and padding rather than inventing component-specific numbers."
+        }
+      ],
+      "screenshot": {
+        "path": "/tmp/three-acts-figma-triads/foundations/foundation-architecture-verify.png",
+        "width": 1040,
+        "height": 316,
+        "visualReview": "Readable, no clipping or overlap."
+      }
+    },
+    "sourceApiHonesty": {
+      "result": "PASS",
+      "detail": "No React or JSX Foundations API is claimed; CSS grid-template variables are documented as source-side values while Figma examples use Auto Layout."
+    },
+    "pageScope": {
+      "result": "PASS",
+      "evidence": {
+        "found": true,
+        "nodeId": "18:25",
+        "nodeType": "FRAME",
+        "pageId": "6:270",
+        "pageName": "Foundations",
+        "scopePageId": "6:270",
+        "scopeMatch": true
+      }
+    },
+    "fileDropZoneMinimumHeight": {
+      "result": "PASS",
+      "details": "Base/number/112 is 112; Layout/dropzone/min-height resolves to Base112 and is directly bound to FileDropZone 10:409.minHeight. Both the master and Fields board remain vertical Auto Layout HUG with zero GRID nodes.",
+      "ids": {
+        "base": "VariableID:134:3798",
+        "layout": "VariableID:134:3799"
+      },
+      "counts": {
+        "Base": 139,
+        "Theme": 37,
+        "Layout": 40,
+        "Spacing": 12,
+        "total": 228
+      },
+      "proof": "addenda.fileDropZoneMinimumHeight",
+      "screenshot": {
+        "result": "PASS",
+        "path": "/tmp/three-acts-figma-triads/file_drop_zone/master-after.png",
+        "size": [
+          1000,
+          112
+        ],
+        "visualReview": "Fresh screenshot after minHeight binding. Master is legible, centered, and unclipped at 1000×112; content fits the 112px HUG minimum.",
+        "documentedSourceDifference": "The shared Figma Button displays a 16px Upload icon while React source uses size={12}; the FileDropZone design artifact explicitly labels this Design ahead."
+      }
+    }
+  },
+  "evidence": {
+    "codeArtifact": "/tmp/three-acts-figma-triads/foundations/code.json",
+    "designArtifact": "/tmp/three-acts-figma-triads/foundations/design.json",
+    "liveFigma": {
+      "officialTools": [
+        "figma_use_figma",
+        "figma_get_screenshot"
+      ],
+      "pageId": "6:270",
+      "finalArchitectureNode": "18:25",
+      "finalScreenshot": "/tmp/three-acts-figma-triads/foundations/foundation-architecture-verify.png",
+      "screenshotDimensions": "1040x316",
+      "finalGlobalVariableReadPerformed": true,
+      "finalPageScopeAssertion": true,
+      "lockReleased": true,
+      "fileDropZoneScreenshot": "/tmp/three-acts-figma-triads/file_drop_zone/master-after.png"
+    },
+    "initialDefectsRepaired": [
+      "Corrected spacing and source-backed dimensions in architecture summary text.",
+      "Cleared WEB syntax from four Figma-only documentation status colors.",
+      "Updated design.json architecture frame metadata from 1040×300 to live 1040×316."
+    ]
+  },
+  "limitations": [
+    "Figma stores primary font families rather than CSS fallback stacks.",
+    "The CSS viewport, relative-letter-spacing and Grid values have no exact Figma binding; they remain explicitly source-only.",
+    "Light values remain design proposals and are not represented as CMS source values.",
+    "Public-site support is limited to the exact black/public-ink alias pair for Wordmark; no other web theme tokens were added."
+  ],
+  "defects": [],
+  "reviewRevision": 2,
+  "revisedAt": "2026-11-07 20:08:44 UTC",
+  "addenda": {
+    "fileDropZoneMinimumHeight": {
+      "revision": 2,
+      "status": "PASS",
+      "scope": "Focused rereview of only the new Base/number/112 and Layout/dropzone/min-height tokens plus their FileDropZone binding; prior color review was not rerun.",
+      "source": {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "line": 99,
+        "className": "min-h-28",
+        "interpretation": "112px minimum; not fixed height and no corresponding custom CSS variable."
+      },
+      "expected": {
+        "reason": "Parent-directed token pair for the code-backed FileDropZone minimum sizing requirement.",
+        "sourceEvidence": "apps/cms/src/components/atoms/file-drop-zone.tsx:99 uses min-h-28. Tailwind spacing step 28 × 4px = 112px.",
+        "sourceCssVariableExists": false,
+        "baseVariable": {
+          "path": "Base/number/112",
+          "type": "number",
+          "value": 112
+        },
+        "layoutAlias": {
+          "path": "Layout/dropzone/min-height",
+          "type": "number",
+          "aliasOf": "Base/number/112"
+        },
+        "figmaVariableCountDelta": {
+          "Base": 1,
+          "Layout": 1,
+          "total": 2
+        },
+        "interpretation": "Minimum-height contract; the drop zone remains content-responsive and can grow beyond 112px."
+      },
+      "live": {
+        "collections": [
+          {
+            "name": "Base",
+            "count": 139,
+            "modes": [
+              "Value"
+            ],
+            "id": "VariableCollectionId:6:96"
+          },
+          {
+            "name": "Theme",
+            "count": 37,
+            "modes": [
+              "Dark",
+              "Light"
+            ],
+            "id": "VariableCollectionId:6:97"
+          },
+          {
+            "name": "Layout",
+            "count": 40,
+            "modes": [
+              "Value"
+            ],
+            "id": "VariableCollectionId:6:98"
+          },
+          {
+            "name": "Spacing",
+            "count": 12,
+            "modes": [
+              "Value"
+            ],
+            "id": "VariableCollectionId:6:99"
+          }
+        ],
+        "totalVariables": 228,
+        "base": {
+          "id": "VariableID:134:3798",
+          "name": "number/112",
+          "collection": "Base",
+          "resolvedType": "FLOAT",
+          "scopes": [],
+          "codeSyntax": {},
+          "value": {
+            "trail": [
+              {
+                "id": "VariableID:134:3798",
+                "name": "Base/number/112",
+                "type": "FLOAT",
+                "raw": 112
+              }
+            ],
+            "value": 112
+          }
+        },
+        "layout": {
+          "id": "VariableID:134:3799",
+          "name": "dropzone/min-height",
+          "collection": "Layout",
+          "resolvedType": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {},
+          "value": {
+            "trail": [
+              {
+                "id": "VariableID:134:3799",
+                "name": "Layout/dropzone/min-height",
+                "type": "FLOAT",
+                "raw": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:134:3798"
+                }
+              },
+              {
+                "id": "VariableID:134:3798",
+                "name": "Base/number/112",
+                "type": "FLOAT",
+                "raw": 112
+              }
+            ],
+            "value": 112
+          }
+        },
+        "expectedBase112": true,
+        "expectedLayoutAlias": true
+      },
+      "component": {
+        "id": "10:409",
+        "name": "FileDropZone",
+        "type": "COMPONENT",
+        "minHeight": 112,
+        "height": 112,
+        "binding": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:134:3799"
+        },
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "verticalSizing": "HUG",
+        "page": {
+          "id": "60:2",
+          "name": "Masters"
+        },
+        "scan": {
+          "gridNodes": [],
+          "hugCount": 4,
+          "fixedContainers": []
+        }
+      },
+      "documentationBoard": {
+        "id": "67:919",
+        "page": {
+          "id": "6:272",
+          "name": "Components — Fields"
+        },
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "verticalSizing": "HUG",
+        "scan": {
+          "gridNodes": [],
+          "hugCount": 23,
+          "fixedContainers": []
+        }
+      },
+      "callerSpecimen": {
+        "id": "67:932",
+        "name": "FileDropZone · single-file caller specimen",
+        "type": "INSTANCE",
+        "width": 984,
+        "height": 126,
+        "layoutSizingVertical": "HUG",
+        "page": {
+          "id": "6:272",
+          "name": "Components — Fields"
+        }
+      },
+      "checks": {
+        "sourceContract": "PASS",
+        "collectionCounts": "PASS",
+        "variableIds": "PASS",
+        "valuesAndAliasResolution": "PASS",
+        "componentMinHeightBinding": "PASS",
+        "actualPageAncestry": "PASS",
+        "hugNoGridRegression": "PASS",
+        "minimumCanGrowBeyond": "PASS",
+        "noUnsupportedWebSyntax": "PASS"
+      },
+      "lockedScope": "*",
+      "lockReleased": true,
+      "screenshot": {
+        "path": "/tmp/three-acts-figma-triads/file_drop_zone/master-after.png",
+        "width": 1000,
+        "height": 112,
+        "visualReview": "Fresh screenshot after minHeight binding. Master is legible, centered, and unclipped at 1000×112; content fits the 112px HUG minimum.",
+        "sourceDifference": "The shared Figma Button displays a 16px Upload icon while React source uses size={12}; the FileDropZone design artifact explicitly labels this Design ahead."
+      },
+      "visualStatus": "PASS",
+      "sourceParityStatus": "Design ahead for the shared 16px Upload icon; this is documented by the FileDropZone owner."
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "task": "records_toolbar_separator",
+  "title": "RecordsToolbar.Separator",
+  "role": "verify",
+  "status": "PASS",
+  "checkedAt": "2026-11-07",
+  "artifacts": {
+    "code": "/tmp/three-acts-figma-triads/records_toolbar_separator/code.json",
+    "design": "/tmp/three-acts-figma-triads/records_toolbar_separator/design.json",
+    "liveScreenshot": "/tmp/three-acts-figma-triads/records_toolbar_separator/verify-live.png"
+  },
+  "source": {
+    "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+    "lines": "157-160",
+    "confirmed": [
+      "Separator is an actual named export; apps/cms/src/components/workspace/index.ts re-exports the module as the RecordsToolbar namespace, so RecordsToolbar.Separator is public.",
+      "The implementation is a decorative span with aria-hidden=true by default and native span props/ref. It has no state, focus behavior, or role.",
+      "Source defaults are mx-0.5 hidden h-4 w-px shrink-0 bg-cms-line-strong sm:block; the installed Tailwind sm breakpoint is 40rem/640px.",
+      "Actual callers place it after selected-record actions and before CancelSelection."
+    ],
+    "exportEvidence": {
+      "namedExport": "export function Separator",
+      "namespaceExport": "apps/cms/src/components/workspace/index.ts:3 exports * as RecordsToolbar from ./records-toolbar"
+    }
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "6:273",
+      "name": "Components — Layout"
+    },
+    "documentationNode": {
+      "id": "105:3377",
+      "name": "RecordsToolbar.Separator",
+      "type": "FRAME",
+      "parent": "Components — Layout",
+      "bounds": {
+        "x": 3368,
+        "y": 890,
+        "width": 1048,
+        "height": 636
+      },
+      "layout": "VERTICAL Auto Layout; height HUG/AUTO; fixed 1048px category-column width; no grid"
+    },
+    "screenshot": {
+      "width": 1048,
+      "height": 636,
+      "contentsOnly": true,
+      "visuallyReviewed": true
+    },
+    "scope": "Separate part documentation board on the Layout category page. Existing RecordsToolbar board and sibling template were not modified; no fabricated component master was created."
+  },
+  "checks": [
+    {
+      "id": "public-api-and-composition",
+      "status": "PASS",
+      "evidence": "The board names the public RecordsToolbar.Separator part and displays source-backed JSX using Root, SelectionTitle, Actions, ExportSelected, DeleteSelected, Separator, and CancelSelection in the real caller order. The labels in the specimen are explicitly described as positional labels, not fake Button instances. No unsupported API, prop, state, or variant is presented."
+    },
+    {
+      "id": "category-page-ownership",
+      "status": "PASS",
+      "evidence": "Live ancestry places node 105:3377 directly on Components — Layout (6:273), matching component category ownership. It is a separate child-part board; the RecordsToolbar sibling template is reported unchanged."
+    },
+    {
+      "id": "geometry-and-responsive-behavior",
+      "status": "PASS",
+      "evidence": "Live nodes 105:3414 and 105:3422 are 1×16px rectangles; both use 2px left/right padding wrappers (105:3413 and 105:3421). The selection example preserves a 6px Actions gap. The board labels the visible sm+ state as ≥640px and explains that the divider is hidden below 640px while actions may wrap."
+    },
+    {
+      "id": "tokens-and-styles",
+      "status": "PASS",
+      "evidence": "Both live divider rectangles bind Theme/color/line-strong (VariableID:6:211), resolving to #373736, matching the source CSS token. Specimen surface/border are bound to existing Theme variables 6:208 and 6:210. Live text nodes use the existing Doc/Title, Doc/Body, and Doc/Code style IDs recorded in figma-state.json; no new token or text style is claimed."
+    },
+    {
+      "id": "truthful-code-sync",
+      "status": "PASS",
+      "evidence": "The live Doc / Code sync instance uses component 56:17, mapped to the Code ahead variant. The note explains that Figma cannot encode the source-only hidden sm:block responsive rule; it does not falsely claim Synced."
+    },
+    {
+      "id": "layout-and-render",
+      "status": "PASS",
+      "evidence": "The live board is vertical Auto Layout with HUG height. Inner panels are Auto Layout with HUG content heights and FILL widths inside the bounded board; no GRID is used. The 32px context row is source-backed by Root min-h-10 py-1 (40px minimum minus 4px top and 4px bottom padding); its labels remain HUG. The independently captured live 1048×636 render matches the submitted final render, shows the divider clearly, and has no clipping, overflow, or white preview fill."
+    }
+  ],
+  "limitations": [
+    "The Figma specimen shows the visible ≥640px state; Figma does not enforce the runtime breakpoint. The hidden-below-640px behavior is accurately stated on the board, and Code ahead is retained for that source-only rule."
+  ],
+  "defects": [],
+  "recommendation": "Accept the documentation board and merge its RecordsToolbar.Separator documentation mapping (105:3377) into the ledger."
+}

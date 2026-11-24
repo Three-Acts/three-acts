@@ -1,0 +1,152 @@
+{
+  "artifact": "code",
+  "task": "glyph_undo2",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "component": {
+    "title": "Icon/Undo2",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "catalogKey": "Icon/Undo2",
+      "ownership": "Own a distinct source-used Icon/Undo2 master and its documentation. Preserve the existing Figma-only Icon/Undo node 17:192; do not rename, replace, or reuse it for this source glyph.",
+      "sourceRoleNativeInspection": "Not performed; CODE did not inspect or mutate Figma. The existing node ID and its Figma-only status are manifest/task context, not CODE-verified native evidence."
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 26-29; installed lucide-react version 1.43.0, ISC license, ESM/CJS entry points and declaration file",
+      "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/undo-2.mjs",
+      "evidence": "lines 10-21; source name undo-2, size 24, and exact two-path Lucide icon data used by the component",
+      "sha256": "f54c6806fa986118a030cff999cc5ad80759d73e9d20fe02172ca5a4af1f514d"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 1712; public named exports Undo2, Undo2Icon, and LucideUndo2 all re-export the default implementation from icons/undo-2.mjs",
+      "sha256": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; forwarded SVG props, default size 24, strokeWidth 2, currentColor, and size/width/height behavior",
+      "sha256": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; SVG defaults are 24x24, viewBox 0 0 24 24, fill none, stroke currentColor, stroke-width 2, and round linecap/linejoin",
+      "sha256": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-53; maps the icon size to viewBox, applies SVG defaults and the supplied 15px size, and leaves default strokeWidth at 2 source units",
+      "sha256": "e11f21271e487c66ee6f6e775381a0c44f271d0766a3c83a428b323dd565d9e1"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 22028-22038, 25370, and public export list; Undo2 is typed as LucideIcon and Undo2Icon/LucideUndo2 are aliases of the same implementation",
+      "sha256": "a4d8acd06c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37"
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "evidence": "lines 10, 462-465; imports Undo2 from lucide-react and renders it in the private Undo toolbar action at size 15",
+      "sha256": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "the existing Undo donor entry contains the different Undo path geometry and no Undo2 entry; this JSON is a supplementary raw SVG donor, not the installed React runtime source",
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Undo2",
+    "canonicalImport": "import { Undo2 } from \"lucide-react\";",
+    "canonicalPublicExport": "Undo2",
+    "implementationExport": "Undo2",
+    "exportAliases": [
+      {
+        "name": "Undo2Icon",
+        "status": "same implementation alias"
+      },
+      {
+        "name": "LucideUndo2",
+        "status": "same implementation alias"
+      }
+    ],
+    "canonicalExportIsAlias": false,
+    "sourceVectorName": "undo-2",
+    "type": "LucideIcon (React forwardRef SVG component; ref targets SVGSVGElement)",
+    "props": "LucideProps based on SVGProps<SVGSVGElement>; supports standard SVG attributes plus size, strokeWidth, deprecated absoluteStrokeWidth, and nonScalingStroke. This caller supplies only aria-hidden and size.",
+    "defaultAccessibility": "Lucide defaults the SVG to aria-hidden when no accessible naming prop is present. This caller explicitly sets aria-hidden=true; the containing toolbar button owns the accessible name and keyboard interaction.",
+    "slotContract": "No curated child slot, visual variants, component state, or interaction API. SVG attributes are forwarded as ordinary SVG props."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M9 14 4 9l5-5"
+      },
+      {
+        "element": "path",
+        "d": "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"
+      }
+    ],
+    "sourceVectorProof": "The installed node_modules/lucide-react/dist/esm/icons/undo-2.mjs declares name undo-2, size 24, and these exact two path records. The separate scripts/figma/icons.json Undo donor instead contains paths M3 7v6h6 and M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13; it is different geometry and does not represent this Undo2 import."
+  },
+  "sizing": {
+    "packageDefault": "24x24 CSS px over a 24x24 viewBox with strokeWidth=2 source units.",
+    "sizeProp": "size sets width and height unless either is explicitly overridden. strokeWidth remains in source viewBox units unless absoluteStrokeWidth is enabled.",
+    "currentCallSites": [
+      {
+        "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "lines": "10, 462-465",
+        "jsx": "<Undo2 aria-hidden=\"true\" size={15} />",
+        "sizePx": 15,
+        "nominalRenderedStrokePx": 1.25,
+        "context": "Private rich-text toolbar Undo action. The toolbar button is named Undo, advertises the Mod+Z shortcut, is disabled when state.canUndo is false, preserves the editor selection on mouse down, and invokes the editor undo command on click. The glyph itself is decorative."
+      }
+    ],
+    "sourceVectorNameAndExport": "The source vector is named undo-2. The CMS imports the public named export Undo2 directly; Undo2Icon and LucideUndo2 are alias export names for the same implementation.",
+    "existingFigmaUndo": {
+      "catalogKey": "Icon/Undo",
+      "nodeId": "17:192",
+      "relationship": "Task context identifies this as a distinct Figma-only asset for this source callsite. Its geometry is not source truth for Undo2; preserve it and create a distinct Icon/Undo2 asset.",
+      "codeRoleInspection": "Not verified from native Figma state by CODE."
+    }
+  },
+  "colorAndTokens": {
+    "sourceColor": "Lucide SVG defaults to currentColor and the caller supplies no icon color, stroke, or className. The glyph inherits color from its surrounding toolbar styling.",
+    "sourceStroke": "Default strokeWidth is 2 in the 24-unit viewBox; at the caller's 15px size the nominal rendered stroke is 1.25px.",
+    "designBinding": "CODE does not inspect Figma variables or claim a native binding. DESIGN should follow the shared icon catalog contract and report any source/design stroke or color mapping accurately."
+  },
+  "callerComposition": {
+    "owner": "RichTextEditor private toolbar",
+    "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+    "lines": "462-465",
+    "jsx": "<ToolbarTooltip label=\"Undo\" shortcut={shortcutLabel(\"mod\", \"z\")}><Toolbar.Button aria-keyshortcuts={ariaShortcut(\"mod\", \"z\")} aria-label=\"Undo\" className={toolbarButtonClass} disabled={!state.canUndo} focusableWhenDisabled onClick={() => run((chain) => chain.undo())} onMouseDown={keepSelection}><Undo2 aria-hidden=\"true\" size={15} /></Toolbar.Button></ToolbarTooltip>",
+    "meaning": "Undo2 is the decorative glyph for the private Undo action. Toolbar.Button owns the accessible name, shortcut, disabled state, click action, and focus behavior; this glyph contract does not imply a reusable button API."
+  },
+  "ownershipLimits": [
+    "Create/document a distinct Icon/Undo2 asset for this source-used 24-unit Undo2 geometry, rendered by the current CMS caller at 15px.",
+    "Preserve Icon/Undo node 17:192 and its distinct geometry; do not rename it to Undo2, replace it, reuse it as the Undo2 master, or infer source usage from its name.",
+    "The code role did not inspect Figma ancestry, rendered geometry, styles, variables, or component IDs and cannot attest to current native state.",
+    "The toolbar action, editor state, tooltip, accessible label, keyboard shortcut, and undo command are owned by RichTextEditor, not by the glyph asset.",
+    "The source role made no product source edits and did not call Figma, run tests, change Git state, or write a shared ledger."
+  ],
+  "handoff": [
+    "DESIGN: own only the new Icon/Undo2 master/docs and preserve the existing Icon/Undo 17:192. Use the exact two installed Lucide path records and disclose the source caller size=15. Do not infer a native source/design equivalence from the old Undo node.",
+    "VERIFY: independently inspect the current native Icon/Undo2 asset, ancestry and render against this source contract; also confirm Icon/Undo remains a distinct preserved asset. CODE supplies no native evidence.",
+    "PARENT: merge only this task-scoped source contract; no shared ledger patch is provided."
+  ],
+  "verification": "Read-only inspection of manifest/task instructions, installed lucide-react package metadata, ESM icon/export/type sources, RichTextEditor import and caller, and the supplementary icons.json Undo donor. No product edits, Figma calls, tests, Git state changes, or shared-ledger writes."
+}

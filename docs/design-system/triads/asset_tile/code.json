@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only product-source contract for the AssetTile compound export and its real caller compositions.",
+  "component": {
+    "publicName": "AssetTile",
+    "kind": "composition / compound API",
+    "source": {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "implementationLines": "9-201",
+      "compoundExportLines": "188-201",
+      "publicExport": "export const AssetTile = { Root, Preview, Icon, Details, Title, Meta, Caption, Actions, Replace, Delete, OpenLink, RejectedNote }",
+      "barrelReexport": "apps/cms/src/components/atoms/editor.ts:6 exports AssetTile from ./asset-tile",
+      "directImportCallers": [
+        "apps/cms/src/components/atoms/asset-field.tsx",
+        "apps/cms/src/components/atoms/media-controls.tsx",
+        "apps/cms/src/components/atoms/image-card.tsx"
+      ],
+      "exportBoundary": "AssetTile is the only named compound-object export from this module alongside the separate rejectedNoteId helper. The component functions and their inline/module-private prop types are not separately exported. Consumers address parts as AssetTile.Root, AssetTile.Preview, and so on. Do not invent standalone exports, a RootStacked source component, public part prop types, or component variants that the source does not expose."
+    },
+    "parts": [
+      "Root",
+      "Preview",
+      "Icon",
+      "Details",
+      "Title",
+      "Meta",
+      "Caption",
+      "Actions",
+      "Replace",
+      "Delete",
+      "OpenLink",
+      "RejectedNote"
+    ],
+    "separateHelper": {
+      "name": "rejectedNoteId",
+      "signature": "rejectedNoteId(inputId: string): string",
+      "implementation": "return `${inputId}-rejected`",
+      "source": "apps/cms/src/components/atoms/asset-tile.tsx:176-179",
+      "exportBoundary": "Named export from asset-tile.tsx, but editor.ts does not re-export it. Callers needing it import from ./asset-tile."
+    }
+  },
+  "familyApi": {
+    "compositionModel": "A single exported object exposes twelve public compound members. Each member takes its declared props; no React context, provider, render prop, required parent-child relationship, child validation, or enforced named slots are implemented. Root accepts arbitrary required ReactNode children. Callers usually compose Preview then Details as Root children, and place Title/Meta/content/action children inside Details; this is a caller convention rather than a structural API guarantee.",
+    "slots": "All content APIs use ordinary React children. There are no named slot props. Caption is a Fragment pass-through, not a wrapper box. Replace owns its file input and has no children. Delete owns its icon and visible label and has no children.",
+    "memberProps": {
+      "Root": {
+        "moduleType": "RootProps (module-private)",
+        "required": {
+          "children": "ReactNode",
+          "label": "string"
+        },
+        "optional": {
+          "stackOnNarrow": "boolean; when true, switches columns at max-width 520px",
+          "draggable": "boolean; forwarded to article draggable and also controls tabIndex=0",
+          "isDragging": "boolean; when true applies opacity-50",
+          "isDropTarget": "boolean; when true applies border-cms-accent",
+          "onDragStart": "(event: DragEvent<HTMLElement>) => void; forwarded to article onDragStart",
+          "onDragOver": "(event: DragEvent<HTMLElement>) => void; forwarded to article onDragOver",
+          "onDrop": "(event: DragEvent<HTMLElement>) => void; forwarded to article onDrop",
+          "onDragEnd": "() => void; forwarded to article onDragEnd",
+          "onMoveKeyDown": "(event: KeyboardEvent<HTMLElement>) => void; forwarded to article onKeyDown; key mapping and reorder behavior remain caller-owned"
+        },
+        "childrenContract": "Required arbitrary ReactNode; Root does not require Preview/Details, enforce order, or forward other article props."
+      },
+      "Preview": {
+        "required": {
+          "children": "ReactNode"
+        },
+        "optional": {
+          "aspectRatio": "number; truthy selects the ratio-driven frame and sets --asset-ratio; omitted or any falsy number selects the 96px square frame"
+        },
+        "childrenContract": "Caller supplies image, video, AssetTile.Icon, or other content. Preview clips content but does not choose media fitting or behavior."
+      },
+      "Icon": {
+        "required": {
+          "children": "ReactNode"
+        },
+        "childrenContract": "Caller-owned child is centered; no built-in glyph, name, size, color, or accessibility props."
+      },
+      "Details": {
+        "required": {
+          "children": "ReactNode"
+        },
+        "childrenContract": "Arbitrary child nodes; common title/meta grouping, optional caption/link, and actions are conventions only."
+      },
+      "Title": {
+        "required": {
+          "children": "ReactNode"
+        },
+        "childrenContract": "Rendered directly in a paragraph; no separate title/label prop."
+      },
+      "Meta": {
+        "required": {
+          "children": "ReactNode"
+        },
+        "childrenContract": "Rendered directly in a paragraph; caller formats and conditionally includes metadata."
+      },
+      "Caption": {
+        "required": {
+          "children": "ReactNode"
+        },
+        "childrenContract": "Returned unchanged inside a React Fragment; no DOM wrapper or intrinsic visual treatment."
+      },
+      "Actions": {
+        "required": {
+          "children": "ReactNode"
+        },
+        "childrenContract": "Arbitrary caller action content; no required action types or ordering."
+      },
+      "Replace": {
+        "moduleType": "ReplaceProps (module-private)",
+        "required": {
+          "inputId": "string",
+          "onFile": "(file: File) => void"
+        },
+        "optional": {
+          "accept": "string; sent to input accept and matchesAccept",
+          "describedBy": "string; sent to the hidden input aria-describedby",
+          "isUploading": "boolean; disables the native input and dims/styles its wrapping label",
+          "object": "string; when truthy provides input aria-label `Replace ${object}`",
+          "onRejected": "() => void; invoked if the first selected file fails matchesAccept"
+        },
+        "childrenContract": "No children or slots; implementation supplies RefreshCw and the fixed visible word Replace."
+      },
+      "Delete": {
+        "required": {},
+        "optional": {
+          "onClick": "() => void; if falsy/omitted, Delete returns null and emits no DOM",
+          "label": "string; visible text, default `Delete`",
+          "object": "string; when truthy, aria-label is `${label} ${object}`"
+        },
+        "childrenContract": "No children; implementation supplies aria-hidden Trash2 at 13px and the label in the imported Button with variant=danger."
+      },
+      "OpenLink": {
+        "required": {
+          "href": "string",
+          "label": "string",
+          "children": "ReactNode"
+        },
+        "childrenContract": "Visible content passed through within a native anchor; label is its aria-label."
+      },
+      "RejectedNote": {
+        "required": {
+          "visible": "boolean"
+        },
+        "optional": {
+          "id": "string"
+        },
+        "childrenContract": "No children. When visible is false the part returns null; when true it renders a fixed-message paragraph with role=alert and the supplied id."
+      }
+    },
+    "unsupportedAcrossParts": "No part accepts an undeclared className, style, ref, arbitrary DOM prop, variant, or event prop. In particular, Root is not a polymorphic article-prop spread, Caption is not an editable alt-text API, and Icon is not an icon-name API."
+  },
+  "renderAndLayout": {
+    "root": {
+      "element": "article with aria-label={label}",
+      "sourceLayout": "CSS Grid with auto media column plus minmax(0,1fr) details column, items-stretch, 8px column gap, 8px all-around padding, 1px border and 4px radius. A block article follows its parent width; there is no declared width, fixed height, or min/max height.",
+      "tokens": {
+        "bg-cms-surface": "Theme/color/surface, currently #232323",
+        "border-cms-track": "Theme/color/track, currently #525252",
+        "border-cms-accent": "Theme/color/accent, currently #2064EC when isDropTarget",
+        "rounded-cms": "Layout/radius/cms, 4px"
+      },
+      "responsive": "stackOnNarrow adds one column at max-width 520px. ImageCard enables it; AssetControl, VideoControl, and FileControl do not.",
+      "targetTranslation": "For Figma, preserve the two-region visual structure with HORIZONTAL Auto Layout and nested vertical content Auto Layout, never an actual GRID layout. Root and composition height must hug content; width may fill a bounded example frame."
+    },
+    "preview": {
+      "default": "aspect-square h-24 means a compact 96x96 frame; w-auto, overflow hidden, rounded-cms, bg-cms-bg. Its content is caller-owned.",
+      "truthyAspectRatio": "Uses CSS aspect-[var(--asset-ratio)], height 100% of the Details-led row, width auto, stretch alignment, min-h-0, clipping, rounded-cms and bg-cms-bg. At max-width 520px, uses auto height and width min(10rem, 10rem*ratio), centered horizontally and aligned start. A valid real caller passes an image aspect ratio; the component itself only checks truthiness and does not validate ratios or constrain an enum.",
+      "targetTranslation": "Represent the 96x96 compact branch accurately. A ratio example must preserve the provided ratio and distinguish wide-screen row-height behavior from the capped narrow branch; it is not a finite variant API."
+    },
+    "icon": "A child wrapper with grid h-full w-full place-items-center; it fills available Preview space and centers arbitrary caller children. It renders no glyph itself.",
+    "details": "A div using grid min-w-0 content-start gap-1.5. This is a one-column vertical child flow with 6px inter-child spacing. It sets no padding, typography, fill or border. Its height follows content and its width comes from the Root track (or full stacked width). Figma target uses vertical Auto Layout, not GRID.",
+    "title": "Native p, m-0 truncate text-ui font-medium text-cms-text. UI text is 11.5px/16px, weight 500, CMS sans stack; title color currently #EFEFEE. No independent padding or size.",
+    "meta": "Native p, m-0 truncate text-ui text-cms-subtle. UI text is 11.5px/16px, normal inherited weight, color currently #9A9A98. No independent padding or size.",
+    "caption": "Fragment only. It adds no box, gap, dimensions, typography, color or accessibility semantics. Caller child content occupies the parent's layout directly.",
+    "actions": "Plain div flex flex-wrap gap-1.5 (6px both directions). Height is content-driven; it adds no surface, padding, border, radius, or control styling.",
+    "replace": "A label styled by buttonVariants({variant:'normal'}) at the default small size, with cursor and shared file-label focus-ring treatment. It contains a 13px aria-hidden RefreshCw, visible Replace text and a sr-only native file input. This is the only member that handles file picking. It inspects the first selected file, calls onFile for a match or onRejected for a mismatch, then clears input.value. Uploading disables the input and dims the label.",
+    "delete": "Conditionally renders the imported Button with variant=danger. No wrapper or independent geometry; Button owns sizing/tokens. Trash2 is aria-hidden at 13px. Without onClick the member returns null; it is not a disabled state and performs no deletion/confirmation itself.",
+    "openLink": "Native text anchor with href, target=_blank, rel=noreferrer, required aria-label, text-ui 11.5px/16px, muted text #A8A8A7 at rest and CMS text #EFEFEE on hover, underline offset 2px, 2px horizontal padding and rounded-cms. Uses shared focus-visible 2px accent outline. No icon/button or local navigation handler.",
+    "rejectedNote": "When visible, native p with role=alert, optional id, zero margin, text-ui 11.5px/16px, Theme/color/danger #E4715C, exact text `That file type isn't accepted here.` When false it is absent. Rejection state and matching aria-describedby are caller-owned."
+  },
+  "tokensAndSpacing": {
+    "fontFamily": "Base/typography/family/sans -> Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif",
+    "textScale": "Base/typography/size/11_5 and Base/typography/line-height/16 -> 11.5px / 16px for Title, Meta, OpenLink, action controls and RejectedNote",
+    "spacing": [
+      {
+        "sourceClass": "p-2",
+        "value": "8px all sides",
+        "owner": "Root"
+      },
+      {
+        "sourceClass": "gap-2",
+        "value": "8px between Root columns",
+        "owner": "Root"
+      },
+      {
+        "sourceClass": "gap-1.5",
+        "value": "6px vertical Details and wrapped Actions spacing",
+        "owner": "Details / Actions"
+      },
+      {
+        "sourceClass": "px-0.5",
+        "value": "2px horizontal",
+        "owner": "caller title/meta group, not Title or Meta"
+      },
+      {
+        "sourceClass": "gap-1.5",
+        "value": "6px between card and adjacent RejectedNote in the single-file media caller",
+        "owner": "caller wrapper, not Root or RejectedNote"
+      }
+    ],
+    "bounds": "Content and controls grow by intrinsic height. Root, Details, Actions and text parts have no source fixed/minimum heights. Preview's compact default is specifically 96px square; Button geometry belongs to Button. Figma family composition should use HUG vertical sizing and fill width only when inside a bounded example frame."
+  },
+  "interactionAndAccessibility": {
+    "root": "Article is named by required label. Native drag props are forwarded only; draggable controls tabIndex=0. onMoveKeyDown forwards to onKeyDown but Root does not choose keys, reorder, prevent default, set ARIA drag state, or own drag state. isDragging applies opacity-50 and opacity transition; isDropTarget changes the border to accent.",
+    "replace": "Label activates the hidden file input. Input aria-label is only supplied for truthy object; describedBy is forwarded. Caller owns upload state and rejected note visibility. Selection checks only the first file and resets the input value after processing.",
+    "delete": "onClick invokes caller behavior via Button. No callback means no control. Conditional aria-label includes object only if truthy; otherwise the visible label names it.",
+    "openLink": "Native anchor opens href in a new browsing context; focus uses the shared visible outline. The part does not open a dialog or render a launch icon.",
+    "rejection": "RejectedNote visible=true mounts a role=alert paragraph. The part does not validate the file. Callers derive its id with rejectedNoteId(inputId) and point Browse/Replace input aria-describedby to that id while rejection is active."
+  },
+  "callerCompositions": {
+    "primary": {
+      "kind": "Populated FileControl tile",
+      "path": "apps/cms/src/components/atoms/media-controls.tsx:157-198",
+      "context": "This excerpt is the real populated-file return. file, fileName, detailLabel, canReplace, canDelete and callbacks are computed by FileControl above. The wrapper places RejectedNote next to the card, not inside its Root.",
+      "exactJsx": "return (\n  <div className=\"grid gap-1.5\">\n    <AssetTile.Root label={fileName}>\n      <AssetTile.Preview>\n        <AssetTile.Icon>\n          <FileText aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n        </AssetTile.Icon>\n      </AssetTile.Preview>\n\n      <AssetTile.Details>\n        <div className=\"min-w-0 px-0.5\">\n          <AssetTile.Title>{fileName}</AssetTile.Title>\n          {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}\n        </div>\n        <AssetTile.OpenLink href={file.src} label={`Open ${fileName} in new tab`}>\n          Open\n        </AssetTile.OpenLink>\n        {canReplace || canDelete ? (\n          <AssetTile.Actions>\n            {canReplace ? (\n              <AssetTile.Replace\n                accept={field.accept}\n                describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n                inputId={inputId}\n                isUploading={isUploading}\n                object={assetObjectName(field.label, \"file\")}\n                onFile={(next) => {\n                  setHasRejectedFile(false);\n                  onFile(next);\n                }}\n                onRejected={() => setHasRejectedFile(true)}\n              />\n            ) : null}\n            <AssetTile.Delete object={assetObjectName(field.label, \"file\")} onClick={canDelete ? onClear : undefined} />\n          </AssetTile.Actions>\n        ) : null}\n      </AssetTile.Details>\n    </AssetTile.Root>\n    <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n  </div>\n);"
+    },
+    "imageCardAnatomy": {
+      "path": "apps/cms/src/components/atoms/image-card.tsx:85-160",
+      "facts": [
+        "Root receives stackOnNarrow and may receive whole-card drag/keyboard props from the gallery caller; it still has one public Root API.",
+        "Preview receives the numeric image aspectRatio and contains either a caller img or AssetTile.Icon fallback.",
+        "Details contains the caller-owned min-w-0 px-0.5 Title/optional Meta group; Caption is optional and passes through read-only Alt text or an editable Field/Label/Input; Actions is conditional and contains optional Replace plus Delete.",
+        "Caption is omitted if showAltText is false. In read-only mode with an empty alt value, its child is null and emits no visible content. These conditions belong to ImageCard, not AssetTile.Caption."
+      ],
+      "captionChildSource": "apps/cms/src/components/atoms/image-card.tsx:123-141"
+    },
+    "otherRealCallers": [
+      {
+        "kind": "Populated AssetControl",
+        "source": "apps/cms/src/components/atoms/asset-field.tsx:142-193",
+        "variation": "Shows image/video media when available, with Icon fallback, title/meta, Open link and optional Replace/Delete; RejectedNote is a sibling after Root."
+      },
+      {
+        "kind": "Populated VideoControl",
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:64-102",
+        "variation": "Uses compact Icon in Preview, Title/optional Meta, visible link child `Play`, and optional action row."
+      },
+      {
+        "kind": "Empty controls",
+        "source": "apps/cms/src/components/atoms/asset-field.tsx:115-139 and apps/cms/src/components/atoms/media-controls.tsx:35-55, 130-155",
+        "variation": "Empty controls render FileDropZone plus adjacent RejectedNote; AssetTile.Root is used only for populated assets."
+      }
+    ]
+  },
+  "compositionRules": [
+    "Family-level Figma example should show the actual compound access paths, content children and order from a real caller. Treat Preview and Details as caller-composed Root children, not typed named slots.",
+    "Within Details, show the caller-owned Title/Meta grouping wrapper and optional OpenLink, Caption and Actions children. Do not imply a mandatory Title/Meta group or fixed child order in Details API.",
+    "The primary complete composition is FileControl: compact square Preview with centered FileText; Title and optional Meta; Open link; conditional Actions with optional Replace and Delete; sibling conditional RejectedNote outside Root.",
+    "A separate image anatomy may demonstrate ratio-aware Preview, optional Caption and stackOnNarrow. Do not fold these into a new variant API or add the Caption as a visual wrapper box.",
+    "Figma target internals and examples must use nested horizontal/vertical Auto Layout, not actual GRID. Keep all content/container vertical sizing HUG; fill width only inside bounded examples. Do not use fixed heights for the card, Details, Actions, labels, or composition. The 96px compact Preview and intrinsic SVG/control geometry are source-backed exceptions.",
+    "Do not create a fake independent master for Icon, Replace, Delete, OpenLink or RejectedNote when no Figma key exists; document these actual compound members in family/part context as their owners specify.",
+    "Family composition task owns the shared family introduction, actual assembled specimen and truthful shared Code sync status; part tasks own their unique docs and existing masters. Do not duplicate family overview/example in each child part subtree."
+  ],
+  "currentNativeFindingsForFamilyOwner": [
+    {
+      "evidence": "/tmp/three-acts-figma-triads/asset_tile_preview/verify.json and /tmp/three-acts-figma-triads/asset_tile_root/verify.json",
+      "status": "FAIL_FAMILY_SCOPE",
+      "finding": "The live shared composed specimen 71:1300 has an empty Preview Children slot (I71:1300;62:3314;71:1302;62:3341); the sample 1600x1000 image is rendered as 116x116 instead of the source-driven ratio 1.6. The visible composition currently has a blank square preview. Family owner should populate the child slot and show the actual ratio-aware caller composition before treating the assembly as passing."
+    },
+    {
+      "evidence": "/tmp/three-acts-figma-triads/asset_tile_root/verify.json",
+      "status": "FAIL_FAMILY_SCOPE",
+      "finding": "Root verification identifies native Root/Stacked node 74:744 as having no separate source counterpart, a shared Synced badge while that standalone design variant remains, and shared intro node 62:3310 wording that attributes root border/grid ownership inconsistently. Family status and wording need an honest reconciliation; AssetTile.Root source exposes one Root with optional stackOnNarrow."
+    },
+    {
+      "evidence": "/tmp/three-acts-figma-triads/asset_tile_root/verify.json",
+      "status": "FAIL_TOKEN_BINDING",
+      "finding": "The live Root component spacing gap is 8px but has no required gap binding according to the independent reviewer (expected Spacing/sm, VariableID:6:261). This is a Root master repair for its designer, not a change to the product API or family composition code."
+    }
+  ],
+  "designAcceptance": [
+    "Use the named compound export AssetTile and its real public member names; do not add standalone exports, types, fake slot props or a second Root variant.",
+    "Show a composed example with a real API-shaped JSX sample and a visible complete preview, details and actions hierarchy. Keep conditional siblings/children and the external RejectedNote boundary accurate.",
+    "Represent one HORIZONTAL Root arrangement and nested VERTICAL Details/Actions flows with Auto Layout. Product source uses CSS Grid, but Figma must not use GRID.",
+    "Use content-driven HUG heights, source-backed FILL width within a bounded specimen, existing typography and theme tokens, 8px Root gap/padding, 6px Details/Actions gaps, 4px radius, and the compact 96px Preview where applicable.",
+    "Demonstrate the width-constrained title/meta ellipsis and readable composition without converting caller grouping into part API.",
+    "Show that action/control conditions are caller-owned: Replace and Delete appear only as provided; Delete itself returns null without onClick; RejectedNote is adjacent and conditional; OpenLink remains distinct from actions.",
+    "Keep the family Doc/Code status editable and truthful against current masters and props. Preserve existing instances, status component masters and siblings; do not claim source parity based on a text-only description if assembled preview or bindings are wrong."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "9-201",
+      "supports": "Complete source prop contracts, implementations, compound object and helper."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "6",
+      "supports": "AssetTile editor barrel re-export."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "64-102, 130-198",
+      "supports": "Actual video/file populated compositions and empty/rejected paths."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "115-193",
+      "supports": "Actual generic asset field composition and rejection sibling."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "83-161",
+      "supports": "Aspect-ratio preview, Caption and optional actions in actual ImageCard caller."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-utils.ts",
+      "lines": "42-91",
+      "supports": "Caller-owned metadata, filename and action object labels."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "10-25, 34, 43-45, 63-79",
+      "supports": "CMS font, theme color aliases, status colors, dense UI scale and radius tokens."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "14-15, 45-46, 98-119",
+      "supports": "Shared focus ring, file-label focus ring and normal/danger small Button style ownership."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_root/code.json",
+      "supports": "Independent Root contract and actual drag/stack caller evidence."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/code.json",
+      "supports": "Independent Preview branch contract."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_details/code.json",
+      "supports": "Independent Details layout/children contract."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_title/code.json",
+      "supports": "Independent Title semantics/typography contract."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_meta/code.json",
+      "supports": "Independent Meta semantics/typography contract."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_caption/code.json",
+      "supports": "Independent Caption Fragment/actual ImageCard child contract."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_actions/code.json",
+      "supports": "Independent wrapping action row contract."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_icon/code.json",
+      "supports": "Independent centered wrapper, no icon glyph API."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_replace/code.json",
+      "supports": "Independent file input action API and behavior."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_delete/code.json",
+      "supports": "Independent conditional Delete action API."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_open_link/code.json",
+      "supports": "Independent OpenLink native anchor API."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_rejected_note/code.json",
+      "supports": "Independent role=alert / visible conditional contract."
+    }
+  ],
+  "verification": "Read-only inspection of current AssetTile source, source callers, theme/styles, manifest and all twelve child code contracts; reviewed available child design/verify artifacts for family-scope dependencies. No Figma calls, product source edits, tests, or build output changed or run."
+}

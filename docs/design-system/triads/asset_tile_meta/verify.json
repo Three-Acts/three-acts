@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_meta",
+  "role": "verify",
+  "status": "PASS",
+  "reviewedArtifacts": {
+    "code": "/tmp/three-acts-figma-triads/asset_tile_meta/code.json",
+    "design": "/tmp/three-acts-figma-triads/asset_tile_meta/design.json",
+    "productSource": "apps/cms/src/components/atoms/asset-tile.tsx"
+  },
+  "sourceAndApi": {
+    "status": "PASS",
+    "evidence": [
+      "Independent source review confirms AssetTile.Meta is a module-local function exposed only as the Meta property of the AssetTile compound export, with required children: ReactNode.",
+      "The source renders that child directly in a native p with m-0 truncate text-ui text-cms-subtle; it adds no DOM props, wrapper, spacing, event handlers, or state.",
+      "The editable implementation snippet in node 133:3045 exactly matches the source implementation, including classes and JSX.",
+      "The caller example in node 133:3047 matches image-card.tsx lines 117-121 and keeps the min-w-0 px-0.5 wrapper, Title, and optional detailLabel conditional outside Meta.",
+      "The section documents children: ReactNode as required and does not invent a standalone export, label prop, or exported props type. The existing Figma Label text property is an editable text override on the master, not documented as a React API prop."
+    ],
+    "tokens": {
+      "typography": "CMS/UI text style at 11.5px, 16px line height; inherited Inter Regular (400) and corresponding 400 weight alias.",
+      "color": "Text fill is bound to Theme/color/subtle (VariableID:6:218), resolving to #9A9A98.",
+      "sourceValues": "apps/cms/src/theme.css defines text-ui as 11.5px/16px and --color-cms-subtle as #9A9A98."
+    },
+    "realCallers": [
+      "apps/cms/src/components/atoms/image-card.tsx",
+      "apps/cms/src/components/atoms/asset-field.tsx",
+      "apps/cms/src/components/atoms/media-controls.tsx"
+    ]
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "officialTools": [
+      "mcp__codex_apps__figma_use_figma",
+      "mcp__codex_apps__figma_get_screenshot"
+    ],
+    "ancestry": {
+      "status": "PASS",
+      "master": [
+        "62:3338 AssetTile.Meta",
+        "71:1291 AssetTile / Master",
+        "60:2 Masters"
+      ],
+      "documentation": [
+        "133:3035 AssetTile.Meta / Part docs",
+        "62:3303 AssetTile",
+        "6:272 Components — Fields"
+      ]
+    },
+    "master": {
+      "id": "62:3338",
+      "type": "COMPONENT",
+      "bounds": {
+        "width": 1000,
+        "height": 16
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "itemSpacing": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fills": [],
+        "strokes": []
+      },
+      "childText": {
+        "id": "62:3339",
+        "characters": "1600 × 1000",
+        "fontSize": 11.5,
+        "lineHeight": 16,
+        "font": "Inter Regular",
+        "textAutoResize": "HEIGHT",
+        "textTruncation": "ENDING",
+        "maxLines": 1,
+        "layoutSizingVertical": "HUG",
+        "fillAlias": "VariableID:6:218"
+      },
+      "editableTextChild": "Existing Figma TEXT property Label#62:5 edits the sample children; the docs correctly identify the source API as children: ReactNode."
+    },
+    "documentation": {
+      "sectionId": "133:3035",
+      "sectionBounds": {
+        "width": 984,
+        "height": 216
+      },
+      "directPage": "6:272 Components — Fields",
+      "structure": [
+        "Meta API label and required children: ReactNode line",
+        "Behavior paragraph covering native paragraph semantics, no margin/padding, caller-constrained one-line ellipsis, and caller-owned conditional rendering",
+        "Editable exact implementation source example using existing Doc/Code example master 38:56",
+        "Editable optional caller composition sourced to apps/cms/src/components/atoms/image-card.tsx:117-121 using existing Doc/Code example master 38:56"
+      ],
+      "syncHeader": {
+        "instanceId": "62:3306",
+        "mainComponent": "56:9 Status=Synced",
+        "statusProperty": "Synced",
+        "sourceProperty": "components/atoms/asset-tile.tsx (editable relative path; the Meta master description contains the full apps/cms/src/components/atoms/asset-tile.tsx path)"
+      },
+      "tokenBindings": "Documentation text uses existing CMS text styles; bound text colors use existing Theme/text or Theme/muted aliases. Reused code panels retain the shared surface and line tokens.",
+      "currentFamilyBoard": {
+        "id": "62:3303",
+        "boundsAtReview": {
+          "width": 1048,
+          "height": 4886
+        },
+        "verticalSizing": "HUG",
+        "note": "Other AssetTile sibling-part sections had been appended by the time of this review. The target Meta section remains 984×216 and its current live screenshot was captured separately. The design artifact's 1048×1092 family-board image is an earlier snapshot, not the board's current full height."
+      }
+    }
+  },
+  "sizingAudit": {
+    "status": "PASS",
+    "master": {
+      "nodeCount": 2,
+      "gridNodes": [],
+      "verticalFixedNodes": [],
+      "exceptions": []
+    },
+    "documentationSection": {
+      "nodeCount": 14,
+      "gridNodes": [],
+      "verticalFixedNodes": [],
+      "exceptions": []
+    },
+    "auditMethod": "Live Plugin API traversal of each owned root and all descendants, including TEXT and INSTANCE layoutSizingVertical values. Layout uses nested VERTICAL/HORIZONTAL Auto Layout only."
+  },
+  "visualReview": {
+    "status": "PASS",
+    "masterScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_meta/verify-master-live.png",
+      "nodeId": "62:3338",
+      "dimensions": "1000×16",
+      "provenance": "Fresh official Figma screenshot; contentsOnly=true."
+    },
+    "documentationScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_meta/verify-doc-live.png",
+      "nodeId": "133:3035",
+      "dimensions": "984×216",
+      "provenance": "Fresh official Figma screenshot; contentsOnly=true."
+    },
+    "observations": [
+      "The Meta master renders as one subtle, unpadded line on the dark canvas.",
+      "The API, behavior text, code snippets, and both editable code panels are legible and fit without clipping at the current bounds.",
+      "The target section follows the shared AssetTile documentation and uses the caller wrapper outside the Meta master."
+    ]
+  },
+  "limitations": [
+    "No narrow-width render was forced because the role is read-only and the source part exposes no width prop. Ending ellipsis is independently confirmed by the source truncate class and live Figma textTruncation=ENDING/maxLines=1 settings; the current short sample fits at 1000px.",
+    "The parent AssetTile board grew after sibling docs were appended; the independently captured Meta section is current and within its content-hugging parent."
+  ],
+  "changesMade": {
+    "figma": false,
+    "productSource": false,
+    "testsRun": false
+  },
+  "defects": []
+}

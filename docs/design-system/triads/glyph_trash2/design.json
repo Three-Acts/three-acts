@@ -1,0 +1,402 @@
+{
+  "artifact": "design",
+  "task": "glyph_trash2",
+  "revision": 2,
+  "codeRevision": 1,
+  "inspectedAt": "2026-11-07",
+  "status": "ready_for_independent_verification",
+  "authority": "Read-only reconciliation of the existing Icon/Trash2 master and an existing linked AssetTile Delete composition. No master, instance, shared style, variable, documentation node, or product source was changed.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/glyph_trash2/code.json",
+    "sha256": "d5a1a72ab269063d72c7b96ecd96263e20aa41f3a3e013db74fc43339f58fdad"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "ownedTarget": {
+      "name": "Icon/Trash2",
+      "id": "17:104"
+    },
+    "inspectionPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "compositionPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "lockOwner": "/root/component_triads/glyph_trash2_design",
+    "lockScopes": [
+      "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "KYhh7BX4OwVVbUPkaRwN7Z/6:272"
+    ],
+    "tools": [
+      "official figma_use_figma read-only inspection",
+      "official figma_get_screenshot"
+    ],
+    "actualPageAssertions": [
+      {
+        "nodeId": "17:104",
+        "actualAncestorPageId": "46:79",
+        "actualAncestorPageName": "Icons"
+      },
+      {
+        "nodeId": "71:1300",
+        "actualAncestorPageId": "6:272",
+        "actualAncestorPageName": "Components — Fields"
+      }
+    ]
+  },
+  "target": {
+    "id": "17:104",
+    "name": "Icon/Trash2",
+    "type": "COMPONENT",
+    "sizePx": {
+      "width": 16,
+      "height": 16
+    },
+    "layout": {
+      "mode": "HORIZONTAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO"
+    },
+    "decision": "Preserve the existing master identity, wrapper frame, five vector descendants, token bindings, and all linked instances. Do not redraw or create a duplicate.",
+    "childWrapper": {
+      "id": "17:105",
+      "name": "Frame",
+      "type": "FRAME",
+      "sizePx": {
+        "width": 16,
+        "height": 16
+      },
+      "layoutMode": "NONE",
+      "clipsContent": true,
+      "directVectorChildIds": [
+        "17:106",
+        "17:107",
+        "17:108",
+        "17:109",
+        "17:110"
+      ],
+      "purpose": "Intrinsic 16×16 SVG/viewBox geometry wrapper; fixed dimensions are allowed for icon geometry."
+    }
+  },
+  "liveInspection": {
+    "method": "Official Figma MCP structure/property query under the registered Icons page lock; the target was explicitly set to page 46:79 before ancestry was read.",
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestorChain": [
+      {
+        "id": "17:104",
+        "name": "Icon/Trash2",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:41",
+        "name": "Icon/Trash2",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:911",
+        "name": "Icon row 2",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "vectorChildren": [
+      {
+        "id": "17:106",
+        "sourcePrimitive": 1,
+        "sourceCommand": "M10 11v6",
+        "x": 6.666692,
+        "y": 7.333346,
+        "width": 0,
+        "height": 4,
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "path": "M 0 0 L 0 4",
+        "strokeVariableId": "VariableID:6:216",
+        "parentId": "17:105"
+      },
+      {
+        "id": "17:107",
+        "sourcePrimitive": 2,
+        "sourceCommand": "M14 11v6",
+        "x": 9.333308,
+        "y": 7.333346,
+        "width": 0,
+        "height": 4,
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "path": "M 0 0 L 0 4",
+        "strokeVariableId": "VariableID:6:216",
+        "parentId": "17:105"
+      },
+      {
+        "id": "17:108",
+        "sourcePrimitive": 3,
+        "sourceCommand": "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
+        "x": 3.333308,
+        "y": 4,
+        "width": 9.333334,
+        "height": 10.666667,
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "path": "Outer canister outline; source path preserved at 16/24 scale with rounded bottom corners.",
+        "strokeVariableId": "VariableID:6:216",
+        "parentId": "17:105"
+      },
+      {
+        "id": "17:109",
+        "sourcePrimitive": 4,
+        "sourceCommand": "M3 6h18",
+        "x": 2,
+        "y": 4,
+        "width": 12,
+        "height": 0,
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "path": "M 0 0 L 12 0",
+        "strokeVariableId": "VariableID:6:216",
+        "parentId": "17:105"
+      },
+      {
+        "id": "17:110",
+        "sourcePrimitive": 5,
+        "sourceCommand": "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+        "x": 5.333308,
+        "y": 1.333346,
+        "width": 5.333333,
+        "height": 2.666667,
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "path": "Handle outline; source corner radii scale from 2 to 1.333px.",
+        "strokeVariableId": "VariableID:6:216",
+        "parentId": "17:105"
+      }
+    ],
+    "sourcePrimitiveParity": "PASS — 5/5 VECTOR children of wrapper 17:105 map in source order to the five Lucide Trash paths; the 24-unit source geometry is scaled by 16/24 = 2/3 and retains round caps and joins.",
+    "foregroundBinding": {
+      "sourceDesignSystemRecord": "/tmp/three-acts-figma-triads/icons/verify.json (PASS)",
+      "variableName": "Theme/color/text",
+      "variableId": "VariableID:6:216",
+      "bindingEvidence": "Each of the five vector strokes returned a bound alias to VariableID:6:216; the Icons catalog verification independently records this shared foreground alias for all 39 masters.",
+      "sourceDifference": "The React SVG uses currentColor and inherits the destructive Button text color; the Figma master uses the catalog foreground alias."
+    },
+    "vectorHierarchy": {
+      "directChildIds": [
+        "17:105"
+      ],
+      "wrapper": {
+        "id": "17:105",
+        "name": "Frame",
+        "type": "FRAME",
+        "width": 16,
+        "height": 16,
+        "layoutMode": "NONE",
+        "clipsContent": true
+      },
+      "vectorsAreDirectChildrenOfWrapper": true
+    }
+  },
+  "composition": {
+    "existingLinkedExample": true,
+    "decision": "Reused the existing AssetTile.Root composition on Components — Fields. No sample was added and no shared Button or icon master was modified.",
+    "sourceUsage": "apps/cms/src/components/atoms/asset-tile.tsx:139-150 renders Trash2 aria-hidden at size 13 inside Button variant=\"danger\" beside the visible Delete label when onClick is present.",
+    "sample": {
+      "id": "71:1300",
+      "name": "AssetTile.Root",
+      "type": "INSTANCE",
+      "sizePx": {
+        "width": 984,
+        "height": 134
+      },
+      "pageId": "6:272"
+    },
+    "linkedTrash2Instance": {
+      "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315;41:444",
+      "name": "Leading icon",
+      "mainComponentId": "17:104",
+      "mainComponentName": "Icon/Trash2",
+      "parentName": "Button"
+    },
+    "visibleButtonLabel": {
+      "id": "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315;41:448",
+      "text": "Delete",
+      "parentName": "Button"
+    },
+    "interactionAndAccessibility": "Trash2 is decorative in this caller. The source Button/AssetTile.Delete owns the aria-label/visible text, danger styling, availability callback, and delete flow. Trash2 itself receives no state, event, or accessibility-name behavior.",
+    "render": {
+      "path": "/tmp/three-acts-figma-triads/glyph_trash2/trash2-delete-button-composition.png",
+      "nodeId": "71:1300",
+      "sizePx": {
+        "width": 984,
+        "height": 134
+      },
+      "reviewed": true,
+      "observation": "The existing rendered AssetTile sample visibly shows the destructive Delete button with a trash glyph and text next to Replace."
+    }
+  },
+  "sourceDesignReconciliation": {
+    "source": {
+      "package": "lucide-react 1.43.0",
+      "publicImport": "import { Trash2 } from \"lucide-react\";",
+      "implementation": "Trash2 is a public alias of Trash; it is not a separate vector implementation.",
+      "defaultSvg": "24×24 viewBox, strokeWidth 2, currentColor, round caps/joins.",
+      "actualProductCallsites": [
+        "apps/cms/src/components/atoms/asset-tile.tsx:142 — size={13}, aria-hidden=true",
+        "apps/cms/src/components/workspace/records-toolbar.tsx:146 — size={13}, visible Delete label",
+        "apps/cms/src/components/editor/record-editor.tsx:1047 — size={13}, aria-hidden=true"
+      ],
+      "renderedStrokeAt13": "2 × 13/24 ≈ 1.083px nominal screen stroke."
+    },
+    "design": {
+      "canonicalIconCatalog": "/tmp/three-acts-figma-triads/icons/design.json (revision 3; existing icon catalog status Design ahead)",
+      "sizePx": {
+        "width": 16,
+        "height": 16
+      },
+      "strokeWeightPx": 1,
+      "geometryScale": "16/24 = 2/3 of the source 24-unit path geometry.",
+      "foregroundToken": "Theme/color/text (VariableID:6:216)"
+    },
+    "differences": [
+      "The Figma master is 16×16: 8px smaller than Lucide’s 24px default, but 3px larger than all three current 13px product callsites.",
+      "The design uses a 1px optical stroke versus approximately 1.083px at the actual 13px source callsites.",
+      "The Figma catalog binds a fixed Theme/color/text foreground, while source React continues to inherit currentColor from the consuming Button; no product color behavior is claimed as matched."
+    ],
+    "syncStatus": "Design ahead, consistent with the shared Icons catalog status. No task-local code-sync marker was created or changed."
+  },
+  "sizingAudit": {
+    "ownedAncestorChain": [
+      {
+        "id": "17:104",
+        "name": "Icon/Trash2",
+        "mode": "HORIZONTAL",
+        "heightPx": 16,
+        "heightSizing": "AUTO"
+      },
+      {
+        "id": "17:105",
+        "name": "Frame",
+        "mode": "NONE",
+        "heightPx": 16,
+        "heightSizing": "FIXED — intrinsic icon/viewBox geometry exception",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:41",
+        "name": "Icon/Trash2",
+        "mode": "VERTICAL",
+        "heightPx": 40,
+        "heightSizing": "AUTO"
+      },
+      {
+        "id": "102:911",
+        "name": "Icon row 2",
+        "mode": "HORIZONTAL",
+        "heightPx": 40,
+        "heightSizing": "AUTO"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "mode": "VERTICAL",
+        "heightPx": 328,
+        "heightSizing": "AUTO"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "mode": "VERTICAL",
+        "heightPx": 1136,
+        "heightSizing": "AUTO"
+      }
+    ],
+    "targetResult": "PASS — the master and each content-container ancestor use AUTO on the axis that controls height (HUG height). Its nested 16×16 clip frame is fixed only as intrinsic icon/viewBox geometry; the five paths are fixed vector geometry.",
+    "pageAudit": {
+      "inspectedContainerCount": 144,
+      "autoLayoutContainerCount": 101,
+      "gridNodeIds": [],
+      "gridCount": 0,
+      "fixedHeightLayoutCount": 1,
+      "fixedHeightLayoutNode": {
+        "id": "137:5758",
+        "name": "Icon/Link2 · URL option icon",
+        "heightPx": 16,
+        "scope": "outside this task; fixed intrinsic icon instance"
+      },
+      "result": "PASS for owned target and its ancestor chain: no GRID exists on the Icons page; the only page-wide fixed-height Auto Layout node is an unrelated 16×16 icon instance, an intrinsic-geometry exception and outside this task."
+    },
+    "wrapperException": {
+      "id": "17:105",
+      "sizePx": {
+        "width": 16,
+        "height": 16
+      },
+      "layoutMode": "NONE",
+      "clipsContent": true,
+      "classification": "Allowed intrinsic icon/viewBox geometry exception; it is not a fixed-height layout/content container."
+    }
+  },
+  "screenshots": {
+    "master": {
+      "path": "/tmp/three-acts-figma-triads/glyph_trash2/trash2-master.png",
+      "nodeId": "17:104",
+      "sizePx": {
+        "width": 16,
+        "height": 16
+      },
+      "method": "official figma_get_screenshot, contentsOnly=true",
+      "reviewed": true,
+      "observation": "At native 16px resolution the glyph is legible and unclipped."
+    },
+    "composition": {
+      "path": "/tmp/three-acts-figma-triads/glyph_trash2/trash2-delete-button-composition.png",
+      "nodeId": "71:1300",
+      "sizePx": {
+        "width": 984,
+        "height": 134
+      },
+      "method": "official figma_get_screenshot, contentsOnly=true",
+      "reviewed": true,
+      "observation": "The visible Delete button includes the linked Trash2 master and text label; no overlap or clipping is visible."
+    }
+  },
+  "changedNodeIds": [],
+  "createdNodeIds": [],
+  "mutatedNodeIds": [],
+  "statePatch": {
+    "components": {
+      "Icon/Trash2": "17:104"
+    }
+  },
+  "productFilesChanged": false,
+  "sharedMastersChanged": false,
+  "sharedVariablesOrStylesChanged": false,
+  "globalFigmaStateOverwritten": false,
+  "testsRun": false,
+  "openIssues": [],
+  "revisionNote": "Revision 2 clarifies that the five vectors are nested under intrinsic wrapper frame 17:105 rather than being direct children of component 17:104."
+}

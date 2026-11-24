@@ -1,0 +1,88 @@
+{
+  "agent": "code_sync_verify",
+  "component": "Doc / Code sync",
+  "status": "PASS",
+  "review": 3,
+  "evidence": {
+    "codeArtifact": "/tmp/three-acts-figma-triads/code_sync/code.json",
+    "designArtifact": "/tmp/three-acts-figma-triads/code_sync/design.json",
+    "liveFigma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "officialTool": "figma_use_figma read-only",
+      "inspectedBoardId": "48:2",
+      "inspectedComponentSetId": "38:55",
+      "finalLockReleased": true
+    },
+    "screenshots": {
+      "independentLiveBoard": "/tmp/three-acts-figma-triads/code_sync/independent-live-board.png",
+      "componentSetAfterFinalRepair": "/tmp/three-acts-figma-triads/code_sync/component-set-default-after.png",
+      "preflightReference": "/tmp/three-acts-figma-triads/code_sync/preflight-reference.png"
+    }
+  },
+  "checks": {
+    "sourceSemantics": {
+      "result": "PASS",
+      "details": "ButtonProps exposes native button props, render, size, and variant; there is no loading prop. login-screen.tsx:68-70 composes loading with disabled={isLoading} and conditional child text."
+    },
+    "sourcePath": {
+      "result": "PASS",
+      "details": "The title instance displays docs/design-system/rebuild-contract.md; its Source#38:4 component property is TEXT and the live instance exposes the path value for editing. Example paths explicitly say they are placeholders."
+    },
+    "statusVariants": {
+      "result": "PASS",
+      "details": "Live COMPONENT_SET 38:55 contains the four required options and preserves the four mapped component IDs as direct COMPONENT children: Synced 56:9, Design ahead 56:13, Code ahead 56:17, Not in code 38:51."
+    },
+    "defaultStatus": {
+      "result": "PASS",
+      "details": "Live Status.defaultValue is Not in code, with the Not in code component 38:51 first/default. The generic Source default remains path/to/source.tsx; a fresh instance therefore does not imply an unreviewed Synced claim."
+    },
+    "truthfulSync": {
+      "result": "PASS",
+      "details": "The board states that status is manually reviewed and does not inspect or synchronize source; it distinguishes native Code Connect and correctly says that is unavailable on this plan. Definitions are conservative and include the contract's Design ahead icon example."
+    },
+    "jsxApi": {
+      "result": "PASS",
+      "details": "No product React export/runtime API or invented JSX is presented for Doc / Code sync. The metadata template layer is accurately named Manual status metadata."
+    },
+    "tokensAndTypography": {
+      "result": "PASS",
+      "details": "The live board uses existing variable aliases. Title is 20/28; body is 12/16; code template is 11.5/18; status labels are 11.5/16."
+    },
+    "hugSizing": {
+      "result": "PASS",
+      "details": "Live board 48:2 is vertical Auto Layout with primaryAxisSizingMode AUTO and layoutSizingVertical HUG. Component set 38:55 is VERTICAL Auto Layout with HUG height. Descendant layout containers and all four component variants report HUG vertical sizing; no fixed-height containers were found."
+    },
+    "noActualGrid": {
+      "result": "PASS",
+      "details": "Live traversal found zero GRID nodes under both documentation board 48:2 and component set 38:55. The variants remain direct children; their internals use horizontal Auto Layout."
+    },
+    "visualRender": {
+      "result": "PASS",
+      "details": "The independent live board screenshot (1048x592), final component-set render (1000x160), and Preflight reference render (234x160) are readable without clipping or overlap. The component set follows the reference's four stacked status/path examples. Not in code is neutral gray in this revision versus red/pink in Preflight; the current non-deadline definition and contract contain no required color, so the calmer semantic treatment is acceptable."
+    }
+  },
+  "previousDefectsResolved": [
+    {
+      "id": "48:5",
+      "issue": "Source path pointed to nonexistent docs/design-system/sync-protocol.md.",
+      "resolution": "Now points to docs/design-system/rebuild-contract.md."
+    },
+    {
+      "id": "38:55",
+      "issue": "Component set used GRID.",
+      "resolution": "Now uses VERTICAL Auto Layout/HUG with all four variants still direct children."
+    },
+    {
+      "id": "I48:10;38:57",
+      "issue": "Layer retained a stale Button JSX name over manual metadata text.",
+      "resolution": "Renamed Manual status metadata."
+    },
+    {
+      "id": "38:55 Status default",
+      "issue": "Defaulted to Synced with a placeholder source path.",
+      "resolution": "Now defaults to Not in code; four options and mappings are preserved."
+    }
+  ],
+  "scope": "Read-only source and live Figma verification. No product code or Figma content was modified by this verifier; no tests were run."
+}

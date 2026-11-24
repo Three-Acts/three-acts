@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_root",
+  "role": "design",
+  "status": "complete",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_root/code.json",
+    "agent": "asset_tile_root_code",
+    "authoritative": true
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "master": {
+      "pageId": "60:2",
+      "pageName": "Masters",
+      "componentId": "62:3313",
+      "childrenSlotId": "62:3314",
+      "placeholderTextId": "133:2923",
+      "preservedOtherComponentId": "74:744"
+    },
+    "documentation": {
+      "pageId": "6:272",
+      "pageName": "Components — Fields",
+      "familyBoardId": "62:3303",
+      "ownedBlockId": "133:3481",
+      "codeExampleInstanceId": "133:3493",
+      "codeTextId": "I133:3493;38:57"
+    }
+  },
+  "inspectedIds": [
+    "62:3313",
+    "62:3314",
+    "62:3315",
+    "I62:3315;61:275",
+    "74:744",
+    "71:1291",
+    "62:3303",
+    "62:3305",
+    "62:3306",
+    "62:3310",
+    "62:3311",
+    "71:1300",
+    "71:1351",
+    "71:1352",
+    "133:3035",
+    "133:3481",
+    "133:3493",
+    "133:3495",
+    "133:3523",
+    "62:3304",
+    "I62:3306;56:15",
+    "I62:3306;56:16",
+    "133:3482"
+  ],
+  "createdNodeIds": [
+    "133:2923",
+    "133:3481",
+    "133:3482",
+    "133:3483",
+    "133:3484",
+    "133:3485",
+    "133:3486",
+    "133:3487",
+    "133:3488",
+    "133:3489",
+    "133:3490",
+    "133:3491",
+    "133:3492",
+    "133:3493",
+    "I133:3493;38:57"
+  ],
+  "mutatedNodeIds": [
+    "62:3313",
+    "62:3314",
+    "133:2923",
+    "62:3303",
+    "133:3481",
+    "133:3482",
+    "133:3483",
+    "133:3484",
+    "133:3485",
+    "133:3486",
+    "133:3487",
+    "133:3488",
+    "133:3489",
+    "133:3490",
+    "133:3491",
+    "133:3492",
+    "133:3493",
+    "I133:3493;38:57",
+    "I62:3306;56:15",
+    "I62:3306;56:16"
+  ],
+  "deletedNodeIds": [
+    "62:3315",
+    "I62:3315;61:275"
+  ],
+  "changes": [
+    {
+      "nodeId": "62:3313",
+      "change": "Replaced the inaccurate component description with the source-backed AssetTile.Root contract: article aria-label, arbitrary children, source spacing/border/radius, content-driven height, stackOnNarrow breakpoint, and forwarded drag/keyboard behavior. The component remains a single non-variant COMPONENT named AssetTile.Root."
+    },
+    {
+      "nodeId": "62:3314",
+      "change": "Kept the existing Children SLOT and documented that it represents arbitrary caller-composed ReactNode children without named Preview/Details slots or child-order constraints."
+    },
+    {
+      "nodeId": "133:2923",
+      "change": "Replaced the input-shaped default slot placeholder with generic editable text Caller-supplied content and bound its fill to Theme/color/muted (collection Theme, variable color/muted, VariableID:6:217)."
+    },
+    {
+      "nodeId": "133:3481",
+      "change": "Appended a distinct Root contract subtree under the live AssetTile family board. It contains a part heading, required props and arbitrary-child note, CSS-grid-to-Auto-Layout mapping, source spacing/responsive behavior, drag and keyboard behavior, and an editable Doc / Code example instance with the complete Root prop surface."
+    },
+    {
+      "nodeId": "62:3303",
+      "change": "Appended the new Root subtree under the live AssetTile family board. The Root subtree is a direct child in Auto Layout; all subsequent sibling part-document blocks are preserved."
+    },
+    {
+      "nodeId": "62:3313",
+      "change": "Bound the 8px HORIZONTAL Auto Layout itemSpacing to VariableID:6:261 (collection Spacing, variable sm); live readback confirms the itemSpacing alias, 8px value, HUG vertical sizing and no GRID."
+    },
+    {
+      "nodeId": "133:3492",
+      "change": "Clarified the live Root interaction copy: isDragging applies 50% opacity; isDropTarget uses the accent border; root transition-opacity applies to the isDragging opacity change."
+    },
+    {
+      "nodeId": "62:3306",
+      "change": "Under parent-authorized temporary scope, set the shared Doc / Code sync instance to Status=Design ahead and Source=apps/cms/src/components/atoms/asset-tile.tsx. Its 16px Icon/RefreshCw differs from the 13px Lucide RefreshCw used by source. The current source text layer I62:3306;56:16 is named “Source module” while its editable displayed value remains the full path. No family layout, master, composition, intro, or sibling docs were changed."
+    },
+    {
+      "nodeId": "133:3482",
+      "change": "Applied the existing CMS/Doc/Title style to the owned Root contract heading. Live readback confirms Inter Semi Bold 20px/28px, HUG vertical sizing, and the original Theme/color/text fill binding (VariableID:6:216) remains."
+    }
+  ],
+  "sourceParity": {
+    "status": "aligned_with_scoped_exceptions",
+    "matches": [
+      "The public entry is documented as AssetTile.Root, a member of the exported AssetTile object; no standalone Root export or Root-only props export was introduced.",
+      "The Root component keeps one Children SLOT. Its property description states that content is required and arbitrary, with no named Preview/Details slots or child order.",
+      "The master is HORIZONTAL Auto Layout, with 8px padding and gap, a 1px track border, 4px radius, surface fill, track stroke and FILL width inside its bounded master frame. The Root and Children slot are HUG vertically with no root min/max height.",
+      "The source CSS Grid is described truthfully and translated into Auto Layout. The Root master and the owned documentation subtree contain no GRID layout or layout-grid nodes.",
+      "Required label/children, stackOnNarrow at max-width 520px, native drag forwarding, draggable/tabIndex behavior, caller-owned keyboard movement, isDragging opacity and isDropTarget accent border are documented without inventing a separate variant API.",
+      "The unique Root code example is an editable instance of the existing Doc / Code example component and uses the public AssetTile.Root member with arbitrary {children}.",
+      "Root transition-opacity is present on the article and applies to the isDragging opacity change; isDropTarget changes the accent border only."
+    ],
+    "exceptions": [
+      {
+        "nodeId": "74:744",
+        "issue": "The existing AssetTile.Root / Stacked node is a standalone Figma COMPONENT beside Root; source exposes one AssetTile.Root with optional stackOnNarrow and no separate RootStacked member or export.",
+        "handling": "Preserved because it is outside the Root-only master mutation and has not been reference-migrated. It is not cited as a separate source component. Parent/family task owns resolution."
+      },
+      {
+        "nodeIds": [
+          "62:3306",
+          "62:3304"
+        ],
+        "issue": "The shared family title/header metadata is temporarily patched to Design ahead with Source=apps/cms/src/components/atoms/asset-tile.tsx because the composed Replace visual uses Icon/RefreshCw at 16×16 while source uses Lucide RefreshCw at 13px.",
+        "handling": "Parent explicitly authorized this bounded metadata handoff. The current instance retains its editable path value and the child layer is named Source module. No master or composition changes were made. The family-level task owns final reconciliation."
+      },
+      {
+        "nodeId": "62:3310",
+        "issue": "The existing shared family intro remains family-owned.",
+        "handling": "Left untouched; this Root-specific block documents Root behavior."
+      },
+      {
+        "nodeId": "71:1300",
+        "issue": "A fresh independent Preview cross-check reports the nested Preview Children slot has 0 children, leaving a blank 116×116 preview in the composed image example.",
+        "handling": "Reported to the parent and family-composition owner; outside Root master and part-doc scope."
+      }
+    ]
+  },
+  "tokenUsage": {
+    "changedSharedTokens": false,
+    "createdTokens": [],
+    "reused": [
+      "Root: Spacing/sm (collection Spacing, variable sm, VariableID:6:261) for 8px padding and gap; itemSpacing is now bound.",
+      "Root: Layout/radius/default (VariableID:6:253), Layout/border/default (VariableID:6:255), Theme/color/surface (VariableID:6:208), and Theme/color/track (VariableID:6:212).",
+      "Root slot placeholder: Theme/color/muted (collection Theme, variable color/muted, VariableID:6:217).",
+      "Root documentation heading: CMS/Doc/Title (S:4eb19cf29c15f6246cc38aa9d5947d757eb12c84,) at 20/28 with Theme/color/text (VariableID:6:216).",
+      "Root documentation body: CMS/Doc/Body (S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb) with Theme/color/muted (VariableID:6:217).",
+      "Root documentation spacing: Spacing/sm (collection Spacing, variable sm, VariableID:6:261).",
+      "Editable source: existing Doc / Code example component (38:56), using CMS/Doc/Code and its current spacing, padding, border and surface bindings."
+    ]
+  },
+  "structuralAudit": {
+    "rootMaster": {
+      "treeRoot": "62:3313",
+      "descendantCount": 2,
+      "nodeCountIncludingRoot": 3,
+      "auditedNodes": [
+        {
+          "id": "62:3313",
+          "name": "AssetTile.Root",
+          "type": "COMPONENT",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingVertical": "HUG",
+          "height": 36,
+          "layoutGrids": []
+        },
+        {
+          "id": "62:3314",
+          "name": "Children",
+          "type": "SLOT",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingVertical": "HUG",
+          "height": 18,
+          "layoutGrids": []
+        },
+        {
+          "id": "133:2923",
+          "name": "Caller-supplied content",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "height": 18,
+          "layoutGrids": []
+        }
+      ],
+      "layoutMode": "HORIZONTAL",
+      "width": 1000,
+      "height": 36,
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "minHeight": null,
+      "maxHeight": null,
+      "boundVariables": {
+        "itemSpacing": "VariableID:6:261",
+        "paddingLeft": "VariableID:6:261",
+        "paddingTop": "VariableID:6:261",
+        "paddingRight": "VariableID:6:261",
+        "paddingBottom": "VariableID:6:261",
+        "cornerRadius": "VariableID:6:253",
+        "strokeWeights": "VariableID:6:255",
+        "fills": "VariableID:6:208",
+        "strokes": "VariableID:6:212"
+      },
+      "verticalFixedNodes": [],
+      "gridNodes": [],
+      "explicitExceptions": [
+        "AssetTile.Root source CSS uses Grid, but the Figma representation uses horizontal Auto Layout to satisfy the no-GRID design constraint. The component primaryAxisSizingMode=FIXED is horizontal-axis sizing only; vertical sizing is HUG."
+      ],
+      "note": "36px is the current HUG result from the generic 18px slot text plus 8px top/bottom padding and 1px borders; it is not a fixed component height."
+    },
+    "rootDocumentation": {
+      "treeRoot": "133:3481",
+      "actualAncestorPage": "6:272",
+      "actualAncestorPageName": "Components — Fields",
+      "descendantCount": 13,
+      "nodeCountIncludingRoot": 14,
+      "auditedNodes": [
+        {
+          "id": "133:3481",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3482",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": [],
+          "width": 208,
+          "height": 28,
+          "textStyleName": "CMS/Doc/Title",
+          "fontSize": 20,
+          "lineHeight": 28
+        },
+        {
+          "id": "133:3483",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3484",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3485",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3486",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3487",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3488",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3489",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3490",
+          "type": "FRAME",
+          "layoutMode": "HORIZONTAL",
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3491",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3492",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "133:3493",
+          "type": "INSTANCE",
+          "layoutMode": "VERTICAL",
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        },
+        {
+          "id": "I133:3493;38:57",
+          "type": "TEXT",
+          "layoutMode": null,
+          "layoutSizingVertical": "HUG",
+          "layoutGrids": []
+        }
+      ],
+      "width": 984,
+      "height": 510,
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "verticalFixedNodes": [],
+      "gridNodes": [],
+      "allContentNodesHugVertically": true,
+      "explicitExceptions": [
+        "The three documentation row frames (133:3484, 133:3487, 133:3490) have primaryAxisSizingMode=FIXED on their HORIZONTAL main axis; their vertical sizing remains HUG. No owned node has a non-empty layoutGrids array or GRID layoutMode."
+      ]
+    },
+    "liveFamilyBoard": {
+      "id": "62:3303",
+      "pageId": "6:272",
+      "layoutMode": "VERTICAL",
+      "layoutSizingVertical": "HUG",
+      "currentHeight": 6000,
+      "childrenAtFinalAudit": [
+        "62:3304 Title row",
+        "62:3310 Public compound parts mirror the code. Root owns border/grid",
+        "62:3311 Doc / Code example",
+        "71:1300 AssetTile.Root instance",
+        "71:1351 Layer anatomy follows the source",
+        "71:1352 Assembly",
+        "133:3035 AssetTile.Meta / Part docs",
+        "133:3481 AssetTile.Root · part contract",
+        "133:3495 AssetTile.Replace action docs",
+        "133:3523 AssetTile.Preview · part documentation",
+        "133:3558 AssetTile.Caption / Part docs",
+        "133:3572 AssetTile.OpenLink / Part docs",
+        "133:4200 AssetTile.Actions / Part docs",
+        "133:4237 AssetTile.Details / Part documentation",
+        "133:4266 AssetTile.Icon part documentation",
+        "134:3202 AssetTile.Title — part documentation",
+        "134:3247 AssetTile.Delete / Part docs",
+        "134:3949 AssetTile.RejectedNote / Part docs"
+      ],
+      "ownershipNote": "Root subtree and the explicitly authorized sync-header metadata are the only changes in this revision. The live board re-read confirms all sibling blocks remain present; no sibling or shared composition node was edited."
+    },
+    "recursiveOwnedTreeAudit": {
+      "method": "Live recursive inspection of each owned root, all descendants, each node layoutMode/layoutSizingVertical and layoutGrids; page ancestry asserted for docs.",
+      "rootMasterNodeIds": [
+        "62:3313",
+        "62:3314",
+        "133:2923"
+      ],
+      "rootDocumentationNodeIds": [
+        "133:3481",
+        "133:3482",
+        "133:3483",
+        "133:3484",
+        "133:3485",
+        "133:3486",
+        "133:3487",
+        "133:3488",
+        "133:3489",
+        "133:3490",
+        "133:3491",
+        "133:3492",
+        "133:3493",
+        "I133:3493;38:57"
+      ],
+      "allVerticalFixedNodeIds": [],
+      "allGridLayoutNodeIds": [],
+      "allNonEmptyLayoutGridNodeIds": [],
+      "result": "PASS"
+    }
+  },
+  "behaviorChecks": [
+    "Verified required children and label are visible in documentation; the editable JSX example uses AssetTile.Root rather than a fabricated standalone Root export.",
+    "Verified all Root handler prop names are present in the code example: onDragStart, onDragOver, onDrop, onDragEnd and onMoveKeyDown.",
+    "Verified source-default two-column behavior and stackOnNarrow <= 520px are documented without presenting RootStacked as a code export.",
+    "Verified isDragging is 50% opacity and isDropTarget uses the accent border; onMoveKeyDown and reorder/key mapping remain caller-owned.",
+    "Verified Root master and owned Root documentation tree use Auto Layout with no actual GRID, no fixed vertical content sizing and no invented Root variant properties.",
+    "Confirmed shared composition IDs remain present and untouched by this Root task; Preview verifier separately reports a blank Preview slot in the family example, now reported to the family owner.",
+    "Verified live 62:3313.itemSpacing=8 is bound to VariableID:6:261, collection Spacing / variable sm; the scope list includes GAP.",
+    "Verified VariableID:6:217 resolves to Theme collection variable color/muted; design labels now use Theme/color/muted.",
+    "Verified Root copy states root transition-opacity applies to the isDragging opacity change; isDropTarget changes accent border only.",
+    "Verified the parent-authorized family header instance reads Design ahead, source path apps/cms/src/components/atoms/asset-tile.tsx, and source child layer label Source module.",
+    "Verified Root heading 133:3482 uses existing CMS/Doc/Title at 20/28, remains HUG vertically, and retains its Theme/color/text fill binding."
+  ],
+  "visualReview": {
+    "iterations": [
+      "Initial Root documentation rendering exposed Figma's default white frame and row fills; cleared fills on the owned Root block and rows.",
+      "Initial master rendering showed the generic slot label too dark on the surface; bound its text fill to Theme/color/muted."
+    ],
+    "result": "Fresh post-repair screenshots are readable. Root master token binding, Root interaction copy, CMS/Doc/Title 20/28 heading, and parent-authorized shared header metadata were inspected live; the separate family Preview blank-slot issue is reported out of Root scope.",
+    "screenshots": [
+      {
+        "path": "/tmp/three-acts-figma-triads/asset_tile_root/root-master-repaired.png",
+        "nodeId": "62:3313",
+        "pageId": "60:2",
+        "width": 1000,
+        "height": 36,
+        "provenance": "Official Figma get_screenshot after live confirmation that itemSpacing is bound to VariableID:6:261."
+      },
+      {
+        "path": "/tmp/three-acts-figma-triads/asset_tile_root/root-contract-title-20-28.png",
+        "nodeId": "133:3481",
+        "pageId": "6:272",
+        "width": 984,
+        "height": 510,
+        "provenance": "Official Figma get_screenshot after applying CMS/Doc/Title; shows Root heading at 20/28, preserved 12/16 body and 11.5/18 code, and the transition-opacity/isDragging clarification."
+      },
+      {
+        "path": "/tmp/three-acts-figma-triads/asset_tile_root/family-header-design-ahead.png",
+        "nodeId": "62:3304",
+        "pageId": "6:272",
+        "width": 984,
+        "height": 28,
+        "provenance": "Official Figma get_screenshot after temporary parent-authorized status/source update and neutral source-layer rename."
+      }
+    ]
+  },
+  "toolFailures": [
+    {
+      "step": "Read-only text style inventory",
+      "error": "Figma TextStyle has no fontWeight property.",
+      "safeToRetryWithoutCanvasRead": true,
+      "recovery": "Retried the read with supported TextStyle fields; no canvas mutation occurred."
+    }
+  ],
+  "handoff": {
+    "target": "/root/component_triads/asset_tile_root_verify",
+    "requestedReview": "Independently recheck Root spacing token binding (VariableID:6:261, collection Spacing), Theme/color/muted metadata, recursive HUG/no-GRID sizing audit, CMS/Doc/Title 20/28 heading and retained color binding, Root transition-opacity wording, current screenshots, and the parent-authorized 62:3306 Design ahead/source patch. Retain RootStacked and family Preview issues as family-scope exceptions."
+  },
+  "designArtifactRevision": "repaired after independent review; live Root token, doc copy, 20/28 title style, and temporary family header patch rechecked 2026-11-07",
+  "temporaryScopePatch": {
+    "authorization": "Parent explicitly authorized a temporary, bounded ownership handoff for the shared AssetTile family sync header instance 62:3306.",
+    "nodeId": "62:3306",
+    "actualPageId": "6:272",
+    "mainComponentId": "56:13",
+    "exactValues": {
+      "Status": "Design ahead",
+      "Source": "apps/cms/src/components/atoms/asset-tile.tsx"
+    },
+    "sourceLayer": {
+      "id": "I62:3306;56:16",
+      "name": "Source module",
+      "characters": "apps/cms/src/components/atoms/asset-tile.tsx"
+    },
+    "statusLayer": {
+      "id": "I62:3306;56:15",
+      "characters": "Design ahead"
+    },
+    "rationale": "The composed Replace visual uses Icon/RefreshCw at 16×16 while apps/cms/src/components/atoms/asset-tile.tsx uses Lucide RefreshCw at 13px. The status remains Design ahead while this source/design size mismatch exists.",
+    "changedNodeIds": [
+      "62:3306",
+      "I62:3306;56:15",
+      "I62:3306;56:16"
+    ],
+    "bounds": "Changed only this instance status/source metadata and the source text layer name. Shared masters, board layout, family intro, composed preview/assembly, Root master and sibling sections were not changed by this patch.",
+    "screenshotPath": "/tmp/three-acts-figma-triads/asset_tile_root/family-header-design-ahead.png"
+  },
+  "independentVerification": {
+    "status": "PASS",
+    "reportPath": "/tmp/three-acts-figma-triads/asset_tile_root/verify.json",
+    "scope": "AssetTile.Root master and Root-owned documentation",
+    "outOfScopeObservation": "Verifier separately identifies the empty Preview slot in family composition node 71:1300 as a family-scope issue; parent and Preview owner were notified."
+  }
+}

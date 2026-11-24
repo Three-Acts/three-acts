@@ -1,0 +1,192 @@
+{
+  "artifact": "code",
+  "task": "glyph_copy",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "status": "source_contract_complete",
+  "scope": "Source-only contract for the existing Icon/Copy master. No product source edits and no Figma calls.",
+  "component": {
+    "title": "Icon/Copy",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "id": "17:224",
+      "identitySource": "output/figma/.triad-runtime/manifest.json task glyph_copy and docs/design-system/figma-state.json components[\"Icon/Copy\"]",
+      "identityStatus": "Existing mapped ID; code role used the manifest and ledger as identity evidence only and did not inspect native Figma state."
+    }
+  },
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts"
+  },
+  "publicApi": {
+    "import": "import { Copy } from \"lucide-react\";",
+    "catalogKey": "Icon/Copy",
+    "publicExport": "Copy",
+    "implementationExport": "Copy",
+    "implementationExportIsAlias": false,
+    "publicAliases": [
+      "CopyIcon",
+      "LucideCopy"
+    ],
+    "sourceVectorName": "copy",
+    "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGProps<SVGSVGElement>, adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. Ref targets SVGSVGElement.",
+    "props": "Standard SVGSVGElement props including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, accessibility attributes and children, plus Lucide size/absoluteStrokeWidth/nonScalingStroke props. Size sets both dimensions, while explicit width/height can override independently.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-copy"
+      ]
+    },
+    "rendering": "Named Copy is a React.forwardRef SVG component built by createLucideIcon and Icon. It emits the two icon-data SVG primitives, forwards SVG props/ref, and adds aria-hidden=true by default when no accessible prop or children are supplied. It has no state, curated child slot, variants or interaction."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "element": "rect",
+        "attributes": {
+          "width": "14",
+          "height": "14",
+          "x": "8",
+          "y": "8",
+          "rx": "2",
+          "ry": "2"
+        }
+      },
+      {
+        "element": "path",
+        "d": "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+      }
+    ],
+    "lucideNodeKeys": [
+      "17jyea",
+      "zix9uf"
+    ],
+    "sourceVectorProof": "Both primitive definitions in node_modules/lucide-react/dist/esm/icons/copy.mjs exactly match the Copy donor in scripts/figma/icons.json. The import donor serializes stroke=\"#000000\", stroke-width=\"2\", round caps/joins and a static 24x24 viewBox. The rendered React component defaults to stroke=currentColor; its default foreground is inherited from the caller.",
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-copy\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path></svg>"
+  },
+  "sourceCallsites": {
+    "catalogExportCopy": [
+      "apps/cms/src/components/editor/record-editor.tsx"
+    ],
+    "catalogExportUsage": "One current product/CMS usage was found: record-editor.tsx imports Copy and renders it inside the Duplicate button. The Figma overlay script also names Copy as an icon donor for a design specimen; it is not a product React callsite.",
+    "duplicateAction": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "3, 1024-1029",
+      "import": "Copy from \"lucide-react\"",
+      "jsx": "<Button disabled={busy} onClick={actions.duplicate}><Copy aria-hidden=\"true\" size={13} />Duplicate</Button>",
+      "composition": "Duplicate is a text-labeled Button in the record editor. Button owns the action, accessible name and busy/disabled state; Copy is explicitly decorative and sized 13px.",
+      "color": "The Copy instance has no explicit color/stroke props or className; its SVG stroke uses currentColor and follows the enclosing button foreground.",
+      "nominalStrokeAtCallsite": "2 viewBox units × 13/24 = approximately 1.08px with Lucide default strokeWidth 2. No app-level LucideProvider override was found in apps/cms/src."
+    }
+  },
+  "sizingAndColor": {
+    "catalogCopyProductCallsiteSizesPx": [
+      13
+    ],
+    "canonicalDesignContract": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "foregroundVariable": {
+        "name": "Theme/color/text",
+        "id": "VariableID:6:216"
+      },
+      "status": "Design ahead of source sizing. The 16x16 / 1px Figma catalog master is a canonical catalog target; the CMS callsite remains 13px with Lucide strokeWidth 2. The source SVG has no direct Figma variable binding; currentColor follows the caller."
+    },
+    "reconciliation": "The Copy master is one member of the 39-icon canonical 16px / 1px catalog. Its real Duplicate control callsite renders at 13px, where the default stroke is nominally 1.08px. Document the design target and observed callsite separately; no vector redraw is warranted because supplied and installed source geometry already match."
+  },
+  "evidence": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "locator": "lines 1-5, 25-29, 59-60",
+      "evidence": "package identity, version, license, module/type entries and React peer contract"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/copy.mjs",
+      "locator": "lines 10-21",
+      "evidence": "Copy icon data and generated component"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "locator": "lines 13-27",
+      "evidence": "forwardRef component factory and prop forwarding"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "locator": "lines 16-65",
+      "evidence": "SVG defaults, width/height/size/stroke/color handling, accessible-prop fallback"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "locator": "line 683",
+      "evidence": "named Copy export and public aliases"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "locator": "lines 25-42 and 6581",
+      "evidence": "LucideIcon prop and ref type and Copy declaration"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "locator": "JSON key /Copy (single-line donor file)",
+      "evidence": "supplied raw SVG donor, key Copy"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "locator": "lines 3, 1024-1029",
+      "evidence": "actual Duplicate control callsite; imports Copy and renders it at size 13"
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "locator": "lines 440 and 1260",
+      "evidence": "ledger mapping Icon/Copy -> 17:224; identity reference only"
+    },
+    {
+      "path": "output/figma/.triad-runtime/manifest.json",
+      "locator": "tasks[id=\"glyph_copy\"] lines 4475-4498",
+      "evidence": "glyph_copy task and mapped Figma target"
+    },
+    {
+      "path": "output/figma/.triad-runtime/icons/code.json",
+      "locator": "revision 2 package/API/defaults and sizing reconciliation",
+      "evidence": "shared icon package/props/defaults and cohort sizing reconciliation"
+    },
+    {
+      "path": "output/figma/.triad-runtime/icons/design.json",
+      "locator": "revision 3 canonical master geometry and source reconciliation",
+      "evidence": "shared 16px/1px master contract and source sizing reconciliation"
+    }
+  ],
+  "sha256": {
+    "node_modules/lucide-react/package.json": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814",
+    "node_modules/lucide-react/dist/esm/icons/copy.mjs": "975b2c0f6424910262e21e68d8f4774347ee616240b4e3a2b116349c0fada8b3",
+    "node_modules/lucide-react/dist/esm/createLucideIcon.mjs": "6f297f05af57cee3666003c8abd9cbe06e4ee87d91bd16e4f028ad423dfd4dcf",
+    "node_modules/lucide-react/dist/esm/Icon.mjs": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c",
+    "node_modules/lucide-react/dist/esm/lucide-react.mjs": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37",
+    "node_modules/lucide-react/dist/lucide-react.d.ts": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16",
+    "scripts/figma/icons.json": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd",
+    "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+    "docs/design-system/figma-state.json": "c2b0946e19cae1a75bb8fdd2aab515d1b265ebaf1ac1a573be335f6c8ede41c5",
+    "output/figma/.triad-runtime/manifest.json": "a643e986f5131a5bf2c9b3a4ed615860aa5bbf0874aa29c5ff36da26ceb42c3a",
+    "output/figma/.triad-runtime/icons/code.json": "e774b1858bf604ac73524ab554f4adf49c89fddcbfc63a48f2c15045dda31bb9",
+    "output/figma/.triad-runtime/icons/design.json": "8dc032892d40421efe38bacabb85bbd91b3217cbaf1bfaa7a49b75b878de691a"
+  },
+  "workNotes": [
+    "No product source edits were made.",
+    "No Figma calls were made.",
+    "No tests were run, per task instruction."
+  ]
+}

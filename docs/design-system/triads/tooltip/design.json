@@ -1,0 +1,475 @@
+{
+  "artifact": "design",
+  "task": "tooltip",
+  "revision": 1,
+  "status": "ready_for_independent_verification",
+  "completedAt": "2026-11-08",
+  "sourceContract": {
+    "artifactPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/code.json",
+    "revision": 2,
+    "artifactSha256": "b38f8a18b1bb7315716c651a8e17d839626d988bbb3c1725e08bd3731c053e0c",
+    "sourceFilesHashCheckPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/source-hash-check.json",
+    "sourceFilesHashCheck": "PASS",
+    "sourceSnapshot": {
+      "apps/cms/src/components/atoms/tooltip.tsx": "4d514fd65a3ab8fb37b70436d40f0b4d51ac9398a47bcb3bdc9969c88b1e85f6",
+      "apps/cms/src/components/atoms/index.ts": "983eb5a8dd3d95b8b7a163e5556098a31e7866ccfd03404590540349c5132898",
+      "apps/cms/src/components/atoms/styles.ts": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "packages/utils/src/class-names.ts": "d43b669ef881ebcf5c51379f9d86cf65d940f729eb8181e39f5550722fb5926d",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "apps/cms/src/styles.css": "f03eecd21d4cb2e2199cdc282c29f5bb5de6528aa926db3b48329ce5fa4bf6af",
+      "apps/cms/src/app.tsx": "18cc46c4ed4c7d078eca5af8029aec9558a26fe63ea15ea0a0685fbf070126af",
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/rich-text/rich-text-editor.tsx": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "apps/cms/src/components/workspace/record-list-pane.tsx": "5a30fc341d4fc801795860a5ee23ecfad10227ae7d10881d7b19602ed418143e",
+      "apps/cms/src/components/settings/page-settings/page-list.tsx": "65aa9c1639aa5586f1ebb1d41884834444bb6cd05263c7caba923ed85bdbfbef",
+      "apps/cms/src/components/atoms/status.tsx": "f7cdf47be24d139403cbda1b220dfb401f64029289028d03140215983a784559",
+      "apps/cms/src/components/workspace/record-table.tsx": "aaa2268d9eebd78d584b8e5b26e52a3f864090e16fa66e63b75f6c3dc30cd86a",
+      "apps/cms/src/components/editor/reference-control.tsx": "42c09cf1826c8d7c73af33e5549fd1e6996f8fe014b223746a422a38e51cad6c",
+      "docs/design-system/rebuild-contract.md": "0edec7ae481a92a5d85c8dd744a807f6bce1ce941c81d753b02b0dda85031859"
+    }
+  },
+  "target": {
+    "fileName": "Three Acts",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "component": {
+      "id": "22:46",
+      "name": "Tooltip",
+      "type": "COMPONENT",
+      "ancestry": [
+        {
+          "id": "22:46",
+          "type": "COMPONENT",
+          "name": "Tooltip"
+        },
+        {
+          "id": "73:393",
+          "type": "FRAME",
+          "name": "Tooltip / Master"
+        },
+        {
+          "id": "60:2",
+          "type": "PAGE",
+          "name": "Masters"
+        }
+      ]
+    },
+    "documentation": {
+      "id": "45:208",
+      "name": "Tooltip",
+      "type": "FRAME",
+      "pageId": "6:271",
+      "pageName": "Components — Core",
+      "ancestry": [
+        {
+          "id": "45:208",
+          "type": "FRAME",
+          "name": "Tooltip"
+        },
+        {
+          "id": "6:271",
+          "type": "PAGE",
+          "name": "Components — Core"
+        }
+      ]
+    }
+  },
+  "sourceParity": {
+    "publicApi": {
+      "children": {
+        "type": "ReactElement<Record<string, unknown>>",
+        "required": true,
+        "meaning": "One caller-owned trigger element; trigger visuals and semantics stay with the caller."
+      },
+      "content": {
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Arbitrary caller-provided popup content, including composed rich content."
+      },
+      "side": {
+        "type": "top | bottom | left | right",
+        "required": false,
+        "default": "bottom"
+      },
+      "notExposed": [
+        "className",
+        "open/defaultOpen",
+        "onOpenChange",
+        "disabled",
+        "alignment",
+        "offset",
+        "optional trigger",
+        "public BaseTooltip parts"
+      ]
+    },
+    "privateAnatomy": "BaseTooltip.Root, Trigger, Portal, Positioner and Popup remain internal. TooltipProvider remains a separate headless export and owns the shared 400ms delay.",
+    "placement": {
+      "portal": true,
+      "positionerClass": "z-70",
+      "sideOffsetPx": 6,
+      "defaultSide": "bottom",
+      "callerSides": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "motionSource": "cms-popup-motion: 150ms ease-out opacity/scale; global reduced-motion override. Static Figma render does not exercise animation or interaction.",
+    "callerExample": {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:553-561",
+      "jsx": "<Tooltip content=\"Back to table\"><BareIconButton aria-label=\"Back to table\" onClick={actions.back}><ArrowLeft size={16} /></BareIconButton></Tooltip>"
+    },
+    "richContentExample": {
+      "source": "apps/cms/src/components/rich-text/rich-text-editor.tsx:130-132",
+      "jsx": "<Tooltip content={<span>{label} <span className=\"text-cms-subtle\">{shortcut}</span></span>} side=\"top\">{children}</Tooltip>"
+    }
+  },
+  "nativeDesign": {
+    "master": {
+      "id": "22:46",
+      "preserved": true,
+      "layoutMode": "HORIZONTAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG",
+      "width": 134,
+      "height": 26,
+      "maxWidth": 240,
+      "minWidth": null,
+      "maxHeight": null,
+      "minHeight": null,
+      "paddingPx": {
+        "left": 8,
+        "right": 8,
+        "top": 4,
+        "bottom": 4
+      },
+      "background": {
+        "tokenId": "VariableID:6:208",
+        "token": "Theme/color/surface"
+      },
+      "foreground": {
+        "tokenId": "VariableID:6:217",
+        "token": "Theme/color/muted"
+      },
+      "border": {
+        "weightPx": 1,
+        "tokenId": "VariableID:6:211",
+        "token": "Theme/color/line-strong"
+      },
+      "radius": {
+        "px": 4,
+        "tokenId": "VariableID:6:253",
+        "token": "Layout/radius/default"
+      },
+      "shadow": {
+        "styleName": "CMS/Popup",
+        "styleId": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 16,
+        "blur": 40,
+        "color": "rgba(0,0,0,0.55)"
+      },
+      "text": {
+        "fontFamily": "Inter",
+        "fontSizePx": 11.5,
+        "lineHeightPx": 16,
+        "weight": "Regular",
+        "maxWidthPx": 222,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      "sizingRationale": "240px outer maximum = 222px content width + 16px horizontal padding + 2px border; HUG height remains unconstrained and content is not truncated."
+    },
+    "documentation": {
+      "boardId": "45:208",
+      "bounds": {
+        "x": 3360,
+        "y": 1882,
+        "width": 1048,
+        "height": 872
+      },
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "HUG",
+      "titleRowId": "45:209",
+      "summaryId": "45:215",
+      "codeSyncInstanceId": "57:120",
+      "codeSyncSource": "apps/cms/src/components/atoms/tooltip.tsx",
+      "codeSyncStatus": "Synced",
+      "sections": [
+        {
+          "id": "170:8641",
+          "name": "Tooltip / Private Base UI assembly",
+          "headingId": "170:8642",
+          "codeExampleId": "45:216",
+          "purpose": "Exact internal Base UI assembly, labeled private anatomy."
+        },
+        {
+          "id": "170:8643",
+          "name": "Tooltip / Caller example",
+          "headingId": "170:8644",
+          "codeExampleId": "170:8645",
+          "purpose": "Verified Back-to-table caller."
+        },
+        {
+          "id": "170:8647",
+          "name": "Tooltip / Rich content example",
+          "headingId": "170:8648",
+          "codeExampleId": "170:8649",
+          "purpose": "ReactNode rich-content caller and top-side example."
+        },
+        {
+          "id": "170:8651",
+          "name": "Tooltip / Composed visual",
+          "headingId": "170:8652",
+          "compositionFrameId": "170:8653",
+          "purpose": "Real linked BareIconButton + ArrowLeft trigger and Tooltip popup instance, default bottom with 6px gap."
+        },
+        {
+          "id": "170:8664",
+          "name": "Tooltip / Popup visual",
+          "headingId": "170:8665",
+          "popupInstanceId": "73:391",
+          "purpose": "Internal popup specimen; not an independent public Tooltip part."
+        }
+      ],
+      "composition": {
+        "frameId": "170:8653",
+        "triggerId": "170:8654",
+        "triggerMainComponentId": "99:1544",
+        "triggerVariant": "State=Default",
+        "triggerInstanceSwap": {
+          "property": "Icon#99:4",
+          "componentId": "17:29",
+          "name": "Icon/ArrowLeft"
+        },
+        "triggerDimensionsPx": {
+          "width": 24,
+          "height": 24
+        },
+        "tooltipInstanceId": "170:8662",
+        "tooltipMainComponentId": "22:46",
+        "tooltipLabel": "Back to table",
+        "defaultSide": "bottom",
+        "sideOffsetPx": 6
+      },
+      "contentCodeExampleIds": [
+        "45:216",
+        "170:8645",
+        "170:8649"
+      ],
+      "noOverlapWithPageSiblings": true
+    }
+  },
+  "changedIDs": [
+    {
+      "id": "22:46",
+      "change": "Tooltip master padding, maxWidth, surface/muted variable bindings, popup effect style, source description."
+    },
+    {
+      "id": "22:47",
+      "change": "Popup text maxWidth 222px and muted foreground binding."
+    },
+    {
+      "id": "45:208",
+      "change": "Documentation frame moved from x1120 to x3360 to remove overlap; content remains width1048 and HUG height."
+    },
+    {
+      "id": "45:215",
+      "change": "Source-accurate API summary."
+    },
+    {
+      "id": "57:120",
+      "change": "Editable full source path and manually reviewed Synced status."
+    },
+    {
+      "id": "45:216",
+      "change": "Exact private Base UI assembly code; moved into named section."
+    },
+    {
+      "id": "73:391",
+      "change": "Moved into named internal popup visual section."
+    },
+    {
+      "id": "170:8641",
+      "change": "New private assembly docs section."
+    },
+    {
+      "id": "170:8642",
+      "change": "New private assembly section heading."
+    },
+    {
+      "id": "170:8643",
+      "change": "New verified caller example section."
+    },
+    {
+      "id": "170:8644",
+      "change": "New caller section heading."
+    },
+    {
+      "id": "170:8645",
+      "change": "New editable CodeExample instance for verified Back-to-table caller."
+    },
+    {
+      "id": "170:8647",
+      "change": "New rich content docs section."
+    },
+    {
+      "id": "170:8648",
+      "change": "New rich content section heading."
+    },
+    {
+      "id": "170:8649",
+      "change": "New editable CodeExample instance for rich ReactNode content."
+    },
+    {
+      "id": "170:8651",
+      "change": "New real composition section."
+    },
+    {
+      "id": "170:8652",
+      "change": "New composition heading."
+    },
+    {
+      "id": "170:8653",
+      "change": "New H/V Auto Layout composition preview."
+    },
+    {
+      "id": "170:8654",
+      "change": "Linked BareIconButton default instance with ArrowLeft; fixed to source-backed 24x24."
+    },
+    {
+      "id": "170:8662",
+      "change": "Linked Tooltip master instance with Back to table content."
+    },
+    {
+      "id": "170:8664",
+      "change": "New popup specimen section."
+    },
+    {
+      "id": "170:8665",
+      "change": "New popup specimen heading."
+    }
+  ],
+  "createdIDs": [
+    "170:8641",
+    "170:8642",
+    "170:8643",
+    "170:8644",
+    "170:8645",
+    "170:8647",
+    "170:8648",
+    "170:8649",
+    "170:8651",
+    "170:8652",
+    "170:8653",
+    "170:8654",
+    "170:8662",
+    "170:8664",
+    "170:8665"
+  ],
+  "scopedLedgerPatch": {
+    "componentNodes": {
+      "Tooltip": "22:46"
+    },
+    "documentationNodes": {
+      "Tooltip": "45:208"
+    },
+    "ownedSupportingNodes": {
+      "Doc / Code sync": "57:120",
+      "Doc / Code example internal": "45:216",
+      "Doc / Code example caller": "170:8645",
+      "Doc / Code example rich content": "170:8649",
+      "Tooltip popup specimen": "73:391"
+    },
+    "linkedDependenciesReadOnly": {
+      "BareIconButton default": "99:1544",
+      "BareIconButton set": "99:1565",
+      "Icon/ArrowLeft": "17:29"
+    },
+    "globalLedgerWritten": false,
+    "mergeNote": "Parent should merge only this Tooltip-scoped ID/evidence patch into the global ledger."
+  },
+  "nativeAudit": {
+    "actualPageAncestryConfirmed": true,
+    "gridNodes": [],
+    "fixedHeightFindings": [
+      {
+        "id": "170:8654",
+        "name": "BareIconButton / Back to table",
+        "type": "INSTANCE",
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingVertical": "FIXED"
+      },
+      {
+        "id": "I170:8654;99:1545;17:30",
+        "name": "Icon/ArrowLeft",
+        "type": "FRAME",
+        "height": 16,
+        "layoutMode": "NONE",
+        "layoutSizingVertical": "FIXED"
+      }
+    ],
+    "fixedHeightRationales": [
+      {
+        "id": "170:8654",
+        "heightPx": 24,
+        "reason": "BareIconButton source comment declares a 24px icon-only action (apps/cms/src/components/atoms/bare-icon-button.tsx:12-13); this is caller-owned trigger geometry, not Tooltip popup sizing."
+      },
+      {
+        "id": "I170:8654;99:1545;17:30",
+        "heightPx": 16,
+        "reason": "Verified caller explicitly uses ArrowLeft size={16} (apps/cms/src/components/editor/record-editor.tsx:553-561); intrinsic glyph frame belongs to the caller-owned trigger."
+      }
+    ],
+    "tooltipMasterFixedHeight": false,
+    "popupTextFixedHeight": false,
+    "docsBoardContentHeight": "HUG",
+    "docsBoardWidthPx": 1048,
+    "siblingOverlapCount": 0,
+    "sourceHashCheck": "PASS"
+  },
+  "evidence": {
+    "finalScreenshot": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/tooltip-final.png",
+      "sha256": "ad7f4f6bd4f459046e7db733de0189dc20cb728a4734f572e9c4ba2d54074f20",
+      "nativeResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/screenshot-tooltip-final.json",
+      "scale": 1.4961832061068703,
+      "bounds": {
+        "x": 3360,
+        "y": 1882,
+        "width": 1048,
+        "height": 872
+      },
+      "byteLength": 145983
+    },
+    "finalNativeTreePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/inspect-final-design.parsed.json",
+    "finalNativeResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/inspect-final-design.native-response.json",
+    "mutationResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/mutate-tooltip-final.json",
+    "triggerResizeResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/fix-trigger-size.json",
+    "finalAuditResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/final-audit-and-status.json",
+    "sourceHashCheckPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/source-hash-check.json",
+    "preflightReports": [
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/mutate-tooltip.preflight.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/fix-trigger-size.preflight.json",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/final-audit-and-status.preflight.json"
+    ],
+    "nativeCallNotes": "All relevant intermediate partial-failure responses and live-state inspections are preserved in this directory; each partial state was inspected before the corrected request. Final tree and screenshot reflect the current native state."
+  },
+  "review": {
+    "designerSourceReview": "complete",
+    "designerRenderReview": "complete; final PNG inspected after the 24x24 trigger correction and Synced status update",
+    "independentVerification": "pending",
+    "limitations": [
+      "The static documentation render does not execute Base UI keyboard/pointer/touch behavior, browser collision handling, portal layering, or motion.",
+      "No shared token/style definitions or product source files were changed."
+    ]
+  }
+}

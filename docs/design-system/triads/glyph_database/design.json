@@ -1,0 +1,241 @@
+{
+  "artifact": "design",
+  "task": "glyph_database",
+  "revision": 1,
+  "codeRevision": 1,
+  "inspectedAt": "2026-11-07",
+  "status": "verified_pass",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "page": {
+      "id": "46:79",
+      "name": "Icons",
+      "actualAncestorOfOwnedRoot": true
+    },
+    "sessionIdUsed": "21311c10-637a-43aa-b567-598ef42f58a8",
+    "sessionProvenance": "Created once through the official Figma create_session route after the literal supplied in my first request was rejected by connector UUID validation. This session is recorded in connection.json as an extra read-only inspection session for the same file; all subsequent scoped reads, edits, and screenshots used it.",
+    "ownedRoot": {
+      "id": "17:58",
+      "name": "Icon/Database",
+      "type": "COMPONENT",
+      "actualAncestry": [
+        {
+          "id": "17:58",
+          "type": "COMPONENT",
+          "name": "Icon/Database"
+        },
+        {
+          "id": "47:29",
+          "type": "FRAME",
+          "name": "Icon/Database"
+        },
+        {
+          "id": "102:911",
+          "type": "FRAME",
+          "name": "Icon row 2"
+        },
+        {
+          "id": "47:12",
+          "type": "FRAME",
+          "name": "Icon catalog"
+        },
+        {
+          "id": "47:2",
+          "type": "FRAME",
+          "name": "Icons"
+        },
+        {
+          "id": "46:79",
+          "type": "PAGE",
+          "name": "Icons"
+        }
+      ]
+    }
+  },
+  "changes": {
+    "createdNodeIds": [
+      "137:5800",
+      "137:5801",
+      "137:5802",
+      "137:5803",
+      "137:5804",
+      "137:5805",
+      "137:5810",
+      "137:5811"
+    ],
+    "mutatedNodeIds": [
+      "47:2",
+      "137:5800",
+      "I137:5811;38:57"
+    ],
+    "statePatch": {
+      "pages": {
+        "Icons": "46:79"
+      },
+      "components": {
+        "Icon/Database": "17:58"
+      },
+      "nodes": {
+        "Icon/Database/selectedCMSUsage": "137:5800",
+        "Icon/Database/usageTitle": "137:5801",
+        "Icon/Database/behaviorNote": "137:5802",
+        "Icon/Database/sourceSizingNote": "137:5803",
+        "Icon/Database/selectedCMSTab": "137:5804",
+        "Icon/Database/selectedCMSTabIcon": "137:5805",
+        "Icon/Database/selectedCMSTabLabel": "137:5810",
+        "Icon/Database/sourceCodeExample": "137:5811",
+        "Icon/Database/sourceCodeText": "I137:5811;38:57"
+      }
+    },
+    "scope": "The Database component and a new Database-specific documentation section on the Icons page. Existing shared icon documentation content and other glyphs were left unchanged.",
+    "masterPreserved": {
+      "id": "17:58",
+      "name": "Icon/Database",
+      "type": "COMPONENT",
+      "dimensions": "16x16",
+      "vectorsRedrawnOrModified": 0,
+      "instancesDetached": 0
+    }
+  },
+  "sourceAndDesignReconciliation": {
+    "source": {
+      "package": "lucide-react 1.43.0",
+      "publicExport": "Database",
+      "sourceFile": "node_modules/lucide-react/dist/esm/icons/database.mjs",
+      "sourceCallsite": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "callsiteSize": "14x14 CSS px",
+      "defaultStroke": "2/24 viewBox units; approximately 1.17px at size 14",
+      "colorSemantics": "stroke=currentColor",
+      "behavior": "The CMS tab is selected when activeTab is 'cms'; aria-current='page' is set on its button and its click calls onChange('cms'). The visible CMS text labels the button; Database stays decorative."
+    },
+    "nativeMaster": {
+      "dimensions": "16x16",
+      "opticalStroke": "1px",
+      "strokeCap": "ROUND",
+      "strokeJoin": "ROUND",
+      "primitiveCount": 3,
+      "geometry": [
+        {
+          "source": "ellipse cx=12 cy=5 rx=9 ry=3",
+          "nativeNode": "17:60",
+          "bounds": "x=2, y=1.3333, w=12, h=4"
+        },
+        {
+          "source": "path M3 5V19A9 3 0 0 0 21 19V5",
+          "nativeNode": "17:61",
+          "bounds": "x=2, y=3.3333, w=12, h=11.3333"
+        },
+        {
+          "source": "path M3 12A9 3 0 0 0 21 12",
+          "nativeNode": "17:62",
+          "bounds": "x=2, y=8, w=12, h=2"
+        }
+      ],
+      "strokeVariable": {
+        "id": "VariableID:6:216",
+        "name": "color/text"
+      },
+      "sourceDifference": "Design ahead: the catalog master uses 16x16/1px optical geometry while the CMS caller requests 14px with Lucide's default 2-unit stroke."
+    },
+    "apiParity": "The component remains a stateless decorative glyph with no new variant, state, event, or product API. The selected/click behavior is documented on the CMS button composition only."
+  },
+  "documentation": {
+    "reusedIconCatalogPass": "/tmp/three-acts-figma-triads/icons/verify.json (PASS)",
+    "existingSharedBoard": "47:2",
+    "existingSyncStatus": "Design ahead",
+    "newSection": {
+      "id": "137:5800",
+      "name": "Icon/Database / selected CMS usage",
+      "dimensions": "1216x356",
+      "layout": "VERTICAL Auto Layout, FILL width, HUG height; transparent background inherits the parent canvas",
+      "content": [
+        "20/28 Inter Semi Bold title",
+        "12/16 Inter behavior and sizing notes",
+        "A visible CMS selected-state button example",
+        "A cloned editable Doc/CodeExample instance with a source-backed behavior excerpt"
+      ]
+    },
+    "selectedCmsExample": {
+      "frame": "137:5804",
+      "dimensions": "66x24",
+      "layout": "HORIZONTAL Auto Layout, HUG width and height, 8px horizontal padding, 4px vertical padding, 6px gap, 4px corner radius",
+      "backgroundVariable": {
+        "id": "VariableID:6:209",
+        "name": "color/raised"
+      },
+      "iconInstance": {
+        "id": "137:5805",
+        "mainComponent": "17:58",
+        "dimensions": "16x16"
+      },
+      "label": {
+        "id": "137:5810",
+        "text": "CMS",
+        "foregroundVariable": "VariableID:6:216"
+      },
+      "behaviorNote": "Active CMS gets aria-current='page'; click calls onChange('cms'). The CMS text provides the button name while Database inherits currentColor."
+    },
+    "editableCodeExample": {
+      "instance": "137:5811",
+      "textNode": "I137:5811;38:57",
+      "reusedMaster": "Doc/CodeExample",
+      "text": "const active = id === activeTab;\nreturn (\n  <button\n    aria-current={active ? \"page\" : undefined}\n    onClick={() => onChange(id)}\n    type=\"button\"\n  >\n    <Icon size={14} />\n    {label}\n  </button>\n);",
+      "font": "JetBrains Mono Regular 11.5/18",
+      "instanceDetached": false
+    },
+    "tokens": [
+      {
+        "id": "VariableID:6:209",
+        "name": "color/raised",
+        "usage": "selected CMS button background"
+      },
+      {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "usage": "Database master strokes, CMS label, and title"
+      },
+      {
+        "id": "VariableID:6:217",
+        "name": "muted text color",
+        "usage": "behavior and source sizing notes"
+      },
+      {
+        "id": "VariableID:6:207",
+        "name": "color/bg",
+        "usage": "parent canvas; Database usage section remains transparent"
+      }
+    ],
+    "layoutConstraints": "No GRID layout introduced. The new section and selected tab use nested vertical/horizontal Auto Layout. The section and tab hug content vertically; no fixed content height was added."
+  },
+  "visualReview": {
+    "baselineScreenshot": "/tmp/three-acts-figma-triads/glyph_database/after.png",
+    "initialReviewScreenshot": "/tmp/three-acts-figma-triads/glyph_database/after-usage-doc.png",
+    "initialFinding": "The new Auto Layout frame's default white fill reduced contrast against white text. Cleared its fill so it inherits the existing color/bg canvas.",
+    "finalScreenshot": "/tmp/three-acts-figma-triads/glyph_database/final.png",
+    "render": "1220x1800 screenshot of the 1280x1890 Icons board",
+    "observations": [
+      "Database remains visible as a 16x16 catalog glyph and in a separate selected CMS tab example.",
+      "The selected CMS example has a raised-color background and text/icon share the color/text foreground binding.",
+      "The source note records size={14} and the approximately 1.17px source stroke beside the 16x16/1px Design-ahead catalog target.",
+      "The excerpt shows active-tab detection, aria-current, onClick, size={14}, and the visible label text.",
+      "The final Database usage section has the same dark canvas as the Icons page; text and code panel are legible without clipping.",
+      "The final board render also includes separately owned glyph documentation sections already present on the Icons page; they were not modified by this task."
+    ]
+  },
+  "checks": {
+    "actualAncestorPage": "PASS — target 17:58 resolves through the Icon catalog to actual PAGE 46:79 (Icons), matching the locked scope.",
+    "sourceGeometry": "PASS — 3 source primitives map to 3 native vectors with matching scaled bounds.",
+    "themeBinding": "PASS — all 3 master vectors bind to VariableID:6:216 color/text; the CMS label uses the same foreground variable.",
+    "masterIdentity": "PASS — master ID 17:58 and existing catalog instances remain linked; no vectors redrawn and no instance detached.",
+    "sourceBehaviorInDocs": "PASS — selected CMS example and excerpt show active, aria-current='page', onChange(id) → onChange('cms'), and the CMS label.",
+    "sourceSizingReconciliation": "PASS — design ahead 16x16/1px target is explicitly distinguished from source size={14}/2-unit stroke.",
+    "autolayoutAndHug": "PASS — new documentation uses H/V Auto Layout with HUG content height and no GRID.",
+    "visualReview": "PASS — after removing the default white fill, the final rendered section is legible and unclipped."
+  },
+  "openIssues": [],
+  "verification": {
+    "artifact": "/tmp/three-acts-figma-triads/glyph_database/verify.json",
+    "verdict": "PASS",
+    "independentRender": "/tmp/three-acts-figma-triads/glyph_database/verify-live.png"
+  }
+}

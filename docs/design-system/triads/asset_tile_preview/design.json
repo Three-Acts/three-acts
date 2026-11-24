@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_preview",
+  "role": "design",
+  "status": "ready_for_verification",
+  "codeArtifact": "/tmp/three-acts-figma-triads/asset_tile_preview/code.json",
+  "codeContract": "complete; source facts were read before mutation",
+  "scope": {
+    "componentId": "62:3340",
+    "slotId": "62:3341",
+    "componentPage": {
+      "id": "60:2",
+      "name": "Masters"
+    },
+    "documentationBoardId": "62:3303",
+    "documentationPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "owned": [
+      "AssetTile.Preview master and its Children slot",
+      "Preview-specific part documentation subtree"
+    ],
+    "excluded": [
+      "AssetTile family title, sync status, shared introduction and composed Root example",
+      "AssetTile sibling masters and sibling part documentation"
+    ]
+  },
+  "changedNodeIds": [
+    "62:3340",
+    "62:3341",
+    "62:3303",
+    "133:3523",
+    "133:3526",
+    "133:3525"
+  ],
+  "createdNodeIds": [
+    "133:3523",
+    "133:3524",
+    "133:3525",
+    "133:3526",
+    "133:3527",
+    "133:3528",
+    "133:3529",
+    "I133:3529;62:3341",
+    "133:3531",
+    "133:3532",
+    "133:3533",
+    "133:3534",
+    "I133:3534;62:3341",
+    "133:3536",
+    "133:3537",
+    "133:3538",
+    "133:3539",
+    "I133:3539;62:3341",
+    "133:3541",
+    "133:3542",
+    "133:3543",
+    "I133:3543;38:57",
+    "133:3545"
+  ],
+  "removedNodeIds": [
+    "62:3342"
+  ],
+  "statePatches": {
+    "components": {
+      "AssetTile/Preview": "62:3340"
+    },
+    "documentation": {
+      "AssetTile.Preview part documentation": "133:3523"
+    }
+  },
+  "master": {
+    "id": "62:3340",
+    "name": "AssetTile.Preview",
+    "actualParentPage": "60:2",
+    "bounds": {
+      "width": 96,
+      "height": 96
+    },
+    "layout": {
+      "mode": "VERTICAL",
+      "primaryAxisSizingMode": "FIXED",
+      "counterAxisSizingMode": "FIXED",
+      "layoutSizingVertical": "FIXED"
+    },
+    "clipsContent": true,
+    "sourceAPI": "AssetTile.Preview is a property on the exported AssetTile compound object, not a named export. Its source inputs are children: ReactNode and optional aspectRatio?: number.",
+    "componentProperties": {
+      "Children#62:6": {
+        "type": "SLOT",
+        "description": "Maps to the source children: ReactNode. Caller content only; no media format, fitting, or fallback is prescribed."
+      }
+    },
+    "defaultSlot": {
+      "id": "62:3341",
+      "name": "Children",
+      "type": "SLOT",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "FILL",
+      "children": 0
+    },
+    "description": "AssetTile compound part. API: children: ReactNode; aspectRatio?: number. Omitted or falsy aspectRatio uses a clipped 96×96 compact square. A truthy aspectRatio inherits Root row height and derives width from the ratio; at max-width:520px its width is min(10rem, 10rem × ratio). Media fit, events, and fallbacks remain caller-owned.",
+    "removedPlaceholder": {
+      "id": "62:3342",
+      "name": "Image · object-fit contain",
+      "reason": "The Preview implementation renders only caller-supplied children; the source does not provide a default image or placeholder."
+    }
+  },
+  "bindings": [
+    {
+      "nodeId": "62:3340",
+      "property": "fill",
+      "sourceUtility": "bg-cms-bg",
+      "variableName": "Theme/color/bg",
+      "variableId": "VariableID:6:207"
+    },
+    {
+      "nodeId": "62:3340",
+      "property": "all four corner radii",
+      "sourceUtility": "rounded-cms",
+      "variableName": "Layout/radius/default",
+      "variableId": "VariableID:6:253"
+    },
+    {
+      "nodeId": "133:3527",
+      "property": "fill",
+      "variableName": "Theme/color/surface",
+      "variableId": "VariableID:6:208"
+    },
+    {
+      "nodeId": "133:3527",
+      "property": "stroke",
+      "variableName": "Theme/color/line-strong",
+      "variableId": "VariableID:6:211"
+    },
+    {
+      "nodeId": "133:3527",
+      "property": "all four corner radii",
+      "variableName": "Layout/radius/default",
+      "variableId": "VariableID:6:253"
+    },
+    {
+      "nodeId": "133:3526",
+      "property": "itemSpacing",
+      "variableName": "Spacing/sm",
+      "variableId": "VariableID:6:261"
+    },
+    {
+      "nodeId": "133:3523",
+      "property": "fill",
+      "sourceUtility": "bg-cms-bg",
+      "variableName": "Theme/color/bg",
+      "variableId": "VariableID:6:207"
+    }
+  ],
+  "documentation": {
+    "sectionId": "133:3523",
+    "sectionName": "AssetTile.Preview · part documentation",
+    "boardId": "62:3303",
+    "boardActualPage": "6:272",
+    "size": {
+      "width": 984,
+      "height": 492
+    },
+    "layout": {
+      "mode": "VERTICAL",
+      "width": "FILL",
+      "height": "HUG"
+    },
+    "darkThemeMode": "Theme / Dark, mode 6:6, scoped to this subtree",
+    "description": "A part-only editable source subtree was appended after the shared family assembly. It explains the public compound-object mapping, caller-owned children, and the two source sizing branches.",
+    "specimens": [
+      {
+        "id": "133:3529",
+        "name": "Compact sample",
+        "width": 96,
+        "height": 96,
+        "basis": "Omitted or falsy aspectRatio; source h-24 and aspect-square."
+      },
+      {
+        "id": "133:3534",
+        "name": "16:9 wide-row sample",
+        "width": 170.6667,
+        "height": 96,
+        "basis": "Representative geometry when a 96px Root row height drives a numeric 16:9 ratio; sample bounds are not a Figma variant."
+      },
+      {
+        "id": "133:3539",
+        "name": "16:9 narrow sample",
+        "width": 160,
+        "height": 90,
+        "basis": "At max-[520px], min(10rem, 10rem × 16/9) caps width at 160px while preserving ratio; sample bounds are not a Figma variant."
+      }
+    ],
+    "editableSource": {
+      "componentInstanceId": "133:3543",
+      "mainComponentId": "38:56",
+      "textNodeId": "I133:3543;38:57",
+      "textNodeType": "TEXT",
+      "textAutoResize": "HEIGHT",
+      "characters": "function Preview({ children, aspectRatio }: { children: ReactNode; aspectRatio?: number }) {\n  if (aspectRatio) {\n    return <div className=\"relative aspect-[var(--asset-ratio)] h-full min-h-0 w-auto self-stretch overflow-hidden rounded-cms bg-cms-bg max-[520px]:mx-auto max-[520px]:h-auto max-[520px]:w-[min(10rem,calc(10rem*var(--asset-ratio)))] max-[520px]:self-start\" style={{ \"--asset-ratio\": aspectRatio } as React.CSSProperties}>{children}</div>;\n  }\n  return <div className=\"aspect-square h-24 w-auto overflow-hidden rounded-cms bg-cms-bg\">{children}</div>;\n}",
+      "fontFamily": "JetBrains Mono"
+    },
+    "headingsAndBodyFonts": [
+      "Inter"
+    ],
+    "statusTreatment": "No part-level sync badge was added. The existing family-level Doc/CodeSync instance remains parent-owned and was not edited or reclassified.",
+    "contractCopy": "AssetTile.Preview is exposed on the AssetTile compound object. It accepts children: ReactNode and aspectRatio?: number. An omitted or falsy aspectRatio uses the clipped 96 × 96 square. A truthy numeric ratio follows the Root row height and derives width from that ratio; at max-[520px], the ratio branch centers the frame and sets width to min(10rem, 10rem × ratio). Media fitting, loading, errors, and fallbacks remain caller-owned.",
+    "specimenRowFill": "No fill (transparent over the section background); white default fill removed from layout-only horizontal row 133:3526."
+  },
+  "sourceParity": [
+    "The compact master is 96×96, clipped, with bg-cms-bg and rounded-cms bindings, matching the no-ratio source branch at apps/cms/src/components/atoms/asset-tile.tsx:58–70.",
+    "The only Figma component property is a Children SLOT representing the source children prop; no aspectRatio variant, media-specific prop, or interaction was invented.",
+    "The numeric ratio branch is described in the component metadata and shown as three geometry-only specimens for compact, 16:9 wide-row, and 16:9 max-width states. The source remains numeric and no finite ratio variant is implied.",
+    "The documentation code layer shows the actual internal Preview renderer. The intro explicitly identifies AssetTile.Preview as a property on the AssetTile compound object, not an independent named export.",
+    "Caller media fitting, events, and fallbacks are described as caller-owned; no image, icon, controls, or placeholder content remains inside the master slot."
+  ],
+  "layoutAudit": {
+    "gridNodes": [],
+    "masterVerticalFixedNodes": [
+      {
+        "id": "62:3340",
+        "height": 96,
+        "exception": "The Preview master is a bounded clipped viewport. Its 96px height is source-backed by h-24; aspect-square supplies the equal width."
+      },
+      {
+        "id": "62:3341",
+        "height": 96,
+        "layoutSizingVertical": "FILL",
+        "exception": "The slot's primary-axis FIXED setting governs internal child layout; the slot itself fills the 96px source viewport and has no independent fixed height."
+      }
+    ],
+    "documentationVerticalFixedNodes": [
+      {
+        "id": "133:3529",
+        "width": 96,
+        "height": 96,
+        "exception": "Source-backed compact preview viewport specimen."
+      },
+      {
+        "id": "133:3534",
+        "width": 170.6667,
+        "height": 96,
+        "exception": "Bounded geometry specimen for numeric 16:9 at a 96px row height; not a component variant."
+      },
+      {
+        "id": "133:3539",
+        "width": 160,
+        "height": 90,
+        "exception": "Bounded geometry specimen for the 16:9 max-[520px] width cap; not a component variant."
+      }
+    ],
+    "allOtherDocumentationFramesAndText": "Vertical layout content HUGs; the documentation section is FILL width/HUG height. The editable code node uses HEIGHT auto-resize. SLOT children FILL their bounded Preview viewport.",
+    "paddingException": "Documentation cards use 12px padding to match the existing Doc/CodeExample panel. Layout/card/padding (VariableID:6:257) is scoped to WIDTH_HEIGHT and GAP, not padding fields, so it cannot be truthfully bound to frame padding. Card gaps are bound to Spacing/sm.",
+    "documentationRowFill": "PASS: layout-only row 133:3526 has fills=[]; no white gutters remain."
+  },
+  "visualEvidence": {
+    "masterBefore": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/before.png",
+      "dimensions": "186×116",
+      "note": "Existing photo-filled Preview master before reconciliation."
+    },
+    "masterAfter": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/master-after.png",
+      "dimensions": "96×96",
+      "note": "Live screenshot of the updated empty, clipped Preview viewport."
+    },
+    "familyBoardBefore": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/board-before.png",
+      "dimensions": "1048×852",
+      "note": "Pre-change family board context; shared intro and code assembly remain parent-owned."
+    },
+    "firstPassDiagnostic": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/board-after-first-pass.png",
+      "dimensions": "645×2400",
+      "note": "Detected the specimen row hugging to 100px and light-theme overflow; both defects were corrected before final capture."
+    },
+    "finalPreviewDocs": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/preview-docs-final-v3.png",
+      "dimensions": "984×492",
+      "note": "Passing post-fix screenshot. The section background is Theme/color/bg in Dark mode, the specimen row is transparent, card surfaces remain semantic dark surfaces, ratio wording is exact, and editable source text is visible."
+    },
+    "verifierContrastFinding": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-live.png",
+      "note": "Pre-fix reviewer capture found the docs frame still on its default white fill despite explicit Dark theme; the section fill was then bound to Theme/color/bg."
+    },
+    "verifierRowFillFinding": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-live-v2.png",
+      "note": "Second review caught an unbound white default fill on the horizontal specimen row; the fill was cleared."
+    }
+  },
+  "verificationEvidence": {
+    "actualPageAncestryAsserted": [
+      "62:3340 → 71:1291 → PAGE 60:2 (Masters)",
+      "133:3523 → 62:3303 → PAGE 6:272 (Components — Fields)"
+    ],
+    "sourceReferences": [
+      "apps/cms/src/components/atoms/asset-tile.tsx:58–70",
+      "apps/cms/src/components/atoms/asset-tile.tsx:188–201",
+      "apps/cms/src/theme.css:10–12"
+    ],
+    "fontFamilies": {
+      "documentation": "Inter",
+      "sourceCode": "JetBrains Mono"
+    },
+    "propertyCheck": "Live master definitions contain Children#62:6 (SLOT) only; documentation instances expose the same single slot. No aspectRatio property or variants exist.",
+    "editableCheck": "The source implementation is an editable TextNode instance of Doc/CodeExample, with textAutoResize=HEIGHT and the exact source-derived function body.",
+    "componentAndDocumentationGridCheck": "PASS: no GRID nodes in either owned subtree.",
+    "visualCheck": "PASS on /tmp/three-acts-figma-triads/asset_tile_preview/preview-docs-final.png: three compact geometry examples are legible, dark semantic surfaces match the board, source code is not clipped, and all content fits its HUG section.",
+    "contrastCorrection": "PASS: documentation section fill is bound to Theme/color/bg (VariableID:6:207) under explicit Dark mode 6:6. The cloned title/body use Theme text/muted styles on dark background.",
+    "narrowRatioFormula": "The doc contract says width is min(10rem, 10rem × ratio), matching the source class min(10rem,calc(10rem*var(--asset-ratio))).",
+    "layoutRowFillCorrection": "PASS: Preview geometry samples row 133:3526 is HORIZONTAL, 984px FILL × HUG, and has no fills, so it does not introduce an unbound white gutter."
+  },
+  "coordinationNotes": [
+    "The existing shared Root composed example contains a dependent Preview instance; the family composition owner was notified that the shared master change may affect it. That parent-owned instance was not edited here.",
+    "The board-level intro, sync badge, family JSX assembly, Root composition, and all sibling part nodes were left untouched."
+  ],
+  "skills": [
+    "figma-use",
+    "figma-generate-library",
+    "figma-generate-design"
+  ]
+}

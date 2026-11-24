@@ -1,0 +1,276 @@
+{
+  "artifact": "design",
+  "task": "glyph_refresh_cw",
+  "revision": 2,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "46:79",
+      "name": "Icons",
+      "registryEntry": "KYhh7BX4OwVVbUPkaRwN7Z/46:79"
+    },
+    "actualAncestry": [
+      {
+        "id": "17:96",
+        "name": "Icon/RefreshCw",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:39",
+        "name": "Icon/RefreshCw",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:911",
+        "name": "Icon row 2",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "pageAssertion": "PASS — actual ancestor page of owned target 17:96 is registered page 46:79 (Icons).",
+    "master": {
+      "id": "17:96",
+      "name": "Icon/RefreshCw",
+      "type": "COMPONENT",
+      "bounds": {
+        "width": 16,
+        "height": 16
+      },
+      "catalogCell": {
+        "id": "47:39",
+        "name": "Icon/RefreshCw",
+        "type": "FRAME",
+        "bounds": {
+          "width": 131,
+          "height": 40
+        }
+      },
+      "directChild": {
+        "id": "17:97",
+        "name": "Icon/RefreshCw",
+        "type": "FRAME",
+        "bounds": {
+          "width": 16,
+          "height": 16
+        }
+      },
+      "componentProperties": {},
+      "instanceIdentity": "PASS — the master remains component 17:96. Independent verifier’s later file-wide audit found seven linked instances (four on page 6:272 and three on page 60:2), all still linked to main component 17:96.",
+      "sourceGeometry": {
+        "viewBox": "0 0 24 24",
+        "sourcePrimitives": [
+          {
+            "element": "path",
+            "d": "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
+          },
+          {
+            "element": "path",
+            "d": "M21 3v5h-5"
+          },
+          {
+            "element": "path",
+            "d": "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"
+          },
+          {
+            "element": "path",
+            "d": "M8 16H3v5"
+          }
+        ],
+        "liveVectors": [
+          {
+            "id": "17:98",
+            "bounds": {
+              "x": 2,
+              "y": 2,
+              "width": 12,
+              "height": 6
+            },
+            "sourcePrimitive": "first RefreshCw path; scaled by 16/24"
+          },
+          {
+            "id": "17:99",
+            "bounds": {
+              "x": 10.6667,
+              "y": 2,
+              "width": 3.3333,
+              "height": 3.3333
+            },
+            "sourcePrimitive": "second RefreshCw path; scaled by 16/24"
+          },
+          {
+            "id": "17:100",
+            "bounds": {
+              "x": 2,
+              "y": 8,
+              "width": 12,
+              "height": 6
+            },
+            "sourcePrimitive": "third RefreshCw path; scaled by 16/24"
+          },
+          {
+            "id": "17:101",
+            "bounds": {
+              "x": 2,
+              "y": 10.6667,
+              "width": 3.3333,
+              "height": 3.3333
+            },
+            "sourcePrimitive": "fourth RefreshCw path; scaled by 16/24"
+          }
+        ],
+        "geometryAssessment": "PASS — four live VECTOR descendants correspond to the four source paths and have the expected 16/24-scaled bounds."
+      },
+      "strokeAndTokenBindings": {
+        "allVectorStrokes": "1px, ROUND caps, ROUND joins",
+        "boundStrokeVariable": {
+          "id": "VariableID:6:216",
+          "name": "Theme/color/text",
+          "collectionId": "VariableCollectionId:6:97"
+        },
+        "bindingMeaning": "This is the catalog's explicit foreground/stroke binding. React source uses currentColor, inherited from the containing label; it is not a direct source token binding."
+      },
+      "linkedInstanceCount": 7,
+      "instances": {
+        "evidence": "Independent verifier’s later file-wide getInstancesAsync audit",
+        "byPage": [
+          {
+            "pageId": "6:272",
+            "count": 4,
+            "mainComponentId": "17:96",
+            "instanceIds": [
+              "I67:1031;65:505;65:518;65:533;65:538;41:366",
+              "I67:955;65:433;65:446;65:472;65:477;41:366",
+              "I67:1443;21:232;65:433;65:446;65:472;65:477;41:366",
+              "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1314;41:366"
+            ],
+            "name": "Leading icon"
+          },
+          {
+            "pageId": "60:2",
+            "count": 3,
+            "mainComponentId": "17:96",
+            "instanceIds": [
+              "I65:433;62:3314;65:446;62:3318;65:472;62:3326;65:477;41:366",
+              "I21:232;65:433;65:446;65:472;65:477;41:366",
+              "I65:505;62:3314;65:518;62:3318;65:533;62:3326;65:538;41:366"
+            ],
+            "name": "Leading icon"
+          }
+        ],
+        "identityAssessment": "PASS — all seven linked instances still point to existing component 17:96; no detachment or replacement was observed."
+      }
+    }
+  },
+  "documentation": {
+    "surface": {
+      "id": "47:2",
+      "name": "Icons",
+      "pageId": "46:79"
+    },
+    "catalog": {
+      "id": "47:12",
+      "name": "Icon catalog"
+    },
+    "cell": {
+      "id": "47:39",
+      "name": "Icon/RefreshCw"
+    },
+    "label": {
+      "id": "47:40",
+      "name": "RefreshCw"
+    },
+    "decision": "Reuse the existing Icons family documentation verified PASS. Its editable source property lists the package and app source paths; the page labels the 39 named glyphs and states the 16px/1px optical catalog versus Lucide's common 13px callsite sizing. The code contract supplies the exact RefreshCw callsite and its AssetTile.Replace boundary. No duplicate per-glyph docs or source-text edits were added.",
+    "status": "Design ahead — Figma's canonical 16×16 / 1px catalog is ahead of RefreshCw's sole CMS callsite at size={13}, whose nominal stroke is 1.083px; Lucide's unoverridden default is 24×24 / strokeWidth 2."
+  },
+  "layoutAudit": {
+    "pageId": "46:79",
+    "gridFrameCount": 0,
+    "cell": {
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "bounds": {
+        "width": 131,
+        "height": 40
+      },
+      "itemSpacing": 8
+    },
+    "master": {
+      "bounds": {
+        "width": 16,
+        "height": 16
+      },
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED",
+      "exception": "Intrinsic glyph/vector geometry; not a content container."
+    },
+    "familyAuditReused": "/tmp/three-acts-figma-triads/icons/verify.json",
+    "audit": "PASS — live Icons page scan found no FRAME with layoutMode GRID. The catalog cell is vertical Auto Layout with HUG height and a FILL width within its row; the master is fixed only to the intrinsic 16px icon size. Family verification independently confirms a vertical HUG catalog and horizontal Auto Layout rows."
+  },
+  "changes": {
+    "createdNodeIds": [],
+    "mutatedNodeIds": [],
+    "deletedNodeIds": [],
+    "reason": "The current glyph, geometry, 1px stroke, color binding, catalog label, and family documentation already satisfy the scoped contract; replacement or redraw would risk identity without correcting a defect.",
+    "productSourceFilesChanged": false,
+    "globalFigmaStateOverwritten": false
+  },
+  "statePatch": {
+    "pages": {
+      "Icons": "46:79"
+    },
+    "components": {
+      "Icon/RefreshCw": "17:96"
+    },
+    "nodes": {
+      "Icons/catalog": "47:12",
+      "Icons/refreshCwCatalogCell": "47:39"
+    },
+    "patchType": "identity confirmation only; no ledger mutation required"
+  },
+  "visualReview": {
+    "liveScreenshot": "/tmp/three-acts-figma-triads/glyph_refresh_cw/catalog-cell.png",
+    "nodeId": "47:39",
+    "size": "131×40",
+    "familyRender": "/tmp/three-acts-figma-triads/icons/after-review.png",
+    "familyRenderSize": "1280×782",
+    "observations": [
+      "The editable RefreshCw master and its catalog label are both visible in the existing cell.",
+      "The refresh icon shows two directional arc paths and two arrowheads; the source-equivalent path geometry fits inside the 16px frame.",
+      "No clipping or overlap appears in the cell; the shared family render shows the glyph among the complete icon catalog and the Design ahead/source note."
+    ],
+    "figmaInstanceAudit": "The later independent file-wide getInstancesAsync audit found 7 linked instances: 4 on page 6:272 and 3 on page 60:2; all mainComponentId values equal 17:96."
+  },
+  "checks": {
+    "livePageAncestry": "PASS — the actual page ancestor of node 17:96 is registered Icons page 46:79.",
+    "componentIdAndIdentityPreserved": "PASS — live target remains COMPONENT 17:96 with its existing direct child and four vectors. The later independent file-wide audit found seven linked instances, all resolving to main component 17:96; no design writes were made.",
+    "sourcePrimitiveParity": "PASS — four RefreshCw source paths correspond to four live, 16/24-scaled vectors.",
+    "16pxAnd1pxOpticalStroke": "PASS — master bounds are 16×16; each vector has a 1px stroke with ROUND caps and joins.",
+    "themeColorBinding": "PASS — all four vectors bind stroke color to Theme/color/text VariableID:6:216.",
+    "sourceSizingReconciliation": "PASS — exact caller uses size={13} (~1.083px nominal stroke), source default is 24px/2, and family Figma master is 16px/1px; status remains Design ahead.",
+    "decorativeNoInteraction": "PASS — no variant, action, spinner animation, button role, or curated child slot was introduced.",
+    "noActualGridAndHug": "PASS — zero GRID frames on Icons; catalog cell is vertical Auto Layout and HUG height; fixed master sizing is intrinsic glyph geometry.",
+    "documentationReuse": "PASS — reused the editable family-level source documentation and verified family render/status; no misleading standalone glyph API example was added."
+  },
+  "openIssues": [],
+  "auditReconciliation": "The initial design read returned 0 instances at capture time. The independent verifier later observed seven cross-page instances, all linked to master 17:96; that later live evidence supersedes the earlier count. No Figma mutations were made by this design pass."
+}

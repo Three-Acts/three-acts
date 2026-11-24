@@ -1,0 +1,147 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_pencil",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "The live Icon/Pencil master keeps its original identity and single linked catalog instance. Its two editable vectors match the installed Lucide Pencil body and diagonal edge at uniform 2/3 scale, with the canonical 16x16 size, 1px round stroke and the shared Theme color/text binding. The final catalog-cell render is clear. No PencilLine rule or invented product composition is present.",
+  "evidence": {
+    "source": {
+      "package": "Independently read node_modules/lucide-react/package.json: lucide-react 1.43.0.",
+      "module": "node_modules/lucide-react/dist/esm/icons/pencil.mjs exports Pencil with size 24 and two path nodes.",
+      "sourcePaths": [
+        "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+        "m15 5 4 4"
+      ],
+      "defaults": "Lucide React defaults to 24x24 in viewBox 0 0 24 24, fill none, stroke currentColor, strokeWidth 2, round caps and joins. At a catalog size of 16px that source default stroke would be about 1.33px; the shared catalog target deliberately uses 1px.",
+      "actualCallsites": "Independent search of apps/cms/src and packages found no Pencil import or rendering. apps/cms/src/components/atoms/status-meta.ts:35 maps draft to PencilLine. That different Lucide glyph adds M13 21h8 and is not the Icon/Pencil source or usage example.",
+      "colorRelationship": "React source remains inherited currentColor. The catalog's explicit shared Theme/color/text variable is a design-system binding, not a Pencil-specific source token; the #000000 SVG donor stroke is only a static donor placeholder."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "registeredScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "actualPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestry": [
+        "17:130 COMPONENT Icon/Pencil",
+        "47:49 FRAME Icon/Pencil",
+        "102:912 FRAME Icon row 3",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "target": {
+        "id": "17:130",
+        "name": "Icon/Pencil",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16
+      },
+      "readMethod": "Read-only official Figma use_figma structural read and official Figma get_screenshot, each serialized under the exact registered page scope with the canonical session. The live ancestry was returned and matched the requested page.",
+      "inspectedIds": [
+        "17:130",
+        "17:131",
+        "17:132",
+        "17:133",
+        "47:49",
+        "102:912",
+        "47:12",
+        "47:2",
+        "46:79",
+        "127:2963"
+      ]
+    },
+    "geometry": {
+      "sourceViewBox": "0 0 24 24",
+      "masterBounds": "16x16",
+      "sourceToMasterScale": "16/24 = 2/3 uniformly",
+      "vectors": [
+        {
+          "id": "17:132",
+          "source": "First Lucide Pencil body path; one closed body outline.",
+          "livePositionAndBounds": {
+            "x": 1.3333834409713745,
+            "y": 1.333082914352417,
+            "width": 13.333210945129395,
+            "height": 13.33303165435791
+          },
+          "livePathEvidence": "Official read returned one NONZERO closed vector path beginning locally at (12.7826229863, 3.2082540900) and returning to that start. Adding the vector's position yields global (14.1160064272, 4.5413370043), matching source M21.174 6.812 scaled by 2/3 within floating-point precision. The next arc endpoint and line endpoint also match the source's relative arc/line endpoints after the same transform.",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "boundStrokeVariable": "VariableID:6:216"
+        },
+        {
+          "id": "17:133",
+          "source": "Second Lucide Pencil path m15 5 4 4.",
+          "livePositionAndBounds": {
+            "x": 10,
+            "y": 3.333345890045166,
+            "width": 2.6666667461395264,
+            "height": 2.6666667461395264
+          },
+          "liveLocalPath": "M 0 0 L 2.6666667461395264 2.6666667461395264",
+          "globalEndpoints": "(10, 3.3333458900) to (12.6666667461, 6.0000126362), matching (15,5) to (19,9) at 2/3 scale within floating-point precision.",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "boundStrokeVariable": "VariableID:6:216"
+        }
+      ],
+      "primitiveParity": "Two source paths / two native VECTOR children, each with one vectorPaths entry. No third path or extra PencilLine bottom rule exists."
+    },
+    "tokenBinding": {
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "collectionName": "Theme",
+      "resolvedType": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "liveBindings": "Each vector has both boundVariables.strokes and the stroke paint color alias pointing to VariableID:6:216."
+    },
+    "componentIdentityAndReferences": {
+      "componentIdPreserved": "17:130",
+      "componentPropertyDefinitions": {},
+      "reactionCount": 0,
+      "linkedInstances": {
+        "count": 1,
+        "instanceId": "127:2963",
+        "parentId": "127:2962",
+        "evidence": "ComponentNode.getInstancesAsync() on 17:130 returned the one existing linked catalog instance; no instance was detached."
+      }
+    },
+    "layout": {
+      "root": "The COMPONENT is HORIZONTAL Auto Layout, AUTO on both axes, HUG/HUG at 16x16, with no fills or strokes.",
+      "intrinsicVectorFrame": "Existing child FRAME 17:131 is 16x16, layoutMode NONE, FIXED/FIXED, and contains only the two VECTOR nodes. Its invisible solid fill does not affect the glyph render.",
+      "pageLayoutContext": "The icon catalog HUG/no-GRID structure is documented by the independently live-verified shared Icons artifact docs/design-system/triads/icons/verify.json. This glyph inspection made no catalog layout changes."
+    },
+    "render": {
+      "image": "/tmp/three-acts-figma-triads/glyph_pencil/verify-live.png",
+      "nodeId": "47:49",
+      "dimensions": "131x40",
+      "review": "Fresh official Figma screenshot shows the pencil glyph beside its Pencil label, both unclipped and without stray geometry. The fresh image is byte-identical to the designer's final master-live.png."
+    }
+  },
+  "checks": {
+    "TargetComponentIdentityAndRegisteredPageAncestry": "PASS — live node 17:130 / Icon/Pencil is a COMPONENT under actual PAGE 46:79 / Icons, matching the registered scope.",
+    "SourceVectorGeometryViewBoxAndPrimitiveCount": "PASS — two live vector paths correspond to the two installed Pencil paths at uniform 2/3 scale from the 24-unit source viewBox.",
+    "CanonicalBoundsAndOpticalStroke": "PASS — component and artwork frame are 16x16; both vectors use 1px strokes with ROUND caps and joins.",
+    "SharedThemeColorTextBinding": "PASS — both native vector strokes and stroke-paint colors bind to VariableID:6:216 / Theme collection color/text, whose scope includes STROKE_COLOR.",
+    "ReferenceIntegrity": "PASS — the original component ID remains, and getInstancesAsync() returns the one linked catalog instance 127:2963.",
+    "NoUnexpectedComponentApi": "PASS — no component properties or prototype reactions; only the intended two vector primitives are present.",
+    "LayoutAndRender": "PASS — retained 16x16 HUG master and intrinsic frame; fresh 131x40 catalog-cell render is clear and unchanged from the final design render.",
+    "SourceStatusAndPencilLineDistinction": "PASS — Design ahead is accurate because source remains 24x24/strokeWidth 2 and no Pencil callsite exists; Draft uses the distinct PencilLine glyph.",
+    "MutationScope": "PASS — verifier performed only read operations; no Figma or product-code mutations were made."
+  },
+  "findings": [],
+  "limitations": []
+}

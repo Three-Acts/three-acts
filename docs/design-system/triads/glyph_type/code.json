@@ -1,0 +1,207 @@
+{
+  "artifact": "code",
+  "task": "glyph_type",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "target": {
+    "figmaKey": "Icon/Type",
+    "figmaNodeId": "17:204",
+    "kind": "single decorative SVG glyph",
+    "ledgerSource": "docs/design-system/figma-state.json",
+    "ownership": "Preserve the mapped component ID. This code role inspected source and recorded family evidence only; it made no Figma calls or mutations."
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 15-16, 25-29 and 59-60: installed package identity/version/license, ESM and type entries, and supported React peers"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/type.mjs",
+      "evidence": "lines 10-22: generated Type data uses 24-unit viewBox geometry with three path primitives; Type is created by createLucideIcon and exported as this module's default"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 1707: public named exports LucideType, Type, and TypeIcon all resolve to the Type module"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42 and 21978-21986: LucideProps/LucideIcon forward-ref SVG contract, SVGSVGElement ref, and public Type declaration"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26: the generated icon factory creates a named React.forwardRef component and delegates to the shared Icon implementation"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65: size/width/height/stroke props, context defaults, SVG prop/ref forwarding, and child vector rendering"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: Lucide SVG defaults including 24x24 dimensions/viewBox, fill none, currentColor stroke, stroke width 2 and round caps/joins"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-50: icon viewBox and classes, size-to-width/height behavior, stroke-width forwarding, and aria-hidden default when no accessibility prop is present"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1, Type property: supplied 24x24 SVG donor has the same three path commands; its serialized #000000 stroke is a donor placeholder, not the React runtime currentColor default"
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "evidence": "components.Icon/Type maps to node 17:204"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 1 family catalog entry records Icon/Type named import/export, source vector name type and matching donor SVG; sourceAndDesignReconciliation distinguishes shared source sizes from the canonical design target"
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3 liveStructuralAudit records an aggregate 39-icon family audit: IDs preserved, all masters 16x16 with strokeWeight 1, 39/39 donor primitive-count parity and foreground variable VariableID:6:216; it does not retain a Type-specific path/bounds/paint snapshot"
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "evidence": "line 10 and lines 378-393: nearby formatting-toolbar imports and callsites use Pilcrow, Heading2, Heading3, Bold, Italic, Code, List, ListOrdered and Quote, not Type. Repository search found no Type named import, TypeIcon import or <Type /> product callsite."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 121-130: shared icon-button styling defines 24px bare, 28px raised and 40px coarse-pointer button containers; these are not Type glyph sizes"
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "sourceAndDesignReconciliation and liveStructuralAudit: catalog contract is 16x16 with 1px optical stroke, while Lucide's source geometry remains 24x24/strokeWidth 2; all masters are recorded as bound to foreground VariableID:6:216"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "component": {
+    "catalogKey": "Icon/Type",
+    "publicImport": "import { Type } from \"lucide-react\";",
+    "publicExport": "Type",
+    "implementationExport": "Type",
+    "implementationExportIsAlias": false,
+    "otherPublicNamesForSameImplementation": [
+      "LucideType",
+      "TypeIcon"
+    ],
+    "sourceVectorName": "type",
+    "exportForm": "Named React.forwardRef SVG component; ref targets SVGSVGElement.",
+    "signature": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "props": "Accepts size, width, height, strokeWidth, color and SVGSVGElement props such as className, style, aria-label, aria-hidden, role, title, children and event handlers. Width and height can override size independently. No Type-specific props, variants, actions or state are defined.",
+    "defaultAccessibility": "Lucide adds aria-hidden=\"true\" if no aria-* prop, role, title or children are supplied. Callers can provide accessibility props; this icon has no interaction of its own.",
+    "slotContract": "No Type-specific slot or compound API. Generic SVG children are forwarded as SVG children, not a curated component slot."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M12 4v16"
+      },
+      {
+        "element": "path",
+        "d": "M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"
+      },
+      {
+        "element": "path",
+        "d": "M9 20h6"
+      }
+    ],
+    "sourcePathCoordinateBounds": {
+      "minX": 4,
+      "minY": 4,
+      "maxX": 20,
+      "maxY": 20,
+      "note": "Bounds of the three path centerlines in 24-unit source coordinates; with the default 2-unit round stroke, the approximate stroked extent is x=3..21 and y=3..21."
+    },
+    "sourceVectorProof": "All three Type path commands match between lucide-react/dist/esm/icons/type.mjs and the Type property in scripts/figma/icons.json. React runtime paints with currentColor; the donor serializes #000000."
+  },
+  "sourceUsage": {
+    "productCallsiteFound": false,
+    "searchScope": "Repository source files outside node_modules and generated triad runtime; searched named Type imports, TypeIcon, and JSX <Type /> usage.",
+    "currentTypeCallsites": [],
+    "nearbyFormattingToolbar": {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "lines": "10, 378-393",
+      "iconsActuallyUsed": [
+        "Pilcrow",
+        "Heading2",
+        "Heading3",
+        "Bold",
+        "Italic",
+        "Code",
+        "List",
+        "ListOrdered",
+        "Quote"
+      ],
+      "note": "The toolbar controls paragraph, heading, mark and list formatting, but it does not import or render Type. Do not present this as an observed Type caller."
+    },
+    "interaction": "No Type-specific interaction, state, or product composition was found. Type is only established here as a public icon export and catalog glyph."
+  },
+  "sizing": {
+    "packageDefault": "24x24 CSS px / 24x24 viewBox, strokeWidth 2.",
+    "sizeProp": "size sets both SVG width and height; explicit width and height override independently. strokeWidth uses 24-viewBox user units unless absoluteStrokeWidth is enabled.",
+    "typeSpecificExplicitCallsiteSizesPx": [],
+    "familySourceCallsiteEvidence": {
+      "commonExplicitSizePx": 13,
+      "explicitSizeRangePx": [
+        11,
+        22
+      ],
+      "evidence": "docs/design-system/triads/icons/code.json sourceAndDesignReconciliation: size=11 ChevronUp in apps/cms/src/components/atoms/number-input.tsx:38 and size=22 FileText in apps/cms/src/components/atoms/media-controls.tsx:162; these are family examples, not Type callsites.",
+      "nominalRenderedStrokePxAtCommon13": 1.083
+    },
+    "canonicalDesignTarget": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "evidence": "docs/design-system/triads/icons/design.json sourceAndDesignReconciliation.designTarget and liveStructuralAudit.iconMasters"
+    },
+    "status": "Design ahead of source/callsite sizing: the shared 16x16 / 1px optical catalog target is a canonical design master, not a Type-specific source rendering size. No Type source callsite size exists in the inspected repository."
+  },
+  "colorAndPaint": {
+    "runtimeSourceStroke": "currentColor",
+    "runtimeDefaultFill": "none",
+    "donorStroke": "#000000",
+    "donorStrokeMeaning": "Static SVG donor serialization only; do not treat as the React runtime color token.",
+    "callerColor": "No Type caller was found, so this source role cannot attribute an application CSS color class or theme token to Type.",
+    "recordedSharedDesignBinding": {
+      "variableId": "VariableID:6:216",
+      "nameInFamilyAudit": "color/text",
+      "resolvedType": "COLOR",
+      "scope": "Shared icon-family design evidence, not evidence of a Type-specific live paint inspection by this role."
+    }
+  },
+  "nativeMappingEvidence": {
+    "ledgerMapping": "docs/design-system/figma-state.json components.Icon/Type = 17:204",
+    "historicalFamilyAudit": "docs/design-system/triads/icons/design.json revision 3 records all 39 icon IDs preserved, 16x16 masters, strokeWeight 1, shared foreground VariableID:6:216 and donor primitive-count parity 39/39.",
+    "nodeSpecificInspection": "No Figma call was made in this code role. The stored family audit is aggregate and does not expose node 17:204's current vector path, individual geometric bounds or paint record. The verifier must inspect those properties on the live mapped node before claiming Type-specific native parity."
+  },
+  "truthfulExample": {
+    "kind": "API illustration, not an observed product callsite",
+    "jsx": "import { Type } from \"lucide-react\";\n\n<Type aria-hidden=\"true\" size={13} />",
+    "note": "The 13px illustration uses the shared family common explicit size as an example only; Type has no observed product callsite."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve the ledger-mapped Icon/Type component at node 17:204. This code role performed no Figma inspection or mutation.",
+    "Compare the live native vector against the exact three source paths and their order: M12 4v16; M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2; M9 20h6.",
+    "Inspect and report node 17:204's actual frame/bounds, vector transforms and paint/stroke values from current native state; aggregate historical family evidence alone cannot prove these node-specific details.",
+    "State source Lucide geometry truthfully as 24x24, strokeWidth 2, round caps and joins, currentColor. Distinguish the donor's #000000 placeholder from React runtime paint.",
+    "State shared 16x16 / 1px optical catalog sizing as Design ahead; family source callsite sizes 11-22px and common size 13 are not Type-specific usages.",
+    "Do not invent an application caller or formatting behavior for Type: repository search found no Type product import or JSX callsite; the nearby rich-text toolbar uses other Lucide icons.",
+    "Treat the glyph as a decorative, non-interactive SVG with no Type-specific state, variants or curated slot contract."
+  ]
+}

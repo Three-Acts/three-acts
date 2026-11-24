@@ -1,0 +1,176 @@
+{
+  "agent": "button_verify",
+  "status": "PASS",
+  "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+  "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+  "nativeRevision": "The official Figma read evidence did not expose a stable revision/version identifier; verification used the current file state returned during this review.",
+  "verifiedOn": "2026-11-07",
+  "sourceArtifact": "/tmp/three-acts-figma-triads/button/code.json",
+  "designArtifact": "/tmp/three-acts-figma-triads/button/design.json",
+  "inspectedNodeIds": {
+    "componentSet": "41:677",
+    "masterSection": "63:187",
+    "documentationBoard": "41:355",
+    "documentationIntro": "41:362",
+    "syncAndSourceMetadata": "57:64",
+    "stackedJsx": "41:363",
+    "smallExampleGroup": "63:317",
+    "mediumExampleGroup": "63:189",
+    "iconCompositionFrame": "94:389",
+    "iconCompositionInstance": "I94:392",
+    "baseUiRenderComposition": "94:403",
+    "baseUiRenderInstance": "I94:406"
+  },
+  "variantIds": [
+    "41:365",
+    "41:371",
+    "41:377",
+    "41:383",
+    "41:389",
+    "41:395",
+    "41:404",
+    "41:410",
+    "41:416",
+    "41:422",
+    "41:428",
+    "41:434",
+    "41:443",
+    "41:449",
+    "41:455",
+    "41:461",
+    "41:467",
+    "41:473",
+    "41:482",
+    "41:488",
+    "41:494",
+    "41:500",
+    "41:506",
+    "41:512",
+    "41:521",
+    "41:527",
+    "41:533",
+    "41:539",
+    "41:545",
+    "41:551",
+    "41:560",
+    "41:566",
+    "41:572",
+    "41:578",
+    "41:584",
+    "41:590",
+    "41:599",
+    "41:605",
+    "41:611",
+    "41:617",
+    "41:623",
+    "41:629",
+    "41:638",
+    "41:644",
+    "41:650",
+    "41:656",
+    "41:662",
+    "41:668"
+  ],
+  "summary": "Button source parity and Figma documentation pass independent review. The repaired label line-height binding is correct across all 48 masters; the component set retains all existing variant IDs, source-facing size/tone/state controls and editable label/icon authoring properties, while the doc board shows honest API mapping, sync status, stacked JSX, grouped variants, and separate composition examples.",
+  "checks": {
+    "sourceParity": {
+      "result": "PASS",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/button.tsx",
+        "apps/cms/src/components/atoms/styles.ts"
+      ],
+      "publicApi": [
+        "native button props and caller-provided children",
+        "size sm|md; default sm",
+        "variant normal|primary|danger|ghost; default normal",
+        "optional Base UI render prop",
+        "type defaults to button"
+      ],
+      "nonPublicAuthoringFields": [
+        "Label",
+        "Icon",
+        "Show icon"
+      ],
+      "loading": "No source loading prop/state; retained Figma Loading variants are labeled design-ahead, with documented disabled plus caller-owned pending children guidance.",
+      "interactionStates": "Hover, focus-visible, active, and disabled are CSS/native states; only primary and danger have distinct pressed fills. Normal and ghost pressed visuals follow source styles.",
+      "themes": "Source product colors are dark-only; Light theme specimens are documented as design mode."
+    },
+    "nativeComponentSet": {
+      "result": "PASS",
+      "nodeId": "41:677",
+      "childCount": 48,
+      "preservedExistingVariantIds": true,
+      "localLedgerButtonLookupMatchesAll48Ids": true,
+      "combinations": "2 sizes × 4 tones/React variants × 6 states = 48",
+      "properties": {
+        "Label#41:293": "TEXT",
+        "Icon#41:291": "INSTANCE_SWAP",
+        "Show icon#41:292": "BOOLEAN",
+        "Size": [
+          "sm",
+          "md"
+        ],
+        "Variant": [
+          "Normal",
+          "Primary",
+          "Danger",
+          "Ghost"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Pressed",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ]
+      },
+      "axisMapping": "Figma Variant is approved to match the React prop; the visible Tone values map Normal/Primary/Danger/Ghost to normal/primary/danger/ghost in code. This mapping is stated in the doc intro.",
+      "editBehavior": "Native property definitions and live sample instance values confirm label text, icon swap/visibility, size, variant, and state are editable through the component set. Verification remained read-only; no property was changed during review."
+    },
+    "tokensAndSizing": {
+      "result": "PASS",
+      "setAndControls": "Each button master uses horizontal Auto Layout with HUG width and HUG height, 8px/10px horizontal padding for sm/md, 6px gap, 4px radius, and min-height 24px/28px bound to VariableID:6:239/VariableID:6:240. No fixed height remains.",
+      "lineHeightRepair": {
+        "result": "PASS",
+        "labelNodesVerified": 48,
+        "rawFontSize": "11.5px",
+        "rawLineHeight": "PIXELS 11.5",
+        "boundVariable": "VariableID:104:2064",
+        "variable": "Base/typography/line-height/11_5, FLOAT 11.5, LINE_HEIGHT scope"
+      },
+      "tokenBindingNotes": "Button colors, foregrounds, spacing, radius, and minimum heights use existing Theme/Layout aliases to Base tokens. Theme color scopes are role-appropriate; typography line-height uses LINE_HEIGHT scope.",
+      "pointerCoarse": "Documentation accurately describes the source 40×40px coarse-pointer floor while retaining 24px/28px fine-pointer base heights."
+    },
+    "documentationAndLayout": {
+      "result": "PASS",
+      "boardId": "41:355",
+      "titleSyncSource": "Button title, Design ahead status, and editable source path are visible.",
+      "codeExample": "The JSX is stacked and uses the real size/variant props and caller children.",
+      "matrix": "Two size sections group Normal/Primary/Danger/Ghost values across Default/Hover/Pressed/Focus/Disabled/Loading rows.",
+      "compositions": [
+        "caller-owned icon and label children",
+        "Base UI render-prop composition"
+      ],
+      "noActualGrid": true,
+      "layoutEvidence": "Documentation root is vertical Auto Layout with HUG height. The live review found no GRID nodes, content containers use HUG sizing, and button examples use the matching HUG/min-height controls."
+    },
+    "renderedReview": {
+      "result": "PASS",
+      "path": "/tmp/three-acts-button-doc-lineheight-final.png",
+      "dimensions": "1048×1260",
+      "provenance": "Captured by button_design from the official Figma screenshot workflow after the line-height repair; independently inspected during this review.",
+      "observations": "Dark doc board is readable with no clipping; mapping, status/source, stacked JSX, size/tone/state matrix, child example, and Base UI composition are visible. Screenshot content matches the repaired structural read evidence."
+    }
+  },
+  "repairReviewLoop": [
+    "Independent review found the initial Figma Variant/Tone mapping was not explicit; the designer added it to the doc intro and refreshed the screenshot.",
+    "Independent review found the 48 Button labels inherited a 16px line-height token despite source leading-none; the designer bound them to the dedicated 11.5px LINE_HEIGHT token.",
+    "A fresh Figma raw-node read confirmed all 48 labels store 11.5px font size and PIXELS line-height and alias VariableID:104:2064. The updated screenshot was independently inspected."
+  ],
+  "unresolvedDefects": [],
+  "limitations": [
+    "No stable native revision identifier was exposed in the read evidence.",
+    "Property editability was verified from component property definitions and sample instance overrides; no live mutation was performed in this read-only review."
+  ]
+}

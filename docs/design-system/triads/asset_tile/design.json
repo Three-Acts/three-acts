@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile",
+  "title": "AssetTile family composition",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "authority": "Family-level documentation, source-shaped composed example, and linked caller content. No child master or product source changes.",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile/code.json",
+    "agent": "asset_tile_code",
+    "authoritative": true,
+    "sha256": "c91c806cbd48aecfcba983739948b58520c2335315b68c7b2b7133f48d1f14cb"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "6:272",
+      "name": "Components — Fields",
+      "actualAncestorVerified": true
+    },
+    "familyBoard": {
+      "id": "62:3303",
+      "name": "AssetTile",
+      "layout": "VERTICAL Auto Layout, HUG height",
+      "finalBounds": {
+        "width": 1048,
+        "height": 6000
+      }
+    },
+    "owned": [
+      "Shared AssetTile intro 62:3310",
+      "Family code example 62:3311 was inspected and preserved",
+      "Composed Root instance 71:1300 and its source example content",
+      "Family assembly text 71:1352",
+      "Family CodeSync/source state rechecked after the authorized root-designer handoff"
+    ],
+    "excluded": [
+      "All AssetTile child masters",
+      "All sibling part documentation subtrees",
+      "Product source and the global Figma state ledger"
+    ]
+  },
+  "familyHeader": {
+    "nodeId": "62:3306",
+    "changedBy": "/root/component_triads/asset_tile_root_design",
+    "handoffStatus": "complete",
+    "changedByThisRole": false,
+    "liveSourceValue": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "liveStatus": "Design ahead",
+    "reason": "The composed Figma Replace/Delete controls use 16×16 catalog icons; source requests 13px Lucide RefreshCw and Trash2 icons. Two pre-existing linked action icon frames were confirmed at 16px.",
+    "rootDesignArtifact": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_root/design.json",
+      "sha256": "dde88460cc488999c1ae002af0ed0b8f961f984001a61cc434c8132b300640a4"
+    }
+  },
+  "inspectedNodeIds": [
+    "62:3303",
+    "62:3304",
+    "62:3306",
+    "62:3310",
+    "62:3311",
+    "71:1300",
+    "71:1351",
+    "71:1352",
+    "I71:1300;62:3314",
+    "I71:1300;62:3314;71:1302",
+    "I71:1300;62:3314;71:1302;62:3341",
+    "I71:1300;62:3314;71:1303",
+    "I71:1300;62:3314;71:1303;62:3318"
+  ],
+  "mutatedNodeIds": [
+    "62:3303",
+    "71:1300",
+    "I71:1300;62:3314;71:1302",
+    "I71:1300;62:3314;71:1302;62:3341",
+    "I71:1300;62:3314;71:1303;62:3318;71:1306",
+    "I71:1300;62:3314;71:1303;62:3318;71:1307",
+    "I71:1300;62:3314;71:1303;62:3318;71:1308;62:3322;71:1312",
+    "62:3310",
+    "71:1352"
+  ],
+  "createdNodeIds": [
+    "I71:1300;62:3314;71:1302;62:3341;139:1675",
+    "I71:1300;62:3314;71:1302;62:3341;139:1676",
+    "I71:1300;62:3314;71:1302;62:3341;139:1677",
+    "I71:1300;62:3314;71:1302;62:3341;139:1678",
+    "I71:1300;62:3314;71:1302;62:3341;139:1679"
+  ],
+  "deletedNodeIds": [],
+  "changes": [
+    {
+      "nodeId": "I71:1300;62:3314;71:1302",
+      "change": "Resized the existing linked Preview instance from 116×116 to 185.6×116 to represent the real 640×400 ImageCard media ratio (1.6) alongside its details-led 116px row. The instance still links to master 62:3340 and remains vertically FILL in the HUG Root row."
+    },
+    {
+      "nodeId": "I71:1300;62:3314;71:1302;62:3341",
+      "change": "Populated only the composed instance Children slot with an editable SVG frame sourced directly from apps/cms/src/screens/field-controls/sample-cover.svg. Preview master 62:3340 remains unchanged and its default Children slot remains empty."
+    },
+    {
+      "nodeId": "I71:1300;62:3314;71:1303;62:3318;71:1306",
+      "change": "Changed the linked Title text override from cedar-house-courtyard.jpg to the actual caller fixture filename sample-cover.svg."
+    },
+    {
+      "nodeId": "I71:1300;62:3314;71:1303;62:3318;71:1307",
+      "change": "Changed the linked Meta override from 1600 × 1000 to the actual caller fixture dimensions 640 × 400."
+    },
+    {
+      "nodeId": "I71:1300;62:3314;71:1303;62:3318;71:1308;62:3322;71:1312",
+      "change": "Changed the existing alt-text Input instance value to A blue circle and arch on a warm background, matching the field-controls fixture."
+    },
+    {
+      "nodeId": "62:3310",
+      "change": "Replaced the inaccurate statement that Preview owns the asset and the unqualified Root border/grid summary with precise caller-owned composition language: source Root uses CSS Grid; this Figma specimen uses H/V Auto Layout; Preview clips caller media; Details lays out caller content. The text layer name was also changed from “Public compound parts mirror the code. Root owns border/grid” to “AssetTile family introduction” so layer metadata agrees with the corrected visible copy."
+    },
+    {
+      "nodeId": "71:1352",
+      "change": "Updated the family assembly text to identify the concrete ImageCard caller, its 1.6 Preview aspect ratio and source-shaped Root/Details/Caption/Actions nesting without implying a separate Root variant or named slot API."
+    }
+  ],
+  "sourceParity": {
+    "status": "design_ahead",
+    "matches": [
+      "The family code example and assembly use the AssetTile compound object and real member names; no standalone exports, part props, named Preview/Details slots, or RootStacked source API are invented.",
+      "The composed instance preserves the linked Root, Preview, Details, Title, Meta, Caption and Actions masters.",
+      "The Preview slot now contains actual caller-owned media, and its 185.6×116 frame reflects the ImageCard source ratio 640/400=1.6 with full-frame object-contain geometry.",
+      "Filename, dimensions and alt text match the field-controls sample record that imports sample-cover.svg and serializes width=640, height=400 and alt=A blue circle and arch on a warm background.",
+      "The family intro distinguishes source CSS Grid from the Figma H/V Auto Layout translation and describes Preview media and Details children as caller supplied."
+    ],
+    "knownDifferences": [
+      "The Figma family action icons are 16px catalog SVG instances; the AssetTile source passes 13px to RefreshCw and Trash2. The shared editable CodeSync instance correctly remains Design ahead.",
+      "Pre-existing master-page component 74:744 named AssetTile.Root / Stacked has no separate source export or part; it was not touched or deleted. The source has one AssetTile.Root with optional stackOnNarrow."
+    ],
+    "evidenceSources": [
+      "apps/cms/src/components/atoms/asset-tile.tsx:58-70,188-201",
+      "apps/cms/src/components/atoms/image-card.tsx:85-115,123-160",
+      "apps/cms/src/screens/field-controls/fixtures.ts:4,76-80"
+    ]
+  },
+  "liveStructure": {
+    "actualPage": "6:272",
+    "familyBoard": {
+      "id": "62:3303",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingVertical": "HUG",
+      "width": 1048,
+      "height": 6000
+    },
+    "rootExample": {
+      "id": "71:1300",
+      "mainComponentId": "62:3313",
+      "layoutMode": "HORIZONTAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "bounds": {
+        "width": 984,
+        "height": 134
+      }
+    },
+    "rootChildrenSlot": {
+      "id": "I71:1300;62:3314",
+      "layoutMode": "HORIZONTAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "children": [
+        "I71:1300;62:3314;71:1302 → AssetTile.Preview",
+        "I71:1300;62:3314;71:1303 → AssetTile.Details"
+      ]
+    },
+    "preview": {
+      "id": "I71:1300;62:3314;71:1302",
+      "mainComponentId": "62:3340",
+      "bounds": {
+        "width": 185.6,
+        "height": 116,
+        "ratio": 1.6
+      },
+      "horizontalSizing": "FIXED to source ratio geometry",
+      "verticalSizing": "FILL",
+      "childrenSlotId": "I71:1300;62:3314;71:1302;62:3341",
+      "childrenSlotCount": 1,
+      "children": [
+        "sample-cover.svg · caller media"
+      ]
+    },
+    "media": {
+      "id": "I71:1300;62:3314;71:1302;62:3341;139:1675",
+      "sourcePath": "apps/cms/src/screens/field-controls/sample-cover.svg",
+      "type": "FRAME with editable SVG vectors",
+      "bounds": {
+        "width": 185.6,
+        "height": 116
+      },
+      "sizing": [
+        "FILL horizontal",
+        "FILL vertical"
+      ]
+    },
+    "details": {
+      "id": "I71:1300;62:3314;71:1303",
+      "mainComponentId": "62:3317",
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "childMasterLinks": {
+        "Title": "62:3336",
+        "Meta": "62:3338",
+        "Caption": "62:3321",
+        "Actions": "62:3325"
+      }
+    },
+    "sync": {
+      "id": "62:3306",
+      "source": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "status": "Design ahead"
+    },
+    "intro": {
+      "id": "62:3310",
+      "name": "AssetTile family introduction",
+      "characters": "AssetTile exposes compound parts. Root composes caller children with CSS Grid in code; this Figma specimen uses H/V Auto Layout. Preview clips caller media; Details lays out caller content. Callers choose parts and order.",
+      "height": 32,
+      "textAutoResize": "HEIGHT",
+      "layoutSizingVertical": "HUG"
+    }
+  },
+  "layoutAudit": {
+    "gridNodesInComposedRoot": [],
+    "layoutGridStylesInComposedRoot": [],
+    "verticalFixedContentContainers": [],
+    "verticalFixedIntrinsicIconGeometry": [
+      {
+        "name": "Icon/RefreshCw",
+        "size": 16,
+        "exception": "intrinsic icon geometry; also the documented code/design size mismatch"
+      },
+      {
+        "name": "Icon/Trash2",
+        "size": 16,
+        "exception": "intrinsic icon geometry; also the documented code/design size mismatch"
+      }
+    ],
+    "hugEvidence": {
+      "familyBoard": "VERTICAL Auto Layout; primaryAxisSizingMode AUTO; vertical HUG",
+      "intro": "TEXT; textAutoResize HEIGHT; vertical HUG",
+      "codeExample": "VERTICAL Auto Layout; vertical HUG",
+      "root": "horizontal Auto Layout; vertical HUG",
+      "rootChildrenSlot": "horizontal Auto Layout; vertical HUG",
+      "details": "vertical Auto Layout; vertical HUG",
+      "detailsChildrenSlot": "vertical Auto Layout; vertical HUG",
+      "assembly": "TEXT; textAutoResize HEIGHT; vertical HUG",
+      "media": "FILL both axes inside the bounded source-ratio Preview viewport"
+    },
+    "overlapPairs": {
+      "familyBoardDirectChildren": [],
+      "rootChildren": [],
+      "detailsChildren": []
+    },
+    "slotAudit": {
+      "previewMaster": "62:3340",
+      "previewInstance": "I71:1300;62:3314;71:1302",
+      "previewInstanceStillLinked": true,
+      "previewMasterDefaultSlotStillEmpty": true,
+      "composedPreviewSlot": "I71:1300;62:3314;71:1302;62:3341",
+      "composedPreviewSlotChildCount": 1
+    }
+  },
+  "tokenAndStyleUsage": {
+    "newVariablesOrStyles": [],
+    "changedSharedTokens": false,
+    "existingLinkedMastersAndTextStylesPreserved": true,
+    "sampleSvgColors": "Preserved directly from the source asset SVG; no new token mapping was implied."
+  },
+  "visualReview": {
+    "status": "PASS",
+    "screenshot": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile/family-composed-final.png",
+      "nodeId": "71:1300",
+      "captureTool": "official figma_get_screenshot",
+      "dimensions": "984×134",
+      "sha256": "0d5f49d2958cc3e3142495f77f61c1a28fe6d725b290263681453665765e1d5b"
+    },
+    "observations": [
+      "The sample-cover geometric media is visible, uncropped, and fills the Preview at its 1.6 ratio.",
+      "The filename, dimensions and alt value are legible; title and metadata fit the narrowed Details column.",
+      "Replace/Delete controls remain visible and separated; no sibling overlap or clipped content is present.",
+      "The full Family board render shows the title/sync/source row, family intro, editable JSX, visible composed instance, assembly text and sequential child documentation with no clipping; the board itself remains HUG vertically.",
+      "The intro text-layer rename is structural only; the already-captured final renders show the same visible copy and remain visually current."
+    ],
+    "familyBoardScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile/family-board-final.png",
+      "nodeId": "62:3303",
+      "captureTool": "official figma_get_screenshot",
+      "dimensions": "1048×6000",
+      "sha256": "7f6d1036ff11828f05c6f16ae6df2623b5cc3bbf1a8090cd8f73f340491fe12e"
+    }
+  },
+  "statePatches": {
+    "familyBoard": "62:3303",
+    "familyHeader": {
+      "id": "62:3306",
+      "source": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "status": "Design ahead",
+      "provenance": "Updated under parent-authorized temporary scope by asset_tile_root_design; confirmed live after handoff."
+    },
+    "components": {
+      "AssetTile/Root": "62:3313",
+      "AssetTile/Preview": "62:3340",
+      "AssetTile/Details": "62:3317",
+      "AssetTile/Title": "62:3336",
+      "AssetTile/Meta": "62:3338",
+      "AssetTile/Caption": "62:3321",
+      "AssetTile/Actions": "62:3325"
+    },
+    "examples": {
+      "AssetTile.Root": "71:1300",
+      "Preview.instance": "I71:1300;62:3314;71:1302",
+      "Preview.slot": "I71:1300;62:3314;71:1302;62:3341",
+      "callerMedia": "I71:1300;62:3314;71:1302;62:3341;139:1675",
+      "callerMediaVectors": [
+        "I71:1300;62:3314;71:1302;62:3341;139:1676",
+        "I71:1300;62:3314;71:1302;62:3341;139:1677",
+        "I71:1300;62:3314;71:1302;62:3341;139:1678",
+        "I71:1300;62:3314;71:1302;62:3341;139:1679"
+      ]
+    },
+    "render": "/tmp/three-acts-figma-triads/asset_tile/family-composed-final.png",
+    "familyIntro": {
+      "id": "62:3310",
+      "name": "AssetTile family introduction"
+    }
+  },
+  "noProductSourceWrites": true,
+  "testsRun": false,
+  "handoff": {
+    "target": "/root/component_triads/asset_tile_verify",
+    "requestedReview": "Independently compare this family composition to code.json and the live Fields-page nodes. Recheck source fixture values, CodeSync path/status, root/child master links, populated instance-only Preview slot, 1.6 ratio geometry, HUG/no-GRID/overlap evidence and final composition screenshot. Also review the full documentation board render for section flow/legibility and the updated shared intro. Confirm the intro text layer is now named “AssetTile family introduction” and its characters remain source-accurate; the layer-name repair does not change rendered pixels."
+  }
+}

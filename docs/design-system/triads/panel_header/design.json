@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "task": "panel_header",
+  "role": "design",
+  "status": "complete",
+  "verificationStatus": "PASS",
+  "authority": "Source-backed Figma component and documentation only. No product source or global Figma ledger was changed.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/panel_header/code.json",
+    "sha256": "b2a7a9ccd64438ef7fd0ab4eb4edaa4356fdb73107fb27e7ea6c014d9f503a35"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageAncestryValidated": {
+      "6:273": "Components — Layout",
+      "60:2": "Masters",
+      "46:79": "Icons",
+      "6:271": "Components — Core"
+    },
+    "scopeUsed": [
+      "KYhh7BX4OwVVbUPkaRwN7Z/* for cross-page master references and the master creation",
+      "KYhh7BX4OwVVbUPkaRwN7Z/6:273 for the documentation board, local instance override, and screenshot"
+    ],
+    "figmaKeys": [],
+    "docBoardId": "133:4068"
+  },
+  "source": {
+    "componentPath": "apps/cms/src/components/atoms/panel-header.tsx",
+    "relatedPaths": [
+      "apps/cms/src/components/atoms/styles.ts",
+      "apps/cms/src/components/workspace/record-list-pane.tsx",
+      "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "apps/cms/src/screens/cms-workspace.tsx"
+    ],
+    "contract": "One named PanelHeader visual layout primitive. Semantic header by default, native header props/ref, className, optional children, and optional Base UI render element. No variants, compound parts, title/action props, background, root typography, state, or owned interaction."
+  },
+  "componentMaster": {
+    "frameId": "132:3856",
+    "labelId": "132:3857",
+    "componentId": "132:3858",
+    "pageId": "60:2",
+    "width": 1000,
+    "sourceBaseHeight": 40,
+    "figmaHeight": 40,
+    "layoutMode": "HORIZONTAL",
+    "verticalSizing": "HUG",
+    "minHeight": 40,
+    "horizontalPadding": 12,
+    "childrenSlot": {
+      "nodeId": "132:3859",
+      "property": "Children#132:30",
+      "type": "SLOT",
+      "widthSizing": "FILL",
+      "verticalSizing": "HUG",
+      "childGap": 10,
+      "wrap": "NO_WRAP"
+    },
+    "border": {
+      "edge": "bottom",
+      "weight": 1,
+      "token": "Theme/color/line",
+      "variableId": "VariableID:6:210",
+      "sourceValueDark": "#2A2929"
+    },
+    "fill": "none",
+    "rootTypography": "none",
+    "variants": []
+  },
+  "documentationBoard": {
+    "id": "133:4068",
+    "pageId": "6:273",
+    "name": "PanelHeader",
+    "x": 0,
+    "y": 4018,
+    "width": 1048,
+    "height": 954,
+    "layoutMode": "VERTICAL",
+    "primaryAxisSizingMode": "AUTO",
+    "counterAxisSizingMode": "FIXED",
+    "backgroundToken": {
+      "name": "Theme/color/bg",
+      "variableId": "VariableID:6:207"
+    },
+    "sections": [
+      {
+        "title": "PanelHeader root · direct RecordListPane caller",
+        "frameId": "133:4077",
+        "compositionFrameId": "133:4079",
+        "panelHeaderInstanceId": "133:4080",
+        "currentSlotId": "I133:4080;132:3859",
+        "callerHeading": "Articles",
+        "localChildren": [
+          "I133:4080;132:3859;133:4084",
+          "I133:4080;132:3859;133:4090"
+        ],
+        "codeExampleId": "133:4092",
+        "sourcePath": "apps/cms/src/components/workspace/record-list-pane.tsx:33-42",
+        "jsx": "<PanelHeader className=\"justify-between\">\n  <h1 className=\"min-w-0 flex-1 truncate text-title font-semibold text-cms-text\">{collection.label}</h1>\n  {canCreate(collection) ? (\n    <Tooltip content={newLabel}>\n      <BareIconButton aria-label={newLabel} onClick={onCreate}>\n        <Plus size={15} />\n      </BareIconButton>\n    </Tooltip>\n  ) : null}\n</PanelHeader>",
+        "textStyle": {
+          "name": "CMS/Title",
+          "styleId": "S:b53905df8afde4c10719bc4834ef8b98bce619e6,",
+          "sourceReferenceTextNodeId": "I103:1659;69:143;104:2469",
+          "fontFamily": "Inter",
+          "fontStyle": "Semi Bold",
+          "fontWeight": 600,
+          "fontSize": 15,
+          "lineHeight": 20,
+          "textColorVariableId": "VariableID:6:216"
+        }
+      },
+      {
+        "title": "Separate responsive family · RecordsToolbar.Root",
+        "frameId": "133:4094",
+        "specimenId": "133:4098",
+        "specimenName": "RecordsToolbar.Root · minimal source-valid sample",
+        "specimenMainComponentId": "12:89",
+        "codeExampleId": "133:4113",
+        "sourcePath": "apps/cms/src/components/workspace/records-toolbar.tsx:29-38,65-83,172-178; apps/cms/src/screens/cms-workspace.tsx:385-463",
+        "jsx": "<RecordsToolbar.Root title={collection.label}>\n  <RecordsToolbar.Title />\n  <RecordsToolbar.Actions>\n    <RecordsToolbar.Search onChange={list.setSearch} value={search} />\n    <RecordsToolbar.Create label={singularize(collection.label)} onClick={createRecord} />\n  </RecordsToolbar.Actions>\n</RecordsToolbar.Root>",
+        "scopeNote": "This source-valid one-line Articles specimen matches its visible Search + labeled primary New Article action. Source uses Root gap 8, Actions gap 6, and a 220px Search. The specimen instance matches these values. RecordsToolbar.Create uses Button variant=primary and Plus size 13; this instance uses the linked Button/Primary small-default master and 16px catalog Plus. The workspace may also add StartSelection, ExportView and optional Import. The narrow wrapped state is not shown."
+      }
+    ],
+    "codeSyncInstanceId": "133:4071",
+    "codeSyncStatus": "Design ahead",
+    "codeSyncSourceProperty": "apps/cms/src/components/atoms/panel-header.tsx",
+    "textStyleSources": {
+      "title": "69:379",
+      "body": "69:384",
+      "sectionLabel": "69:389",
+      "productText": "Inter",
+      "code": "JetBrains Mono"
+    }
+  },
+  "reusedReadOnlyAssets": {
+    "docCodeSyncVariant": "56:13",
+    "docCodeExampleMaster": "38:56",
+    "bareIconButtonDefault": "99:1544",
+    "plusGlyph": "17:6",
+    "recordsToolbarRootMaster": "12:89",
+    "existingRecordListHeaderInstance": "69:595",
+    "existingRecordsToolbarInstance": "69:390",
+    "notes": "These shared masters were referenced only. Their source masters were not modified. PanelHeader and RecordsToolbar specimens use their source-backed icon/button compositions; the only fills/properties changed are on the local documentation instances.",
+    "buttonPrimary": "41:404",
+    "cmsTitleStyle": "S:b53905df8afde4c10719bc4834ef8b98bce619e6, (verified via live RecordsToolbar.Title text sample I103:1659;69:143;104:2469)"
+  },
+  "localInstanceOverrides": [
+    {
+      "nodeId": "I133:4098;69:143",
+      "owningInstanceId": "133:4098",
+      "change": "Cleared the white slot fill only on this documentation instance so its sample matches the source's unfilled header surface.",
+      "sharedMasterChanged": false
+    },
+    {
+      "nodeId": "133:4098",
+      "change": "Set this documentation instance to vertical HUG with minHeight 40 for the one-line responsive sample.",
+      "sharedMasterChanged": false
+    },
+    {
+      "nodeId": "136:3104",
+      "owningInstanceId": "133:4098",
+      "change": "Created the visible RecordsToolbar.Create action from the existing Button/Primary small-default variant, with Plus and the editable New Article label.",
+      "sharedMasterChanged": false
+    },
+    {
+      "nodeId": "I133:4098;69:143",
+      "owningInstanceId": "133:4098",
+      "change": "Replaced its former local BareIconButton child with the source-correct primary Button instance.",
+      "sharedMasterChanged": false
+    },
+    {
+      "nodeId": "I133:4098;69:143",
+      "owningInstanceId": "133:4098",
+      "change": "Set the Children slot itemSpacing to 8px to match RecordsToolbar.Root's source gap-2 override.",
+      "sharedMasterChanged": false
+    },
+    {
+      "nodeId": "I133:4098;69:143;136:3118",
+      "owningInstanceId": "133:4098",
+      "change": "Set Actions itemSpacing to 6px to match source gap-1.5.",
+      "sharedMasterChanged": false
+    },
+    {
+      "nodeId": "I133:4098;69:143;136:3119",
+      "owningInstanceId": "133:4098",
+      "change": "Resized Search from the shared Figma sample's 180px to the source w-55 width of 220px.",
+      "sharedMasterChanged": false
+    },
+    {
+      "nodeId": "I133:4080;132:3859;133:4084",
+      "owningInstanceId": "133:4080",
+      "change": "Applied existing CMS/Title Inter Semi Bold 15px/20px style and #EFEFEE text variable to match the direct caller's text-title h1.",
+      "sharedMasterChanged": false
+    }
+  ],
+  "tokenBindings": {
+    "verifiedComponentBorder": "VariableID:6:210",
+    "documentationBackground": "VariableID:6:207",
+    "typography": "Reused current text styles from existing doc prototypes; no new styles or variables."
+  },
+  "sizingAndLayoutChecks": {
+    "noGridLayoutsInBoard": true,
+    "panelHeaderMasterVertical": "HUG",
+    "panelHeaderMasterMinHeight": 40,
+    "panelHeaderSample": {
+      "nodeId": "133:4080",
+      "width": 960,
+      "height": 40,
+      "minHeight": 40,
+      "verticalSizing": "HUG"
+    },
+    "recordsToolbarSample": {
+      "nodeId": "133:4098",
+      "width": 960,
+      "height": 40,
+      "minHeight": 40,
+      "verticalSizing": "HUG",
+      "buttonAction": {
+        "nodeId": "I133:4098;69:143;136:3121",
+        "mainComponentId": "41:404",
+        "label": "New Article",
+        "iconComponentId": "17:6",
+        "width": 102,
+        "height": 24,
+        "minHeight": 24,
+        "size": "sm",
+        "variant": "Primary",
+        "createdId": "136:3104"
+      },
+      "rootGap": 8,
+      "actionsGap": 6,
+      "search": {
+        "nodeId": "I133:4098;69:143;136:3119",
+        "width": 220,
+        "height": 28,
+        "sizing": "FIXED width for source w-55 specimen"
+      },
+      "actionsNodeId": "I133:4098;69:143;136:3118"
+    },
+    "outerBoard": "Vertical Auto Layout, primary-axis AUTO, fixed width; height follows content.",
+    "nestedContainers": "Vertical/horizontal Auto Layout only; code blocks and specimen rows stay in normal flow.",
+    "directCallerHeading": {
+      "nodeId": "I133:4080;132:3859;133:4084",
+      "textStyleId": "S:b53905df8afde4c10719bc4834ef8b98bce619e6,",
+      "fontFamily": "Inter",
+      "fontStyle": "Semi Bold",
+      "fontWeight": 600,
+      "fontSize": 15,
+      "lineHeight": 20,
+      "colorVariableId": "VariableID:6:216"
+    }
+  },
+  "parity": {
+    "status": "Design ahead",
+    "details": [
+      "The source PanelHeader base applies fixed h-10 (40px); shared Figma sizing rules require vertical HUG with source-backed minHeight 40. The difference is documented beside the component and reflected in editable CodeSync status.",
+      "The direct source caller uses text-title at 15px/20px and Lucide Plus at 15px. The sample heading now uses existing CMS/Title 15/20; its reused Figma Plus catalog glyph is 16px. The icon size difference is called out below the specimen.",
+      "RecordsToolbar.Create renders Button variant=primary with Plus size 13 and a New label. The specimen uses the existing Button/Primary small-default Figma master with a 16px catalog Plus and the New Article label; this icon size difference is called out in the specimen note.",
+      "The existing RecordsToolbar.Root master has a white fill on its Children slot, a 12px Children gap, and a 180px Search instance. Source has no slot fill, overrides the root gap to 8px, uses Actions gap 6px, and sets Search to 220px (w-55). The local documentation instance clears/overrides these values; the shared master remains unchanged.",
+      "The responsive toolbar specimen is an intentionally minimal, one-line source-valid composition with Search and the labeled primary Create action. The annotation says selection/export/import actions and narrow wrapping are not shown."
+    ]
+  },
+  "visualReview": {
+    "status": "reviewed_after_source_fix",
+    "outcome": "Final visual review after source corrections: direct heading is CMS/Title 15/20, the header band and children align, toolbar Search/Create and spacing match source, editable code samples are visible, and the board has no clipping or GRID layout.",
+    "screenshot": {
+      "path": "/tmp/three-acts-figma-triads/panel_header/panel_header-doc.png",
+      "nodeId": "133:4068",
+      "capturedAtUTC": "2026-11-07T20:29:28Z",
+      "dimensions": {
+        "width": 1048,
+        "height": 954
+      },
+      "contentsOnly": true,
+      "sha256": "f608be119b93782bb59881bf09344e2a6c83b8008bc007b2cbb1b6a98d586563"
+    }
+  },
+  "nodeIds": {
+    "createdComponents": [
+      "132:3856",
+      "132:3857",
+      "132:3858",
+      "132:3859"
+    ],
+    "documentationBoardAndMajorChildren": [
+      "133:4068",
+      "133:4069",
+      "133:4070",
+      "133:4071",
+      "133:4075",
+      "133:4076",
+      "133:4077",
+      "133:4078",
+      "133:4079",
+      "133:4080",
+      "I133:4080;132:3859",
+      "133:4091",
+      "133:4092",
+      "133:4094",
+      "133:4095",
+      "133:4096",
+      "133:4097",
+      "133:4098",
+      "I133:4098;69:143",
+      "133:4113",
+      "136:3104"
+    ],
+    "currentLiveDescendantAliases": {
+      "PanelHeader.Title": "I133:4080;132:3859;133:4084",
+      "PanelHeader.CreateAction": "I133:4080;132:3859;133:4090",
+      "RecordsToolbar.Search": "I133:4098;69:143;136:3119",
+      "RecordsToolbar.Create": "I133:4098;69:143;136:3121",
+      "CodeSync.SourceText": "I133:4071;56:16",
+      "RecordsToolbar.Actions": "I133:4098;69:143;136:3118"
+    },
+    "otherCreatedDescendantIdsReturned": [
+      "I133:4071;56:14",
+      "I133:4071;56:15",
+      "I133:4071;56:16",
+      "I133:4080;132:3859;133:4090;99:1545",
+      "I133:4080;132:3859;133:4090;99:1545;17:7",
+      "I133:4080;132:3859;133:4090;99:1545;17:8",
+      "I133:4080;132:3859;133:4090;99:1545;17:9",
+      "I133:4092;38:57",
+      "I133:4098;69:143",
+      "I133:4098;12:90",
+      "I133:4098;69:164",
+      "I133:4098;12:91",
+      "I133:4098;12:91;103:1270",
+      "I133:4098;12:91;103:1270;17:46",
+      "I133:4098;12:91;103:1270;17:47",
+      "I133:4098;12:91;103:1270;17:48",
+      "I133:4098;12:91;7:255",
+      "I133:4098;69:165",
+      "I133:4098;69:165;99:1545",
+      "I133:4098;69:165;99:1545;17:7",
+      "I133:4098;69:165;99:1545;17:8",
+      "I133:4098;69:165;99:1545;17:9",
+      "I133:4113;38:57"
+    ],
+    "creationReplyOutdatedAliases": [
+      "133:4082",
+      "133:4085",
+      "I133:4085;99:1545",
+      "I133:4098;69:165"
+    ],
+    "deletedSampleNodeIds": [
+      "I133:4098;69:165"
+    ],
+    "updatedLiveDescendantsAfterRepair": [
+      "I133:4098;69:143;136:3118",
+      "I133:4098;69:143;136:3119",
+      "I133:4098;69:143;136:3121"
+    ],
+    "creationReturnedButPathResolvedIds": [
+      {
+        "createdId": "136:3104",
+        "currentLiveId": "I133:4098;69:143;136:3121"
+      }
+    ]
+  },
+  "statePatch": {
+    "components": {
+      "PanelHeader": "132:3858"
+    },
+    "documentationBoard": {
+      "PanelHeader": "133:4068"
+    },
+    "pages": {
+      "PanelHeader": "6:273"
+    },
+    "note": "Do not overwrite docs/design-system/figma-state.json in this task; parent merges this patch."
+  },
+  "filesWritten": [
+    "/tmp/three-acts-figma-triads/panel_header/design.json",
+    "/tmp/three-acts-figma-triads/panel_header/panel_header-doc.png"
+  ],
+  "sourceChanged": false,
+  "testsRun": false,
+  "verificationArtifact": "/tmp/three-acts-figma-triads/panel_header/verify.json",
+  "unresolvedFindings": []
+}

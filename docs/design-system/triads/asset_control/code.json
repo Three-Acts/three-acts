@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_control",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract. No product source, Figma, or Git was changed.",
+  "sourceHashes": {
+    "apps/cms/src/components/atoms/asset-field.tsx": "4c241f42376c12dcd4d1a4d818a2d481df35689e23a25dd637413455a2c5cae8",
+    "apps/cms/src/components/atoms/file-drop-zone.tsx": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195",
+    "apps/cms/src/components/atoms/asset-tile.tsx": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+    "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322"
+  },
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "kind": "component",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/asset-field.tsx"
+    ],
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "referenceNodes": {
+      "FileDropZone": "10:409"
+    },
+    "dependsOn": [
+      "file_drop_zone",
+      "asset_tile_root"
+    ],
+    "ownershipNote": "AssetControl is the asset-field.tsx export. FileDropZone10:409 is a reusable dependency owned by file_drop_zone, never the AssetControl master. Derive AssetControl anatomy from its code contract; no preexisting AssetControl mapping is asserted. Own only its scoped docs/composition and any source-justified new native assets. Do not invent a standalone Figma master/export."
+  },
+  "api": {
+    "kind": "Editor-only asset field control. It composes an empty upload dropzone or a populated preview/action tile; upload persistence is delegated to its caller.",
+    "export": {
+      "name": "AssetControl",
+      "path": "apps/cms/src/components/atoms/asset-field.tsx:70-194",
+      "barrel": "apps/cms/src/components/atoms/editor.ts:5",
+      "barrelEvidence": "editor.ts is the editor-only barrel. AssetControl is not re-exported through the shell atom barrel.",
+      "propsType": "AssetControlProps is module-private. AssetControl is a real named component export, but this task owns docs/composition only and must not assert a standalone Figma component master."
+    },
+    "props": {
+      "accept": "Optional file accept-pattern string from the CMS asset field. Used to choose kind for an empty control and passed to the dropzone and Replace input.",
+      "inputId": "Required id for the file input currently mounted, keeping the parent FormField label associated with the active upload/replacement input.",
+      "isUploading": "Required boolean passed to FileDropZone and AssetTile.Replace; controls their upload states and upload-time behavior.",
+      "label": "Optional field label used to form accessible object names for Replace and Delete, e.g. Delete attachment file.",
+      "onClear": "Required zero-argument callback invoked by the Delete action.",
+      "onFile": "Required callback receiving one File; upload work/storage remains caller-owned.",
+      "value": "Required string for stored asset URL; empty string selects empty state and nonempty string selects populated state.",
+      "readOnly": "Optional boolean. Empty state says No asset. Populated state retains preview/details/Open link while omitting Replace and Delete actions."
+    },
+    "childrenOrSlots": "No children or slot API. AssetControl is a prop-driven component, not a compound export. It composes distinct FileDropZone and AssetTile APIs internally; do not create AssetControl.Root/Preview/Actions exports.",
+    "relatedExports": [
+      {
+        "name": "FileDropZone",
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "barrel": "apps/cms/src/components/atoms/editor.ts:7",
+        "masterReference": "10:409",
+        "ownership": "Independent reusable editor atom owned by the file_drop_zone triad. AssetControl uses it only in the empty writable state."
+      },
+      {
+        "name": "AssetTile",
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "barrel": "apps/cms/src/components/atoms/editor.ts:6",
+        "ownership": "Existing real compound export. AssetControl composes its Root, Preview, Icon, Details, Title, Meta, OpenLink, Actions, Replace, Delete, and RejectedNote parts; do not duplicate or modify dependency masters in this task."
+      }
+    ],
+    "exactCallerJsx": "<FormField error={error} description={field.helpText} label={field.label} required={fieldReadOnly ? undefined : field.required}>\n  <AssetControl\n    accept={field.accept}\n    inputId={uploadId}\n    isUploading={uploadingField === field.key}\n    label={field.label}\n    onClear={() => onUpdateValue(field.key, \"\")}\n    onFile={(file) => onAssetUpload(field, file)}\n    readOnly={fieldReadOnly}\n    value={String(value)}\n  />\n</FormField>",
+    "sourceEvidence": [
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "70-84",
+        "supports": "Private props type and actual named AssetControl export."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/editor.ts",
+        "lines": "1-8",
+        "supports": "Editor-only barrel exposes AssetControl, AssetTile and FileDropZone as distinct exports."
+      },
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "258-270",
+        "supports": "Only current direct AssetControl call site; maps CMS field props and callbacks inside FormField."
+      }
+    ]
+  },
+  "sourceBehavior": {
+    "kindResolution": {
+      "empty": "accept starting with image/ selects image, video/ selects video, otherwise file; this chooses Lucide icon and title noun.",
+      "populated": "URL extension before query/hash wins: png/jpg/jpeg/gif/webp/avif/svg => image, mp4/webm/mov/m4v => video; otherwise fallback to accept kind.",
+      "icons": "Empty state passes Image, Film or FileText at 20px with text-cms-muted. Populated file/video/image fallback uses the same icon choice at 22px."
+    },
+    "states": {
+      "emptyWritable": "Grid wrapper with 6px gap; FileDropZone with kind icon, title `Drag your {image|video|file} here`, subtitle `or click to browse for a file`, then separate RejectedNote. Callback takes first `files[0]` only.",
+      "emptyReadOnly": "Returns only `No asset` paragraph styled m-0 text-ui text-cms-subtle.",
+      "populatedWritable": "AssetTile.Root labelled with fileName. Preview renders healthy image/video or a kind icon fallback. Details show filename, optional dimension/size Meta, Open link, and Replace/Delete Actions. Separate RejectedNote follows the tile.",
+      "populatedReadOnly": "Keeps Preview, Details, Meta and Open link. The Actions subtree with Replace/Delete is omitted.",
+      "rejected": "AssetControl stores hasRejectedFile locally; accepted new file clears it. FileDropZone and Replace invoke onRejected; `rejectedNoteId(inputId)` is passed as describedBy and used by the external RejectedNote.",
+      "mediaFailure": "Image/video onError sets mediaFailed; the preview switches to kind icon. Reset when stored value changes.",
+      "imageDimensions": "Healthy image onLoad captures naturalWidth/naturalHeight. For image kind, dimensions appear in Meta as `width × height` when available.",
+      "storedValueChange": "trackedValue is compared during render. On change, the component synchronizes tracker and clears rejection, media error and natural dimensions; this avoids stale per-file UI across upload/replace/record switch.",
+      "uploadBoundary": "AssetControl does not upload or persist files itself. It forwards a File to onFile; caller owns the upload and updates `value`/`isUploading`."
+    },
+    "populatedData": {
+      "filename": "getAssetMeta(value) may provide fileName; fileNameFromMedia receives `{ src:value, fileName:meta?.fileName }`. Filename is Tile Title and accessible Root label.",
+      "metadata": "Optional size from getAssetMeta(value) formatted by formatFileSize. If image dimensions or file size exist, they join with ` • `; otherwise Meta is omitted.",
+      "image": "Native img uses alt=\"\", size-full object-cover, onError/onLoad handlers and value as src.",
+      "video": "Native video uses size-full object-contain, muted, playsInline, preload=metadata, onError and value as src.",
+      "openLink": "href=value; accessible label `Open {fileName} in new tab`; visible text Open.",
+      "replaceDelete": "Replace receives accept/inputId/isUploading and accessible object name from assetObjectName(label, kind noun); Delete receives same object phrase and onClear."
+    },
+    "exactJsx": {
+      "emptyWritable": "<div className=\"grid gap-1.5\">\n  <FileDropZone\n    accept={accept}\n    icon={renderKindIcon(kind, 20)}\n    describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n    inputId={inputId}\n    isUploading={isUploading}\n    onFiles={(files) => {\n      const file = files[0];\n      if (file) {\n        acceptFile(file);\n      }\n    }}\n    onRejected={() => setHasRejectedFile(true)}\n    subtitle=\"or click to browse for a file\"\n    title={`Drag your ${kindNoun(kind)} here`}\n  />\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>",
+      "populated": "<div className=\"grid gap-1.5\">\n  <AssetTile.Root label={fileName}>\n    <AssetTile.Preview>\n      {kind === \"image\" && !mediaFailed ? (\n        <img\n          alt=\"\"\n          className=\"size-full object-cover\"\n          onError={() => setMediaFailed(true)}\n          onLoad={(event) => {\n            const target = event.currentTarget;\n            setNaturalSize({ width: target.naturalWidth, height: target.naturalHeight });\n          }}\n          src={value}\n        />\n      ) : kind === \"video\" && !mediaFailed ? (\n        <video\n          className=\"size-full object-contain\"\n          muted\n          onError={() => setMediaFailed(true)}\n          playsInline\n          preload=\"metadata\"\n          src={value}\n        />\n      ) : (\n        <AssetTile.Icon>{renderKindIcon(kind, 22)}</AssetTile.Icon>\n      )}\n    </AssetTile.Preview>\n    <AssetTile.Details>\n      <div className=\"min-w-0 px-0.5\">\n        <AssetTile.Title>{fileName}</AssetTile.Title>\n        {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}\n      </div>\n      <AssetTile.OpenLink href={value} label={`Open ${fileName} in new tab`}>Open</AssetTile.OpenLink>\n      {readOnly ? null : (\n        <AssetTile.Actions>\n          <AssetTile.Replace\n            accept={accept}\n            describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n            inputId={inputId}\n            isUploading={isUploading}\n            object={assetObjectName(label, kindNoun(kind))}\n            onFile={acceptFile}\n            onRejected={() => setHasRejectedFile(true)}\n          />\n          <AssetTile.Delete object={assetObjectName(label, kindNoun(kind))} onClick={onClear} />\n        </AssetTile.Actions>\n      )}\n    </AssetTile.Details>\n  </AssetTile.Root>\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>"
+    },
+    "sourceEvidence": [
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "8-68",
+        "supports": "Asset kind resolution, extension precedence, icon and noun helpers."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "84-133",
+        "supports": "Local states, value-change reset, empty writable and empty read-only behavior."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "135-194",
+        "supports": "Populated preview/fallback, dimension and size details, Open link, actions and rejection note."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "lines": "8-142",
+        "supports": "Actual FileDropZone child API and behavior; dependency owned by file_drop_zone."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "lines": "1-215",
+        "supports": "AssetTile compound parts used by AssetControl."
+      },
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "258-270",
+        "supports": "Parent composition."
+      }
+    ]
+  },
+  "tokensAndGeometry": {
+    "wrapper": "AssetControl declares no single fixed component geometry. Empty and populated writable branches use vertical grid gap-1.5 (6px); zero fixed height/width/max-width. Empty read-only returns a standalone paragraph.",
+    "ownClasses": {
+      "stack": "grid gap-1.5 (6px)",
+      "readonly": "m-0 text-ui (11.5px/16px) text-cms-subtle",
+      "filenameWrap": "min-w-0 px-0.5 (2px horizontal)"
+    },
+    "dependencyGeometry": "FileDropZone owns its 112px minimum, HUG content height, 16px padding, 4px content gap and dashed rounded styling. AssetTile.Root and its subparts own populated card/preview/details/action sizing. Reuse existing masters/instances; do not recast their measurements as AssetControl wrapper sizing.",
+    "responsive": "No responsive behavior is defined in asset-field.tsx. Existing child implementations own their responsive behavior. Wrapper follows its FormField available width."
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx:258-270",
+      "fact": "Only direct consumer found. FormField owns visible label, help description, error and required presentation; FieldControl maps CMS field state into the AssetControl props. Required is omitted for a read-only field.",
+      "exactJsx": "<FormField error={error} description={field.helpText} label={field.label} required={fieldReadOnly ? undefined : field.required}>\n  <AssetControl accept={field.accept} inputId={uploadId} isUploading={uploadingField === field.key} label={field.label} onClear={() => onUpdateValue(field.key, \"\")} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />\n</FormField>"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts:1-8",
+      "fact": "Editor-only barrel exports AssetControl, FileDropZone and AssetTile separately. The dropzone is also directly composed in image-controls.tsx and media-controls.tsx, so it is a shared dependency rather than an AssetControl part/export."
+    }
+  ],
+  "designAcceptance": [
+    "Create a named AssetControl documentation/composition section only; no standalone AssetControl master or new React export is declared by the manifest.",
+    "Build actual compositions from the true AssetControl source: empty writable state with the existing FileDropZone instance plus RejectedNote; populated state with AssetTile.Root and actual slots/actions; empty read-only `No asset`; populated read-only without action row.",
+    "Keep FileDropZone 10:409 as dependency reference owned by file_drop_zone. Reuse AssetTile.Root under its owner. Do not mutate either dependency master or invent AssetControl.Root/Preview/Actions parts.",
+    "Show the real FormField call site with actual AssetControl props. Documentation JSX must be copyable from existing named APIs; distinguish doc editor controls from React props.",
+    "Use content-driven HUG height and no wrapper max-width/fixed height. AssetControl owns only its 6px vertical branch gap and filename inner wrapper spacing; children retain their own sizing/tokens.",
+    "Document writable/read-only and empty/populated behavior truthfully, including extension-first media kind, upload state delegation, rejection, media failure fallback, image dimensions and actions."
+  ]
+}

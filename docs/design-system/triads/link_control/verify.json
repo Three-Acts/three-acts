@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "task": "link_control",
+  "role": "verify",
+  "status": "PASS",
+  "independent": true,
+  "artifacts": {
+    "sourceContract": {
+      "path": "/tmp/three-acts-figma-triads/link_control/code.json",
+      "sha256": "d4a14eb109bba17cea7fe1d1397191ab32abf83023f17184d5d1b33bb85b1b07"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/link_control/design.json",
+      "sha256": "cf4e281f0ac53b4bb4c26237eb60de9070eb93ac885bfc8b86f920bc9511f313",
+      "sourceContractHashMatches": true
+    }
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageAssertions": [
+      {
+        "root": "10:384",
+        "actualPage": "60:2",
+        "pageName": "Masters",
+        "status": "PASS"
+      },
+      {
+        "root": "132:1686",
+        "actualPage": "60:2",
+        "pageName": "Masters",
+        "status": "PASS"
+      },
+      {
+        "root": "10:275",
+        "actualPage": "60:2",
+        "pageName": "Masters",
+        "status": "PASS"
+      },
+      {
+        "root": "67:875",
+        "actualPage": "60:2",
+        "pageName": "Masters",
+        "status": "PASS"
+      },
+      {
+        "root": "67:865",
+        "actualPage": "6:272",
+        "pageName": "Components — Fields",
+        "status": "PASS"
+      }
+    ],
+    "liveScreenshots": {
+      "documentation": {
+        "nodeId": "67:865",
+        "path": "/tmp/three-acts-figma-triads/link_control/verify-doc-live.png",
+        "dimensions": [
+          1048,
+          619
+        ],
+        "sha256": "537e408d4bca1a35cbb44ac4bd381d7ee7c5d82bc8cfa1a4a6e023b241423f61",
+        "matchesFinalDesignRender": true
+      },
+      "master": {
+        "nodeId": "67:875",
+        "path": "/tmp/three-acts-figma-triads/link_control/verify-master-live.png",
+        "dimensions": [
+          1048,
+          627
+        ],
+        "sha256": "1236fe2eb60880723ce85708f4a748d7d843803a254abb97397524177b21055f",
+        "matchesFinalDesignRender": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "public-api-and-code-example",
+      "status": "PASS",
+      "evidence": [
+        "apps/cms/src/components/atoms/link-control.tsx:32-200 has the named LinkControl export and the controlled field/value/onChange/onFile/isUploading/readOnly/inputId API.",
+        "The live Doc / Code example property equals the exact JSX call from apps/cms/src/components/editor/field-control.tsx:152-157.",
+        "No public SegmentedSwitch, children, className, target, rel, error, variant or disabled prop is depicted."
+      ]
+    },
+    {
+      "id": "variants-and-target-behavior",
+      "status": "PASS",
+      "evidence": [
+        "Live Component Set 132:1686 is LinkControl with Mode=Edit (10:384) and Mode=Read only (132:1655); its Figma metadata aliases are distinguished from React props.",
+        "The internal SegmentedSwitch master 10:275 is reused by instances. Live instance text overrides are This tab and New tab, mapping to _self and _blank; the composed read-only sample shows New tab.",
+        "Figma labels the target group Internal part — Open in target. The docs and source both omit it for email and phone and do not imply an anchor or rel field."
+      ]
+    },
+    {
+      "id": "destination-branches-and-source-truth",
+      "status": "PASS",
+      "evidence": [
+        "The live board shows URL edit/composed states and configured page, section, collection/item, email, phone and File URL examples.",
+        "The visible note states FileControl upload when a bucket exists and File URL when no bucket exists; the compact sample does not claim to show an upload dropzone.",
+        "The board calls out the external FieldControl error omission and the source-parity notes disclose that static samples do not cover transient validation/upload states or per-option icons."
+      ]
+    },
+    {
+      "id": "tokens-and-typography",
+      "status": "PASS",
+      "evidence": [
+        "Live master bindings resolve to Theme color/surface, line-strong, muted, subtle, danger and raised; Layout radius/default=4px and border/default=1px.",
+        "The 12px editor-card spacing binds to the actual Spacing/md variable VariableID:6:262 (Base/number/12); design.json was corrected from the earlier Spacing/lg label before final review.",
+        "Existing CMS styles resolve as CMS/Doc/Title 20/28, CMS/Doc/Body 12/16, CMS/Doc/Code 11.5/18, CMS/UI 11.5/16, CMS/Label 11.5/16 and CMS/Field 11.5/18."
+      ]
+    },
+    {
+      "id": "layout-and-sizing",
+      "status": "PASS",
+      "evidence": [
+        "Actual page ancestry was independently resolved before structural review; the master is on Masters (60:2), and documentation is on Components — Fields (6:272).",
+        "No GRID layout nodes exist in either inspected tree. The content boards, component variants, card, destination columns and rows use HUG height; controls fill within bounded parents.",
+        "The Component Set uses canvas positioning (layoutMode NONE) for its component variants. Fixed 24px segmented options and 12/13px icon geometry are intrinsic control/icon sizing."
+      ]
+    },
+    {
+      "id": "documentation-and-render",
+      "status": "PASS",
+      "evidence": [
+        "The Code / Sync instance exposes editable Source and Status properties with the exact link-control source path and truthful Code ahead status.",
+        "After review, the reused sync instance child layer was renamed from the stale Button path to Source path; live content still equals apps/cms/src/components/atoms/link-control.tsx.",
+        "Independent screenshots match the final design renders byte-for-byte. Both renders are readable at original size, unclipped and free of visible overlap."
+      ]
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "Figma specimens are static. Runtime validation, keyboard behavior, upload timing and value serialization were checked against the source contract and implementation, not exercised in a running CMS browser.",
+    "No product source edits, automated tests or builds were performed."
+  ]
+}

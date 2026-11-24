@@ -1,0 +1,641 @@
+{
+  "artifact": "component-design",
+  "componentId": "icon_button",
+  "revision": 2,
+  "status": "ready_for_final_independent_verification",
+  "codeArtifact": "/tmp/three-acts-figma-triads/icon_button/code.json",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageId": "6:271",
+    "docId": "61:72"
+  },
+  "statePatch": {
+    "components": {
+      "IconButton/Bare": "99:1544",
+      "IconButton/Raised": "100:1560"
+    },
+    "componentSets": {
+      "BareIconButton": "99:1565",
+      "IconButton": "100:1581"
+    },
+    "masters": {
+      "IconButton": "61:123"
+    }
+  },
+  "inspectedNodeIds": [
+    "61:72",
+    "61:73",
+    "61:79",
+    "61:75",
+    "61:122",
+    "61:123",
+    "99:1565",
+    "100:1581",
+    "38:56",
+    "62:582",
+    "I10:316;62:582",
+    "I10:337;62:582",
+    "I10:358;62:582",
+    "62:809",
+    "I22:314;62:809",
+    "I22:315;62:809",
+    "I22:316;62:809"
+  ],
+  "changedNodeIds": [
+    "61:72",
+    "61:73",
+    "61:74",
+    "61:79",
+    "61:75",
+    "111:543",
+    "111:545",
+    "111:546",
+    "111:559",
+    "111:562",
+    "111:575",
+    "111:578",
+    "111:592",
+    "111:594",
+    "111:685",
+    "62:582",
+    "I10:316;62:582",
+    "I10:337;62:582",
+    "I10:358;62:582",
+    "62:809",
+    "I22:314;62:809",
+    "I22:315;62:809",
+    "I22:316;62:809"
+  ],
+  "createdNodeIds": [
+    "111:543",
+    "111:544",
+    "111:545",
+    "111:546",
+    "111:547",
+    "111:548",
+    "111:549",
+    "111:550",
+    "111:558",
+    "111:559",
+    "111:561",
+    "111:562",
+    "111:563",
+    "111:564",
+    "111:565",
+    "111:566",
+    "111:574",
+    "111:575",
+    "111:577",
+    "111:578",
+    "111:579",
+    "111:580",
+    "111:581",
+    "111:582",
+    "111:590",
+    "111:591",
+    "111:592",
+    "111:594",
+    "111:595",
+    "111:596",
+    "111:597",
+    "111:598",
+    "111:599",
+    "111:600",
+    "111:601",
+    "111:609",
+    "111:610",
+    "111:611",
+    "111:619",
+    "111:620",
+    "111:621",
+    "111:630",
+    "111:631",
+    "111:632",
+    "111:640",
+    "111:641",
+    "111:642",
+    "111:643",
+    "111:644",
+    "111:645",
+    "111:653",
+    "111:654",
+    "111:655",
+    "111:663",
+    "111:664",
+    "111:665",
+    "111:674",
+    "111:675",
+    "111:676",
+    "111:684",
+    "111:685",
+    "111:686",
+    "111:687",
+    "111:688",
+    "111:689",
+    "111:690"
+  ],
+  "documentation": {
+    "title": "IconButton / BareIconButton",
+    "sync": {
+      "source": "apps/cms/src/components/atoms/bare-icon-button.tsx · icon-button.tsx",
+      "status": "Synced"
+    },
+    "sections": {
+      "publicComponents": "111:543",
+      "composition": "111:578",
+      "states": "111:594",
+      "api": "111:685"
+    },
+    "codeExampleInstanceIds": [
+      "111:559",
+      "111:575",
+      "111:592"
+    ],
+    "layout": {
+      "mode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "contentHeight": 1008,
+      "gridCount": 0,
+      "fixedHeightContentCount": 0,
+      "siblingOverlapCount": 0,
+      "screenshotInspected": true
+    },
+    "placement": {
+      "previous": {
+        "x": 0,
+        "y": 2730
+      },
+      "current": {
+        "x": 0,
+        "y": 5474
+      },
+      "reason": "Moved the HUG-expanded board to the next clear vertical slot; no neighboring content overlaps."
+    },
+    "snippets": {
+      "bareCaller": "<BareIconButton aria-label=\"Close\" onClick={onClose}>\n  <X size={15} />\n</BareIconButton>",
+      "raisedIllustration": "<IconButton aria-label=\"Add item\">\n  <Plus aria-hidden=\"true\" size={15} />\n</IconButton>",
+      "composition": "<Tooltip content=\"Back to table\">\n  <BareIconButton aria-label=\"Back to table\" onClick={actions.back}>\n    <ArrowLeft size={16} />\n  </BareIconButton>\n</Tooltip>"
+    },
+    "notes": [
+      "Raised example explicitly marked illustrative; no in-repo IconButton caller exists.",
+      "Icon swaps are instances of the shared X, Plus, and ArrowLeft masters.",
+      "Focus/Disabled/Hover are static CSS-state specimens, not public React props.",
+      "Accessibility notes name caller-supplied accessible labels and the wrapper API differences."
+    ],
+    "examplesIntrinsicGeometry": {
+      "bare24x24": [
+        "111:550",
+        "111:582",
+        "111:601",
+        "111:611",
+        "111:621",
+        "111:632"
+      ],
+      "raised28x28": [
+        "111:566",
+        "111:645",
+        "111:655",
+        "111:665",
+        "111:676"
+      ],
+      "all11MatchMainComponent": true,
+      "buttonInstanceSizing": "FIXED source dimensions; all surrounding example and state containers remain HUG"
+    }
+  },
+  "sourceParity": {
+    "tonePropExposed": false,
+    "iconPropExposed": false,
+    "wrappers": [
+      "BareIconButton",
+      "IconButton"
+    ],
+    "geometry": {
+      "bare": "24×24; 40×40 coarse pointer",
+      "raised": "28×28; 40×40 coarse pointer"
+    },
+    "focus": "2px accent outline, 2px offset",
+    "disabled": "50% opacity; not-allowed cursor",
+    "raisedDefault": "Theme/surface fill, Theme/text icon, CMS/Control shadow",
+    "status": "Source contract revision 2 matched; no product source files changed by this designer.",
+    "runtimeCallers": {
+      "bare": 11,
+      "raised": 0,
+      "restingTextColorOverrides": 0,
+      "connectionRestingOverrides": 1,
+      "dangerHoverOverrides": 1,
+      "evidence": "/tmp/three-acts-figma-triads/icon_button/code.json#callerPaintAudit",
+      "designContextPaintInstances": 28
+    }
+  },
+  "tokenBindings": {
+    "theme": [
+      "Theme/bg",
+      "Theme/surface",
+      "Theme/raised",
+      "Theme/text",
+      "Theme/muted",
+      "Theme/accent"
+    ],
+    "spacing": [
+      "Layout/Spacing xs",
+      "sm",
+      "md",
+      "lg",
+      "2xl"
+    ],
+    "radius": [
+      "Theme/radius/default",
+      "Theme/radius/lg"
+    ],
+    "effect": "CMS/Control",
+    "textStyles": [
+      "Doc/Title",
+      "Doc/Body",
+      "Doc/Code",
+      "UI/Section eyebrow"
+    ]
+  },
+  "migration": {
+    "oldSet": "61:122",
+    "oldVariantIds": [
+      "61:82",
+      "61:87",
+      "61:92",
+      "61:97",
+      "61:102",
+      "61:107",
+      "61:112",
+      "61:117"
+    ],
+    "legacyRetirement": "Legacy component set 61:122 was detached after global zero-reference verification. Its variants each report zero instances. A follow-up remove() call succeeds but getNodeByIdAsync still returns the set as an orphan with parent=null and no PAGE ancestry; it is absent from all document pages and is not a public set.",
+    "migratedReferences": 44,
+    "initialPageLoadCount": 42,
+    "authoritativeLoadedCount": 44,
+    "customIconSwapOverridesPreserved": "Historical count 23 was reported in the staged migration artifact but is not independently proven: no pre-migration node-ID/Icon# value list, before snapshot, or migration log is present locally.",
+    "customGlyphPaintOverridesPreserved": "Historical count of 4 was not backed by saved node IDs or a before snapshot; it is not treated as an invariant. Current source-based connection and danger behaviors are preserved explicitly.",
+    "customButtonSizeOverridesPreserved": 8,
+    "rootColorOverrides": 0,
+    "staleNestedHandle": {
+      "source": "I69:417;63:1691;63:1604",
+      "parent": "RecordEditor.Root → RecordEditor.Header back button",
+      "replacement": "I69:417;63:1691;102:1744",
+      "component": "BareIconButton default 99:1544",
+      "iconSwap": "Icon#99:4 = 17:29 (ArrowLeft)",
+      "size": "24×24 button, 16×16 glyph",
+      "paint": "both vector strokes bind Theme/muted VariableID:6:217",
+      "evidence": "Replacement also found in standalone header specimen I69:452;63:1599;102:1683. Custom icon and paint outcome preserved."
+    },
+    "status": "awaiting independent verifier audit after source-master paint repair",
+    "oldVariantReferenceCount": 0,
+    "normalization": {
+      "legacyTextX": {
+        "buttonCount": 28,
+        "vectorCount": 56,
+        "alreadyMutedCount": 1,
+        "sourceRestIsMuted": true
+      },
+      "otherGlyphs": {
+        "buttonCount": 27,
+        "vectorCount": 90,
+        "sourceDefaultBindingsRestoredToMuted": true
+      },
+      "residualDifferenceCount": 0,
+      "finalGlobalAudit": {
+        "page": "Masters/60:2; all page ancestry checked for each exception",
+        "loadedReferences": {
+          "BareIconButton/Default": 100,
+          "BareIconButton/Hover": 2,
+          "BareIconButton/Focus": 1,
+          "BareIconButton/Disabled": 1,
+          "IconButton/Default": 2,
+          "IconButton/Hover": 1,
+          "IconButton/Focus": 1,
+          "IconButton/Disabled": 1
+        },
+        "legacyVariantReferenceCount": 0,
+        "unsupportedIconStrokeDifferenceCount": 0,
+        "connectionRestInstances": 28,
+        "dangerHoverInstances": 1,
+        "note": "Figma getInstancesAsync counts varied with active page hydration between passes; the final audit enumerated the connected instances and directly checked all 28 connection contexts, the single danger hover, and each old variant reference."
+      }
+    },
+    "sourceSpecificPaintOverrides": {
+      "connectionRest": {
+        "token": "VariableID:6:235",
+        "glyph": "Icon/GripVertical 17:35",
+        "source": "apps/cms/src/components/editor/multi-reference-control.tsx:67",
+        "instances": [
+          "I132:3733;10:358;62:582",
+          "I132:3733;10:337;62:582",
+          "I132:3733;10:316;62:582",
+          "I67:644;62:582",
+          "I67:671;10:316;62:582",
+          "I67:671;10:337;62:582",
+          "I67:671;10:358;62:582",
+          "I67:755;62:809",
+          "I67:782;22:314;62:809",
+          "I67:782;22:315;62:809",
+          "I67:782;22:316;62:809",
+          "62:582",
+          "I10:316;62:582",
+          "I10:337;62:582",
+          "I10:358;62:582",
+          "62:809",
+          "I22:314;62:809",
+          "I22:315;62:809",
+          "I22:316;62:809",
+          "I14:1118;10:337;62:582",
+          "I14:1118;10:316;62:582",
+          "I14:2085;22:315;62:809",
+          "I14:2213;22:315;62:809",
+          "I14:2213;22:316;62:809",
+          "I14:2213;22:314;62:809",
+          "I14:2085;22:314;62:809",
+          "I14:2085;22:316;62:809",
+          "I14:1118;10:358;62:582"
+        ],
+        "count": 28,
+        "contexts": {
+          "coreComposition": [
+            "I132:3733;10:358;62:582",
+            "I132:3733;10:337;62:582",
+            "I132:3733;10:316;62:582"
+          ],
+          "fieldsCompositions": [
+            "I67:644;62:582",
+            "I67:671;10:316;62:582",
+            "I67:671;10:337;62:582",
+            "I67:671;10:358;62:582",
+            "I67:755;62:809",
+            "I67:782;22:314;62:809",
+            "I67:782;22:315;62:809",
+            "I67:782;22:316;62:809"
+          ],
+          "sourceMasters": [
+            "62:582",
+            "I10:316;62:582",
+            "I10:337;62:582",
+            "I10:358;62:582",
+            "62:809",
+            "I22:314;62:809",
+            "I22:315;62:809",
+            "I22:316;62:809"
+          ],
+          "screenCompositions": [
+            "I14:1118;10:337;62:582",
+            "I14:1118;10:316;62:582",
+            "I14:2085;22:315;62:809",
+            "I14:2213;22:315;62:809",
+            "I14:2213;22:316;62:809",
+            "I14:2213;22:314;62:809",
+            "I14:2085;22:314;62:809",
+            "I14:2085;22:316;62:809",
+            "I14:1118;10:358;62:582"
+          ]
+        },
+        "evidence": "All 28 instances are BareIconButton Default with Icon/GripVertical and six Theme/connection (VariableID:6:235) strokes. Their ancestry contains MultiReferenceControl or MultiReferenceControl / Touch; screenshots cover Core, Fields, Masters and Masters touch."
+      },
+      "dangerHover": {
+        "token": "VariableID:6:227",
+        "instance": "I132:3733;10:358;62:594",
+        "glyph": "Icon/X 17:12",
+        "state": "Hover",
+        "source": "apps/cms/src/components/editor/multi-reference-control.tsx:91",
+        "hoverFill": "Theme/raised"
+      }
+    },
+    "geometryRepair": {
+      "count": 11,
+      "bareTargets": [
+        "111:550",
+        "111:582",
+        "111:601",
+        "111:611",
+        "111:621",
+        "111:632"
+      ],
+      "raisedTargets": [
+        "111:566",
+        "111:645",
+        "111:655",
+        "111:665",
+        "111:676"
+      ],
+      "allMatchMainComponentGeometry": true
+    },
+    "legacySetPresent": false,
+    "oldVariantReferences": [
+      {
+        "id": "61:82",
+        "count": 0
+      },
+      {
+        "id": "61:87",
+        "count": 0
+      },
+      {
+        "id": "61:92",
+        "count": 0
+      },
+      {
+        "id": "61:97",
+        "count": 0
+      },
+      {
+        "id": "61:102",
+        "count": 0
+      },
+      {
+        "id": "61:107",
+        "count": 0
+      },
+      {
+        "id": "61:112",
+        "count": 0
+      },
+      {
+        "id": "61:117",
+        "count": 0
+      }
+    ],
+    "normalizedLegacyTextXInstanceIds": [
+      "I67:782;22:316;62:821",
+      "I67:782;22:314;62:821",
+      "I67:782;22:315;62:821",
+      "I67:671;10:337;62:594",
+      "I67:671;10:316;62:594",
+      "I67:671;10:358;62:594",
+      "I67:644;62:594",
+      "I67:1176;10:514;62:667",
+      "I67:1176;10:491;62:667",
+      "I67:1134;62:667",
+      "I67:755;62:821",
+      "I132:3733;10:358;62:594",
+      "I132:3733;10:316;62:594",
+      "I132:3733;10:337;62:594",
+      "111:550",
+      "111:601",
+      "111:621",
+      "111:632",
+      "I10:337;62:594",
+      "62:594",
+      "I10:316;62:594",
+      "I22:314;62:821",
+      "I10:514;62:667",
+      "I22:316;62:821",
+      "62:821",
+      "62:667",
+      "I10:491;62:667",
+      "I22:315;62:821",
+      "I10:358;62:594"
+    ],
+    "customIconSwapEvidence": {
+      "historicalBaselineAvailable": false,
+      "historicalReportedCount": 23,
+      "currentLiveInstancesAudited": true,
+      "independentlyProvenPreservationCount": null,
+      "savedEvidence": "Only the stale nested handle case I69:417;63:1691;63:1604 → I69:417;63:1691;102:1744 has a specific before/after record (ArrowLeft Icon#99:4=17:29, 24×24 button, 16×16 glyph, muted stroke)."
+    }
+  },
+  "screenshots": {
+    "status": "captured_and_inspected",
+    "documentation": {
+      "nodeId": "61:72",
+      "localPath": "/tmp/three-acts-figma-triads/icon_button/documentation-final.png",
+      "render": {
+        "width": 1048,
+        "height": 1008,
+        "format": "png"
+      },
+      "checks": "No clipping/overlap; source sync, individual editable JSX, composed Tooltip example, state galleries, API notes and 24×24/28×28 button targets are visible."
+    },
+    "context": {
+      "nodeId": "132:3728",
+      "localPath": "/tmp/three-acts-figma-triads/icon_button/multireference-context.png",
+      "checks": "Core MultiReferenceControl composition shows connection-colored drag handles and one hovered danger X."
+    },
+    "fieldsContext": {
+      "nodeId": "67:631",
+      "localPath": "/tmp/three-acts-figma-triads/icon_button/fields-multireference-context.png",
+      "checks": "Fields MultiReferenceControl/Touch examples show purple connection handles on all rows."
+    },
+    "mastersContext": {
+      "nodeId": "10:293",
+      "localPath": "/tmp/three-acts-figma-triads/icon_button/masters-multireference-context.png",
+      "render": {
+        "width": 1000,
+        "height": 38,
+        "format": "png"
+      },
+      "checks": "Rendered MultiReferenceControl / Master row shows the source-mapped drag handle using Theme/connection."
+    },
+    "mastersTouchContext": {
+      "nodeId": "22:287",
+      "localPath": "/tmp/three-acts-figma-triads/icon_button/masters-multireference-touch-context.png",
+      "render": {
+        "width": 1000,
+        "height": 50,
+        "format": "png"
+      },
+      "checks": "Rendered MultiReferenceControl / Touch row shows the source-mapped drag handle using Theme/connection; 40×40 target remains intact."
+    }
+  },
+  "codeArtifactRevision": 2,
+  "finalNativeAudit": {
+    "legacySetId": "61:122",
+    "legacyParent": null,
+    "legacyPresentOnMasters": false,
+    "legacyLookupExists": true,
+    "legacyPageAncestry": null,
+    "legacyRemoveCallSucceeded": true,
+    "legacyRetirementNote": "The set remains retrievable by ID as a detached orphan; it has no parent/PAGE ancestry and all eight variants have zero instance references.",
+    "oldVariantReferences": [
+      {
+        "id": "61:82",
+        "count": 0
+      },
+      {
+        "id": "61:87",
+        "count": 0
+      },
+      {
+        "id": "61:92",
+        "count": 0
+      },
+      {
+        "id": "61:97",
+        "count": 0
+      },
+      {
+        "id": "61:102",
+        "count": 0
+      },
+      {
+        "id": "61:107",
+        "count": 0
+      },
+      {
+        "id": "61:112",
+        "count": 0
+      },
+      {
+        "id": "61:117",
+        "count": 0
+      }
+    ],
+    "publicSets": [
+      {
+        "id": "99:1565",
+        "name": "BareIconButton",
+        "variants": 4,
+        "layoutMode": "HORIZONTAL",
+        "properties": [
+          "Icon#99:4",
+          "State"
+        ]
+      },
+      {
+        "id": "100:1581",
+        "name": "IconButton",
+        "variants": 4,
+        "layoutMode": "HORIZONTAL",
+        "properties": [
+          "Icon#100:4",
+          "State"
+        ]
+      }
+    ],
+    "unsupportedColorDifferenceCount": 0,
+    "connectionRestInstances": 28,
+    "dangerHoverInstances": 1,
+    "masterConnectionInstances": [
+      "62:582",
+      "I10:316;62:582",
+      "I10:337;62:582",
+      "I10:358;62:582",
+      "62:809",
+      "I22:314;62:809",
+      "I22:315;62:809",
+      "I22:316;62:809"
+    ],
+    "screenCompositionConnectionInstances": [
+      "I14:1118;10:337;62:582",
+      "I14:1118;10:316;62:582",
+      "I14:2085;22:315;62:809",
+      "I14:2213;22:315;62:809",
+      "I14:2213;22:316;62:809",
+      "I14:2213;22:314;62:809",
+      "I14:2085;22:314;62:809",
+      "I14:2085;22:316;62:809",
+      "I14:1118;10:358;62:582"
+    ],
+    "docButtonDimensions": {
+      "bare": "24×24",
+      "raised": "28×28"
+    },
+    "docButtonExampleCount": 11,
+    "docExamplesMatchMainComponentGeometry": true
+  }
+}

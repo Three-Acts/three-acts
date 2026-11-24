@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "task": "form_field",
+  "role": "design",
+  "status": "complete",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/form_field/code.json",
+    "sha256": "44bd0426d4495665fb5c73f4e55093ede448ee05f42e9451b047424679e66a69"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": {
+      "fields": "6:272",
+      "masters": "60:2"
+    }
+  },
+  "inspectedIds": [
+    "67:539",
+    "67:542",
+    "67:546",
+    "67:547",
+    "67:549",
+    "10:247",
+    "10:251",
+    "10:255",
+    "10:260",
+    "61:274",
+    "61:278",
+    "61:282"
+  ],
+  "changedIds": [
+    "10:247",
+    "10:248",
+    "10:251",
+    "10:252",
+    "10:255",
+    "10:259",
+    "10:260",
+    "62:572",
+    "62:574",
+    "62:576",
+    "62:578",
+    "67:539",
+    "67:542",
+    "67:546",
+    "67:547",
+    "67:549",
+    "67:552",
+    "67:557",
+    "67:562",
+    "67:568",
+    "98:3204",
+    "98:3207",
+    "98:3208",
+    "98:3209",
+    "98:3224",
+    "98:3236",
+    "I67:552;62:572",
+    "I67:557;62:574",
+    "I67:562;62:576",
+    "I67:568;62:578",
+    "10:256",
+    "10:261",
+    "113:1451",
+    "113:1452",
+    "113:1453",
+    "I113:1453;62:572",
+    "113:1459",
+    "I113:1459;62:574"
+  ],
+  "statePatch": {
+    "components": {
+      "Field/Default": {
+        "id": "10:247",
+        "rootGapPx": 6,
+        "verticalSizing": "HUG",
+        "heightPx": 72,
+        "descriptionProperty": "Description#98:5",
+        "childControl": "61:274"
+      },
+      "Field/Required": {
+        "id": "10:251",
+        "rootGapPx": 6,
+        "verticalSizing": "HUG",
+        "heightPx": 72,
+        "descriptionProperty": "Description#98:6",
+        "labelRow": "98:3208",
+        "labelGapPx": 4,
+        "requiredMarker": "98:3209",
+        "childControl": "61:274"
+      },
+      "Field/Error": {
+        "id": "10:255",
+        "rootGapPx": 6,
+        "verticalSizing": "HUG",
+        "heightPx": 94,
+        "descriptionProperty": "Description#98:7",
+        "errorProperty": "Error#98:8",
+        "childControl": "61:278"
+      },
+      "Field/ReadOnly": {
+        "id": "10:260",
+        "rootGapPx": 6,
+        "verticalSizing": "HUG",
+        "heightPx": 72,
+        "descriptionProperty": "Description#98:9",
+        "childControl": "61:282"
+      }
+    },
+    "masters": {
+      "FormField": {
+        "id": "67:549",
+        "page": "60:2",
+        "x": 0,
+        "y": 5964,
+        "width": 1048,
+        "height": 482,
+        "verticalSizing": "HUG"
+      }
+    },
+    "documentation": {
+      "FormField": {
+        "id": "67:539",
+        "page": "6:272",
+        "x": 1120,
+        "y": 5832,
+        "width": 1048,
+        "height": 1128,
+        "verticalSizing": "HUG",
+        "status": "Synced",
+        "source": "apps/cms/src/components/atoms/form-field.tsx",
+        "code": "<FormField label=\"Name\" description=\"Shown on the public site.\">\n  <Input placeholder=\"Enter a name\" value={name} onChange={(event) => setName(event.target.value)} />\n</FormField>\n<FormField label=\"Email\" required>\n  <Input autoComplete=\"email\" required type=\"email\" value={email} onChange={(event) => setEmail(event.target.value)} />\n</FormField>",
+        "composition": {
+          "heading": "Composed example · 16px between sibling fields (mb-4, last:mb-0)",
+          "stack": {
+            "id": "113:1452",
+            "layoutMode": "VERTICAL",
+            "itemSpacingPx": 16,
+            "spacingToken": "Spacing/lg",
+            "spacingVariable": "VariableID:6:263",
+            "width": 984,
+            "height": 160,
+            "verticalSizing": "HUG"
+          },
+          "fields": [
+            {
+              "id": "113:1453",
+              "inputId": "I113:1453;62:572",
+              "component": "Field/Default",
+              "label": "Name",
+              "description": "Shown on the public site.",
+              "childControl": "Input/Default"
+            },
+            {
+              "id": "113:1459",
+              "inputId": "I113:1459;62:574",
+              "component": "Field/Required",
+              "label": "Email",
+              "description": "A work email is required to sign in.",
+              "childControl": "Input/Default"
+            }
+          ]
+        }
+      }
+    },
+    "sharedControls": {
+      "Input/Default": "61:274",
+      "Input/Error": "61:278",
+      "Input/ReadOnly": "61:282",
+      "changedByThisTask": false
+    }
+  },
+  "tokenUsage": {
+    "styles": [
+      "CMS/Label",
+      "CMS/UI",
+      "CMS/Doc/Body",
+      "CMS/Doc/Code"
+    ],
+    "colors": {
+      "label": "Theme/color/muted",
+      "description": "Theme/color/subtle",
+      "requiredMarker": "Theme/color/danger",
+      "error": "Theme/color/danger"
+    },
+    "spacing": {
+      "labelToRequiredMark": {
+        "value": 4,
+        "unit": "px",
+        "token": "Spacing/xs"
+      },
+      "fieldStackGap": {
+        "value": 6,
+        "unit": "px",
+        "binding": "source-backed literal; the Spacing collection has no semantic 6px token"
+      },
+      "siblingFieldGap": {
+        "value": 16,
+        "unit": "px",
+        "token": "Spacing/lg",
+        "binding": "itemSpacing on the composed vertical stack"
+      }
+    }
+  },
+  "sourceParity": {
+    "status": "Synced",
+    "exceptions": [
+      "The four Field/* names are documentation cases, not a React variant prop.",
+      "The Figma Label, Description, and Control properties are authoring conveniences; Control remains an INSTANCE_SWAP so other control masters can be reused as caller children.",
+      "ReadOnly is expressed on the child control. The FormField wrapper has no readOnly prop or distinct styling.",
+      "Focus styling belongs to the supplied control; FormField has no focus prop or wrapper focus state."
+    ]
+  },
+  "checks": {
+    "passed": [
+      "Four manifest keys preserved and linked to existing component masters.",
+      "Field roots use vertical Auto Layout, 6px gap, width FILL in the master panel, and HUG height.",
+      "Description and error content are editable text properties and wrap without fixed heights.",
+      "Required marker is a separate aria-hidden design element using the danger token and 4px gap.",
+      "Error specimen uses Input/Error with danger border and visible external error copy.",
+      "ReadOnly specimen uses Input/ReadOnly with unchanged wrapper treatment.",
+      "Documentation source path is exact, status remains Synced, and the code sample uses exported FormField with a real Input child.",
+      "Master and documentation canvases use H/V Auto Layout; no actual GRID was added.",
+      "Read-only shared Input masters were reused without modification.",
+      "Documentation states that child controls own focus styling; no FormField focus variant or prop was invented.",
+      "The JSX example sets required on both FormField and its child Input; the default specimen remains visible below.",
+      "A real HUG vertical composition shows adjacent Field/Default and Field/Required instances at 16px, matching source mb-4 and last:mb-0 behavior.",
+      "Final documentation screenshot captured after adding the 16px composed sibling stack; visual render shows all four individual cases, the source-shaped composition, and the two-field JSX sample."
+    ],
+    "pending": []
+  },
+  "renderEvidence": {
+    "screenshotPath": "/tmp/three-acts-figma-triads/form_field/form_field-doc.png",
+    "nodeId": "67:539",
+    "dimensions": {
+      "width": 1048,
+      "height": 1128
+    },
+    "postFixMasterScreenshot": "Inline render captured from official use_figma call for node 67:549 after clearing Label row fill/strokes.",
+    "compositionStack": "113:1452",
+    "fields": [
+      "113:1453",
+      "113:1459"
+    ],
+    "finalScreenshotNodeId": "67:539",
+    "screenshotCapturedBy": "Official Figma get_screenshot"
+  },
+  "limitations": []
+}

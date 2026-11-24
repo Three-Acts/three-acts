@@ -1,0 +1,868 @@
+{
+  "artifact": "figma-triad-design",
+  "schemaVersion": 1,
+  "task": "markdown_preview",
+  "component": "MarkdownPreview",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "createdAt": "2026-11-08T01:49:30.174Z",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "authority": "Source-backed Figma component and documentation only. No product source or global Figma ledger was changed.",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_preview/code.json",
+    "revision": 1,
+    "sha256": "3587765547b1cdf63b8e076ea16af12baa16828168dbf74532a3d4ef2d16569b"
+  },
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "primarySourcePath": "apps/cms/src/components/editor/markdown-preview.tsx",
+    "primarySourceSha256": "a7304d1ea9bd0d49dec62fdc4556f17a39ae6b38639a4e9ebdb877dbb81eee0b",
+    "callerSourceHashes": {
+      "apps/cms/src/components/editor/markdown-control.tsx": "23c2fad3e01effa9507ae5d87c8315d720347e1a477bc601393890df50810f46",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322"
+    }
+  },
+  "manifestBefore": {
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "note": "No MarkdownPreview node mapping existed before this design task. Existing MarkdownControl IDs remain sibling-owned."
+  },
+  "figma": {
+    "fileName": "Three Acts",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "pageAncestryValidated": {
+      "component": [
+        {
+          "id": "170:7735",
+          "name": "MarkdownPreview",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "170:7425",
+          "name": "MarkdownPreview / Master",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ],
+      "masterBoard": [
+        {
+          "id": "170:7425",
+          "name": "MarkdownPreview / Master",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ],
+      "documentation": [
+        {
+          "id": "170:8166",
+          "name": "MarkdownPreview",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ],
+      "renderedExample": [
+        {
+          "id": "170:8179",
+          "name": "MarkdownPreview / Rendered example",
+          "type": "INSTANCE"
+        },
+        {
+          "id": "170:8166",
+          "name": "MarkdownPreview",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ]
+    },
+    "transport": "Shared desktop broker; current render exports were captured from plugin_export_async.",
+    "pages": {
+      "masters": "60:2",
+      "componentsFields": "6:272"
+    },
+    "componentMaster": {
+      "id": "170:7735",
+      "name": "MarkdownPreview",
+      "type": "COMPONENT",
+      "parentFrameId": "170:7425",
+      "pageId": "60:2",
+      "width": 1000,
+      "height": 1009,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG",
+      "itemSpacing": 12,
+      "minimumWidth": null,
+      "maximumWidth": null,
+      "fill": [],
+      "clipContent": false,
+      "componentPropertyDefinitions": {},
+      "description": "Visual Markdown renderer. Required prop: source: string. CommonMark and GFM output; no child slots or internal editor state. This component master is a 1,000 px specimen width; instances fill their parent and hug content height.",
+      "ancestry": [
+        {
+          "id": "170:7735",
+          "name": "MarkdownPreview",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "170:7425",
+          "name": "MarkdownPreview / Master",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ]
+    },
+    "masterBoard": {
+      "id": "170:7425",
+      "name": "MarkdownPreview / Master",
+      "pageId": "60:2",
+      "x": 1120,
+      "y": 19045,
+      "width": 1048,
+      "height": 1153,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "verticalSizing": "HUG",
+      "backgroundTokenId": "VariableID:6:207",
+      "ancestry": [
+        {
+          "id": "170:7425",
+          "name": "MarkdownPreview / Master",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ]
+    },
+    "documentationBoard": {
+      "id": "170:8166",
+      "name": "MarkdownPreview",
+      "pageId": "6:272",
+      "x": 2240,
+      "y": 6963,
+      "width": 1048,
+      "height": 1497,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "verticalSizing": "HUG",
+      "backgroundTokenId": "VariableID:6:207",
+      "ancestry": [
+        {
+          "id": "170:8166",
+          "name": "MarkdownPreview",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ]
+    },
+    "docNodes": {
+      "titleRow": {
+        "id": "170:8167",
+        "children": [
+          {
+            "id": "170:8168",
+            "name": "MarkdownPreview",
+            "type": "TEXT"
+          },
+          {
+            "id": "170:8169",
+            "name": "Doc / Code sync",
+            "type": "INSTANCE"
+          }
+        ]
+      },
+      "codeSync": {
+        "id": "170:8169",
+        "source": "apps/cms/src/components/editor/markdown-preview.tsx",
+        "status": "Synced",
+        "resolvedComponentId": "56:9"
+      },
+      "codeExample": {
+        "id": "170:8176",
+        "code": "<MarkdownPreview source={markdown} />",
+        "resolvedComponentId": "38:56"
+      },
+      "renderedExample": {
+        "id": "170:8179",
+        "componentId": "170:7735",
+        "width": 984,
+        "height": 1009,
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "properties": {}
+      }
+    },
+    "noVariantOrFakeProps": true
+  },
+  "sourceBackedDesignContext": {
+    "publicApi": {
+      "props": {
+        "source": {
+          "type": "string",
+          "required": true,
+          "purpose": "Markdown text parsed and rendered."
+        }
+      },
+      "controlled": true,
+      "childrenOrSlots": "None; Markdown child elements are generated internally.",
+      "classNameProp": false,
+      "stateProps": [],
+      "eventProps": [],
+      "exactJsx": "export function MarkdownPreview({ source }: { source: string }) {\n  return <div className=\"grid min-w-0 max-w-none gap-3 whitespace-normal text-ui leading-5 [&_h1]:m-0 [&_h1]:font-semibold [&_h2]:m-0 [&_h2]:font-semibold [&_h3]:m-0 [&_h3]:font-semibold [&_p]:m-0 [&_ul]:my-0 [&_ol]:my-0 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_blockquote]:my-0 [&_blockquote]:border-l-2 [&_blockquote]:border-cms-line-strong [&_blockquote]:pl-3 [&_pre]:m-0 [&_pre]:overflow-auto [&_pre]:rounded-cms-sm [&_pre]:bg-cms-surface [&_pre]:p-2 [&_table]:w-full [&_table]:border-collapse [&_th]:text-left [&_th]:font-medium [&_td]:align-top [&_a]:text-cms-accent [&_a]:underline\" data-markdown-preview=\"\"> <Markdown remarkPlugins={[remarkGfm]} skipHtml>{source}</Markdown></div>;\n}"
+    },
+    "renderer": {
+      "imports": [
+        "React from react",
+        "Markdown from react-markdown",
+        "remarkGfm from remark-gfm"
+      ],
+      "declaredVersions": {
+        "source": "apps/cms/package.json:31-34",
+        "reactMarkdown": "^10.1.0",
+        "remarkGfm": "^4.0.1"
+      },
+      "behaviorEvidence": [
+        "node_modules/remark-gfm/readme.md documents autolink literals, footnotes, strikethrough, tables, and tasklists.",
+        "node_modules/react-markdown/readme.md documents that skipHtml ignores HTML and that defaultUrlTransform is the default URL safety transform."
+      ]
+    },
+    "rendering": {
+      "commonMark": "Semantic headings h1-h6, paragraphs, emphasis/strong, inline code, fenced code, ordered/unordered/nested lists, blockquotes, links, Markdown images, and horizontal rules.",
+      "gfmFeatures": [
+        "Autolink literals for URLs and email addresses.",
+        "Footnotes with generated reference anchors, a footnotes section, and back links.",
+        "Strikethrough rendered as del.",
+        "Tables with generated header/body cells and alignment attributes.",
+        "Task lists rendered as list items with disabled checkbox inputs; completed items carry checked state."
+      ],
+      "rawHtml": "skipHtml is true; embedded raw HTML is ignored.",
+      "linkSafety": "No urlTransform override: react-markdown default safety filter remains in effect for unsafe schemes.",
+      "customization": "No custom components map, rehype plugin, remarkRehype options, heading ID plugin, syntax highlighter, target attribute, or link handler.",
+      "emptySource": "The root wrapper is rendered with no Markdown content and no empty-state message."
+    },
+    "styling": {
+      "exactClassName": "grid min-w-0 max-w-none gap-3 whitespace-normal text-ui leading-5 [&_h1]:m-0 [&_h1]:font-semibold [&_h2]:m-0 [&_h2]:font-semibold [&_h3]:m-0 [&_h3]:font-semibold [&_p]:m-0 [&_ul]:my-0 [&_ol]:my-0 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_blockquote]:my-0 [&_blockquote]:border-l-2 [&_blockquote]:border-cms-line-strong [&_blockquote]:pl-3 [&_pre]:m-0 [&_pre]:overflow-auto [&_pre]:rounded-cms-sm [&_pre]:bg-cms-surface [&_pre]:p-2 [&_table]:w-full [&_table]:border-collapse [&_th]:text-left [&_th]:font-medium [&_td]:align-top [&_a]:text-cms-accent [&_a]:underline",
+      "root": "div[data-markdown-preview]; display:grid in source with implicit one-column row flow; min-w-0; max-w-none; gap-3 (12px); whitespace-normal; text-ui (11.5px); leading-5 (20px). Root has no background, border, padding, or fixed dimensions.",
+      "headings": {
+        "h1ToH3": "Zero margin, semibold; inherited 11.5px size and 20px line height.",
+        "h4ToH6": "Tailwind Preflight resets size and weight to inherit; no local semibold style. They inherit parent weight (normally normal), 11.5px, and 20px line height. No larger heading hierarchy is authored."
+      },
+      "paragraphs": "Zero margin; otherwise inherit wrapper typography and foreground.",
+      "lists": {
+        "ul": "Zero vertical margin, disc marker, 24px left padding.",
+        "ol": "Zero vertical margin, decimal marker, 24px left padding.",
+        "li": "No component-specific gap/padding/marker-position rule.",
+        "gfmTaskLists": "Generated checkbox input has no component-specific styling; the ul disc marker rule still applies."
+      },
+      "blockquote": "Zero vertical margin; 2px left border in cms-line-strong; 12px left padding.",
+      "inlineCode": "No chip background, border, or padding. Global code rule applies JetBrains Mono and tabular numerals; size and color inherit.",
+      "preformattedCode": "pre has zero margin, overflow:auto, 3px radius, cms-surface fill, and 8px padding. Preflight supplies mono font to pre/code; no syntax colors or line numbers. No max-height, so block height follows content.",
+      "table": {
+        "table": "100% width, collapsed borders.",
+        "th": "Text-left, medium weight.",
+        "td": "Vertical-align: top.",
+        "absent": "No authored table/cell border, cell padding, header fill, or explicit horizontal alignment for td."
+      },
+      "links": "Native anchors styled cms-accent and underline; no local target or click behavior.",
+      "images": "Normal Markdown img output; Tailwind Preflight sets block display, max-width 100%, height auto. No local image styling.",
+      "hr": "Tailwind Preflight's 1px inherited-color top border; no local hr rule.",
+      "del": "Semantic strikethrough element; no local style rule."
+    },
+    "geometry": {
+      "rootElement": "div[data-markdown-preview]",
+      "layout": "Source uses display:grid with implicit one-column row flow. Translate as vertical Auto Layout under the no-GRID Figma rule.",
+      "width": "Normal block width in parent; min-width: 0; max-width: none; no fixed width.",
+      "height": "HUG/content-driven; no explicit min-height, fixed height, or max-height.",
+      "overflow": "Only pre uses overflow:auto; no max-height. Root and table have no scroll viewport.",
+      "contentFlowGap": "12px (gap-3)",
+      "listIndent": "24px (pl-6)",
+      "blockquote": {
+        "leftBorder": "2px",
+        "leftPadding": "12px (pl-3)"
+      },
+      "preformattedCode": {
+        "padding": "8px (p-2)",
+        "radius": "3px (cms-sm)",
+        "overflow": "auto"
+      },
+      "table": {
+        "width": "100%",
+        "borderCollapse": true
+      }
+    },
+    "compositionBoundary": "Do not include MarkdownControl's Textarea, FormField, field props, read-only switch, error/required UI, or FieldControl lazy fallback in the MarkdownPreview API."
+  },
+  "visualModel": {
+    "contentBlocks": [
+      "h1",
+      "h2",
+      "h3 at inherited 11.5 px / 20 px, semibold",
+      "paragraph",
+      "inline code with no chip",
+      "h4 at inherited normal weight",
+      "accent underlined autolink",
+      "blockquote with a 2 px line and 12 px inset",
+      "ordered decimal list",
+      "strikethrough",
+      "fenced plain code",
+      "full-width collapsed table with no cell borders or padding",
+      "GFM task list with visible disc markers and disabled checkbox visuals",
+      "intrinsic 640 × 400 image from apps/cms/src/screens/field-controls/sample-cover.svg",
+      "1 px inherited-color horizontal rule",
+      "raw HTML and unsafe URL behavior note"
+    ],
+    "rootBackground": "Transparent; CMS foreground is bound to Theme/color/text on leaf text nodes to represent inherited application color.",
+    "rootLayout": "Vertical Auto Layout translation of the source one-column CSS grid flow. Root width fills its specimen parent; height HUG. Master board uses 1,000 px specimen width only; it is not a source fixed-width constraint.",
+    "overflow": "Root has no clipping or height limit. The fenced code frame clips its inner text only to represent pre overflow:auto; this sample fits and does not show a scrollbar.",
+    "table": "Width 100%, collapsed representation; rows use zero gap, zero padding, zero strokes. No border/header fill was added.",
+    "image": "Uses the repository sample-cover.svg at its intrinsic 640 × 400 size to demonstrate normal Markdown img sizing; Figma output is a static vector representation.",
+    "tasklist": "Disabled GFM checkbox inputs and list markers are represented as static native-looking visuals, not interactive Figma controls."
+  },
+  "layoutAudit": {
+    "gridNodes": [],
+    "gridNodeCount": 0,
+    "masterRoot": {
+      "width": 1000,
+      "height": 1009,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG",
+      "minWidth": null,
+      "maxWidth": null,
+      "background": [],
+      "clipContent": false,
+      "gap": 12
+    },
+    "masterContent": {
+      "topLevelBlocks": [
+        {
+          "id": "170:7805",
+          "name": "h1 / Release notes",
+          "type": "TEXT",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": null
+        },
+        {
+          "id": "170:7806",
+          "name": "h2 / Reading the source",
+          "type": "TEXT",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": null
+        },
+        {
+          "id": "170:7807",
+          "name": "h3 / GFM output",
+          "type": "TEXT",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": null
+        },
+        {
+          "id": "170:7808",
+          "name": "p / Intro",
+          "type": "TEXT",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": null
+        },
+        {
+          "id": "170:7809",
+          "name": "p / Inline code, no chip",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": "HORIZONTAL"
+        },
+        {
+          "id": "170:7813",
+          "name": "h4 / Normal weight heading",
+          "type": "TEXT",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": null
+        },
+        {
+          "id": "170:7814",
+          "name": "p / Link behavior",
+          "type": "TEXT",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": null
+        },
+        {
+          "id": "170:7815",
+          "name": "p / Autolink literal",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": "HORIZONTAL"
+        },
+        {
+          "id": "170:7818",
+          "name": "blockquote / 2 px line and 12 px inset",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": "HORIZONTAL"
+        },
+        {
+          "id": "170:7821",
+          "name": "ol / decimal list with pl-6",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 40,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": "VERTICAL"
+        },
+        {
+          "id": "170:7828",
+          "name": "p / Strikethrough",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": "HORIZONTAL"
+        },
+        {
+          "id": "170:7831",
+          "name": "pre / overflow auto · cms-surface · 8 px padding · 3 px radius",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 56,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": "VERTICAL"
+        },
+        {
+          "id": "170:7833",
+          "name": "table / 100% collapsed · no cell borders or padding",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 60,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": "VERTICAL"
+        },
+        {
+          "id": "170:7843",
+          "name": "ul / disc marker + disabled GFM checkboxes + pl-6",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 40,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": "VERTICAL"
+        },
+        {
+          "id": "170:7853",
+          "name": "img / sample-cover.svg · intrinsic 640 × 400",
+          "type": "FRAME",
+          "width": 640,
+          "height": 400,
+          "horizontalSizing": "FIXED",
+          "verticalSizing": "FIXED",
+          "layoutMode": "NONE"
+        },
+        {
+          "id": "170:7858",
+          "name": "hr / 1 px inherited text color",
+          "type": "FRAME",
+          "width": 1000,
+          "height": 1,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "FIXED",
+          "layoutMode": "NONE"
+        },
+        {
+          "id": "170:7859",
+          "name": "p / Raw HTML and URL behavior",
+          "type": "TEXT",
+          "width": 1000,
+          "height": 20,
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "layoutMode": null
+        }
+      ],
+      "hugFrames": [
+        "MarkdownPreview root",
+        "blockquote",
+        "ordered list",
+        "fenced code frame",
+        "table",
+        "task list",
+        "docs preview instance"
+      ],
+      "intrinsicFixedContent": [
+        "640 × 400 repository SVG image",
+        "one-pixel horizontal rule",
+        "20 px line boxes and 20 px static list items"
+      ]
+    },
+    "documentation": {
+      "frameId": "170:8166",
+      "actualPage": "Components — Fields",
+      "frameHeight": 1497,
+      "verticalSizing": "HUG",
+      "codeExample": "<MarkdownPreview source={markdown} />",
+      "renderedExampleId": "170:8179",
+      "renderedExampleHeight": 1009
+    }
+  },
+  "tokenBindings": {
+    "theme": {
+      "Theme/color/bg": {
+        "variableId": "VariableID:6:207",
+        "usedBy": [
+          "master board",
+          "documentation board"
+        ]
+      },
+      "Theme/color/text": {
+        "variableId": "VariableID:6:216",
+        "usedBy": [
+          "preview text"
+        ]
+      },
+      "Theme/color/surface": {
+        "variableId": "VariableID:6:208",
+        "usedBy": [
+          "fenced code background"
+        ]
+      },
+      "Theme/color/line-strong": {
+        "variableId": "VariableID:6:211",
+        "usedBy": [
+          "blockquote left rule"
+        ]
+      },
+      "Theme/color/accent": {
+        "variableId": "VariableID:6:220",
+        "usedBy": [
+          "autolink"
+        ]
+      },
+      "Theme/color/line": {
+        "variableId": "VariableID:6:210",
+        "usedBy": [
+          "reused Doc / Code example outline"
+        ]
+      }
+    },
+    "typography": {
+      "Base/typography/family/sans": {
+        "variableId": "VariableID:6:186",
+        "value": "Inter"
+      },
+      "Base/typography/family/mono": {
+        "variableId": "VariableID:6:187",
+        "value": "JetBrains Mono"
+      },
+      "Base/typography/size/11_5": {
+        "variableId": "VariableID:6:190",
+        "value": 11.5
+      },
+      "Base/typography/line-height/20": {
+        "variableId": "VariableID:6:199",
+        "value": 20
+      },
+      "Base/typography/weight/400": {
+        "variableId": "VariableID:6:203",
+        "value": 400
+      },
+      "Base/typography/weight/500": {
+        "variableId": "VariableID:6:204",
+        "value": 500
+      },
+      "Base/typography/weight/600": {
+        "variableId": "VariableID:6:205",
+        "value": 600
+      }
+    },
+    "spacing": {
+      "Spacing/sm": {
+        "variableId": "VariableID:6:261",
+        "value": 8,
+        "usedBy": [
+          "pre padding"
+        ]
+      },
+      "Spacing/md": {
+        "variableId": "VariableID:6:262",
+        "value": 12,
+        "usedBy": [
+          "root gap",
+          "blockquote inset gap",
+          "docs title-row gap"
+        ]
+      },
+      "Spacing/xl": {
+        "variableId": "VariableID:6:264",
+        "value": 24,
+        "usedBy": [
+          "ordered/unordered list indent",
+          "master-board gap",
+          "docs-board gap"
+        ]
+      },
+      "Spacing/2xl": {
+        "variableId": "VariableID:6:265",
+        "value": 32,
+        "usedBy": [
+          "docs board padding"
+        ]
+      }
+    },
+    "radius": {
+      "Layout/radius/small": {
+        "variableId": "VariableID:6:252",
+        "value": 3,
+        "usedBy": [
+          "fenced code frame corners"
+        ]
+      }
+    },
+    "textStyleBindings": {
+      "CMS/Markdown/Preview": {
+        "styleId": "S:7dfdd6af1d01bcec38f12fd0d4c70ec77e456305,",
+        "usage": "regular preview text base; Inter 11.5/20; aliases bind size/family/line-height/400 weight"
+      },
+      "CMS/Doc/Title": {
+        "styleId": "S:4eb19cf29c15f6246cc38aa9d5947d757eb12c84,",
+        "usage": "documentation title; Inter Semi Bold 20/28"
+      },
+      "CMS/Doc/Body": {
+        "styleId": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+        "usage": "documentation descriptions; Inter 12/16"
+      },
+      "CMS/Doc/Code": {
+        "styleId": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,",
+        "usage": "reused by existing Doc / Code example component"
+      }
+    },
+    "directAliasAuditResponse": "token-binding-audit.response.json",
+    "globalTokenChanges": []
+  },
+  "componentApi": {
+    "reactExport": "MarkdownPreview",
+    "requiredProps": {
+      "source": "string"
+    },
+    "figmaComponentProperties": {},
+    "variants": [],
+    "childrenOrSlots": false,
+    "localEditorState": false,
+    "extraFieldProps": false
+  },
+  "statePatch": {
+    "components": {
+      "MarkdownPreview": "170:7735"
+    },
+    "documentation": {
+      "MarkdownPreview": "170:8166"
+    },
+    "masters": {
+      "MarkdownPreview": "170:7425"
+    },
+    "nodes": {
+      "MarkdownPreview/Rendered example": "170:8179",
+      "MarkdownPreview/Code example": "170:8176",
+      "MarkdownPreview/Code sync": "170:8169"
+    },
+    "patchType": "Additive source-backed component/master/documentation mapping for the empty MarkdownPreview manifest entry.",
+    "masterMutation": true,
+    "globalLedgerEdited": false,
+    "globalTokensChanged": false
+  },
+  "changedIDs": [
+    "170:7425",
+    "170:7426",
+    "170:7734",
+    "170:7735",
+    "170:7805",
+    "170:7806",
+    "170:7807",
+    "170:7808",
+    "170:7809",
+    "170:7810",
+    "170:7811",
+    "170:7812",
+    "170:7813",
+    "170:7814",
+    "170:7815",
+    "170:7816",
+    "170:7817",
+    "170:7818",
+    "170:7819",
+    "170:7820",
+    "170:7821",
+    "170:7822",
+    "170:7823",
+    "170:7824",
+    "170:7825",
+    "170:7826",
+    "170:7827",
+    "170:7828",
+    "170:7829",
+    "170:7830",
+    "170:7831",
+    "170:7832",
+    "170:7833",
+    "170:7834",
+    "170:7835",
+    "170:7836",
+    "170:7837",
+    "170:7838",
+    "170:7839",
+    "170:7840",
+    "170:7841",
+    "170:7842",
+    "170:7843",
+    "170:7844",
+    "170:7845",
+    "170:7846",
+    "170:7847",
+    "170:7848",
+    "170:7849",
+    "170:7850",
+    "170:7851",
+    "170:7852",
+    "170:7853",
+    "170:7854",
+    "170:7855",
+    "170:7856",
+    "170:7857",
+    "170:7858",
+    "170:7859",
+    "170:8166",
+    "170:8167",
+    "170:8168",
+    "170:8169",
+    "170:8173",
+    "170:8174",
+    "170:8175",
+    "170:8176",
+    "170:8178",
+    "170:8179",
+    "170:8235",
+    "170:8236"
+  ],
+  "recursiveAuditNodeCount": 130,
+  "evidence": {
+    "ancestryAudit": "ancestry-audit.response.json",
+    "finalNativeAudit": "final-audit.response.json",
+    "tokenBindingAudit": "token-binding-audit.response.json",
+    "masterCreate": "master-create.response.json",
+    "sizingRepair": "master-sizing.response.json",
+    "codeBlockRepair": "codeblock-sizing.response.json",
+    "docsCreate": "docs-create.response.json",
+    "quoteTokenBinding": "quote-gap-binding.response.json",
+    "renders": {
+      "masterBoard": "markdownpreview-master-board.png",
+      "component": "markdownpreview-component.png",
+      "documentation": "markdownpreview-docs.png",
+      "metadata": "current-renders.json",
+      "responses": [
+        "final-master-board-render.response.json",
+        "final-component-render.response.json",
+        "final-docs-render.response.json"
+      ]
+    },
+    "nativeAuditRequest": "final-audit.request.json",
+    "tokenAuditRequest": "token-binding-audit.request.json",
+    "renderCaptureMethod": "figma_capture_screenshot / plugin_export_async"
+  },
+  "limitations": [
+    "The Figma example is an editable source-backed visual specimen, not a live execution of react-markdown. It does not claim to exercise Markdown parsing in the Figma canvas.",
+    "The image is the repository’s existing sample-cover.svg, used to show intrinsic image layout; MarkdownPreview accepts arbitrary Markdown image output subject to react-markdown URL filtering.",
+    "The GFM checkbox visuals are static in Figma; source generates disabled browser inputs.",
+    "The code sample is short, so the Figma pre frame shows no actual horizontal scroll bar; the frame has clipping and HUG height to represent source overflow:auto without inventing a max-height.",
+    "The Master frame uses 1,000 px as its specimen parent width; the component itself fills its parent, has no explicit minimum or maximum width, and HUGs content height."
+  ]
+}

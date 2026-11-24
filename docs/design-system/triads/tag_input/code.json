@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "task": "tag_input",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for TagInput and its internal Tag token. No product or Figma source was changed.",
+  "manifest": {
+    "path": "docs/design-system/triad-manifest.json",
+    "kind": "component",
+    "figmaKeys": [
+      "TagInput",
+      "Tag"
+    ],
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/tag-input.tsx"
+    ],
+    "componentKeyMapping": {
+      "TagInput": "The exported composite field.",
+      "Tag": "The internal <li> token inside TagInput. It is not a named React export or a standalone public component."
+    }
+  },
+  "api": {
+    "kind": "Controlled composite input that presents tags as tokens while storing one comma-separated string.",
+    "export": {
+      "name": "TagInput",
+      "path": "apps/cms/src/components/atoms/tag-input.tsx:29",
+      "barrel": "apps/cms/src/components/atoms/editor.ts:12",
+      "barrelContext": "Editor-only atom. Import from ../atoms/editor; this is intentionally not exported through the shell atoms/index.ts barrel.",
+      "propsType": "TagInputProps is module-private (tag-input.tsx:8-15).",
+      "refForwarding": false
+    },
+    "props": {
+      "value": "Required string containing comma-separated stored tags; parsed for display on every render.",
+      "onChange": "Required callback receiving the whole updated value as a normalized comma + space-separated string. Called for additions only when at least one new tag is accepted, and for every removal.",
+      "placeholder": "Optional string; default is Add a tag…; shown only when the parsed value has no tags.",
+      "readOnly": "Optional boolean; switches to static token display, or an em dash when empty. It is not a disabled prop.",
+      "required": "Optional boolean; forwarded as required to the inner Base UI input only while there are no existing tags. It is not a value-level required prop on the wrapper."
+    },
+    "notSupported": [
+      "children or slots",
+      "className",
+      "disabled",
+      "name",
+      "id",
+      "label",
+      "error",
+      "helper text",
+      "size or tone variants",
+      "public Tag component"
+    ],
+    "defaults": "Only placeholder defaults to Add a tag…. value and onChange are required. The component does not expose the inner draft, internal tag list, token rendering, or BaseInput props as public API.",
+    "childrenOrSlots": "None. The component owns the inner Base UI Input and token list; caller-side FormField provides label, description, required marker, and error context.",
+    "exactCallerJsx": "<FormField error={error} description={field.helpText} label={field.label} required={fieldReadOnly ? undefined : field.required}>\n  <TagInput\n    onChange={(next) => onUpdateValue(field.key, next)}\n    readOnly={fieldReadOnly}\n    required={field.required}\n    value={String(value ?? \"\")}\n  />\n</FormField>",
+    "callerPath": "apps/cms/src/components/editor/field-control.tsx:327-332",
+    "callerContext": "The schema marks tags as type=text, format=tags (packages/cms-schema/src/registry.ts:52). FieldControl passes external error, label and help text through FormField and maps TagInput onChange back to the field value. It omits the FormField required marker for read-only fields while still passing required to TagInput; TagInput itself has no editable input in readOnly mode."
+  },
+  "sourceBackedBehavior": {
+    "valueModel": {
+      "fact": "parseTags splits on commas and newlines, trims each part and drops blanks. serializeTags joins with comma + space. addTags appends trimmed nonblank tags and rejects duplicates case-insensitively with toLocaleLowerCase, including duplicates in the same incoming batch.",
+      "storageExamples": [
+        {
+          "stored": "care, Styling",
+          "displayedTags": [
+            "care",
+            "Styling"
+          ]
+        },
+        {
+          "stored": " care, ,\n styling ",
+          "parsedTags": [
+            "care",
+            "styling"
+          ]
+        },
+        {
+          "serialized": [
+            "care",
+            "Styling"
+          ],
+          "stored": "care, Styling"
+        }
+      ],
+      "source": "apps/cms/src/lib/tags.ts:6-37"
+    },
+    "add": "Enter or comma prevents its default, commits the trimmed nonblank draft, and clears the draft. Blur also commits a nonblank draft and clears it. Empty Enter/comma only clears the empty draft. The accepted tags are sent through onChange as the full normalized list.",
+    "paste": "A plain-text paste without comma or newline is left to the native input. A paste containing comma or newline is intercepted; the existing draft and pasted text are parsed together, then accepted values are committed and the draft is cleared.",
+    "duplicate": "Rejected duplicates do not call onChange. Existing matching tokens get a temporary cms-draft border and a visible Already added note. The note is aria-hidden so the aria-live status is not read twice. The temporary duplicate state clears after 2000ms or when the user changes the draft. A polite screen-reader status announces added tags, duplicate tags, and removals.",
+    "remove": "Each editable token has a type=button control with accessible name Remove tag {tag}; clicking removes that index and restores focus to the text input. Backspace removes the final token only when the draft is empty. Removals serialize the remaining tags and announce Removed {tag}.",
+    "focus": "Clicking the outer frame itself focuses the draft input. The outer frame uses :has(input:focus-visible) to show the focused border and 3px accent outline. Remove-button keyboard focus uses the shared focusRing utility.",
+    "required": "required is applied to the inner input only while there are no parsed tags, so a stored token satisfies the tag-field requirement. The surrounding FormField uses Base UI validationMode=onBlur and can mark the frame invalid when passed error.",
+    "readOnly": "With tags, renders a wrapping ul aria-label=Tags of static li tokens. With no tags, renders an inputVariants(tone=display) field containing an em dash. No BaseInput, remove buttons, draft state, add behavior, or disabled state is rendered.",
+    "stateOwnership": "Tags are derived from controlled value. Only draft text, temporary duplicate matches, and the live announcement are local component state."
+  },
+  "tokensAndGeometry": {
+    "outerEditableFrame": {
+      "classes": [
+        "inputVariants()",
+        "cms-control-frame",
+        "flex h-auto min-h-7 cursor-text flex-wrap items-center gap-1 py-0.5",
+        "has-[input:focus-visible]:border-cms-accent",
+        "has-[input:focus-visible]:outline-3 outline-solid outline-offset-0"
+      ],
+      "values": {
+        "width": "100% of caller-provided width (w-full from inputVariants); no fixed width or max width.",
+        "height": "HUG/content-driven, h-auto, with a 28px minimum (min-h-7), not fixed. Tokens and the input wrap; multiple content rows grow the frame.",
+        "minimumHeight": "28px (min-h-7)",
+        "framePadding": "8px horizontal from inputVariants px-2; vertical py-0.5 overrides inputVariants py-1 and yields 2px top and bottom.",
+        "border": "1px cms-line-strong (#373736)",
+        "radius": "cms radius, 4px (rounded-cms)",
+        "background": "cms-surface (#232323)",
+        "text": "cms-text (#EFEFEE)",
+        "font": "text-field, 11.5px / 18px, CMS sans family Inter with Avenir Next/system UI fallbacks.",
+        "wellShadow": "shadow-cms-well: inset 0px 2px 6px rgb(0 0 0 / 0.15)",
+        "normalFlowGap": "gap-1 = 4px between wrapped list, input, and visible duplicate note."
+      }
+    },
+    "editableTag": {
+      "sourceNode": "Internal li, not an exported component.",
+      "classes": [
+        "inline-flex h-5 pointer-coarse:h-10 max-w-full items-center gap-0.5 rounded-cms-sm border bg-cms-raised pl-2 text-ui text-cms-text transition-colors duration-150",
+        "border-cms-line-strong normally",
+        "border-cms-draft while a duplicate matches"
+      ],
+      "values": {
+        "height": "20px on normal pointer; 40px minimum on coarse pointer.",
+        "maxWidth": "100%; tag label itself truncates via .truncate.",
+        "gap": "2px (gap-0.5) between label and remove control.",
+        "padding": "8px left (pl-2); no right padding on li because the remove control provides the trailing area.",
+        "radius": "3px (rounded-cms-sm).",
+        "fill": "cms-raised (#2E2E2D).",
+        "border": "1px cms-line-strong (#373736), or cms-draft (#e7a15a) for the duplicate highlight.",
+        "text": "text-ui 11.5px / 16px; cms-text (#EFEFEE).",
+        "removeControl": "20x20px (size-5) normal pointer or 40x40px on coarse pointer; centered X icon explicitly set to 11px. Reuse the shared Icon/X master if represented in Figma, while recording the source's 11px Lucide use size."
+      }
+    },
+    "editableList": "ul is margin 0, padding 0, list-style none, flex-wrap, max-width 100%, and gap 4px. It only renders when tags exist.",
+    "draftInput": {
+      "classes": [
+        "h-5 min-w-24 flex-1 border-0 bg-transparent p-0 text-field text-cms-text outline-none placeholder:text-cms-subtle"
+      ],
+      "values": {
+        "height": "20px (h-5).",
+        "minimumWidth": "96px (min-w-24), flexes into available width.",
+        "font": "text-field 11.5px / 18px.",
+        "text": "cms-text (#EFEFEE); placeholder cms-subtle (#9A9A98).",
+        "placeholder": "Default Add a tag… when empty; hidden once tags are present."
+      }
+    },
+    "readOnly": {
+      "tagList": "ul wraps with gap 4px; each static li is inline-flex, fixed 20px high, rounded-cms-sm (3px), bg-cms-raised, px-2 (8px on both sides), text-ui 11.5px / 16px, cms-muted (#A8A8A7). The read-only ul does not set max-w-full and the li does not use the editable token's truncate class.",
+      "empty": "inputVariants(tone=display): full caller width, min-height 28px, 8px horizontal / 4px vertical padding, cms-surface background, cms-muted text; content is em dash (—)."
+    },
+    "invalidAndFocus": {
+      "invalid": "FormField error marks its Base UI Field.Root invalid. FormField's data-invalid descendant selector sets border-cms-danger on .cms-control-frame; source error text, when present, is separate content below. inputVariants also declares data-invalid/aria-invalid variants, but TagInput exposes neither prop and its visual frame error wiring is caller-owned.",
+      "focus": "Focused inner input triggers cms-accent (#2064EC) border and solid 3px outline at zero offset on the outer composite frame.",
+      "noDisabledVariant": "TagInput has no disabled prop and does not pass one to BaseInput. Do not present the shared inputVariants disabled styling as a TagInput API/state."
+    },
+    "source": [
+      {
+        "path": "apps/cms/src/components/atoms/tag-input.tsx",
+        "lines": "87-150",
+        "supports": "Editable and read-only DOM assembly, frame and token classes, X size, focus, required and live status behavior."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "14-15,49-52,133-155",
+        "supports": "focusRing, controlFrameClass, inputVariants geometry and display tone."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "10-25,34-43,58-79,98-100",
+        "supports": "CMS font families, semantic colors, type scale, radius and well shadow tokens."
+      }
+    ]
+  },
+  "states": {
+    "TagInput": "Default editable composition: outer input frame, optional tokens, inner draft input and optional duplicate notice. Geometry follows content, with a 28px minimum and full caller width.",
+    "Tag": "Internal editable token anatomy only: token text, optional duplicate highlight, and accessible remove button. This key must not be documented as a public Tag export or public standalone API.",
+    "empty": "No tokens; default placeholder appears in the draft input. If required, the inner input has required=true.",
+    "populated": "Existing tokens wrap in the list; draft input remains available and has no placeholder.",
+    "duplicate": "Matching existing token temporarily receives cms-draft border and visible Already added note; announcement is polite. Both visual notice and duplicate border clear after 2 seconds unless draft changes sooner.",
+    "readOnlyPopulated": "Static raised/muted tokens; no remove affordance or input.",
+    "readOnlyEmpty": "Display-tone field containing an em dash."
+  },
+  "acceptanceChecks": [
+    "Keep TagInput as the only exported API; model Tag as internal token anatomy, not a public component or variant prop.",
+    "Show real API and exact caller-owned FormField composition; do not invent children, slots, className, label, error, disabled, name, id or size props.",
+    "Use a content/HUG-height frame with min-height 28px and fill the provided width. A multi-row token list must grow vertically; do not impose fixed height.",
+    "Preserve source dimensions: frame px-2 and py-0.5 (8px horizontal / 2px vertical), 4px wrapping gap; token h-5 (20px; 40px on coarse pointer), gap-0.5 (2px), pl-2 (8px), rounded-cms-sm; draft h-5 / min-w-24 (20px / 96px).",
+    "Use semantic source tokens for frame, token, text, muted/placeholder, accent focus, and duplicate warning. Reuse the shared X icon master, while noting source sets it to 11px.",
+    "Document Enter/comma, blur, delimited paste, empty-input Backspace, remove-button behavior, duplicate rejection/feedback, normalization and comma-space serialization accurately.",
+    "Required only applies to the inner draft input when no tags exist. Read-only renders static tokens or an em dash and offers no editing affordance.",
+    "Invalid border belongs to the caller's FormField error state; do not expose an error prop on TagInput or invent an independent disabled state.",
+    "Verify the independent Tag and TagInput Figma keys against source API boundaries and exercise one-line and wrapped-token layouts at bounded widths."
+  ],
+  "verification": "Read-only inspection of the triad manifest, TagInput source, tag parsing helpers, shared field styles and theme tokens, FormField, editor barrel, field-control caller and schema sample. No product changes, Figma reads/writes, tests, builds or Git operations were performed."
+}

@@ -1,0 +1,201 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_clock",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/Clock matches the installed Lucide source geometry, canonical 16×16/1px catalog treatment, and shared Theme/color/text stroke binding. The existing master and one live component instance are preserved; the queued status render and editable family documentation are source-accurate.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "implementation": "node_modules/lucide-react/dist/esm/icons/clock.mjs:10-21 exports Clock as a forward-ref Lucide icon with a 24-unit source size, circle cx=12/cy=12/r=10, and path M12 6v6l4 2. The public ESM export and type declaration expose Clock; scripts/figma/icons.json contains the same geometry as a 24×24 static donor.",
+      "runtime": "The Lucide default SVG contract is viewBox 0 0 24 24, fill none, stroke currentColor, strokeWidth 2, round caps/joins, with SVG prop/ref forwarding. The donor's #000000 is a serialization placeholder.",
+      "callers": "apps/cms/src/components/atoms/status-meta.ts maps queued_to_publish and pending to Clock. apps/cms/src/components/atoms/status.tsx renders the status glyph aria-hidden at 13px; status text supplies accessible meaning. The default 2-unit source stroke at 13px is nominally 1.083px.",
+      "color": "Queued/pending wrappers use the pending semantic color; this caller color does not replace Clock SVG currentColor behavior."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "liveReads": [
+        {
+          "scope": "*",
+          "purpose": "Official use_figma ancestry read independently resolved the real ancestor PAGE before adopting a page scope."
+        },
+        {
+          "scope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+          "purpose": "Official use_figma read inspected the master, both vectors, live token aliases, editable shared Icons documentation and current layout under the scoped lock."
+        },
+        {
+          "scope": "*",
+          "purpose": "Official use_figma read resolved Theme/color/text and its Dark/Light aliases under the global lock."
+        },
+        {
+          "scope": "KYhh7BX4OwVVbUPkaRwN7Z/6:271",
+          "purpose": "Official use_figma read inspected the queued status examples and direct Clock instance reference; official screenshots captured the StatusBadge board and composed Status field."
+        },
+        {
+          "scope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+          "purpose": "Official Figma screenshot captured the live Clock catalog cell."
+        }
+      ],
+      "actualAncestorPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestorChain": [
+        "17:124 COMPONENT Icon/Clock",
+        "47:47 FRAME Icon/Clock",
+        "102:912 FRAME Icon row 3",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "master": {
+        "id": "17:124",
+        "componentKey": "8594efc1f755e4b70e474420b6fd96dbf99854a7",
+        "name": "Icon/Clock",
+        "type": "COMPONENT",
+        "bounds": "16×16",
+        "layout": "HORIZONTAL Auto Layout; both axis modes AUTO; HUG/HUG sizing",
+        "componentPropertyDefinitions": {},
+        "identity": "Existing component ID/key remained stable; it was not detached, replaced, or edited."
+      },
+      "vectors": [
+        {
+          "id": "17:126",
+          "sourcePrimitive": "circle cx=12, cy=12, r=10 scaled by 16/24",
+          "bounds": "x=1.333327, y=1.333346, width=13.333333, height=13.333333",
+          "path": "One closed cubic contour matching the source circle at 16/24 scale.",
+          "stroke": "1px, ROUND cap, ROUND join, CENTER alignment",
+          "strokeVariableAlias": "VariableID:6:216"
+        },
+        {
+          "id": "17:127",
+          "sourcePrimitive": "path M12 6v6l4 2 scaled by 16/24",
+          "bounds": "x=8, y=4, width=2.666667, height=5.333333",
+          "path": "M 0 0 L 0 4.0000001192092896 L 2.6666667461395264 5.333333492279053",
+          "stroke": "1px, ROUND cap, ROUND join, CENTER alignment",
+          "strokeVariableAlias": "VariableID:6:216"
+        }
+      ],
+      "componentReferences": {
+        "iconsPageDirectInstanceCount": "0 of 18 instances on page 46:79 directly reference 17:124.",
+        "verifiedUsage": {
+          "id": "127:2982",
+          "name": "Icon/Clock",
+          "type": "INSTANCE",
+          "mainComponentId": "17:124",
+          "mainComponentKey": "8594efc1f755e4b70e474420b6fd96dbf99854a7",
+          "container": "Option · Queued to publish (127:2981) inside the composed Status field (127:2940) on page 6:271."
+        },
+        "statusBadgeExamples": "Queued and Queued / Live instances (73:339, 73:357) remain linked to their StatusBadge masters and show source-matched 13px Clock vector artwork colored with Theme/color/pending. Those embedded vectors are source-sized copies rather than direct Icon/Clock instances; the separate Status field example above uses a direct linked Icon/Clock instance."
+      },
+      "foregroundToken": {
+        "variable": {
+          "id": "VariableID:6:216",
+          "name": "color/text",
+          "resolvedType": "COLOR",
+          "collection": "Theme (VariableCollectionId:6:97)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ]
+        },
+        "modes": {
+          "Dark": "6:6 → color/neutral/efefee (#EFEFEE)",
+          "Light": "6:7 → color/neutral/1a1a19 (#1A1A19)"
+        },
+        "binding": "Both master vector stroke paints bind color/text. The resolved dark paint equals #EFEFEE."
+      },
+      "statusComposition": {
+        "queuedInstance": {
+          "id": "73:339",
+          "mainComponentId": "7:290",
+          "label": "Queued to publish",
+          "width": 122,
+          "height": 16,
+          "clockArtwork": "13px circle + hand vectors; 1.083px stroke; pending variable VariableID:6:226"
+        },
+        "queuedLiveInstance": {
+          "id": "73:357",
+          "mainComponentId": "25:36",
+          "label": "Queued to publish",
+          "width": 122,
+          "height": 16,
+          "clockArtwork": "13px circle + hand vectors; 1.083px stroke; pending variable VariableID:6:226"
+        },
+        "accessibility": "Non-compact badge artwork is decorative; the visible label provides meaning. Source behavior preserves the words ‘to publish’ to assistive technology when narrow layout shows ‘Queued’."
+      },
+      "documentation": {
+        "iconsBoard": "47:2 on page 46:79; live frame uses VERTICAL Auto Layout and HUG height.",
+        "syncStatus": {
+          "id": "I47:5;56:15",
+          "text": "Design ahead",
+          "result": "Truthful: the catalog is 16×16/1px while React source remains 24×24/strokeWidth 2 and product callsites commonly render at 13px."
+        },
+        "editableSource": {
+          "id": "I47:5;56:16",
+          "type": "TEXT",
+          "text": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx"
+        },
+        "editableCode": {
+          "id": "I47:10;38:57",
+          "type": "TEXT",
+          "text": "import { Database, FileText, Settings2 } from \"lucide-react\";\n\n{tabs.map(({ id, label, icon: Icon }) => (\n  <button key={id} type=\"button\">\n    <Icon size={14} />\n    {label}\n  </button>\n))}",
+          "result": "Live editable JSX uses real Lucide named imports, mapping, and button composition."
+        },
+        "sourceSizingNote": "Live editable text states the 16px/1px master, 24×24/strokeWidth 2 source, common size={13} with ~1.08px stroke, 11–22px caller range, and Design ahead status.",
+        "currentGridCount": "0 GRID layout frames were found in the live Icons board subtree; catalog and parent remain H/V Auto Layout with HUG content height."
+      }
+    },
+    "render": {
+      "catalogCell": {
+        "nodeId": "47:47",
+        "dimensions": "131×40",
+        "image": "/tmp/three-acts-figma-triads/glyph_clock/verify-live.png",
+        "observations": [
+          "The 16px Clock and Clock label are visible in the live catalog cell.",
+          "Circle and two-part hand are not clipped or obscured."
+        ]
+      },
+      "statusField": {
+        "nodeId": "127:2940",
+        "dimensions": "984×394",
+        "image": "/tmp/three-acts-figma-triads/glyph_clock/status-field-live.png",
+        "observations": [
+          "The open Select option shows the linked 16px Icon/Clock instance alongside ‘Queued to publish’.",
+          "The option and label are legible, with no overlap or clipping."
+        ]
+      },
+      "statusBoard": {
+        "nodeId": "45:158",
+        "dimensions": "1048×1212",
+        "image": "/tmp/three-acts-figma-triads/glyph_clock/status-board-live.png",
+        "observations": [
+          "Queued and Queued / Live status examples show the blue clock glyph with readable ‘Queued to publish’ text.",
+          "The board documents StatusGlyph accessible-name ownership and StatusBadge label behavior."
+        ]
+      }
+    }
+  },
+  "checks": {
+    "SourceApiAndGeometry": "PASS — Clock is the installed named Lucide SVG export; the live master has the matching circle and hand with no extra or missing primitives.",
+    "ActualPageAncestry": "PASS — independent live traversal resolved the actual target page as Icons 46:79 and its scope matches the registered page.",
+    "MasterIdentityAndReference": "PASS — existing 17:124 component ID/key is unchanged; a live 16px Icon/Clock instance 127:2982 resolves to that same master.",
+    "CatalogSizeStrokeAndColor": "PASS — 16×16 master; both vectors are 1px, round capped/joined, and bind to Theme/color/text with STROKE_COLOR scope.",
+    "SourceDesignReconciliation": "PASS — the Icons board truthfully says Design ahead and distinguishes the catalog treatment from 13px source callsites.",
+    "CallerStatusAndAccessibility": "PASS — queued and pending mappings, pending semantic color, aria-hidden glyph, and readable status label match the real source composition.",
+    "AutoLayoutAndGrid": "PASS — target and catalog content use H/V Auto Layout and HUG; no GRID frames were found in the live Icons board.",
+    "RenderedProof": "PASS — fresh official screenshots of the glyph cell, composed Status field, and StatusBadge documentation render cleanly.",
+    "ProductSourceChanged": false,
+    "FigmaNodesChangedByVerifier": false
+  },
+  "findings": [],
+  "limitations": [
+    "The live Icons wrapper frame is 1280×2130, while glyph_clock/design.json revision 1 recorded 1280×1526. The live wrapper remains HUG, the target cell is unchanged, and the difference is consistent with other glyph documentation being added after that snapshot; it does not affect Icon/Clock acceptance.",
+    "The reusable StatusBadge specimens contain their own source-sized Clock vectors rather than linked Icon/Clock instances. Their two primitives, 13px sizing, 1.083px stroke, pending token, and visible label match the current StatusBadge source; the separate Status field specimen provides a direct linked reference to the Icon/Clock master."
+  ]
+}

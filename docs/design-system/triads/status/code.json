@@ -1,0 +1,433 @@
+{
+  "agent": "status_code",
+  "scope": "read_only_product_source",
+  "component": {
+    "name": "StatusBadge / StatusGlyph",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/status.tsx",
+      "apps/cms/src/components/atoms/status-meta.ts",
+      "apps/cms/src/components/atoms/styles.ts",
+      "apps/cms/src/components/atoms/index.ts",
+      "apps/cms/src/theme.css",
+      "packages/cms-schema/src/types.ts"
+    ],
+    "publicExports": {
+      "fromAtomsBarrel": [
+        "StatusBadge",
+        "StatusGlyph",
+        "StatusPill"
+      ],
+      "StatusPill": "Alias to StatusBadge, retained for existing call sites; identical runtime implementation.",
+      "fromAtomsBarrelStatusMeta": [
+        "LIVE_MARKER_HINT",
+        "showsLiveMarker",
+        "statusDescriptions",
+        "statusGlyphs",
+        "statusLabels",
+        "statusShortLabels",
+        "statusSummary",
+        "toneGlyphs"
+      ],
+      "privateTypes": [
+        "PublishStatusBadgeProps",
+        "ToneBadgeProps",
+        "StatusBadgeProps"
+      ],
+      "sourceEvidence": [
+        "apps/cms/src/components/atoms/index.ts:20-21",
+        "apps/cms/src/components/atoms/status.tsx:9-103"
+      ]
+    },
+    "statusDomain": {
+      "PublishStatus": [
+        "published",
+        "draft",
+        "queued_to_publish",
+        "not_published"
+      ],
+      "source": "packages/cms-schema/src/types.ts:14",
+      "meaning": "Published is current on the site; draft differs from the live snapshot (or has none); queued_to_publish promotes on the next site publish; not_published has no live snapshot and is not on the site. The source schema says clients cannot set published directly.",
+      "ListColumnTone": [
+        "success",
+        "pending",
+        "attention",
+        "danger",
+        "neutral"
+      ],
+      "toneSource": "packages/cms-schema/src/types.ts:259"
+    },
+    "props": {
+      "StatusBadge.publishStatusBranch": {
+        "status": {
+          "type": "PublishStatus",
+          "required": true
+        },
+        "live": {
+          "type": "boolean | undefined",
+          "required": false,
+          "meaning": "Caller passes whether the record has a liveValues snapshot."
+        },
+        "compact": {
+          "type": "boolean | undefined",
+          "required": false,
+          "meaning": "Glyph and optional live dot only; badge wrapper is aria-hidden and the caller must supply the full status by tooltip/accessibility description."
+        },
+        "className": {
+          "type": "string | undefined",
+          "required": false,
+          "meaning": "Merged onto the outer span with cn()."
+        }
+      },
+      "StatusBadge.toneBranch": {
+        "tone": {
+          "type": "ListColumnTone",
+          "required": true
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        },
+        "className": {
+          "type": "string | undefined",
+          "required": false
+        },
+        "meaning": "Any non-publish state such as order fulfilment/payment; one fixed 13px tone glyph plus caller label. This branch has no compact/live prop and no built-in tooltip."
+      },
+      "StatusGlyph": {
+        "status": {
+          "type": "PublishStatus",
+          "required": true
+        },
+        "size": {
+          "type": "number",
+          "required": false,
+          "default": 13,
+          "meaning": "Passed to the selected Lucide icon size prop."
+        },
+        "meaning": "Colored status glyph only, with no label, live marker, or className prop."
+      }
+    }
+  },
+  "visualContract": {
+    "publishStatuses": [
+      {
+        "key": "Status/Published",
+        "status": "published",
+        "label": "Published",
+        "shortLabel": "Published",
+        "description": "On the site and up to date",
+        "glyph": "CircleCheck (lucide-react)",
+        "colorToken": "Theme/color/success",
+        "cssToken": "--color-cms-success",
+        "cssValueDark": "#7FD3A0",
+        "liveMarker": false
+      },
+      {
+        "key": "Status/Draft",
+        "status": "draft",
+        "label": "Draft",
+        "shortLabel": "Draft",
+        "description": "Edited, not yet queued; any live version stays on the site",
+        "glyph": "PencilLine (lucide-react)",
+        "colorToken": "Theme/color/draft",
+        "cssToken": "--color-cms-draft",
+        "cssValueDark": "#E7A15A",
+        "liveMarker": false
+      },
+      {
+        "key": "Status/Queued",
+        "status": "queued_to_publish",
+        "label": "Queued to publish",
+        "shortLabel": "Queued",
+        "description": "Goes live at the next site publish",
+        "glyph": "Clock (lucide-react)",
+        "colorToken": "Theme/color/pending",
+        "cssToken": "--color-cms-pending",
+        "cssValueDark": "#9CC2E8",
+        "liveMarker": false
+      },
+      {
+        "key": "Status/Unpublished",
+        "status": "not_published",
+        "label": "Unpublished",
+        "shortLabel": "Unpublished",
+        "description": "Not on the site",
+        "glyph": "EyeOff (lucide-react)",
+        "colorToken": "Theme/color/muted",
+        "cssToken": "--color-cms-muted",
+        "cssValueDark": "#A8A8A7",
+        "liveMarker": false
+      },
+      {
+        "key": "Status/Draft/Live",
+        "status": "draft",
+        "label": "Draft",
+        "shortLabel": "Draft",
+        "glyph": "PencilLine (lucide-react)",
+        "colorToken": "Theme/color/draft",
+        "liveMarker": true,
+        "accessibleSummary": "Draft, live version on the site"
+      },
+      {
+        "key": "Status/Queued/Live",
+        "status": "queued_to_publish",
+        "label": "Queued to publish",
+        "shortLabel": "Queued",
+        "glyph": "Clock (lucide-react)",
+        "colorToken": "Theme/color/pending",
+        "liveMarker": true,
+        "accessibleSummary": "Queued to publish, live version on the site"
+      }
+    ],
+    "liveMarkerRule": "Boolean(live) && (status === 'draft' || status === 'queued_to_publish'). Published and Unpublished never show the marker even if live=true is passed.",
+    "liveMarkerAppearance": {
+      "shape": "6px circle (size-1.5), 1px border, absolute at wrapper bottom/right with -2px right offset.",
+      "fill": "Theme/color/success / --color-cms-success (#7FD3A0 in dark CMS theme).",
+      "border": "Theme/color/surface / --color-cms-surface (#232323), separating dot from the status icon.",
+      "forcedColors": "forced-color-adjust:none; background becomes Highlight.",
+      "accessibleHint": "LIVE_MARKER_HINT = 'A published version is on the site. These changes aren’t live until published.' The dot has role=img and aria-label='Live version on the site'."
+    },
+    "glyphs": {
+      "badgeGlyphSize": "13px Lucide SVG, shrink-0, inside a 16px (size-4) inline-flex centered wrapper; badge wrapper does not set SVG stroke explicitly, so Lucide default stroke applies.",
+      "StatusGlyphDefaultSize": "13px; caller can pass any numeric size.",
+      "shapesPreserveMeaning": "Shape differs across statuses as well as color; source comment specifically expects distinction in forced-colors where colors flatten.",
+      "sharedIconCatalogNote": "Source status icon usage is 13px Lucide. Shared Figma icon masters are 16px / 1px optical stroke per triad coordination; that is a known design/source geometry difference. Status component does not import or resize a Figma icon master."
+    },
+    "layout": {
+      "outer": "inline-flex min-w-0 max-w-full items-center gap-1.5 text-ui; no pill fill, outer border, padding, or fixed width/height. Inline content-hugging, capped at available width.",
+      "standardBadgeGap": "6px (gap-1.5; Base/number/6), between 16px glyph wrapper and label.",
+      "compactBadge": "Same outer base but adds gap-0 and className; 16px glyph wrapper only, no label; wrapper is aria-hidden.",
+      "glyphWrapper": "16x16px (size-4), shrink-0, inline-flex, centered, relative.",
+      "label": "min-w-0 truncate; queued label shows 'Queued' below lg with a screen-reader-only ' to publish' suffix, and 'Queued to publish' at lg and above.",
+      "lineHeight": "text-ui supplies 11.5px font size / 16px line height; no explicit weight. Overall standard badge is at least the text line box; no fixed height declared.",
+      "StatusGlyphWrapper": "statusTextVariants with gap-0; no explicit geometry beyond icon size and text-ui line height."
+    },
+    "toneBranch": {
+      "toneGlyphs": {
+        "success": "CircleCheck",
+        "pending": "Clock",
+        "attention": "CircleDot",
+        "danger": "CircleX",
+        "neutral": "CircleMinus"
+      },
+      "toneColors": {
+        "success": "Theme/color/success",
+        "pending": "Theme/color/pending",
+        "attention": "Theme/color/draft",
+        "danger": "Theme/color/danger",
+        "neutral": "Theme/color/muted"
+      },
+      "geometry": "Same inline-flex text-ui / 6px gap; icon fixed 13px shrink-0, then caller-provided truncating label. The target keys describe publish statuses; do not invent additional status master keys for this branch."
+    }
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css; docs/design-system/figma-variables.json; apps/cms/src/components/atoms/styles.ts",
+    "colors": {
+      "published": {
+        "figma": "Theme/color/success",
+        "variableId": "VariableID:6:224",
+        "dark": "#7FD3A0",
+        "lightAlias": "Base/color/green/217a47"
+      },
+      "draft": {
+        "figma": "Theme/color/draft",
+        "variableId": "VariableID:6:225",
+        "dark": "#E7A15A",
+        "lightAlias": "Base/color/orange/925217"
+      },
+      "queued": {
+        "figma": "Theme/color/pending",
+        "variableId": "VariableID:6:226",
+        "dark": "#9CC2E8",
+        "lightAlias": "Base/color/blue/275f98"
+      },
+      "unpublished": {
+        "figma": "Theme/color/muted",
+        "variableId": "VariableID:6:217",
+        "dark": "#A8A8A7",
+        "lightAlias": "Base/color/neutral/5e5e59"
+      },
+      "liveDotBorder": {
+        "figma": "Theme/color/surface",
+        "variableId": "VariableID:6:208",
+        "dark": "#232323"
+      },
+      "toneDanger": {
+        "figma": "Theme/color/danger",
+        "variableId": "VariableID:6:227",
+        "dark": "#E4715C"
+      }
+    },
+    "typography": {
+      "fontFamily": {
+        "figma": "Base/typography/family/sans",
+        "variableId": "VariableID:6:186",
+        "source": "Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif"
+      },
+      "fontSize": {
+        "figma": "Base/typography/size/11_5",
+        "variableId": "VariableID:6:190",
+        "value": "11.5px"
+      },
+      "lineHeight": {
+        "figma": "Base/typography/line-height/16",
+        "variableId": "VariableID:6:197",
+        "value": "16px"
+      }
+    },
+    "geometry": {
+      "gap": {
+        "figma": "Base/number/6",
+        "variableId": "VariableID:8:2",
+        "value": "6px (Tailwind gap-1.5)"
+      },
+      "glyphWrapper": "16px = size-4; direct Tailwind geometry, no component-specific public size prop.",
+      "iconSize": {
+        "figma": "Base/number/13",
+        "variableId": "VariableID:7:2",
+        "value": "13px Lucide size"
+      },
+      "liveDot": "6px = size-1.5; inset/border per CSS classes; no status-specific Layout token is sourced."
+    },
+    "themeBoundary": "Product CSS defines the dark CMS palette. Figma Theme has Dark/Light aliases, but the product component source does not declare a separate Light-mode behavior or theme switch."
+  },
+  "implementationFacts": {
+    "exactStatusGlyphAssembly": "const Glyph = statusGlyphs[status]; return (<span className={cn(statusTextVariants({ status }), 'gap-0')}><Glyph aria-hidden=\"true\" className=\"shrink-0\" size={size} /></span>);",
+    "exactStandardBadgeAssembly": "const Glyph = statusGlyphs[status]; const marker = showsLiveMarker(status, live); return (<span className={cn(statusTextVariants({ status }), className)}><span className=\"relative inline-flex size-4 shrink-0 items-center justify-center\"><Glyph aria-hidden=\"true\" className=\"shrink-0\" size={13} />{marker ? <Tooltip content={LIVE_MARKER_HINT}><span aria-label=\"Live version on the site\" className={liveMarkerClass} role=\"img\" /></Tooltip> : null}</span><span className=\"min-w-0 truncate\">{status === 'queued_to_publish' ? <><span className=\"lg:hidden\">Queued<span className=\"sr-only\"> to publish</span></span><span className=\"hidden lg:inline\">{statusLabels[status]}</span></> : statusLabels[status]}</span></span>);",
+    "accessibility": "Regular publish badge exposes text label; status SVG is aria-hidden; live dot is role=img and has an accessible name. Compact badge hides itself from AT, so row/caller supplies tooltip and/or statusSummary as an accessible description. StatusGlyph icon is aria-hidden and carries no text label; its caller must provide meaning.",
+    "tooltip": "Live-dot Tooltip content uses LIVE_MARKER_HINT. Tooltip component uses Base UI, shared 400ms provider delay, bottom side by default and 6px side offset; not a StatusBadge size/layout prop.",
+    "responsive": "StatusBadge's Queued label changes at lg: 'Queued' plus sr-only ' to publish' below lg, full text at lg+. Compact badge always has no visible text. No other status-specific breakpoints."
+  },
+  "useSites": [
+    {
+      "source": "apps/cms/src/components/workspace/record-table.tsx:246-247",
+      "jsx": "return <StatusBadge live={Boolean(record.liveValues)} status={record.publishStatus} />;",
+      "context": "Regular full publish badge in table cell."
+    },
+    {
+      "source": "apps/cms/src/components/workspace/record-table.tsx:270",
+      "jsx": "return label ? <StatusBadge label={label} tone={column.tones?.[String(value)] ?? 'neutral'} /> : null;",
+      "context": "Public tone/label branch for generic badge-valued columns; tone defaults to neutral."
+    },
+    {
+      "source": "apps/cms/src/components/workspace/record-list-pane.tsx:52-70",
+      "jsx": "const summary = publishable ? statusSummary(record.publishStatus, Boolean(record.liveValues)) : '';\n<Tooltip content={summary} side=\"right\">{row containing <StatusBadge compact live={Boolean(record.liveValues)} status={record.publishStatus} /> and an sr-only statusSummary description}</Tooltip>",
+      "context": "Compact glyph/dot at record-row end; row tooltip and aria-describedby provide full status."
+    },
+    {
+      "source": "apps/cms/src/components/settings/page-settings/page-list.tsx:59-77",
+      "jsx": "<StatusBadge compact live={Boolean(page.liveValues)} status={page.publishStatus} />",
+      "context": "Page list compact badge; row tooltip plus screen-reader summary provides context."
+    },
+    {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:675-689",
+      "jsx": "<StatusPill compact live={hasLive} status={status} />\n<span className=\"sr-only\">{statusSummary(status, hasLive)}</span>\n<span aria-hidden=\"true\" className=\"hidden min-[600px]:inline text-ui text-cms-muted\">{shortLabel}</span>",
+      "context": "Compact editor header uses glyph plus screen-reader full summary, adding a separate short text label from 600px. Wider editor header uses full StatusPill."
+    },
+    {
+      "source": "apps/cms/src/components/workspace/record-filters.tsx:14-19",
+      "jsx": "icon: <StatusGlyph status={status} />, description: `${statusDescriptions[status]}.`",
+      "context": "Publish-status Select options use the standalone glyph with label/description provided by Select."
+    },
+    {
+      "source": "apps/cms/src/components/settings/page-settings/page-list.tsx:19-21",
+      "jsx": "icon: showStatus ? <StatusGlyph status={page.publishStatus} /> : undefined",
+      "context": "StatusGlyph is also used as a list-row icon; row accessible name includes statusSummary."
+    },
+    {
+      "source": "apps/cms/src/components/editor/reference-control.tsx:57-71",
+      "context": "Related-record options reuse statusSummary/statusShortLabels but manually compose their own status dot and label; this is not a StatusBadge API."
+    }
+  ],
+  "currentFigmaLedger": {
+    "source": "docs/design-system/figma-state.json",
+    "registeredKeys": {
+      "Status/Published": "7:280",
+      "Status/Draft": "7:285",
+      "Status/Queued": "7:290",
+      "Status/Unpublished": "7:295",
+      "Status/Draft/Live": "25:30",
+      "Status/Queued/Live": "25:36"
+    },
+    "sourceMap": "docs/design-system/component-source-map.json maps the four base keys and two Live variants to apps/cms/src/components/atoms/status.tsx; current live artifact must still be inspected before design changes."
+  },
+  "designAcceptance": [
+    "Represent exactly the six registered publish-status cases: Published, Draft, Queued, Unpublished, Draft/Live, Queued/Live; live markers occur only on draft/queued states when a liveValues snapshot exists.",
+    "Use public labels exactly: Published, Draft, Queued to publish, Unpublished; queued may render as Queued plus a screen-reader-only ' to publish' below lg, and full 'Queued to publish' at lg and above. The short-label helper returns Queued.",
+    "Match each published-state glyph and semantic color from status-meta/styles: CircleCheck/success, PencilLine/draft, Clock/pending, EyeOff/muted. The live dot uses success fill and surface border; preserve its forced-colors Highlight behavior.",
+    "Keep badge content-hugging with 11.5px / 16px product UI text; 6px icon-label gap; 16px centered glyph wrapper; 13px Lucide SVG. There is no outer pill fill/border/padding, no fixed overall height, and no public size prop on StatusBadge.",
+    "Keep StatusGlyph as a standalone colored shape only (status required, optional numeric size default 13); accessible text remains caller-owned.",
+    "Do not conflate the badge's live marker tooltip with the whole status label. For compact, show glyph + optional dot only and preserve caller-provided row tooltip / statusSummary.",
+    "StatusBadge also has a public {label, tone, className?} branch for generic table badges; it uses CircleCheck/Clock/CircleDot/CircleX/CircleMinus at 13px with success/pending/draft/danger/muted colors. Do not imply this branch is a PublishStatus state or create new Figma keys for it.",
+    "Source StatusBadge icons are 13px Lucide, while the shared Figma icon catalog is 16px/1px optical-stroke; document any design change as a source/design difference rather than silently claiming source parity.",
+    "Source has no light-theme-specific runtime mapping, hover/pressed/disabled/loading variant, caller size control, or badge background/border API. Do not add those as product states."
+  ],
+  "sourceEvidence": [
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "lines": "1-23, 25-42, 44-103",
+      "supports": "Private prop types, status/tone branches, glyph size, live marker, compact accessibility, queued responsiveness, and legacy alias."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status-meta.ts",
+      "lines": "4-65",
+      "supports": "Public labels, short labels, descriptions, status glyph map, live-marker predicate/summary, tone icon map."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "157-181",
+      "supports": "Badge/glyph inline layout, text-ui typography, status colors and tone colors."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "lines": "20-21",
+      "supports": "Public barrel exports."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-12, 22-24, 40-42, 62-65",
+      "supports": "Font family, neutral/status CSS colors, and product UI typography."
+    },
+    {
+      "path": "packages/cms-schema/src/types.ts",
+      "lines": "1-15, 259",
+      "supports": "PublishStatus meanings and ListColumnTone union."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx",
+      "lines": "246-247, 270",
+      "supports": "Regular publish badge and tone/label branch caller composition."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+      "lines": "52-70",
+      "supports": "Compact badge in a row with tooltip and accessible description."
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+      "lines": "19-21, 59-77",
+      "supports": "StatusGlyph and compact StatusBadge list usage."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "675-689",
+      "supports": "Compact/full editor header status presentation."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-filters.tsx",
+      "lines": "8-19",
+      "supports": "Select option glyph, label, and description composition."
+    },
+    {
+      "path": "docs/design-system/figma-variables.json",
+      "lines": "variable names/IDs",
+      "supports": "Semantic color/type/geometry token IDs and current light aliases."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "lines": "340-343, 448-449",
+      "supports": "Current registered component keys and IDs (lookup only; inspect live Figma before relying on geometry)."
+    }
+  ],
+  "verification": "Read-only source and design-ledger inspection only. No product source, Figma content, tests, or build output changed or run."
+}

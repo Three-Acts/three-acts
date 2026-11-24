@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "task": "field_control",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "sourceArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/code.json",
+    "sha256": "ffab1c6e42a863701ca50622af7039ffa970da3ff7990e1ecc4785468122e113"
+  },
+  "authority": "Built from the regenerated FieldControl source contract and live Three Acts documentation conventions. FieldControl has no mapped public master; this design is a docs-only section with one real source branch composition.",
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "docsBoard": {
+      "pageId": "6:272",
+      "boardId": "170:7342"
+    },
+    "ownershipBoundary": "FieldControl owns its docs board and source contract only. The root is not a FieldControl component/master. FormField and Input instances remain dependencies owned by their own component triads."
+  },
+  "sourceTruth": {
+    "export": "Visual React schema-dispatch renderer/composer. Output varies by CmsField schema and delegated control; there is no single root geometry.",
+    "publicApi": "FieldControl with a fixed prop object. No children, render prop, named slots, FieldControl.Root/Label/Control, or public branch variants.",
+    "branchExample": "The provided demo fixture has a required text field named Text with helpText `A short title or single line of content.` and sample value `A place for the next idea`. Its exact FieldControl branch composes FormField and Input.",
+    "apiExample": "<FieldControl\n  field={{ key: 'title', label: 'Text', type: 'text', required: true, helpText: 'A short title or single line of content.' }}\n  onAssetUpload={uploadAsset}\n  onGalleryItemUpload={uploadGalleryItem}\n  onGalleryUpload={uploadGallery}\n  onUpdateValue={updateValue}\n  recordId=\"field-demo-001\"\n  uploadingField={null}\n  value=\"A place for the next idea\"\n/>",
+    "branchStructure": "The text branch emits FormField(label, helpText, required) containing Input(type=text, required, controlled value, update callback). These are real branch composition; they are not FieldControl anatomy or exported subcomponents.",
+    "precedenceCaveat": "Effective readOnly is processed before editable text/textarea/boolean/number/select/slug/fallback branches, while semantic markdown/link/media/JSON/rich-text/tags branches occur first. Generic read-only sets `shown = value || fallback`, so numeric zero becomes an em dash. Preserve this source behavior if documenting it.",
+    "sizing": "No unified FieldControl size, height, width, or max-width. FormField is content-driven; ordinary Input fills its parent with a 28px minimum; textarea branch minima are 88px compact and 288px long. Use only selected branch source geometry."
+  },
+  "preparedNativeInspection": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "transport": "shared-native-desktop via desktop-call.mjs; broker manages GLOBAL FIFO lease",
+    "leaseScope": "*",
+    "readOnlyScript": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/inspect-request.js",
+    "scriptPurpose": "Locate the live Components — Fields PAGE and actual ancestry, inspect reusable documentation nodes and current FieldControl board, and export current native proof.",
+    "executionState": "COMPLETED: successful shared-broker inspection confirmed PAGE 6:272 > DOCUMENT 0:0 and the current FieldControl docs board. Later label-only mutation is recorded separately."
+  },
+  "nativeAttempt": {
+    "status": "RECOVERED_SUCCESS",
+    "initialBuildError": {
+      "error": "TypeError: not a function",
+      "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-initial-build-error.response.json",
+      "cause": "The cleanup loop called findAll on the TEXT node States, which has no ChildrenMixin.",
+      "disposition": "Inspected the partial board before retrying and preserved its source content."
+    },
+    "recovery": {
+      "requestPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/recover-partial-board.request.json",
+      "preflightPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/recover-partial-board.preflight.json",
+      "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-recovery-response.json",
+      "status": "PASS"
+    },
+    "finalLabelUpdate": {
+      "requestPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/rename-layer-labels.request.json",
+      "preflightPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/rename-layer-labels.preflight.json",
+      "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-final-labels.response.json",
+      "changedNodeIds": [
+        "170:7344",
+        "170:7365"
+      ],
+      "status": "PASS"
+    }
+  },
+  "nativeEvidence": {
+    "actualPageAncestry": "PASS: PAGE 6:272 Components — Fields > DOCUMENT 0:0 Three Acts.",
+    "boardId": "170:7342",
+    "createdNodeIds": [
+      "170:7342",
+      "170:7343",
+      "170:7344",
+      "170:7345",
+      "I170:7345;56:10",
+      "I170:7345;56:11",
+      "I170:7345;56:12",
+      "170:7346",
+      "170:7347",
+      "I170:7347;38:57",
+      "170:7365",
+      "170:7380",
+      "I170:7380;98:3208",
+      "I170:7380;10:252",
+      "I170:7380;98:3209",
+      "I170:7380;98:3207",
+      "I170:7380;62:574",
+      "I170:7380;62:574;61:275",
+      "170:7348",
+      "170:7349",
+      "170:7350",
+      "170:7351",
+      "170:7352",
+      "I170:7352;61:275",
+      "170:7353",
+      "170:7354",
+      "170:7355",
+      "I170:7355;61:277",
+      "170:7356",
+      "170:7357",
+      "170:7358",
+      "I170:7358;61:279",
+      "170:7359",
+      "170:7360",
+      "170:7361",
+      "I170:7361;61:281",
+      "170:7362",
+      "170:7363",
+      "170:7364",
+      "I170:7364;61:283",
+      "170:7366",
+      "I170:7366;10:248",
+      "I170:7366;98:3204",
+      "I170:7366;62:572",
+      "I170:7366;62:572;61:275"
+    ],
+    "activeNodeIds": [
+      "170:7342",
+      "170:7343",
+      "170:7344",
+      "170:7345",
+      "I170:7345;56:10",
+      "I170:7345;56:11",
+      "I170:7345;56:12",
+      "170:7346",
+      "170:7347",
+      "I170:7347;38:57",
+      "170:7365",
+      "170:7380",
+      "I170:7380;98:3208",
+      "I170:7380;10:252",
+      "I170:7380;98:3209",
+      "I170:7380;98:3207",
+      "I170:7380;62:574",
+      "I170:7380;62:574;61:275"
+    ],
+    "changedNodeIds": [
+      "170:7342",
+      "170:7343",
+      "170:7344",
+      "170:7345",
+      "I170:7345;56:10",
+      "I170:7345;56:11",
+      "I170:7345;56:12",
+      "170:7346",
+      "170:7347",
+      "I170:7347;38:57",
+      "170:7365",
+      "170:7380",
+      "I170:7380;98:3208",
+      "I170:7380;10:252",
+      "I170:7380;98:3209",
+      "I170:7380;98:3207",
+      "I170:7380;62:574",
+      "I170:7380;62:574;61:275",
+      "170:7348",
+      "170:7349",
+      "170:7350",
+      "170:7351",
+      "170:7352",
+      "I170:7352;61:275",
+      "170:7353",
+      "170:7354",
+      "170:7355",
+      "I170:7355;61:277",
+      "170:7356",
+      "170:7357",
+      "170:7358",
+      "I170:7358;61:279",
+      "170:7359",
+      "170:7360",
+      "170:7361",
+      "I170:7361;61:281",
+      "170:7362",
+      "170:7363",
+      "170:7364",
+      "I170:7364;61:283",
+      "170:7366",
+      "I170:7366;10:248",
+      "I170:7366;98:3204",
+      "I170:7366;62:572",
+      "I170:7366;62:572;61:275"
+    ],
+    "removedTemplateNodeIds": [
+      "170:7348",
+      "170:7349",
+      "170:7350",
+      "170:7351",
+      "170:7352",
+      "I170:7352;61:275",
+      "170:7353",
+      "170:7354",
+      "170:7355",
+      "I170:7355;61:277",
+      "170:7356",
+      "170:7357",
+      "170:7358",
+      "I170:7358;61:279",
+      "170:7359",
+      "170:7360",
+      "170:7361",
+      "I170:7361;61:281",
+      "170:7362",
+      "170:7363",
+      "170:7364",
+      "I170:7364;61:283",
+      "170:7366",
+      "I170:7366;10:248",
+      "I170:7366;98:3204",
+      "I170:7366;62:572",
+      "I170:7366;62:572;61:275"
+    ],
+    "composition": "PASS: the required Text branch is rendered from the real FormField/Required instance (10:251), with its nested linked Input/Default instance (61:274). It is labeled as selected branch output, not FieldControl anatomy or a public slot.",
+    "editableSource": "PASS: reused Doc / Code sync and Doc / Code example instances; the source path and snippet remain editable instance properties.",
+    "recursiveLayoutAudit": {
+      "totalDescendantNodes": 17,
+      "totalCurrentBoardNodes": 18,
+      "gridCount": 0,
+      "gridNodes": [],
+      "verticalHugViolations": [],
+      "rootIsVerticalAutoLayoutAndHugHeight": true,
+      "boardWidthIsDocumentationColumn": "The 1048px board width matches the existing documentation column; it is not claimed as a FieldControl export width.",
+      "boundVariableAliasIds": [
+        "VariableID:18:24",
+        "VariableID:38:31",
+        "VariableID:38:32",
+        "VariableID:43:54",
+        "VariableID:6:186",
+        "VariableID:6:187",
+        "VariableID:6:190",
+        "VariableID:6:197",
+        "VariableID:6:198",
+        "VariableID:6:203",
+        "VariableID:6:204",
+        "VariableID:6:205",
+        "VariableID:6:207",
+        "VariableID:6:208",
+        "VariableID:6:210",
+        "VariableID:6:211",
+        "VariableID:6:216",
+        "VariableID:6:217",
+        "VariableID:6:218",
+        "VariableID:6:224",
+        "VariableID:6:227",
+        "VariableID:6:242",
+        "VariableID:6:253",
+        "VariableID:6:255",
+        "VariableID:6:260",
+        "VariableID:6:261",
+        "VariableID:6:262"
+      ],
+      "compositionSizing": {
+        "compositionId": "170:7380",
+        "width": 984,
+        "boardWidth": 1048,
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "statement": "The composition fills the 984px board content width and hugs height; no 320px wrapper or max-width was introduced."
+      }
+    },
+    "currentRender": {
+      "status": "CAPTURED_AND_VISUALLY_REVIEWED_AFTER_FINAL_LAYER_UPDATE",
+      "screenshotPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/fieldcontrol-final.png",
+      "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-final-labels.response.json",
+      "capturedAt": "2026-11-08T01:45:53.284Z",
+      "visibleContent": "Unchanged source and selected-branch content; layer names now match the visible FieldControl title and selected required Text branch."
+    },
+    "nativeRequests": {
+      "initialReadResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-inspection.response.json",
+      "postErrorReadResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-inspection-after-build-error.response.json",
+      "partialBoardReadResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-partial-board-inspection.response.json",
+      "recoveryMutationResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-recovery-response.json",
+      "recoveryRequest": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/recover-partial-board.request.json",
+      "recoveryPreflight": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/recover-partial-board.preflight.json",
+      "finalLabelUpdate": {
+        "request": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/rename-layer-labels.request.json",
+        "preflight": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/rename-layer-labels.preflight.json",
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-final-labels.response.json"
+      }
+    },
+    "tokenBindings": "The board background and nested controls reuse the existing file variable aliases recorded in the native response; no variables or shared foundations were changed.",
+    "layerNameAudit": {
+      "status": "PASS",
+      "changes": [
+        {
+          "id": "170:7344",
+          "name": "FieldControl title",
+          "characters": "FieldControl"
+        },
+        {
+          "id": "170:7365",
+          "name": "Selected branch output · required Text",
+          "characters": "Selected branch output · required Text"
+        }
+      ],
+      "visibleTextChanged": false
+    }
+  },
+  "preparedDocumentationBoundary": {
+    "scope": "Create a separate FieldControl documentation section/board only after inspecting its live page and available placement.",
+    "title": "FieldControl",
+    "sourcePath": "apps/cms/src/components/editor/field-control.tsx",
+    "docSync": "Reuse the live editable Doc/CodeSync component after inspecting its true ID and properties. Select Synced only after the source example and rendered branch are checked; never imply automatic sync.",
+    "sourceExample": "Use the exact real FieldControl caller above with the demo fixture's Text field and controlled sample value.",
+    "visualExample": "Show the real FormField plus Input text branch as a selected composition, using live linked child instances if available. Label these as branch output/dependencies, not as named FieldControl parts. No text-only composition placeholder.",
+    "layoutRules": [
+      "Title, Doc/CodeSync, editable source, truthful branch assembly and a separate actual composition visual.",
+      "No actual GRID; use nested horizontal/vertical Auto Layout.",
+      "All content HUG height; branch widths fill their bounded parent. No FieldControl-wide dimensions or max-width.",
+      "Do not mutate shared controls or component masters owned by FormField, Input, or other triads.",
+      "Capture and review a fresh native render after any design mutation, then record exact IDs and recursive layout proof."
+    ]
+  },
+  "blockingDependency": {
+    "status": "RESOLVED",
+    "type": "shared_native_desktop_broker",
+    "resolvedBy": "Parent-confirmed shared-broker pilot; all native requests completed through desktop-call.mjs with the broker-managed GLOBAL FIFO lock.",
+    "latestNativeResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-final-labels.response.json"
+  },
+  "checks": {
+    "sourceContractRead": "PASS",
+    "noPublicVisualMasterInvented": true,
+    "noVariantsOrSlotsInvented": true,
+    "actualPageAncestry": "PASS",
+    "realBranchComposition": "PASS",
+    "editableSourceAndManualSync": "PASS",
+    "recursiveHugAudit": "PASS",
+    "noGrid": "PASS",
+    "currentNativeRenderReviewed": "PASS: fresh capture after the final layer-name update.",
+    "productSourceChanged": false,
+    "testsRun": false,
+    "layerNames": "PASS"
+  },
+  "handoff": {
+    "verifier": "/root/component_triads/field_control_verify",
+    "status": "ready_for_re_review",
+    "request": "Re-review the two corrected layer names in the live PAGE 6:272 board 170:7342 and compare the fresh screenshot. Confirm the selected branch remains a 984px FILL composition on the 1048px docs board with HUG height; no fixed 320px wrapper was added. The screenshot was captured after the final native mutation; visible content/layout are unchanged.",
+    "screenshotPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/fieldcontrol-final.png",
+    "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-final-labels.response.json"
+  },
+  "nativeInspection": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "fileName": "Three Acts",
+    "page": {
+      "id": "6:272",
+      "name": "Components — Fields",
+      "type": "PAGE"
+    },
+    "pageAncestry": [
+      {
+        "id": "6:272",
+        "name": "Components — Fields",
+        "type": "PAGE"
+      },
+      {
+        "id": "0:0",
+        "name": "Three Acts",
+        "type": "DOCUMENT"
+      }
+    ],
+    "docsBoard": {
+      "id": "170:7342",
+      "name": "FieldControl",
+      "type": "FRAME",
+      "parentId": "6:272",
+      "x": 2240,
+      "y": 0,
+      "width": 1048,
+      "height": 514,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "HUG"
+    },
+    "directBoardChildren": [
+      {
+        "id": "170:7343",
+        "name": "Title row"
+      },
+      {
+        "id": "170:7346",
+        "name": "Input behavior and source boundary"
+      },
+      {
+        "id": "170:7347",
+        "name": "Doc / Code example"
+      },
+      {
+        "id": "170:7365",
+        "name": "Selected branch output · required Text"
+      },
+      {
+        "id": "170:7380",
+        "name": "Text branch · FormField + Input"
+      }
+    ],
+    "reusedLiveInstances": {
+      "codeSync": {
+        "id": "170:7345",
+        "mainComponentId": "56:9",
+        "sourcePath": "apps/cms/src/components/editor/field-control.tsx",
+        "status": "Synced"
+      },
+      "codeExample": {
+        "id": "170:7347",
+        "mainComponentId": "38:56"
+      },
+      "textBranch": {
+        "id": "170:7380",
+        "mainComponentId": "10:251",
+        "label": "Text",
+        "description": "A short title or single line of content."
+      },
+      "nestedInput": {
+        "id": "I170:7380;62:574",
+        "mainComponentId": "61:274",
+        "value": "A place for the next idea"
+      }
+    }
+  },
+  "nativeAttemptHistory": [
+    {
+      "operation": "Initial per-role component search",
+      "status": "INCONCLUSIVE",
+      "cause": "The stale role-local Desktop Bridge reported disconnected. This was superseded by the parent-approved shared broker pilot.",
+      "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/component-search.json",
+      "canvasEffect": "None."
+    },
+    {
+      "operation": "Initial docs-board build",
+      "status": "NATIVE_ERROR_WITH_PARTIAL_MUTATION",
+      "error": "TypeError: not a function",
+      "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-initial-build-error.response.json",
+      "diagnosis": "The cleanup loop included the TEXT node “States” and called node.findAll(). ChildrenMixin.findAll is available on frames/instances, not text nodes. The board was inspected before retry; the built content was preserved."
+    },
+    {
+      "operation": "Recover partial board",
+      "status": "PASS",
+      "requestPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/recover-partial-board.request.json",
+      "preflightPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/recover-partial-board.preflight.json",
+      "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-recovery-response.json",
+      "result": "Removed only the cloned Input states and stale FormField + Input example; kept the FieldControl documentation and real required Text branch."
+    },
+    {
+      "operation": "Rename two stale layer names and capture a fresh render",
+      "status": "PASS",
+      "changedNodeIds": [
+        "170:7344",
+        "170:7365"
+      ],
+      "requestPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/rename-layer-labels.request.json",
+      "preflightPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/rename-layer-labels.preflight.json",
+      "responsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/native-final-labels.response.json",
+      "renderedContentChanged": false,
+      "layoutChanged": false
+    }
+  ],
+  "scopedLedgerPatch": {
+    "proposed": {
+      "task": "field_control",
+      "pageId": "6:272",
+      "docsBoardId": "170:7342",
+      "publicMasterKeys": [],
+      "publicMasterNodes": {}
+    },
+    "appliedToGlobalManifest": false,
+    "note": "Parent owns merging this docs-board ID. The empty public-master mapping is intentional."
+  }
+}

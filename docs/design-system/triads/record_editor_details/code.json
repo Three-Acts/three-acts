@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_details",
+  "role": "code",
+  "status": "complete",
+  "authority": "Current source-only contract for the public RecordEditor.Details part. No Figma calls, product source edits, or tests were performed by this CODE role.",
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "title": "RecordEditor.Details",
+    "kind": "public part",
+    "figmaKeys": [
+      "ItemDetails"
+    ],
+    "figmaNodes": {
+      "ItemDetails": "12:153"
+    },
+    "figmaStatePath": "/Users/Craig/Developer/Projects/three-acts/docs/design-system/figma-state.json",
+    "recordedPage": "Components — Layout (6:273)",
+    "ownershipBoundary": "This task owns only RecordEditor.Details and its part documentation/specimen. RecordEditor.Root owns the shared family introduction; RecordEditor.Content and DefaultLayout reuse Details and may not rewrite its owned part. EditorSection, DetailRow, and StatusPill are shared dependencies with separate owners."
+  },
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "201-229, 945-963, 999-1008, 1090-1115",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "facts": [
+        "Details is a named public export with the exact signature export function Details(). It accepts no props, has no custom variants or callbacks, and returns its own titled section rather than consuming caller-supplied children.",
+        "The editor barrel exports this module as the RecordEditor namespace, so callers use <RecordEditor.Details />.",
+        "Details reads session values through the private EditorSource context and narrow selectors: collection publish-workflow capability, current record publishStatus, createdAt, modifiedAt, record id, and Boolean(liveValues). It does not own or accept those values as props.",
+        "A workspace source is obtained from WorkspaceContext, or another session supplies {store, view, actions} through RecordEditor.Provider. The Details part itself calls useEditorSource but does not call useEditorUi, so it does not intrinsically require Root; the standard screen composition mounts it under Root and its session source.",
+        "The component has no top-level missing-record guard. When mounted with a source but no record, its section and three unconditional metadata rows remain; the selectors return blank timestamps, null status, false live state, and null id, while the conditional status row is omitted. In the normal workspace editor, Root returns null until a record id exists, so the standard composition does not show this transient empty section.",
+        "The heading is the exact text Item details and EditorSection level={3}, which renders a semantic section containing an h3.",
+        "The only conditional row is Publish status: it renders exactly when the collection has a publish workflow and the selected record has a status. Status comes from record.publishStatus; live is derived from whether record.liveValues exists. Non-editorial collections omit this row. Created, Modified, and Item ID rows are always included when Details is mounted.",
+        "Created and Modified format the source timestamp strings with formatDateTime. Empty values render as blank; invalid timestamp input falls back to the raw string. Item ID is the selected record's real id inside a code element with break-all; it is not generated or a visual placeholder.",
+        "Default Content (when no children are supplied) composes Fields, Relations, then Details. EditorPane uses RecordEditor.Content without custom children, inside Root, so Details is present in the regular workspace editor. DefaultLayout also reuses the default Content composition; neither caller owns or replaces Details' internal section."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/editor/editor-section.tsx",
+        "lines": "4-16",
+        "sha256": "4913fce0f7ed1e7b4efccb602a5fc660421634344edb579fa105d342e7052a8a",
+        "facts": [
+          "EditorSection accepts required children and title plus optional level 2 | 3 (default 2); level 3 selects h3. It renders section.border-b.border-cms-line.px-4.py-4.last:border-b-0 and applies mb-4 plus eyebrowClass to the heading.",
+          "For Details, the section has 16px inline and block padding, a 1px bottom border except when last in its parent, and no explicit width, height, minimum height, background, or flex sizing."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/detail-row.tsx",
+        "lines": "1-10",
+        "sha256": "7a40ef8c5ca29306232f2c0fa258b30d120f75d441a1ce7fcb08990f580740d2",
+        "facts": [
+          "DetailRow requires label and ReactNode children. It renders a grid with min-w-0 and gap-1; its label is text-ui text-cms-subtle and its value is truncate text-ui text-cms-muted.",
+          "Each row is label above value, with a 4px gap, and has no explicit width or fixed/minimum height. This child is shared and has its own manifest owner."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/status.tsx",
+        "lines": "44-100, 102-103",
+        "sha256": "f7cdf47be24d139403cbda1b220dfb401f64029289028d03140215983a784559",
+        "facts": [
+          "StatusPill is an alias of StatusBadge. For publish status the badge uses a status-specific glyph and token color, then the localized product label. queued_to_publish is visually shortened to Queued below lg while retaining the accessible continuation, and becomes Queued to publish at lg.",
+          "When status is draft or queued_to_publish and liveValues exists, StatusBadge shows the published-live dot and tooltip; the badge is not an editable control. Details supplies status and live only."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/status-meta.ts",
+        "lines": "4-54",
+        "sha256": "84361641d054ae594e8443ecf323b10ebb6a0dc1f8e16d1d8eee65b73d887b1a",
+        "facts": [
+          "The four PublishStatus values are published, draft, queued_to_publish, and not_published. Their visible labels are Published, Draft, Queued to publish, and Unpublished.",
+          "The live marker applies only to draft or queued_to_publish with a live version; there is no Details-specific status vocabulary."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "69-70, 157-168",
+        "sha256": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+        "facts": [
+          "Heading eyebrowClass is text-ui font-medium uppercase tracking-label text-cms-text.",
+          "Status text colors are source variants: published success, draft draft, queued_to_publish pending, not_published muted. The status component owns its glyph and paint details."
+        ]
+      },
+      {
+        "path": "apps/cms/src/lib/format.ts",
+        "lines": "1-22",
+        "sha256": "50b9d10a903801b6ce9f09a6ef335f13a07cb4dd02035e125273f477c1d3efa6",
+        "facts": [
+          "formatDateTime('') returns an empty string. Valid values use Intl.DateTimeFormat('en') with short month, numeric day/year/hour, and two-digit minute. The implementation does not set an explicit time zone. Unparseable values return their raw source string."
+        ]
+      },
+      {
+        "path": "apps/cms/src/lib/records.ts",
+        "lines": "1-26",
+        "sha256": "3715314397e1ad16de2f1c375b72c134d51d411ebedd9cac9c111c4fbe946489",
+        "facts": [
+          "hasPublishWorkflow is true only for editorial collections (with the collection mode defaulting to editorial elsewhere in this module); data and readonly collections have no publish workflow."
+        ]
+      },
+      {
+        "path": "packages/cms-schema/src/types.ts",
+        "lines": "1-14, 54-70",
+        "sha256": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+        "facts": [
+          "CmsRecord.id, publishStatus, createdAt and modifiedAt are sourced record fields. Timestamps are strings; publishStatus is one of the four declared PublishStatus values.",
+          "liveValues is an optional live-site snapshot and can be null or absent for never-published records or collections without publish workflow."
+        ]
+      },
+      {
+        "path": "apps/cms/src/workspace/controller.ts",
+        "lines": "55-74, 187-210",
+        "sha256": "eabad9eeb3bc250bf7e9bfe02391b95957028b845bed8a83039becc03f419fb5",
+        "facts": [
+          "RecordSessionView.record is null while a selected record loads. The session view exposes collection and real CmsRecord; the Details selectors derive metadata from these values."
+        ]
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "lines": "7-38",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+        "facts": [
+          "The workspace caller mounts Root, then Header, Alerts, Content and Footer. It calls <RecordEditor.Content /> with no child override; Content's own default body includes Details after Fields and Relations."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "lines": "51-90",
+        "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+        "facts": [
+          "The Content body uses a vertical scrolling layout; Details is a natural section in that content flow, not a standalone viewport or fixed-height panel."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-1",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+        "facts": [
+          "Public import path re-exports record-editor.tsx as namespace RecordEditor."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "9-25, 58-79",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "facts": [
+          "Relevant dark-theme values include cms-line #2A2929, cms-text #EFEFEE, cms-muted #A8A8A7, cms-subtle #9A9A98, and dense UI text 11.5px/16px. Theme is Dark-only in the app; Light in the design system is a proposal."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/editor/editor-section.tsx": "4913fce0f7ed1e7b4efccb602a5fc660421634344edb579fa105d342e7052a8a",
+      "apps/cms/src/components/editor/detail-row.tsx": "7a40ef8c5ca29306232f2c0fa258b30d120f75d441a1ce7fcb08990f580740d2",
+      "apps/cms/src/components/atoms/status.tsx": "f7cdf47be24d139403cbda1b220dfb401f64029289028d03140215983a784559",
+      "apps/cms/src/components/atoms/status-meta.ts": "84361641d054ae594e8443ecf323b10ebb6a0dc1f8e16d1d8eee65b73d887b1a",
+      "apps/cms/src/components/atoms/styles.ts": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "apps/cms/src/lib/format.ts": "50b9d10a903801b6ce9f09a6ef335f13a07cb4dd02035e125273f477c1d3efa6",
+      "apps/cms/src/lib/records.ts": "3715314397e1ad16de2f1c375b72c134d51d411ebedd9cac9c111c4fbe946489",
+      "packages/cms-schema/src/types.ts": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+      "apps/cms/src/workspace/controller.ts": "eabad9eeb3bc250bf7e9bfe02391b95957028b845bed8a83039becc03f419fb5",
+      "apps/cms/src/screens/editor-pane.tsx": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+      "apps/cms/src/components/editor/record-editor-layout.tsx": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+      "apps/cms/src/components/editor/index.ts": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+    }
+  },
+  "publicApi": {
+    "export": "export function Details()",
+    "import": "import { RecordEditor } from '../components/editor'; use <RecordEditor.Details />.",
+    "propsType": "None; Details declares no parameters or custom props.",
+    "children": "None. Details owns a fixed section title and fixed metadata rows; callers cannot inject or reorder its rows through props.",
+    "context": "Requires an EditorSource supplied by WorkspaceContext or RecordEditor.Provider. Unlike parts that call useEditorUi, Details does not intrinsically require RecordEditor.Root. Standard workspace composition renders it beneath Root and a valid session source.",
+    "data": "Metadata is read live from RecordSessionView.record and collection. The selected record's ID, timestamps, publishStatus and liveValues are authoritative; no placeholder/demo data is part of the API.",
+    "namedSlots": "None.",
+    "customVariants": "None."
+  },
+  "states": [
+    {
+      "when": "A workspace record is selected and its collection has editorial publish workflow.",
+      "output": "Item details section with Publish status, Created, Modified and Item ID rows. Status is the actual record.publishStatus rendered by StatusPill; its live marker is based on actual liveValues."
+    },
+    {
+      "when": "A record is selected from a data or readonly collection without publish workflow.",
+      "output": "Publish status row is absent; Created, Modified and Item ID remain."
+    },
+    {
+      "when": "A source exists but record or collection data is not yet available, and Details is mounted independently.",
+      "output": "If there is no selected record, Details has no top-level null guard, so the heading and three unconditional row structures remain; status row is omitted, timestamps format as blank for empty values, and ID content is null/blank. If only collection data is missing but a real record exists, the status row is omitted while the real timestamps and ID remain. The normal Root composition hides until a record id exists."
+    },
+    {
+      "when": "A real timestamp is malformed.",
+      "output": "formatDateTime shows the raw source string rather than inventing a fallback date."
+    },
+    {
+      "when": "Publish status is draft or queued_to_publish and the real record has liveValues.",
+      "output": "StatusPill shows the status and live-version dot; other statuses, or no live snapshot, have no live dot."
+    }
+  ],
+  "layout": {
+    "semanticStructure": "EditorSection section > h3 Item details + metadata container > DetailRow label/value pairs.",
+    "sourceClasses": {
+      "section": "border-b border-cms-line px-4 py-4 last:border-b-0",
+      "heading": "mb-4 text-ui font-medium uppercase tracking-label text-cms-text",
+      "metadataContainer": "grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2",
+      "row": "grid min-w-0 gap-1",
+      "label": "text-ui text-cms-subtle",
+      "value": "truncate text-ui text-cms-muted",
+      "itemId": "code break-all"
+    },
+    "flow": "Section has 16px padding on all sides; heading bottom margin is 16px. Metadata groups have one column by default and two columns from the Tailwind sm breakpoint, with 24px horizontal and 16px vertical gaps. Each label is stacked above its value with 4px gap. The parent CSS uses grid utilities; Figma must follow the coordination rule and reproduce this arrangement with nested horizontal/vertical Auto Layout, never actual GRID.",
+    "height": "Content-driven/HUG. There is no fixed or minimum height on Details, EditorSection, metadata container, or DetailRow; rows can wrap with the real item ID. The Details section participates in the vertically scrolling RecordEditor.Content body.",
+    "tokens": [
+      {
+        "sourceClass": "border-cms-line",
+        "value": "#2A2929",
+        "variable": "--color-cms-line"
+      },
+      {
+        "sourceClass": "text-cms-text",
+        "value": "#EFEFEE",
+        "variable": "--color-cms-text"
+      },
+      {
+        "sourceClass": "text-cms-subtle",
+        "value": "#9A9A98",
+        "variable": "--color-cms-subtle"
+      },
+      {
+        "sourceClass": "text-cms-muted",
+        "value": "#A8A8A7",
+        "variable": "--color-cms-muted"
+      },
+      {
+        "sourceClass": "text-ui",
+        "value": "11.5px / 16px",
+        "variable": "--text-ui / --text-ui--line-height"
+      },
+      {
+        "sourceClass": "px-4 py-4 mb-4 gap-y-4",
+        "resolved": "16px"
+      },
+      {
+        "sourceClass": "gap-x-6",
+        "resolved": "24px"
+      },
+      {
+        "sourceClass": "gap-1",
+        "resolved": "4px"
+      }
+    ],
+    "notSourceDefined": [
+      "Fixed or minimum height",
+      "Explicit width or max-width",
+      "Section background or rounded border",
+      "Editable metadata controls or callbacks",
+      "Fixed status value, timestamp, or identifier"
+    ]
+  },
+  "callers": [
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx:7-38",
+      "context": "Main workspace composes Root and <RecordEditor.Content /> with no children override. Content's source default body composes Fields, Relations, Details in that order."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:999-1008",
+      "context": "Content chooses caller children if supplied; otherwise its default body includes Details after Fields and Relations."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:1086-1115",
+      "context": "DefaultLayout also composes Content without a child override, so it reuses the same Details part; this task owns only Details, not the composition."
+    }
+  ],
+  "exactJsx": {
+    "publicPart": "export function Details() {\n  const publishable = useEditor(selectPublishable);\n  const status = useEditor(selectPublishStatus);\n  const createdAt = useEditor(selectCreatedAt);\n  const modifiedAt = useEditor(selectModifiedAt);\n  const id = useEditor(selectRecordId);\n  const hasLive = useEditor(selectHasLive);\n  return (\n    <EditorSection level={3} title=\"Item details\">\n      <div className=\"grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2\">\n        {publishable && status ? <DetailRow label=\"Publish status\"><StatusPill live={hasLive} status={status} /></DetailRow> : null}\n        <DetailRow label=\"Created\"><span className=\"tabular-nums\">{formatDateTime(createdAt)}</span></DetailRow>\n        <DetailRow label=\"Modified\"><span className=\"tabular-nums\">{formatDateTime(modifiedAt)}</span></DetailRow>\n        <DetailRow label=\"Item ID\"><code className=\"break-all\">{id}</code></DetailRow>\n      </div>\n    </EditorSection>\n  );\n}",
+    "realComposition": "<RecordEditor.Root>\n  {/* Header and Alerts omitted here */}\n  <RecordEditor.Content />\n  {/* Footer omitted here */}\n</RecordEditor.Root>\n\n// Content's real default body:\n<>\n  <RecordEditor.Fields />\n  <RecordEditor.Relations />\n  <RecordEditor.Details />\n</>"
+  },
+  "designAcceptanceChecks": [
+    "Only document and edit RecordEditor.Details' owned part section/specimen. Root owns the family introduction; Content and DefaultLayout reuse this part and may not rewrite it.",
+    "Show the semantic Item details section with an h3 eyebrow and four source rows; Publish status is conditional on both an editorial publish workflow and an actual record status.",
+    "Bind example status, created/modified timestamps, and item ID to a real source record if shown. Do not invent props, sample data, fake statuses, placeholder timestamps, UUID-like IDs, or em-dash fallbacks.",
+    "Use actual auto layout: horizontal/vertical nesting to represent the one/two-column responsive arrangement and stacked label/value rows; do not use actual GRID in Figma despite source CSS grid utilities.",
+    "Use source-bound divider, spacing, typography and muted label/value roles. Section and metadata rows HUG vertically; do not invent fixed height, min height, width, fill, border radius, controls, or actions.",
+    "The publish badge is the shared StatusPill/StatusBadge dependency, including its real status vocabulary, responsive queued label and conditional live marker; do not redesign it as Details-specific.",
+    "Keep current node ID ItemDetails 12:153 and establish its live parent/page/bounds from a fresh native read. CODE only confirmed the figma-state ledger entry and Components — Layout page association; native ancestry and bounds were not inspected."
+  ],
+  "evidenceLimits": [
+    "This is source-only code-role evidence. No Figma component, instance, screenshot, bounds, ancestry, rendering, or native API state was inspected.",
+    "figma-state.json records ItemDetails as 12:153 on Components — Layout (6:273); that ledger mapping is not proof that the live native node still exists or is correctly placed.",
+    "No fixed rendered total height can be asserted: Publish status may be absent, responsive columns change, actual timestamps/status vary, and ID strings may wrap.",
+    "Date/time display uses the runtime Intl local time zone because formatDateTime does not specify a zone."
+  ]
+}

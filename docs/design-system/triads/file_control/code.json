@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "role": "code",
+  "task": "file_control",
+  "artifactRevision": 3,
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "kind": "component",
+    "title": "FileControl",
+    "figmaKeys": [
+      "FileCard"
+    ],
+    "figmaNodes": {
+      "FileCard": "10:448"
+    },
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/media-controls.tsx"
+    ],
+    "artifactDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control",
+    "mappingNote": "The manifest pairs the native FileCard target with the FileControl source task. FileCard is not a React export; verify the native target’s actual composition independently before claiming source parity."
+  },
+  "provenance": {
+    "capturedDate": "2026-11-08",
+    "recoveredAfter": "OS reboot cleared the prior volatile /tmp report tree; this revision is the durable reconstruction.",
+    "priorVolatileRevisions": [
+      {
+        "revision": 1,
+        "date": "2026-11-07",
+        "change": "Initial FileControl source contract written under the compatibility /tmp path."
+      },
+      {
+        "revision": 2,
+        "date": "2026-11-07",
+        "change": "Clarified fileNameFromMedia behavior: it checks trimmed nonblank content, then returns the original stored filename verbatim."
+      }
+    ],
+    "sourceHashesSha256": {
+      "apps/cms/src/components/atoms/media-controls.tsx": "dbbdab639e6c0319fd243e76ad96c059fac8b03b23146553f72997b2d05b8b13",
+      "apps/cms/src/components/atoms/editor.ts": "f97bfb6101a522ebe190ac00b1d4f25751c513bae4dfdf434ed95243761decb9",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "apps/cms/src/components/atoms/link-control.tsx": "93ac24504438d0c70e9f0e23e98238df8716526290afe1e2087645b962d4cf4e",
+      "apps/cms/src/components/atoms/asset-tile.tsx": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+      "apps/cms/src/components/atoms/file-drop-zone.tsx": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195",
+      "apps/cms/src/components/atoms/file-utils.ts": "10e2bc7dfc05e18f09e3dd60cd140fe478ceac0f23165afcef7dfd8512ac1b99",
+      "apps/cms/src/components/atoms/form-field.tsx": "a430b03a01429f6ca590e5c2c1a5295c25fcfada0f4139ad12c2ea35359601ae",
+      "apps/cms/src/components/atoms/styles.ts": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "packages/cms-schema/src/types.ts": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+      "packages/cms-schema/src/files.ts": "e25a446cd72080d15cc18029c6e4529eabd8fb2f605271d95fcf113e8a779496"
+    },
+    "fileControlSourceLocator": "apps/cms/src/components/atoms/media-controls.tsx:107-198",
+    "noProductSourceWrites": true,
+    "testsRun": false
+  },
+  "api": {
+    "kind": "Single-file editor control; owns rejection-note local state, but upload/value state are controlled by its caller.",
+    "export": {
+      "name": "FileControl",
+      "path": "apps/cms/src/components/atoms/media-controls.tsx:107-198",
+      "declaration": "Named function export.",
+      "editorBarrel": "apps/cms/src/components/atoms/editor.ts:10 re-exports FileControl.",
+      "importGuidance": "Import the editor-only atom from ../atoms/editor, not the shell atoms barrel. The barrel comment in apps/cms/src/components/atoms/editor.ts:1-4 documents editor-only lazy loading.",
+      "propsType": {
+        "name": "FileControlProps",
+        "visibility": "Module-private; not exported.",
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:107-116",
+        "props": {
+          "field": "FileField. Requires type='file' and bucket; optional accept controls the accepted file types.",
+          "value": "string: serialized FileValue JSON or a legacy plain URL.",
+          "inputId": "string: id for the hidden file input and rejected-note association.",
+          "isUploading": "boolean: supplied by the parent; controls empty/uploading rendering and disables Replace input.",
+          "onFile": "(file: File) => void: sends one accepted File to the parent upload flow.",
+          "onClear": "() => void: parent callback for clearing the stored file.",
+          "readOnly": "optional boolean: empty value becomes 'No file'; populated card keeps Open and removes Replace/Delete."
+        }
+      },
+      "childrenSlotsAndRef": "No children, render prop, className, slot, forwarded ref, or public FileControl subcomponent API.",
+      "separateHelperApi": "FileControl uses the real AssetTile compound object and the named rejectedNoteId helper internally. AssetTile parts are not FileControl exports; rejectedNoteId is separately exported from asset-tile.tsx and is not re-exported by editor.ts."
+    },
+    "valueContract": {
+      "parser": "parseFileValue(value)",
+      "source": "packages/cms-schema/src/files.ts:176-181",
+      "behavior": "Accepts canonical JSON FileValue strings and legacy plain URL strings; empty or values without usable src parse to null and use the empty state.",
+      "schema": "packages/cms-schema/src/types.ts:200-210; FileField has a required bucket and optional accept.",
+      "FileValue": "{ src: string; fileName?: string; size?: number; contentType?: string }"
+    },
+    "exactRenderedJsx": "export function FileControl({ field, value, inputId, isUploading, onFile, onClear, readOnly }: FileControlProps) {\n  const [hasRejectedFile, setHasRejectedFile] = useState(false);\n  const file = parseFileValue(value);\n\n  if (!file) {\n    if (readOnly) {\n      return <p className=\"m-0 text-ui text-cms-subtle\">No file</p>;\n    }\n\n    return (\n      <div className=\"grid gap-1.5\">\n        <FileDropZone\n          accept={field.accept}\n          icon={<FileText aria-hidden=\"true\" className=\"text-cms-muted\" size={20} />}\n          describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n          inputId={inputId}\n          isUploading={isUploading}\n          onFiles={(files) => {\n            const next = files[0];\n            if (next) {\n              setHasRejectedFile(false);\n              onFile(next);\n            }\n          }}\n          onRejected={() => setHasRejectedFile(true)}\n          subtitle=\"or click to browse for a file\"\n          title=\"Drag your file here\"\n        />\n        <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n      </div>\n    );\n  }\n\n  const fileName = fileNameFromMedia(file);\n  const detailLabel = metaLabel(file.size, file.contentType);\n  const canReplace = !readOnly;\n  const canDelete = !readOnly;\n\n  return (\n    <div className=\"grid gap-1.5\">\n      <AssetTile.Root label={fileName}>\n        <AssetTile.Preview>\n          <AssetTile.Icon>\n            <FileText aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n          </AssetTile.Icon>\n        </AssetTile.Preview>\n\n        <AssetTile.Details>\n          <div className=\"min-w-0 px-0.5\">\n            <AssetTile.Title>{fileName}</AssetTile.Title>\n            {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}\n          </div>\n          <AssetTile.OpenLink href={file.src} label={`Open ${fileName} in new tab`}>\n            Open\n          </AssetTile.OpenLink>\n          {canReplace || canDelete ? (\n            <AssetTile.Actions>\n              {canReplace ? (\n                <AssetTile.Replace\n                  accept={field.accept}\n                  describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n                  inputId={inputId}\n                  isUploading={isUploading}\n                  object={assetObjectName(field.label, \"file\")}\n                  onFile={(next) => {\n                    setHasRejectedFile(false);\n                    onFile(next);\n                  }}\n                  onRejected={() => setHasRejectedFile(true)}\n                />\n              ) : null}\n              <AssetTile.Delete object={assetObjectName(field.label, \"file\")} onClick={canDelete ? onClear : undefined} />\n            </AssetTile.Actions>\n          ) : null}\n        </AssetTile.Details>\n      </AssetTile.Root>\n      <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n    </div>\n  );\n}"
+  },
+  "sourceBackedBehavior": {
+    "filenameAndMetadata": {
+      "filenameSource": "apps/cms/src/components/atoms/file-utils.ts:63-76",
+      "filenameRule": "If value.fileName.trim() is nonblank, return the original value.fileName verbatim (do not trim the displayed value). Otherwise remove query/hash from src, choose the final path segment, decode it when possible, then fall back to the undecoded segment or original src.",
+      "metadataSource": "apps/cms/src/components/atoms/media-controls.tsx:9-12,152-153; apps/cms/src/components/atoms/file-utils.ts:42-56",
+      "metadataRule": "Optional detail label includes formatted size first and contentType second, joined with ' • '; absent if both values are missing/falsy. Decimal units (1000-based), bytes below 1000, one decimal with .0 removed."
+    },
+    "branches": [
+      {
+        "state": "Empty / editable / idle",
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:123-149",
+        "rendering": "FileDropZone, 20px FileText icon, title 'Drag your file here', subtitle 'or click to browse for a file', Browse files button, hidden input; no rejection message until a file type is refused."
+      },
+      {
+        "state": "Empty / editable / uploading",
+        "source": "apps/cms/src/components/atoms/file-drop-zone.tsx:96-140",
+        "rendering": "Loader2 20px with spin animation and 'Uploading…' replaces normal drop-zone contents. Dropzone min-height remains 112px (minimum); root opacity is 60%, browse/input disabled."
+      },
+      {
+        "state": "Empty / editable / rejected",
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:133-147; apps/cms/src/components/atoms/asset-tile.tsx:160-178",
+        "rendering": "Separate RejectedNote below FileDropZone: 'That file type isn’t accepted here.' with role=alert; its id is inputId + '-rejected', passed as aria-describedby to the hidden input and Browse button."
+      },
+      {
+        "state": "Populated / editable",
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:152-196",
+        "rendering": "AssetTile.Root with 96px square cms-bg icon well and 22px FileText, derived file name, optional size/contentType, Open link, Replace and Delete. A rejected note may render below the card."
+      },
+      {
+        "state": "Populated / uploading",
+        "source": "apps/cms/src/components/atoms/asset-tile.tsx:108-149",
+        "rendering": "Populated card stays. Replace input is disabled and its label is opacity-50; Delete remains enabled in current source."
+      },
+      {
+        "state": "Populated / read-only",
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:154-192",
+        "rendering": "Filename, optional metadata and Open remain; Actions containing Replace/Delete are omitted."
+      },
+      {
+        "state": "Empty / read-only",
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:123-126",
+        "rendering": "Only the subtle 'No file' text appears; no dropzone."
+      },
+      {
+        "state": "Dropzone drag-over",
+        "source": "apps/cms/src/components/atoms/file-drop-zone.tsx:75-103",
+        "rendering": "Dashed track border becomes accent and surface becomes raised while dragging; leaving or dropping clears the transient state."
+      }
+    ],
+    "acceptanceAndUpload": {
+      "acceptFlow": "field.accept is passed to FileDropZone and Replace; native inputs receive accept and matchesAccept validates selected/dropped files.",
+      "singleFile": "FileControl does not pass FileDropZone.multiple, so the default single-file mode returns the first matching file; FileControl then takes files[0]. Extra valid files are truncated without rejection. In a mixed valid/invalid batch, FileDropZone calls onFiles before onRejected.",
+      "replace": "AssetTile.Replace manually validates matchesAccept, invokes onFile for a matching file or onRejected otherwise, then resets the input value.",
+      "callbackOwnership": "FileControl does not upload or persist the value itself. The parent owns the controlled value and onFile/onClear effects.",
+      "rejectionState": "Local hasRejectedFile begins false; accepted file clears it, refused file sets it. The note is caller-composed below the dropzone/card and associated with inputs through aria-describedby."
+    },
+    "accessibility": {
+      "card": "AssetTile.Root is an article with aria-label equal to the display filename.",
+      "browse": "Browse files button opens the screen-reader-only native input; input aria-label is 'Drag your file here: browse files'. Input uses id=inputId and tabIndex=-1. If rejection appears, both input and Browse button are described by it.",
+      "open": "Visible 'Open' anchor targets _blank with rel=noreferrer and aria-label 'Open <display filename> in new tab'.",
+      "replace": "Visible Replace label includes a hidden file input. aria-label uses 'Replace ' plus the field-derived assetObjectName(field.label, 'file').",
+      "delete": "Visible Delete button aria-label uses 'Delete ' plus assetObjectName(field.label, 'file')."
+    },
+    "callerCompositions": [
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx:218-255",
+        "usage": "Main CMS file-field caller: wraps FileControl in FormField with field label/help/required and external error; id is recordId-field.key; readOnly combines whole-form readOnly and isReadOnlyField(field); isUploading compares uploadingField with field.key; onFile calls onAssetUpload(fileField,file); onClear writes an empty string."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/link-control.tsx:159-172",
+        "usage": "File link with a configured bucket wraps FileControl in FormField; synthesizes FileField from key/label/bucket/accept; serializes the link href and metadata into FileValue; clear resets href/fileName/size/contentType. Without a bucket it renders a File URL input instead."
+      }
+    ],
+    "outerFieldContext": "FileControl does not own field label, help text, required marker, external error, FormField margin, or full-field validation; these come from its caller's FormField wrapper."
+  },
+  "tokensAndGeometry": {
+    "source": "apps/cms/src/theme.css:1-99; apps/cms/src/components/atoms/asset-tile.tsx:36-93; apps/cms/src/components/atoms/file-drop-zone.tsx:96-121; apps/cms/src/components/atoms/styles.ts:98-119",
+    "themeAuthority": "CMS source defines its own dark palette. Figma has Theme Dark and Light modes as design tokens, but Light is a design proposal rather than a source-backed FileControl appearance.",
+    "semanticColorClasses": {
+      "cms-bg": "#1A1A19 (Preview icon well)",
+      "cms-surface": "#232323 (AssetTile.Root and FileDropZone)",
+      "cms-raised": "#2E2E2D (drag-over surface)",
+      "cms-track": "#525252 (card border and default dashed dropzone border)",
+      "cms-text": "#EFEFEE (filename and primary labels)",
+      "cms-muted": "#A8A8A7 (FileText glyph and upload spinner)",
+      "cms-subtle": "#9A9A98 (metadata, subtitle, no-file text)",
+      "cms-accent": "#2064EC (dropzone drag-over border)",
+      "cms-danger": "#e4715c (rejected file note)"
+    },
+    "typography": {
+      "fontStack": "Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif",
+      "bodyAndControl": "text-ui = 11.5px / 16px",
+      "filename": "11.5px/16px medium; truncate; primary text",
+      "metadata": "11.5px/16px regular; truncate; subtle",
+      "controls": "11.5px UI scale; semantic normal/danger styles",
+      "uploadingLabel": "11.5px/16px medium, primary text",
+      "rejectedNote": "11.5px/16px danger text"
+    },
+    "dimensions": {
+      "wrapperGap": "gap-1.5 = 6px between control and rejected note.",
+      "cardBorderPadding": "1px border, p-2 = 8px padding, gap-2 = 8px between preview/details.",
+      "cardRadius": "rounded-cms = 4px.",
+      "preview": "h-24 = 96px square icon well; FileText = 22px in populated tile and 20px in empty dropzone.",
+      "details": "vertical gap-1.5 = 6px; filename/meta wrapper px-0.5 = 2px horizontal padding.",
+      "actions": "flex-wrap, gap-1.5 = 6px.",
+      "dropzone": "min-h-28 = 112px minimum; px-4/py-4 = 16px; gap-1 = 4px; mt-1=4px above button; rounded-cms=4px; dashed border.",
+      "buttons": "Default Button variant normal, size sm: 24px high and 8px horizontal padding; 11.5px text, 6px icon/text gap. Pointer-coarse min width/height 40px."
+    },
+    "layoutAndResponsive": {
+      "source": "AssetTile.Root CSS uses grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-2. FileControl does not pass stackOnNarrow, so the populated card remains two columns even under 520px. The preview stays a 96px square; Details has min-w-0 and text/link truncation. No explicit width/max-width or card fixed height. Root width is natural block fill; height is content-driven.",
+      "designTranslation": "Represent grid-like arrangement with nested horizontal/vertical Auto Layout, never actual Figma GRID. Fill available control width; HUG the card, section and documentation content vertically. Preserve source-backed 112px dropzone minimum; do not set a fixed height for the card or field."
+    }
+  },
+  "sourceEvidence": [
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "107-198",
+      "supports": "FileControl API, value state, exact branches and composition."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "1-10",
+      "supports": "Editor-only re-export."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "23-56,58-93,96-201",
+      "supports": "Root layout, preview, text styles, actions, link, rejection note and real AssetTile compound export."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "lines": "35-141",
+      "supports": "Drag/drop, accept validation, uploading and geometry."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-utils.ts",
+      "lines": "6-34,42-76",
+      "supports": "accept filtering, file size and filename helpers."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/form-field.tsx",
+      "lines": "5-62",
+      "supports": "Caller-owned label/help/required/external error wrapper."
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "218-255",
+      "supports": "Main editor caller and caller-owned semantics."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/link-control.tsx",
+      "lines": "159-172",
+      "supports": "File-link caller."
+    },
+    {
+      "path": "packages/cms-schema/src/types.ts",
+      "lines": "200-210",
+      "supports": "FileField schema."
+    },
+    {
+      "path": "packages/cms-schema/src/files.ts",
+      "lines": "176-181",
+      "supports": "FileValue parser."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "1-99",
+      "supports": "CMS-only dark theme and density tokens."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "98-119",
+      "supports": "Button dimensions, colors, typography and coarse pointer minimums."
+    }
+  ],
+  "designAcceptance": [
+    "Document FileControl as the source named export mapped to native FileCard; don't present FileCard as a React export or invent FileControl child/compound exports.",
+    "Use the exact JSX in api.exactRenderedJsx. Preserve its two source branches; label FileDropZone, AssetTile and their internal parts as composition, not additional FileControl exports.",
+    "Show the editable empty FileDropZone, populated editable icon card, empty and populated read-only states, uploading state, rejection note and drag-over styling. The animated spinner and native file picker are source/runtime behavior; static specimens should be labeled.",
+    "The populated card is an icon tile, not a document thumbnail. Show display filename, optional size/contentType, Open, and conditional Replace/Delete.",
+    "Show the real caller composition with FormField separately. Do not attribute label, help text, required, external error, FormField margin or upload persistence to FileControl.",
+    "Preserve nonblank stored filename verbatim after testing trim() only for blankness; preserve the URL-basename fallback path.",
+    "Bind existing CMS semantic tokens/colors and current dark source appearance. Clearly label any Light-mode example as design ahead.",
+    "Preserve the 96px icon well, 112px dropzone minimum, 6/8/16px source spacing, 4px card/dropzone radius and 11.5px/16px UI type.",
+    "Use nested horizontal/vertical Auto Layout, not actual GRID; control/section widths fill context, card and content heights HUG, buttons hug, and the only allowed minimum is source-backed.",
+    "Keep the populated card two-column at narrow widths because FileControl does not opt in to AssetTile.stackOnNarrow; truncate with min-width-zero.",
+    "Preserve accessible Open/Replace/Delete names, target blank for Open, role=alert and aria-describedby for refused file types.",
+    "Preserve accept filtering for the hidden input/dropzone and Replace; do not claim the Delete button disables during upload."
+  ],
+  "relevantPriorState": {
+    "sourceMap": "docs/design-system/figma-state.json:374 maps FileCard => 10:448; lines 610 and 667 also carry FileControl doc IDs.",
+    "recoveredTriadStatus": "The global state records file_control status INCONCLUSIVE and points to old /tmp artifact paths. Recovery coordination says those volatile artifacts were cleared; these are not current design/verification evidence.",
+    "relatedContractsRead": [
+      "docs/design-system/triads/asset_tile/code.json",
+      "docs/design-system/triads/file_drop_zone/code.json",
+      "docs/design-system/triads/file_drop_zone/design.json",
+      "docs/design-system/triads/file_drop_zone/verify.json",
+      "docs/design-system/triads/link_control/code.json"
+    ]
+  },
+  "authority": "Read-only source contract. No product source or Figma content changed.",
+  "status": "complete"
+}

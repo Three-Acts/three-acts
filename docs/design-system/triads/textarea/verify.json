@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "task": "textarea",
+  "role": "independent-verification",
+  "status": "PASS",
+  "overall": "PASS",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/textarea/code.json",
+    "revision": 2
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/textarea/design.json",
+    "status": "ready_for_verification",
+    "sourceArtifactRevision": 2,
+    "revision": 2
+  },
+  "checks": [
+    {
+      "area": "Source API and behavior",
+      "status": "PASS",
+      "evidence": "Textarea is one named wrapper accepting TextareaHTMLAttributes<HTMLTextAreaElement>. It renders Base UI Field.Control as a native textarea, has no public variants, custom children slot, label prop, or error prop, and composes the shared inputVariants() styles. Native rows default to 2: with 18px line-height this is about a 36px text viewport and a 46px outer initial size. min-h-7 is only a 28px floor. Source has no field-sizing:content or JavaScript auto-grow; typing beyond visible rows scrolls. Tailwind Preflight enables vertical manual resizing by default. :focus-visible and invalid styles are CSS behavior, not public props.",
+      "sourcePaths": [
+        "apps/cms/src/components/atoms/textarea.tsx:1-11",
+        "apps/cms/src/components/atoms/styles.ts:133-155",
+        "node_modules/tailwindcss/preflight.css:303-309",
+        "apps/cms/src/components/atoms/form-field.tsx:35-79",
+        "apps/cms/src/components/editor/field-control.tsx:343-365"
+      ]
+    },
+    {
+      "area": "Master structure, sizing, and token bindings",
+      "status": "PASS",
+      "liveEvidence": "Independent Figma read confirms COMPONENT 10:265 is 1000×46, VERTICAL Auto Layout, horizontal FILL and vertical HUG. Child frame 10:266 is FILL/HUG with minHeight=28, 4px vertical and 8px horizontal padding. Its two-line value 10:267 is HUG with Inter Regular, 11.5px font, 18px line-height. The 46px specimen reflects the browser-native two-row outer size; 28px is a non-fixed minimum. Figma's Value#10:19 text property is an authoring helper mapped to native value/defaultValue, not an additional React prop.",
+      "nodeIds": [
+        "10:265",
+        "10:266",
+        "10:267"
+      ],
+      "bindings": [
+        "Spacing/xs 6:260 and Spacing/sm 6:261",
+        "Layout/radius/default 6:253 and Layout/border/default 6:255",
+        "Theme/color/surface 6:208, color/line-strong 6:211, color/text 6:216",
+        "Base typography size/11_5 6:190, family/sans 6:186, line-height/18 6:198, weight/400 6:203"
+      ]
+    },
+    {
+      "area": "Documentation and sync metadata",
+      "status": "PASS",
+      "liveEvidence": "Doc board 67:572 is a 1048×412 HUG-height VERTICAL frame. Title row 67:573 and state/composed example rows use Auto Layout; a prior scan of all 25 descendants found no GRID layout. The title uses editable Doc / Code sync instance 67:575 (component 56:9), with source path apps/cms/src/components/atoms/textarea.tsx and Status=Synced. Live Code#38:5 on example instance 67:580 includes aria-invalid, conditional cn danger class, onChange, placeholder, spellCheck and value; its boolean expression is semantically equivalent to the source conditional.",
+      "nodeIds": [
+        "67:572",
+        "67:573",
+        "67:575",
+        "67:580"
+      ],
+      "gridNodes": [],
+      "typography": "Documentation title 20px/28px, body/state labels 12px/16px, product control 11.5px/18px."
+    },
+    {
+      "area": "Composed FormField example",
+      "status": "PASS",
+      "liveEvidence": "FormField instance 107:1957 keeps its existing Control#10:12 instance-swap property and selects Textarea 10:265; label is JSON-LD. Nested Textarea I107:1957;62:572 is FILL/HUG at 475×170 and shows the eight-line JSON-LD value with JetBrains Mono/20px, exceeding the source-backed min-h-40 (160px). The parent composed row 107:1956 is HUG at 224px. Next section 67:607 starts at y=1332, 4px after the Textarea board ends at y=1328.",
+      "nodeIds": [
+        "107:1956",
+        "107:1957",
+        "I107:1957;62:572",
+        "67:607"
+      ]
+    },
+    {
+      "area": "State examples and final render",
+      "status": "PASS",
+      "liveEvidence": "Four labeled previews show Default, Focus-visible, Invalid and Disabled as visual behavior examples, not public variant props. The refreshed official screenshot shows a crisp blue focus treatment, red invalid treatment and 50% dimmed disabled state. The updated two-line behavior description is legible and fully visible; labels, code and composed control remain readable with no overlap or clipping.",
+      "stateNodeIds": [
+        "67:585",
+        "107:1941",
+        "107:1947",
+        "107:1952"
+      ],
+      "screenshot": {
+        "tool": "mcp__codex_apps__figma_get_screenshot",
+        "nodeId": "67:572",
+        "dimensions": "1048×412",
+        "file": "/tmp/three-acts-figma-triads/textarea/verify-render-r2.png"
+      }
+    },
+    {
+      "area": "Revision 2 sizing and behavior parity",
+      "status": "PASS",
+      "evidence": "Code contract revision 2 and the live Textarea doc agree: native rows=2 produce an approximately 36px text viewport and 46px initial outer size; min-h-7 is only a 28px floor; there is no field-sizing:content or JS auto-grow; typing past visible rows scrolls; Tailwind Preflight allows vertical manual resizing by default. Caller min-h-* values are minima, not fixed heights. Live visible copy states these distinctions explicitly.",
+      "sourceArtifactRevision": 2,
+      "liveNodeIds": [
+        "10:265",
+        "10:266",
+        "10:267",
+        "67:579"
+      ]
+    },
+    {
+      "area": "Read-only path distinction",
+      "status": "PASS",
+      "evidence": "The live description now says the read-only FieldControl path renders a separate 52px display div. This matches field-control.tsx and avoids presenting CMS read-only mode as a Textarea state; the Textarea public API may still receive the native readOnly prop.",
+      "sourcePaths": [
+        "apps/cms/src/components/editor/field-control.tsx:343-365"
+      ],
+      "liveNodeIds": [
+        "67:579"
+      ]
+    }
+  ],
+  "scope": {
+    "productSourceChanged": false,
+    "otherComponentMastersChanged": false,
+    "sharedStylesOrVariablesChanged": false,
+    "testsRun": false
+  },
+  "verificationRevision": 2,
+  "previousVerificationOverall": "PASS",
+  "revisionHistory": [
+    {
+      "revision": 1,
+      "overall": "PASS",
+      "screenshot": "/tmp/three-acts-figma-triads/textarea/verify-render.png",
+      "dimensions": "1048×412"
+    },
+    {
+      "revision": 2,
+      "overall": "PASS",
+      "screenshot": "/tmp/three-acts-figma-triads/textarea/verify-render-r2.png",
+      "dimensions": "1048×412"
+    }
+  ]
+}

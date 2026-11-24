@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "task": "records_toolbar_title",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only product-source contract for the public RecordsToolbar.Title compound part.",
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "1-44",
+      "facts": [
+        "The module exports named Root and Title functions. The workspace barrel exports the module as the RecordsToolbar namespace (apps/cms/src/components/workspace/index.ts:3); there is no separate RecordsToolbarTitle barrel export.",
+        "Title is a rendered visual part: it returns a native h1. It is not a headless provider, hook, slot-only API, or independent standalone component family.",
+        "A private React context carries the collection title from RecordsToolbar.Root to Title. The context default is an empty string."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/atoms/panel-header.tsx",
+        "lines": "6-19",
+        "facts": [
+          "Root delegates its outer header to PanelHeader and passes ordinary header props/ref through."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "60-61",
+        "facts": [
+          "PanelHeader base classes are flex h-10 shrink-0 items-center gap-2.5 border-b border-cms-line px-3; Root overrides height to auto, uses min-h-10, enables wrapping, uses gap-2 and py-1."
+        ]
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "9-25, 58-70",
+        "facts": [
+          "Product CMS is dark-only in source; --font-sans starts with Inter and falls back to Avenir Next and system sans-serif.",
+          "--text-title is 15px with a 20px line-height. --color-cms-text is #EFEFEE."
+        ]
+      }
+    ],
+    "callers": [
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "lines": "387-390, 442-461",
+        "use": "Collection workspace supplies title={collection.label} to Root and renders Title in normal mode; selection mode swaps in SelectionTitle."
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "lines": "325-343",
+        "use": "Redirect settings supplies its page title to Root and renders Title in normal mode; selection mode swaps in SelectionTitle."
+      }
+    ]
+  },
+  "api": {
+    "publicName": "RecordsToolbar.Title",
+    "moduleExport": "export function Title",
+    "reExport": "export * as RecordsToolbar from ./records-toolbar",
+    "propsType": "React.ComponentPropsWithRef<\"h1\">",
+    "props": {
+      "children": "Optional native h1 children. If non-nullish, these replace the text inherited from Root's context.",
+      "className": "Optional; merged after the default utility classes through cn().",
+      "nativeH1Props": "All ordinary h1 props are forwarded, including id, title HTML attribute, aria/data attributes, event handlers, and ref. The inherited HTML title attribute does not set the visible heading text."
+    },
+    "providedText": "children ?? TitleContext value; Root's required string title supplies the fallback.",
+    "contextRequirement": "Render within RecordsToolbar.Root to receive its title. The private context defaults to an empty string, so a childless Title outside Root renders a blank h1.",
+    "behavior": "Static semantic heading. It has no internal state, interactions, loading/disabled modes, or variants. It is used for the normal toolbar mode; callers replace it with the separate RecordsToolbar.SelectionTitle in selection mode.",
+    "noDedicatedTitleProp": "The source API has no Title-specific title prop; Root.title owns the collection title."
+  },
+  "render": {
+    "element": "h1",
+    "exactSource": "export function Title({ className, children, ...props }: ComponentPropsWithRef<\"h1\">) {\n  const title = useContext(TitleContext);\n  return <h1 {...props} className={cn(\"mr-1 shrink-0 truncate text-title font-semibold text-cms-text\", className)}>{children ?? title}</h1>;\n}",
+    "defaultClassNames": [
+      "mr-1",
+      "shrink-0",
+      "truncate",
+      "text-title",
+      "font-semibold",
+      "text-cms-text"
+    ],
+    "layout": {
+      "ownWidth": "Intrinsic/content-sized by default; no width, max-width, or min-width utility is applied by Title.",
+      "ownHeight": "No fixed or minimum height; text-title supplies a 20px line-height, subject to caller-provided children/content and className.",
+      "ownSpacing": "4px margin-right from mr-1; shrink-0; truncate utility is present.",
+      "parentContext": "Root composes the h1 in a wrapping flex header with 8px gap, 4px vertical padding, a 40px minimum height, 12px horizontal padding, and a bottom border. Parent may wrap the actions to another line."
+    },
+    "typography": {
+      "family": "Sans: Inter, falling back to Avenir Next, ui-sans-serif, system-ui, sans-serif.",
+      "size": "15px (--text-title / text-title).",
+      "lineHeight": "20px (--text-title--line-height).",
+      "weight": "600 (font-semibold)."
+    },
+    "color": {
+      "text": "--color-cms-text: #EFEFEE."
+    },
+    "responsive": "Title declares no breakpoint or viewport-specific style. Wrapping is owned by Root. Its shrink-0 utility is source behavior; do not invent a width or claim truncation at a particular viewport without measuring the composed parent."
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css",
+    "css": {
+      "fontFamily": "--font-sans = Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "--text-title = 15px",
+      "lineHeight": "--text-title--line-height = 20px",
+      "color": "--color-cms-text = #EFEFEE",
+      "weight": "font-semibold utility = 600"
+    },
+    "darkModeOnly": true,
+    "notes": [
+      "Use the existing shared type and text color tokens; do not create a Title-specific palette or font style.",
+      "Documentation heading typography is a separate 20/28 documentation contract; the rendered product h1 is 15/20."
+    ]
+  },
+  "compositionExamples": [
+    {
+      "kind": "Title using Root context",
+      "source": "apps/cms/src/components/workspace/records-toolbar.tsx:12-14; used at apps/cms/src/screens/cms-workspace.tsx:387,444",
+      "jsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+      "assembly": "Root provides the heading text through a private context; Title supplies the semantic h1 in the normal toolbar layout."
+    },
+    {
+      "kind": "Title with caller-provided children",
+      "source": "apps/cms/src/components/workspace/records-toolbar.tsx:41-43 (API behavior; no current caller found)",
+      "jsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title>Recent articles</RecordsToolbar.Title>\n</RecordsToolbar.Root>",
+      "assembly": "Non-nullish children override Root.title for the visible h1. This is supported API behavior, though the inspected product callers use the context fallback."
+    },
+    {
+      "kind": "Normal toolbar composition",
+      "source": "apps/cms/src/screens/cms-workspace.tsx:387,442-461",
+      "jsx": "<RecordsToolbar.Root ref={toolbarRef} title={collection.label}>\n  <>\n    <RecordsToolbar.Title />\n    <RecordsToolbar.Actions>\n      <RecordsToolbar.Search onChange={list.setSearch} value={search} />\n      <RecordsToolbar.StartSelection\n        onClick={() => {\n          pendingFocus.current = \"rows\";\n          list.toggleSelectionMode();\n        }}\n      />\n      <RecordsToolbar.ExportView onClick={() => list.exportRecords(filteredRecords)} />\n    </RecordsToolbar.Actions>\n  </>\n</RecordsToolbar.Root>",
+      "assembly": "Source-faithful excerpt from the normal-mode branch: Title and Actions are siblings under Root. Root supplies the heading context; actions align to the right and may wrap."
+    }
+  ],
+  "designAcceptance": [
+    "Document the real compound API as RecordsToolbar.Root plus RecordsToolbar.Title. Do not invent a separately exported RecordsToolbarTitle API or a Title-specific title prop.",
+    "Represent Title as a native semantic h1 with the source typography (15px/20px, weight 600), text color, 4px right margin, shrink-0 and truncate classes.",
+    "Show that the text normally comes from Root.title context and that h1 children may override it. Do not show the context as a visible child, prop control, or standalone rendered component.",
+    "Title is the normal-mode heading only. Selection mode uses the separate SelectionTitle compound part; do not imply Title changes itself when selecting records.",
+    "Use the composed Root as the contextual example because Title without children outside Root reads an empty context and renders blank. Keep the example's text and sizing source-backed; no invented component states are warranted.",
+    "In the composed example, keep Root's actual wrapping, 40px min-height, 4px vertical padding, 8px flex gap and panel header boundary. Avoid a fixed height on the overall documentation example."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "27-44",
+      "supports": "Private context, Root provider, public Title implementation, JSX props and source styling."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "60-61",
+      "supports": "PanelHeader base size, spacing and bottom border."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-25,58-70",
+      "supports": "CMS font, text color, product typography tokens and dark-only product source."
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "lines": "387-390,442-461",
+      "supports": "Actual collection workspace composition and normal versus selection title choice."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "lines": "325-343",
+      "supports": "Second real caller with the same Root/Title conditional structure."
+    }
+  ],
+  "mismatchRisks": [
+    "Because Title has shrink-0 and no width/max-width of its own, do not assert that a long heading necessarily truncates at narrow widths based on the truncate class alone. Verify the actual composed layout before describing a truncation state.",
+    "The private context's default is an empty string. A standalone Title with no children would be visually blank; examples should show it inside Root.",
+    "Source product theme is dark-only. A Light-mode Title sample would be a design-only state, not a CMS product theme state."
+  ]
+}

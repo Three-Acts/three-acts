@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "task": "scroll_area",
+  "role": "verify",
+  "status": "PASS",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/scroll_area/code.json",
+    "revision": 1,
+    "sha256": "434cf27e7a1ede4a5f0e2079a34e3bfa079a73199699c0e914cd74fd130ce56d"
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/scroll_area/design.json",
+    "status": "ready_for_independent_verification",
+    "masterBoardId": "104:2065",
+    "componentId": "104:2068",
+    "documentationId": "105:3461",
+    "pages": {
+      "masters": "60:2",
+      "core": "6:271"
+    }
+  },
+  "findings": {
+    "publicApi": {
+      "status": "PASS",
+      "evidence": [
+        "The implementation exports one public ScrollArea wrapper and re-exports it from atoms/index.ts:14.",
+        "The native component has one editable Viewport · children slot (104:2069), which fills and clips the bounded viewport.",
+        "Root props/ref and viewportProps, viewportClassName, and viewport ref responsibilities are documented. Internal Base UI parts are labeled internal; no orientation or scrollbar customization prop is invented."
+      ]
+    },
+    "behavior": {
+      "status": "PASS",
+      "evidence": [
+        "Source composes Root, Viewport(children), fixed vertical and horizontal Scrollbars/Thumbs, and Corner (scroll-area.tsx:17-28).",
+        "The wrapper's scrollbar class starts at opacity 0 and reveals on Base UI data-hovering/data-scrolling, with a 300ms idle delay (scroll-area.tsx:12-13).",
+        "The installed Base UI Viewport sets overflow:scroll, removes non-overflowing regions from tab order, and recalculates thumb position on scroll (node_modules/@base-ui/react/scroll-area/viewport/ScrollAreaViewport.mjs:276-287).",
+        "The Figma composition shows overflowing caller content in the source-accurate idle state with hidden scrollbars; its note describes hover/scroll reveal instead of drawing an always-visible scrollbar."
+      ],
+      "runtimeInteraction": "Figma is static; no browser gesture was executed. The interaction claim was checked against the wrapper and installed Base UI implementation."
+    },
+    "sizing": {
+      "status": "PASS",
+      "evidence": [
+        "Source Root defaults only to min-h-0; source Viewport defaults to size-full and overscroll-contain. No API width or height is added.",
+        "The 248×224 master/preview are explicitly labeled bounded documentation samples. The actual slot fills both axes and clips its content; the composed sidebar uses min-h-0 flex-1 like the real caller.",
+        "The documentation root is vertical Auto Layout with HUG height. The repaired master sizing note is FILL/HUG at 1000×32 inside its 1048px board; no clipping remains."
+      ]
+    },
+    "tokensAndTypography": {
+      "status": "PASS",
+      "evidence": [
+        "Scrollbar thumb fill binds to Theme/color/track (#525252 in Dark); thickness binds to Base/number/8 (8px); track radius binds to Layout/radius/default (4px). The 2px margin is documented as the source Tailwind spacing-0.5 utility.",
+        "Documentation uses CMS/Doc/Title at 20/28, CMS/Doc/Body at 12/16, and CMS/Doc/Code at 11.5/18. These match the triad typography contract.",
+        "No token collections, shared styles, or product source were changed."
+      ]
+    },
+    "documentation": {
+      "status": "PASS",
+      "evidence": [
+        "The editable Doc / Code sync instance (105:3464) has status Synced and source apps/cms/src/components/atoms/scroll-area.tsx.",
+        "The implementation code instance (105:3473) contains the source-backed ScrollArea JSX; the composition code card and nearby label explicitly state that row state, styling, aria-current, and counts are omitted.",
+        "The CollectionSidebar specimen and note distinguish caller-owned labels, counts, and active-row treatment from ScrollArea behavior."
+      ]
+    },
+    "layout": {
+      "status": "PASS",
+      "evidence": [
+        "The Core documentation subtree has 108 nodes; its layout modes are 21 VERTICAL and 26 HORIZONTAL, with zero GRID layout modes and zero layout grids.",
+        "The master board and component internals use Auto Layout; the slot and scrollbar anatomy are within the master component."
+      ]
+    },
+    "visual": {
+      "status": "PASS",
+      "evidence": [
+        "Independently captured and reviewed the live Core section at 1048×1622; text is legible and the documentation has no visible overlap or clipping.",
+        "Independently captured and reviewed the live Masters board at 1048×364. Its blank component area is accurate: there is no default content, background, or border, and its idle scrollbars are transparent."
+      ]
+    }
+  },
+  "resolvedReviewFinding": {
+    "nodeId": "104:2067",
+    "initialIssue": "The master sizing note exceeded the 1048px clipped board width.",
+    "repairAndRecheck": "Designer changed it to 1000px FILL / HUG, height 32px, x=24 (right edge 1024), and explained the source-accurate blank master state. I re-read the live node bounds and re-captured the master screenshot; it now fits."
+  },
+  "evidence": {
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/scroll-area.tsx:5-28",
+      "apps/cms/src/components/atoms/index.ts:14",
+      "apps/cms/src/components/workspace/collection-sidebar.tsx:23-55",
+      "node_modules/@base-ui/react/scroll-area/viewport/ScrollAreaViewport.mjs:276-287"
+    ],
+    "liveFigmaNodes": {
+      "masterBoard": "104:2065",
+      "component": "104:2068",
+      "slot": "104:2069",
+      "internalScrollbarAnatomy": [
+        "104:2070",
+        "104:2071",
+        "104:2072",
+        "104:2073",
+        "104:2074"
+      ],
+      "documentation": "105:3461",
+      "docCodeSync": "105:3464",
+      "implementationCode": "105:3473",
+      "callerCode": "105:3509",
+      "compositionPreview": "105:3517"
+    },
+    "screenshots": {
+      "documentation": "/tmp/three-acts-figma-triads/scroll_area/verify-doc.png",
+      "master": "/tmp/three-acts-figma-triads/scroll_area/verify-master.png"
+    }
+  },
+  "checks": {
+    "productCodeChanged": false,
+    "designChangedByVerifier": false,
+    "testsRun": false
+  }
+}

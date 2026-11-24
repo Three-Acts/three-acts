@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_actions",
+  "role": "design",
+  "status": "complete",
+  "triadStatus": "ready_for_independent_verification",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_actions/code.json",
+    "schemaVersion": 1,
+    "sha256": "40106bb2215d3393decfc70128913c380e473b01419b2c4a5bbccfc16caa1fb5"
+  },
+  "scope": {
+    "master": {
+      "id": "62:3325",
+      "key": "AssetTile/Actions",
+      "actualPageId": "60:2",
+      "pageName": "Masters"
+    },
+    "docsBoard": {
+      "id": "62:3303",
+      "actualPageId": "6:272",
+      "pageName": "Components — Fields"
+    },
+    "ownedDocsRoot": {
+      "id": "133:4200",
+      "name": "AssetTile.Actions / Part docs"
+    },
+    "preservedSharedNodeIds": [
+      "62:3304",
+      "62:3310",
+      "62:3311",
+      "71:1300",
+      "71:1351",
+      "71:1352"
+    ],
+    "preservedSiblingPartDocsRoots": [
+      "133:3035",
+      "133:3481",
+      "133:3495",
+      "133:3523",
+      "133:3558",
+      "133:3572"
+    ],
+    "pageScopeAssertions": [
+      {
+        "target": "62:3325",
+        "assertedAncestorPageId": "60:2",
+        "scopeUsedForWrite": "*"
+      },
+      {
+        "target": "133:4200",
+        "assertedAncestorPageId": "6:272",
+        "scopeUsedForWrite": "KYhh7BX4OwVVbUPkaRwN7Z/6:272"
+      }
+    ]
+  },
+  "sourceParity": {
+    "publicApi": "AssetTile.Actions is a property of the exported AssetTile compound object; it is not a named module export and accepts only required children: ReactNode.",
+    "implementation": "Renders caller children directly in a plain div with horizontal wrapping and 6px row and column gaps.",
+    "callerOwnership": "Callers decide whether to render the row and supply Replace/Delete. Replace may be conditional; Delete returns null without onClick. Actions adds no role, label, event handling, surface, padding, or control styling.",
+    "status": "The existing family Doc/Code sync status remains Synced. The Actions master matches the exact source layout. The shared status/source nodes were preserved.",
+    "mismatches": [],
+    "outOfScopeNotes": [
+      "The neighboring composed example's Replace/Delete button icons use the canonical 16px design icon treatment while source child controls request 13px Lucide icons. This mismatch belongs to the child controls/icon work; Actions owns only their wrapping and spacing. No child icons were changed."
+    ]
+  },
+  "master": {
+    "id": "62:3325",
+    "actualPageId": "60:2",
+    "rootSizing": {
+      "width": 1000,
+      "height": 24,
+      "layoutMode": "HORIZONTAL",
+      "layoutWrap": "NO_WRAP",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG"
+    },
+    "childrenSlot": {
+      "id": "62:3326",
+      "name": "Children",
+      "layoutMode": "HORIZONTAL",
+      "layoutWrap": "WRAP",
+      "itemSpacing": 6,
+      "counterAxisSpacing": 6,
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG"
+    },
+    "change": {
+      "changedProperty": "62:3326.counterAxisSpacing",
+      "before": 0,
+      "after": 6,
+      "reason": "Tailwind gap-1.5 applies 6px spacing between wrapped rows as well as between children."
+    },
+    "mutatedNodeIds": [
+      "62:3326"
+    ],
+    "defaultChild": {
+      "id": "62:3327",
+      "type": "INSTANCE",
+      "width": 60,
+      "height": 24,
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG"
+    },
+    "recursiveOwnedTreeAudit": {
+      "nodeCount": 4,
+      "gridNodes": [],
+      "verticalFixedNodes": [],
+      "verticalFixedExceptions": [],
+      "findings": "The master root and Children slot hug height; the slot fills the component width. Its child controls keep their own sizing. No vertical fixed-height or GRID exception is present."
+    }
+  },
+  "documentation": {
+    "rootId": "133:4200",
+    "parentBoardId": "62:3303",
+    "actualPageId": "6:272",
+    "template": "Cloned sibling AssetTile.Meta part docs section 133:3035; edited only the clone, preserving its HUG/auto-layout structure and reusable Doc/CodeExample styling.",
+    "api": "AssetTile.Actions · children: ReactNode · required",
+    "behaviorText": "Renders caller-provided children directly in a plain div. The horizontal action row wraps when its available width is insufficient, with 6px gaps between controls and wrapped rows. The caller decides whether the row exists; Replace may be conditional and Delete renders null without onClick. Actions adds no role, label, or event handling.",
+    "implementationSource": {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "92-94",
+      "jsx": "function Actions({ children }: { children: ReactNode }) {\n  return <div className=\"flex flex-wrap gap-1.5\">{children}</div>;\n}"
+    },
+    "callerSource": {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "143-158",
+      "jsx": "{canReplace || canDelete ? (\n  <AssetTile.Actions>\n    {canReplace ? (\n      <AssetTile.Replace\n        accept={accept}\n        describedBy={rejectedNoteId}\n        inputId={replaceInputId as string}\n        isUploading={isUploading}\n        object={object}\n        onFile={(file) => onReplace?.(file)}\n        onRejected={onRejected}\n      />\n    ) : null}\n    <AssetTile.Delete object={object} onClick={canDelete ? onDelete : undefined} />\n  </AssetTile.Actions>\n) : null}"
+    },
+    "componentExampleIds": [
+      "133:4208",
+      "133:4211"
+    ],
+    "contentSizing": "Documentation root and all nested content containers are HUG vertically; text blocks and CodeExample cards grow with their content. The two example columns fill the bounded 484px panels."
+  },
+  "createdNodeIds": [
+    "133:4200",
+    "133:4201",
+    "133:4202",
+    "133:4203",
+    "133:4204",
+    "133:4205",
+    "133:4206",
+    "133:4207",
+    "133:4208",
+    "I133:4208;38:57",
+    "133:4209",
+    "133:4210",
+    "133:4211",
+    "I133:4211;38:57"
+  ],
+  "mutatedNodeIds": [
+    "62:3326",
+    "133:4200",
+    "133:4201",
+    "133:4202",
+    "133:4204",
+    "133:4205",
+    "133:4209",
+    "133:4210",
+    "133:4208",
+    "133:4211"
+  ],
+  "statePatches": {
+    "existingComponentMap": {
+      "AssetTile/Actions": "62:3325"
+    },
+    "newDocumentationRoot": {
+      "name": "AssetTile.Actions / Part docs",
+      "id": "133:4200",
+      "parentId": "62:3303",
+      "pageId": "6:272"
+    }
+  },
+  "tokenStyleBindings": {
+    "created": [],
+    "changed": [],
+    "reused": [
+      "Doc / CodeExample component 38:56 and the existing part-doc text styles/layout convention"
+    ]
+  },
+  "recursiveOwnedTreeAudit": {
+    "documentation": {
+      "rootId": "133:4200",
+      "nodeCount": 14,
+      "gridNodes": [],
+      "verticalFixedNodes": [],
+      "verticalFixedExceptions": [],
+      "result": "PASS"
+    },
+    "master": {
+      "rootId": "62:3325",
+      "nodeCount": 4,
+      "gridNodes": [],
+      "verticalFixedNodes": [],
+      "verticalFixedExceptions": [],
+      "result": "PASS"
+    }
+  },
+  "renderEvidence": {
+    "screenshots": [
+      {
+        "path": "/tmp/three-acts-figma-triads/asset_tile_actions/actions-docs-final.png",
+        "width": 984,
+        "height": 432,
+        "nodeId": "133:4200"
+      },
+      {
+        "path": "/tmp/three-acts-figma-triads/asset_tile_actions/actions-master-final.png",
+        "width": 1000,
+        "height": 24,
+        "nodeId": "62:3325"
+      }
+    ],
+    "preflightStudy": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_actions/preflight-composed-reference.png",
+      "nodeId": "317:1156",
+      "pageId": "300:4766"
+    },
+    "visualReview": "Actions-specific documentation is fully visible, source text is readable at 984px width, and both code cards grow to fit their content. Master screenshot shows its default Replace child; wrapping is established by the Children slot properties in the structural audit."
+  },
+  "validation": {
+    "sourceReviewed": [
+      "apps/cms/src/components/atoms/asset-tile.tsx:92-94, 188-201",
+      "apps/cms/src/components/atoms/image-card.tsx:143-158"
+    ],
+    "structural": "PASS",
+    "visual": "PASS",
+    "syncMetadata": "No shared Doc/CodeSync node was edited. Existing Synced badge remains accurate for AssetTile.Actions itself.",
+    "behaviorChecks": [
+      "Horizontal wrap enabled on the Children slot.",
+      "6px horizontal item spacing and 6px wrapped-row spacing.",
+      "Slot fills its parent width and hugs its content height.",
+      "Documentation uses the real compound property API and exact implementation JSX.",
+      "ImageCard usage shows caller-owned row gate and child conditions."
+    ],
+    "limitations": [
+      "No separate constrained-width instance was added to the shared composition; the wrap behavior is verified from the live slot's WRAP and 6px counterAxisSpacing properties."
+    ]
+  },
+  "handoff": {
+    "agent": "/root/component_triads/asset_tile_actions_verify",
+    "status": "ready",
+    "requestedReview": "Independently confirm live master page/sizing/wrap/gaps, the new board subtree and source JSX, the preserved family composition, and recursive no-GRID/no-vertical-FIXED audit."
+  }
+}

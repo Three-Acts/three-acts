@@ -1,0 +1,185 @@
+{
+  "artifact": "component-code-contract",
+  "componentId": "split_button",
+  "revision": 2,
+  "task": "SplitButton",
+  "figmaTargets": [
+    {
+      "key": "SplitButton",
+      "sourceExport": "SplitButton",
+      "sourcePath": "apps/cms/src/components/atoms/split-button.tsx"
+    }
+  ],
+  "source": {
+    "readOnlyInspection": true,
+    "paths": [
+      {
+        "path": "apps/cms/src/components/atoms/split-button.tsx",
+        "lines": "1-60"
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "692-745",
+        "reason": "Only in-repo runtime SplitButton caller; captures labels, option construction, parent condition and disabled behavior."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/button.tsx",
+        "lines": "13-14",
+        "reason": "Button wrapper defaults size to sm when SplitButton does not pass a size."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "98-119",
+        "reason": "Shared button base adds coarse-pointer 40px minimum dimensions; sm size is h-6 (24px), and the variant helper defaults size to sm."
+      },
+      {
+        "path": "apps/cms/src/styles.css",
+        "lines": "109-113",
+        "reason": "Literal coarse-pointer media query enforces 40px width for the More publish options trigger."
+      }
+    ],
+    "exports": [
+      {
+        "name": "SplitButton",
+        "kind": "named function export",
+        "declaration": "split-button.tsx:27",
+        "barrel": "apps/cms/src/components/atoms/index.ts:15"
+      },
+      {
+        "name": "SplitButtonOption",
+        "kind": "named type export",
+        "declaration": "split-button.tsx:8",
+        "barrel": "apps/cms/src/components/atoms/index.ts:15"
+      }
+    ],
+    "notOwned": "MenuButton and MenuButtonOption share this source file but are separate manifest tasks and are excluded here. The component does not export its SplitButtonProps type."
+  },
+  "publicApi": {
+    "SplitButton": {
+      "props": {
+        "disabled": "optional boolean; disables primary action and dropdown trigger",
+        "label": "required string; text label for primary action",
+        "onClick": "required () => void; primary action callback",
+        "options": "required SplitButtonOption[]; dropdown menu entries",
+        "primaryDisabled": "optional boolean; disables primary action only; menu trigger remains enabled unless disabled is true"
+      },
+      "children": "No public children prop or icon slot. The primary label is rendered as the Button's single text child; the dropdown trigger contains a built-in ChevronDown glyph.",
+      "optionType": {
+        "export": "SplitButtonOption",
+        "fields": {
+          "disabled": "optional boolean",
+          "label": "required string; also used as React key",
+          "onSelect": "required () => void; called when the corresponding menu item is clicked"
+        }
+      },
+      "refOrComposition": "No wrapper ref, render prop, variant prop, alignment prop, or caller className is exposed by SplitButton. The primary Button is fixed to variant=primary."
+    },
+    "behavior": {
+      "primary": "Clicking the main Button calls onClick. Its disabled prop is disabled || primaryDisabled.",
+      "dropdown": "Base UI Menu.Root owns open/close and menu interaction state. Menu.Trigger has the constant accessible name 'More publish options' and is disabled only by disabled.",
+      "items": "Each options entry renders one Menu.Item in array order; disabled is forwarded to that item and clicks call option.onSelect. The item label is its visible content and key. No component-level selection state is defined.",
+      "emptyOptions": "The component accepts an empty array and still renders the dropdown; the sole current caller renders SplitButton only when options.length > 0.",
+      "optionIdentity": "Labels serve as React keys; the source exposes no separate option id. Callers should avoid duplicate labels within one menu."
+    }
+  },
+  "visualContract": {
+    "assembly": "An inline-flex pair: primary Button on the left and an adjacent menu-trigger button on the right. The left button removes its right corner radius; the right removes its left corner radius and has a one-pixel vertical divider.",
+    "primary": {
+      "component": "Button from ./button",
+      "variant": "primary (fixed)",
+      "size": "sm by Button default; h-6 = 24px",
+      "classOverride": "rounded-r-none",
+      "content": "label string",
+      "sizeAuthority": "Button defaults to size='sm' at button.tsx:13; the sm size is h-6 (24px) at styles.ts:113-115. Shared buttonVariants apply pointer-coarse:min-h-10 and pointer-coarse:min-w-10 at styles.ts:98-102. Width hugs the label and padding normally; coarse-pointer min-width is 40px."
+    },
+    "dropdownTrigger": {
+      "variant": "buttonVariants({variant:'primary'})",
+      "size": "sm by buttonVariants default; h-6 = 24px",
+      "classes": [
+        "w-8 (32px)",
+        "pointer-coarse:w-10 (40px)",
+        "rounded-l-none",
+        "border-l",
+        "border-cms-accent-press",
+        "px-1 (4px)",
+        "pointer-coarse:min-h-10 (40px minimum height)"
+      ],
+      "glyph": "Lucide ChevronDown at 14px",
+      "ariaLabel": "More publish options"
+    },
+    "menu": {
+      "portal": true,
+      "positioner": "align=end, sideOffset=4px, z-60, outline-none",
+      "popup": "popupClass plus min-w-46 (Tailwind spacing utility), p-1, text-ui",
+      "item": "flex row; cursor-default; items-center; rounded-cms-sm; px-2 (8px); py-1.5 (6px); outline-none. Disabled: pointer-events-none + opacity-50. Highlighted: bg-cms-raised."
+    },
+    "sizing": {
+      "outer": "inline-flex; natural width from primary label/button and fixed-width dropdown trigger; no explicit wrapper height or width",
+      "primary": "24px high normally; min-height and min-width 40px at coarse pointer. Width hugs its label and px-2 padding normally.",
+      "trigger": "24px high normally from buttonVariants default size='sm' (h-6); min-height 40px at coarse pointer. Width 32px normally and 40px at coarse pointer.",
+      "popup": "natural height from option count; minimum width uses min-w-46 class"
+    },
+    "sizingEvidence": {
+      "primaryDefault": "Button defaults size='sm' at apps/cms/src/components/atoms/button.tsx:13; size sm contributes h-6 (24px) at apps/cms/src/components/atoms/styles.ts:113-115.",
+      "sharedCoarseMinimums": "buttonVariants base contributes pointer-coarse:min-h-10 and pointer-coarse:min-w-10 at apps/cms/src/components/atoms/styles.ts:98-102.",
+      "triggerDefault": "Menu.Trigger uses buttonVariants({variant:'primary'}) without a size at split-button.tsx:36; buttonVariants defaults size to sm at styles.ts:118-119.",
+      "triggerCoarseWidth": "The trigger class sets w-8 / pointer-coarse:w-10 at split-button.tsx:36; apps/cms/src/styles.css:109-112 has @media (pointer: coarse) with [aria-label=\"More publish options\"] { width: 40px; }.",
+      "responsiveMechanism": "Tailwind pointer-coarse: utilities are the responsive class variants; an explicit CSS media query also sets the trigger width to 40px for coarse pointers."
+    },
+    "sourceLimits": "The imported buttonVariants, popupClass and Button implementation provide paint, corner/radius, typography and focus details; sizing is resolved by the listed source evidence. Preserve shared styles rather than inventing values."
+  },
+  "tokens": {
+    "classTokens": [
+      "border-cms-accent-press",
+      "rounded-cms-sm",
+      "text-ui",
+      "data-highlighted:bg-cms-raised"
+    ],
+    "utilityDimensions": {
+      "h-6": "24px height (default sm button size)",
+      "w-8": "32px",
+      "w-10": "40px",
+      "min-h-10": "40px minimum",
+      "min-w-10": "40px minimum",
+      "px-1": "4px each side",
+      "px-2": "8px each side",
+      "py-1.5": "6px each side",
+      "p-1": "4px each side",
+      "min-w-46": "Tailwind spacing utility; class retained as source truth"
+    },
+    "sharedStyleDependencies": [
+      "buttonVariants({variant:'primary'})",
+      "buttonVariants default size='sm'",
+      "Button variant='primary'",
+      "popupClass"
+    ],
+    "sharedStyleScopeNote": "These shared styles are dependencies; SplitButton owns only the adjoining split geometry, trigger width/overflow behavior, popup structure and option-item presentation specified inline."
+  },
+  "callerEvidence": {
+    "runtimeCallsiteCount": 1,
+    "callSites": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "692-745",
+        "composition": "PublishActions derives its primary label from actionLabels[plan.primary], maps plan.secondary into menu options, and conditionally adds 'Revert to live version' for compact headers with a live differing version. It renders <SplitButton disabled={hasConflict} label={actionLabels[plan.primary]} onClick={() => run('queue')} options={options} /> only when plan.primary exists and secondary options are non-empty.",
+        "states": "The caller only supplies disabled from hasConflict; primaryDisabled is unused at this callsite. onClick queues publication. Option callbacks route through run(kind) or confirm('revert'); 'Unpublish' may open confirmation."
+      }
+    ],
+    "conditionalPresentation": "When plan.primary exists but options is empty, caller shows a standalone primary Button instead; when no primary and options exist it builds a different overflow menu. These surrounding states are caller logic, not SplitButton variants."
+  },
+  "truthfulJsx": {
+    "minimalApi": "<SplitButton label=\"Queue to publish\" onClick={queue} options={[{ label: \"Move to draft\", onSelect: moveToDraft }]} />",
+    "existingCallerShape": "{options.length > 0 ? (\n  <SplitButton\n    disabled={disabled}\n    label={actionLabels[plan.primary]}\n    onClick={() => run(\"queue\")}\n    options={options}\n  />\n) : (\n  <Button disabled={disabled} onClick={() => run(\"queue\")} variant=\"primary\">\n    {actionLabels[plan.primary]}\n  </Button>\n)}"
+  },
+  "designAcceptance": [
+    "Represent one SplitButton as the real two-button group: editable primary label plus separate, fixed dropdown trigger; keep the adjoining corners squared and divider visible.",
+    "Keep the primary and trigger at the primary variant's source styling. Do not make a new independent Button style or turn this into one undivided clickable control.",
+    "Set both controls to 24px high at normal pointer size (Button/buttonVariants default to sm=h-6). At coarse pointers keep the source-backed 40px minimum height; the primary also has a 40px minimum width.",
+    "Preserve the trigger at 32px wide normally and 40px on coarse pointers; its coarse width is supported by both source classes and the explicit (pointer: coarse) CSS rule.",
+    "Use a 14px ChevronDown in the trigger and the constant accessible trigger label 'More publish options'. The component has no caller icon slot or editable glyph prop.",
+    "Represent a naturally sized portal popup aligned to the trigger end with 4px side offset, a minimum width using min-w-46, and vertically stacked editable menu items.",
+    "Show ordinary, highlighted and disabled item states; disabled items are half opacity and non-interactive, highlighted rows use cms-raised.",
+    "Show primary-disabled separately from menu-trigger-disabled; whole disabled disables both, while primaryDisabled affects only the main action.",
+    "Use only valid SplitButton API/snippets. Keep MenuButton separate even though both are declared in the same source file."
+  ]
+}

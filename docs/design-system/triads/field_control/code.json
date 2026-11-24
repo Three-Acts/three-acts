@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "task": "field_control",
+  "role": "code",
+  "status": "complete",
+  "authority": "Reconstructed read-only source contract after reboot. No product source, tests, or Figma nodes were changed.",
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "kind": "component",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/field-control.tsx"
+    ],
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "scopeNote": "The manifest has no mapped node or key for FieldControl. Do not infer a missing master from the empty mapping; no design target is source evidence."
+  },
+  "sourceHashes": {
+    "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+    "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+    "apps/cms/src/components/editor/structured-control.tsx": "a9c86a2605ff14da585f7b695e38d90e26ac3aad9bc9a934e846839b7419d095",
+    "apps/cms/src/components/settings/page-settings-view.tsx": "803daace6649c0f88c44432ea7be90e2da70b9dcc1c0f31cbe141f9604b9927c",
+    "apps/cms/src/components/settings/site-settings-view.tsx": "cfddcb0095c2b0555c53ce1c1fce85779da869587bdaee2a701335e6305470a7",
+    "apps/cms/src/screens/field-controls-page.tsx": "fcdbca5b96ff542b3384fdbc5c6addef09439d486597734e1afa28a33576e1ac",
+    "apps/cms/src/screens/field-controls/fixtures.ts": "2bf5d00a91c29c046bead1f0b31c32f824f78e7c0f09371271edd5d32b041627",
+    "apps/cms/src/components/atoms/form-field.tsx": "a430b03a01429f6ca590e5c2c1a5295c25fcfada0f4139ad12c2ea35359601ae",
+    "apps/cms/src/components/atoms/styles.ts": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+    "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+    "packages/cms-schema/src/types.ts": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+    "packages/cms-schema/src/columns.ts": "df2fcad95f7feb166e3cc1d27ec28aef530cc4b68105347049c3c0a7bfcd59d7"
+  },
+  "sourceMap": {
+    "apiAndDispatch": "apps/cms/src/components/editor/field-control.tsx:34-60,139-475",
+    "schemaTypes": "packages/cms-schema/src/types.ts:35-54,75-103,105-240",
+    "readonlyRule": "packages/cms-schema/src/columns.ts:53-61",
+    "formField": "apps/cms/src/components/atoms/form-field.tsx:5-80",
+    "sharedInputClasses": "apps/cms/src/components/atoms/styles.ts:133-155",
+    "tokens": "apps/cms/src/theme.css:9-25,34-55,58-100",
+    "recordEditorCaller": "apps/cms/src/components/editor/record-editor.tsx:905-943",
+    "recursiveCaller": "apps/cms/src/components/editor/structured-control.tsx:50-85,136-161,200-260",
+    "settingsCallers": [
+      "apps/cms/src/components/settings/site-settings-view.tsx:181-201",
+      "apps/cms/src/components/settings/page-settings-view.tsx:246-271"
+    ],
+    "developmentDemo": [
+      "apps/cms/src/screens/field-controls-page.tsx:15-21,35-113,115-179",
+      "apps/cms/src/screens/field-controls/fixtures.ts:9-92"
+    ]
+  },
+  "api": {
+    "kind": "Schema-dispatched React field renderer/composer, not a primitive input and not a public compound/slot family.",
+    "exports": {
+      "module": [
+        {
+          "name": "FieldControl",
+          "kind": "function",
+          "path": "apps/cms/src/components/editor/field-control.tsx:139"
+        },
+        {
+          "name": "FieldControlProps",
+          "kind": "type",
+          "path": "apps/cms/src/components/editor/field-control.tsx:34"
+        }
+      ],
+      "editorBarrel": "apps/cms/src/components/editor/index.ts:4 re-exports FieldControl only; FieldControlProps is not re-exported by that barrel. This is an app/editor module API, not a standalone schema-package export.",
+      "privateHelpers": [
+        "readOnlyDisplay",
+        "fieldSize",
+        "fieldFormat",
+        "readOnlyHint",
+        "isCodeFormat",
+        "formatJsonDisplay",
+        "toNumberValue"
+      ],
+      "internalComposedControls": [
+        "StructuredControl",
+        "ReferenceControl",
+        "MultiReferenceControl",
+        "MarkdownControl",
+        "LinkControl",
+        "ImageControl",
+        "ImageGalleryControl",
+        "VideoControl",
+        "FileControl",
+        "AssetControl",
+        "CodeEditor",
+        "RichTextEditor",
+        "TagInput",
+        "NumberInput",
+        "Toggle",
+        "FormField"
+      ],
+      "childrenOrSlots": "No children prop, render prop, or named slots. FieldControl has fixed props and chooses its rendered branch from CmsField. Do not invent FieldControl.Root/Label/Control parts. FormField children are caller-side branch composition or belong to delegated components.",
+      "state": "FieldControl itself declares no React state/effects/context; it derives values, selects a branch, and invokes callbacks. Several delegated controls have their own state, async data, and interactions."
+    },
+    "props": {
+      "field": "Required CmsField schema object; `type`, `format`, `cardinality` and field-specific metadata select behavior and nested editor.",
+      "value": "Required CmsRecordValue, the controlled working value. `storedValue ?? ''` normalizes only null/undefined; false and 0 are preserved.",
+      "onUpdateValue": "Required `(fieldKey: string, value: CmsRecordValue) => void`; edits call it with field.key and the branch's normalized/serialized value.",
+      "recordId": "Required string; joined with field.key into uploadId `${recordId}-${field.key}`. Empty read-only `readonly` fields whose key contains 'id' can display recordId.",
+      "uploadingField": "Required string | null; child media/link controls receive `uploadingField === field.key`.",
+      "onAssetUpload": "Required `(AssetField | ImageField | VideoField | FileField | LinkField, File) => void`.",
+      "onGalleryUpload": "Required `(ImageGalleryField, File[]) => void`.",
+      "onGalleryItemUpload": "Required `(ImageGalleryField, index: number, File) => void`.",
+      "readOnly": "Optional boolean for whole-record display. Effective read-only is this prop OR `isReadOnlyField(field)`; schema helper returns true for field.readOnly, type readonly, or computed fields.",
+      "error": "Optional external error string for FormField or certain subcontrols. Not every branch forwards it: notably LinkControl does not receive FieldControl.error.",
+      "liveValue": "Optional live snapshot CmsRecordValue; currently used by slug branch to warn when live slug is nonempty and differs from working value.",
+      "fields": "Optional readonly CmsField[]; resolves computed source key to a human label in readOnlyHint.",
+      "collectionId": "Optional string passed through props to StructuredControl for nested asset uploads.",
+      "schemaPath": "Optional nested field path passed through props; StructuredControl defaults it to field.key and extends it for object children.",
+      "referenceExcludedIds": "Optional string[] passed to a single ReferenceControl; StructuredControl synthesizes sibling exclusions for nested multiple references.",
+      "slugFromTitle": "Optional boolean; nonempty title-generated slug shows helper text that edit overrides generated value.",
+      "references": "Optional readonly ReferenceUse[]; a nonempty list locks slug editing and shows why."
+    },
+    "propsNuances": [
+      "All three upload callbacks remain required even for non-upload fields; callers may supply no-ops where a branch cannot use them.",
+      "There is no `disabled`, `className`, `label`, `description`, `required`, `children`, `render`, or `variant` prop on FieldControl. Those values come from field schema, outer caller state, or branch children.",
+      "External error is not universal across internal render paths; it is intentionally not forwarded by the LinkControl branch in current source."
+    ],
+    "exactPrimaryCallerJsx": "<MemoFieldControl\n  collectionId={collectionId ?? undefined}\n  error={error}\n  field={field}\n  fields={fields}\n  onAssetUpload={actions.uploadAsset}\n  onGalleryItemUpload={actions.uploadGalleryItem}\n  onGalleryUpload={actions.uploadGallery}\n  onUpdateValue={actions.updateValue}\n  liveValue={liveValue}\n  readOnly={!editable}\n  recordId={recordId}\n  references={references ?? undefined}\n  slugFromTitle={slugFromTitle}\n  uploadingField={uploading}\n  value={value}\n/>",
+    "exactPrimaryCallerPath": "apps/cms/src/components/editor/record-editor.tsx:925-941"
+  },
+  "schemaAndBranchContract": {
+    "schemaFieldTypes": [
+      "object",
+      "reference",
+      "markdown",
+      "text",
+      "slug",
+      "textarea",
+      "number",
+      "boolean",
+      "select",
+      "datetime",
+      "asset",
+      "image",
+      "image-gallery",
+      "video",
+      "file",
+      "link",
+      "readonly"
+    ],
+    "formats": [
+      "json",
+      "json-ld",
+      "rich-text",
+      "tags"
+    ],
+    "branchesInSourceOrder": [
+      {
+        "match": "reference + cardinality multiple",
+        "render": "MultiReferenceControl; owns visible field wrapper and handles ordered reference rows.",
+        "lines": "150"
+      },
+      {
+        "match": "any cardinality multiple OR type object",
+        "render": "StructuredControl; owns FormField and recursively renders child FieldControl; adapts child update/upload callbacks into serialized parent value.",
+        "lines": "151; structured-control.tsx:200-260"
+      },
+      {
+        "match": "type reference",
+        "render": "ReferenceControl relationship picker; it owns FormField.",
+        "lines": "152"
+      },
+      {
+        "match": "type markdown",
+        "render": "Lazy MarkdownControl under Suspense/RichTextSkeleton; editable source plus Markdown preview, or preview only for readOnly.",
+        "lines": "153"
+      },
+      {
+        "match": "type link",
+        "render": "LinkControl composite fieldset with legend/help, type-specific nested inputs/selects/file control, target radios and URL preview; own readOnly rendering.",
+        "lines": "155-157"
+      },
+      {
+        "match": "type image or image-gallery",
+        "render": "FieldControl-owned FormField containing ImageControl or ImageGalleryControl; image/gallery keep semantic read-only states. Gallery edits alt/remove/reorder by parsing then serializing values.",
+        "lines": "159-215"
+      },
+      {
+        "match": "type video or file",
+        "render": "FormField containing VideoControl or FileControl; those controls own semantic read-only state.",
+        "lines": "218-255"
+      },
+      {
+        "match": "type asset",
+        "render": "FormField containing AssetControl.",
+        "lines": "258-272"
+      },
+      {
+        "match": "format json or json-ld",
+        "render": "FormField with lazy CodeEditor; valid JSON read-only display is pretty printed, invalid JSON is shown raw; fallback has min-h-45.",
+        "lines": "275-302"
+      },
+      {
+        "match": "format rich-text",
+        "render": "FormField with lazy RichTextEditor; size long -> compact=false, otherwise compact=true; Suspense fallback matches compact/readOnly.",
+        "lines": "304-325"
+      },
+      {
+        "match": "format tags",
+        "render": "FormField with TagInput.",
+        "lines": "327-333"
+      },
+      {
+        "match": "effective readOnly after prior semantic formats",
+        "render": "FormField with `inputVariants({tone:'display'})` div plus Lock or Calculator Tooltip; textarea adds min-h-13/top alignment. `readonly` field keyed with 'id' may use recordId fallback.",
+        "lines": "335-370"
+      },
+      {
+        "match": "type text and field.reference, only if editable",
+        "render": "ReferenceControl.",
+        "lines": "373-375"
+      },
+      {
+        "match": "type textarea",
+        "render": "FormField and vertically resizable Textarea; size=long -> min-h-72, else min-h-22.",
+        "lines": "377-387"
+      },
+      {
+        "match": "type boolean",
+        "render": "FormField and Toggle; checked coerced with Boolean(value).",
+        "lines": "390-396"
+      },
+      {
+        "match": "type number",
+        "render": "FormField and NumberInput; blank/null/undefined/NaN -> null, otherwise numeric value.",
+        "lines": "398-404"
+      },
+      {
+        "match": "type select",
+        "render": "FormField and Select; prepends placeholder option `{label:'Select…', value:''}`.",
+        "lines": "406-418"
+      },
+      {
+        "match": "type slug",
+        "render": "FormField and Input with optional generated, locked-reference, live URL warning/status, and URL-prefix preview content.",
+        "lines": "420-461"
+      },
+      {
+        "match": "fallback primitive (text/datetime)",
+        "render": "FormField and Input. datetime maps ISO through local input formatter/parser; otherwise type=text.",
+        "lines": "463-474"
+      }
+    ],
+    "precedence": [
+      "Multiple references are matched before generic multiple/object and use MultiReferenceControl.",
+      "The generic effective-read-only branch precedes text.reference, textarea, boolean, number, select, slug and fallback branches. These fields get a value display instead of their editable primitive editor.",
+      "Link, media, markdown, code/JSON, rich-text and tags have earlier branches so they can own semantic read-only renderings.",
+      "A text field with reference metadata becomes ReferenceControl only when not effectively read-only."
+    ],
+    "displayFormatting": "The generic display first sets `shown = value || (isIdField ? recordId : '')`, then readOnlyDisplay maps boolean to Yes/No; datetime through formatDateTime; empty number to em dash and valid numbers to locale formatting; select to option label if matched; all others to stored string or em dash. Consequence: numeric 0 is falsy at the first step and renders as em dash in this branch even though readOnlyDisplay itself can locale-format a non-empty numeric value. JSON read-only uses separate pretty-print logic.",
+    "sizingMetadata": "PrimitiveField.size is `compact|long` and controls textarea minimum and RichTextEditor compact mode; absent size defaults compact. FieldControl does not define a unified size variant."
+  },
+  "sourceBackedVisuals": {
+    "noGlobalRoot": "FieldControl returns different child roots based on schema. It supplies no shared wrapper/root, global width/max-width, global spacing, or single height. Its visual identity is composition with delegated controls.",
+    "formField": {
+      "classes": "Root `mb-4 grid gap-1.5 last:mb-0`; label `flex items-center gap-1 text-ui font-medium text-cms-muted`; description and error `text-ui` with cms-subtle/cms-danger. Root invalid state styles descendant composite frames.",
+      "geometry": "Intrinsic/content HUG; 6px stack gap; 16px bottom margin unless last child; width follows caller; no max-width or fixed/min height.",
+      "required": "FieldControl passes required to FormField for editable generic field branches; many read-only or semantic branches suppress marker with `fieldReadOnly ? undefined : field.required`.",
+      "source": "apps/cms/src/components/atoms/form-field.tsx:40-78"
+    },
+    "ordinaryInput": {
+      "classes": "min-h-7 w-full rounded-cms border border-cms-line-strong bg-cms-surface px-2 py-1 text-field text-cms-text placeholder:text-cms-subtle shadow-cms-well transition-colors outline-cms-accent/20 outline-hidden; focus border accent with 3px outline; invalid danger border/25% outline; disabled 50% opacity.",
+      "geometry": "28px minimum, fills parent width, 8px horizontal/4px vertical padding, 1px border, 4px radius; not fixed height.",
+      "typeAndColors": "text-field 11.5px/18px; Inter/Avenir/system sans. Base field bg cms-surface #232323, border cms-line-strong #373736, text cms-text #EFEFEE, placeholder cms-subtle #9A9A98, muted #A8A8A7; accent #2064EC; danger #E4715C.",
+      "sources": [
+        "apps/cms/src/components/atoms/styles.ts:133-155",
+        "apps/cms/src/theme.css:10-25,34-43,58-79,98-100"
+      ]
+    },
+    "branchSpecificMinima": [
+      "Editable textarea: min-h-22 = 88px default, min-h-72 = 288px for long, plus resize-y; these are minima.",
+      "Read-only textarea display: min-h-13 = 52px, items-start, py-1.5.",
+      "CodeEditor loading fallback min-h-45 = 180px; not the loaded editor's guaranteed height.",
+      "Slug prefix preview min-h-6 = 24px with overflow-hidden and truncate.",
+      "Other branch geometry belongs to delegated controls and their own contracts. Do not infer one FieldControl size from any single branch."
+    ],
+    "themeTokens": "CMS theme declares 11.5px/16px UI and 11.5px/18px field text; 4px/3px/8px radii; 4px spacing grid; semantic dark surfaces and accents. This is Dark-only app source."
+  },
+  "realCompositions": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:905-943",
+      "fact": "Main production caller derives controlled working/live values, uploads, readOnly, slug-from-title and references from editor state/actions; renders memoized FieldControl."
+    },
+    {
+      "path": "apps/cms/src/components/editor/structured-control.tsx:200-260",
+      "fact": "StructuredControl recursively renders FieldControl for object child fields and repeated primitive values. It overrides child error/update/upload/readOnly/identity/path props and commits values back into parent JSON/list. This is real nested composition, not a FieldControl slot."
+    },
+    {
+      "path": "apps/cms/src/components/settings/site-settings-view.tsx:181-201",
+      "fact": "Settings record caller supplies fields, upload callbacks, update callback, live value and draft value; omits `readOnly` where schema determines per-field locks."
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings-view.tsx:246-271",
+      "fact": "Page settings calls FieldControl for an image field and supplies no-op gallery callbacks; its update adapter only persists string values."
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls-page.tsx:15-21,35-113,115-179",
+      "fact": "Development-only field-controls demo groups concrete sample fields and keeps edits/uploads in page state; not a public API or the normal app tree."
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls/fixtures.ts:9-59,61-92",
+      "fact": "Demo schema covers text, slug, textarea, number, boolean, select, datetime, link, asset, image, gallery, video, file, JSON, JSON-LD and read-only; object/reference examples come from studio collections."
+    }
+  ],
+  "relatedContractsConsulted": [
+    "docs/design-system/triads/form_field/code.json",
+    "docs/design-system/triads/input/code.json",
+    "docs/design-system/triads/textarea/code.json",
+    "docs/design-system/triads/select/code.json",
+    "docs/design-system/triads/number_input/code.json",
+    "docs/design-system/triads/tag_input/code.json",
+    "docs/design-system/triads/link_control/code.json"
+  ],
+  "handoffBoundary": {
+    "recommendation": "Keep documentation source-only/contract-led until a real mapped Figma target or source-justified visual target is established. A truthful example is an exported FieldControl call with a concrete schema-selected branch; if showing the nested composition, label child controls as the real composed controls. Do not create a synthetic FieldControl master or turn branch conditions into component properties without evidence.",
+    "jsxExample": "<FieldControl\n  field={{ key: 'title', label: 'Title', type: 'text', required: true }}\n  onAssetUpload={uploadAsset}\n  onGalleryItemUpload={uploadGalleryItem}\n  onGalleryUpload={uploadGallery}\n  onUpdateValue={updateValue}\n  recordId={record.id}\n  uploadingField={uploadingField}\n  value={record.values.title}\n/>",
+    "exactTextBranch": "<FormField error={error} description={field.helpText} label={field.label} required={field.required}>\n  <Input\n    onChange={(event) => onUpdateValue(field.key, event.target.value)}\n    required={field.required}\n    type=\"text\"\n    value={String(value)}\n  />\n</FormField>",
+    "noFigmaMutation": "The source role inspected no live Figma nodes and does not make a claim about current target contents."
+  },
+  "acceptanceChecks": [
+    "Use the source module's real named FieldControl export and required props; there is no children/render-prop/slot contract.",
+    "Do not present FieldControl as one primitive with a single fixed geometry; its root is schema-dependent and it delegates many controls.",
+    "Do not derive a Figma master or native target from an empty manifest mapping. Do not relabel stale figma-state pointers as current source or node evidence.",
+    "Do not turn field types, formats, size hints or branch states into invented React variants/properties.",
+    "Preserve source branch precedence, read-only behavior, controlled value normalization, external error gaps, upload callbacks, slug-specific behavior, and nested structured composition.",
+    "Use source-backed HUG/intrinsic content and branch-specific minima. Shared FormField has no fixed height/width; ordinary controls fill parent width; there is no FieldControl max-width.",
+    "If documenting an exact assembly, use actual FieldControl call syntax and keep the concrete nested child anatomy attributable to its owning component."
+  ],
+  "verification": {
+    "method": "Re-read current manifest, FieldControl and caller source; inspected schema definitions, helper rules, shared styles/theme, relevant recovered child source contracts, rebuild contract, figma-state entry, and field-control development fixture.",
+    "results": "Source code hash matches the written hash. figma-state.json has a stale FieldControl INCONCLUSIVE entry pointing at lost /tmp reports; it is not native evidence and was not used to claim a mapping. Current task manifest remains unmapped.",
+    "notPerformed": [
+      "Figma reads/writes",
+      "tests",
+      "builds",
+      "product source edits",
+      "Git operations"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "agent": "asset_tile_rejected_note_code",
+  "scope": "read_only_product_source",
+  "component": {
+    "name": "AssetTile.RejectedNote",
+    "kind": "public compound member; not a separately exported React component",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/asset-tile.tsx",
+      "apps/cms/src/components/atoms/editor.ts",
+      "apps/cms/src/theme.css",
+      "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "apps/cms/src/components/atoms/image-card.tsx",
+      "apps/cms/src/components/atoms/image-controls.tsx",
+      "apps/cms/src/components/atoms/media-controls.tsx",
+      "apps/cms/src/components/atoms/asset-field.tsx"
+    ],
+    "sourceEvidence": [
+      "asset-tile.tsx:160-174 defines private RejectedNote; :188-200 exposes it as AssetTile.RejectedNote.",
+      "editor.ts:5-10 re-exports AssetTile, but not RejectedNote or rejectedNoteId as separate imports.",
+      "asset-tile.tsx:176-179 separately exports rejectedNoteId(inputId), returning `${inputId}-rejected`.",
+      "image-controls.tsx:74-123, :231-252; media-controls.tsx:35-55, :64-103, :130-148, :157-196; asset-field.tsx:115-130, :142-193 render the note next to a file drop zone or populated asset tile.",
+      "file-drop-zone.tsx:23-24, :118, :124-130 and asset-tile.tsx:98-100 wire its id to aria-describedby on Browse/Replace controls; image-card.tsx:39-40, :143-154 passes the id to Replace while its parent renders the note."
+    ],
+    "publicApi": {
+      "compoundAccess": "AssetTile.RejectedNote",
+      "memberDefinition": "function RejectedNote({ id, visible }: { id?: string; visible: boolean })",
+      "fromEditorBarrel": "AssetTile is exported from apps/cms/src/components/atoms/editor.ts; access this member through that compound object.",
+      "separateHelper": "rejectedNoteId(inputId: string) is separately exported from asset-tile.tsx, but editor.ts does not re-export it.",
+      "notExposed": "The RejectedNote function, its props type, message text, and message style are not separately exported/configurable. No children, message, className, role, or color props."
+    },
+    "props": {
+      "id": {
+        "type": "string | undefined",
+        "required": false,
+        "meaning": "Optional DOM id referenced by a related file input or Browse/Replace control through aria-describedby."
+      },
+      "visible": {
+        "type": "boolean",
+        "required": true,
+        "meaning": "Caller-owned rejection state; false returns null, true mounts the paragraph alert."
+      }
+    }
+  },
+  "renderContract": {
+    "exactImplementation": "function RejectedNote({ id, visible }: { id?: string; visible: boolean }) {\n  if (!visible) {\n    return null;\n  }\n  return (\n    <p className=\"m-0 text-ui text-cms-danger\" id={id} role=\"alert\">\n      That file type isn&apos;t accepted here.\n    </p>\n  );\n}",
+    "visibleText": "That file type isn't accepted here.",
+    "element": "One paragraph (<p>); optional id is passed through unchanged; role=alert. No wrapper or icon.",
+    "visibility": "Unmounted entirely when visible=false. When caller sets visible=true after rejection, the paragraph mounts and role=alert announces it. This leaf displays the note only; rejection state and accept-filter logic belong to its callers/file controls.",
+    "accessibility": "Consumers use rejectedNoteId(inputId) for the paragraph id and pass that same id as aria-describedby to the associated hidden file input or Browse/Replace control, so the message is also associated when focus returns. id itself is optional on the part; callers need a matching id/reference for that association.",
+    "callerState": "Asset/media/image controls own hasRejectedFile, set it true from onRejected and clear it after accepted file handling. FileDropZone reports rejected files via onRejected. The gallery can accept valid members of a mixed batch while preserving the rejection note for rejected members.",
+    "sizing": "Intrinsic paragraph height (hug); no fixed/min height, width, padding, border, background, radius or layout wrapper in this member. It occupies normal flow and wraps at narrow widths. Caller context supplies the vertical gap (typically grid gap-1.5 / 6px) between the note and file/drop-zone or tile."
+  },
+  "visualContract": {
+    "textStyle": {
+      "utility": "text-ui",
+      "cssToken": "--text-ui",
+      "value": "11.5px / 16px line height",
+      "fontFamilyToken": "--font-sans: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif"
+    },
+    "color": {
+      "utility": "text-cms-danger",
+      "cssToken": "--color-cms-danger",
+      "value": "#E4715C in CMS theme",
+      "figmaVariable": "Theme/color/danger",
+      "semantic": "Danger text/status coral; use text color, not the deeper danger fill."
+    },
+    "reset": {
+      "utility": "m-0",
+      "effect": "Removes paragraph browser margins."
+    },
+    "spacing": "The paragraph itself adds no padding or margin. Typical caller wrapper uses gap-1.5 (6px); ImageGalleryControl has an outer gap-2 (8px). Keep caller spacing outside the note.",
+    "sourceTokenEvidence": "apps/cms/src/theme.css:43 and :62-64; foundation token inventory docs/design-system/triads/foundations/code.json; semantic Figma mapping docs/design-system/triads/foundations/verify.json:405."
+  },
+  "callerCompositions": {
+    "typicalAdjacentPattern": "<div className=\"grid gap-1.5\">\n  <FileDropZone describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined} inputId={inputId} ... />\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>",
+    "populatedAssetPattern": "<div className=\"grid gap-1.5\">\n  <AssetTile.Root label={fileName}>...tile content...</AssetTile.Root>\n  <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n</div>",
+    "familyDocumentationBoundary": "AssetTile family task owns the shared intro and complete composition example. This part's unique documentation should cover its conditional inline rejection message, role=alert, id/aria-describedby relationship, and caller-owned state. Source supports a paragraph inside caller compositions, not an invented standalone exported component/master/API. The manifest has no dedicated Figma node for this part.",
+    "realCallers": [
+      "AssetControl in asset-field.tsx renders it after FileDropZone or AssetTile.Root.",
+      "ImageControl and ImageGalleryControl in image-controls.tsx render it after FileDropZone or ImageCard; ImageCard receives rejectedNoteId only to label Replace input.",
+      "VideoControl and FileControl in media-controls.tsx render it after FileDropZone or populated AssetTile.Root."
+    ]
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Show the exact source sentence, in text-ui 11.5px/16px and Theme/color/danger (#E4715C).",
+    "Represent one inline paragraph alert, not a dialog, toast, badge or boxed error surface, and not inside the AssetTile card body; callers place it adjacent to the tile/drop zone.",
+    "Show visible and unmounted states accurately; visible=false means the paragraph is absent from the DOM/accessibility tree.",
+    "With a caller example, show the paragraph id matching aria-describedby on Browse or Replace. The DOM id is caller-provided, commonly `${inputId}-rejected` via rejectedNoteId().",
+    "Keep rejection state and validation behavior outside this leaf; do not add props, controls, or a master/export the source does not expose.",
+    "Keep the note intrinsic-height with zero own margin and no fixed width/height or added surface styling. Place caller spacing outside it."
+  ]
+}

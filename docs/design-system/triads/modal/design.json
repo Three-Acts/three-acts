@@ -1,0 +1,300 @@
+{
+  "artifact": "/tmp/three-acts-figma-triads/modal/design.json",
+  "task": "modal",
+  "role": "design",
+  "status": "handoff_ready",
+  "codeArtifact": "/tmp/three-acts-figma-triads/modal/code.json",
+  "codeArtifactRevision": 1,
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "overlaysPage": "6:274",
+    "masterPage": "60:2",
+    "docsBoard": "105:3698",
+    "masterBoard": "103:2757",
+    "modalComponent": "103:2760"
+  },
+  "inspectedIds": [
+    "6:274",
+    "60:2",
+    "103:2757",
+    "103:2760",
+    "103:2761",
+    "103:2762",
+    "103:2763",
+    "103:2768",
+    "103:2771",
+    "104:1645",
+    "104:1646",
+    "104:1655",
+    "99:1544",
+    "99:1565",
+    "105:3698",
+    "105:3699",
+    "105:3701",
+    "105:3705",
+    "105:3706",
+    "105:3709",
+    "105:3723",
+    "105:3725",
+    "105:3727",
+    "105:3736",
+    "105:3737"
+  ],
+  "changedIds": [
+    "103:2757",
+    "103:2760",
+    "103:2761",
+    "103:2762",
+    "103:2763",
+    "103:2768",
+    "103:2771",
+    "104:1645",
+    "104:1646",
+    "104:1655",
+    "105:3698",
+    "105:3699",
+    "105:3700",
+    "105:3701",
+    "105:3705",
+    "105:3706",
+    "105:3708",
+    "105:3709",
+    "105:3710",
+    "105:3713",
+    "105:3716",
+    "105:3719",
+    "105:3722",
+    "105:3723",
+    "105:3724",
+    "105:3725",
+    "105:3726",
+    "105:3727",
+    "105:3728",
+    "105:3736",
+    "105:3737"
+  ],
+  "designSummary": "Added the Modal master and its source-shaped documentation section. The master represents one public controlled Modal wrapper; Header, close action, body viewport, and optional footer remain internal anatomy. The header HUGs with its source-backed 40px minimum, and the close IconButton instance HUGs with 24px minima while preserving its attached shared master. Footer example controls are caller-provided Button instances. Composed ImportDialog example uses the real 720px override.",
+  "publicApiMapping": {
+    "onlyPublicComponent": "Modal",
+    "children": "Required ReactNode represented by the internal body content slot",
+    "footer": "Optional ReactNode represented by the conditional internal footer slot; example content uses Cancel and Import Button instances",
+    "title": "Text property",
+    "open": "Controlled visibility; no local Figma state implication",
+    "onClose": "Parent callback for close button, Escape, and outside/backdrop dismissal",
+    "className": "Width override shown only in the ImportDialog caller example",
+    "internalOnly": [
+      "Header",
+      "close action",
+      "ScrollArea/body viewport",
+      "footer wrapper"
+    ],
+    "sourceNuance": "Figma slots are a visual editing representation of ReactNode content. They do not imply separate exported React parts or additional public props."
+  },
+  "sizingAndLayout": {
+    "layoutModel": "Horizontal and Vertical Auto Layout only; no GRID used.",
+    "master": {
+      "id": "103:2760",
+      "preferredWidth": "560px / w-140",
+      "height": "HUG content, bounded at source-backed 85vh",
+      "header": "HUG vertical sizing with source-backed minHeight 40px",
+      "closeControl": "The attached BareIconButton instance HUGs on both axes with source-backed minWidth and minHeight of 24px.",
+      "body": "HUG short content; flexible and scrollable within bounded popup height",
+      "footer": "Optional; HUG to caller controls with right alignment and source padding/gap"
+    },
+    "callerExample": {
+      "id": "105:3737",
+      "preferredWidth": "720px / w-180",
+      "height": "127px for current source-shaped sample content",
+      "viewport": "984 × 420 example frame",
+      "boundedSizing": "720px instance is capped to viewport width minus 48px; example height is within the 85vh source cap"
+    },
+    "recursiveSizingAudit": {
+      "scope": "Modal master 103:2760 and all descendants, read from the live Figma tree after repair.",
+      "contentContainers": [
+        {
+          "id": "103:2760",
+          "name": "Modal",
+          "height": "HUG",
+          "maxHeight": 765
+        },
+        {
+          "id": "103:2761",
+          "name": "Header · internal",
+          "height": "HUG",
+          "minHeight": 40
+        },
+        {
+          "id": "103:2768",
+          "name": "children",
+          "height": "HUG"
+        },
+        {
+          "id": "103:2769",
+          "name": "children example content",
+          "height": "HUG"
+        },
+        {
+          "id": "103:2771",
+          "name": "footer",
+          "height": "HUG"
+        },
+        {
+          "id": "104:1645",
+          "name": "Footer content · caller example",
+          "height": "HUG"
+        },
+        {
+          "id": "104:1646",
+          "name": "Cancel Button instance",
+          "height": "HUG",
+          "minHeight": 24
+        },
+        {
+          "id": "104:1655",
+          "name": "Import Button instance",
+          "height": "HUG",
+          "minHeight": 24
+        },
+        {
+          "id": "103:2763",
+          "name": "Close · BareIconButton",
+          "width": "HUG",
+          "height": "HUG",
+          "minWidth": 24,
+          "minHeight": 24
+        },
+        {
+          "id": "I103:2763;99:1545",
+          "name": "Icon/X instance",
+          "width": "HUG",
+          "height": "HUG"
+        },
+        {
+          "id": "103:2762",
+          "name": "Dialog title",
+          "height": "HUG"
+        },
+        {
+          "id": "103:2770",
+          "name": "Body copy",
+          "height": "HUG"
+        }
+      ],
+      "boundedSizing": "Only the popup uses source-backed maxHeight 765px (85vh at the 900px reference viewport); body and footer remain HUG. The default component width is the source preferred 560px; callers may override it and viewport caps bound instances.",
+      "fixedIntrinsicGeometry": [
+        {
+          "id": "I103:2763;99:1545;17:13",
+          "size": "16 × 16",
+          "reason": "Intrinsic icon frame"
+        },
+        {
+          "id": "I103:2763;99:1545;17:14",
+          "size": "8 × 8",
+          "reason": "Intrinsic vector"
+        },
+        {
+          "id": "I103:2763;99:1545;17:15",
+          "size": "8 × 8",
+          "reason": "Intrinsic vector"
+        }
+      ],
+      "otherFixedContentHeights": []
+    },
+    "typography": {
+      "title": "13px / 20px semibold",
+      "productBody": "11.5px / 16px"
+    },
+    "responsiveBehavior": "The 560px default and 720px caller width are capped at viewport width minus 48px. The popup is capped at 85vh and the body scrolls independently; the header and footer remain intrinsic."
+  },
+  "tokensAndStyles": {
+    "popupEffect": {
+      "name": "CMS/Popup",
+      "id": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,"
+    },
+    "boundColorRoles": [
+      "Theme/bg",
+      "Theme/line-strong",
+      "Theme/line",
+      "Theme/text",
+      "Theme/muted",
+      "Theme/subtle"
+    ],
+    "boundLayoutRoles": [
+      "Layout/border",
+      "Layout/radius",
+      "Layout/chrome"
+    ],
+    "boundSpacingRoles": [
+      "Spacing/md",
+      "Spacing/sm",
+      "Spacing/none",
+      "Base/number10",
+      "Base/number6"
+    ],
+    "backdrop": "Source color cms-scrim #171512 at 70% opacity; rendered as a separate bounded backdrop layer in the example.",
+    "iconReuse": {
+      "closeInstance": "103:2763",
+      "mainComponent": "99:1544",
+      "componentSet": "99:1565",
+      "status": "Swapped to the current BareIconButton master alias; instance remains attached."
+    }
+  },
+  "sourceParity": {
+    "api": "Matches the sole exported Modal API and controlled open/onClose behavior in code.json revision 1.",
+    "geometry": "Matches preferred widths, max-width viewport gutter, source 85vh cap, 40px header, content-based height, body flex/scroll, and conditional caller footer.",
+    "callerAssembly": "Uses the real direct caller JSX with className=\"w-180\" and caller-provided footer. The footer sample contains Cancel and Import actions without presenting them as Modal API parts.",
+    "dismissalAndFocus": "Documentation states Base UI modal focus management and page scroll lock, plus close-button, Escape, and outside/backdrop close requests.",
+    "sourceAccessibilityFollowup": "The source uses a plain BareIconButton with aria-label=Close and onClose. The note records Base UI 1.9's Dialog.Close touch-screen-reader recommendation as a potential source follow-up and does not claim Dialog.Close semantics for this control."
+  },
+  "sourceDifferences": [
+    {
+      "area": "Close glyph",
+      "source": "Lucide X size 15px with default 2px stroke",
+      "figma": "Canonical Icon/X master is 16px with 1px stroke",
+      "documentationStatus": "Design ahead",
+      "reason": "The shared Figma Icon/X is the current canonical icon and is owned by its icon family; Modal does not mutate the shared master.",
+      "documentedOnBoard": "105:3725"
+    }
+  ],
+  "documentationBoard": {
+    "node": "105:3698",
+    "titleRow": "105:3699",
+    "syncInstance": "105:3701",
+    "description": "105:3705",
+    "callerCodeExample": "105:3706",
+    "internalAnatomy": "105:3709",
+    "sizingNote": "105:3723",
+    "sourceAlignmentNote": "105:3725",
+    "composedExample": "105:3727",
+    "modalInstance": "105:3737",
+    "syncStatus": "Design ahead",
+    "syncSourcePath": "apps/cms/src/components/atoms/modal.tsx"
+  },
+  "evidence": {
+    "figmaTreeRead": "The live docs tree confirmed composed instance 105:3737 uses mainComponentId 103:2760. A recursive master audit after repair confirmed the header HUG/min40, close instance HUG/min24, HUG body/footer/button/text descendants, source maxHeight765, and only intrinsic icon/vector fixed geometry.",
+    "renderChecks": [
+      "The final documentation screenshot shows the source file and Design ahead status, API description, exact JSX, four internal anatomy cards, sizing and icon notes, plus a centered 720px Modal with both caller buttons.",
+      "The close icon and footer controls remain attached instances; the body example is visible and the composed example has no clipping. The final screenshot was regenerated after the recursive sizing repair."
+    ],
+    "screenshots": [
+      {
+        "path": "/tmp/three-acts-figma-triads/modal/modal-docs-final.png",
+        "nodeId": "105:3698",
+        "dimensions": "1048 × 1106",
+        "purpose": "Final documentation section and composed ImportDialog example"
+      }
+    ],
+    "staleEvidenceExcluded": [
+      "/tmp/three-acts-figma-triads/modal/modal-master-initial.png was captured before the caller footer controls were added; it is not included as final evidence."
+    ]
+  },
+  "statePatch": {
+    "component": "103:2760",
+    "masterBoard": "103:2757",
+    "documentationBoard": "105:3698",
+    "status": "Design ahead",
+    "canonicalCloseIcon": "99:1544"
+  },
+  "handoff": "/root/component_triads/modal_verify"
+}

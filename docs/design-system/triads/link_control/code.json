@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "task": "link_control",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract. Product code and Figma were not changed.",
+  "manifest": {
+    "path": "docs/design-system/triad-manifest.json",
+    "kind": "component",
+    "figmaKeys": [
+      "LinkControl",
+      "SegmentedSwitch"
+    ],
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/link-control.tsx",
+      "packages/cms-schema/src/links.ts",
+      "packages/cms-schema/src/types.ts"
+    ],
+    "note": "The task manifest names both Figma keys. SegmentedSwitch is represented by LinkControl's inline target radiogroup; no SegmentedSwitch symbol/export exists in product code. The shared Figma ledger/live nodes were not inspected by this read-only source role."
+  },
+  "api": {
+    "kind": "Controlled CMS link-field editor with its own read-only display.",
+    "export": {
+      "name": "LinkControl",
+      "path": "apps/cms/src/components/atoms/link-control.tsx:32-200",
+      "moduleExport": "Named export from this source module only.",
+      "atomsBarrel": "Not re-exported from apps/cms/src/components/atoms/index.ts:1-46; the editor imports it directly by module path.",
+      "refForwarding": false
+    },
+    "propsType": "LinkControlProps is file-local and not exported.",
+    "props": {
+      "field": "Required LinkField schema object. Supplies key/label/required/helpText, destination catalogs (pages, sections, collections), and optional upload bucket/accept.",
+      "value": "Required controlled string. Canonical values are serialized LinkValue JSON; legacy plain URLs, mailto: strings and tel: strings are parsed by the schema helpers.",
+      "onChange": "Required (value: string) => void. Every edit emits serializeLinkValue(...) JSON (or an empty string only if an external caller chooses to pass one; internal update always serializes a LinkValue).",
+      "onFile": "Required (file: File) => void. Passed to nested FileControl for Link type=file when field.bucket is configured.",
+      "isUploading": "Required boolean. Disables the type Select and target radios; is passed to FileControl. It does not disable page/section/collection Selects in this source.",
+      "readOnly": "Optional boolean, default false by absence. Replaces editing controls with a display stack. The required star is hidden in read-only mode.",
+      "inputId": "Required string. Used only for the nested upload control id `${inputId}-file`; LinkControl itself does not assign a DOM id to destination inputs."
+    },
+    "noExtraApi": "There is no children/slot, className, disabled, target, error, validation-message, defaultValue, style, or variant prop; no forwarded ref. There is no independently exported SegmentedSwitch or LinkControlProps.",
+    "valueContract": {
+      "type": "LinkValue { type: LinkType; href: string; target?: '_self' | '_blank'; destinationId?: string; collectionId?: string; recordId?: string; fileName?: string; size?: number; contentType?: string }.",
+      "linkTypes": [
+        "url",
+        "page",
+        "collection",
+        "section",
+        "email",
+        "phone",
+        "file"
+      ],
+      "storage": "JSON text in the CMS text column; href is a resolved snapshot for internal destinations.",
+      "target": "Only _self and _blank are accepted by the schema. LinkControl defaults a missing target to _self. Email and phone links resolve to _self.",
+      "rel": "LinkValue has no rel field. LinkControl renders no anchor and has no rel prop/attribute; it edits destination metadata and shows a preview string only."
+    },
+    "sourceEvidence": [
+      "apps/cms/src/components/atoms/link-control.tsx:11-32",
+      "packages/cms-schema/src/types.ts:209-236"
+    ]
+  },
+  "behavior": {
+    "state": "Local touched boolean starts false; useId creates a stable radio-group name and help-text description id. LinkValue itself is controlled by value/onChange.",
+    "default": "If parsing fails or value is empty, editing begins from { type: 'url', href: '', target: '_self' }. Type changes clear href and reset touched; email/phone force _self, other types keep the existing target or use _self.",
+    "edits": "update(next) serializes the merged LinkValue and calls onChange immediately. Destination inputs mark touched on blur, validate before normalization, then normalize valid values. Changing page/section/item choices marks touched and stores the selected configured ID and href. Changing collection clears recordId and href and resets touched.",
+    "types": {
+      "url": "URL text input, placeholder 'https://example.com or /about', inputMode=url. Bare domains receive https:// on valid blur; single-root-relative paths and fragments are allowed.",
+      "page": "Select configured field.pages. Selecting an option stores destinationId plus its configured href. When no pages are configured, show 'No pages are available to choose.' and a real Button labeled 'Enter a URL instead'.",
+      "section": "Select configured field.sections. Selecting an option stores destinationId plus configured href; valid section destinations require a non-empty URL fragment. When none are configured, show the equivalent no-sections message and URL fallback Button.",
+      "collection": "Collection Select followed by Item Select. Item is disabled until a collection with items is selected. Selecting a collection clears item/href; selecting an item stores collection item recordId and configured href. Empty catalog shows a message plus URL fallback Button.",
+      "email": "Email input displays the address without mailto:. onChange prepends mailto: and valid blur normalizes it. Placeholder 'hello@example.com'.",
+      "phone": "Tel input displays the number without tel:. onChange prepends tel: and valid blur strips formatting to an optional leading plus and digits. Placeholder '+27 21 555 0123'.",
+      "file": "If field.bucket exists, show the shared FileControl with File link metadata adapted to FileValue; otherwise show a URL text input labeled 'File URL' with placeholder 'https://example.com/document.pdf'. FileControl clear removes href, fileName, size and contentType."
+    },
+    "targetControl": "Internal Open in radiogroup for every type except email and phone (therefore URL, page, collection, section and file). Native radio choices are _self / This tab and _blank / New tab; missing target checks _self. Both radios are disabled while uploading. This two-choice radiogroup is the manifest's SegmentedSwitch representation, not a public reusable component.",
+    "preview": "Editing mode shows a resolved href row only when resolved.href is non-empty and validation is null. Read-only mode shows type/icon, optional New tab label, destination label when available, resolved href or 'No link', and validation text.",
+    "error": "validateLinkValue(value, { field, allowLocalBlob: true }) is computed on render. Editing mode renders the error role=alert only after touched, for a selected-but-missing internal destination/record ID, or for a nonempty unparsable value. Read-only mode renders any validation message directly. The preview is hidden when validation fails.",
+    "required": "field.required adds a danger-colored star in the LinkControl legend (except read-only) and is passed to nested FormField labels. This component calls validateLinkValue without its `required` option; schema validation separately enforces field.required when requested by the CMS save/publish path.",
+    "upload": "Type Select and target radios are disabled while isUploading. The upload-specific nested FileControl receives isUploading; regular URL/catalog Selects are not explicitly disabled by LinkControl."
+  },
+  "validationContract": {
+    "helpers": "packages/cms-schema/src/links.ts:61-193",
+    "urlAndFile": "URL and remote File destinations accept http(s) URLs with a hostname, a single-root-relative path, or a fragment. Bare domains normalize to https:// on valid blur. Backslashes are rejected before URL parsing; // protocol-relative URLs are rejected; schemes such as javascript: and ftp: are rejected. File also permits a blob URL only when allowLocalBlob is true (LinkControl uses true during editing; normal schema validation does not).",
+    "email": "Normalizes to mailto: and requires a simple address match without whitespace, angle brackets or control characters.",
+    "phone": "Normalizes to tel: plus an optional leading + and at least three digits; alpha characters make normalization return tel: and validation fails.",
+    "internalDestinations": "Page/section/collection require configured field options and valid configured hrefs; page and section require destinationId, collection requires collectionId plus recordId. Section additionally requires a non-empty fragment.",
+    "target": "Only _self and _blank are valid. resolveLinkValue forces email/phone targets to _self.",
+    "controlledErrorScope": "LinkControlProps has no error prop. FieldControl's external error prop is not forwarded in its LinkControl branch, so this atom's error display is limited to validateLinkValue's value/configuration result."
+  },
+  "anatomyAndGeometry": {
+    "order": [
+      "fieldset with accessible legend, required marker and optional help paragraph",
+      "rounded CMS surface container",
+      "read-only display stack OR edit stack",
+      "edit-only: Type FormField + Select",
+      "type-specific destination input/catalog picker/FileControl",
+      "edit-only Open in label and inline target radiogroup for navigable types",
+      "edit-only validation alert when its touched/missing-destination gate is met",
+      "edit-only resolved-href preview row for valid non-empty destinations"
+    ],
+    "layout": "Content-driven HUG height. No explicit width, max-width, or fixed height. Root and card use min-w-0 for narrow parents; card is a vertical CSS grid with 12px gaps. Root bottom margin is 16px except last child.",
+    "fieldsetAndLegend": "fieldset: mb-4 min-w-0 border-0 p-0 last:mb-0. Legend: flex, gap 4px, mb 6px, text-ui 11.5/16px, medium, cms-muted. Help paragraph is optional, 8px below legend, text-ui/subtle.",
+    "card": "grid min-w-0 gap-3 rounded-cms border border-cms-line-strong bg-cms-surface p-3: 12px inner padding and row gap, 1px strong-line border, 4px radius.",
+    "childFields": "FormField children use className='mb-0', overriding their wrapper's standard 16px following margin. FormField's own label typography is shared and unchanged.",
+    "targetSwitch": "Label text-ui/medium/muted. Container is a two-column CSS grid with 2px gap, 2px padding, 4px radius, 1px strong-line border and cms-bg fill. Each label fills its grid cell; span has min-height 24px, horizontal padding 8px, 3px radius. Unselected label is muted; checked label uses cms-raised fill and cms-text. Focus-visible uses a 2px solid cms-accent outline. No explicit disabled visual class is applied to the span.",
+    "preview": "Top border and 8px top padding; 6px internal icon/text gap; Lucide Link2 is 12px; URL is text-micro 10/14px mono, subtle, wraps anywhere.",
+    "icons": "Type Select options use direct Lucide File, FileText, Heading, Layers, Link2, Mail, Phone icons at size 13 with aria-hidden=true. Preview uses Lucide Link2 size 12. These are inline icon decorations, not child slots."
+  },
+  "tokens": {
+    "font": {
+      "sans": "--font-sans: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif",
+      "mono": "--font-mono: JetBrains Mono, ui-monospace, SFMono-Regular, monospace",
+      "ui": "--text-ui 11.5px / 16px",
+      "field": "--text-field 11.5px / 18px",
+      "micro": "--text-micro 10px / 14px"
+    },
+    "colors": {
+      "cmsBg": "--color-cms-bg #1A1A19",
+      "cmsSurface": "--color-cms-surface #232323",
+      "cmsRaised": "--color-cms-raised #2E2E2D",
+      "cmsLineStrong": "--color-cms-line-strong #373736",
+      "cmsText": "--color-cms-text #EFEFEE",
+      "cmsMuted": "--color-cms-muted #A8A8A7",
+      "cmsSubtle": "--color-cms-subtle #9A9A98",
+      "cmsAccent": "--color-cms-accent #2064EC",
+      "cmsDanger": "--color-cms-danger #E4715C"
+    },
+    "geometry": {
+      "roundedCms": "--radius-cms 4px",
+      "roundedCmsSmall": "--radius-cms-sm 3px",
+      "standardSpacing": "Tailwind spacing scale on a 4px grid: 0.5=2px, 1=4px, 1.5=6px, 2=8px, 3=12px, 4=16px.",
+      "inputs": "Nested Input/Select use shared inputVariants: min-height 28px, full width, rounded 4px, strong-line border, surface fill, px-2/py-1, field text, muted placeholder, well shadow, accent focus and danger invalid treatment.",
+      "containerSizing": "All containers HUG vertically; child Select/Input controls fill available parent width. No LinkControl width/max-width token."
+    },
+    "tokenSource": [
+      "apps/cms/src/theme.css:10-12,14-25,34-37,43,61-72,76-80",
+      "apps/cms/src/components/atoms/styles.ts:133-145",
+      "apps/cms/src/components/atoms/link-control.tsx:81-197"
+    ]
+  },
+  "states": {
+    "LinkControl/Default": "Editable link field with field type url, value empty or URL; initial target defaults to _self. Shows type selector, URL input, Open in radio group and a valid resolved-href preview when destination is present and valid. Field fixture uses URL https://example.com and _self.",
+    "LinkControl/Page": "Page type with a configured catalog uses a Page Select. Empty/missing catalog state shows the source empty state and URL fallback action. A stale selected destination can show validation.",
+    "LinkControl/Collection": "Collection type uses Collection and Item Selects when collections exist, including disabled Item until a collection with items is available; no-collection state offers URL fallback.",
+    "LinkControl/Section": "Page section Select; validation requires a configured, valid href with non-empty fragment.",
+    "LinkControl/Email": "Email Address input; no Open in switch; target resolves to _self.",
+    "LinkControl/Phone": "Phone Number input; no Open in switch; target resolves to _self.",
+    "LinkControl/File": "FileControl upload state only when field.bucket exists, otherwise File URL input; Open in switch is present because File is navigable.",
+    "SegmentedSwitch/This tab": "Internal `_self` radio selected, label text This tab. The native input is visually sr-only but remains keyboard-focusable.",
+    "SegmentedSwitch/New tab": "Internal `_blank` radio selected, label text New tab. This is stored target metadata; LinkControl itself renders no outgoing anchor and no rel attribute.",
+    "LinkControl/Uploading": "Type selector and target radios disabled. FileControl receives isUploading. Do not invent a LinkControl-wide disabled state.",
+    "LinkControl/ReadOnly": "No editor controls; shows type/icon, target's New tab marker only for navigable `_blank`, destination label if configured, resolved href or No link, and direct validation alert."
+  },
+  "exactJsxExamples": {
+    "actualFieldControlCaller": "if (field.type === \"link\") {\n  return <LinkControl field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />;\n}",
+    "targetRadiogroup": "<div className=\"grid gap-1.5\">\n  <span className=\"text-ui font-medium text-cms-muted\" id={`${radioName}-label`}>Open in</span>\n  <div aria-labelledby={`${radioName}-label`} className=\"grid grid-cols-2 gap-0.5 rounded-cms border border-cms-line-strong bg-cms-bg p-0.5\" role=\"radiogroup\">\n    {([{ value: \"_self\", label: \"This tab\" }, { value: \"_blank\", label: \"New tab\" }] as const).map((option) => (\n      <label className=\"min-w-0 cursor-pointer\" key={option.value}>\n        <input checked={(link.target ?? \"_self\") === option.value} className=\"peer sr-only\" disabled={isUploading} name={radioName} onChange={() => update({ target: option.value })} type=\"radio\" value={option.value} />\n        <span className=\"flex min-h-6 items-center justify-center rounded-cms-sm px-2 text-ui text-cms-muted peer-checked:bg-cms-raised peer-checked:text-cms-text peer-focus-visible:outline-2 peer-focus-visible:outline-solid peer-focus-visible:outline-cms-accent\">{option.label}</span>\n      </label>\n    ))}\n  </div>\n</div>",
+    "fieldFixtureValue": "serializeLinkValue({ type: \"url\", href: \"https://example.com\", target: \"_self\" })"
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx:139-157",
+      "fact": "FieldControl is the only product caller found. It passes the field, controlled string, update callback, file callback, uploading flag, read-only mode and record-field input id. The incoming FieldControl error prop is not forwarded.",
+      "exactJsx": "if (field.type === \"link\") {\n  return <LinkControl field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />;\n}"
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls/fixtures.ts:61-76",
+      "fact": "The field-controls demo record stores a LinkValue JSON string for the destination sample: type=url, href=https://example.com, target=_self."
+    },
+    {
+      "path": "packages/cms-schema/src/validation.ts:194-200",
+      "fact": "CMS schema validation separately calls validateLinkValue with field and required policy, then resolves catalog links before serializing the saved value."
+    }
+  ],
+  "acceptanceChecks": [
+    "Keep the manifest's LinkControl and SegmentedSwitch keys, but model SegmentedSwitch as the inline Open in radiogroup inside LinkControl; do not create or document a standalone exported component.",
+    "Show the direct named LinkControl export and its exact seven props. Do not invent children, className, target, rel, error, variant, or disabled props, nor LinkControlProps as a public export.",
+    "Represent LinkValue as controlled JSON text and preserve the seven source link types, internal destination metadata, optional file metadata, and only _self/_blank targets.",
+    "Show the destination configuration branches accurately: configured pages/sections, configured collection/item pair, file upload only with a bucket, file URL without a bucket, and email/phone without the Open in control.",
+    "Keep URL validation source-backed: only http(s) with hostname, single-root-relative paths or fragments; reject protocol-relative URLs, backslashes and unsafe/non-http protocols. Note edit-time local blob allowance and strict save validation distinction.",
+    "Show the two native radios as keyboard-operable This tab/New tab options, with _self as fallback and upload-disabled behavior. Do not add rel UI or render a false anchor example.",
+    "Show accessible fieldset/legend/help text and exact required marker; preserve the touched-gated edit alert, read-only validation, and conditional valid href preview.",
+    "Use source-backed 11.5px dense control typography, semantic CMS colors, 4px/3px radius, 4px spacing grid and HUG card height. Reuse shared Input, Select, FormField, Button and FileControl anatomy; do not redesign their masters as LinkControl-local API.",
+    "Account for the current external-error gap: FieldControl receives an error string but does not pass it to LinkControl. Do not depict an external API-error prop/state as component-owned."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/link-control.tsx",
+      "lines": "1-200",
+      "supports": "Only direct named export, props, link type options, state, read-only and editing render branches, target radio group, validation conditions, icons, local tokens and exact classes."
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "34-57,139-157",
+      "supports": "Parent props/call site, read-only/uploading mapping and omitted external error forwarding."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "lines": "1-46",
+      "supports": "LinkControl is not in the shared atoms barrel export."
+    },
+    {
+      "path": "packages/cms-schema/src/types.ts",
+      "lines": "75-84,209-236",
+      "supports": "FieldBase metadata, LinkType, LinkValue, destination option/collection APIs and LinkField schema props."
+    },
+    {
+      "path": "packages/cms-schema/src/links.ts",
+      "lines": "61-193",
+      "supports": "Parsing, JSON serialization, URL/email/phone normalization, destination resolution, safe URL policy, and target validation."
+    },
+    {
+      "path": "packages/cms-schema/src/validation.ts",
+      "lines": "194-200",
+      "supports": "Required and configured-destination validation at the schema-save path."
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls/fixtures.ts",
+      "lines": "61-76",
+      "supports": "Rendered demo record's URL link sample."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "10-12,14-25,34-37,43,61-72,76-80",
+      "supports": "CMS font stacks, colors, type sizes and radii."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "133-145",
+      "supports": "Shared Input/Select control size and semantic appearance inherited by nested controls."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/form-field.tsx",
+      "lines": "40-79",
+      "supports": "Nested labels/help/error structure and wrapper behavior used by LinkControl's internal destination fields."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "107-165",
+      "supports": "Nested FileControl prop contract and upload/dropzone composition."
+    }
+  ],
+  "verification": "Inspected the requested manifest/role contract, LinkControl implementation, schema link helpers/types/validation, its direct FieldControl caller, sample fixture, atom barrel and relevant shared token/control sources. No product source edits, Figma operations, tests, builds or Git operations were performed."
+}

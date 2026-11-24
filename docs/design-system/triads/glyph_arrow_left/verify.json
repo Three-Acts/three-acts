@@ -1,0 +1,220 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_arrow_left",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/ArrowLeft and its new documentation example independently pass source geometry, stable master identity, instance linkage, token binding, composition API, sizing, layout, and final-render review.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "vector": "node_modules/lucide-react/dist/esm/icons/arrow-left.mjs declares a 24×24 vector with two paths: `m12 19-7-7 7-7` and `M19 12H5`.",
+      "defaults": "The React SVG uses fill none, stroke currentColor, strokeWidth 2, and round caps and joins; scripts/figma/icons.json uses the same path geometry but its #000000 is a static SVG donor color.",
+      "publicApi": "The named ArrowLeft export is a decorative forward-ref SVG component with standard SVG props and no icon-specific interaction/state or slot API.",
+      "callSites": [
+        "apps/cms/src/components/editor/record-editor.tsx:553-561 renders ArrowLeft size={16} in a Tooltip-wrapped BareIconButton with aria-label=Back to table and actions.back.",
+        "apps/cms/src/components/editor/record-editor.tsx:1056-1067 renders ArrowLeft size={15} in the loading-state Back to table action."
+      ],
+      "sizingDifference": "Source calls request 15px and 16px; Lucide strokeWidth 2 renders nominally 1.25px and 1.33px. The canonical Figma 16×16/1px catalog target is truthfully documented as Design ahead."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "inspection": "Official Figma use_figma read-only structural inspections under the registered Icons page lock; a separate global lock covered the cross-page getInstancesAsync reference audit.",
+      "target": {
+        "id": "17:29",
+        "name": "Icon/ArrowLeft",
+        "type": "COMPONENT",
+        "bounds": {
+          "width": 16,
+          "height": 16
+        },
+        "actualAncestorPage": {
+          "id": "46:79",
+          "name": "Icons"
+        },
+        "ancestry": [
+          "17:29 COMPONENT Icon/ArrowLeft",
+          "47:21 FRAME Icon/ArrowLeft",
+          "102:910 FRAME Icon row 1",
+          "47:12 FRAME Icon catalog",
+          "47:2 FRAME Icons",
+          "46:79 PAGE Icons"
+        ],
+        "componentPropertyDefinitions": {},
+        "prototypeReactions": 0,
+        "layout": {
+          "layoutMode": "HORIZONTAL",
+          "primaryAxisSizingMode": "AUTO",
+          "layoutSizingHorizontal": "HUG",
+          "layoutSizingVertical": "HUG"
+        }
+      },
+      "vectors": [
+        {
+          "id": "17:31",
+          "source": "Arrowhead path m12 19-7-7 7-7 scaled uniformly by 2/3 into the 16px component.",
+          "boundsInComponent": {
+            "x": 3.3333,
+            "y": 3.3333,
+            "width": 4.6667,
+            "height": 9.3333
+          },
+          "pathRelativeToVectorBounds": "M 4.6666669845581055 9.333333969116211 L 0 4.6666669845581055 L 4.6666669845581055 0",
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "boundStrokeVariable": "VariableID:6:216"
+        },
+        {
+          "id": "17:32",
+          "source": "Shaft path M19 12H5 scaled uniformly by 2/3 into the 16px component.",
+          "boundsInComponent": {
+            "x": 3.3333,
+            "y": 8,
+            "width": 9.3333,
+            "height": 0
+          },
+          "pathRelativeToVectorBounds": "M 9.333333969116211 0 L 0 0",
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "boundStrokeVariable": "VariableID:6:216"
+        }
+      ],
+      "strokeVariable": {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "collectionId": "VariableCollectionId:6:97",
+        "collectionName": "Theme",
+        "resolvedType": "COLOR",
+        "darkModeAlias": "VariableID:6:109",
+        "lightModeAlias": "VariableID:6:100"
+      },
+      "linkedInstances": {
+        "getInstancesAsyncCount": 5,
+        "allResolveToMainComponent": "17:29",
+        "references": [
+          {
+            "id": "137:5779",
+            "page": {
+              "id": "46:79",
+              "name": "Icons"
+            },
+            "role": "individual documentation example"
+          },
+          {
+            "id": "I137:5789;99:1545",
+            "page": {
+              "id": "46:79",
+              "name": "Icons"
+            },
+            "role": "nested Back button icon"
+          },
+          {
+            "id": "I63:1691;63:1599;102:1744;99:1545",
+            "page": {
+              "id": "60:2",
+              "name": "Masters"
+            },
+            "role": "existing shared instance"
+          },
+          {
+            "id": "I63:1604;99:1545",
+            "page": {
+              "id": "60:2",
+              "name": "Masters"
+            },
+            "role": "existing shared instance"
+          },
+          {
+            "id": "I111:582;99:1545",
+            "page": {
+              "id": "6:271",
+              "name": "Components — Core"
+            },
+            "role": "existing shared instance"
+          }
+        ],
+        "identity": "The existing master ID 17:29 remains stable; all five current instances resolve to it. No master was mutated, replaced, detached, or deleted by the design task."
+      }
+    },
+    "documentation": {
+      "section": {
+        "id": "137:5767",
+        "name": "Glyph documentation · Icon/ArrowLeft",
+        "type": "FRAME",
+        "parent": "47:2 FRAME Icons",
+        "pageId": "46:79",
+        "bounds": {
+          "width": 1216,
+          "height": 350
+        },
+        "fillCount": 0
+      },
+      "editableSync": {
+        "instanceId": "137:5770",
+        "mainComponentId": "56:13",
+        "status": "Design ahead",
+        "editableSourceProperty": "Source#38:4",
+        "value": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/arrow-left.mjs · apps/cms/src/components/editor/record-editor.tsx"
+      },
+      "individualExample": {
+        "instanceId": "137:5779",
+        "mainComponentId": "17:29",
+        "bounds": {
+          "width": 16,
+          "height": 16
+        },
+        "caption": "Icon/ArrowLeft · 16×16 · decorative"
+      },
+      "composedExample": {
+        "tooltipInstance": "137:5787 (22:46 Tooltip)",
+        "tooltipLabel": "Back to table",
+        "buttonInstance": "137:5789 (99:1544 BareIconButton)",
+        "buttonIconSwap": "17:29",
+        "buttonState": "Default",
+        "nestedIconMainComponent": "17:29",
+        "hostBehavior": "The button owns the Back to table accessible name and actions.back; ArrowLeft remains decorative."
+      },
+      "editableCode": "The Doc / Code example instance 137:5798 is linked to 38:56; its Code#38:5 property equals the real record-editor JSX, including the lucide-react ArrowLeft import, Tooltip content, BareIconButton aria-label, actions.back and size={16}.",
+      "typography": "Live text nodes use a 20px/28px title, 12px/16px documentation body, and 11.5px/18px code. The title/body/code and sync label use existing design tokens/styles.",
+      "layout": {
+        "gridNodes": [],
+        "fixedHeightLayoutContainers": [],
+        "rootSizing": {
+          "horizontal": "FILL",
+          "vertical": "HUG",
+          "layoutMode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO"
+        },
+        "nestedContainers": "New section frames use nested HORIZONTAL/VERTICAL Auto Layout and HUG vertical sizing. The fixed 24×24 BareIconButton is an existing source-defined control; icon/vector dimensions are intrinsic SVG geometry."
+      },
+      "render": {
+        "path": "/tmp/three-acts-figma-triads/glyph_arrow_left/board-after-fill-fix.png",
+        "nodeId": "47:2",
+        "dimensions": "1280×1890",
+        "result": "Inspected the exact post-fix full-board render requested by the designer at 1280×1890. It is byte-identical to the earlier board-final.png capture, and shows the ArrowLeft section on the intended dark surface with readable content and no clipping or overlap."
+      },
+      "resolvedVisualDefect": "The designer's initial full-board screenshot showed white default fills on seven new layout frames behind inherited light text. The designer cleared those fills on only the new frames; the current live structure reports zero fills on the section root and the refreshed full-board render confirms the contrast repair."
+    }
+  },
+  "checks": {
+    "livePageAncestry": "PASS — actual ancestor page of node 17:29 and section 137:5767 is the registered Icons page 46:79.",
+    "SourceGeometryAndPrimitiveCount": "PASS — the two native vectors exactly map the two Lucide paths by 2/3 scaling, with no extra primitives.",
+    "CanonicalSizeStrokeAndBindings": "PASS — master is 16×16; both path vectors use 1px centered strokes with round caps/joins and bind to Theme/color/text VariableID:6:216.",
+    "StableSharedGlyphAndInstances": "PASS — existing master 17:29 is intact and all 5 live instances still point to it, including existing usages on Masters and Components — Core.",
+    "NoInventedGlyphApiOrInteraction": "PASS — no component properties or prototype reactions are attached to the glyph; host button owns accessible naming and action.",
+    "TruthfulDesignAheadStatus": "PASS — editable metadata states Design ahead and explains the 16×16/1px Figma target versus 24×24/strokeWidth 2 source defaults and the 15px/16px callers.",
+    "CompositionUsesRealInstances": "PASS — the docs example uses the local Tooltip, BareIconButton, and ArrowLeft masters with the actual Back to table label and source action description.",
+    "HugNoGridAndDensity": "PASS — the section has no GRID nodes or fixed-height layout containers and uses existing dense typography styles.",
+    "ActualRender": "PASS — the refreshed board screenshot at 1280×1890 is legible and unclipped after the white-fill fix."
+  },
+  "findings": [],
+  "limitations": []
+}

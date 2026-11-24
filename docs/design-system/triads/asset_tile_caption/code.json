@@ -1,0 +1,90 @@
+{
+  "agent": "asset_tile_caption_code",
+  "scope": "read_only_source_and_contract_research",
+  "component": {
+    "name": "AssetTile.Caption",
+    "kind": "public part of a compound export; pass-through fragment",
+    "sourcePath": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "sourceLines": "2, 88-90, 188-201",
+    "implementationSymbol": "function Caption({ children }: { children: ReactNode })",
+    "publicMember": "AssetTile.Caption",
+    "publicExport": "export const AssetTile = { Root, Preview, Icon, Details, Title, Meta, Caption, Actions, Replace, Delete, OpenLink, RejectedNote }",
+    "exportBoundary": "Caption and its inline props type are module-private. The supported public entry is the Caption property on the exported AssetTile object, re-exported from apps/cms/src/components/atoms/editor.ts:6. Do not invent a standalone named Caption export or a separate exported CaptionProps type."
+  },
+  "publicContract": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Content passed through unchanged. ReactNode permits a single element, multiple nodes, text, null, or undefined."
+      }
+    ],
+    "childrenAndSlots": {
+      "children": "One required children prop typed ReactNode. Caption returns a React Fragment containing exactly those children.",
+      "namedSlots": "None. No className, label, value, readOnly, onChange, or layout props are accepted by Caption itself.",
+      "rendering": "The Fragment emits no DOM element and adds no wrapper, semantics, styles, spacing, dimensions, or behavior. Child element semantics and behavior remain owned by the caller-provided children.",
+      "composition": "ImageCard places Caption under AssetTile.Details. In that actual composition, its read-only child is a paragraph, while its editable child is a Field containing a label and Input. Caption itself does not decide or configure either mode."
+    },
+    "semantics": "No native element or accessibility semantics are emitted by AssetTile.Caption. Accessibility comes from the supplied child content."
+  },
+  "sourceSizingAndTokens": {
+    "layout": "No DOM box is emitted, so Caption sets no width, height, minimum, padding, gap, border, background, radius, typography, color, or token. Its visual output is entirely the children. In the ImageCard caller, AssetTile.Details is a CSS grid with min-w-0, content-start, and gap-1.5 (6px under the project spacing scale); Caption's fragment does not add an intermediate grid item wrapper, so its child content participates directly in that parent layout.",
+    "height": "No intrinsic component frame or minimum height. Height follows the actual caller child. The editable Field child can take its own multi-row height; the read-only paragraph uses the child text style's 16px line height.",
+    "responsiveBehavior": "Caption has no breakpoint or responsive rule. In ImageCard, Details and the actual child determine available width and responsive behavior.",
+    "callerChildStyles": [
+      {
+        "case": "ImageCard, read-only with nonempty image.alt",
+        "source": "apps/cms/src/components/atoms/image-card.tsx:123-128",
+        "details": "A caller-created p uses m-0 truncate px-0.5 text-ui text-cms-subtle and renders `Alt: {image.alt}`. The `text-ui` scale is 11.5px / 16px (`apps/cms/src/theme.css:63-64`). These styles belong to the child, not Caption."
+      },
+      {
+        "case": "ImageCard, editable",
+        "source": "apps/cms/src/components/atoms/image-card.tsx:130-138",
+        "details": "A caller-created Field.Root uses grid gap-1. Its Field.Label uses px-0.5 text-ui text-cms-muted, and the child Input receives data-asset-alt-text, the placeholder `Describe the image for screen readers`, the current image.alt value (or empty string), and an onChange callback to onAltChange. These controls and styles belong to the caller's children, not Caption."
+      }
+    ],
+    "noComponentTokens": "Caption itself binds no design token, font, spacing, color, or state style."
+  },
+  "interactionAndAccessibility": {
+    "behavior": "Stateless pass-through. Caption has no event handlers, state, focus target, click behavior, truncation, or conditional rendering. Its returned children retain any caller-defined interaction.",
+    "accessibility": "Caption adds no label, role, or relationship. ImageCard's editable child supplies a Field label (`Alt text`, plus screen-reader-only `for {fileName}` context) associated through the Field composition; its Input is controlled by `image.alt ?? \"\"` and calls `onAltChange?.(event.target.value)`. Its read-only child is plain paragraph text. If showAltText is false, ImageCard omits the Caption invocation; if readOnly is true and image.alt is empty, the Caption child expression evaluates to null and Caption renders no DOM."
+  },
+  "truthfulJsx": {
+    "sourceImplementation": "function Caption({ children }: { children: ReactNode }) {\n  return <>{children}</>;\n}",
+    "minimalPublicUsage": "<AssetTile.Caption>{captionContent}</AssetTile.Caption>",
+    "actualCallerContent": "{showAltText ? (\n  <AssetTile.Caption>\n    {readOnly ? (\n      image.alt ? (\n        <p className=\"m-0 truncate px-0.5 text-ui text-cms-subtle\">Alt: {image.alt}</p>\n      ) : null\n    ) : (\n      <Field.Root className=\"grid gap-1\">\n        <Field.Label className=\"px-0.5 text-ui text-cms-muted\">\n          Alt text<span className=\"sr-only\"> for {fileName}</span>\n        </Field.Label>\n        <Input data-asset-alt-text onChange={(event) => onAltChange?.(event.target.value)} placeholder=\"Describe the image for screen readers\" value={image.alt ?? \"\"} />\n      </Field.Root>\n    )}\n  </AssetTile.Caption>\n) : null}",
+    "sourceContext": "This caller block is nested under AssetTile.Details in ImageCard. Caption remains the public compound member; Field, Input, and paragraph are caller-owned child content."
+  },
+  "callerEvidence": [
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "117-141",
+      "supports": "ImageCard is the direct Caption caller. It places the pass-through part in Details and supplies either a read-only Alt paragraph, an editable Field/Label/Input composition, or null; showAltText controls whether Caption is present."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "lines": "100-123",
+      "supports": "The single-image control supplies showAltText from `field.altText !== false`, passes readOnly and onAltChange to ImageCard, and handles the sibling rejected-file note outside the card."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "lines": "260-292",
+      "supports": "Gallery items also render ImageCard and use the same caller-owned caption composition while passing per-item image and reorder/update callbacks."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "6",
+      "supports": "AssetTile is re-exported through the editor atoms entry."
+    }
+  ],
+  "acceptanceChecks": [
+    "Represent only AssetTile.Caption, the compound object's public member; do not create a standalone Caption export or extra prop API.",
+    "Show the required ReactNode child as a transparent pass-through Fragment with no emitted wrapper or intrinsic visual bounds.",
+    "Do not assign Caption its own spacing, typography, color, background, border, size, or responsive behavior; any visible sample is caller-owned child content.",
+    "If examples are shown, use the actual ImageCard read-only Alt paragraph and/or editable Field/Label/Input composition, with parent Details spacing attributed to Details.",
+    "Preserve the source conditions: ImageCard omits Caption when showAltText is false and supplies null for an empty read-only alt; the Caption itself remains stateless and unconditional.",
+    "Keep the Caption part/document subtree scoped to this pass-through slot. The AssetTile family introduction and shared composed example belong to the family task."
+  ],
+  "verification": "Read-only inspection of asset-tile.tsx and actual ImageCard/ImageControls callers. No product source, Figma content, tests, or build output changed or run."
+}

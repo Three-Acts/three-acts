@@ -1,0 +1,229 @@
+{
+  "artifact": "verify",
+  "task": "glyph_database",
+  "revision": 1,
+  "codeRevision": 1,
+  "designRevision": 1,
+  "inspectedAt": "2026-11-07",
+  "verdict": "PASS",
+  "reviewer": "independent verifier",
+  "sourceEvidence": {
+    "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+    "module": "node_modules/lucide-react/dist/esm/icons/database.mjs defines Database as a 24-unit icon with one ellipse and two paths; dist/esm/lucide-react.mjs publicly exports Database, DatabaseIcon, and LucideDatabase.",
+    "geometry": {
+      "viewBox": "0 0 24 24",
+      "primitives": [
+        "ellipse cx=12 cy=5 rx=9 ry=3",
+        "path M3 5V19A9 3 0 0 0 21 19V5",
+        "path M3 12A9 3 0 0 0 21 12"
+      ],
+      "sourceDefaults": "fill=none, stroke=currentColor, strokeWidth=2, strokeLinecap=round, strokeLinejoin=round"
+    },
+    "caller": {
+      "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "evidence": "Database is the CMS tab icon. The icon is rendered at size=14 inside a button with visible CMS text. When id matches activeTab, aria-current is page; clicking invokes onChange(id). The icon has no independent interaction or accessible name.",
+      "sizing": "A 2-unit Lucide stroke at 14px is about 1.17px; Figma's 16px / 1px optical catalog target is explicitly Design ahead."
+    }
+  },
+  "figmaEvidence": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "registeredScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "actualPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "readMethod": "Two official read-only use_figma calls and one official get_screenshot call, each acquired and released with the exact registered page lock.",
+    "targetAncestry": [
+      {
+        "id": "17:58",
+        "type": "COMPONENT",
+        "name": "Icon/Database"
+      },
+      {
+        "id": "47:29",
+        "type": "FRAME",
+        "name": "Icon/Database"
+      },
+      {
+        "id": "102:911",
+        "type": "FRAME",
+        "name": "Icon row 2"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "target": {
+      "id": "17:58",
+      "name": "Icon/Database",
+      "type": "COMPONENT",
+      "dimensions": "16x16",
+      "layout": "HORIZONTAL Auto Layout, HUG/HUG, zero padding; one intrinsic 16x16 vector wrapper child.",
+      "componentProperties": {},
+      "reactions": 0,
+      "existingLinkedInstancesAfterDesign": [
+        {
+          "id": "102:919",
+          "parent": "102:918",
+          "parentName": "Workspace tab · CMS"
+        },
+        {
+          "id": "137:5805",
+          "parent": "137:5804",
+          "parentName": "CMS tab · selected",
+          "mainComponent": "17:58"
+        }
+      ]
+    },
+    "vectors": [
+      {
+        "id": "17:60",
+        "sourcePrimitive": "ellipse cx=12 cy=5 rx=9 ry=3 scaled by 2/3",
+        "boundsInWrapper": {
+          "x": 2,
+          "y": 1.333345890045166,
+          "width": 12,
+          "height": 4
+        },
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "colorVariable": "VariableID:6:216"
+      },
+      {
+        "id": "17:61",
+        "sourcePrimitive": "path M3 5V19A9 3 0 0 0 21 19V5 scaled by 2/3",
+        "boundsInWrapper": {
+          "x": 2,
+          "y": 3.333345890045166,
+          "width": 12,
+          "height": 11.333333015441895
+        },
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "colorVariable": "VariableID:6:216"
+      },
+      {
+        "id": "17:62",
+        "sourcePrimitive": "path M3 12A9 3 0 0 0 21 12 scaled by 2/3",
+        "boundsInWrapper": {
+          "x": 2,
+          "y": 8,
+          "width": 12,
+          "height": 2
+        },
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "colorVariable": "VariableID:6:216"
+      }
+    ],
+    "foregroundVariable": {
+      "id": "VariableID:6:216",
+      "name": "color/text",
+      "collection": "Theme",
+      "modes": [
+        "Dark",
+        "Light"
+      ],
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ]
+    },
+    "intrinsicWrapper": {
+      "id": "17:59",
+      "dimensions": "16x16",
+      "fillVisible": false,
+      "fixedHeightReason": "Intrinsic icon wrapper geometry; no content container is frozen."
+    },
+    "documentation": {
+      "section": {
+        "id": "137:5800",
+        "name": "Icon/Database / selected CMS usage",
+        "actualAncestry": [
+          "137:5800",
+          "47:2",
+          "46:79"
+        ],
+        "dimensions": "1216x356",
+        "layout": "VERTICAL Auto Layout, FILL width, HUG height",
+        "gridFrames": [],
+        "fixedVerticalFrames": [
+          "I137:5805;17:59 (intrinsic 16x16 icon wrapper only)"
+        ]
+      },
+      "selectedCmsPreview": {
+        "frame": "137:5804",
+        "dimensions": "66x24",
+        "layout": "HORIZONTAL Auto Layout, HUG/HUG, 6px gap",
+        "backgroundVariable": "VariableID:6:209 / color/raised",
+        "iconInstance": "137:5805 -> main component 17:58, 16x16",
+        "label": "CMS, bound to VariableID:6:216 / color/text"
+      },
+      "behaviorNote": "The selected example documents aria-current=page and onChange(cms); visible CMS text names the button and the icon is decorative.",
+      "editableCodeExample": {
+        "instance": "137:5811",
+        "mainComponent": "38:56 (Doc/CodeExample)",
+        "textNode": "I137:5811;38:57",
+        "text": "Live snippet shows active-tab detection, conditional aria-current page, onClick to onChange(id), Icon size 14, and the visible label.",
+        "font": "JetBrains Mono Regular 11.5/18"
+      },
+      "typography": {
+        "title": "Inter Semi Bold 20/28",
+        "notes": "Inter Regular 12/16",
+        "code": "JetBrains Mono Regular 11.5/18",
+        "cmsLabel": "Inter Regular 12/16"
+      }
+    }
+  },
+  "render": {
+    "designerFinal": {
+      "path": "/tmp/three-acts-figma-triads/glyph_database/final.png",
+      "dimensions": "1220x1800",
+      "sha256": "468c18980990f8797513d33ee4770640a2a3dba3a39fe2e0b11dd3495f72ac14",
+      "review": "Full Icons board render is legible; the selected CMS usage section is unclipped and visually consistent with the dark canvas."
+    },
+    "independentLiveScreenshot": {
+      "path": "/tmp/three-acts-figma-triads/glyph_database/verify-live.png",
+      "nodeId": "137:5800",
+      "dimensions": "1216x356",
+      "sha256": "9f7136eabc25bacd5a46ef4eb99ff4959d497c8f96e81e937d9c7d4644de633f",
+      "review": "Captured from official Figma screenshot tool under the registered scope and visually inspected. Title, notes, selected CMS button, and editable source excerpt are legible with no clipping or stray fills."
+    }
+  },
+  "checks": {
+    "actualAncestorPageAndScope": "PASS — target 17:58 is actually under PAGE 46:79 and the call scope matched that page.",
+    "sourceGeometryAndPrimitiveCount": "PASS — all three native vectors match Lucide Database's ellipse and two paths, uniformly scaled by 2/3 from the 24-unit source viewBox.",
+    "canonicalBoundsAndStroke": "PASS — master is 16x16; all three vectors use 1px ROUND stroke caps and joins.",
+    "themeTokenBinding": "PASS — every vector stroke aliases to Theme/color/text (VariableID:6:216), whose scope includes STROKE_COLOR.",
+    "identityAndInstances": "PASS — existing component 17:58 remains a COMPONENT with no component properties or reactions; the existing CMS workspace instance remains linked and the new selected example is a linked instance, not a detached copy.",
+    "sourceApiAndBehavior": "PASS — docs identify Database as decorative beside visible CMS text, show active/current state and click behavior, and use the source caller's size={14} in an editable Doc/CodeExample instance.",
+    "sourceDesignStatus": "PASS — Figma's 16x16/1px catalog target is explicitly marked Design ahead of the 14px/2-unit Lucide source caller; the donor's #000000 is not presented as the product color.",
+    "layoutAndTypography": "PASS — section and selected preview use Auto Layout with HUG content height; no GRID exists in the new section; title, note, code, and label sizes match the requested type scale. The only fixed vertical node is the intrinsic 16px icon wrapper.",
+    "liveRender": "PASS — current Figma screenshot matches the supplied final section composition and is legible and unclipped.",
+    "mutationScope": "PASS — verifier performed read-only Figma calls only."
+  },
+  "findings": [],
+  "notes": [
+    "The Figma preview is a documentation illustration rather than an interactive Figma prototype. Source behavior is explicitly documented and grounded in WorkspaceTabs.",
+    "React uses caller-inherited currentColor; the reusable Figma master follows the catalog token convention and binds strokes to Theme/color/text."
+  ],
+  "conclusion": "PASS — Icon/Database's native master, theme binding, source mapping, preserved references, documentation behavior example, and live render all meet the source contract and icon catalog rules."
+}

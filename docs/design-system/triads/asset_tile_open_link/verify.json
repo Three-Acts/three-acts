@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_open_link",
+  "title": "AssetTile.OpenLink",
+  "role": "verify",
+  "status": "PASS",
+  "authority": "Independent source and live-Figma review of the OpenLink part. The shared family header finding is recorded separately and does not block this part's result.",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_open_link/code.json",
+      "sha256": "447503add3faf163690b6923a0ad4f976f0fda646cfc3771ba5e2724ee205697"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_open_link/design.json",
+      "sha256": "a868d8b1f616bf0de48cac8dc82899bd1ed8c2c63f0d3604f6cf67ebac4834ad"
+    }
+  },
+  "sourceReview": {
+    "sourcePath": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "implementationLines": "152-158",
+    "publicMemberLines": "188-201",
+    "exportBarrel": "apps/cms/src/components/atoms/editor.ts:6",
+    "result": "PASS",
+    "evidence": [
+      "OpenLink is a module-private function exposed only as AssetTile.OpenLink on the exported AssetTile object; editor.ts re-exports AssetTile.",
+      "The required props are href:string, label:string and children:ReactNode. The function renders one native anchor, passes href through, maps label to aria-label, renders children unchanged, and sets rel=noreferrer and target=_blank.",
+      "The source classes are the text link treatment, max width/truncation, 4px radius, 2px horizontal padding, underline with 2px offset, muted rest text, hover text color, and the shared 2px accent focus-visible outline with 2px offset.",
+      "No icon, button API, custom callback, state, variant, or standalone OpenLink export is present."
+    ],
+    "callerChecks": [
+      {
+        "source": "apps/cms/src/components/atoms/asset-field.tsx:175",
+        "result": "PASS",
+        "observed": "AssetTile.OpenLink uses href={value}, an accessible Open label for a new tab, and visible Open text."
+      },
+      {
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:78-80",
+        "result": "PASS",
+        "observed": "VideoControl uses video.src, an accessible Play label for a new tab, and visible Play text."
+      },
+      {
+        "source": "apps/cms/src/components/atoms/media-controls.tsx:171-173",
+        "result": "PASS",
+        "observed": "FileControl uses file.src and visible Open text. Replace/Delete remain separate optional AssetTile.Actions siblings."
+      }
+    ]
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+    "scopeLockAcquiredAndReleased": true,
+    "actualAncestorCheck": {
+      "result": "PASS",
+      "boardPath": [
+        {
+          "id": "62:3303",
+          "name": "AssetTile",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        }
+      ],
+      "partPath": [
+        {
+          "id": "133:3572",
+          "name": "AssetTile.OpenLink / Part docs",
+          "type": "FRAME"
+        },
+        {
+          "id": "62:3303",
+          "name": "AssetTile",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        }
+      ]
+    },
+    "familyBoard": {
+      "id": "62:3303",
+      "pageId": "6:272",
+      "liveBounds": [
+        1048,
+        5984
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "horizontalSizing": "FIXED",
+        "verticalSizing": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "padding": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "itemSpacing": 24
+      },
+      "familyIntroductionAndComposition": "Present in the live board: editable family code example instance 62:3311, assembled AssetTile.Root instance 71:1300, and assembly text 71:1352. This child task did not duplicate them."
+    },
+    "ownedSubtree": {
+      "id": "133:3572",
+      "name": "AssetTile.OpenLink / Part docs",
+      "parentId": "62:3303",
+      "liveBounds": [
+        984,
+        356
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "childrenUseNestedHorizontalAndVerticalAutoLayout": true
+      },
+      "layoutChecks": {
+        "result": "PASS",
+        "gridNodeIds": [],
+        "verticalFixedNodeIds": []
+      },
+      "editableExamples": [
+        {
+          "instanceId": "133:3580",
+          "mainComponentId": "38:56",
+          "property": "Code#38:5",
+          "textNodeId": "I133:3580;38:57",
+          "textMatchesSource": true,
+          "font": "JetBrains Mono Regular",
+          "sizeAndLineHeight": "11.5px / 18px",
+          "textAutoResize": "HEIGHT"
+        },
+        {
+          "instanceId": "133:3583",
+          "mainComponentId": "38:56",
+          "property": "Code#38:5",
+          "textNodeId": "I133:3583;38:57",
+          "textMatchesSource": true,
+          "font": "JetBrains Mono Regular",
+          "sizeAndLineHeight": "11.5px / 18px",
+          "textAutoResize": "HEIGHT"
+        }
+      ],
+      "textStylesAndBindings": {
+        "result": "PASS",
+        "styles": {
+          "partHeading": "CMS/UI/Page title, 15px / 20px",
+          "apiAndCardLabels": "CMS/UI/Section eyebrow, 11.5px / 16px",
+          "behaviorNote": "CMS/Doc/Body, 12px / 16px",
+          "editableCode": "CMS/Doc/Code, 11.5px / 18px"
+        },
+        "boundTokens": [
+          "Theme/color/text (VariableID:6:216)",
+          "Theme/color/muted (VariableID:6:217)",
+          "Theme/color/surface (VariableID:6:208)",
+          "Theme/color/line (VariableID:6:210)",
+          "Base/typography/family/sans (VariableID:6:186)",
+          "Base/typography/family/mono (VariableID:6:187)",
+          "Base/typography/size/11_5 (VariableID:6:190)",
+          "Base/typography/size/12 (VariableID:38:31)",
+          "Base/typography/size/15 (VariableID:6:193)",
+          "Base/typography/line-height/16 (VariableID:6:197)",
+          "Base/typography/line-height/18 (VariableID:6:198)",
+          "Base/typography/line-height/20 (VariableID:6:199)",
+          "Base/typography/weight/400 (VariableID:6:203)",
+          "Base/typography/weight/500 (VariableID:6:204)",
+          "Base/typography/weight/600 (VariableID:6:205)",
+          "Layout/radius/default (VariableID:6:253)",
+          "Layout/border/default (VariableID:6:255)",
+          "Spacing/xs (VariableID:6:260)",
+          "Spacing/md (VariableID:6:262)"
+        ]
+      }
+    },
+    "familyCodeSyncInstance": {
+      "id": "62:3306",
+      "mainComponentId": "56:9",
+      "status": "Synced",
+      "statusEditableProperty": "Status",
+      "sourceEditableProperty": "Source#38:4",
+      "partSpecificSyncClaim": false
+    },
+    "render": {
+      "result": "PASS",
+      "currentPartScreenshot": "/tmp/three-acts-figma-triads/asset_tile_open_link/live-part.png",
+      "renderedNodeId": "133:3572",
+      "dimensions": "984x356",
+      "observations": [
+        "The title and required props are legible at the part board width; the behavior note is not clipped.",
+        "The implementation and caller code occupy separate readable cards; wrapped source lines remain inside the cards without clipping or overlap.",
+        "The copy documents the native anchor semantics, shared focus style and source sizing without drawing a faux button or external-link icon."
+      ]
+    }
+  },
+  "separateFamilyLevelFinding": {
+    "result": "FAIL_REQUIRES_FAMILY_OWNER_RECONCILIATION",
+    "blockingForThisPart": false,
+    "owner": "AssetTile family composition owner / parent orchestrator",
+    "nodeId": "62:3306",
+    "liveStatus": "Synced",
+    "liveSourcePath": "components/atoms/asset-tile.tsx",
+    "repositorySourcePath": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "issue": "The existing editable CodeSync header path omits the repository-relative apps/cms/src prefix. The OpenLink child subtree adds no separate Synced claim and did not modify this shared header; the family owner should reconcile the source path and reconsider the Synced status as needed."
+  },
+  "limitations": [
+    "This is a read-only Figma/source review. The browser target behavior is verified from the native anchor source and real callers; the application was not executed."
+  ]
+}

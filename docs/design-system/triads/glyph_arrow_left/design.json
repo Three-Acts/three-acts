@@ -1,0 +1,385 @@
+{
+  "artifact": "design",
+  "task": "glyph_arrow_left",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "pageScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "actualAncestry": [
+      {
+        "id": "17:29",
+        "name": "Icon/ArrowLeft",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:21",
+        "name": "Icon/ArrowLeft",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:910",
+        "name": "Icon row 1",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "referenceBoard": {
+      "id": "47:2",
+      "name": "Icons"
+    }
+  },
+  "sourceArtifact": "/tmp/three-acts-figma-triads/glyph_arrow_left/code.json",
+  "sourceAndDesignReconciliation": {
+    "source": "lucide-react 1.43.0 `ArrowLeft`; two path primitives in the 24×24 viewBox: `m12 19-7-7 7-7` and `M19 12H5`; default strokeWidth 2, stroke=currentColor, round caps and joins.",
+    "catalogMaster": {
+      "id": "17:29",
+      "type": "COMPONENT",
+      "bounds": {
+        "width": 16,
+        "height": 16
+      },
+      "layout": {
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+      },
+      "childFrame": {
+        "id": "17:30",
+        "type": "FRAME",
+        "bounds": {
+          "width": 16,
+          "height": 16
+        },
+        "role": "intrinsic SVG artwork frame"
+      },
+      "vectors": [
+        {
+          "id": "17:31",
+          "strokeWeight": 1,
+          "strokeVariable": "VariableID:6:216",
+          "strokeVariableName": "Theme/color/text",
+          "data": "M 4.6666669845581055 9.333333969116211 L 0 4.6666669845581055 L 4.6666669845581055 0",
+          "bounds": {
+            "width": 4.6666669845581055,
+            "height": 9.333333969116211
+          }
+        },
+        {
+          "id": "17:32",
+          "strokeWeight": 1,
+          "strokeVariable": "VariableID:6:216",
+          "strokeVariableName": "Theme/color/text",
+          "data": "M 9.333333969116211 0 L 0 0",
+          "bounds": {
+            "width": 9.333333969116211,
+            "height": 0
+          }
+        }
+      ],
+      "masterAndInstancesPreserved": true,
+      "mutated": false
+    },
+    "sizeAndStrokeStatus": {
+      "sourceCallsiteSizesPx": [
+        15,
+        16
+      ],
+      "sourceDefaultRenderedStrokePx": [
+        1.25,
+        1.333333
+      ],
+      "catalogTarget": {
+        "sizePx": 16,
+        "opticalStrokePx": 1
+      },
+      "status": "Design ahead",
+      "explanation": "The Figma master preserves the supplied path shape and currentColor semantics through Theme/color/text. It uses a canonical 16px, 1px stroke; the two actual React callsites use size 15 and 16 with Lucide's default 2-unit stroke. The #000000 in scripts/figma/icons.json is only the static SVG donor color."
+    },
+    "noProductCodeChanges": true
+  },
+  "documentation": {
+    "frame": {
+      "id": "137:5767",
+      "name": "Glyph documentation · Icon/ArrowLeft",
+      "bounds": {
+        "width": 1216,
+        "height": 350
+      },
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "fills": []
+    },
+    "sourceStatus": {
+      "instanceId": "137:5770",
+      "mainComponentId": "56:13",
+      "status": "Design ahead",
+      "sourceTextProperty": "Source#38:4",
+      "sourceText": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/arrow-left.mjs · apps/cms/src/components/editor/record-editor.tsx"
+    },
+    "descriptionTextId": "137:5774",
+    "description": "Lucide keeps the original 24×24 viewBox and two path commands. The catalog scales that geometry to 16×16 and binds its 1px stroke to Theme/color/text; React uses the default 2-unit stroke at size={15} or size={16}. Status: Design ahead. The glyph is decorative; the host button owns its accessible name, tooltip, and back action.",
+    "individualPart": {
+      "sectionId": "137:5776",
+      "masterInstanceId": "137:5779",
+      "mainComponentId": "17:29",
+      "size": "16×16",
+      "caption": "Icon/ArrowLeft · 16×16 · decorative"
+    },
+    "composedExample": {
+      "sectionId": "137:5784",
+      "visualState": "Tooltip visible over trigger button",
+      "tooltipInstanceId": "137:5787",
+      "tooltipMainComponentId": "22:46",
+      "tooltipLabelProperty": {
+        "Label#22:1": "Back to table"
+      },
+      "buttonInstanceId": "137:5789",
+      "buttonMainComponentId": "99:1544",
+      "buttonProperties": {
+        "Icon#99:4": "17:29",
+        "State": "Default"
+      },
+      "nestedArrowInstanceId": "I137:5789;99:1545",
+      "behavior": "The host button owns aria-label=Back to table and invokes actions.back. ArrowLeft is decorative."
+    },
+    "editableCodeExample": {
+      "instanceId": "137:5798",
+      "mainComponentId": "38:56",
+      "codeProperty": "Code#38:5",
+      "characters": "import { ArrowLeft } from \"lucide-react\";\n\n<Tooltip content=\"Back to table\">\n  <BareIconButton aria-label=\"Back to table\" onClick={actions.back}>\n    <ArrowLeft size={16} />\n  </BareIconButton>\n</Tooltip>"
+    },
+    "typography": {
+      "title": "Cloned existing Icons title style: Inter Semi Bold 20px / 28px.",
+      "body": "Cloned existing Icons documentation body style: Inter Regular 12px / 16px.",
+      "code": "Reused Doc/CodeExample, whose editable code style is JetBrains Mono Regular 11.5px / 18px."
+    },
+    "documentationStatusIsTruthful": true
+  },
+  "reusedLocalAssets": {
+    "ArrowLeft": "17:29",
+    "DocCodeSyncDesignAhead": "56:13",
+    "DocCodeExample": "38:56",
+    "BareIconButtonDefault": "99:1544",
+    "BareIconButtonSet": "99:1565",
+    "Tooltip": "22:46",
+    "colorVariable": "VariableID:6:216",
+    "spacingVariables": {
+      "Spacing/xs": "VariableID:6:260",
+      "Spacing/sm": "VariableID:6:261",
+      "Spacing/md": "VariableID:6:262",
+      "Spacing/lg": "VariableID:6:263"
+    },
+    "libraryDiscovery": {
+      "codeConnectFiles": "No matching *.figma.ts(x)/js(x) files were present in the inspected apps/docs paths.",
+      "getLibraries": "No libraries are currently subscribed to the target file.",
+      "search": "Required component searches returned unrelated community assets; existing local BareIconButton and Tooltip masters were inspected and reused."
+    }
+  },
+  "layoutAudit": {
+    "noGrid": true,
+    "gridNodeIds": [],
+    "createdLayoutFrames": [
+      {
+        "id": "137:5767",
+        "layoutMode": "VERTICAL",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "bounds": "1216×350",
+        "fills": []
+      },
+      {
+        "id": "137:5768",
+        "layoutMode": "HORIZONTAL",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "bounds": "1216×28",
+        "fills": []
+      },
+      {
+        "id": "137:5775",
+        "layoutMode": "HORIZONTAL",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "bounds": "1216×102",
+        "fills": []
+      },
+      {
+        "id": "137:5776",
+        "layoutMode": "VERTICAL",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "bounds": "600×36",
+        "fills": []
+      },
+      {
+        "id": "137:5778",
+        "layoutMode": "HORIZONTAL",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "bounds": "600×16",
+        "fills": []
+      },
+      {
+        "id": "137:5784",
+        "layoutMode": "VERTICAL",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "bounds": "600×102",
+        "fills": []
+      },
+      {
+        "id": "137:5786",
+        "layoutMode": "VERTICAL",
+        "horizontal": "HUG",
+        "vertical": "HUG",
+        "bounds": "90×62",
+        "fills": []
+      }
+    ],
+    "fixedVerticalFindings": [
+      {
+        "id": "I137:5779;17:30",
+        "type": "FRAME",
+        "bounds": "16×16",
+        "reason": "intrinsic icon artwork frame inside the ArrowLeft instance"
+      },
+      {
+        "id": "I137:5779;17:31",
+        "type": "VECTOR",
+        "reason": "intrinsic vector geometry"
+      },
+      {
+        "id": "I137:5779;17:32",
+        "type": "VECTOR",
+        "reason": "intrinsic vector geometry"
+      },
+      {
+        "id": "137:5789",
+        "type": "INSTANCE",
+        "bounds": "24×24",
+        "reason": "preserved source-defined BareIconButton control instance"
+      },
+      {
+        "id": "I137:5789;99:1545;17:30",
+        "type": "FRAME",
+        "bounds": "16×16",
+        "reason": "intrinsic icon artwork frame in the nested button slot"
+      },
+      {
+        "id": "I137:5789;99:1545;17:31",
+        "type": "VECTOR",
+        "reason": "intrinsic vector geometry"
+      },
+      {
+        "id": "I137:5789;99:1545;17:32",
+        "type": "VECTOR",
+        "reason": "intrinsic vector geometry"
+      }
+    ],
+    "containersWithFixedVerticalSizing": [],
+    "visualFix": "The first full-board screenshot revealed white default fills on the seven newly created layout frames. Their fills were cleared so they inherit the dark Icons board surface. The post-fix full-board screenshot is the final visual evidence."
+  },
+  "createdNodeIds": [
+    "137:5767",
+    "137:5768",
+    "137:5769",
+    "137:5770",
+    "I137:5770;56:14",
+    "I137:5770;56:15",
+    "I137:5770;56:16",
+    "137:5774",
+    "137:5775",
+    "137:5776",
+    "137:5777",
+    "137:5778",
+    "137:5779",
+    "I137:5779;17:30",
+    "I137:5779;17:31",
+    "I137:5779;17:32",
+    "137:5783",
+    "137:5784",
+    "137:5785",
+    "137:5786",
+    "137:5787",
+    "I137:5787;22:47",
+    "137:5789",
+    "I137:5789;99:1545",
+    "I137:5789;99:1545;17:30",
+    "I137:5789;99:1545;17:31",
+    "I137:5789;99:1545;17:32",
+    "137:5797",
+    "137:5798",
+    "I137:5798;38:57"
+  ],
+  "mutatedNodeIds": [
+    "47:2",
+    "137:5770",
+    "137:5774",
+    "137:5767",
+    "137:5768",
+    "137:5775",
+    "137:5776",
+    "137:5778",
+    "137:5784",
+    "137:5786"
+  ],
+  "statePatch": {
+    "components": {
+      "Icon/ArrowLeft": "17:29"
+    },
+    "documentation": {
+      "Icon/ArrowLeft · Back to table": "137:5767"
+    },
+    "masterMutation": false
+  },
+  "screenshots": {
+    "masterBefore": {
+      "path": "/tmp/three-acts-figma-triads/glyph_arrow_left/before.png",
+      "nodeId": "17:29",
+      "size": "16×16",
+      "use": "Isolated ArrowLeft master geometry inspection."
+    },
+    "isolatedBeforeFillFix": {
+      "path": "/tmp/three-acts-figma-triads/glyph_arrow_left/section-isolated-before-fill-fix.png",
+      "nodeId": "137:5767",
+      "use": "Pre-fix diagnosis only; transparent section rendered against white outside its parent board."
+    },
+    "fullBoardFinal": {
+      "path": "/tmp/three-acts-figma-triads/glyph_arrow_left/board-after-fill-fix.png",
+      "nodeId": "47:2",
+      "size": "1280×1890",
+      "use": "Post-fix visual review of the composed Icons board, including the ArrowLeft documentation section on the existing dark board surface."
+    }
+  },
+  "visualReview": {
+    "status": "PASS",
+    "evidence": "The post-fix board screenshot shows the ArrowLeft title and Design ahead status, readable source and sizing note, the separate 16×16 glyph instance, the real tooltip and BareIconButton instances, and the editable JSX code block. The composition and documentation frame sit on the existing dark surface after clearing new-frame fills.",
+    "clippingOrOverlap": "None observed at native 1280×1890 capture size.",
+    "otherPageContent": "The board capture also contains sibling LinkControl and Database examples. They were not modified by this task."
+  }
+}

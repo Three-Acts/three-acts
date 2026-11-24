@@ -1,0 +1,90 @@
+{
+  "agent": "checkbox_verify",
+  "status": "PASS",
+  "reviewedAt": "2026-11-07T21:36:00+02:00",
+  "scope": "Independent comparison of Checkbox source, Masters component set, and Core documentation section.",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/checkbox/code.json",
+      "sha256": "e79e8583bb4dcabb55ee6264d8b93fcabe8bd239071bc34630915583b8702b3d"
+    },
+    "design": "/tmp/three-acts-figma-triads/checkbox/design.json",
+    "finalLiveScreenshot": "/tmp/three-acts-figma-triads/checkbox/checkbox-live-verify.png",
+    "masterRender": "/tmp/three-acts-figma-triads/checkbox/checkbox-masters-after.png"
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "actualNodePages": {
+      "documentationBoard": {
+        "nodeId": "60:57",
+        "pageId": "6:271",
+        "pageName": "Components — Core"
+      },
+      "componentSet": {
+        "nodeId": "60:85",
+        "pageId": "60:2",
+        "pageName": "Masters"
+      }
+    },
+    "readScopes": {
+      "masters": "global (*) lock for component-set and focus-ring reads",
+      "documentation": "KYhh7BX4OwVVbUPkaRwN7Z/6:271 for Core page reads and screenshot"
+    },
+    "evidence": [
+      "Official figma_use_figma read of live component set, variants, controls, token bindings, and focus-ring geometry.",
+      "Official figma_use_figma read of live documentation text, instances, layout modes, sizing, and binding IDs.",
+      "Official figma_get_screenshot of the live Core documentation board at 1048×992; downloaded after releasing the scoped lock."
+    ]
+  },
+  "checks": {
+    "sourceApi": {
+      "status": "PASS",
+      "evidence": "apps/cms/src/components/atoms/checkbox.tsx exposes only the named Checkbox wrapper. checked and onChange are required; ariaLabel, className, and indeterminate are optional. No children, disabled, ref, or extra native props are represented as public API. The doc's source excerpt uses BaseCheckbox.Root and BaseCheckbox.Indicator as internal implementation, not as a compound Checkbox API."
+    },
+    "sourceAssembly": {
+      "status": "PASS",
+      "evidence": "The editable source text matches the source component's return JSX, including aria-label mapping, checked, styling classes, indeterminate, onCheckedChange adaptation, and 11px Check/Minus glyphs. The composed record-table callsite matches the source example at record-table.tsx:130 and names the live checkbox 'Select all'."
+    },
+    "variantsAndSizing": {
+      "status": "PASS",
+      "evidence": "Live set 60:85 is COMPONENT_SET with layoutMode NONE and six preserved COMPONENT children: 60:67, 60:69, 60:73, 60:75, 60:79, 60:81. All six positions fit the 1000×108 set bounds. Default Off/On roots hug at 16×16; Focus roots hug at 24×24 around 16×16 controls; legacy Disabled masters remain in the set but are not presented as supported source states."
+    },
+    "noGridAndAutoLayout": {
+      "status": "PASS",
+      "evidence": "The Masters set uses canvas positioning and has no GRID descendants. Its checkbox interiors use HORIZONTAL Auto Layout. The Core documentation tree has 62 nodes, 24 HORIZONTAL and 12 VERTICAL layouts, zero GRID layouts; example, table, code, and documentation content containers use HUG height. Fixed 16×16 checkbox/icon geometry is intrinsic and source-backed."
+    },
+    "tokenBindingsAndGeometry": {
+      "status": "PASS",
+      "evidence": "Live Off control binds 16px size to VariableID:7:5, surface to 6:208 (#232323), track border to 6:212 (#525252), radius 3px to 6:252, border 1px to 6:255, and zero spacing to 6:258. On binds fill and border to accent 6:220 (#2064EC). The 11×11 Check vector uses accent-ink 6:223 (#FFFFFF) and 1.375px effective stroke, matching Lucide size=11/strokeWidth=3 scaled from 24px. Focus ring rectangles are 20×20 at x2/y2 with 2px OUTSIDE stroke, 5px corner radius, and accent binding 6:220; each surrounds its 16×16 control in a 24×24 HUG root, matching the CSS 2px outline and 2px offset."
+    },
+    "documentationAndSync": {
+      "status": "PASS",
+      "evidence": "The visible source path is editable through the Doc / Code sync Source#38:4 property; the status property is Code ahead. The status is truthful because indeterminate is a source-only Minus state without a registered Checkbox key. The doc explicitly distinguishes this source-only preview and notes that Disabled variants remain legacy/unsupported by the wrapper."
+    },
+    "accessibility": {
+      "status": "PASS",
+      "evidence": "The repaired intro states that no text/children slot is exposed and an accessible name must be supplied with ariaLabel. The actual Select-all composition supplies ariaLabel='Select all'; source uses Base UI checkbox semantics and shared :focus-visible styling without inventing a React focus prop."
+    },
+    "visualAndTypography": {
+      "status": "PASS",
+      "evidence": "The live 1048×992 screenshot shows the Code ahead/source row, readable 20px title, 12px body copy, 11.5px code, distinct Default/Focus/source-only Indeterminate examples, and a separate composed record-table example. Focus outlines are complete around both checked and unchecked controls, and the table header uses the live Checkbox while row mirrors are described as aria-hidden."
+    }
+  },
+  "repairReReviews": [
+    {
+      "defect": "Checkbox set 60:85 used prohibited GRID layout.",
+      "repair": "Changed set to layoutMode NONE and arranged the six existing COMPONENT variants on the canvas without reparenting or replacing them.",
+      "reReview": "PASS: global-scope live read confirms NONE, six component children, preserved IDs, bounded positions, and no GRID descendants."
+    },
+    {
+      "defect": "Docs described ariaLabel as optional without explaining the accessible-name requirement.",
+      "repair": "Added that there is no text/children slot and callers should provide an accessible name with ariaLabel.",
+      "reReview": "PASS: Core page live text read and fresh screenshot confirm the guidance is visible; intro height is HUG."
+    }
+  ],
+  "limitations": [
+    "No product source files were changed.",
+    "No tests or builds were run; verification was against source, live Figma structure, and rendered output."
+  ]
+}

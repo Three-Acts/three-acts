@@ -1,0 +1,223 @@
+{
+  "artifact": "code",
+  "task": "glyph_grip_vertical",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/GripVertical",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:35",
+      "catalogKey": "Icon/GripVertical",
+      "source": "/tmp/three-acts-figma-triads/manifest.json and docs/design-system/triad-manifest.json",
+      "ownership": "preserve the existing master/component ID; this source role did not inspect or mutate Figma"
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 25-29, 59-60; installed lucide-react@1.43.0, ESM/type entrypoints, and React peer support"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs",
+      "evidence": "lines 10-25; source vector name grip-vertical, size 24, six circle primitives, named implementation GripVertical and default export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 937; public named GripVertical export resolves to ./icons/grip-vertical.mjs; package also exposes GripVerticalIcon and LucideGripVertical aliases"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; creates a React forwardRef component and passes SVG props and SVG ref to the shared Icon renderer"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; default size 24, strokeWidth 2 and currentColor context; size/width/height/stroke/accessibility props are passed to the SVG"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42, 10497-10507, 27377; LucideIcon SVG forwardRef prop type, GripVertical declaration and public export"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "GripVertical entry; supplemental raw 24x24 vector donor with six circles, stroke #000000, stroke-width 2, round caps/joins; not product runtime source"
+    },
+    {
+      "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+      "evidence": "lines 2, 60-69; sortable reference row passes handleProps to BareIconButton and renders GripVertical aria-hidden at size 13"
+    },
+    {
+      "path": "apps/cms/src/components/editor/structured-control.tsx",
+      "evidence": "lines 2, 141-142, 188-197; two conditional sortable-handle callsites render GripVertical aria-hidden at size 13"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/sortable-list.tsx",
+      "evidence": "lines 3-12, 49-102; renderItem handleProps carry drag pointer handlers, reorder keyboard handling, disabled state, and handle accessibility text; these behaviors belong to the host button/list, not the glyph"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 121-130; BareIconButton tone uses text-cms-muted by default; callers may override the inherited text color"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2; shared Lucide source/default contract and 16x16 / 1px design reconciliation"
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3; maps Icon/GripVertical to node 17:35 and records the 39-master catalog at 16x16 / 1px with shared foreground variable VariableID:6:216"
+    },
+    {
+      "path": "docs/design-system/triads/icons/verify.json",
+      "evidence": "PASS; shared icon catalog was independently checked for source primitive parity, preserved vectors, 16x16 / 1px sizing, round caps/joins and shared foreground binding"
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "evidence": "lines 168, 413, 1221, 1550; Theme/color/text variable ID, Icon/GripVertical node mapping and shared icon foreground binding"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/GripVertical",
+    "import": "import { GripVertical } from \"lucide-react\";",
+    "publicExport": "GripVertical",
+    "implementationExport": "GripVertical",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "grip-vertical",
+    "componentType": "LucideIcon: a React forwardRef SVG component whose ref targets SVGSVGElement.",
+    "props": "LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean. Standard SVG props include className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "accessibility": "The SVG is decorative at the observed callsites and receives aria-hidden=\"true\". Lucide also defaults an unnamed SVG to aria-hidden. The enclosing sortable button supplies the accessible name and behavior.",
+    "slotAndVariantContract": "No curated child slot, component variants, state, or interaction API. Children are generic SVGProps passthrough; the icon itself is not interactive."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor in React; the supplemental icons.json donor serializes #000000",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "circle",
+        "cx": 9,
+        "cy": 12,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 9,
+        "cy": 5,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 9,
+        "cy": 19,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 15,
+        "cy": 12,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 15,
+        "cy": 5,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 15,
+        "cy": 19,
+        "r": 1
+      }
+    ],
+    "sourceVectorProof": "The installed GripVertical icon data and scripts/figma/icons.json donor both contain six circles at x=9/15 and y=5/12/19, each radius 1. The donor is supplemental; the installed React component is the runtime source."
+  },
+  "sizing": {
+    "packageDefault": "24x24 CSS px over a 24x24 viewBox",
+    "sizeProp": "size sets SVG width and height; explicit width/height override independently. strokeWidth is in source viewBox units unless absoluteStrokeWidth is enabled.",
+    "callsiteExplicitSizeRangePx": {
+      "minimum": 13,
+      "maximum": 13,
+      "mostCommon": 13,
+      "callsiteCount": 3
+    },
+    "callSites": [
+      {
+        "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+        "lines": "2, 60-69",
+        "sizePx": 13,
+        "jsx": "<BareIconButton {...handleProps} aria-label={`Reorder ${field.label} item ${index + 1}`} className=\"touch-none text-cms-connection\" disabled={Boolean(readOnly || ids.length < 2)}>\n  <GripVertical aria-hidden=\"true\" size={13} />\n</BareIconButton>"
+      },
+      {
+        "path": "apps/cms/src/components/editor/structured-control.tsx",
+        "lines": "2, 188-192",
+        "sizePx": 13,
+        "jsx": "{!readOnly ? <BareIconButton {...handleProps}><GripVertical aria-hidden=\"true\" size={13} /></BareIconButton> : null}"
+      },
+      {
+        "path": "apps/cms/src/components/editor/structured-control.tsx",
+        "lines": "2, 194-197",
+        "sizePx": 13,
+        "jsx": "{multiple ? <BareIconButton {...handleProps}><GripVertical aria-hidden=\"true\" size={13} /></BareIconButton> : <span />}"
+      }
+    ],
+    "nominalRenderedStrokeAtSize13Px": 1.083,
+    "toolingUses": [
+      {
+        "path": "scripts/figma/fields.js",
+        "lines": "13, 25",
+        "detail": "Figma authoring script constructs the ReferenceRow and ObjectCard samples with the GripVertical donor at 13px; these are tooling examples, not additional product callsites."
+      }
+    ],
+    "note": "All three current product JSX callsites explicitly request size={13}; the 24/28px BareIconButton box sizes (40px for coarse pointers) are enclosing hit targets, not this glyph's size."
+  },
+  "colorAndTokens": {
+    "sourceColorAlias": "No GripVertical-specific wrapper or source token. React SVG defaults stroke to currentColor, inheriting the host button text color; explicit SVG props may override it. The multi-reference caller adds text-cms-connection; the structured-control handle inherits the BareIconButton text color.",
+    "expectedCatalogAlias": {
+      "name": "Theme/color/text",
+      "resolvedFigmaVariableName": "color/text",
+      "id": "VariableID:6:216",
+      "role": "shared icon foreground/stroke variable used by existing icon masters"
+    },
+    "sourceDesignDifference": "The design catalog binds a shared foreground variable; product callsites inherit their individual current text color and are not all explicitly bound to this Figma variable."
+  },
+  "sharedIconsContract": {
+    "target": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1
+    },
+    "targetNode": "17:35",
+    "targetKey": "Icon/GripVertical",
+    "existingEvidence": "The shared Icons design artifact maps Icon/GripVertical to node 17:35 and reports all 39 catalog masters at 16x16 / 1px with shared foreground VariableID:6:216; its verifier reports source primitive parity and preserved vector geometry. This code role did not inspect the live Figma node.",
+    "sourceStatus": "Design ahead of source sizing: Lucide defaults to a 24x24 viewBox with strokeWidth 2; all three product callsites explicitly request 13px, rendering a nominal 1.08px stroke.",
+    "handoffRecommendation": "Keep the existing Icon/GripVertical master and its stable ID. Compare its six native circles against the source centers/radii, verify 16x16 size, 1px optical stroke, round caps/joins and the shared Theme/color/text binding; do not redraw or detach it."
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/editor/multi-reference-control.tsx:60-69",
+    "jsx": "import { GripVertical } from \"lucide-react\";\n\n<BareIconButton {...handleProps} aria-label={`Reorder ${field.label} item ${index + 1}`} className=\"touch-none text-cms-connection\" disabled={Boolean(readOnly || ids.length < 2)}>\n  <GripVertical aria-hidden=\"true\" size={13} />\n</BareIconButton>",
+    "contract": "GripVertical only draws the decorative six-dot SVG. SortableList supplies the button's accessible instructions, pointer dragging and Arrow Up/Arrow Down/Home/End reorder behavior through handleProps."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve the existing Icon/GripVertical node 17:35; inspect its native six-circle geometry against source centers (9,5), (9,12), (9,19), (15,5), (15,12), (15,19), each radius 1 in a 24x24 viewBox.",
+    "Verify the catalog master is 16x16 with 1px optical stroke, round caps/joins, and the shared Theme/color/text variable VariableID:6:216; preserve the existing master rather than redrawing or detaching it.",
+    "Document the mismatch accurately: Lucide source default is 24x24/strokeWidth 2; the three app callsites explicitly size the glyph at 13px (nominal stroke about 1.08px). Do not infer SVG size from the enclosing BareIconButton.",
+    "Show a real caller snippet, keep the glyph aria-hidden and decorative, and retain the sortable button's accessible name and keyboard/pointer behavior at the host level.",
+    "Keep source files and product code unchanged; this source-role inspection did not make Figma changes."
+  ]
+}

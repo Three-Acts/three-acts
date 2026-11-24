@@ -1,0 +1,267 @@
+{
+  "name": "MarkdownPreview",
+  "agent": "markdown_preview_code",
+  "scope": "read_only_source_and_contract_research",
+  "component": {
+    "kind": "visual Markdown renderer",
+    "sourcePath": "apps/cms/src/components/editor/markdown-preview.tsx",
+    "sourceLines": "1-7",
+    "sha256": "a7304d1ea9bd0d49dec62fdc4556f17a39ae6b38639a4e9ebdb877dbb81eee0b",
+    "export": "MarkdownPreview (named export)",
+    "otherExports": [],
+    "propsType": "Inline file-local prop type; no exported props interface",
+    "manifest": {
+      "id": "markdown_preview",
+      "kind": "component",
+      "figmaKeys": [],
+      "figmaNodes": {},
+      "note": "No MarkdownPreview Figma node/key mapping. Current ledger has MarkdownControl component/doc/master entries 10:579, 67:1331, 67:1341; these belong to the wrapper and do not establish a MarkdownPreview master."
+    }
+  },
+  "publicApi": {
+    "props": {
+      "source": {
+        "type": "string",
+        "required": true,
+        "purpose": "Markdown text parsed and rendered."
+      }
+    },
+    "controlled": true,
+    "childrenOrSlots": "None; Markdown child elements are generated internally.",
+    "classNameProp": false,
+    "stateProps": [],
+    "eventProps": [],
+    "exactJsx": "export function MarkdownPreview({ source }: { source: string }) {\n  return <div className=\"grid min-w-0 max-w-none gap-3 whitespace-normal text-ui leading-5 [&_h1]:m-0 [&_h1]:font-semibold [&_h2]:m-0 [&_h2]:font-semibold [&_h3]:m-0 [&_h3]:font-semibold [&_p]:m-0 [&_ul]:my-0 [&_ol]:my-0 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_blockquote]:my-0 [&_blockquote]:border-l-2 [&_blockquote]:border-cms-line-strong [&_blockquote]:pl-3 [&_pre]:m-0 [&_pre]:overflow-auto [&_pre]:rounded-cms-sm [&_pre]:bg-cms-surface [&_pre]:p-2 [&_table]:w-full [&_table]:border-collapse [&_th]:text-left [&_th]:font-medium [&_td]:align-top [&_a]:text-cms-accent [&_a]:underline\" data-markdown-preview=\"\"> <Markdown remarkPlugins={[remarkGfm]} skipHtml>{source}</Markdown></div>;\n}"
+  },
+  "importsAndDependencies": {
+    "imports": [
+      "React from react",
+      "Markdown from react-markdown",
+      "remarkGfm from remark-gfm"
+    ],
+    "declaredVersions": {
+      "source": "apps/cms/package.json:31-34",
+      "reactMarkdown": "^10.1.0",
+      "remarkGfm": "^4.0.1"
+    },
+    "behaviorEvidence": [
+      "node_modules/remark-gfm/readme.md documents autolink literals, footnotes, strikethrough, tables, and tasklists.",
+      "node_modules/react-markdown/readme.md documents that skipHtml ignores HTML and that defaultUrlTransform is the default URL safety transform."
+    ]
+  },
+  "rendering": {
+    "commonMark": "Semantic headings h1-h6, paragraphs, emphasis/strong, inline code, fenced code, ordered/unordered/nested lists, blockquotes, links, Markdown images, and horizontal rules.",
+    "gfmFeatures": [
+      "Autolink literals for URLs and email addresses.",
+      "Footnotes with generated reference anchors, a footnotes section, and back links.",
+      "Strikethrough rendered as del.",
+      "Tables with generated header/body cells and alignment attributes.",
+      "Task lists rendered as list items with disabled checkbox inputs; completed items carry checked state."
+    ],
+    "rawHtml": "skipHtml is true; embedded raw HTML is ignored.",
+    "linkSafety": "No urlTransform override: react-markdown default safety filter remains in effect for unsafe schemes.",
+    "customization": "No custom components map, rehype plugin, remarkRehype options, heading ID plugin, syntax highlighter, target attribute, or link handler.",
+    "emptySource": "The root wrapper is rendered with no Markdown content and no empty-state message."
+  },
+  "styling": {
+    "exactClassName": "grid min-w-0 max-w-none gap-3 whitespace-normal text-ui leading-5 [&_h1]:m-0 [&_h1]:font-semibold [&_h2]:m-0 [&_h2]:font-semibold [&_h3]:m-0 [&_h3]:font-semibold [&_p]:m-0 [&_ul]:my-0 [&_ol]:my-0 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_blockquote]:my-0 [&_blockquote]:border-l-2 [&_blockquote]:border-cms-line-strong [&_blockquote]:pl-3 [&_pre]:m-0 [&_pre]:overflow-auto [&_pre]:rounded-cms-sm [&_pre]:bg-cms-surface [&_pre]:p-2 [&_table]:w-full [&_table]:border-collapse [&_th]:text-left [&_th]:font-medium [&_td]:align-top [&_a]:text-cms-accent [&_a]:underline",
+    "root": "div[data-markdown-preview]; display:grid in source with implicit one-column row flow; min-w-0; max-w-none; gap-3 (12px); whitespace-normal; text-ui (11.5px); leading-5 (20px). Root has no background, border, padding, or fixed dimensions.",
+    "headings": {
+      "h1ToH3": "Zero margin, semibold; inherited 11.5px size and 20px line height.",
+      "h4ToH6": "Tailwind Preflight resets size and weight to inherit; no local semibold style. They inherit parent weight (normally normal), 11.5px, and 20px line height. No larger heading hierarchy is authored."
+    },
+    "paragraphs": "Zero margin; otherwise inherit wrapper typography and foreground.",
+    "lists": {
+      "ul": "Zero vertical margin, disc marker, 24px left padding.",
+      "ol": "Zero vertical margin, decimal marker, 24px left padding.",
+      "li": "No component-specific gap/padding/marker-position rule.",
+      "gfmTaskLists": "Generated checkbox input has no component-specific styling; the ul disc marker rule still applies."
+    },
+    "blockquote": "Zero vertical margin; 2px left border in cms-line-strong; 12px left padding.",
+    "inlineCode": "No chip background, border, or padding. Global code rule applies JetBrains Mono and tabular numerals; size and color inherit.",
+    "preformattedCode": "pre has zero margin, overflow:auto, 3px radius, cms-surface fill, and 8px padding. Preflight supplies mono font to pre/code; no syntax colors or line numbers. No max-height, so block height follows content.",
+    "table": {
+      "table": "100% width, collapsed borders.",
+      "th": "Text-left, medium weight.",
+      "td": "Vertical-align: top.",
+      "absent": "No authored table/cell border, cell padding, header fill, or explicit horizontal alignment for td."
+    },
+    "links": "Native anchors styled cms-accent and underline; no local target or click behavior.",
+    "images": "Normal Markdown img output; Tailwind Preflight sets block display, max-width 100%, height auto. No local image styling.",
+    "hr": "Tailwind Preflight's 1px inherited-color top border; no local hr rule.",
+    "del": "Semantic strikethrough element; no local style rule."
+  },
+  "sizingAndTokens": {
+    "width": "Normal block width in parent; min-width 0, max-width none, no fixed width.",
+    "height": "Hugs rendered content; no explicit min-height, max-height, or wrapper overflow.",
+    "overflow": "Only pre has overflow:auto; no max-height, so long code may scroll horizontally under width constraint. Table/root have no separate viewport.",
+    "autoLayoutTranslation": "Figma should represent the source's single-column CSS grid flow with vertical Auto Layout per shared no-GRID rule.",
+    "spacings": {
+      "gap3": "12px",
+      "pl6": "24px",
+      "quotePl3": "12px",
+      "preP2": "8px",
+      "quoteBorderL2": "2px",
+      "radiusCmsSm": "3px"
+    },
+    "themeValues": {
+      "fontSans": "--font-sans: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif",
+      "fontMono": "--font-mono: JetBrains Mono, ui-monospace, SFMono-Regular, monospace",
+      "textUi": "--text-ui: 11.5px; theme line-height 16px is overridden by leading-5 to 20px",
+      "cmsText": "#EFEFEE, inherited from CMS root",
+      "cmsBackground": "#1A1A19 on CMS root only; MarkdownPreview root itself is transparent",
+      "cmsSurface": "#232323 on pre",
+      "cmsLineStrong": "#373736 on blockquote left border",
+      "cmsAccent": "#2064EC on links",
+      "cmsRadiusSmall": "3px on pre"
+    },
+    "cssCascadeSources": [
+      "apps/cms/src/theme.css:9-25, 58-79",
+      "apps/cms/src/styles.css:1-27 (root theme and global code mono/tabular rule)",
+      "node_modules/tailwindcss/preflight.css (global margins/borders, h1-h6 inheritance, list reset, anchor defaults, table/code/image defaults)"
+    ],
+    "relevantPreflightDefaults": [
+      "Universal reset sets zero margins/padding and border style 0 solid.",
+      "h1-h6 inherit font size/weight; only h1-h3 receive local semibold.",
+      "ol/ul markers are reset by Preflight; the component restores disc/decimal.",
+      "Anchors inherit color/decoration by default; the component adds accent/underline.",
+      "Tables collapse by default and inherit border color; component adds no cell lines/padding.",
+      "pre/code use configured monospace; global code style also makes code tabular.",
+      "Images are block-level, max-width 100%, height auto."
+    ]
+  },
+  "composition": {
+    "parent": "MarkdownControl",
+    "parentPath": "apps/cms/src/components/editor/markdown-control.tsx",
+    "parentSha256": "23c2fad3e01effa9507ae5d87c8315d720347e1a477bc601393890df50810f46",
+    "parentLines": "1-20",
+    "parentProps": {
+      "field": "CmsField",
+      "value": "string",
+      "onChange": "(value: string) => void",
+      "readOnly": "optional boolean",
+      "error": "optional string"
+    },
+    "exactCallerJsx": "  return <FormField error={error} label={field.label} description={field.helpText} required={!readOnly && field.required}>\n    {!readOnly ? (\n      <section aria-label=\"Markdown source\" className=\"grid min-w-0 gap-1.5\">\n        <div className=\"flex items-baseline justify-between gap-2\">\n          <h3 className=\"m-0 text-ui font-medium text-cms-text\">Source</h3>\n          <p className=\"m-0 text-ui text-cms-subtle\">Markdown with tables, task lists and strikethrough</p>\n        </div>\n        <Textarea className=\"min-h-36 w-full font-mono text-ui leading-5\" value={value} onChange={event => onChange(event.target.value)} />\n      </section>\n    ) : null}\n    <section aria-label=\"Markdown preview\" className=\"grid min-w-0 gap-1.5\">\n      {!readOnly ? <h3 className=\"m-0 text-ui font-medium text-cms-text\">Preview</h3> : null}\n      <MarkdownPreview source={value} />\n    </section>\n  </FormField>;",
+    "editable": "FormField plus Source heading/hint, Textarea (full width, min-height 144px), Preview heading, and MarkdownPreview. Textarea onChange updates the controlled value; preview rerenders from that value.",
+    "readOnly": "FormField and MarkdownPreview remain; Source section/textarea and both headings disappear. MarkdownPreview receives no readOnly prop and renders identically for the same source.",
+    "outerField": "FormField supplies label, help text, required marker when !readOnly && field.required, and error message; none are MarkdownPreview props.",
+    "fieldControl": {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "lines": "1-27, 139-153",
+      "lazy": "MarkdownControl is lazy-loaded with RichTextSkeleton as the FieldControl Suspense fallback; this is caller loading UI, not a MarkdownPreview state.",
+      "exactBranch": "if (field.type === \"markdown\") return <Suspense fallback={<RichTextSkeleton />}><MarkdownControl error={error} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} /></Suspense>;",
+      "readOnlyResolution": "fieldReadOnly = readOnly || isReadOnlyField(field).",
+      "valueResolution": "storedValue ?? \"\" is stringified before it reaches MarkdownControl."
+    },
+    "apiBoundary": "Do not include MarkdownControl's Textarea, FormField, field props, read-only switch, error/required UI, or FieldControl lazy fallback in the MarkdownPreview API."
+  },
+  "visualAcceptance": [
+    "Treat MarkdownPreview as a real visual renderer, not a headless provider; preserve its required source string API and do not invent variants.",
+    "Do not claim the existing MarkdownControl ledger IDs as a MarkdownPreview mapping; manifest mapping is empty.",
+    "Show semantic output and GFM examples: heading, paragraph, list, quote, inline/fenced code, table, task list, strikethrough, autolink or footnote, image, and hr.",
+    "Preserve 11.5px / 20px wrapper typography; h1-h3 semibold without font-size growth, h4-h6 without a local semibold rule.",
+    "Use 12px vertical block spacing, hug height, and vertical Auto Layout. Preserve list markers/indent, quote rule, code overflow/fill/radius/padding, full-width collapsed table with no invented cell borders, top-aligned cells, and accent underlined links.",
+    "Keep root fill inherited/transparent; only pre gets cms-surface fill.",
+    "Keep the caller's editing controls and field chrome outside the MarkdownPreview API."
+  ],
+  "interactionAcceptance": [
+    "Changing the source string updates rendered output; component has no internal editor state or callback.",
+    "Empty source shows an empty wrapper, not a message.",
+    "Raw HTML is ignored and unsafe URLs use react-markdown's default filtering.",
+    "Markdown links are normal anchors; no custom target or click handler.",
+    "GFM task checkboxes are disabled renderer-generated inputs; no task editing API is exposed."
+  ],
+  "researchLimitations": [
+    "Source/contract research only; product source was not changed and no tests or browser render were run.",
+    "CODE role did not inspect Figma or infer a MarkdownPreview node.",
+    "Computed fallback fonts depend on runtime font availability."
+  ],
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "primarySourcePath": "apps/cms/src/components/editor/markdown-preview.tsx",
+    "primarySourceSha256": "a7304d1ea9bd0d49dec62fdc4556f17a39ae6b38639a4e9ebdb877dbb81eee0b",
+    "callerSourceHashes": {
+      "apps/cms/src/components/editor/markdown-control.tsx": "23c2fad3e01effa9507ae5d87c8315d720347e1a477bc601393890df50810f46",
+      "apps/cms/src/components/editor/field-control.tsx": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322"
+    }
+  },
+  "geometry": {
+    "rootElement": "div[data-markdown-preview]",
+    "layout": "Source uses display:grid with implicit one-column row flow. Translate as vertical Auto Layout under the no-GRID Figma rule.",
+    "width": "Normal block width in parent; min-width: 0; max-width: none; no fixed width.",
+    "height": "HUG/content-driven; no explicit min-height, fixed height, or max-height.",
+    "overflow": "Only pre uses overflow:auto; no max-height. Root and table have no scroll viewport.",
+    "contentFlowGap": "12px (gap-3)",
+    "listIndent": "24px (pl-6)",
+    "blockquote": {
+      "leftBorder": "2px",
+      "leftPadding": "12px (pl-3)"
+    },
+    "preformattedCode": {
+      "padding": "8px (p-2)",
+      "radius": "3px (cms-sm)",
+      "overflow": "auto"
+    },
+    "table": {
+      "width": "100%",
+      "borderCollapse": true
+    }
+  },
+  "tokens": {
+    "typography": {
+      "uiText": {
+        "token": "--text-ui",
+        "value": "11.5px"
+      },
+      "lineHeight": {
+        "sourceUtility": "leading-5",
+        "value": "20px",
+        "note": "Overrides --text-ui default line-height 16px."
+      },
+      "sans": {
+        "token": "--font-sans",
+        "value": "Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif"
+      },
+      "mono": {
+        "token": "--font-mono",
+        "value": "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+      }
+    },
+    "directBindings": {
+      "codeBlockFill": {
+        "token": "--color-cms-surface",
+        "value": "#232323"
+      },
+      "blockquoteBorder": {
+        "token": "--color-cms-line-strong",
+        "value": "#373736"
+      },
+      "links": {
+        "token": "--color-cms-accent",
+        "value": "#2064EC"
+      },
+      "codeBlockRadius": {
+        "token": "--radius-cms-sm",
+        "value": "3px"
+      }
+    },
+    "inheritedBindings": {
+      "foreground": {
+        "token": "--color-cms-text",
+        "value": "#EFEFEE",
+        "from": "CMS root; MarkdownPreview sets no text color"
+      },
+      "pageBackground": {
+        "token": "--color-cms-bg",
+        "value": "#1A1A19",
+        "from": "CMS root; MarkdownPreview itself is transparent"
+      }
+    },
+    "evidence": [
+      "apps/cms/src/theme.css:9-25,58-79",
+      "apps/cms/src/styles.css:1-27"
+    ]
+  }
+}

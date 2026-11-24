@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "task": "file_drop_zone",
+  "role": "verify",
+  "review": 4,
+  "status": "PASS",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/code.json",
+    "revision": 1,
+    "sha256": "1f3c4ec05efcb115907d12122ea1e11f7c35c31c882d64a7cf8084a30f58de76"
+  },
+  "designArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/design.json",
+    "status": "ready_for_independent_verification",
+    "correctedGeometry": "board bottom 4600; VideoControl top 4910; gap 310"
+  },
+  "source": {
+    "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+    "reviewed": true,
+    "evidence": [
+      {
+        "lines": "8-28",
+        "finding": "One named FileDropZone export with native props listed in the contract; no children or compound export. icon is the only ReactNode-valued prop."
+      },
+      {
+        "lines": "54-73, 75-94",
+        "finding": "Selection and drop share matchesAccept filtering; single mode returns the first valid file, mixed batches call onFiles before onRejected, and drag state is internal."
+      },
+      {
+        "lines": "96-140",
+        "finding": "Root uses min-h-28, vertical centered flex, 16px padding, 4px gap, dashed track/surface styling; upload replaces normal content and hidden input is screen-reader-only."
+      },
+      {
+        "lines": "118-120",
+        "finding": "Browse button uses the default small normal Button and a Lucide Upload icon at size=12."
+      }
+    ],
+    "caller": {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "128-149",
+      "finding": "The FileControl example matches the source caller: 20px FileText icon, first-file handling, rejection state and external AssetTile.RejectedNote."
+    }
+  },
+  "nativeFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "officialTools": [
+      "figma_use_figma read-only",
+      "figma_get_screenshot",
+      "figma_execute via shared-native-desktop broker (read-only)"
+    ],
+    "pageScopeAssertions": [
+      {
+        "nodeId": "10:409",
+        "expectedPageId": "60:2",
+        "actualPageId": "60:2",
+        "passed": true
+      },
+      {
+        "nodeId": "67:919",
+        "expectedPageId": "6:272",
+        "actualPageId": "6:272",
+        "passed": true
+      }
+    ],
+    "master": {
+      "id": "10:409",
+      "ancestry": [
+        "10:409 FileDropZone COMPONENT",
+        "67:929 FileDropZone / Master FRAME",
+        "60:2 Masters PAGE"
+      ],
+      "bounds": [
+        1000,
+        112
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "minHeight": 112,
+        "maxHeight": null,
+        "padding": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "itemSpacing": 4,
+        "border": "1px dashed, inside aligned",
+        "radius": 4
+      },
+      "minHeightToken": {
+        "boundVariableId": "VariableID:134:3799",
+        "name": "Layout/dropzone/min-height",
+        "value": 112,
+        "aliasId": "VariableID:134:3798",
+        "alias": "Base/number/112",
+        "baseValue": 112
+      },
+      "componentProperties": {
+        "Icon#132:31": "SLOT authoring representation of optional icon?: ReactNode; empty on source master",
+        "Title#132:32": "TEXT illustrative value for required title prop",
+        "Subtitle#132:33": "TEXT illustrative value for optional subtitle prop",
+        "Show subtitle#132:34": "BOOLEAN authoring toggle"
+      },
+      "nestedButton": {
+        "id": "10:416",
+        "size": [
+          105,
+          24
+        ],
+        "variant": "Normal",
+        "sizeVariant": "sm",
+        "sharedUploadComponentId": "17:89",
+        "iconInstanceFrame": [
+          16,
+          16
+        ]
+      },
+      "actualGridNodeIds": [],
+      "iconSlot": {
+        "id": "132:3860",
+        "type": "SLOT",
+        "parentId": "10:409",
+        "fills": [],
+        "confirmedAt": "2026-11-08T01:44:16.370Z"
+      }
+    },
+    "documentation": {
+      "id": "67:919",
+      "ancestry": [
+        "67:919 FileDropZone FRAME",
+        "6:272 Components — Fields PAGE"
+      ],
+      "bounds": [
+        0,
+        3014,
+        1048,
+        1586
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG",
+        "itemSpacing": 24,
+        "padding": 32
+      },
+      "sourceSync": {
+        "instanceId": "67:922",
+        "sourcePath": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "status": "Design ahead",
+        "editable": true,
+        "explanation": "Shared Figma Icon/Upload is 16px; source uses Upload size={12}. The mismatch is visible in the description and is not represented as Synced."
+      },
+      "examples": {
+        "standalone": "Editable FileDropZone JSX matches source props and uses a real FileControl single-file caller.",
+        "composition": "Editable JSX matches media-controls.tsx and keeps AssetTile.RejectedNote outside FileDropZone."
+      },
+      "stateExamples": [
+        "Drag over",
+        "Disabled",
+        "Uploading"
+      ],
+      "actualGridNodeIds": [],
+      "directChildrenVerticalSizing": "HUG",
+      "intrinsicFixedFrames": [
+        "20px caller FileText icons",
+        "16px shared Upload icons",
+        "20px Loader2 icon"
+      ],
+      "neighboringSection": {
+        "id": "67:1063",
+        "name": "VideoControl",
+        "y": 4910,
+        "boardBottom": 4600,
+        "gap": 310,
+        "overlaps": false
+      }
+    },
+    "screenshots": [
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-master.verify-r2.png",
+        "size": [
+          1000,
+          112
+        ],
+        "finding": "Fresh post-repair render; HUG master remains unclipped and the optional Icon slot has no white backing fill."
+      },
+      {
+        "path": null,
+        "size": [
+          1048,
+          1586
+        ],
+        "finding": "Historical Fields board image unavailable in the durable runtime; not used for this focused repair review."
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-filetext.verify-r2.png",
+        "size": [
+          984,
+          126
+        ],
+        "nodeId": "67:932",
+        "finding": "Fresh linked FileDropZone FileText caller specimen; visible icon is rendered in the empty-background 20×20 slot."
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-glyph-image.verify-r2.png",
+        "size": [
+          1216,
+          126
+        ],
+        "nodeId": "170:6553",
+        "mainComponentId": "10:409",
+        "iconMainComponentId": "17:82",
+        "finding": "Fresh linked FileDropZone specimen with 20×20 Icon/Image instance; rendered glyph has no white square."
+      }
+    ],
+    "spacingAudit": {
+      "status": "PASS",
+      "source": {
+        "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+        "rootGap": {
+          "line": 99,
+          "class": "gap-1",
+          "pixels": 4
+        },
+        "buttonMargin": {
+          "lines": "118-120",
+          "class": "mt-1",
+          "pixels": 4
+        },
+        "expectedCombinedGap": 8
+      },
+      "liveProof": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-spacing-audit.verify-r2.json",
+      "rawResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-spacing-audit.verify-r2.raw.json",
+      "screenshot": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-spacing-audit.verify-r2.png",
+      "capturedAt": "2026-11-08T01:06:05.720Z",
+      "page": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "ancestry": [
+        {
+          "id": "10:409",
+          "name": "FileDropZone",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "67:929",
+          "name": "FileDropZone / Master",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        }
+      ],
+      "subtitleBottom": 5126,
+      "wrapper": {
+        "id": "132:3866",
+        "parentId": "10:409",
+        "bounds": {
+          "x": 41,
+          "y": 5130,
+          "width": 966,
+          "height": 28
+        },
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG",
+        "paddingTop": 4,
+        "childIds": [
+          "10:416"
+        ]
+      },
+      "button": {
+        "id": "10:416",
+        "parentId": "132:3866",
+        "bounds": {
+          "x": 471.5,
+          "y": 5134,
+          "width": 105,
+          "height": 24
+        },
+        "layoutSizingVertical": "HUG",
+        "componentProperties": {
+          "Label#41:293": {
+            "type": "TEXT",
+            "value": "Browse files"
+          },
+          "Show icon#41:292": {
+            "type": "BOOLEAN",
+            "value": true
+          },
+          "Icon#41:291": {
+            "type": "INSTANCE_SWAP",
+            "value": "17:89",
+            "preferredValues": []
+          },
+          "Size": {
+            "value": "sm",
+            "type": "VARIANT",
+            "boundVariables": {}
+          },
+          "Variant": {
+            "value": "Normal",
+            "type": "VARIANT",
+            "boundVariables": {}
+          },
+          "State": {
+            "value": "Default",
+            "type": "VARIANT",
+            "boundVariables": {}
+          }
+        },
+        "linkedMainComponent": {
+          "id": "41:365",
+          "name": "Size=sm, Variant=Normal, State=Default",
+          "type": "COMPONENT",
+          "parentId": "41:677",
+          "componentSet": {
+            "id": "41:677",
+            "name": "Button"
+          }
+        }
+      },
+      "root": {
+        "id": "10:409",
+        "bounds": {
+          "x": 24,
+          "y": 5066,
+          "width": 1000,
+          "height": 112
+        },
+        "layoutMode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG",
+        "itemSpacing": 4,
+        "minHeight": 112,
+        "minHeightVariableId": "VariableID:134:3799"
+      },
+      "measuredGap": 8,
+      "spacingParts": {
+        "rootItemSpacing": 4,
+        "wrapperPaddingTop": 4,
+        "expectedCombinedGap": 8
+      },
+      "actualGridNodeIds": [],
+      "subtreeNodeCount": 12,
+      "noFigmaMutation": true
+    }
+  },
+  "checks": {
+    "sourceApiAndDocumentation": "PASS",
+    "sourceShapedStandaloneAndCompositionExamples": "PASS",
+    "accessibilityAndStateNotes": "PASS",
+    "rootHugAnd112pxMinimum": "PASS",
+    "semanticMinHeightAliasAndValue": "PASS",
+    "otherTokenBindingsAndTypography": "PASS",
+    "sharedIconMismatchDisclosureAndSyncStatus": "PASS; Design ahead is truthful",
+    "noActualGrid": "PASS",
+    "boardHugAndNoNeighborOverlap": "PASS",
+    "visualRender": "PASS",
+    "postRebootSpacingSizingLinkageAndRender": "PASS: live spacing 4px + 4px = 8px; root, wrapper and linked Button are vertically HUG; no GRID in the 12-node subtree; fresh render reviewed.",
+    "independentVerification": "PASS: source spacing and post-repair Icon slot/GlyphImage specimen verified with fresh shared-broker live reads and renders.",
+    "postRepairIconSlotAndLinkedGlyphImage": "PASS: preserved Icon SLOT, children/property keys and linked Button; HUG/minHeight112 and no GRID in 12 nodes; linked 20×20 Icon/Image instance renders without a white fill."
+  },
+  "resolvedFindings": [
+    {
+      "review": 1,
+      "finding": "The 112px minimum was an unbound literal.",
+      "resolution": "Bound to Layout/dropzone/min-height (VariableID:134:3799), aliasing Base/number/112 (VariableID:134:3798) with resolved value 112."
+    },
+    {
+      "review": 1,
+      "finding": "The 16px shared Upload icon differed from source Upload size={12} while the status said Synced.",
+      "resolution": "The safe local resize was not viable; shared masters remain unchanged. The discrepancy is now explicit in the editable documentation and source sync status is Design ahead."
+    },
+    {
+      "review": 2,
+      "finding": "Geometry evidence retained stale bottom/gap values after the note increased board height.",
+      "resolution": "Design artifact corrected to bottom 4600 and gap 310; current live geometry independently confirms those values."
+    }
+  ],
+  "limitations": [
+    "The Figma component is a static authoring/design specimen; runtime drag/drop, native file picker behavior and Loader2 animation are verified from source/docs rather than by executing the React component."
+  ],
+  "handoff": {
+    "reportedToDesigner": true,
+    "reportedToParent": true,
+    "reReviewPending": false,
+    "noFigmaMutationsByVerifier": true,
+    "testsRun": false
+  },
+  "postRebootSpacingAuditLimitations": [
+    "This focused follow-up independently checks the live master spacing and render. It does not repeat the full Fields documentation board, interaction behavior, or file-selection validation review from the prior report."
+  ],
+  "postRepairIconSlotAudit": {
+    "review": 4,
+    "status": "PASS",
+    "scope": "Focused independent re-review of the repaired FileDropZone Icon slot, preserved root structure, linked FileText caller sample, and linked GlyphImage/Icon/Image caller specimen.",
+    "source": "apps/cms/src/components/atoms/file-drop-zone.tsx; the icon?: ReactNode is rendered directly above the title with no background wrapper.",
+    "nativeProof": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "capturedAt": "2026-11-08T01:44:16.370Z",
+      "transport": "shared-native-desktop",
+      "artifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-audit.verify-r2.json",
+      "rawResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-audit.verify-r2.raw.json",
+      "initialReadFailure": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-audit.verify-initial-failure.raw.json",
+      "screenshots": {
+        "master": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-master.verify-r2.png",
+        "fileTextSpecimen": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-filetext.verify-r2.png",
+        "glyphSpecimen": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-icon-slot-glyph-image.verify-r2.png"
+      },
+      "pageAssertions": {
+        "master": [
+          {
+            "id": "10:409",
+            "name": "FileDropZone",
+            "type": "COMPONENT"
+          },
+          {
+            "id": "67:929",
+            "name": "FileDropZone / Master",
+            "type": "FRAME"
+          },
+          {
+            "id": "60:2",
+            "name": "Masters",
+            "type": "PAGE"
+          }
+        ],
+        "fileTextSpecimen": [
+          {
+            "id": "67:932",
+            "name": "FileDropZone · single-file caller specimen",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "67:919",
+            "name": "FileDropZone",
+            "type": "FRAME"
+          },
+          {
+            "id": "6:272",
+            "name": "Components — Fields",
+            "type": "PAGE"
+          }
+        ],
+        "glyphSpecimen": [
+          {
+            "id": "170:6553",
+            "name": "FileDropZone · ImageControl empty image field · linked source master",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "152:6531",
+            "name": "Icon/Image callsite · FileDropZone image field",
+            "type": "FRAME"
+          },
+          {
+            "id": "47:2",
+            "name": "Icons",
+            "type": "FRAME"
+          },
+          {
+            "id": "46:79",
+            "name": "Icons",
+            "type": "PAGE"
+          }
+        ]
+      },
+      "master": {
+        "id": "10:409",
+        "bounds": {
+          "x": 24,
+          "y": 5066,
+          "width": 1000,
+          "height": 112
+        },
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "minHeight": 112,
+        "minHeightVariableId": "VariableID:134:3799",
+        "itemSpacing": 4,
+        "childIds": [
+          "132:3860",
+          "10:414",
+          "10:415",
+          "132:3866"
+        ],
+        "componentPropertyKeys": [
+          "Icon#132:31",
+          "Show subtitle#132:34",
+          "Subtitle#132:33",
+          "Title#132:32"
+        ],
+        "slot": {
+          "id": "132:3860",
+          "type": "SLOT",
+          "parentId": "10:409",
+          "bounds": {
+            "x": 523.9999389648438,
+            "y": 5086,
+            "width": 0.00009999999747378752,
+            "height": 0.00009999999747378752
+          },
+          "fills": []
+        },
+        "button": {
+          "id": "10:416",
+          "parentId": "132:3866",
+          "mainComponent": {
+            "id": "41:365",
+            "name": "Size=sm, Variant=Normal, State=Default",
+            "type": "COMPONENT",
+            "parentId": "41:677"
+          }
+        },
+        "gridNodeIds": [],
+        "subtreeNodeCount": 12
+      },
+      "fileTextSpecimen": {
+        "id": "67:932",
+        "mainComponent": {
+          "id": "10:409",
+          "name": "FileDropZone",
+          "type": "COMPONENT",
+          "parentId": "67:929"
+        },
+        "slot": {
+          "id": "I67:932;132:3860",
+          "type": "SLOT",
+          "parentId": "67:932",
+          "bounds": {
+            "x": 514,
+            "y": 3599,
+            "width": 20,
+            "height": 20
+          },
+          "fills": []
+        }
+      },
+      "glyphSpecimen": {
+        "id": "170:6553",
+        "mainComponent": {
+          "id": "10:409",
+          "name": "FileDropZone",
+          "type": "COMPONENT",
+          "parentId": "67:929"
+        },
+        "slot": {
+          "id": "I170:6553;132:3860",
+          "type": "SLOT",
+          "parentId": "170:6553",
+          "bounds": {
+            "x": 630,
+            "y": 2675,
+            "width": 20,
+            "height": 20
+          },
+          "fills": [],
+          "children": [
+            {
+              "id": "152:6536",
+              "name": "Icon/Image · 20px FileDropZone callsite instance",
+              "type": "INSTANCE"
+            }
+          ]
+        },
+        "glyphImage": {
+          "id": "152:6536",
+          "name": "Icon/Image · 20px FileDropZone callsite instance",
+          "type": "INSTANCE",
+          "parentId": "I170:6553;132:3860",
+          "bounds": {
+            "x": 630,
+            "y": 2675,
+            "width": 20,
+            "height": 20
+          },
+          "fills": [],
+          "mainComponent": {
+            "id": "17:82",
+            "name": "Icon/Image",
+            "type": "COMPONENT",
+            "parentId": "47:35"
+          },
+          "children": [
+            {
+              "id": "I152:6536;17:83",
+              "name": {
+                "error": "Error: in get_name: The node (instance sublayer or table cell) with id \"I152:6536;17:83\" does not exist"
+              },
+              "type": "FRAME"
+            }
+          ]
+        }
+      }
+    },
+    "checks": {
+      "nativeMcpSuccess": true,
+      "masterPage": true,
+      "masterRootHug": true,
+      "sourceMinimum": true,
+      "slotIdentity": true,
+      "slotHasNoFill": true,
+      "rootChildOrderPreserved": true,
+      "propertyKeysPreserved": true,
+      "buttonPreserved": true,
+      "noGrid": true,
+      "fieldSpecimenLinked": true,
+      "glyphSpecimenLinked": true,
+      "glyphSlotClear": true,
+      "glyphImageLinked": true,
+      "threeFreshRenders": true
+    },
+    "limitation": "The name accessor for nested Icon/Image instance sublayer I152:6536;17:83 returned an unavailable-node error. The direct GlyphImage instance resolves to component 17:82, the 20×20 slot and icon have empty fills, and the fresh specimen export visibly renders the glyph without a white square.",
+    "noFigmaMutation": true,
+    "testsRun": false
+  }
+}

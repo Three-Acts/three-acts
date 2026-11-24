@@ -1,0 +1,98 @@
+{
+  "agent": "/root/component_triads/search_input_verify",
+  "status": "PASS",
+  "reviewedOn": "2026-11-07",
+  "scope": "Independent comparison of SearchInput source, live Figma component set, documentation structure, tokens, and rendered board.",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/search_input/code.json",
+      "sha256": "8ea8ac39e15e65e30a6dbbd538d7c9b995e7da56785d16011c9dbc2d209ef8ee"
+    },
+    "design": "/tmp/three-acts-figma-triads/search_input/design.json",
+    "independentLiveScreenshot": "/tmp/three-acts-figma-triads/search_input/independent-live.png"
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "officialTools": [
+      "figma_use_figma read-only",
+      "figma_get_screenshot"
+    ],
+    "actualNodePages": {
+      "componentSet": {
+        "nodeId": "7:276",
+        "pageId": "60:2",
+        "pageName": "Masters"
+      },
+      "documentationBoard": {
+        "nodeId": "45:140",
+        "pageId": "6:271",
+        "pageName": "Components — Core"
+      }
+    },
+    "readScopes": [
+      "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+      "KYhh7BX4OwVVbUPkaRwN7Z/6:271"
+    ],
+    "finalLockReleased": true
+  },
+  "checks": {
+    "sourceApiAndSemantics": {
+      "result": "PASS",
+      "evidence": "apps/cms/src/components/atoms/search-input.tsx exposes the controlled SearchInput wrapper with optional ariaLabel, className, inputRender, and placeholder plus required onChange and value. The inner control is type=search, Search is decorative and aria-hidden, and the default accessible name is Search records. The API has no direct disabled/readOnly/error/ref/children/icon-slot props. RecordsToolbar.Search separately forwards native input props through inputRender and supplies w-55 max-w-full; its toolbar composition is documented separately."
+    },
+    "nativeComponentSet": {
+      "result": "PASS",
+      "evidence": "Live COMPONENT_SET 7:276 is named Search, uses layoutMode NONE, and has exactly five direct COMPONENT children preserving the manifest states and IDs: Default 7:251, Focus 54:165, Error 54:170, Disabled 54:175, ReadOnly 7:271. Its State options are Default, Focus, Error, Disabled, ReadOnly. The exposed TEXT property is Placeholder#7:74 and all five variant text nodes reference it."
+    },
+    "sourceStates": {
+      "result": "PASS",
+      "evidence": "Default matches the source frame. Focus adds the source focus-within accent border and 1px zero-offset outline while keeping geometry and muting the glyph. Error remains visually equal to Default because SearchInput has no invalid-frame selector. Disabled and ReadOnly remain visually equal to Default; the documentation correctly describes these as native input semantics available through RecordsToolbar.Search, not built-in SearchInput styling."
+    },
+    "sizingTokensAndReuse": {
+      "result": "PASS",
+      "evidence": "All five masters are 220×28 horizontal Auto Layout frames with HUG vertical sizing and min-height 28px bound to Layout/input/min-height (VariableID:6:242). The text child is horizontal FILL and vertical HUG. The 220px fixed specimen width is explicitly caller-specific to RecordsToolbar.Search's w-55 example; SearchInput itself documents caller-owned width. Source geometry is represented as 8px side padding, 6px gap, 4px radius, 1px border, 11.5px/16px UI text, and the 14px source glyph. Each variant uses the shared Icon/Search instance from master 17:45 at 14×14; the shared icon master was not changed."
+    },
+    "effectStyleAndFocus": {
+      "result": "PASS",
+      "evidence": "All five live variant masters bind CMS/Well style S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,. Its inner shadow matches the source inset 0,2,6px black at 15%. The live Focus outline is node 103:1278 with outside stroke alignment and 1px weight; the accent border and thin outline are visible in the screenshot."
+    },
+    "documentationAndLayout": {
+      "result": "PASS",
+      "evidence": "Documentation frame 45:140 on actual page 6:271 is 1048×982, vertical Auto Layout, primary-axis AUTO and vertical HUG. Live traversal found 34 text nodes, zero text nodes with non-HUG vertical sizing, and zero GRID nodes. The board shows the public API, internal anatomy, all five source-truthful state specimens, and a separate RecordsToolbar.Root/Actions/Search example. Doc / Code sync shows the source path and Design ahead status, which is truthful because the retained Error manifest key has no source-backed visual treatment."
+    },
+    "renderedReview": {
+      "result": "PASS",
+      "path": "/tmp/three-acts-figma-triads/search_input/independent-live.png",
+      "dimensions": "1048×982",
+      "provenance": "Fresh screenshot of live Figma node 45:140 using figma_get_screenshot, acquired under the scoped Core page lock and downloaded after release.",
+      "observations": "The API and caller example are readable, all five state rows align without clipping, Focus is visibly accented, Error/Disabled/ReadOnly are visually neutral, and the documentation hierarchy and toolbar composition fit the board."
+    },
+    "noActualGrid": {
+      "result": "PASS",
+      "evidence": "The component set and every variant subtree have zero GRID nodes. The documentation subtree also has zero GRID nodes; repeated examples are composed without actual GRID layout."
+    }
+  },
+  "repairReviewLoop": [
+    {
+      "defect": "The text property was named Label even though all five text layers represent the placeholder.",
+      "repair": "Renamed the component text property to Placeholder and rebound all five variant text nodes while preserving specimen strings.",
+      "reReview": "PASS: live property definition is Placeholder#7:74 and each variant text node references it."
+    },
+    {
+      "defect": "Eight documentation text nodes did not use HUG vertical sizing.",
+      "repair": "Changed the eight cited text nodes to vertical HUG and refreshed the screenshot.",
+      "reReview": "PASS: fresh live traversal found no text node with non-HUG vertical sizing; fresh 1048×982 render has no clipping."
+    },
+    {
+      "defect": "The component masters had local shadow effects without reusing the existing shared CMS/Well style.",
+      "repair": "Bound the shared CMS/Well effect style to all five variant masters.",
+      "reReview": "PASS: every live variant reports the same CMS/Well effectStyleId and the source-matching inner shadow."
+    }
+  ],
+  "unresolvedDefects": [],
+  "limitations": [
+    "The Figma read evidence did not expose a stable native revision identifier.",
+    "Verification was read-only; no source changes, tests, or builds were made or run."
+  ]
+}

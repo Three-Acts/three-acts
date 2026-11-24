@@ -1,0 +1,237 @@
+{
+  "artifact": "code",
+  "task": "glyph_loader2",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "component": {
+    "title": "Icon/Loader2",
+    "kind": "single decorative SVG glyph; caller may apply spin animation",
+    "figmaTarget": {
+      "id": "17:262",
+      "catalogKey": "Icon/Loader2",
+      "ownership": "Manifest ledger reference only. This source role did not inspect or mutate Figma."
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 59-60; installed package identity/version, module/type entries and React peer support."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/loader-circle.mjs",
+      "evidence": "lines 8-17; exact icon data name loader-circle, size 24, one path, aliases loader-2, and generated component."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/loader-2.mjs",
+      "evidence": "lines 8-10; legacy Loader2 module re-exports the default implementation from loader-circle.mjs."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 138; public named Loader2 export aliases the LoaderCircle default from icons/loader-circle.mjs."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42, 12590-12600, 27377-27378; LucideProps/LucideIcon contract, LoaderCircle declaration and named public aliases/types."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; default 24x24 SVG, viewBox 0 0 24 24, fill none, stroke currentColor, width 2, round caps/joins."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; forwardRef SVG renderer, size/width/height and stroke prop resolution, SVG attributes/children forwarding, and default accessibility detection."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-59; derived viewBox, default and alias class names, size and width/height overrides, stroke calculation, aria-hidden default and icon-node rendering."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs",
+      "evidence": "lines 8-15; accessibility predicate recognizes aria-* attributes, role and title; paired with Icon.mjs, no such prop or children leaves the icon aria-hidden."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 JSON property Loader2; static 24x24 single-path donor, round 2-unit stroke and loader-circle/loader-2 classes. Its #000000 is donor encoding, not the React runtime color."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/toast.tsx",
+      "evidence": "lines 4, 25-29; loading tone uses Loader2 size 14 with animate-spin; the component has no explicit aria prop so Lucide default hiding applies."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/publish-review.tsx",
+      "evidence": "lines 2, 98-101; queue-loading status shows aria-hidden Loader2 size 13 with animate-spin."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "evidence": "lines 2, 72-90; publishing button uses aria-hidden Loader2 size 12 with animate-spin; live progress uses size 13, animate-spin and text-cms-pending."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "evidence": "lines 3, 108-112; uploading replacement state uses aria-hidden Loader2 size 20, animate-spin and text-cms-muted beside uploadingLabel."
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "lines 463-469 record the same public alias, loader-circle implementation, and raw donor SVG; lines 472-475 state the shared 16x16/1px master target and separation from literal source sizing."
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/loader-circle.mjs",
+      "sha256": "cbb7906e9e267fb8e44acc2e2631360d5bd4fb7c7a605d81c26c2d46186a14a1"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/loader-2.mjs",
+      "sha256": "788f94cc9dfc05ce06447db7e493feabb8131cf2ae1ccfa02674926a95d389dd"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "sha256": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "sha256": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "sha256": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "sha256": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "sha256": "e11f21271e487c66ee6f6e775381a0c44f271d0766a3c83a428b323dd565d9e1"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs",
+      "sha256": "b84c7766a7244a62c37c739c0f2bb5be3db0037a601b7254454896abb46c393a"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/toast.tsx",
+      "sha256": "e5d484302b3e64b7bfcb8411e245174b66e159451c441ea6df5d4e746b0c0b24"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/publish-review.tsx",
+      "sha256": "87ae4e9d0d8f5c80659e3045f94b7aa4e3ba4eabfbf2e474ca934a6791d154f4"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "sha256": "0ff52a1b518f772323b62a296ddd30eab31e658afc0732da0bd83ae45a3e85ae"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "sha256": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "sha256": "e774b1858bf604ac73524ab554f4adf49c89fddcbfc63a48f2c15045dda31bb9"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "publicApi": {
+    "catalogKey": "Icon/Loader2",
+    "import": "import { Loader2 } from \"lucide-react\";",
+    "publicExport": "Loader2",
+    "implementationExport": "LoaderCircle",
+    "implementationExportIsAlias": true,
+    "sourceVectorName": "loader-circle",
+    "legacyAlias": "loader-2",
+    "componentType": "LucideIcon: ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. Standard SVG attributes include width, height, strokeWidth, color, className, style, aria-label, aria-hidden, role, title, children and event handlers.",
+    "sizing": "size sets width and height; explicit width and height override independently. The viewBox remains 0 0 24 24. Default strokeWidth is 2 viewBox units. absoluteStrokeWidth compensates stroke width for rendered size; nonScalingStroke requests vector-effect=non-scaling-stroke.",
+    "accessibility": "Lucide emits aria-hidden=true when no children, aria-* prop, role or title is passed. Three current app callsites explicitly set aria-hidden; the toast callsite relies on Lucide's default. Naming and interaction belong to the host.",
+    "stateAndInteraction": "The SVG icon has no state, click handler, button role, animation prop or curated slot. Callers apply animate-spin to rotate the SVG during loading. Generic SVG children can be forwarded but are not an icon composition API."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "defaultStroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M21 12a9 9 0 1 1-6.219-8.56"
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle lucide-loader-2\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>",
+    "rawVectorColorNote": "scripts/figma/icons.json stores a black static donor; the React runtime defaults to currentColor.",
+    "staticVersusAnimated": "Loader2 source geometry is a static open circular arc. Animation is not part of the Lucide component or vector; each inspected app callsite supplies the CSS class animate-spin."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/atoms/toast.tsx",
+      "lines": "4, 25-29",
+      "jsx": "import { Loader2 } from \"lucide-react\";\n\nconst toneStyles = { loading: { icon: <Loader2 size={14} className=\"animate-spin\" /> } };",
+      "context": "Loading toast tone; size 14, caller CSS spins the icon, and Lucide default aria-hidden applies.",
+      "nominalRenderedStrokePx": 1.166667
+    },
+    {
+      "path": "apps/cms/src/components/workspace/publish-review.tsx",
+      "lines": "2, 98-101",
+      "jsx": "<p role=\"status\"><Loader2 aria-hidden=\"true\" className=\"animate-spin\" size={13} />Checking the publish queue…</p>",
+      "context": "Decorative 13px spinner in the queue-loading status paragraph.",
+      "nominalRenderedStrokePx": 1.083333
+    },
+    {
+      "path": "apps/cms/src/components/workspace/top-bar.tsx",
+      "lines": "2, 72-90",
+      "jsx": "{isPublishing ? <Loader2 aria-hidden=\"true\" className=\"animate-spin\" size={12} /> : null}\n{isPublishing ? <Loader2 aria-hidden=\"true\" className=\"animate-spin text-cms-pending\" size={13} /> : progress.phase === \"ready\" ? <CheckCircle2 aria-hidden=\"true\" className=\"text-cms-success\" size={13} /> : <AlertCircle aria-hidden=\"true\" className=\"text-cms-draft\" size={13} />}",
+      "context": "Decorative 12px spinner in the Publish button and 13px spinner in the live publishing progress label. The latter gets text-cms-pending via caller class; both states are controlled by the host.",
+      "nominalRenderedStrokePx": [
+        1,
+        1.083333
+      ]
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "lines": "3, 108-112",
+      "jsx": "<Loader2 aria-hidden=\"true\" className=\"animate-spin text-cms-muted\" size={20} />\n<span>{uploadingLabel}</span>",
+      "context": "Decorative 20px spinner replaces normal drop-zone content while uploading and sits beside the visible uploading label.",
+      "nominalRenderedStrokePx": 1.666667
+    }
+  ],
+  "callsiteSummary": {
+    "verifiedCount": 5,
+    "explicitSizesPx": [
+      12,
+      13,
+      14,
+      20
+    ],
+    "rangePx": {
+      "minimum": 12,
+      "maximum": 20
+    },
+    "motion": "All five instances use animate-spin, supplied at the React callsite; no instance uses a Loader2-specific motion prop.",
+    "sizingDifference": "Callers render at 12-20px with source default strokeWidth=2, so nominal stroke width is 1-1.667px. The shared icon catalog target is 16x16 with a 1px optical stroke; treat it as the catalog design target, distinct from source sizing and individual caller sizes."
+  },
+  "designAcceptanceChecks": [
+    "Preserve Figma target ID 17:262; this artifact records it from the manifest only and makes no claim that this source role inspected its live vector.",
+    "Match one open arc path d=\"M21 12a9 9 0 1 1-6.219-8.56\" in a 24x24 viewBox, with fill none, stroke currentColor, default stroke-width 2, round caps and round joins.",
+    "Use the catalog 16x16 / 1px optical target while documenting source default 24x24 / strokeWidth 2 and actual caller sizes 12, 13, 14 and 20px.",
+    "Treat Loader2 as a public alias of LoaderCircle (source vector name loader-circle, alias loader-2). The native glyph is static; spin is caller-applied animate-spin behavior.",
+    "Keep the spinner decorative. Host status text communicates loading; do not add icon state, action, props, slots or variants.",
+    "The black stroke in scripts/figma/icons.json is a static donor value, not a product color; React uses currentColor unless the caller overrides it.",
+    "The shared Icons catalog code contract records the same one-path donor geometry and 16x16/1px catalog target; inspect the owned Figma target independently in the design/verify roles."
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "artifact": "code",
+  "task": "glyph_check_square",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "target": {
+    "figmaKey": "Icon/CheckSquare",
+    "nodeId": "17:244",
+    "kind": "single decorative SVG glyph",
+    "ownership": "Source-only contract. The native Figma node ID is a manifest pointer; this role did not inspect or mutate Figma."
+  },
+  "sources": [
+    {
+      "path": "apps/cms/package.json",
+      "evidence": "line 30: app declares lucide-react ^1.21.0",
+      "sha256": "5675b2407fa1d2e963adc2c29a73a688cd399bc68971201fe40edf527f1e4379"
+    },
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 26-28, 59-60: installed package version/license, ESM and type entries, and React peer range",
+      "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/square-check-big.mjs",
+      "evidence": "lines 10-25: `square-check-big`, size 24, exact two-path geometry, `check-square` alias and default generated component",
+      "sha256": "6d61310236e7844d4557709d5bd29525dfa76391a719eed390399850c584d9aa"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 191: public CheckSquare aliases re-export the default from `./icons/square-check-big.mjs`; line 192 distinguishes CheckSquare2/SquareCheck",
+      "sha256": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26: generated icon is a React.forwardRef component forwarding props and SVG ref",
+      "sha256": "6f297f05af57cee3666003c8abd9cbe06e4ee87d91bd16e4f028ad423dfd4dcf"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65: SVG prop defaults/overrides, context values, forwarded SVG attributes/ref, and accessibility-prop handling",
+      "sha256": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: 24x24 viewBox, no fill, currentColor stroke, width 2, round caps and joins",
+      "sha256": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-23, 32-50: icon viewBox/classes, size and dimension overrides, stroke-width calculation, and decorative aria-hidden default",
+      "sha256": "e11f21271e487c66ee6f6e775381a0c44f271d0766a3c83a428b323dd565d9e1"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42: LucideProps SVG/ref type, size and stroke options, LucideIcon forward-ref signature",
+      "sha256": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 property CheckSquare: raw 24x24 SVG donor with matching two paths; donor's black stroke is a static placeholder, not the React runtime color",
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "evidence": "lines 2, 87-94: the sole product import/render found in apps and packages; StartSelection renders `<CheckSquare size={13} />` before visible `Select` button text",
+      "sha256": "b08eacd4c7fb99df3ecd267dc0c410b3af76139ce7e6b2c2cdd90bf75af80a23"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "lines 61-95: canonical 16x16 / 1px optical icon-catalog target and source/design sizing reconciliation",
+      "sha256": "e774b1858bf604ac73524ab554f4adf49c89fddcbfc63a48f2c15045dda31bb9"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "declaredRange": "^1.21.0",
+    "installedVersion": "1.43.0",
+    "license": "ISC",
+    "esmEntry": "dist/esm/lucide-react.mjs",
+    "perIconModule": "dist/esm/icons/square-check-big.mjs",
+    "reactPeer": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "publicApi": {
+    "import": "import { CheckSquare } from \"lucide-react\";",
+    "catalogKey": "Icon/CheckSquare",
+    "publicExport": "CheckSquare",
+    "implementationExport": "SquareCheckBig as default from the square-check-big icon module; package barrel re-exports it as CheckSquare, CheckSquareIcon, LucideCheckSquare, LucideSquareCheckBig, SquareCheckBig and SquareCheckBigIcon",
+    "implementationExportIsAlias": true,
+    "implementationModuleAlias": "The icon data name is `square-check-big`; its source alias is `check-square`. The package-level `CheckSquare` export resolves to this same module, not to `square-check.mjs` (which is exposed as CheckSquare2/SquareCheck).",
+    "type": "LucideIcon: React ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "All SVGSVGElement attributes, including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children; plus size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean.",
+    "sizing": "Default dimensions are 24x24. size sets both dimensions; explicit width and height independently override size. The viewBox stays 0 0 24 24. strokeWidth is measured in viewBox units unless absoluteStrokeWidth is enabled; nonScalingStroke sets vector-effect on the child paths.",
+    "childrenAndState": "No product-specific child slot, variant, state or interaction. The generic SVG children prop is accepted by Lucide's wrapper but is not a curated icon composition API.",
+    "accessibility": "Lucide applies aria-hidden=true when no accessibility prop, role, title or children is present. The real product caller supplies none of those on this glyph, so its SVG is decorative; the containing button's visible `Select` text provides its accessible name and the button owns the action."
+  },
+  "sourceVector": {
+    "name": "square-check-big",
+    "alias": "check-square",
+    "viewBox": "0 0 24 24",
+    "sizeData": {
+      "width": 24,
+      "height": 24
+    },
+    "primitives": [
+      {
+        "type": "path",
+        "d": "M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344",
+        "geometry": "Open rounded-square perimeter: starts at (21,10.656), follows the right/lower/left sides, then ends on the top edge at (17.344,3), leaving the upper-right opening for the check."
+      },
+      {
+        "type": "path",
+        "d": "m9 11 3 3L22 4",
+        "geometry": "Check stroke from (9,11) through (12,14) to (22,4), extending into the upper-right opening."
+      }
+    ],
+    "svgDefaults": {
+      "xmlns": "http://www.w3.org/2000/svg",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-square-check-big lucide-check-square\" aria-hidden=\"true\"><path d=\"M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344\"></path><path d=\"m9 11 3 3L22 4\"></path></svg>",
+    "rawVectorColorNote": "scripts/figma/icons.json serializes stroke=#000000 for its static SVG donor. Installed Lucide React source defaults to stroke=currentColor; do not treat the donor's literal black as the product color.",
+    "designContract": {
+      "canonicalCatalogFramePx": {
+        "width": 16,
+        "height": 16
+      },
+      "canonicalOpticalStrokePx": 1,
+      "geometry": "Preserve both supplied path strings exactly; scale the 24x24 source coordinate space uniformly to the 16x16 catalog frame (2/3), without redrawing or simplifying. This shared icon catalog target is a design rendering, distinct from the real 13px source caller.",
+      "sourceDesignReconciliation": "The shared Icons catalog specifies a 16x16 frame and 1px optical stroke. The actual CheckSquare caller renders 13x13 with Lucide strokeWidth=2, nominally 2*13/24 = 1.0833px. Preserve/document this small source/design size difference; do not claim the Figma master is a literal screenshot of the caller."
+    }
+  },
+  "sourceCallsites": {
+    "scanScope": "Search for CheckSquare, SquareCheckBig, CheckSquareIcon and LucideCheckSquare in apps and packages source; one CheckSquare import and render was found.",
+    "checkSquare": [
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "lines": "2, 87-94",
+        "importLine": "import { CheckSquare, Download, Plus, Trash2, Upload, X } from \"lucide-react\";",
+        "jsx": "export function StartSelection(props: ActionProps) {\n  return (\n    <Button data-toolbar-action=\"select\" {...props}>\n      <CheckSquare size={13} />\n      Select\n    </Button>\n  );\n}",
+        "context": "Decorative glyph inside the StartSelection button of the RecordsToolbar. The caller renders it at 13px using Lucide's default 2-unit stroke; the button's visible text names the action and the Button owns interaction. No app-specific CheckSquare wrapper, className, color token or extra spacing is applied."
+      }
+    ],
+    "otherCatalogApiExamples": "None are included; only source-proven CheckSquare usage is recorded."
+  },
+  "callerStyleAndTokens": {
+    "wrapperExports": "CheckSquare is a third-party Lucide SVG export, not a Three Acts wrapper/component. No CheckSquare-specific wrapper export exists in the inspected caller.",
+    "callerClassName": null,
+    "callerColorToken": null,
+    "colorBehavior": "The actual caller adds no className or color prop. Runtime stroke inherits currentColor from its surrounding button text style; the static donor's black stroke is not a product token.",
+    "spacing": "The glyph contributes no layout or spacing; its adjacent `Select` text and containing Button define the button composition."
+  },
+  "sizingReconciliation": {
+    "actualCallerSizesCssPx": [
+      13
+    ],
+    "actualCallerStrokeWidthViewBoxUnits": 2,
+    "nominalScreenStrokePx": 1.083333,
+    "installedComponentDefault": {
+      "widthCssPx": 24,
+      "heightCssPx": 24,
+      "strokeWidthViewBoxUnits": 2
+    },
+    "designSystemCatalogTarget": {
+      "widthCssPx": 16,
+      "heightCssPx": 16,
+      "opticalStrokeCssPx": 1
+    },
+    "formula": "nominal screen stroke px = strokeWidth viewBox units x rendered SVG px / 24; caller CSS and device rasterization can affect final appearance."
+  },
+  "designAcceptanceChecks": [
+    "Use the installed Lucide 1.43.0 CheckSquare implementation, which aliases SquareCheckBig (`square-check-big`) and preserves both source path strings exactly in a 24x24 coordinate space. Do not substitute the separate `square-check.mjs` icon exposed under CheckSquare2/SquareCheck.",
+    "Represent the shared icon catalog target at 16x16 with a 1px optical stroke, uniformly scaling its exact source geometry; document that the actual product caller instead renders 13px with default 2-unit Lucide stroke.",
+    "Preserve runtime currentColor stroke and round cap/join defaults. The donor's #000000 stroke is only a static export placeholder, not an app color token.",
+    "Keep the glyph decorative and stateless. In the actual caller, the containing Button owns the action and visible `Select` text names it. Do not add state, control semantics, wrapper props, caller classes, spacing or a new component export to the icon itself.",
+    "Any specimen shown as an app-context usage must match the source-backed StartSelection button; do not invent other CheckSquare callsites."
+  ],
+  "limitations": [
+    "Native Figma node 17:244 was not inspected by the code role; the node ID is taken only from the manifest ledger.",
+    "A source scan establishes the one checked-in apps/packages caller, not arbitrary external consumers of the public lucide-react export."
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "task": "scroll_area",
+  "role": "design",
+  "status": "complete",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/scroll_area/code.json",
+    "revision": 1,
+    "sha256": "434cf27e7a1ede4a5f0e2079a34e3bfa079a73199699c0e914cd74fd130ce56d"
+  },
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": {
+      "masters": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "core": {
+        "id": "6:271",
+        "name": "Components — Core"
+      }
+    }
+  },
+  "scope": {
+    "included": [
+      "ScrollArea master",
+      "ScrollArea documentation section"
+    ],
+    "excluded": [
+      "Product source and Git",
+      "Shared Doc component masters",
+      "Global figma-state.json"
+    ]
+  },
+  "inspectedIds": [
+    "60:2",
+    "6:271",
+    "104:2065",
+    "104:2068",
+    "105:3461",
+    "105:3464",
+    "105:3473",
+    "105:3508",
+    "105:3509",
+    "105:3511",
+    "105:3517",
+    "105:3608"
+  ],
+  "changedIds": [
+    "104:2065",
+    "104:2066",
+    "104:2067",
+    "104:2068",
+    "104:2069",
+    "104:2070",
+    "104:2071",
+    "104:2072",
+    "104:2073",
+    "104:2074",
+    "105:3461",
+    "105:3462",
+    "105:3463",
+    "105:3464",
+    "105:3468",
+    "105:3469",
+    "105:3470",
+    "105:3471",
+    "105:3472",
+    "105:3473",
+    "105:3475",
+    "105:3476",
+    "105:3477",
+    "105:3481",
+    "105:3485",
+    "105:3489",
+    "105:3493",
+    "105:3497",
+    "105:3501",
+    "105:3504",
+    "105:3505",
+    "105:3506",
+    "105:3507",
+    "105:3508",
+    "105:3509",
+    "105:3511",
+    "105:3512",
+    "105:3513",
+    "105:3514",
+    "105:3515",
+    "105:3516",
+    "105:3517",
+    "105:3526",
+    "105:3528",
+    "105:3530",
+    "105:3532",
+    "105:3534",
+    "105:3536",
+    "105:3538",
+    "105:3540",
+    "105:3542",
+    "105:3544",
+    "105:3546",
+    "105:3548",
+    "105:3550",
+    "105:3552",
+    "105:3554",
+    "105:3556",
+    "105:3558",
+    "105:3560",
+    "105:3562",
+    "105:3564",
+    "105:3566",
+    "105:3568",
+    "105:3570",
+    "105:3572",
+    "105:3574",
+    "105:3576",
+    "105:3578",
+    "105:3580",
+    "105:3582",
+    "105:3584",
+    "105:3586",
+    "105:3588",
+    "105:3590",
+    "105:3592",
+    "105:3594",
+    "105:3596",
+    "105:3598",
+    "105:3600",
+    "105:3602",
+    "105:3604",
+    "105:3606",
+    "105:3607",
+    "105:3608",
+    "105:3609",
+    "105:3610"
+  ],
+  "master": {
+    "board": {
+      "id": "104:2065",
+      "name": "ScrollArea / Master",
+      "pageId": "60:2",
+      "position": [
+        0,
+        19045
+      ],
+      "size": [
+        1048,
+        364
+      ],
+      "layout": "Vertical Auto Layout; HUG height"
+    },
+    "sizingNote": {
+      "id": "104:2067",
+      "bounds": {
+        "x": 24,
+        "y": 68,
+        "width": 1000,
+        "height": 32,
+        "right": 1024
+      },
+      "layoutSizing": [
+        "FILL",
+        "HUG"
+      ],
+      "textAutoResize": "HEIGHT",
+      "content": "No background or border is drawn; an empty slot and idle opacity-0 scrollbars leave the master visually blank until caller content is supplied."
+    },
+    "component": {
+      "id": "104:2068",
+      "key": "4cdb8b49c768ee15c829be13dba9e06fe0dc2c9a",
+      "name": "ScrollArea",
+      "type": "COMPONENT",
+      "canvasBounds": [
+        248,
+        224
+      ],
+      "boundsMeaning": "Bounded sample viewport only; source defines no default width or height.",
+      "slot": {
+        "id": "104:2069",
+        "name": "Viewport · children",
+        "property": "Viewport · children#104:0",
+        "description": "ScrollArea children, rendered inside the actual scrolling viewport"
+      },
+      "internalAnatomy": {
+        "verticalScrollbar": "104:2070",
+        "verticalThumb": "104:2071",
+        "horizontalScrollbar": "104:2072",
+        "horizontalThumb": "104:2073",
+        "corner": "104:2074",
+        "visibility": "Scrollbar containers are opacity 0 in the idle sample; hover/scroll reveal is documented, not depicted as active."
+      }
+    }
+  },
+  "documentation": {
+    "id": "105:3461",
+    "name": "ScrollArea",
+    "pageId": "6:271",
+    "position": [
+      0,
+      3806
+    ],
+    "size": [
+      1048,
+      1622
+    ],
+    "layout": "Vertical Auto Layout; HUG height; no GRID",
+    "source": "apps/cms/src/components/atoms/scroll-area.tsx",
+    "status": "Synced",
+    "sourceSyncInstance": "105:3464",
+    "implementationCodeInstance": "105:3473",
+    "callerCodeInstance": "105:3509",
+    "callerCodeDisclosure": "The caller JSX is explicitly abbreviated: row state, row styling, aria-current, and count rendering are omitted. The adjacent bounded sidebar specimen illustrates caller-owned rows and counts, not ScrollArea-provided behavior.",
+    "scrollAreaInstance": "105:3517",
+    "viewportSlotInstance": "I105:3517;104:2069",
+    "previewBounds": [
+      248,
+      224
+    ],
+    "previewBoundsMeaning": "Documentation-only bounded sample; caller/workspace supplies real available height.",
+    "scrollbarState": "Idle; both scrollbar layers remain invisible, matching the source opacity-0 default."
+  },
+  "tokenUsage": {
+    "component": {
+      "trackColor": {
+        "variable": "Theme/color/track",
+        "id": "VariableID:6:212",
+        "darkValue": "#525252"
+      },
+      "scrollbarThickness": {
+        "variable": "Base/number/8",
+        "id": "VariableID:6:157",
+        "valuePx": 8
+      },
+      "scrollbarMargin": {
+        "utility": "Tailwind spacing 0.5",
+        "valuePx": 2
+      },
+      "trackRadius": {
+        "variable": "Layout/radius/default",
+        "id": "VariableID:6:253",
+        "valuePx": 4
+      },
+      "previewWidth": {
+        "variable": "Base/number/248",
+        "id": "VariableID:6:174"
+      },
+      "previewHeight": {
+        "variable": "Base/number/224",
+        "id": "VariableID:6:173"
+      }
+    },
+    "documentationStyles": [
+      "CMS/Doc/Title",
+      "CMS/Doc/Body",
+      "CMS/Doc/Code"
+    ],
+    "contentTypography": "No typography is applied by ScrollArea; sample content inherits caller styling."
+  },
+  "sourceParity": {
+    "status": "Synced",
+    "exceptions": [
+      "The master canvas bounds are a bounded preview sample only, not an API default or fixed content height.",
+      "Only ScrollArea is public. The two internal scrollbars, thumbs, and corner are labeled internal; no orientation or visibility prop is shown.",
+      "The collection-sidebar JSX excerpt is labeled abbreviated and lists omitted row state, styling, aria-current, and count details."
+    ]
+  },
+  "statePatch": {
+    "masterBoard": {
+      "id": "104:2065",
+      "pageId": "60:2",
+      "size": [
+        1048,
+        364
+      ],
+      "contentHeight": "HUG",
+      "sizingNote": {
+        "id": "104:2067",
+        "bounds": [
+          24,
+          68,
+          1000,
+          32
+        ],
+        "layoutSizing": [
+          "FILL",
+          "HUG"
+        ],
+        "textAutoResize": "HEIGHT"
+      }
+    },
+    "components": {
+      "ScrollArea": {
+        "id": "104:2068",
+        "pageId": "60:2",
+        "key": "4cdb8b49c768ee15c829be13dba9e06fe0dc2c9a",
+        "slotId": "104:2069",
+        "sampleBounds": [
+          248,
+          224
+        ],
+        "sampleBoundsAreDefaults": false,
+        "scrollbarIds": [
+          "104:2070",
+          "104:2072"
+        ],
+        "thumbIds": [
+          "104:2071",
+          "104:2073"
+        ],
+        "cornerId": "104:2074"
+      }
+    },
+    "documentation": {
+      "ScrollArea": {
+        "id": "105:3461",
+        "pageId": "6:271",
+        "source": "apps/cms/src/components/atoms/scroll-area.tsx",
+        "status": "Synced",
+        "codeInstance": "105:3473",
+        "callerCodeInstance": "105:3509",
+        "previewInstance": "105:3517",
+        "contentHeight": "HUG",
+        "viewportSizing": [
+          "FILL",
+          "FILL"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "passed": [
+      "One named ScrollArea component with an editable Viewport · children slot; internal vertical/horizontal scrollbar anatomy matches source.",
+      "Root and Viewport props/ref responsibilities are documented; the actual scrolling Viewport is distinguished from Root.",
+      "The public API does not invent scrollbar orientation, visibility, or customization props.",
+      "The source opacity-0 idle state is shown truthfully; no visible scrollbar is drawn in the idle documentation render.",
+      "The viewport/root instance fills the bounded preview and clips HUG caller content; 224px is explicitly documentation-only.",
+      "All authored layout structures use Auto Layout; no actual GRID was introduced.",
+      "The abbreviated caller snippet and its omissions are stated in the Figma code-card label and composition note.",
+      "The master sizing note fills the available 1000px width inside its 1048px board and HUG-wraps without clipping.",
+      "The final 1048×1622 documentation render and 1048×364 master board render were visually reviewed; text is legible and no content clips or overlaps."
+    ],
+    "productCodeChanged": false,
+    "testsRun": false
+  },
+  "evidence": {
+    "finalScreenshot": "/tmp/three-acts-figma-triads/scroll_area/after.png",
+    "finalScreenshotSize": {
+      "width": 1048,
+      "height": 1622
+    },
+    "visualReview": "The master sizing note wraps inside the board at x24–1024 and explains why an empty, idle sample has no visible surface. In the docs, the code excerpt clearly announces its omissions; the composed collection sidebar shows caller-owned labels, counts, and an active row while the adjacent note says these are not ScrollArea behavior. The bounded viewport clips content, and internal scrollbar layers remain invisible at idle.",
+    "masterScreenshot": "/tmp/three-acts-figma-triads/scroll_area/master-after.png",
+    "masterScreenshotSize": {
+      "width": 1048,
+      "height": 364
+    },
+    "preflightReference": "/tmp/preflight-property-list-reference.png"
+  },
+  "handoff": {
+    "verifier": "/root/component_triads/scroll_area_verify",
+    "request": "Independently inspect the ScrollArea master and Core section, verify slot/scrollbar anatomy and bindings, confirm sample bounds are not presented as source defaults, and compare the implementation source card and labeled abbreviated caller excerpt with code.json."
+  }
+}

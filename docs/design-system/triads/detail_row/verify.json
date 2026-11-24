@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "task": "detail_row",
+  "role": "verify",
+  "status": "PASS",
+  "designArtifact": "/tmp/three-acts-figma-triads/detail_row/design.json",
+  "codeArtifact": "/tmp/three-acts-figma-triads/detail_row/code.json",
+  "codeArtifactSha256": "c91688899f652616f22da90ff55ffca4eff26d12f1dbd50e07563653165a1a91",
+  "sourceReview": {
+    "status": "PASS",
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/editor/detail-row.tsx",
+        "lines": "1-9",
+        "finding": "Independently confirmed the named DetailRow export with required label:string and children:ReactNode. The root class is grid min-w-0 gap-1; label is text-ui/text-cms-subtle; the value span is truncate/text-ui/text-cms-muted. The wrapper has no declared width, height, padding, border, or background."
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-4",
+        "finding": "DetailRow is separately re-exported from the editor barrel; no variants, public subparts, callbacks, or state exist in the component."
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "945-962",
+        "finding": "The actual Details caller places optional Publish status, Created, Modified, and Item ID rows in a parent grid that changes from one column to two at sm, with gap-x-6/gap-y-4. The actual children are StatusPill, tabular timestamps, and a code child."
+      },
+      {
+        "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+        "lines": "300-309",
+        "finding": "The second actual caller uses a two-column parent and Publish status/Modified rows, with StatusBadge and a tabular timestamp child."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "23-25,58-66",
+        "finding": "text-ui resolves to 11.5px/16px; cms-subtle is #9A9A98 and cms-muted is #A8A8A7."
+      }
+    ]
+  },
+  "nativeFigmaReview": {
+    "status": "PASS",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "calls": [
+      {
+        "scope": "KYhh7BX4OwVVbUPkaRwN7Z/6:273",
+        "tool": "official figma_use_figma read-only structural query",
+        "evidence": "Resolved DetailRow documentation board 132:3358 and ascended it to PAGE 6:273 (Components — Layout), matching the scoped page. Board is a 1048x730 FRAME with VERTICAL layout, primaryAxisSizingMode AUTO, layoutSizingVertical HUG and 24px spacing bound to VariableID:6:161."
+      },
+      {
+        "scope": "KYhh7BX4OwVVbUPkaRwN7Z/6:273",
+        "tool": "official figma_use_figma read-only bindings query",
+        "evidence": "Live label nodes bind fill to Theme/color/subtle VariableID:6:218; live value nodes bind fill to Theme/color/muted VariableID:6:217. Product text uses the existing UI text style S:ddc47078027102e79287d7c81312c57e352377dc, at 11.5px/16px. The specimen label uses HEIGHT resizing and wraps to 32px at 220px width; the value uses ENDING truncation with maxLines=1. Inner row spacing is bound to Base/number/4 VariableID:6:156."
+      },
+      {
+        "scope": "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+        "tool": "official figma_use_figma read-only master search",
+        "evidence": "Resolved PAGE 60:2 (Masters), searched 193 COMPONENT/COMPONENT_SET nodes, and found zero names matching DetailRow. This independently supports the docs-only treatment; no unregistered standalone master was found."
+      }
+    ],
+    "layout": {
+      "status": "PASS",
+      "evidence": "The board subtree contains 35 descendants, zero nodes with GRID layoutMode, and zero layout-grid overlays. Layout relationships use VERTICAL/HORIZONTAL Auto Layout. FRAME and INSTANCE content containers use vertical HUG; wrapping text/code nodes use textAutoResize=HEIGHT. No fixed-height layout/content container was observed."
+    },
+    "tokensAndStyles": {
+      "status": "PASS",
+      "evidence": "The live bindings match the source color semantics: Theme/color/subtle 6:218 for labels, Theme/color/muted 6:217 for values, and Base/number/4 6:156 for the 4px label/value gap. The values agree with docs/design-system/figma-variables.json and apps/cms/src/theme.css. Existing documentation body/code styles are used; no variable or style was created."
+    },
+    "editableDocumentation": {
+      "status": "PASS",
+      "evidence": "The Doc/Code sync instance 132:3361 exposes editable Source#38:4 with value apps/cms/src/components/editor/detail-row.tsx and Status=Code ahead. Code example instances 132:3363 and 132:3384 expose editable Code#38:5 values matching the actual Item ID and RecordEditor JSX."
+    },
+    "apiAndExamples": {
+      "status": "PASS",
+      "evidence": "The board documents only the existing DetailRow API and internal two-row anatomy. The individual JSX is the real Item ID caller; the separate composed JSX matches RecordEditor Details. The parent owns width, breakpoint and two-column spacing, which the note states. The wide visual preview uses simplified values and discloses that; the code example retains the actual StatusPill, tabular dates, and code child."
+    },
+    "masterOwnership": {
+      "status": "PASS",
+      "evidence": "No DetailRow master or variant was created. The design is a documentation-only FRAME 132:3358 on Components — Layout; existing Doc/Code sync and Doc/Code example instances are reused. The Code ahead status is truthful for source code without a mapped design master."
+    }
+  },
+  "visualReview": {
+    "status": "PASS",
+    "currentRender": {
+      "path": "/tmp/three-acts-figma-triads/detail_row/design-final.png",
+      "nodeId": "132:3358",
+      "size": "1048x730",
+      "provenance": "Latest designer render of the final Layout-page board; independently opened and visually reviewed. No duplicate capture was made because the render matches the inspected live board and shows no visual concern."
+    },
+    "reference": "/tmp/preflight-property-list-reference.png",
+    "finding": "The DetailRow board follows the readable Preflight documentation hierarchy: title, truthful sync/source row, short explanation, source snippet, individual anatomy, and a separate composed example. At 1048px the long label wrap and value ellipsis are visible; no overlap or clipping is apparent."
+  },
+  "repairsRequested": [],
+  "changesByVerifier": [],
+  "testsRun": false,
+  "notes": [
+    "The repository source uses CSS grid for the two implicit vertical rows; the Figma documentation anatomy represents those relationships with VERTICAL Auto Layout, satisfying the no-GRID design constraint.",
+    "The code contract SHA-256 recorded in design.json matches the current code.json."
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_circle_check",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "Icon/CircleCheck preserves its existing component identity and six linked references. Independent live Figma reads confirm the two Lucide source primitives map to a 16×16 master with 1px round strokes bound to the shared foreground variable. The fresh catalog-cell render is intact.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json resolves lucide-react 1.43.0.",
+      "module": "node_modules/lucide-react/dist/cjs/lucide-react.js exports CircleCheck with size 24, alias check-circle-2, and two nodes: circle cx=12 cy=12 r=10 and path m16 9-5.5 5.5L8 12.",
+      "type": "node_modules/lucide-react/dist/lucide-react.d.ts:4933 declares CircleCheck as LucideIcon; named export is CircleCheck.",
+      "defaults": "Installed Lucide defaults in node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs are 24×24, fill none, stroke currentColor, stroke-width 2, round cap and join.",
+      "sourceColorRelationship": "React source uses currentColor unless the caller passes color; the static scripts/figma/icons.json donor serializes stroke as #000000 and is not the runtime color contract.",
+      "callsiteSizing": "The code contract records a direct 12px caller and status-mapped 13px glyphs; these remain distinct from the canonical Figma 16px master."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "registeredScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "readMethod": "Official Figma MCP use_figma read under the registered Icons page lock; a second official use_figma read under the global lock for cross-page instance references; fresh official get_screenshot under the registered Icons page lock. All calls were read-only.",
+      "actualPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "ancestry": [
+        "17:118 COMPONENT Icon/CircleCheck",
+        "47:45 FRAME Icon/CircleCheck",
+        "102:912 FRAME Icon row 3",
+        "47:12 FRAME Icon catalog",
+        "47:2 FRAME Icons",
+        "46:79 PAGE Icons"
+      ],
+      "target": {
+        "id": "17:118",
+        "name": "Icon/CircleCheck",
+        "type": "COMPONENT",
+        "width": 16,
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "componentPropertyKeys": [],
+        "prototypeReactionCount": 0
+      },
+      "inspectedIds": [
+        "17:118",
+        "17:119",
+        "17:120",
+        "17:121",
+        "47:45",
+        "102:912",
+        "47:12",
+        "47:2",
+        "46:79",
+        "VariableID:6:216"
+      ]
+    },
+    "geometry": {
+      "sourceViewBox": "0 0 24 24",
+      "masterBounds": "16×16",
+      "sourceToMasterScale": "16/24 = 2/3",
+      "vectors": [
+        {
+          "id": "17:120",
+          "source": "circle cx=12 cy=12 r=10",
+          "livePositionAndBounds": {
+            "x": 1.333331823348999,
+            "y": 1.333345890045166,
+            "width": 13.333333015441895,
+            "height": 13.333333015441895
+          },
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "path": "M 13.333333015441895 6.666666507720947 C 13.333333015441895 10.348564854894516 10.348564854894516 13.333333015441895 6.666666507720947 13.333333015441895 C 2.984768160547378 13.333333015441895 0 10.348564854894516 0 6.666666507720947 C 0 2.984768160547378 2.984768160547378 0 6.666666507720947 0 C 10.348564854894516 0 13.333333015441895 2.984768160547378 13.333333015441895 6.666666507720947 Z"
+        },
+        {
+          "id": "17:121",
+          "source": "path m16 9-5.5 5.5L8 12",
+          "livePositionAndBounds": {
+            "x": 5.33333158493042,
+            "y": 6,
+            "width": 5.333333492279053,
+            "height": 3.6666667461395264
+          },
+          "strokeWeight": 1,
+          "strokeAlign": "CENTER",
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "path": "M 5.333333492279053 0 L 1.666666716337204 3.6666667461395264 L 0 2.0000000433488325"
+        }
+      ],
+      "primitiveParity": "2 source elements / 2 native vector nodes. The circle center is (8,8) with radius 6.667; the check path maps to (10.667,6) → (7,9.667) → (5.333,8)."
+    },
+    "tokenBinding": {
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "collectionName": "Theme",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL",
+        "STROKE_COLOR"
+      ],
+      "liveBindings": "Both vectors expose boundVariables.strokes aliases and solid stroke paint color aliases to VariableID:6:216. The live variable resolves to Theme/color/text and includes STROKE_COLOR scope."
+    },
+    "componentIdentityAndReferences": {
+      "componentIdPreserved": "17:118",
+      "componentPropertyKeys": [],
+      "prototypeReactions": 0,
+      "linkedInstances": {
+        "count": 6,
+        "evidence": "ComponentNode.getInstancesAsync() returned six linked instances: 127:2971 on Components — Core and 125:2278, 125:2269, 125:2259, 125:2249, 125:2240 on Masters."
+      },
+      "catalogMembership": "The master remains directly in the existing 47:45 Icon/CircleCheck catalog cell; no instance of this master is in the Icons page."
+    },
+    "layout": {
+      "wrapper": "Existing frame 17:119 is 16×16, layoutMode NONE, FIXED/FIXED and contains exactly the two source vectors.",
+      "catalogCell": "Frame 47:45 is VERTICAL, 131×40, with HUG vertical sizing.",
+      "catalogRow": "Frame 102:912 is HORIZONTAL, 1216×40, with HUG vertical sizing.",
+      "catalog": "Frame 47:12 is VERTICAL, 1216×328, with HUG vertical sizing.",
+      "board": "Frame 47:2 is VERTICAL, 1280×2130, with HUG vertical sizing in the independent live read.",
+      "pageAudit": "Independent live page read found 0 GRID frames among 114 frames."
+    },
+    "render": {
+      "file": "/tmp/three-acts-figma-triads/glyph_circle_check/verify-live.png",
+      "nodeId": "47:45",
+      "dimensions": "131×40",
+      "provenance": "Fresh official Figma get_screenshot acquired under the registered Icons page lock and downloaded after releasing the lock.",
+      "review": "The CircleCheck glyph and label render together in the existing catalog cell with no visible clipping or stray geometry."
+    }
+  },
+  "checks": {
+    "TargetIdentityAndRegisteredPageAncestry": "PASS — live node 17:118 is COMPONENT Icon/CircleCheck and its actual ancestor is PAGE 46:79 (Icons), matching the registered scope.",
+    "SourceGeometryAndPrimitiveCount": "PASS — the circle and check path match the two live vector contours after uniform 2/3 scaling.",
+    "CanonicalBoundsAndOpticalStroke": "PASS — component is 16×16; both vectors have 1px strokes, ROUND caps/joins and no fill.",
+    "SharedForegroundTokenBinding": "PASS — both vector strokes bind to Theme/color/text VariableID:6:216; the variable supports STROKE_COLOR.",
+    "IdentityAndReferenceIntegrity": "PASS — existing master ID 17:118 is preserved and getInstancesAsync returns six live linked references.",
+    "NoUnexpectedComponentAPI": "PASS — no component properties or prototype reactions; the glyph remains decorative and non-interactive.",
+    "HugAndNoGridLayout": "PASS — glyph root is HUG/HUG; cell, row, catalog and board heights are HUG; the live Icons page contains zero GRID frames.",
+    "SourceSizingReconciliation": "PASS — source defaults and 12px/13px app usages remain distinct from the catalog 16px/1px optical target; the design-ahead status is truthful.",
+    "ActualRender": "PASS — fresh live catalog-cell render shows the expected glyph and label without clipping.",
+    "MutationScope": "PASS — verifier made read-only Figma calls; no product source or design nodes were changed."
+  },
+  "findings": [],
+  "limitations": [
+    "design.json records page-wide values of 111 frames and 1890px board height. The independent current live read measured 114 frames and 2130px while the board remains HUG and the page still has zero GRID frames. The CircleCheck component and cell measurements match the handoff; the verifier did not attribute the page-wide additions to a specific change."
+  ]
+}

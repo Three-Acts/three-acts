@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "task": "field_control",
+  "role": "verify",
+  "status": "PASS",
+  "phase": "final_independent_native_verification_complete",
+  "reason": "The live FieldControl documentation board now matches the source contract and all acceptance checks. The two layer names and stale handoff status fields were repaired; a fresh independent native read and screenshot confirm the current state.",
+  "sourceReview": {
+    "codeArtifact": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/code.json",
+      "sha256": "ffab1c6e42a863701ca50622af7039ffa970da3ff7990e1ecc4785468122e113",
+      "status": "complete"
+    },
+    "designArtifact": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/design.json",
+      "sourceArtifactSha256": "ffab1c6e42a863701ca50622af7039ffa970da3ff7990e1ecc4785468122e113",
+      "matchesCurrentCodeArtifact": true,
+      "status": "ready_for_independent_verification"
+    },
+    "allSourceHashesMatch": true,
+    "sourceHashMismatches": [],
+    "api": "FieldControl is a visual schema-dispatched React renderer/composer with a fixed prop object and no single root geometry. It is not headless and has no children/render prop, FieldControl.Root/Label/Control, public branch variants, or public slots.",
+    "sourceApiAndComposition": "The named module exports FieldControl and FieldControlProps; the editor barrel re-exports FieldControl only. FieldControl composes/delegates controls based on CmsField. The selected real text branch is FormField(label/help/required) plus Input(type=text); these are branch output, not FieldControl parts.",
+    "jsx": "The editable code example uses the actual FieldControl call with field, all three upload callbacks, onUpdateValue, recordId, uploadingField and value. It matches the concrete demo Text fixture and sample value.",
+    "sourceEvidence": [
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "34-60,139-153,373-475",
+        "facts": "Fixed public prop API, branch dispatch/precedence, read-only rules and editable primitive branch."
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-4",
+        "facts": "Editor barrel re-exports FieldControl but not FieldControlProps."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/form-field.tsx",
+        "lines": "40-78",
+        "facts": "FormField owns label/help/error layout, required marker and children; content-driven geometry."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "133-155",
+        "facts": "Input min-height 28px, full width, padding, border/radius and semantic styles."
+      },
+      {
+        "path": "apps/cms/src/screens/field-controls/fixtures.ts",
+        "lines": "9-20,46-59,61-88",
+        "facts": "Selected text fixture and sample value match the doc composition."
+      }
+    ]
+  },
+  "nativeReview": {
+    "status": "PASS",
+    "transport": "Shared Desktop Broker through desktop-call.mjs; no role-local MCP or manual lease.",
+    "structureRequest": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify-live-after-repair.request.json",
+    "structureResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify-live-after-repair.response.json",
+    "brokerResponseId": "0001794102475965-6dd549c4-7e0f-4daf-828b-77c1b47ecad9",
+    "nativeSuccess": true,
+    "nativeFailure": false,
+    "page": {
+      "id": "6:272",
+      "name": "Components — Fields",
+      "type": "PAGE",
+      "ancestry": [
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ]
+    },
+    "board": {
+      "id": "170:7342",
+      "name": "FieldControl",
+      "type": "FRAME",
+      "parentId": "6:272",
+      "width": 1048,
+      "height": 514,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "HUG",
+      "widthNote": "1048px is the existing documentation column; the board does not define FieldControl API width."
+    },
+    "treeAudit": {
+      "descendants": 17,
+      "gridCount": 0,
+      "verticalHugExceptions": [],
+      "layoutContainers": 8,
+      "content": "Title row, Doc/CodeSync, Doc/Code example, selected branch and nested Label/Input use horizontal/vertical layout. All content containers HUG vertically; Input and branch fill the bounded documentation column."
+    },
+    "currentLayerNames": {
+      "170:7344": {
+        "name": "FieldControl title",
+        "characters": "FieldControl"
+      },
+      "170:7365": {
+        "name": "Selected branch output · required Text",
+        "characters": "Selected branch output · required Text"
+      }
+    },
+    "apiAndLinks": {
+      "fieldControlSpecificComponentsOnPage": [],
+      "docCodeSync": {
+        "instanceId": "170:7345",
+        "mainComponentId": "56:9",
+        "mainComponentName": "Status=Synced",
+        "sourcePath": "apps/cms/src/components/editor/field-control.tsx",
+        "status": "Synced",
+        "editableProps": [
+          "Source#38:4",
+          "Status"
+        ]
+      },
+      "codeExample": {
+        "instanceId": "170:7347",
+        "mainComponentId": "38:56",
+        "editableProperty": "Code#38:5",
+        "sourceSyntaxMatches": true
+      },
+      "formField": {
+        "instanceId": "170:7380",
+        "mainComponentId": "10:251",
+        "variant": "Required",
+        "label": "Text",
+        "description": "A short title or single line of content.",
+        "controlInstanceSwap": "61:274"
+      },
+      "input": {
+        "instanceId": "I170:7380;62:574",
+        "mainComponentId": "61:274",
+        "variant": "State=Default",
+        "value": "A place for the next idea",
+        "width": 984,
+        "height": 28,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      "slotSemantics": "The FormField instance’s Control swap is 61:274 and matches the nested linked Input instance. This represents FormField’s child control, not a FieldControl public slot."
+    },
+    "tokenBindings": {
+      "proofResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify-token-graph.response.json",
+      "boundVariableSeeds": 27,
+      "variablesResolvedIncludingAliases": 51,
+      "postRepairBindingsUnchanged": true,
+      "missingOrReadErrors": 0,
+      "collections": [
+        "Base",
+        "Layout",
+        "Spacing",
+        "Theme"
+      ],
+      "aliases": "Relevant Theme/Layout/Spacing aliases resolve to existing Base tokens, including input/min-height → number/28 (28px), radius/default → number/4, border/default → number/1, and dark-theme semantic colors.",
+      "typography": "Live text segments show documentation title 20/28, body 12/16, code 11.5/18, and product label/input 11.5/16 and 11.5/18. Four established collections only: Base, Theme, Layout, Spacing."
+    }
+  },
+  "renderReview": {
+    "status": "PASS",
+    "request": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify-live-after-repair-screenshot.request.json",
+    "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify-live-after-repair-screenshot.response.json",
+    "png": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify-live-final.png",
+    "brokerResponseId": "0001794102493861-17fa4211-ba7f-4b6c-9b6c-a67cf91e2885",
+    "capturedAt": "2026-11-08T01:48:14.101Z",
+    "bounds": "1048×514 board, exported at 1.496× (2× request capped by export tool)",
+    "visualReview": "Fresh render is readable and balanced in the current dark palette. Header, source path/status, schema note, exact JSX and actual FormField + Input output are distinct and legible; no clipping or overlaps."
+  },
+  "resolvedFindings": [
+    {
+      "id": "FC-VERIFY-1",
+      "target": "170:7344",
+      "resolution": "Renamed from Input to FieldControl title; current visible characters remain FieldControl."
+    },
+    {
+      "id": "FC-VERIFY-2",
+      "target": "170:7365",
+      "resolution": "Renamed from Composed example • 320px to Selected branch output · required Text; no incorrect narrow-width wrapper added."
+    },
+    {
+      "id": "FC-VERIFY-3",
+      "target": "design.json",
+      "resolution": "Stale NOT_RUN/disconnected/broker-pending claims replaced by completed inspection, recovered-success state and resolved dependency; initial errors remain as clearly labeled attempt history."
+    }
+  ],
+  "acceptanceResults": {
+    "sourceContractAndHashes": "PASS",
+    "publicApiAndSlotSemantics": "PASS",
+    "actualPageAncestry": "PASS",
+    "linkedFormFieldAndInputMasters": "PASS",
+    "editableCodeSyncAndSourceExample": "PASS",
+    "tokenBindingsAndAliasResolution": "PASS",
+    "typographyAndSizing": "PASS",
+    "recursiveHug": "PASS",
+    "noGrid": "PASS",
+    "freshRender": "PASS",
+    "layerNamesAndDesignEvidenceConsistency": "PASS"
+  },
+  "figmaVerification": {
+    "status": "PASS",
+    "successfulReadOnlyBrokerCalls": 5,
+    "rejectedInputCall": 1,
+    "failureNote": "An initial screenshot request used lowercase `png` and failed input validation before export; the corrected PNG request succeeded. No canvas effect occurred."
+  },
+  "screenshots": [
+    "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify-live-pre-repair.png",
+    "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify-live-final.png"
+  ],
+  "productSourceChanged": false,
+  "figmaMutationsByVerifier": false,
+  "testsRun": false
+}

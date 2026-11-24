@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_layout_root",
+  "role": "design",
+  "status": "complete_waiting_independent_verification",
+  "updatedAt": "2026-11-08",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "runtimeDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_root",
+  "authority": "Native work used the shared desktop broker only after parent health confirmation. All Root content derives from the current source contract and live Figma variables/components; independent verification is still pending.",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_root/code.json",
+    "revision": 1,
+    "sha256": "1af0847d1da51c4ccc716210ed3c7c459e471985215eeb036437671897560fb8",
+    "sourceGitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "sourceFile": {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c"
+    }
+  },
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "entry": "editor_layout_root",
+    "kind": "public part",
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "ownership": "This design owns the EditorLayout.Root native master, its unique Root example, and the shared family intro/CodeSync plus the source-backed RecordEditor.Root family code example. Header, Body and Footer part/master/doc nodes remain sibling-owned."
+  },
+  "sourceBoundary": {
+    "implementation": "Root is a named export from record-editor-layout.tsx. It uses Base UI useRender(defaultTagName: 'section'), forwards native section props and optional children, combines className after the source classes, and forwards the optional single-or-array section ref separately.",
+    "classes": "flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg",
+    "props": "No custom props, named React slots, state, overflow behavior, breakpoint, or fixed dimensions. `Children` is a generic Figma SLOT mapping to optional React children; className, native section props, and the single-or-array ref remain code API, not Figma variants.",
+    "publicBoundary": "The editor barrel does not export an EditorLayout namespace. The actual caller-facing compound API is RecordEditor.Root, which wraps internal Layout.Root and adds session behavior. The board makes this boundary explicit.",
+    "sizing": "Vertical Auto Layout with HUG content height. The component can FILL a confirmed bounded parent in the corresponding axis; its flex-1 source class is not a fixed-height claim. No Root-owned padding, gap, border, radius, shadow, text style, or overflow was added.",
+    "sampleContent": "The default `Caller supplied children · example only` line demonstrates the optional slot and is explicitly caller-owned sample content; it is not an internal Root child style or requirement."
+  },
+  "nativeWork": {
+    "transport": "Shared desktop broker: `node scripts/figma/triads/desktop-call.mjs /root/component_triads/editor_layout_root_design REQUEST.json`. No role-local Figma Console MCP or manual lease was used.",
+    "parentHealthConfirmation": "Shared-broker pilot PASS, confirmed by parent before native work.",
+    "nativeCallsMade": 23,
+    "nativeWritesMade": 5,
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "pages": {
+      "masters": {
+        "id": "60:2",
+        "name": "Masters",
+        "type": "PAGE"
+      },
+      "docs": {
+        "id": "6:273",
+        "name": "Components — Layout",
+        "type": "PAGE"
+      }
+    },
+    "ownedNodes": {
+      "masterBoard": {
+        "id": "170:7603",
+        "name": "EditorLayout.Root / Master",
+        "type": "FRAME",
+        "pageId": "60:2",
+        "bounds": {
+          "x": 2240,
+          "y": 19700,
+          "width": 1048,
+          "height": 148
+        }
+      },
+      "component": {
+        "id": "170:7606",
+        "name": "EditorLayout.Root",
+        "type": "COMPONENT",
+        "parentId": "170:7603",
+        "pageId": "60:2"
+      },
+      "childrenSlot": {
+        "id": "170:7607",
+        "name": "Children",
+        "type": "SLOT",
+        "parentId": "170:7606",
+        "pageId": "60:2"
+      },
+      "callerSampleText": {
+        "id": "170:7608",
+        "name": "Caller supplied children · example only",
+        "type": "TEXT",
+        "parentId": "170:7607",
+        "pageId": "60:2"
+      },
+      "docsBoard": {
+        "id": "170:8081",
+        "name": "EditorLayout.Root",
+        "type": "FRAME",
+        "pageId": "6:273",
+        "bounds": {
+          "x": 1120,
+          "y": 4018,
+          "width": 1048,
+          "height": 1080
+        }
+      },
+      "titleRow": {
+        "id": "170:8082",
+        "name": "Title row · EditorLayout.Root",
+        "type": "FRAME",
+        "parentId": "170:8081"
+      },
+      "title": {
+        "id": "170:8083",
+        "name": "EditorLayout.Root title",
+        "type": "TEXT",
+        "parentId": "170:8082"
+      },
+      "codeSync": {
+        "id": "170:8084",
+        "name": "Doc / Code sync · EditorLayout.Root",
+        "type": "INSTANCE",
+        "parentId": "170:8082",
+        "mainComponentId": "56:9"
+      },
+      "sourceBoundarySummary": {
+        "id": "170:8085",
+        "name": "Source and API boundary · EditorLayout.Root",
+        "type": "TEXT",
+        "parentId": "170:8081"
+      },
+      "internalApiLabel": {
+        "id": "170:8126",
+        "name": "Internal module usage label",
+        "type": "TEXT",
+        "parentId": "170:8081"
+      },
+      "internalApiExample": {
+        "id": "170:8086",
+        "name": "Doc / Code example · internal Layout.Root module usage",
+        "type": "INSTANCE",
+        "parentId": "170:8081",
+        "mainComponentId": "38:56"
+      },
+      "rootPartLabel": {
+        "id": "170:8127",
+        "name": "Root part specimen label",
+        "type": "TEXT",
+        "parentId": "170:8081"
+      },
+      "rootPartInstance": {
+        "id": "170:8128",
+        "name": "EditorLayout.Root · optional children specimen",
+        "type": "INSTANCE",
+        "parentId": "170:8081",
+        "mainComponentId": "170:7606"
+      },
+      "rootApiNote": {
+        "id": "170:8131",
+        "name": "Root API and sizing note",
+        "type": "TEXT",
+        "parentId": "170:8081"
+      },
+      "manualSyncNote": {
+        "id": "170:8132",
+        "name": "Manual source status note",
+        "type": "TEXT",
+        "parentId": "170:8081"
+      },
+      "consumerCompositionLabel": {
+        "id": "170:8133",
+        "name": "Consumer API composition label",
+        "type": "TEXT",
+        "parentId": "170:8081"
+      },
+      "consumerCompositionExample": {
+        "id": "170:8134",
+        "name": "Doc / Code example · EditorPane RecordEditor.Root composition",
+        "type": "INSTANCE",
+        "parentId": "170:8081",
+        "mainComponentId": "38:56"
+      }
+    },
+    "actualAncestry": {
+      "masterBoard": [
+        "170:7603",
+        "60:2"
+      ],
+      "component": [
+        "170:7606",
+        "170:7603",
+        "60:2"
+      ],
+      "childrenSlot": [
+        "170:7607",
+        "170:7606",
+        "170:7603",
+        "60:2"
+      ],
+      "docsBoard": [
+        "170:8081",
+        "6:273"
+      ],
+      "rootPartInstance": [
+        "170:8128",
+        "170:8081",
+        "6:273"
+      ]
+    },
+    "properties": {
+      "component": {
+        "definitions": {
+          "Children#170:0": {
+            "type": "SLOT",
+            "preferredValues": []
+          }
+        },
+        "variants": 0,
+        "customProps": 0
+      },
+      "childrenSlot": {
+        "fillCount": 0,
+        "strokesCount": 0,
+        "itemSpacing": 0,
+        "padding": 0,
+        "layoutMode": "VERTICAL",
+        "layoutSizingVertical": "HUG",
+        "limitViolations": []
+      },
+      "codeSync": {
+        "sourceProperty": "Source#38:4",
+        "sourceValue": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "statusProperty": "Status",
+        "statusValue": "Synced",
+        "statusTruth": "Manual reviewed status; the docs explicitly say it is not a live Figma/Git watcher."
+      },
+      "docCodeExampleProperty": "Code#38:5"
+    },
+    "tokens": {
+      "rootBackground": {
+        "variableId": "VariableID:6:207",
+        "collectionId": "VariableCollectionId:6:97",
+        "name": "Theme/color/bg",
+        "explicitMode": "Dark",
+        "darkModeId": "6:6",
+        "resolvedColor": "#1A1A19",
+        "lightModeId": "6:7",
+        "lightValue": "#F5F5F4",
+        "rootBoundVariables": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:207"
+          }
+        ]
+      },
+      "modeApplication": "Explicit Theme Dark is set on the master board/component and docs board/root instance, matching the CMS Dark-only app."
+    },
+    "examples": {
+      "internalModuleUsage": "import * as Layout from \"./record-editor-layout\";\n\n<Layout.Root aria-label=\"Article editor\">\n  {children}\n</Layout.Root>",
+      "consumerComposition": "<RecordEditor.Root id=\"record-editor\">\n  <RecordEditor.Header>\n    <RecordEditor.Heading>\n      <RecordEditor.Back />\n      <RecordEditor.Title>\n        <RecordEditor.StatusLine>\n          <RecordEditor.SaveState />\n          <RecordEditor.LiveState />\n          <RecordEditor.CompactIssueNavigation />\n        </RecordEditor.StatusLine>\n      </RecordEditor.Title>\n    </RecordEditor.Heading>\n    <RecordEditor.Actions>\n      <RecordEditor.Status />\n      <RecordEditor.PublishActions />\n      <RecordEditor.SaveButton />\n      <RecordEditor.MoreActions />\n    </RecordEditor.Actions>\n  </RecordEditor.Header>\n  <RecordEditor.Alerts />\n  <RecordEditor.Content />\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>"
+    },
+    "recursiveAudit": {
+      "master": {
+        "totalNodes": 6,
+        "gridNodes": [],
+        "fixedVerticalContent": [],
+        "verticalAutoLayoutFramesWithFixedPrimaryAxis": []
+      },
+      "docs": {
+        "totalNodes": 20,
+        "gridNodes": [],
+        "fixedVerticalContent": [],
+        "verticalAutoLayoutFramesWithFixedPrimaryAxis": []
+      },
+      "contentHeight": "Board, component, slot, and code/document content are HUG/AUTO; the Root instance is HUG because this example does not have an explicitly bounded vertical parent.",
+      "fixedDimensionClaim": "None. The sample child content supplies the 16px Root instance height; the component has no fixed vertical sizing."
+    },
+    "renderEvidence": {
+      "masterBoard": "root-master.png",
+      "docsBoard": "editor-layout-root-docs.png",
+      "visualReview": "The final Docs board shows title/source/status, the internal API code sample, generic Root children specimen, Root's API/sizing note, the manual sync note, and the exact RecordEditor.Root consumer composition. It has no clipping, overlap, or unexpected Root decoration. Root's same-as-canvas dark surface is intentionally not outlined."
+    },
+    "preservedNodes": [
+      "69:414",
+      "63:1659",
+      "12:99",
+      "12:108",
+      "69:404"
+    ],
+    "removedNodes": "Only descendants of the new EditorSection clone were removed to replace its unrelated example/anatomy; the original EditorSection board and its component masters remain untouched.",
+    "scriptsAndResponses": [
+      "inspect-template-current.js / inspect-template-current.response.json",
+      "inspect-current-master-area.js / inspect-current-master-area.response.json",
+      "inspect-current-docs-area.js / inspect-current-docs-area.response.json",
+      "create-root-master.js / create-root-master.response.json",
+      "fix-root-master-dark-mode.js / fix-root-master-dark-mode.response.json",
+      "fix-root-slot-fill.js / fix-root-slot-fill.response.json",
+      "create-root-docs.js / create-root-docs.response.json",
+      "name-root-doc-title.js / name-root-doc-title.response.json",
+      "audit-root-master.js / audit-root-master.response.json",
+      "audit-root-docs.js / audit-root-docs.response.json",
+      "screenshot-root-master.request.json / screenshot-root-master.response.json",
+      "screenshot-root-docs.request.json / screenshot-root-docs.response.json"
+    ],
+    "brokerRequestIds": [
+      "0001794100846843-45f7a6e0-f1c7-4f96-af66-520c77cafea9",
+      "0001794100910419-459b74a1-8ec7-4be7-a5af-ba669c38dfa1",
+      "0001794100921771-aea17ad1-ee51-4b01-a16e-98b7e14baa49",
+      "0001794101199408-f630feb7-d2b8-4a09-bb43-f011471a18f7",
+      "0001794101271364-3bd120f7-8595-48b2-b50a-81ff714533d1",
+      "0001794101800207-7391cb13-b13a-41c8-be0b-1a7a80cc6aeb",
+      "0001794101723167-33ec8634-472a-4ed3-aa38-24e4fc43c93c",
+      "0001794101928597-4ba901ce-ad04-44aa-a98e-9e66b75976d9",
+      "0001794101970510-39d423f6-f387-4c13-8a8b-502d323c8b91",
+      "0001794102013566-283a7aee-b633-483e-8b25-ba1660cc8a47"
+    ]
+  },
+  "knownLimitations": [
+    "The RecordEditor.Root family assembly is an exact editable code example. This Root triad did not build an actual four-part Header/Body/Footer composition because sibling triads own those nodes and their designs were still in progress.",
+    "The first Root specimen exposed Figma's default white slot fill. That source-unmatched fill was cleared from the owned Children slot; the current screenshot shows the dark token-bound Root surface. The earlier before-fix screenshots and responses are retained with explicit filenames.",
+    "The initial docs mutation request failed at syntax compilation and made no canvas change; the request was corrected and the later write succeeded. Its broker response is retained as create-root-docs.failed.response.json."
+  ],
+  "handoff": {
+    "verifier": "Independent verifier should inspect current node IDs 170:7603, 170:7606, 170:7607, 170:8081, 170:8084, 170:8086, 170:8128, and 170:8134, compare to current code artifact revision 1, verify screenshot provenance and recursive sizing, and respect the sibling ownership boundary.",
+    "parent": "Merge only this Root-owned node/evidence mapping into the shared ledger; do not promote the family code example into a claim that EditorLayout is a public barrel namespace."
+  }
+}

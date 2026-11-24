@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "task": "toast_provider",
+  "role": "verify",
+  "status": "PASS",
+  "scope": "ToastProvider public provider/hook documentation and its editable sync metadata. The private Toast card is tracked separately as an internal composition.",
+  "artifactRefs": {
+    "code": "/tmp/three-acts-figma-triads/toast_provider/code.json",
+    "codeSha256": "d5b0b93fab956b7943117cf9e4de52315ea3e70209a30c44abb31ee846c50055",
+    "design": "/tmp/three-acts-figma-triads/toast_provider/design.json",
+    "designSha256": "80ad20d7dadb1efb1a5d3fd2f91162e5134ddc6d95a1c7c3a3d8ef023666345a"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "scopeAssertions": [
+      {
+        "nodeId": "70:225",
+        "ancestorPageId": "6:274",
+        "pageName": "Components — Overlays",
+        "lockScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:274",
+        "result": "PASS"
+      },
+      {
+        "nodeId": "70:238",
+        "ancestorPageId": "6:274",
+        "pageName": "Components — Overlays",
+        "lockScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:274",
+        "result": "PASS"
+      },
+      {
+        "nodeId": "13:124",
+        "ancestorPageId": "60:2",
+        "pageName": "Masters",
+        "lockScope": "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+        "result": "PASS"
+      }
+    ],
+    "liveScreenshots": [
+      {
+        "path": "/tmp/three-acts-figma-triads/toast_provider/verify-board.png",
+        "nodeId": "70:225",
+        "dimensions": "1048x464"
+      },
+      {
+        "path": "/tmp/three-acts-figma-triads/toast_provider/verify-master.png",
+        "nodeId": "13:124",
+        "dimensions": "1000x42"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Public source/API truth",
+      "status": "PASS",
+      "evidence": [
+        "apps/cms/src/components/atoms/toast.tsx:54-65 exports ToastProvider({ children }) and wraps children in Toast.Provider(timeout=0, limit=4), Toast.Portal, Toast.Viewport, and private ToastList.",
+        "apps/cms/src/components/atoms/toast.tsx:67-99 keeps ToastList, Root, Title, Description, and Close private; the Figma board says cards are internal and not exported.",
+        "apps/cms/src/components/atoms/toast.tsx:9-23,101-152 exposes ToastTone, ToastOptions, and useToast().push/update/dismiss; the Figma summary names those APIs without inventing a public Toast, trigger, or action slot."
+      ]
+    },
+    {
+      "name": "Editable code example and source path",
+      "status": "PASS",
+      "evidence": [
+        "Live node 70:233 is an INSTANCE of Doc / Code example 38:56; its Code#38:5 text property is overridden with the provider JSX and NoticeToasts excerpt.",
+        "The live snippet begins <ToastProvider>{children}</ToastProvider> and its consumer excerpt calls useToast().push with the source's success tone and 4000ms duration from apps/cms/src/screens/cms-workspace.tsx:251-265.",
+        "Live node 70:228 exposes editable component property Source#38:4 = components/atoms/toast.tsx, matching the public implementation path. Status = Code ahead is an editable variant property bound to main component variant 56:17."
+      ]
+    },
+    {
+      "name": "Honest CodeSync state",
+      "status": "PASS",
+      "evidence": [
+        "The design board and live CodeSync instance both show Code ahead, not Synced.",
+        "The source renders optional Description and a labeled Close control, which the linked internal card master does not yet show; this difference is explicitly disclosed by the status and board text."
+      ]
+    },
+    {
+      "name": "Layout, typography, and render",
+      "status": "PASS",
+      "evidence": [
+        "Board 70:225 is 1048x464 with VERTICAL Auto Layout, primaryAxisSizingMode=AUTO, and layoutSizingVertical=HUG. Code example 70:233 and its text are HUG vertically; the summary text auto-resizes by HEIGHT.",
+        "Live text styles are title Inter Semi Bold 20/28, body Inter Regular 12/16, and code JetBrains Mono Regular 11.5/18.",
+        "The recursively inspected board tree contains only HORIZONTAL, VERTICAL, or NONE layout modes; no GRID mode or fixed-height content container was found.",
+        "The live 1048x464 board render matches the Preflight documentation pattern: title and status/source, concise summary, editable code example, then a separately labeled internal specimen; no clipping or overlap is visible."
+      ]
+    },
+    {
+      "name": "Token aliases and styles",
+      "status": "PASS",
+      "evidence": [
+        "Board, code example, labels, badge, and specimen retain live Theme variable aliases: color/bg (VariableID:6:207), color/surface (6:208), color/line (6:210), color/line-strong (6:211), color/text (6:216), color/muted (6:217), and color/pending (6:226).",
+        "Each resolved variable belongs to Theme with Dark and Light modes and has the existing FRAME_FILL, SHAPE_FILL, TEXT_FILL, and STROKE_COLOR scopes. No variables, styles, or shared masters were modified for this task."
+      ]
+    },
+    {
+      "name": "Headless provider presentation",
+      "status": "PASS",
+      "evidence": [
+        "The board presents the provider wrapper and real hook consumer as code, with no invented provider UI component or callable Toast card API.",
+        "The visual Toast specimen is separately labeled and the summary explicitly identifies toast cards as internal."
+      ]
+    }
+  ],
+  "separateInternalCompositionFinding": {
+    "status": "FAIL_OPEN_SEPARATE_TASK",
+    "ownerTask": "toast_composition",
+    "ownerStatus": "No toast_composition design or verify process/artifact was present in the live roster when inspected.",
+    "evidence": [
+      "Source apps/cms/src/components/atoms/toast.tsx:74-95 renders tone-specific icons, Toast.Title, optional Toast.Description, and Toast.Close aria-label=\"Dismiss notification\".",
+      "Live master 13:124 on PAGE 60:2 has only the Label#13:5 text property, an AlertCircle frame and title text; it has no Description, Close, or tone variants, measures 1000x42, and has no popup effect. Its live screenshot is verify-master.png.",
+      "Master description 13:124 says 'optional action', but source ToastOptions and ToastList provide no action API or action slot. The existing documentation board correctly keeps Code ahead and says the cards are internal."
+    ],
+    "handoff": "Sent this concrete internal-card finding to /root/component_triads for routing to the toast_composition owner. This verifier did not mutate Figma."
+  },
+  "limitations": [
+    "PASS applies to the ToastProvider public documentation and its honest Code ahead state. The internal Toast renderer remains an explicit code-ahead gap owned by toast_composition; this report does not treat that private renderer as a public Toast API.",
+    "No product source, tests, or Figma nodes were modified."
+  ]
+}

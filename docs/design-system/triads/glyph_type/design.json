@@ -1,0 +1,335 @@
+{
+  "artifact": "design",
+  "task": "glyph_type",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-08",
+  "decision": "preserved_existing_master_and_added_owned_glyph_documentation",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "target": {
+      "id": "17:204",
+      "name": "Icon/Type",
+      "type": "COMPONENT"
+    },
+    "page": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons",
+      "assertion": "PASS — live ancestry for 17:204 ends on its registered Icons page 46:79."
+    },
+    "ancestry": [
+      {
+        "id": "17:204",
+        "name": "Icon/Type",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:71",
+        "name": "Icon/Type",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:913",
+        "name": "Icon row 4",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "currentPageAtInspection": {
+      "id": "60:2",
+      "name": "Masters"
+    },
+    "scopeResolution": "Target was read by ID and its actual ancestors resolved before mutation; it is on the registered Icons page even though the active Figma page differed."
+  },
+  "master": {
+    "id": "17:204",
+    "name": "Icon/Type",
+    "type": "COMPONENT",
+    "bounds": {
+      "width": 16,
+      "height": 16
+    },
+    "layout": {
+      "mode": "HORIZONTAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG"
+    },
+    "componentProperties": "None. Type remains a static decorative SVG glyph.",
+    "vectors": [
+      {
+        "id": "17:206",
+        "sourcePath": "M12 4v16",
+        "liveLocalPath": "M 0 0 L 0 10.666666984558105",
+        "transform": {
+          "x": 8,
+          "y": 2.666654109954834
+        },
+        "bounds": {
+          "width": 0,
+          "height": 10.666666984558105
+        },
+        "stroke": "1px, ROUND cap, ROUND join, CENTER alignment",
+        "boundVariableId": "VariableID:6:216"
+      },
+      {
+        "id": "17:207",
+        "sourcePath": "M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2",
+        "liveLocalPath": "rounded top bar converted to native vector path; see live-inspect.response.json and final-audit.response.json",
+        "transform": {
+          "x": 2.666691780090332,
+          "y": 2.666654109954834
+        },
+        "bounds": {
+          "width": 10.666666984558105,
+          "height": 2
+        },
+        "stroke": "1px, ROUND cap, ROUND join, CENTER alignment",
+        "boundVariableId": "VariableID:6:216"
+      },
+      {
+        "id": "17:208",
+        "sourcePath": "M9 20h6",
+        "liveLocalPath": "M 0 0 L 4 0",
+        "transform": {
+          "x": 6,
+          "y": 13.333345413208008
+        },
+        "bounds": {
+          "width": 4,
+          "height": 0
+        },
+        "stroke": "1px, ROUND cap, ROUND join, CENTER alignment",
+        "boundVariableId": "VariableID:6:216"
+      }
+    ],
+    "sourceMapping": "The source 24-unit paths are represented at a uniform 16/24 scale. The top bar becomes a rounded native vector outline; node 17:207 retains one source primitive.",
+    "instanceIdentity": "Preserved. Master 17:204 and vector IDs 17:206–17:208 were not mutated or replaced."
+  },
+  "sourceAndDesignReconciliation": {
+    "source": "lucide-react 1.43.0 named Type export; 24×24 viewBox, fill none, stroke currentColor, default strokeWidth 2 with round caps/joins, and three source path primitives.",
+    "donor": "scripts/figma/icons.json contains the same three path commands; its serialized #000000 is a donor placeholder and not the React runtime color.",
+    "productUsage": "Code contract searched source outside node_modules and generated runtime, found no Type, TypeIcon, or <Type /> product callsite. Nearby formatting toolbar does not use Type.",
+    "example": "The displayed import and <Type aria-hidden=\"true\" size={13} /> snippet is explicitly an API illustration only; 13px is not attributed to a Type callsite.",
+    "target": "Canonical icon catalog master is 16×16 with 1px optical stroke and bound Theme/color/text foreground. This is Design ahead of the Lucide default; family size range/common size are not asserted as Type usage.",
+    "accessibilityAndApi": "Decorative, stateless glyph. No Type-specific actions, variants, or curated slot API. The Lucide SVG can receive generic SVG props and defaults aria-hidden when no accessible SVG content is passed."
+  },
+  "documentation": {
+    "board": {
+      "id": "47:2",
+      "name": "Icons",
+      "pageId": "46:79"
+    },
+    "section": {
+      "id": "170:7429",
+      "name": "Glyph documentation · Icon/Type",
+      "bounds": {
+        "width": 1216,
+        "height": 212
+      },
+      "layout": "VERTICAL Auto Layout, AUTO primary axis, FILL width, HUG height; appended as a distinct child section on the existing Icons board."
+    },
+    "titleAndStatus": {
+      "rowId": "170:7430",
+      "titleTextId": "170:7431",
+      "title": "Icon/Type",
+      "statusInstanceId": "170:7432",
+      "status": "Design ahead",
+      "sourceLayerId": "I170:7432;56:16",
+      "editableSourceProperty": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/type.mjs · scripts/figma/icons.json"
+    },
+    "sourceNoteId": "170:7436",
+    "individualExample": {
+      "rowId": "170:7437",
+      "columnId": "170:7438",
+      "specimenRowId": "170:7440",
+      "linkedInstanceId": "170:7441",
+      "masterId": "17:204",
+      "noteId": "170:7446",
+      "description": "Icon/Type · 16×16 · 1px · decorative"
+    },
+    "apiIllustration": {
+      "columnId": "170:7447",
+      "headingId": "170:7448",
+      "noteId": "170:7449",
+      "note": "Illustrative only · no Type product import/render callsite was found.",
+      "codeExampleInstanceId": "170:7450",
+      "codeTextId": "I170:7450;38:57",
+      "mainComponentId": "38:56",
+      "jsx": "import { Type } from \"lucide-react\";\n\n<Type aria-hidden=\"true\" size={13} />"
+    },
+    "editableSourceAndCode": true,
+    "sharedMastersMutated": false
+  },
+  "layoutAndConstraints": {
+    "actualGridFramesInOwnedSection": 0,
+    "sectionSizing": "Vertical Auto Layout with HUG height. Title/status, source note, examples row, columns, and code example use HUG vertical sizing; text containers grow to their content.",
+    "fixedGeometry": "Only the linked 16×16 intrinsic Type glyph/vector geometry remains fixed. All containing documentation and code containers are HUG in height.",
+    "externalGridAudit": "A broad page findAll scan failed on an unrelated stale nested node I152:6536;17:83 in another existing specimen. The owned section subtree is H/V Auto Layout with no GRID; prior Icons family verification reports zero GRID frames for the catalog page."
+  },
+  "changes": {
+    "createdNodeIds": [
+      "170:7429",
+      "170:7430",
+      "170:7431",
+      "170:7432",
+      "I170:7432;56:14",
+      "I170:7432;56:15",
+      "I170:7432;56:16",
+      "170:7436",
+      "170:7437",
+      "170:7438",
+      "170:7439",
+      "170:7440",
+      "170:7441",
+      "I170:7441;17:205",
+      "I170:7441;17:206",
+      "I170:7441;17:207",
+      "I170:7441;17:208",
+      "170:7446",
+      "170:7447",
+      "170:7448",
+      "170:7449",
+      "170:7450",
+      "I170:7450;38:57"
+    ],
+    "mutatedNodeIds": [
+      "47:2",
+      "170:7429",
+      "170:7432",
+      "170:7450"
+    ],
+    "deletedNodeIds": [],
+    "reason": "Added one owned Icon/Type documentation section, reusing shared Doc/CodeSync and Doc/CodeExample instances and one linked instance of the Type master. Existing component masters and siblings remain intact.",
+    "productSourceFilesChanged": false,
+    "globalFigmaStateOverwritten": false,
+    "masterMutation": false,
+    "bridgeCalls": [
+      {
+        "purpose": "target ancestry and vector inspection",
+        "request": "live-inspect.request.json",
+        "response": "live-inspect.response.json",
+        "nativeSuccess": true
+      },
+      {
+        "purpose": "catalog cell render",
+        "request": "live-master-screenshot.request.json",
+        "response": "live-master-screenshot.response.json",
+        "image": "live-master.png",
+        "nativeSuccess": true
+      },
+      {
+        "purpose": "owned docs section creation",
+        "request": "create-docs.request.json",
+        "response": "create-docs.response.json",
+        "nativeSuccess": true,
+        "note": "The call added the section and its children but returned an internal guard failure after the code template used a differently named text layer. The owned section was inspected before the focused correction; no duplicate was created."
+      },
+      {
+        "purpose": "editable JSX correction",
+        "request": "fix-doc-code.request.json",
+        "response": "fix-doc-code.response.json",
+        "nativeSuccess": true
+      },
+      {
+        "purpose": "final owned state audit",
+        "request": "final-audit-narrow.request.json",
+        "response": "final-audit.response.json",
+        "nativeSuccess": true
+      },
+      {
+        "purpose": "section render",
+        "request": "live-doc-screenshot.request.json",
+        "response": "live-doc-screenshot.response.json",
+        "image": "live-docs.png",
+        "nativeSuccess": true
+      }
+    ]
+  },
+  "statePatch": {
+    "pages": {
+      "Icons": "46:79"
+    },
+    "documentation": {
+      "Icons": "47:2",
+      "Glyph documentation · Icon/Type": "170:7429"
+    },
+    "components": {
+      "Icon/Type": "17:204"
+    },
+    "nodes": {
+      "GlyphType/IndividualInstance": "170:7441",
+      "GlyphType/CodeExample": "170:7450"
+    },
+    "masterMutation": false,
+    "patchType": "documentation section and linked example only; no master geometry or global ledger mutation"
+  },
+  "visualReview": {
+    "liveMasterScreenshot": "live-master.png",
+    "masterNodeId": "47:71",
+    "masterDimensions": "131×40",
+    "sectionScreenshot": "live-docs.png",
+    "sectionNodeId": "170:7429",
+    "sectionDimensions": "1216×212",
+    "screenshotScale": 1.2894736842105263,
+    "observations": [
+      "The catalog cell shows the Type glyph and Type label without clipping.",
+      "The section title, Design ahead badge, and editable source path are visible in the live render.",
+      "The source note reconciles the 24×24/2-unit currentColor source with the 16×16/1px token-bound catalog master and states that no Type product caller was found.",
+      "The linked glyph specimen and API-only note are visible side by side; the short Type code example is legible in its native code card.",
+      "No overlap or clipping is visible in the owned section export."
+    ],
+    "provenance": "PNG images exported directly from the active Figma document through the shared Desktop Bridge plugin_export_async."
+  },
+  "validation": {
+    "targetResolvesAndNameMatches": "PASS — live node 17:204 is COMPONENT Icon/Type.",
+    "requestedPageMatchesActualAncestor": "PASS — actual ancestry ends at registered page 46:79 Icons.",
+    "sourcePrimitiveCount": "PASS — three live native VECTOR nodes match the three Type source path primitives.",
+    "canonicalDimensionsAndStroke": "PASS — master is 16×16; all three vector nodes use a 1px stroke with ROUND caps and joins.",
+    "sharedForegroundVariable": "PASS — each Type vector stroke paint binds to VariableID:6:216; shared Icons evidence resolves it as Theme/color/text / color/text.",
+    "preservedMasterIdentity": "PASS — target and vector IDs 17:204 and 17:206–17:208 remain in place; no vector was redrawn or detached.",
+    "sourceSizingTruth": "PASS — Design ahead status is explicit; no Type-specific size usage is invented and the 13px snippet is labeled API illustration only.",
+    "ownershipAndAccessibility": "PASS — the glyph is documented as decorative and stateless; no public slot, state, or caller composition is invented.",
+    "docsSection": "PASS — distinct Type section appended to Icons board; CodeSync and CodeExample remain linked reusable instances with editable text properties.",
+    "ownedSectionSizing": "PASS — section/containers are HUG vertically and use nested H/V Auto Layout; owned subtree contains zero GRID frames.",
+    "renderedProof": "PASS — fresh live Figma exports exist for catalog cell 47:71 and owned documentation section 170:7429.",
+    "pageWideGridAudit": "INCONCLUSIVE — page-level traversal failed on unrelated stale descendant I152:6536;17:83. Existing Icons family verification PASS reports no GRID across the Icons page."
+  },
+  "evidence": {
+    "sourceContract": "output/figma/.triad-runtime/glyph_type/code.json",
+    "liveInspect": "output/figma/.triad-runtime/glyph_type/live-inspect.response.json",
+    "finalAudit": "output/figma/.triad-runtime/glyph_type/final-audit.response.json",
+    "screenshotResponses": [
+      "output/figma/.triad-runtime/glyph_type/live-master-screenshot.response.json",
+      "output/figma/.triad-runtime/glyph_type/live-doc-screenshot.response.json"
+    ],
+    "livePngs": [
+      "output/figma/.triad-runtime/glyph_type/live-master.png",
+      "output/figma/.triad-runtime/glyph_type/live-docs.png"
+    ]
+  },
+  "openIssues": [
+    "The page-wide GRID scan could not complete due to an unrelated stale nested node reference. Verify role may independently inspect the page with a traversal that skips stale descendants; the owned Type section itself has been structurally inspected and contains no GRID frames."
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "task": "detail_row",
+  "title": "DetailRow",
+  "role": "design",
+  "status": "ready_for_verification",
+  "authority": "Source-backed documentation board for the existing DetailRow wrapper; no standalone master created.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/detail_row/code.json",
+    "sha256": "c91688899f652616f22da90ff55ffca4eff26d12f1dbd50e07563653165a1a91"
+  },
+  "scope": {
+    "figmaFileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "6:273",
+      "name": "Components — Layout"
+    },
+    "documentationBoard": {
+      "id": "132:3358",
+      "name": "DetailRow",
+      "bounds": {
+        "x": 4544,
+        "y": 890,
+        "width": 1048,
+        "height": 730
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "layoutSizingVertical": "HUG",
+        "boardGap": 24,
+        "boardGapVariableId": "VariableID:6:161"
+      }
+    },
+    "existingTemplate": {
+      "id": "103:1648",
+      "name": "RecordsToolbar.Title",
+      "modified": false
+    },
+    "originalPageMutation": false,
+    "componentMasterCreated": false
+  },
+  "nativeInspection": {
+    "layoutPageId": "6:273",
+    "layoutPageChildCountBefore": 12,
+    "layoutSearchForDetailRow": [],
+    "mastersPageId": "60:2",
+    "mastersSearchForDetailRow": [],
+    "ledgerFindings": "Manifest figmaKeys and figmaNodes are empty for DetailRow; the refreshed component/master maps contain no DetailRow entry.",
+    "preflightReferenceRender": "/tmp/preflight-property-list-reference.png",
+    "preflightReviewed": true,
+    "actualCallerBoardsInspected": [
+      "69:404"
+    ],
+    "templateNodesInspected": [
+      "103:1648",
+      "103:1650",
+      "103:1651",
+      "103:1655",
+      "103:1656",
+      "103:1658",
+      "103:1659"
+    ]
+  },
+  "nodeChanges": {
+    "createdNodeIds": [
+      "132:3358",
+      "132:3359",
+      "132:3360",
+      "132:3361",
+      "I132:3361;56:18",
+      "I132:3361;56:19",
+      "I132:3361;56:20",
+      "132:3362",
+      "132:3363",
+      "I132:3363;38:57",
+      "132:3377",
+      "132:3364",
+      "132:3378",
+      "132:3379",
+      "132:3380",
+      "132:3381",
+      "132:3382",
+      "132:3383",
+      "132:3384",
+      "I132:3384;38:57",
+      "132:3386",
+      "132:3387",
+      "132:3389",
+      "132:3390",
+      "132:3391",
+      "132:3392",
+      "132:3393",
+      "132:3394",
+      "132:3388",
+      "132:3395",
+      "132:3396",
+      "132:3397",
+      "132:3398",
+      "132:3399",
+      "132:3400",
+      "132:3401"
+    ],
+    "changedNodeIds": [
+      "132:3358",
+      "132:3359",
+      "132:3360",
+      "132:3362",
+      "132:3361",
+      "132:3363",
+      "132:3364",
+      "132:3377",
+      "132:3378",
+      "132:3379",
+      "132:3380",
+      "132:3381",
+      "132:3382",
+      "132:3383",
+      "132:3384",
+      "132:3386",
+      "132:3387",
+      "132:3388",
+      "132:3401",
+      "132:3389",
+      "132:3390",
+      "132:3391",
+      "132:3392",
+      "132:3393",
+      "132:3394",
+      "132:3395",
+      "132:3396",
+      "132:3397",
+      "132:3398",
+      "132:3399",
+      "132:3400"
+    ],
+    "deletedClonedNodeIds": [
+      "132:3365",
+      "I132:3365;69:143",
+      "I132:3365;69:143;132:3367"
+    ],
+    "note": "The deleted IDs were the cloned RecordsToolbar.Root example only. The source board and its instances remain unchanged."
+  },
+  "documentation": {
+    "publicApi": "One named export; required props are label: string and children: ReactNode. No variants, states, callbacks or child-part exports are shown.",
+    "description": "Required props are label: string and children: ReactNode. DetailRow renders two stacked lines with a 4px gap: the label comes first, then the value. Both use text-ui at 11.5/16; the label uses cms-subtle and wraps naturally, while the value uses cms-muted and truncates to one ellipsis line. The caller supplies width and responsive columns.",
+    "individualExample": {
+      "heading": "Internal anatomy · two-row label/value pair",
+      "codeInstanceId": "132:3363",
+      "exactJsx": "<DetailRow label=\"Item ID\">\n  <code className=\"break-all\">{id}</code>\n</DetailRow>",
+      "source": "apps/cms/src/components/editor/record-editor.tsx:959"
+    },
+    "anatomySpecimen": {
+      "frameId": "132:3378",
+      "width": 220,
+      "height": 52,
+      "gap": 4,
+      "gapVariableId": "VariableID:6:156",
+      "label": {
+        "id": "132:3379",
+        "text": "Publish status for this record in the selected collection",
+        "styleId": "S:ddc47078027102e79287d7c81312c57e352377dc,",
+        "fontSize": 11.5,
+        "lineHeight": 16,
+        "fillVariableId": "VariableID:6:218",
+        "textAutoResize": "HEIGHT"
+      },
+      "value": {
+        "id": "132:3380",
+        "text": "1e5af2d1-3c98-42ce-bf8a-e45ae9183d21",
+        "fontSize": 11.5,
+        "lineHeight": 16,
+        "fillVariableId": "VariableID:6:217",
+        "textTruncation": "ENDING",
+        "maxLines": 1
+      },
+      "widthNote": "The 220px width is only a constrained preview; DetailRow has no width prop."
+    },
+    "composedExample": {
+      "heading": "Actual caller · RecordEditor Item details",
+      "codeInstanceId": "132:3384",
+      "source": "apps/cms/src/components/editor/record-editor.tsx:954-960",
+      "exactJsx": "<EditorSection level={3} title=\"Item details\">\n  <div className=\"grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2\">\n    {publishable && status ? <DetailRow label=\"Publish status\"><StatusPill live={hasLive} status={status} /></DetailRow> : null}\n    <DetailRow label=\"Created\"><span className=\"tabular-nums\">{formatDateTime(createdAt)}</span></DetailRow>\n    <DetailRow label=\"Modified\"><span className=\"tabular-nums\">{formatDateTime(modifiedAt)}</span></DetailRow>\n    <DetailRow label=\"Item ID\"><code className=\"break-all\">{id}</code></DetailRow>\n  </div>\n</EditorSection>",
+      "compositionSpecimenId": "132:3386",
+      "rows": [
+        "132:3387",
+        "132:3388"
+      ],
+      "layout": "Vertical root with two horizontal rows; all row pairs use vertical Auto Layout. This visually matches the source grid without using Figma GRID.",
+      "breakpointNote": "The preview shows the wide layout. RecordEditor owns the one-column default, the sm two-column breakpoint, and the 24px horizontal / 16px vertical gaps. Preview values are simplified; the JSX above shows the actual StatusPill, tabular timestamps and code child."
+    }
+  },
+  "tokenAndStyleUsage": {
+    "textStyles": {
+      "productUi": {
+        "name": "CMS/UI",
+        "id": "S:ddc47078027102e79287d7c81312c57e352377dc,",
+        "size": 11.5,
+        "lineHeight": 16
+      },
+      "documentationBody": {
+        "name": "CMS/Doc/Body",
+        "id": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+        "size": 12,
+        "lineHeight": 16
+      }
+    },
+    "variables": [
+      {
+        "name": "Theme/color/subtle",
+        "id": "VariableID:6:218",
+        "role": "DetailRow label"
+      },
+      {
+        "name": "Theme/color/muted",
+        "id": "VariableID:6:217",
+        "role": "DetailRow value and explanatory copy"
+      },
+      {
+        "name": "Base/number/4",
+        "id": "VariableID:6:156",
+        "role": "DetailRow internal label/value gap"
+      },
+      {
+        "name": "Base/number/8",
+        "id": "VariableID:6:157",
+        "role": "Documentation group spacing"
+      },
+      {
+        "name": "Base/number/16",
+        "id": "VariableID:6:159",
+        "role": "Parent row spacing in the composed preview"
+      },
+      {
+        "name": "Base/number/24",
+        "id": "VariableID:6:161",
+        "role": "Documentation board and parent-column spacing"
+      }
+    ],
+    "newVariablesOrStyles": false
+  },
+  "codeSync": {
+    "instanceId": "132:3361",
+    "status": "Code ahead",
+    "sourcePath": "apps/cms/src/components/editor/detail-row.tsx",
+    "rationale": "The source export is documented with its exact API, but no corresponding DetailRow master exists in the manifest, current ledger, Layout page or Masters page. The board documents anatomy and a source caller only; no standalone reusable Figma component is claimed."
+  },
+  "checks": {
+    "sourcePublicApiPreserved": true,
+    "noInventedVariantsOrParts": true,
+    "labelThenValueOrder": true,
+    "labelNaturalWrapping": true,
+    "valueSingleLineEllipsis": true,
+    "sourceTypographyAndColors": true,
+    "sourceSpacing": true,
+    "callerOwnsWidthAndResponsiveColumns": true,
+    "truthfulCallerComposition": true,
+    "sourceStatusAndDateChildrenExplained": true,
+    "noStandaloneMasterCreated": true,
+    "docSyncAndSourceEditable": true,
+    "docCodeExamplePropertiesEditable": true,
+    "noActualGrid": true,
+    "contentHeightHugs": true,
+    "screenClippingOrOverlap": false
+  },
+  "screenshots": {
+    "final": "/tmp/three-acts-figma-triads/detail_row/design-final.png",
+    "renderedNodeId": "132:3358",
+    "renderedSize": "1048x730",
+    "reviewed": true,
+    "observations": [
+      "The title row, Code ahead status and editable source path are readable.",
+      "The two-row internal specimen shows natural label wrapping and one-line ellipsis at the constrained preview width.",
+      "The actual RecordEditor JSX is shown separately from the anatomy example; the wide two-column sample has no overlap or clipping.",
+      "The Figma tree uses only HORIZONTAL/VERTICAL Auto Layout and contains zero GRID descendants."
+    ]
+  },
+  "statePatch": {
+    "documentation": {
+      "DetailRow": "132:3358"
+    },
+    "masters": {},
+    "figmaNodes": {},
+    "note": "Merge this documentation mapping only. The global figma-state.json was not modified."
+  },
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verificationAgent": "/root/component_triads/detail_row_verify"
+  }
+}

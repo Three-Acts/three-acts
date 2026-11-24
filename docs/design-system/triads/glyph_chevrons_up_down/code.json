@@ -1,0 +1,218 @@
+{
+  "artifact": "code",
+  "task": "glyph_chevrons_up_down",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/ChevronsUpDown",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:23",
+      "catalogKey": "Icon/ChevronsUpDown",
+      "source": "/tmp/three-acts-figma-triads/manifest.json",
+      "ownership": "Keep the existing master and component ID. This source-only role did not inspect or mutate Figma."
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 25-29, 59-60; installed release 1.43.0, package ESM/type entrypoints, and React peer support"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/chevrons-up-down.mjs",
+      "evidence": "lines 10-21; icon data name chevrons-up-down, size 24, two path primitives, and default component export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 582; public ChevronsUpDown named export re-exports the icon module default; implementation name matches and is not an alias"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; icon is created as a React forwardRef component and SVG props are passed through to the shared renderer"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-53; SVG renderer defaults size 24, strokeWidth 2, currentColor; size, independent width/height, SVG props, and ref are forwarded"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; default viewBox, fill, stroke and rounded stroke cap/join attributes"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42, 4751-4761; LucideIcon SVG forwardRef prop contract and ChevronsUpDown declaration"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/select.tsx",
+      "evidence": "lines 1, 79-82; named import and sole product runtime callsite at size 13 inside BaseSelect.Icon"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 ChevronsUpDown entry; supplemental 24x24 SVG donor with the same two paths, round caps/joins and serialized black stroke; not product runtime source"
+    },
+    {
+      "path": "scripts/figma/helpers.js",
+      "evidence": "lines 20-23; Figma helper defaults icon size to 13 and scales strokeWeight as size/12"
+    },
+    {
+      "path": "scripts/figma/core.js",
+      "evidence": "line 29; creates Select state examples and calls the icon helper without size (therefore 13px default)"
+    },
+    {
+      "path": "scripts/figma/recreate-core-families.js",
+      "evidence": "line 4; Select examples create the icon at 13px"
+    },
+    {
+      "path": "scripts/figma/repair-core-variants.js",
+      "evidence": "line 5; Select examples create the icon at 13px"
+    },
+    {
+      "path": "scripts/figma/fields.js",
+      "evidence": "lines 9, 12; NumberInput and ReferenceControl design examples create the icon at 12px"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/design.json",
+      "evidence": "revision 3; existing icon family retains Icon/ChevronsUpDown at 17:23 and documents 16x16 masters, 1px optical stroke, shared foreground binding"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/verify.json",
+      "evidence": "independent family verification reports source primitive parity and PASS for 16x16, 1px, rounded cap/join and foreground binding checks"
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "evidence": "lines 168, 1566; Theme/color/text maps to VariableID:6:216 and existing catalog icon fill binding is color/text"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/ChevronsUpDown",
+    "import": "import { ChevronsUpDown } from \"lucide-react\";",
+    "publicExport": "ChevronsUpDown",
+    "publicExportPath": "lucide-react (package root); dist/esm/lucide-react.mjs:582 re-exports the implementation module default",
+    "implementationPath": "node_modules/lucide-react/dist/esm/icons/chevrons-up-down.mjs",
+    "implementationExport": "default component ChevronsUpDown",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "chevrons-up-down",
+    "componentType": "LucideIcon: React forwardRef SVG component; ref targets SVGSVGElement.",
+    "props": "LucideProps extends SVGProps<SVGSVGElement> and includes size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean. Standard SVG attributes such as className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children pass through.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "accessibility": "Lucide renders the SVG aria-hidden when no aria-*, role, or title is supplied. This glyph has no interaction or state; its parent control owns the accessible name and behavior.",
+    "slotAndVariantContract": "No curated child slot, compound API, variants or state. Generic SVG children are supported as SVGProps passthrough, not a curated icon composition API."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor in React; #000000 in the supplemental scripts/figma/icons.json donor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "m7 15 5 5 5-5"
+      },
+      {
+        "element": "path",
+        "d": "m7 9 5-5 5 5"
+      }
+    ],
+    "sourceVectorProof": "Installed Lucide icon data and the ChevronsUpDown entry in scripts/figma/icons.json both contain these two path commands in this order. The donor's fixed black stroke is not the React component color behavior."
+  },
+  "sizing": {
+    "packageDefault": "24x24 CSS px over a 24x24 viewBox",
+    "sizeProp": "size sets SVG width and height unless width or height is explicitly supplied; strokeWidth remains in source viewBox units unless absoluteStrokeWidth is enabled.",
+    "productCallsiteExplicitSizeRangePx": {
+      "minimum": 13,
+      "maximum": 13,
+      "mostCommon": 13,
+      "callsiteCount": 1
+    },
+    "productCallSites": [
+      {
+        "path": "apps/cms/src/components/atoms/select.tsx",
+        "lines": "1, 79-82",
+        "jsx": "<BaseSelect.Icon className=\"shrink-0 text-cms-subtle\">\n  <ChevronsUpDown size={13} />\n</BaseSelect.Icon>",
+        "sizePx": 13,
+        "context": "Select trigger affordance; parent BaseSelect.Trigger is flex and justify-between with gap-2."
+      }
+    ],
+    "designScriptPlacements": [
+      {
+        "path": "scripts/figma/core.js",
+        "line": 29,
+        "sizePx": 13,
+        "context": "Select states; helper default is 13px when size is omitted."
+      },
+      {
+        "path": "scripts/figma/recreate-core-families.js",
+        "line": 4,
+        "sizePx": 13,
+        "context": "Recreated Select states."
+      },
+      {
+        "path": "scripts/figma/repair-core-variants.js",
+        "line": 5,
+        "sizePx": 13,
+        "context": "Repaired Select variants."
+      },
+      {
+        "path": "scripts/figma/fields.js",
+        "line": 9,
+        "sizePx": 12,
+        "context": "NumberInput design example."
+      },
+      {
+        "path": "scripts/figma/fields.js",
+        "line": 12,
+        "sizePx": 12,
+        "context": "ReferenceControl design example."
+      }
+    ],
+    "nominalRenderedStrokeAtSize13Px": 1.083,
+    "note": "Lucide's runtime default is 24x24 / 2 viewBox units; the one product callsite explicitly renders at 13px, yielding approximately 1.08px stroke. The expected catalog master is 16x16 / 1px optical stroke. Figma example-builder callsites are separate from application runtime usage. Do not derive glyph size from the enclosing trigger or icon button."
+  },
+  "colorAndTokens": {
+    "sourceColorBehavior": "No CMS ChevronsUpDown wrapper or glyph-specific token. Lucide stroke=currentColor inherits the rendered color from the nearest CSS text color; in the Select caller, BaseSelect.Icon uses text-cms-subtle. Explicit SVG color/stroke props can override that behavior.",
+    "expectedCatalogAlias": {
+      "id": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "resolvedFigmaVariableName": "color/text",
+      "role": "shared icon foreground/stroke variable used by existing catalog masters",
+      "sourceEquivalence": "The Figma catalog explicitly binds a shared foreground variable. React uses currentColor and inherits caller styling; do not claim that every runtime glyph is explicitly Theme/color/text-bound."
+    }
+  },
+  "sharedIconsContract": {
+    "designTarget": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1
+    },
+    "targetNode": "17:23",
+    "existingMasterEvidence": "The shared Icons family design artifact retains Icon/ChevronsUpDown at node 17:23 and reports the existing masters as 16x16 / 1px with shared foreground VariableID:6:216; its verification reports source primitive parity and PASS for icon family geometry, size, stroke and binding checks. This inherited family evidence is not a new live Figma inspection by this source role.",
+    "sourceStatus": "Design ahead of source: the canonical catalog master is 16x16 with 1px optical stroke, while Lucide keeps a 24x24 viewBox and 2-unit default stroke and the product callsite uses size={13}.",
+    "handoffRecommendation": "Preserve the existing node and vector. Have design/verify compare both native paths to the installed Lucide geometry, confirm 16x16 / 1px optical stroke, round caps/joins and the Theme/color/text (VariableID:6:216) foreground binding, and record their own live Figma evidence. Do not redraw or detach the master."
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/atoms/select.tsx:79-82",
+    "jsx": "import { ChevronsUpDown } from \"lucide-react\";\n\n<BaseSelect.Icon className=\"shrink-0 text-cms-subtle\">\n  <ChevronsUpDown size={13} />\n</BaseSelect.Icon>",
+    "contract": "Exact source excerpt inside the Select trigger. BaseSelect.Trigger owns selection behavior and accessible semantics; ChevronsUpDown is decorative and Lucide defaults it to aria-hidden absent explicit accessibility props."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Keep the existing Icon/ChevronsUpDown node 17:23 and compare its two native path primitives with m7 15 5 5 5-5 and m7 9 5-5 5 5; source-role inspection did not read the live Figma node.",
+    "Confirm the master is 16x16 with 1px optical stroke, round caps/joins, and shared Theme/color/text variable VariableID:6:216; preserve the exact existing component/master rather than redrawing or detaching it.",
+    "Report the source/design difference accurately: Lucide is 24x24, viewBox 0 0 24 24 and strokeWidth 2 by default; the sole product callsite uses size={13}, while catalog design expects 16x16 / 1px optical stroke.",
+    "Use the actual Select composition as the example and keep its decorative icon separate from the trigger's selection behavior and accessible semantics.",
+    "Keep application and Figma source files unchanged; source inspection does not count as live Figma evidence."
+  ]
+}

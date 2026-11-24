@@ -1,0 +1,891 @@
+{
+  "schemaVersion": 1,
+  "task": "input",
+  "role": "design",
+  "status": "ready_for_rereview",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/input/code.json",
+    "status": "complete",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/input.tsx",
+      "apps/cms/src/components/atoms/styles.ts"
+    ],
+    "reviewReset": "Refreshed normalized Input source contract in code.json; final design pass addresses the common wellShadow, 20%-alpha Focus outline, and exact documented assembly. Independent all-state review is pending."
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": [
+      {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      {
+        "id": "6:272",
+        "name": "Components — Fields"
+      }
+    ],
+    "inputSet": {
+      "id": "61:284",
+      "name": "Input",
+      "layoutMode": "HORIZONTAL",
+      "width": 1000,
+      "height": 60,
+      "primaryAxisSizingMode": "FIXED",
+      "counterAxisSizingMode": "AUTO",
+      "itemSpacing": 8,
+      "itemSpacingVariable": "Spacing/sm",
+      "padding": 16,
+      "childTypes": [
+        "COMPONENT"
+      ],
+      "childOrder": [
+        "Input/Default",
+        "Input/Focus",
+        "Input/Error",
+        "Input/Disabled",
+        "Input/ReadOnly"
+      ],
+      "defaultVariantId": "61:274",
+      "defaultVariant": "Input/Default",
+      "statePropertyDefault": "Default",
+      "valueProperty": {
+        "name": "Value sample",
+        "propertyId": "Value sample#61:14",
+        "defaultValue": "Enter a value",
+        "sourceApiProp": false
+      }
+    },
+    "inputMasterPanel": {
+      "id": "61:285",
+      "name": "Input / Master",
+      "width": 1048,
+      "height": 144,
+      "verticalSizing": "HUG"
+    },
+    "docBoard": {
+      "id": "98:2023",
+      "name": "Input",
+      "width": 1048,
+      "height": 516,
+      "verticalSizing": "HUG",
+      "pageId": "6:272",
+      "statusClaim": "Synced (provisional pending final independent re-review)"
+    },
+    "focusTreatment": {
+      "nodeId": "61:276",
+      "source": "outline-cms-accent/20 outline-hidden focus-visible:border-cms-accent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-0",
+      "border": {
+        "weight": 1,
+        "align": "INSIDE",
+        "colorVariable": "VariableID:6:220 (Theme/color/accent)",
+        "alpha": 1
+      },
+      "outline": {
+        "representation": "DROP_SHADOW",
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "radius": 0,
+        "spread": 3,
+        "alpha": 0.2,
+        "colorVariable": "VariableID:6:220 (Theme/color/accent)",
+        "visible": true
+      },
+      "dimensions": {
+        "width": 187.2,
+        "height": 28
+      },
+      "visualCheck": "Focus sample shows the 3px 20%-accent ring at zero offset; the 1px full-accent border remains distinct and layout dimensions are unchanged."
+    },
+    "wellShadow": {
+      "styleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+      "styleName": "CMS/Well",
+      "sourceToken": "shadow-cms-well",
+      "sourceValue": "inset 0px 2px 6px rgb(0 0 0 / 0.15)",
+      "effect": {
+        "type": "INNER_SHADOW",
+        "color": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.15
+        },
+        "offset": {
+          "x": 0,
+          "y": 2
+        },
+        "radius": 6,
+        "spread": 0,
+        "visible": true,
+        "blendMode": "NORMAL"
+      },
+      "linkedVariants": [
+        "Input/Default",
+        "Input/Error",
+        "Input/Disabled",
+        "Input/ReadOnly"
+      ],
+      "focusRepresentation": "Input/Focus contains the identical well effect in its combined effect stack alongside the independent 3px focus ring; Figma clears the single effectStyleId when the additional ring is appended."
+    },
+    "paddingBindings": {
+      "resolvedOnPage": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "horizontal": {
+        "variableId": "VariableID:6:261",
+        "token": "Spacing/sm",
+        "resolvedValue": 8,
+        "fields": [
+          "paddingLeft",
+          "paddingRight"
+        ]
+      },
+      "vertical": {
+        "variableId": "VariableID:6:260",
+        "token": "Spacing/xs",
+        "resolvedValue": 4,
+        "fields": [
+          "paddingTop",
+          "paddingBottom"
+        ]
+      },
+      "variants": [
+        "61:274",
+        "61:276",
+        "61:278",
+        "61:280",
+        "61:282"
+      ],
+      "beforeAndAfterGeometry": "Each variant remains 187.2×28 with padding 8px horizontal / 4px vertical, HUG height and minHeight 28px.",
+      "docNote": "The displayed Figma text is editable sample content only; Input supplies no default value (callers may pass value or defaultValue)."
+    }
+  },
+  "inspectedIds": [
+    "61:274",
+    "61:275",
+    "61:276",
+    "61:277",
+    "61:278",
+    "61:279",
+    "61:280",
+    "61:281",
+    "61:282",
+    "61:283",
+    "61:284",
+    "61:285",
+    "67:1387",
+    "67:552",
+    "6:272",
+    "98:2023",
+    "98:2027",
+    "I98:2028;38:57"
+  ],
+  "changedIds": [
+    "61:274",
+    "61:275",
+    "61:276",
+    "61:277",
+    "61:278",
+    "61:279",
+    "61:280",
+    "61:281",
+    "61:282",
+    "61:283",
+    "61:284",
+    "61:285",
+    "98:2023",
+    "98:2026",
+    "98:2028",
+    "98:2046",
+    "98:2047",
+    "98:2051",
+    "98:2055",
+    "98:2059",
+    "98:2063",
+    "I98:2068;62:572",
+    "98:2027",
+    "I98:2028;38:57"
+  ],
+  "createdOrClonedIds": [
+    "98:2023",
+    "98:2024",
+    "98:2025",
+    "98:2026",
+    "I98:2026;56:10",
+    "I98:2026;56:11",
+    "I98:2026;56:12",
+    "98:2027",
+    "98:2028",
+    "I98:2028;38:57",
+    "98:2029",
+    "98:2046",
+    "98:2047",
+    "98:2048",
+    "98:2049",
+    "I98:2049;61:275",
+    "98:2051",
+    "98:2052",
+    "98:2053",
+    "I98:2053;61:277",
+    "98:2055",
+    "98:2056",
+    "98:2057",
+    "I98:2057;61:279",
+    "98:2059",
+    "98:2060",
+    "98:2061",
+    "I98:2061;61:281",
+    "98:2063",
+    "98:2064",
+    "98:2065",
+    "I98:2065;61:283",
+    "98:2067",
+    "98:2068",
+    "I98:2068;10:248",
+    "I98:2068;62:572",
+    "I98:2068;62:572;61:275"
+  ],
+  "statePatches": [
+    {
+      "variant": "Input/Default",
+      "componentId": "61:274",
+      "textId": "61:275",
+      "component": {
+        "clipsContent": true,
+        "height": 28,
+        "minHeight": 28,
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "effectStyleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+        "effects": [
+          {
+            "type": "INNER_SHADOW",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.15
+            },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
+            "radius": 6,
+            "spread": 0,
+            "visible": true,
+            "blendMode": "NORMAL"
+          }
+        ],
+        "padding": {
+          "left": 8,
+          "right": 8,
+          "top": 4,
+          "bottom": 4
+        },
+        "paddingBindings": {
+          "paddingLeft": "VariableID:6:261",
+          "paddingRight": "VariableID:6:261",
+          "paddingTop": "VariableID:6:260",
+          "paddingBottom": "VariableID:6:260"
+        }
+      },
+      "valueText": {
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textTruncation": "DISABLED",
+        "maxLines": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "lineHeight": 18
+      }
+    },
+    {
+      "variant": "Input/Focus",
+      "componentId": "61:276",
+      "textId": "61:277",
+      "component": {
+        "clipsContent": true,
+        "height": 28,
+        "minHeight": 28,
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "focusOutline": {
+          "representation": "DROP_SHADOW",
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 0,
+          "spread": 3,
+          "alpha": 0.2,
+          "colorVariable": "VariableID:6:220 (Theme/color/accent)",
+          "visible": true
+        },
+        "effectStyleId": "",
+        "effects": [
+          {
+            "type": "INNER_SHADOW",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.15
+            },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
+            "radius": 6,
+            "spread": 0,
+            "visible": true,
+            "blendMode": "NORMAL"
+          },
+          {
+            "type": "DROP_SHADOW",
+            "colorVariable": "VariableID:6:220 (Theme/color/accent)",
+            "alpha": 0.2,
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "radius": 0,
+            "spread": 3,
+            "visible": true,
+            "blendMode": "NORMAL"
+          }
+        ],
+        "padding": {
+          "left": 8,
+          "right": 8,
+          "top": 4,
+          "bottom": 4
+        },
+        "paddingBindings": {
+          "paddingLeft": "VariableID:6:261",
+          "paddingRight": "VariableID:6:261",
+          "paddingTop": "VariableID:6:260",
+          "paddingBottom": "VariableID:6:260"
+        }
+      },
+      "valueText": {
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textTruncation": "DISABLED",
+        "maxLines": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "lineHeight": 18
+      }
+    },
+    {
+      "variant": "Input/Error",
+      "componentId": "61:278",
+      "textId": "61:279",
+      "component": {
+        "clipsContent": true,
+        "height": 28,
+        "minHeight": 28,
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "effectStyleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+        "effects": [
+          {
+            "type": "INNER_SHADOW",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.15
+            },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
+            "radius": 6,
+            "spread": 0,
+            "visible": true,
+            "blendMode": "NORMAL"
+          }
+        ],
+        "padding": {
+          "left": 8,
+          "right": 8,
+          "top": 4,
+          "bottom": 4
+        },
+        "paddingBindings": {
+          "paddingLeft": "VariableID:6:261",
+          "paddingRight": "VariableID:6:261",
+          "paddingTop": "VariableID:6:260",
+          "paddingBottom": "VariableID:6:260"
+        }
+      },
+      "valueText": {
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textTruncation": "DISABLED",
+        "maxLines": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "lineHeight": 18
+      }
+    },
+    {
+      "variant": "Input/Disabled",
+      "componentId": "61:280",
+      "textId": "61:281",
+      "component": {
+        "clipsContent": true,
+        "height": 28,
+        "minHeight": 28,
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "effectStyleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+        "effects": [
+          {
+            "type": "INNER_SHADOW",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.15
+            },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
+            "radius": 6,
+            "spread": 0,
+            "visible": true,
+            "blendMode": "NORMAL"
+          }
+        ],
+        "padding": {
+          "left": 8,
+          "right": 8,
+          "top": 4,
+          "bottom": 4
+        },
+        "paddingBindings": {
+          "paddingLeft": "VariableID:6:261",
+          "paddingRight": "VariableID:6:261",
+          "paddingTop": "VariableID:6:260",
+          "paddingBottom": "VariableID:6:260"
+        }
+      },
+      "valueText": {
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textTruncation": "DISABLED",
+        "maxLines": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "lineHeight": 18
+      }
+    },
+    {
+      "variant": "Input/ReadOnly",
+      "componentId": "61:282",
+      "textId": "61:283",
+      "component": {
+        "clipsContent": true,
+        "height": 28,
+        "minHeight": 28,
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "effectStyleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+        "effects": [
+          {
+            "type": "INNER_SHADOW",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.15
+            },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
+            "radius": 6,
+            "spread": 0,
+            "visible": true,
+            "blendMode": "NORMAL"
+          }
+        ],
+        "padding": {
+          "left": 8,
+          "right": 8,
+          "top": 4,
+          "bottom": 4
+        },
+        "paddingBindings": {
+          "paddingLeft": "VariableID:6:261",
+          "paddingRight": "VariableID:6:261",
+          "paddingTop": "VariableID:6:260",
+          "paddingBottom": "VariableID:6:260"
+        }
+      },
+      "valueText": {
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textTruncation": "DISABLED",
+        "maxLines": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "lineHeight": 18,
+        "fillVariable": "VariableID:6:216 (color/text)"
+      }
+    }
+  ],
+  "documentation": {
+    "titleAndSync": {
+      "sourcePathDisplayed": "components/atoms/input.tsx",
+      "status": "Synced (provisional pending final independent re-review)",
+      "rationale": "The documentation uses the source FormField + Input JSX and states that the displayed Figma text is an editable illustration, not a wrapper-provided value. Input forwards caller value/defaultValue. The shared Well shadow, padding tokens, geometry, and single-line view are reconciled; independent final review is pending.",
+      "editableTextProperty": "Value sample (Figma-only; not a public Input prop)"
+    },
+    "description": "Single native input, never multiline. It fills its caller with a 28px minimum; focus and invalid styles act on the edge, while readOnly matches Default. Wrap with FormField for a visible label. A static long value clips at the right edge; a live input scrolls to keep the caret visible. The displayed Figma text is editable sample content only; Input supplies no default value (callers may pass value or defaultValue).",
+    "code": "<FormField label=\"Title\" required>\n  <Input value={title} onChange={updateTitle} required />\n</FormField>",
+    "stateExamples": [
+      "Input/Default",
+      "Input/Focus",
+      "Input/Error",
+      "Input/Disabled",
+      "Input/ReadOnly"
+    ],
+    "composedExample": {
+      "instanceId": "98:2068",
+      "formFieldWidth": 320,
+      "formFieldHeight": 72,
+      "inputInstanceId": "I98:2068;62:572",
+      "inputWidth": 320,
+      "inputHeight": 28,
+      "inputVerticalSizing": "HUG",
+      "value": "A long single-line value that does not turn an input into a textarea"
+    },
+    "layout": "Input master variants use a horizontal Auto Layout set (no GRID), with each variant filling its bounded column and HUGing content height. The Input/Fields board HUGs height at 516px after the editable-sample/no-default note, uses the page catalog 1048px width, and sits at x=1120,y=8115. The state row uses horizontal and vertical Auto Layout only; no GRID.",
+    "sampleBoundary": "The displayed Figma text is editable sample content only; Input supplies no default value (callers may pass value or defaultValue)."
+  },
+  "tokenUsage": {
+    "reused": [
+      "Existing Input source-bound color, radius, border, shadow, typography and min-height bindings",
+      "Spacing/sm on the Input variant set itemSpacing",
+      "Spacing/md and Spacing/xs on the Input documentation state row and columns",
+      "Existing Doc / Code sync and Doc / Code example components",
+      "Existing FormField and Input masters",
+      "CMS/Well shared effect style on Default, Error, Disabled and ReadOnly; matching Well effect in Focus combined stack",
+      "Spacing/sm bound to Input paddingLeft/paddingRight on all five masters",
+      "Spacing/xs bound to Input paddingTop/paddingBottom on all five masters"
+    ],
+    "changedSharedTokens": false,
+    "createdTokens": []
+  },
+  "behaviorChecks": [
+    {
+      "check": "Direct Input/Default instance with the QA long value in a 320px parent",
+      "result": "PASS",
+      "evidence": {
+        "inputWidth": 320,
+        "inputHeight": 28,
+        "minHeight": 28,
+        "valueTextWidth": 356,
+        "valueTextHeight": 18,
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textTruncation": "DISABLED",
+        "parentClipsContent": true,
+        "noWrap": true,
+        "noEllipsis": true
+      }
+    },
+    {
+      "check": "Composed FormField + Input with long value",
+      "result": "PASS",
+      "evidence": {
+        "formFieldWidth": 320,
+        "inputWidth": 320,
+        "inputHeight": 28,
+        "inputVerticalSizing": "HUG"
+      }
+    },
+    {
+      "check": "Input master variant layout",
+      "result": "PASS",
+      "evidence": {
+        "componentSetId": "61:284",
+        "layoutMode": "HORIZONTAL",
+        "variantCount": 5,
+        "childOrder": [
+          "Input/Default",
+          "Input/Focus",
+          "Input/Error",
+          "Input/Disabled",
+          "Input/ReadOnly"
+        ],
+        "statePropertyDefault": "Default",
+        "defaultVariantId": "61:274",
+        "variantSizing": "FILL width / HUG height",
+        "componentSetHeight": 60,
+        "outerMasterPanelHeight": 144
+      }
+    },
+    {
+      "check": "ReadOnly visual parity",
+      "result": "PASS",
+      "evidence": {
+        "readOnlyTextNodeId": "61:283",
+        "defaultTextNodeId": "61:275",
+        "previousVariable": "VariableID:6:217 (color/muted)",
+        "currentVariable": "VariableID:6:216 (color/text)"
+      }
+    },
+    {
+      "check": "State coverage",
+      "result": "PASS",
+      "evidence": "Default, Focus, Error, Disabled and ReadOnly render; ReadOnly now matches Default text color. Focus/Error borders and Disabled dimming are visible in the final screenshot."
+    },
+    {
+      "check": "Visual single-line render",
+      "result": "PASS",
+      "evidence": "Final screenshot shows one line clipped at the field edge, without a second line escaping the border or an ellipsis."
+    },
+    {
+      "check": "Source-matched focus-visible outline",
+      "result": "PASS",
+      "evidence": {
+        "focusVariantId": "61:276",
+        "width": 187.2,
+        "height": 28,
+        "outline": "DROP_SHADOW spread 3px, radius 0, offset 0, solid accent at 20% alpha",
+        "accentVariable": "VariableID:6:220",
+        "screenshot": "https://www.figma.com/api/mcp/asset/40a402e0-46ea-4005-b74d-7c625fec9389.png",
+        "alpha": 0.2,
+        "border": "1px full-accent border"
+      }
+    },
+    {
+      "check": "CMS/Well shadow on all five states",
+      "result": "PASS",
+      "evidence": {
+        "styleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+        "styleName": "CMS/Well",
+        "effect": {
+          "type": "INNER_SHADOW",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.15
+          },
+          "offset": {
+            "x": 0,
+            "y": 2
+          },
+          "radius": 6,
+          "spread": 0,
+          "visible": true,
+          "blendMode": "NORMAL"
+        },
+        "linkedVariants": [
+          "Input/Default",
+          "Input/Error",
+          "Input/Disabled",
+          "Input/ReadOnly"
+        ],
+        "focusVariantId": "61:276",
+        "focusStack": [
+          {
+            "type": "INNER_SHADOW",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.15
+            },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
+            "radius": 6,
+            "spread": 0,
+            "visible": true,
+            "blendMode": "NORMAL"
+          },
+          {
+            "type": "DROP_SHADOW",
+            "colorVariable": "VariableID:6:220 (Theme/color/accent)",
+            "alpha": 0.2,
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "radius": 0,
+            "spread": 3,
+            "visible": true,
+            "blendMode": "NORMAL"
+          }
+        ]
+      }
+    },
+    {
+      "check": "Focus ring source opacity and separation",
+      "result": "PASS",
+      "evidence": {
+        "focusVariantId": "61:276",
+        "border": "1px full accent (#2064EC)",
+        "outline": {
+          "type": "DROP_SHADOW",
+          "colorVariable": "VariableID:6:220 (Theme/color/accent)",
+          "alpha": 0.2,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 0,
+          "spread": 3,
+          "visible": true,
+          "blendMode": "NORMAL"
+        },
+        "width": 187.2,
+        "height": 28
+      }
+    },
+    {
+      "check": "Documentation assembly matches source",
+      "result": "PASS",
+      "evidence": {
+        "sourcePath": "scripts/figma/rebuild-core-docs.js:6",
+        "code": "<FormField label=\"Title\" required>\n  <Input value={title} onChange={updateTitle} required />\n</FormField>",
+        "codeNodeId": "I98:2028;38:57",
+        "boardWidth": 1048,
+        "boardHeight": 500
+      }
+    },
+    {
+      "check": "Input padding bindings",
+      "result": "PASS",
+      "evidence": {
+        "resolvedPage": {
+          "id": "60:2",
+          "name": "Masters"
+        },
+        "variants": [
+          "61:274",
+          "61:276",
+          "61:278",
+          "61:280",
+          "61:282"
+        ],
+        "leftAndRight": {
+          "variableId": "VariableID:6:261",
+          "token": "Spacing/sm",
+          "resolvedValue": 8
+        },
+        "topAndBottom": {
+          "variableId": "VariableID:6:260",
+          "token": "Spacing/xs",
+          "resolvedValue": 4
+        },
+        "geometry": "All five remain 187.2×28, FILL/HUG, minHeight28."
+      }
+    },
+    {
+      "check": "Editable text sample and source default boundary",
+      "result": "PASS",
+      "evidence": {
+        "noteNodeId": "98:2027",
+        "note": "The displayed Figma text is editable sample content only; Input supplies no default value (callers may pass value or defaultValue).",
+        "masterTextProperty": "Value sample#61:14",
+        "propertyDefault": "Enter a value",
+        "sourceBoundary": "Input does not supply a default; callers may pass value or defaultValue.",
+        "masterPage": {
+          "id": "60:2",
+          "name": "Masters"
+        },
+        "boardPage": {
+          "id": "6:272",
+          "name": "Components — Fields"
+        }
+      }
+    }
+  ],
+  "iterations": [
+    {
+      "attempt": 1,
+      "approach": "Fixed text box to an 18px line box with textAutoResize=NONE and truncation disabled.",
+      "result": "Dimensions passed, but the screenshot showed a second wrapped line painting outside the 28px field.",
+      "disposition": "Replaced with no-wrap text plus clipping."
+    },
+    {
+      "attempt": 2,
+      "approach": "Use textAutoResize=WIDTH_AND_HEIGHT, HUG the value text, keep truncation disabled, and clip overflow at the Input component boundary.",
+      "result": "PASS: the value stays on one line, clips at the right edge with no ellipsis, and the input remains 320×28."
+    },
+    {
+      "attempt": 3,
+      "approach": "Reconcile verification findings: ReadOnly color token parity, no-Grid component set, HUG composed Input, and current board height.",
+      "result": "PASS: all four changes are reflected in live nodes and screenshots.",
+      "disposition": "Ready for independent re-review."
+    },
+    {
+      "attempt": 4,
+      "approach": "Restore Default as the first/top-left variant and map the source 3px, zero-offset Focus outline to a crisp accent spread effect.",
+      "result": "PASS: State.defaultValue and defaultVariant resolve to Input/Default; Focus renders a 3px accent ring without changing the 187.2×28 variant bounds.",
+      "disposition": "Ready for independent re-review."
+    },
+    {
+      "attempt": 5,
+      "approach": "Apply shared CMS/Well to all five state variants, preserve the independent Focus ring at 20% accent alpha, and align the docs JSX with the source assembly.",
+      "result": "PASS: resting variants link to CMS/Well; Focus has the same inner shadow plus a 3px zero-offset 20%-accent ring; exact source assembly is displayed; bounds and board size remain unchanged.",
+      "disposition": "Ready for the fresh all-state independent review."
+    },
+    {
+      "attempt": 6,
+      "approach": "Bind Input horizontal and vertical padding to existing Spacing tokens without changing numeric padding or component bounds.",
+      "result": "PASS: all five masters resolve 8px horizontal padding from Spacing/sm and 4px vertical padding from Spacing/xs; all remain 187.2×28, minHeight28, HUG vertical.",
+      "disposition": "Ready for final independent re-review."
+    },
+    {
+      "attempt": 7,
+      "approach": "Clarify the Figma-only editable value sample and rename the master text property from Label to Value sample.",
+      "result": "PASS: the board states that its sample is illustrative and has no wrapper default; the Figma property is named Value sample; exact caller assembly remains visible. Board height HUGs to 516px.",
+      "disposition": "Ready for final independent text/render review."
+    }
+  ],
+  "sourceReconciliation": {
+    "sourceDeltaNeeded": false,
+    "sourceFact": "React Input wraps a native single-line input. It sets min-h-7, w-full and 11.5px/18px typography. It has no `maxLines`, Figma textAutoResize, or ellipsis behavior. The live input can horizontally scroll its value to keep the caret visible.",
+    "staticSpecimen": "Figma uses a no-wrap text layer with the Input component clipping overflow. It is a static rendering strategy, not a React prop, and does not simulate caret scrolling. This boundary is stated in the documentation description.",
+    "readonlyParity": "ReadOnly uses the same `color/text` fill as Default because the source wrapper adds no read-only-specific visual class.",
+    "figmaOnlyExistingProperties": "The existing Figma text component property is named Label and the variant property is State. They are only used to populate/document examples; the board's JSX shows the real source API and does not claim Label or State are React props.",
+    "focusTreatment": "Source applies a full-accent 1px Focus border and a separate 3px solid outline at zero offset in cms-accent/20 (20% alpha). Figma represents the border as the 1px accent stroke and the ring as a 3px spread, zero-offset, zero-radius accent effect at 20% alpha. The CMS/Well inner shadow remains a distinct effect.",
+    "figmaValueProperty": "The Figma text property is named Value sample and is design-only. Its static default string is illustrative content; the Input wrapper supplies no value or defaultValue, though callers can pass either through the forwarded Base UI/native props."
+  },
+  "screenshots": [
+    {
+      "capturedWith": "mcp__codex_apps__figma_get_screenshot",
+      "nodeId": "61:285",
+      "width": 1048,
+      "height": 144,
+      "url": "https://www.figma.com/api/mcp/asset/6990a24c-e36d-4493-a2a8-79378a9a9864.png",
+      "visualResult": "PASS: current Master render after spacing bindings; all five states remain Default-first and HUG/min28; Focus outline remains a subtle 3px 20%-accent ring alongside the Well shadow."
+    },
+    {
+      "capturedWith": "mcp__codex_apps__figma_get_screenshot",
+      "nodeId": "98:2023",
+      "width": 1048,
+      "height": 516,
+      "url": "https://www.figma.com/api/mcp/asset/a85a3309-f383-4229-b3ef-f8b36e324854.png",
+      "visualResult": "PASS: the board explicitly identifies the Figma text as editable sample content with no wrapper default; exact FormField + Input assembly is shown; all five states render; long value is one clipped line."
+    }
+  ],
+  "scope": {
+    "onlyInputMasterAndDocumentationChanged": true,
+    "productSourceChanged": false,
+    "otherComponentsChanged": false,
+    "sharedStylesOrVariablesChanged": false
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "artifact": "design",
+  "task": "glyph_file_text",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_master_without_changes",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "requestedScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "target": {
+      "id": "17:65",
+      "name": "Icon/FileText",
+      "type": "COMPONENT",
+      "width": 16,
+      "height": 16,
+      "absoluteRenderBounds": {
+        "x": 187,
+        "y": 422,
+        "width": 16,
+        "height": 16
+      },
+      "componentPropertyDefinitions": {},
+      "prototypeReactions": 0
+    },
+    "ancestry": [
+      {
+        "id": "17:65",
+        "type": "COMPONENT",
+        "name": "Icon/FileText"
+      },
+      {
+        "id": "47:31",
+        "type": "FRAME",
+        "name": "Icon/FileText"
+      },
+      {
+        "id": "102:911",
+        "type": "FRAME",
+        "name": "Icon row 2"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "inspectedIds": [
+      "17:65",
+      "17:67",
+      "17:68",
+      "17:69",
+      "17:70",
+      "17:71",
+      "47:31",
+      "102:911",
+      "47:12",
+      "47:2",
+      "46:79",
+      "102:915",
+      "102:919",
+      "102:926",
+      "102:934"
+    ],
+    "changedIds": [],
+    "statePatch": {
+      "components": {
+        "Icon/FileText": "17:65"
+      }
+    }
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "publicExport": "FileText",
+      "viewBox": "0 0 24 24",
+      "defaultDimensions": "24x24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "defaultStrokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "paths": [
+        "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
+        "M14 2v5a1 1 0 0 0 1 1h5",
+        "M10 9H8",
+        "M16 13H8",
+        "M16 17H8"
+      ]
+    },
+    "liveMaster": {
+      "componentId": "17:65",
+      "dimensions": "16x16",
+      "vectorCount": 5,
+      "primitiveCountParity": "5 source paths to 5 native vector nodes, one-to-one",
+      "vectors": [
+        {
+          "id": "17:67",
+          "bounds": {
+            "x": 2.666673,
+            "y": 1.333346,
+            "width": 10.66667,
+            "height": 13.333337
+          },
+          "sourcePathIndex": 1
+        },
+        {
+          "id": "17:68",
+          "bounds": {
+            "x": 9.333327,
+            "y": 1.333346,
+            "width": 4,
+            "height": 4
+          },
+          "sourcePathIndex": 2
+        },
+        {
+          "id": "17:69",
+          "bounds": {
+            "x": 5.333327,
+            "y": 6,
+            "width": 1.333333,
+            "height": 0
+          },
+          "sourcePathIndex": 3
+        },
+        {
+          "id": "17:70",
+          "bounds": {
+            "x": 5.333327,
+            "y": 8.666655,
+            "width": 5.333333,
+            "height": 0
+          },
+          "sourcePathIndex": 4
+        },
+        {
+          "id": "17:71",
+          "bounds": {
+            "x": 5.333327,
+            "y": 11.333345,
+            "width": 5.333333,
+            "height": 0
+          },
+          "sourcePathIndex": 5
+        }
+      ],
+      "mapping": "All five live native paths map to the five Lucide source paths at 2/3 scale from the 24x24 viewBox into the 16x16 master. The source's rounded arc/rectangle outline is represented as the corresponding native cubic outline; the fold and three text rules retain their positions and lengths.",
+      "stroke": {
+        "weight": 1,
+        "align": "CENTER",
+        "cap": "ROUND",
+        "join": "ROUND"
+      },
+      "fills": 0
+    },
+    "sizingReconciliation": {
+      "catalogTarget": "16x16 master with 1px optical stroke",
+      "actualSourceDefault": "24x24 viewBox, size 24 and strokeWidth 2",
+      "inspectedCallerSizesPx": [
+        13,
+        14,
+        20,
+        22
+      ],
+      "status": "Design ahead of Lucide defaults and current callsite sizing; the shared Icons documentation says this explicitly. The 16px master was retained without changing source code."
+    },
+    "colorReconciliation": "Each live vector stroke binds to Theme/color/text. Lucide's runtime default remains currentColor inherited from each caller; the Figma theme binding is the catalog representation, not a claimed source token alias."
+  },
+  "tokenBindings": [
+    {
+      "property": "stroke color",
+      "nodeIds": [
+        "17:67",
+        "17:68",
+        "17:69",
+        "17:70",
+        "17:71"
+      ],
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "collectionName": "Theme",
+      "modes": [
+        "Dark",
+        "Light"
+      ],
+      "darkAlias": "VariableID:6:109 · color/neutral/efefee",
+      "lightAlias": "VariableID:6:100 · color/neutral/1a1a19",
+      "liveEvidence": "All five vector boundVariables.strokes reference VariableID:6:216; the live variable resolves as Theme/color/text with Dark and Light modes."
+    }
+  ],
+  "documentationAndOwnership": {
+    "sourceArtifact": "/tmp/three-acts-figma-triads/glyph_file_text/code.json",
+    "sharedIconsDesign": "/tmp/three-acts-figma-triads/icons/design.json revision 3",
+    "sharedIconsVerification": "/tmp/three-acts-figma-triads/icons/verify.json status PASS",
+    "existingComposition": {
+      "id": "102:915",
+      "name": "Composed example · Workspace tabs",
+      "fileSource": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+      "fileTextInstanceId": "102:934",
+      "fileTextInstanceMainComponentId": "17:65",
+      "instanceSize": "16x16",
+      "finding": "The existing catalog composition includes an editable linked FileText instance that points to the preserved master. The family board already documents the actual caller and is left unchanged."
+    },
+    "componentContract": "Single decorative SVG glyph; no FileText-specific variants, properties, interaction, custom slot or compound API. Component property definitions and reactions are both empty. Accessibility and behavior belong to the surrounding control or caller.",
+    "documentationChanges": "None. The shared Icons board already has the family-level source, sizing disclosure, editable code and composed Workspace tabs example; its ownership remains with the Icons triad.",
+    "sourceStatus": "Design ahead; not marked Synced."
+  },
+  "screenshots": {
+    "liveMasterNativeSize": {
+      "file": "/tmp/three-acts-figma-triads/glyph_file_text/live-master.png",
+      "dimensions": "16x16",
+      "capture": "Official Figma get_screenshot for node 17:65 with contentsOnly=true."
+    },
+    "liveMasterVisualReview": {
+      "capture": "Official use_figma target.screenshot({scale:8, contentsOnly:true}) rendered at 128x128 in the tool response.",
+      "observation": "Centered FileText page silhouette, folded corner and three text rules are fully visible; no clipping or stray geometry."
+    },
+    "sharedCatalogContext": {
+      "file": "/tmp/three-acts-figma-triads/icons/after-review.png",
+      "dimensions": "1280x782",
+      "source": "Icons triad verification PASS",
+      "observation": "The FileText glyph remains visible in the labeled catalog and in the composed Workspace tabs example."
+    }
+  },
+  "sharedIconsPass": {
+    "status": "PASS",
+    "evidence": "The Icons verification independently reports 39/39 master keys resolved, preserved source vector geometry, all 16x16 with 1px strokes, Theme/color/text binding, zero GRID frames, and a linked-instance Workspace tabs composition."
+  },
+  "validation": {
+    "targetResolvesAndNameMatches": "PASS — live node 17:65 is the expected COMPONENT named Icon/FileText.",
+    "requestedScopeMatchesActualAncestor": "PASS — target ancestry reaches PAGE 46:79, Icons.",
+    "identityAndCompositionLink": "PASS — existing composition instance 102:934 resolves to main component 17:65; no node changed.",
+    "sourcePathAndPrimitiveParity": "PASS — the five native vector geometries correspond one-to-one with the five source paths at 2/3 scale.",
+    "canonicalDimensionsStrokeAndCaps": "PASS — 16x16 master; each vector is CENTER aligned, 1px, with ROUND caps and joins.",
+    "sharedForegroundBinding": "PASS — all five strokes bind to Theme/color/text, VariableID:6:216.",
+    "actualRender": "PASS — live 128x128 inline screenshot reviewed; native 16x16 capture and shared catalog render are recorded.",
+    "truthfulStatus": "PASS — source defaults/callsite sizes differ from the design target, and documentation remains Design ahead.",
+    "mutations": "None — no Figma node, shared documentation master, source file, or global ledger was modified."
+  }
+}

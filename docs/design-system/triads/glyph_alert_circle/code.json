@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "task": "glyph_alert_circle",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for the Icon/AlertCircle glyph. Figma node 17:255 is manifest ledger evidence only; no Figma access, product edits, tests, or Git operations were performed.",
+  "manifest": {
+    "id": "glyph_alert_circle",
+    "kind": "glyph",
+    "figmaKeys": [
+      "Icon/AlertCircle"
+    ],
+    "figmaNodes": {
+      "Icon/AlertCircle": "17:255"
+    },
+    "sourcePaths": [
+      "node_modules/lucide-react/package.json",
+      "scripts/figma/icons.json"
+    ],
+    "sourceScope": "Inspected installed lucide-react metadata, package-lock resolution, the AlertCircle and CircleAlert ESM icon modules and public export/type declarations, Lucide SVG defaults/rendering, the static SVG donor, and verified CMS callsites."
+  },
+  "sourceContract": {
+    "package": {
+      "name": "lucide-react",
+      "installedVersion": "1.43.0",
+      "packageVersionLocator": "node_modules/lucide-react/package.json:1-5",
+      "appDependency": "apps/cms/package.json:30 declares ^1.21.0",
+      "resolvedLockfileVersion": "package-lock.json:11232-11239 pins 1.43.0",
+      "license": "ISC"
+    },
+    "publicApi": {
+      "kind": "Lucide React SVG glyph",
+      "import": "import { AlertCircle } from \"lucide-react\";",
+      "publicNamedExport": "AlertCircle",
+      "implementationExport": "CircleAlert",
+      "publicExportIsAlias": true,
+      "publicExportLocator": "node_modules/lucide-react/dist/esm/lucide-react.mjs:42 re-exports the default from ./icons/circle-alert.mjs as AlertCircle",
+      "legacyAlias": "alert-circle",
+      "sourceIconName": "circle-alert",
+      "iconDataLocator": "node_modules/lucide-react/dist/esm/icons/circle-alert.mjs:10-19",
+      "aliasModuleLocator": "node_modules/lucide-react/dist/esm/icons/alert-circle.mjs:8 re-exports ./circle-alert.mjs",
+      "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+      "typeLocators": [
+        "node_modules/lucide-react/dist/lucide-react.d.ts:34-42 defines LucideProps and LucideIcon",
+        "node_modules/lucide-react/dist/lucide-react.d.ts:4803-4813 declares CircleAlert",
+        "node_modules/lucide-react/dist/lucide-react.d.ts:27377 exports CircleAlert as AlertCircle"
+      ],
+      "props": "Standard SVGSVGElement props (including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-*, role, title, event handlers, and children), plus size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+      "defaults": {
+        "width": 24,
+        "height": 24,
+        "viewBox": "0 0 24 24",
+        "fill": "none",
+        "stroke": "currentColor",
+        "strokeWidth": 2,
+        "strokeLinecap": "round",
+        "strokeLinejoin": "round"
+      },
+      "defaultAttributesLocator": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs:8-18",
+      "runtimeLocator": "node_modules/lucide-react/dist/esm/Icon.mjs:16-65; explicit width and height override size independently, color and strokeWidth override defaults, SVG props/ref and children are forwarded.",
+      "accessibility": "The icon is a non-interactive SVG with no component-specific label, state, or action. The three observed AlertCircle callsites explicitly pass aria-hidden=true; adjacent text or the containing status/alert context carries meaning."
+    }
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor in the React runtime; #000000 is serialized by the supplemental icons.json donor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "circle",
+        "attributes": {
+          "cx": "12",
+          "cy": "12",
+          "r": "10"
+        }
+      },
+      {
+        "element": "line",
+        "attributes": {
+          "x1": "12",
+          "x2": "12",
+          "y1": "8",
+          "y2": "12"
+        }
+      },
+      {
+        "element": "line",
+        "attributes": {
+          "x1": "12",
+          "x2": "12.01",
+          "y1": "16",
+          "y2": "16"
+        }
+      }
+    ],
+    "sourceVectorProof": "Lucide 1.43.0 circle-alert.mjs iconData and scripts/figma/icons.json AlertCircle donor both serialize one circle (12,12,r10), one vertical line from (12,8) to (12,12), and one small dot line from (12,16) to (12.01,16). The public AlertCircle export resolves to this CircleAlert implementation. The React defaults come from defaultAttributes.mjs; the donor's explicit black stroke is not the runtime color default.",
+    "donorSvg": "24x24, viewBox 0 0 24 24, no fill, stroke #000000, stroke-width 2, round linecap/linejoin; donor classes are lucide-circle-alert lucide-alert-circle."
+  },
+  "observedUsage": {
+    "sourceDefaults": "Lucide supplies a 24x24 SVG and 2-unit source stroke. size sets rendered width and height unless callers override width/height separately; strokeWidth remains expressed in the 24-unit source coordinate system unless scaling options are supplied.",
+    "alertCircleExportCallsites": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "3, 815-826",
+        "jsx": "<AlertCircle aria-hidden=\"true\" className=\"shrink-0 text-cms-draft\" size={14} />",
+        "context": "Decorative glyph in a role=alert editor status issue row, next to the issue description and optional Show field action."
+      },
+      {
+        "path": "apps/cms/src/components/workspace/top-bar.tsx",
+        "lines": "2, 86-92",
+        "jsx": "<AlertCircle aria-hidden=\"true\" className=\"text-cms-draft\" size={13} />",
+        "context": "Progress-status glyph for publishing phases other than ready or actively publishing; adjacent progress title and polite status text explain the state."
+      },
+      {
+        "path": "apps/cms/src/components/workspace/publish-review.tsx",
+        "lines": "2, 101-104",
+        "jsx": "<AlertCircle aria-hidden=\"true\" className=\"shrink-0\" size={13} />",
+        "context": "Decorative glyph in a role=alert publication review error message; the adjacent review.message supplies the text."
+      }
+    ],
+    "sameImplementationUnderCircleAlertName": [
+      {
+        "path": "apps/cms/src/components/workspace/record-table.tsx",
+        "lines": "2, 309-315",
+        "jsx": "<CircleAlert aria-hidden=\"true\" className=\"shrink-0 text-cms-draft\" size={12} />",
+        "context": "Decorative missing-related-record marker inside a tooltip; the value and screen-reader-only missing-reference text supply meaning."
+      },
+      {
+        "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+        "lines": "2, 88-100",
+        "jsx": "<CircleAlert aria-hidden=\"true\" className=\"mt-0.5 shrink-0\" size={12} />",
+        "context": "Decorative invalid-JSON-LD glyph beside the parser error text."
+      }
+    ],
+    "explicitSizesPx": [
+      12,
+      13,
+      14
+    ],
+    "explicitSizeRangePxAcrossBothPublicNames": "12-14",
+    "colorBehavior": "The React glyph inherits currentColor by default. Actual className/parent styles choose draft or danger colors; no AlertCircle color is baked into the reusable glyph. The static icons.json stroke #000000 is a Figma donor serialization.",
+    "componentBoundary": "AlertCircle represents only the SVG glyph. Alert/status semantics, text, tooltip, row, and actions belong to its callers; there is no icon-specific interaction, responsive behavior, layout, spacing, typography, or curated slot API."
+  },
+  "designReconciliation": {
+    "canonicalIconCatalog": "Coordination records the Figma catalog at 16x16 with 1px optical stroke, ahead of Lucide's 24x24 viewBox and 2-unit default stroke and ahead of the observed 12-14px caller sizes. Keep this source/design distinction explicit; do not infer the icon's source geometry from parent control dimensions.",
+    "figmaEvidenceLimit": "Manifest task maps Icon/AlertCircle to 17:255. This code role did not inspect native Figma state; the mapping is only an ownership/lookup pointer, not proof of native geometry or acceptance."
+  },
+  "sourceHashes": {
+    "algorithm": "SHA-256 over exact file bytes as inspected on 2026-11-08 Africa/Johannesburg.",
+    "files": [
+      {
+        "path": "node_modules/lucide-react/package.json",
+        "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "c74bb13830aaf482551c87a2a1cc11aa0309d323d911dbb475c0b8814f8b467b"
+      },
+      {
+        "path": "node_modules/lucide-react/dist/esm/icons/alert-circle.mjs",
+        "sha256": "98db7f39d4ab819c750d1ee8ed0469a3f9b6a38f38336a0540b77718f7693cbe"
+      },
+      {
+        "path": "node_modules/lucide-react/dist/esm/icons/circle-alert.mjs",
+        "sha256": "b242579e649ead3e27f801c50b890c376784f4b3bb2b6102bba5b7184162385f"
+      },
+      {
+        "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+        "sha256": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37"
+      },
+      {
+        "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+        "sha256": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c"
+      },
+      {
+        "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+        "sha256": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471"
+      },
+      {
+        "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+        "sha256": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16"
+      },
+      {
+        "path": "scripts/figma/icons.json",
+        "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd"
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+      },
+      {
+        "path": "apps/cms/src/components/workspace/top-bar.tsx",
+        "sha256": "0ff52a1b518f772323b62a296ddd30eab31e658afc0732da0bd83ae45a3e85ae"
+      },
+      {
+        "path": "apps/cms/src/components/workspace/publish-review.tsx",
+        "sha256": "87ae4e9d0d8f5c80659e3045f94b7aa4e3ba4eabfbf2e474ca934a6791d154f4"
+      },
+      {
+        "path": "apps/cms/src/components/workspace/record-table.tsx",
+        "sha256": "aaa2268d9eebd78d584b8e5b26e52a3f864090e16fa66e63b75f6c3dc30cd86a"
+      },
+      {
+        "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+        "sha256": "bf7798f267471587510d3becde2129fdfc379afd52aa505a6f84a3abb4be85d8"
+      }
+    ],
+    "alertCircleDonorEntrySha256": "a1bea38de0cb463d7de01509fe1433a491c69bf8596fc96abd2b91dbf30f9523"
+  },
+  "verification": "Read-only source inspection and hash collection only. No native Figma inspection or mutation, product source change, test, build, or Git operation was performed."
+}

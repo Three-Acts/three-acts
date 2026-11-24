@@ -1,0 +1,201 @@
+{
+  "agent": "code_sync_design",
+  "component": "Doc / Code sync",
+  "role": "design",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/code_sync/code.json",
+    "sha256": "4aec3933540b3c47f1563715c8bbbc52fd0cef4b867ab387b9eb7faa681cda51"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "page": {
+      "id": "46:80",
+      "name": "Documentation"
+    },
+    "componentSet": {
+      "id": "38:55",
+      "name": "Doc / Code sync"
+    },
+    "documentationBoard": {
+      "id": "48:2",
+      "name": "Doc / Code sync"
+    },
+    "inspectedNodeIds": [
+      "38:55",
+      "56:9",
+      "56:13",
+      "56:17",
+      "38:51",
+      "48:2",
+      "48:5",
+      "48:9",
+      "48:10",
+      "48:19",
+      "73:3320",
+      "73:3327",
+      "73:3334",
+      "73:3341",
+      "I48:10;38:57"
+    ],
+    "changedNodeIds": [
+      "56:12",
+      "56:16",
+      "56:20",
+      "38:54",
+      "48:9",
+      "48:19",
+      "48:10",
+      "I48:10;38:57",
+      "48:5",
+      "73:3320",
+      "73:3327",
+      "73:3334",
+      "73:3341",
+      "38:55",
+      "56:9",
+      "56:13",
+      "56:17",
+      "38:51"
+    ],
+    "createdNodeIds": [],
+    "deletedNodeIds": []
+  },
+  "statePatch": {
+    "preservedMappings": {
+      "Doc/CodeSync/Synced": "56:9",
+      "Doc/CodeSync/Design ahead": "56:13",
+      "Doc/CodeSync/Code ahead": "56:17",
+      "Doc/CodeSync/Not in code": "38:51",
+      "Doc / Code sync": "48:2"
+    },
+    "componentSet": {
+      "id": "38:55",
+      "variantCount": 4,
+      "variantNames": [
+        "Status=Synced",
+        "Status=Design ahead",
+        "Status=Code ahead",
+        "Status=Not in code"
+      ],
+      "properties": {
+        "Status": {
+          "type": "VARIANT",
+          "options": [
+            "Synced",
+            "Design ahead",
+            "Code ahead",
+            "Not in code"
+          ],
+          "defaultValue": "Not in code"
+        },
+        "Source#38:4": {
+          "type": "TEXT",
+          "defaultValue": "path/to/source.tsx"
+        }
+      }
+    },
+    "updates": {
+      "masterSourceDefault": {
+        "from": "components/atoms/button.tsx",
+        "to": "path/to/source.tsx"
+      },
+      "titleRowSource": {
+        "from": "docs/design-system/sync-protocol.md",
+        "to": "docs/design-system/rebuild-contract.md"
+      },
+      "sampleInstanceSourcePaths": "Set to path/to/source.tsx with an explicit note that examples are placeholders.",
+      "statusDescriptions": "Rewrote Synced, Design ahead, Code ahead, and Not in code as conservative manual review meanings; includes the contract's new 16px/1px icon master example.",
+      "instructionBlock": "Replaced status boilerplate with an editable metadata template. It states that status is manually reviewed and nothing scans or synchronizes automatically."
+    },
+    "layoutRepair": {
+      "from": "GRID",
+      "to": "VERTICAL",
+      "strategy": "Direct component variants remain children of the native set. The set uses vertical Auto Layout with HUG height; no variants were removed or moved out.",
+      "gap": 16,
+      "padding": {
+        "top": 16,
+        "right": 16,
+        "bottom": 16,
+        "left": 16
+      },
+      "componentSetId": "38:55",
+      "variantIds": [
+        "56:9",
+        "56:13",
+        "56:17",
+        "38:51"
+      ]
+    },
+    "textLayerRename": {
+      "id": "I48:10;38:57",
+      "from": "<Button variant=\"primary\">Publish</Button>",
+      "to": "Manual status metadata"
+    },
+    "defaultStatusRepair": {
+      "from": "Synced",
+      "to": "Not in code",
+      "defaultVariantId": "38:51",
+      "method": "Moved the existing Not in code component to the first/top position in the native set. No variants, names, options, or instances were removed."
+    }
+  },
+  "designFindings": {
+    "sourceApi": "No product React export or runtime API exists for Doc / Code sync. No JSX API was invented or presented.",
+    "editableSource": "Source#38:4 is an editable TEXT component property. The exact source path is displayed in the title instance, and sample instances keep the same editable property with an explicit placeholder value.",
+    "editableStatus": "Status is an editable VARIANT property with exactly the four contract labels.",
+    "manualClaim": "Statuses are reviewer-entered claims. The design does not imply automatic Figma/GitHub synchronization or native Code Connect; Code Connect remains unavailable on the current plan.",
+    "buttonLoading": "No Button loading prop/state was added or shown. Button Loading remains caller-level composition (disabled plus conditional children) per apps/cms/src/screens/login-screen.tsx:68-70.",
+    "examples": "The four status rows are explanatory examples, not live claims; their source paths are placeholders. The title-row Not in code status correctly describes this Figma-only documentation component."
+  },
+  "checks": {
+    "statusChoicesExactlyFour": true,
+    "sourcePathEditable": true,
+    "statusEditable": true,
+    "visibleSourcePathExists": true,
+    "manualStatusMeaning": true,
+    "noAutomaticSyncClaim": true,
+    "noInventedProductJsx": true,
+    "noButtonLoadingProp": true,
+    "noActualGrid": true,
+    "boardSizing": {
+      "width": 1048,
+      "height": 592,
+      "layoutMode": "VERTICAL",
+      "layoutSizingVertical": "HUG"
+    },
+    "addedFixedContentHeights": false,
+    "visualReview": "The documentation board render at 1048x592 and final component-set render at 1000x160 are readable without clipping or overlap. The set uses vertical Auto Layout with HUG height, zero GRID descendants, and Not in code as the first/default variant; all four variants remain direct children.",
+    "componentSetSizing": {
+      "width": 1000,
+      "height": 160,
+      "layoutMode": "VERTICAL",
+      "layoutSizingVertical": "HUG",
+      "variantChildren": 4,
+      "variantChildTypes": [
+        "COMPONENT"
+      ],
+      "variantInternals": "HORIZONTAL Auto Layout with HUG horizontal and vertical sizing",
+      "gridDescendants": 0
+    },
+    "componentSetNoGrid": true,
+    "nestedLayerName": {
+      "id": "I48:10;38:57",
+      "value": "Manual status metadata"
+    },
+    "defaultStatusNonClaiming": true,
+    "componentSetDefaultVariant": {
+      "id": "38:51",
+      "name": "Status=Not in code",
+      "statusDefault": "Not in code"
+    }
+  },
+  "screenshots": {
+    "before": "/tmp/three-acts-figma-triads/code_sync/before.png",
+    "after": "/tmp/three-acts-figma-triads/code_sync/after.png",
+    "componentSetAfter": "/tmp/three-acts-figma-triads/code_sync/component-set-default-after.png",
+    "componentSetPreDefaultRepair": "/tmp/three-acts-figma-triads/code_sync/component-set-after.png"
+  },
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verificationAgent": "/root/component_triads/code_sync_verify"
+  }
+}

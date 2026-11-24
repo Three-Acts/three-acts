@@ -1,0 +1,173 @@
+{
+  "artifact": "code",
+  "task": "glyph_arrow_left",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/ArrowLeft",
+    "figmaNodeId": "17:29",
+    "kind": "glyph"
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 59-60: installed package identity/version/license and module/type entries"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/arrow-left.mjs",
+      "evidence": "lines 10-21: exact 24-unit icon data, two path primitives, generated forward-ref component"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 324: package public named exports ArrowLeft, ArrowLeftIcon, and LucideArrowLeft from the same implementation"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42, 1046-1056: LucideProps, LucideIcon forward-ref signature, and ArrowLeft declaration"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: runtime SVG defaults"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-50: size/width/height, stroke, classes, attributes, and default aria-hidden behavior"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 JSON property ArrowLeft: static 24x24 vector donor; stroke #000000 is export placeholder, unlike React runtime currentColor"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "evidence": "lines 2-3, 553-561 and 1056-1067: import and both direct caller compositions"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/bare-icon-button.tsx",
+      "evidence": "lines 6-21: public button wrapper/prop behavior used by both compositions"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 121-131: bare/raised icon button geometry and colors; these size the button, not SVG glyph"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/tooltip.tsx",
+      "evidence": "lines 6-11, 18-31: tooltip composition contract used by both callers"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "lines 14-25: dark theme CSS custom properties including muted/text/raised colors"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "component": {
+    "publicExport": "ArrowLeft",
+    "implementationExport": "ArrowLeft",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "arrow-left",
+    "exportForm": "Named React.forwardRef SVG component; ref points to SVGSVGElement.",
+    "signature": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "props": "Accepts size, width, height, strokeWidth, color and all SVG props (className, style, aria-label, aria-hidden, role, title, on* handlers, etc.); ref is forwarded. Icon renders its two path children and also accepts SVG children through SVGProps, but this catalog glyph has no product-specific slot or composition API.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-arrow-left"
+      ]
+    },
+    "sizing": "size sets SVG width and height. Explicit width and height each override size independently. ViewBox remains 0 0 24 24. strokeWidth is measured in viewBox units; default 2 therefore renders nominally 2*size/24 CSS px when rendered square and absoluteStrokeWidth is not enabled. The deprecated absoluteStrokeWidth option compensates; nonScalingStroke requests SVG vector-effect non-scaling-stroke.",
+    "accessibility": "When no aria-* prop, role, title, or children are supplied, Lucide emits aria-hidden=true. Both inspected product uses give the containing button an aria-label; the SVG remains decorative/hidden from accessibility APIs.",
+    "stateAndInteraction": "The icon itself has no state, variants, event handling, or interaction contract. Interaction belongs to its containing button."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "paths": [
+      {
+        "tag": "path",
+        "d": "m12 19-7-7 7-7"
+      },
+      {
+        "tag": "path",
+        "d": "M19 12H5"
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-left\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path></svg>",
+    "rawVectorColorNote": "The black stroke in scripts/figma/icons.json is a static donor encoding. The actual React icon defaults to stroke=currentColor."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "2-3, 553-561",
+      "jsx": "import { ArrowLeft } from \"lucide-react\";\n\nexport function Back() {\n  const { actions } = useEditorSource();\n  return (\n    <Tooltip content=\"Back to table\">\n      <BareIconButton aria-label=\"Back to table\" onClick={actions.back}>\n        <ArrowLeft size={16} />\n      </BareIconButton>\n    </Tooltip>\n  );\n}",
+      "compositionBehavior": "Tooltip wraps a BareIconButton. Activating the button invokes actions.back; its accessible name is Back to table. ArrowLeft is decorative and inherits the button text color."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "1056-1067",
+      "jsx": "<PanelHeader>\n  <Tooltip content=\"Back to table\">\n    <BareIconButton aria-label=\"Back to table\" onClick={() => guard(() => session.select(null))}>\n      <ArrowLeft size={15} />\n    </BareIconButton>\n  </Tooltip>\n</PanelHeader>",
+      "compositionBehavior": "Loading-state header action; activation passes session.select(null) through the navigation guard. Button's accessible name and tooltip are Back to table. ArrowLeft remains decorative."
+    }
+  ],
+  "callerStyleAndTokens": {
+    "buttonExport": "BareIconButton from apps/cms/src/components/atoms/bare-icon-button.tsx; props are ComponentPropsWithRef<'button'> plus render?: ReactElement and nativeButton?: boolean; it uses iconButtonVariants(tone='bare').",
+    "buttonGeometry": "Bare icon button is 24x24 CSS px (size-6) at regular pointer mode, 40x40 under pointer-coarse. Button is a separate control; the ArrowLeft SVG has its own explicit 16px or 15px size.",
+    "inheritedColor": "The bare variant sets text-cms-muted, hover:bg-cms-raised, hover:text-cms-text. The SVG stroke=currentColor inherits this text color. In current dark CSS these are --color-cms-muted #A8A8A7, --color-cms-raised #2E2E2D, and --color-cms-text #EFEFEE. No icon-specific source token or wrapper exists.",
+    "themeVariables": [
+      {
+        "cssVariable": "--color-cms-muted",
+        "darkValue": "#A8A8A7",
+        "sourcePath": "apps/cms/src/theme.css",
+        "line": 24
+      },
+      {
+        "cssVariable": "--color-cms-raised",
+        "darkValue": "#2E2E2D",
+        "sourcePath": "apps/cms/src/theme.css",
+        "line": 16
+      },
+      {
+        "cssVariable": "--color-cms-text",
+        "darkValue": "#EFEFEE",
+        "sourcePath": "apps/cms/src/theme.css",
+        "line": 23
+      }
+    ],
+    "spacingAndTypography": "The glyph has no padding, gap, text, or font. Tooltip text style is text-ui in apps/cms/src/components/atoms/tooltip.tsx; button padding is not added to the SVG."
+  },
+  "sizingReconciliation": {
+    "actualCallerSizesCssPx": [
+      15,
+      16
+    ],
+    "renderedStrokeAtDefaultStrokeWidthCssPx": [
+      1.25,
+      1.333333
+    ],
+    "designSystemCatalogTarget": {
+      "widthCssPx": 16,
+      "heightCssPx": 16,
+      "opticalStrokeCssPx": 1
+    },
+    "status": "The canonical icon catalog target is 16x16 with 1px optical stroke per coordination constraints. One callsite is already 16px; the other is 15px. At 15px/16px Lucide defaults of strokeWidth=2 render approximately 1.25px/1.33px on screen. The 1px catalog master is a design target ahead of literal source rendering and should be recorded as such, not called exact source parity. The 24px BareIconButton box is not the glyph size."
+  },
+  "designAcceptanceChecks": [
+    "Render the exact left arrow geometry: shaft from (19,12) to (5,12) and arrowhead path m12 19-7-7 7-7 in the 24x24 viewBox.",
+    "Represent the glyph as the catalog's 16x16 icon with 1px optical stroke, clearly recording the intentional difference from source callsites size=15/16 with default strokeWidth=2.",
+    "Use the source semantics of an inherited currentColor stroke. Do not treat #000000 in the Figma donor SVG as a product color.",
+    "Show the glyph inside the actual icon-only back button composition, with accessible label and tooltip Back to table; keep the glyph decorative.",
+    "Do not add variants, states, invented props, padding, spacing, or interaction behavior to ArrowLeft itself."
+  ]
+}

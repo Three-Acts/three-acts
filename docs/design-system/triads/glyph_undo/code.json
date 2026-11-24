@@ -1,0 +1,190 @@
+{
+  "artifact": "code",
+  "task": "glyph_undo",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "status": "source_contract_complete",
+  "scope": "Source-only contract for the existing Icon/Undo master; no product source edits and no Figma calls.",
+  "component": {
+    "title": "Icon/Undo",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "id": "17:192",
+      "identitySource": "output/figma/.triad-runtime/manifest.json task glyph_undo and docs/design-system/figma-state.json components[\"Icon/Undo\"]",
+      "identityStatus": "Existing mapped ID; code role did not inspect native Figma state."
+    }
+  },
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts"
+  },
+  "publicApi": {
+    "import": "import { Undo } from \"lucide-react\";",
+    "catalogKey": "Icon/Undo",
+    "publicExport": "Undo",
+    "implementationExport": "Undo",
+    "implementationExportIsAlias": false,
+    "publicAliases": [
+      "UndoIcon",
+      "LucideUndo"
+    ],
+    "sourceVectorName": "undo",
+    "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement. LucideProps extends SVGProps<SVGSVGElement>, adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "props": "Standard SVGSVGElement attributes including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, accessibility attributes and children, plus Lucide size/absoluteStrokeWidth/nonScalingStroke props. width and height can override size independently.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-undo"
+      ]
+    },
+    "rendering": "Named icon is a React.forwardRef SVG component built by createLucideIcon and Icon. size sets both SVG dimensions; absent an accessibility prop or children, Lucide adds aria-hidden=true. Icon has no curated child slot, state, variants or interaction."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M3 7v6h6"
+      },
+      {
+        "element": "path",
+        "d": "M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"
+      }
+    ],
+    "sourceVectorProof": "Both path commands in node_modules/lucide-react/dist/esm/icons/undo.mjs exactly match the Undo entry in scripts/figma/icons.json. The JSON donor explicitly serializes stroke=\"#000000\", stroke-width=\"2\", and round caps/joins for Figma import. The rendered React icon defaults to currentColor, not black.",
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-undo\" aria-hidden=\"true\"><path d=\"M3 7v6h6\"></path><path d=\"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13\"></path></svg>"
+  },
+  "sourceCallsites": {
+    "catalogExportUndo": [],
+    "catalogExportUsage": "No CMS source file imports or renders the public Undo export. Icon/Undo is a catalog/master asset in the current source tree.",
+    "semanticUndoAction": {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "lines": "10, 121-128, 462-465",
+      "import": "Undo2",
+      "jsx": "<Undo2 aria-hidden=\"true\" size={15} />",
+      "action": "Toolbar button aria-label and tooltip are Undo; aria-keyshortcuts is mod+z; click invokes run(chain => chain.undo()); disabled when !state.canUndo and remains focusable while disabled; mousedown preserves editor selection.",
+      "composition": "Rich-text editor toolbar, with a tooltip and a Base UI Toolbar.Button. The button, not the SVG, owns semantics, action, availability and keyboard shortcut.",
+      "distinction": "This real Undo action uses Lucide Undo2, not the cataloged Undo export. Undo2 has different geometry; do not document or render it as the Icon/Undo source vector.",
+      "undo2Geometry": [
+        "M9 14 4 9l5-5",
+        "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"
+      ]
+    }
+  },
+  "sizingAndColor": {
+    "catalogUndoProductCallsiteSizesPx": [],
+    "semanticUndoButtonGlyph": {
+      "component": "Undo2",
+      "explicitSizePx": 15,
+      "viewBox": "0 0 24 24",
+      "defaultStrokeWidthUserUnits": 2,
+      "nominalRenderedStrokePx": 1.25,
+      "colorProp": "none; default SVG stroke=currentColor inherits surrounding toolbar button foreground",
+      "defaultToolbarForeground": "text-cms-muted = #A8A8A7 (apps/cms/src/theme.css:24)",
+      "hoverOrPressedForeground": "text-cms-text = #EFEFEE (apps/cms/src/theme.css:23)",
+      "disabledTreatment": "disabled:opacity-40 / data-disabled:opacity-40 is applied by the toolbar button class",
+      "enclosingControlSize": "24×24px by default (size-6); 40×40px at coarse pointer. These are button hit-box dimensions, not SVG bounds."
+    },
+    "canonicalDesignContract": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "foregroundVariable": {
+        "name": "Theme/color/text",
+        "id": "VariableID:6:216"
+      },
+      "status": "Design ahead of a shared source sizing rule. This is the canonical catalog master contract; it is not a claim that an Undo product callsite renders 16px. There is no direct React variable binding: currentColor follows the caller."
+    },
+    "reconciliation": "The Undo catalog export has no current product caller. The real Undo toolbar action uses Undo2 at 15px with Lucide strokeWidth 2 (nominal 1.25px screen stroke). Keep the separate catalog target at 16×16 / 1px optical stroke and label the difference rather than inferring source-callsite sizing from the shared canonical target."
+  },
+  "evidence": [
+    {
+      "path": "output/figma/.triad-runtime/manifest.json",
+      "locator": "tasks[id=\"glyph_undo\"]: exact sourcePaths, figma key and mapped target 17:192."
+    },
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "locator": "lines 1-5, 25-29, 59-60: package identity, version, entry points and React peer range."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/undo.mjs",
+      "locator": "lines 10-21: implementation name, 24-unit data size, exact two paths, generated component and default export."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/undo-2.mjs",
+      "locator": "lines 10-21: separate Undo2 implementation and exact path geometry."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "locator": "lines 10-26: forwardRef wrapper and SVG prop forwarding."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "locator": "lines 16-65: size, dimensions, currentColor/stroke defaults, icon node creation and accessibility fallback."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "locator": "lines 1711-1713: named Undo/UndoIcon/LucideUndo exports map to undo.mjs; Undo2 is a separate export."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "locator": "lines 34-42 and 22067-22077: Lucide SVG/ref prop contract and Undo declaration."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "locator": "JSON key /Undo: imported donor SVG with the same two path commands; static black stroke is donor serialization only."
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "locator": "lines 10, 121-128, 462-465: actual semantic Undo action imports Undo2, uses size 15 and inherits toolbar foreground/disabled appearance."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "locator": "lines 23-24: text and muted foreground values in current theme."
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "locator": "line 435: current components map contains Icon/Undo -> 17:192."
+    },
+    {
+      "path": "output/figma/.triad-runtime/icons/code.json",
+      "locator": "shared code revision 2 source sizing and icon defaults contract."
+    },
+    {
+      "path": "output/figma/.triad-runtime/icons/design.json",
+      "locator": "shared design revision 3 canonical 16×16 / 1px glyph masters and Theme/color/text binding."
+    }
+  ],
+  "sha256": {
+    "node_modules/lucide-react/package.json": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814",
+    "node_modules/lucide-react/dist/esm/icons/undo.mjs": "a899c36a6cd0829dce818968b08ecd5041efc94344e759c9611796e1f4acf38b",
+    "node_modules/lucide-react/dist/esm/icons/undo-2.mjs": "f54c6806fa986118a030cff999cc5ad80759d73e9d20fe02172ca5a4af1f514d",
+    "node_modules/lucide-react/dist/esm/createLucideIcon.mjs": "6f297f05af57cee3666003c8abd9cbe06e4ee87d91bd16e4f028ad423dfd4dcf",
+    "node_modules/lucide-react/dist/esm/Icon.mjs": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c",
+    "node_modules/lucide-react/dist/esm/lucide-react.mjs": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37",
+    "node_modules/lucide-react/dist/lucide-react.d.ts": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16",
+    "scripts/figma/icons.json": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd",
+    "apps/cms/src/components/rich-text/rich-text-editor.tsx": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0",
+    "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+    "docs/design-system/figma-state.json": "d42883dc7685660dd951850693c9164dca1cb090a55f40495fe69672982f1599",
+    "output/figma/.triad-runtime/icons/code.json": "e774b1858bf604ac73524ab554f4adf49c89fddcbfc63a48f2c15045dda31bb9",
+    "output/figma/.triad-runtime/icons/design.json": "8dc032892d40421efe38bacabb85bbd91b3217cbaf1bfaa7a49b75b878de691a"
+  },
+  "workNotes": [
+    "No product source edits were made.",
+    "No Figma calls were made.",
+    "No tests were run, per task instruction."
+  ]
+}

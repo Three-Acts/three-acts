@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 3,
+  "task": "editor_layout_footer",
+  "role": "verify",
+  "reviewRevision": 2,
+  "status": "complete",
+  "verdict": "PASS",
+  "reviewedAt": "2026-11-08T02:05:53Z",
+  "reviewedDesignRevision": 2,
+  "scope": {
+    "component": "EditorLayout.Footer",
+    "sourcePath": "apps/cms/src/components/editor/record-editor-layout.tsx",
+    "sourceLines": "94-96",
+    "ownerBoundary": "Only the Footer-owned native component, Children slot, dedicated master frame and Footer documentation board; parent family intro, shared CodeSync, Root, Header, Body and RecordEditor.Footer remain outside this review."
+  },
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "currentFooterSourceSha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+    "codeArtifactSha256": "5c1bcf50831b15c1987af33d0c9f95443154e690926be69571b473a7bccb53fc",
+    "designArtifactSha256": "8f2087b06fcb560dd2b728bf992739b59846bd51c5f059e22b562a181c269137",
+    "footerImplementationExactMatch": true,
+    "exactImplementation": "export function Footer({ className, ...props }: ComponentPropsWithRef<\"footer\">) {\n  return <footer className={cn(\"flex shrink-0 flex-wrap items-center gap-2 border-t border-cms-line px-3 py-2\", className)} {...props} />;\n}",
+    "sourceApi": "Semantic <footer> with ComponentPropsWithRef<\"footer\">, optional className and native optional children/ref/DOM props; no custom React props, named slots, variants or state.",
+    "compositionBoundary": "record-editor.tsx exports RecordEditor.Footer, wraps Layout.Footer and returns null in compact mode; current screen caller nests Duplicate, Discard and Delete. No EditorLayout namespace is exported.",
+    "sourceHashesRechecked": {
+      "apps/cms/src/components/editor/record-editor-layout.tsx": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+    },
+    "implementationChangeNote": "Footer implementation remains the source contract; adjacent Root/ref work is outside this review."
+  },
+  "transport": {
+    "route": "scripts/figma/triads/desktop-call.mjs through the parent-approved shared native desktop broker.",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "mutationsByVerifier": false,
+    "successfulNativeReads": [
+      {
+        "id": "0001794103133651-3c87e0ca-37a1-448f-8bde-0c191c52887e",
+        "purpose": "Current live component, slot, master/docs ancestry, API, token alias IDs, exact source/composition text and PNG exports."
+      },
+      {
+        "id": "0001794103239843-dc8d93fa-8faf-4d02-a4e4-a5255df44f04",
+        "purpose": "Current recursive descendant sizing, GRID/fixed-height/minimum audit, ancestry and instance main-component links."
+      }
+    ],
+    "nonEvidenceAttempts": [
+      {
+        "id": "0001794102922498-e60bd5fd-73f3-4c20-9e06-2a031a817003",
+        "error": "Native parser rejected malformed initial read-only request; no state returned."
+      },
+      {
+        "id": "0001794102951852-b2bd90b8-e2dd-49a2-9233-3bff5e8fcbef",
+        "error": "Native result serialization failed with Cannot unwrap symbol; no state returned."
+      },
+      {
+        "id": "0001794103078445-44efb936-e05d-4da9-bf6b-130286e3d1b0",
+        "error": "Native result serialization failed with Cannot unwrap symbol; no state returned."
+      }
+    ]
+  },
+  "nativeAncestry": {
+    "status": "PASS",
+    "component": [
+      {
+        "id": "170:8902",
+        "name": "EditorLayout.Footer",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "170:8666",
+        "name": "EditorLayout.Footer / Master",
+        "type": "FRAME"
+      },
+      {
+        "id": "60:2",
+        "name": "Masters",
+        "type": "PAGE"
+      }
+    ],
+    "slot": {
+      "id": "170:8903",
+      "parentId": "170:8902",
+      "name": "Children",
+      "type": "SLOT"
+    },
+    "master": [
+      {
+        "id": "170:8666",
+        "name": "EditorLayout.Footer / Master",
+        "type": "FRAME"
+      },
+      {
+        "id": "60:2",
+        "name": "Masters",
+        "type": "PAGE"
+      }
+    ],
+    "docs": [
+      {
+        "id": "170:9162",
+        "name": "EditorLayout.Footer",
+        "type": "FRAME"
+      },
+      {
+        "id": "6:273",
+        "name": "Components — Layout",
+        "type": "PAGE"
+      }
+    ],
+    "actualPageNames": {
+      "master": "Masters",
+      "docs": "Components — Layout"
+    }
+  },
+  "checks": {
+    "sourceApiAndComposition": {
+      "status": "PASS",
+      "sourceSnippetMatchesDocs": true,
+      "realCallerExampleMatchesSource": true,
+      "details": "Live docs show the exact Footer source implementation and a RecordEditor.Footer caller example with Duplicate, Discard and Delete. Compact suppression is correctly attributed to RecordEditor.Footer."
+    },
+    "nativeApiAndSlot": {
+      "status": "PASS",
+      "componentName": "EditorLayout.Footer",
+      "componentType": "COMPONENT",
+      "propertyKeys": [
+        "Children#63:1"
+      ],
+      "childrenSlot": {
+        "id": "170:8903",
+        "name": "Children",
+        "type": "SLOT",
+        "width": 976,
+        "height": 24,
+        "layoutMode": "HORIZONTAL",
+        "layoutWrap": "WRAP",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "itemSpacing": 8,
+        "counterAxisSpacing": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "minHeight": null,
+        "maxHeight": null,
+        "parentId": "170:8902",
+        "children": [
+          {
+            "id": "170:9144",
+            "name": "Duplicate · caller child",
+            "type": "INSTANCE",
+            "mainComponentId": "41:365",
+            "mainComponentName": "Size=sm, Variant=Normal, State=Default",
+            "minHeight": 24
+          },
+          {
+            "id": "170:9150",
+            "name": "Discard · caller child",
+            "type": "INSTANCE",
+            "mainComponentId": "41:365",
+            "mainComponentName": "Size=sm, Variant=Normal, State=Default",
+            "minHeight": 24
+          },
+          {
+            "id": "170:9156",
+            "name": "Delete · caller child",
+            "type": "INSTANCE",
+            "mainComponentId": "41:443",
+            "mainComponentName": "Size=sm, Variant=Danger, State=Default",
+            "minHeight": 24
+          }
+        ]
+      },
+      "details": "The single Figma-only Children slot maps to native optional React children; no additional custom React API is claimed. Caller examples link to existing Button masters."
+    },
+    "layoutAndSizing": {
+      "status": "PASS",
+      "componentAudit": {
+        "count": 20,
+        "gridNodes": [],
+        "fixedHeightContainers": [],
+        "positiveMinHeights": [
+          {
+            "id": "170:9144",
+            "name": "Duplicate · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Children / Duplicate · caller child",
+            "minHeight": 24
+          },
+          {
+            "id": "170:9150",
+            "name": "Discard · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Children / Discard · caller child",
+            "minHeight": 24
+          },
+          {
+            "id": "170:9156",
+            "name": "Delete · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Children / Delete · caller child",
+            "minHeight": 24
+          }
+        ],
+        "hugHeight": 11,
+        "fillHeight": 0,
+        "wrapRows": [
+          {
+            "id": "170:8902",
+            "name": "EditorLayout.Footer",
+            "path": "EditorLayout.Footer",
+            "vertical": "HUG"
+          },
+          {
+            "id": "170:8903",
+            "name": "Children",
+            "path": "EditorLayout.Footer / Children",
+            "vertical": "HUG"
+          }
+        ]
+      },
+      "masterAudit": {
+        "count": 24,
+        "gridNodes": [],
+        "fixedHeightContainers": [],
+        "positiveMinHeights": [
+          {
+            "id": "170:9144",
+            "name": "Duplicate · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Master / EditorLayout.Footer / Children / Duplicate · caller child",
+            "minHeight": 24
+          },
+          {
+            "id": "170:9150",
+            "name": "Discard · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Master / EditorLayout.Footer / Children / Discard · caller child",
+            "minHeight": 24
+          },
+          {
+            "id": "170:9156",
+            "name": "Delete · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Master / EditorLayout.Footer / Children / Delete · caller child",
+            "minHeight": 24
+          }
+        ],
+        "hugHeight": 15,
+        "fillHeight": 0,
+        "wrapRows": [
+          {
+            "id": "170:8902",
+            "name": "EditorLayout.Footer",
+            "path": "EditorLayout.Footer / Master / EditorLayout.Footer",
+            "vertical": "HUG"
+          },
+          {
+            "id": "170:8903",
+            "name": "Children",
+            "path": "EditorLayout.Footer / Master / EditorLayout.Footer / Children",
+            "vertical": "HUG"
+          }
+        ]
+      },
+      "docsAudit": {
+        "count": 47,
+        "gridNodes": [],
+        "fixedHeightContainers": [],
+        "positiveMinHeights": [
+          {
+            "id": "I170:9188;170:9144",
+            "name": "Duplicate · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Application composition / Footer visual example row / EditorLayout.Footer · caller children example / Children / Duplicate · caller child",
+            "minHeight": 24
+          },
+          {
+            "id": "I170:9188;170:9150",
+            "name": "Discard · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Application composition / Footer visual example row / EditorLayout.Footer · caller children example / Children / Discard · caller child",
+            "minHeight": 24
+          },
+          {
+            "id": "I170:9188;170:9156",
+            "name": "Delete · caller child",
+            "type": "INSTANCE",
+            "path": "EditorLayout.Footer / Application composition / Footer visual example row / EditorLayout.Footer · caller children example / Children / Delete · caller child",
+            "minHeight": 24
+          }
+        ],
+        "hugHeight": 38,
+        "fillHeight": 0,
+        "wrapRows": [
+          {
+            "id": "170:9172",
+            "name": "Layout and API details",
+            "path": "EditorLayout.Footer / Footer contract / Layout and API details",
+            "vertical": "HUG"
+          },
+          {
+            "id": "170:9188",
+            "name": "EditorLayout.Footer · caller children example",
+            "path": "EditorLayout.Footer / Application composition / Footer visual example row / EditorLayout.Footer · caller children example",
+            "vertical": "HUG"
+          },
+          {
+            "id": "I170:9188;170:8903",
+            "name": "Children",
+            "path": "EditorLayout.Footer / Application composition / Footer visual example row / EditorLayout.Footer · caller children example / Children",
+            "vertical": "HUG"
+          }
+        ]
+      },
+      "details": "Footer and Children are horizontal WRAP/FILL/HUG with 8px gap and row gap; source-backed 12px/8px padding and HUG content. Zero GRID nodes and zero fixed-height Auto Layout containers across component, master and docs. Positive 24px minima occur only on the three linked caller Button instances."
+    },
+    "tokensAndPaint": {
+      "status": "PASS",
+      "liveAliasIds": [
+        {
+          "field": "itemSpacing",
+          "id": "VariableID:6:261"
+        },
+        {
+          "field": "paddingLeft",
+          "id": "VariableID:6:262"
+        },
+        {
+          "field": "paddingTop",
+          "id": "VariableID:6:261"
+        },
+        {
+          "field": "paddingRight",
+          "id": "VariableID:6:262"
+        },
+        {
+          "field": "paddingBottom",
+          "id": "VariableID:6:261"
+        },
+        {
+          "field": "strokeTopWeight",
+          "id": "VariableID:6:255"
+        },
+        {
+          "field": "counterAxisSpacing",
+          "id": "VariableID:6:261"
+        },
+        {
+          "field": "strokes",
+          "id": "VariableID:6:210"
+        },
+        {
+          "field": "itemSpacing",
+          "id": "VariableID:6:261"
+        },
+        {
+          "field": "counterAxisSpacing",
+          "id": "VariableID:6:261"
+        }
+      ],
+      "ledgerMap": {
+        "VariableID:6:210": "Theme/color/line",
+        "VariableID:6:261": "Spacing/sm",
+        "VariableID:6:262": "Spacing/md",
+        "VariableID:6:255": "Layout/border/default"
+      },
+      "sourceColor": "apps/cms/src/theme.css --color-cms-line is #2A2929; live docs correctly describe the Dark-mode line token.",
+      "details": "The current native component bindings use the expected exact ledger IDs for the top line, 1px border, 8px spacing/vertical padding and 12px horizontal padding. The Footer board makes no unsupported token claim."
+    },
+    "docsAndSyncTruth": {
+      "status": "PASS_WITH_SCOPE_DEPENDENCY",
+      "sourceAndApiDocs": "PASS",
+      "compositionDocs": "PASS",
+      "currentFooterBoardHasLocalCodeSync": false,
+      "details": "The Footer board has editable source/code examples and truthful API/composition notes, but no Footer-local Doc/CodeSync status instance. The coordination contract assigns the shared family CodeSync to editor_layout_root, outside this Footer-owned review. The Footer board does not claim Synced or automatic synchronization; family-level sync still requires the root owner’s evidence."
+    },
+    "currentRenders": {
+      "status": "PASS",
+      "component": "verify-current-live.native-0.png",
+      "master": "verify-current-live.native-1.png",
+      "docs": "verify-current-live.native-2.png",
+      "details": "Current native exports were visually reviewed. The component row renders optional caller children; the master explains the slot boundary; the docs board shows source, API/layout, and the actual RecordEditor.Footer JSX composition."
+    }
+  },
+  "scopeDependencies": [
+    "The shared EditorLayout CodeSync/status is owned by editor_layout_root and was not reviewed here. Do not infer a family-level Synced state from this Footer PASS."
+  ],
+  "artifacts": {
+    "code.json": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/code.json",
+      "sha256": "5c1bcf50831b15c1987af33d0c9f95443154e690926be69571b473a7bccb53fc"
+    },
+    "design.json": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/design.json",
+      "sha256": "8f2087b06fcb560dd2b728bf992739b59846bd51c5f059e22b562a181c269137"
+    },
+    "verify-current-live.native.json": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/verify-current-live.native.json",
+      "sha256": "77026883f011c4e855c6f2ebbb2bab9b5bf84d2a40c65a3bd083052ca2ec3a13"
+    },
+    "verify-current-live.native-0.png": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/verify-current-live.native-0.png",
+      "sha256": "9c8072686ce63bebb97bb53a660db7c935e023b99ba8eb8f18cba360c11f645c"
+    },
+    "verify-current-live.native-1.png": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/verify-current-live.native-1.png",
+      "sha256": "8586552b61cf1266193a9eefb76095c6dc4ca22776ab3c2f4eda8c21a7c6f15a"
+    },
+    "verify-current-live.native-2.png": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/verify-current-live.native-2.png",
+      "sha256": "d3e91671024888c47cba75a2794a703de51313eab41818c4b66d507b3ce806c1"
+    },
+    "verify-current-recursive.native.json": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/verify-current-recursive.native.json",
+      "sha256": "5ae11379cc65198f14d6bee444138c90ea5e853c3d77825756ec32f4c9275f2a"
+    }
+  },
+  "supersededReview": {
+    "reviewRevision": 1,
+    "reviewedDesignRevision": 1,
+    "verdict": "FAIL",
+    "status": "superseded_after_designer_repair",
+    "summary": "Revision 1 had no distinct EditorLayout.Footer component/docs and failed ancestry/layout/source documentation checks. Revision 2 creates and verifies the dedicated Footer-owned nodes; prior evidence remains in the review history."
+  },
+  "findings": []
+}

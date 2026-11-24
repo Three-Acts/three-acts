@@ -1,0 +1,177 @@
+{
+  "artifact": "code",
+  "task": "glyph_globe",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/Globe",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:151",
+      "source": "/tmp/three-acts-figma-triads/manifest.json task glyph_globe figmaNodes.Icon/Globe",
+      "ownership": "Preserve existing icon master/component ID; the code role did not inspect or mutate Figma."
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 25-29, 59-60; installed package is lucide-react 1.43.0, ESM/types entry points and React peer range. apps/cms/package.json:30 declares ^1.21.0."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/globe.mjs",
+      "evidence": "lines 10-22; Globe icon data is 24 units and stores one circle plus two paths; default export is the createLucideIcon component."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 930; public named export Globe resolves to ./icons/globe.mjs, with GlobeIcon and LucideGlobe aliases."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; creates a React forwardRef component and forwards SVG props and ref into Lucide Icon."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; default SVG size/viewBox 24x24, fill none, stroke currentColor, stroke-width 2, round caps and joins."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-50; computes viewBox and size/width/height overrides, calculates absolute stroke width when requested, uses currentColor unless color overrides it, and marks the SVG hidden when it has no accessibility prop."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; size/width/height, strokeWidth, color, accessibility props and SVG attributes are forwarded; ref targets the svg; children are generic SVG children."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 26-42, 10341-10351; LucideIcon is a forwardRef SVG component; Globe is declared LucideIcon."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1; Globe donor SVG records the same circle/path/path geometry. Its #000000 stroke is static export data, unlike React runtime currentColor."
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/previews.tsx",
+      "evidence": "lines 1-5, 28-49; only direct product import/use of Globe. SearchResultPreview displays it as the decorative fallback when the favicon URL is absent or its image has failed."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "line 25; --color-cms-subtle resolves to #9A9A98. The caller's text-cms-subtle class supplies this inherited text/currentColor."
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2; shared Lucide source-vector and currentColor contract includes Icon/Globe."
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3; maps Icon/Globe to 17:151 and defines the preserved icon catalog target as 16x16 with 1px optical stroke and Theme/color/text foreground binding."
+    },
+    {
+      "path": "docs/design-system/triads/icons/verify.json",
+      "evidence": "PASS for the icon family; independently checked 39 mapped masters, 16x16 size, 1px stroke, round caps/joins, source primitive-count parity and preserved vectors. This is family evidence, not a new live inspection of Globe by this code role."
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Globe",
+    "import": "import { Globe } from \"lucide-react\";",
+    "publicExport": "Globe",
+    "implementationExport": "Globe",
+    "implementationExportIsAlias": false,
+    "additionalPublicAliases": [
+      "GlobeIcon",
+      "LucideGlobe"
+    ],
+    "sourceVectorName": "globe",
+    "type": "LucideIcon: ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; forwarded ref targets SVGSVGElement.",
+    "props": "Standard SVGSVGElement props including className, style, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title, event handlers and generic SVG children; size?: string | number; deprecated absoluteStrokeWidth?: boolean; nonScalingStroke?: boolean.",
+    "defaultAccessibility": "Lucide marks the SVG aria-hidden when it has no aria-*, role, title or children. The sole CMS callsite explicitly sets aria-hidden=true because this fallback adds no information beyond the search-result preview.",
+    "slotContract": "No curated child slot, compound API or variants. Generic children are inherited SVG props, not a product composition API."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "circle",
+        "attributes": {
+          "cx": "12",
+          "cy": "12",
+          "r": "10"
+        }
+      },
+      {
+        "element": "path",
+        "d": "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+      },
+      {
+        "element": "path",
+        "d": "M2 12h20"
+      }
+    ],
+    "sourceVectorProof": "node_modules/lucide-react/dist/esm/icons/globe.mjs has the same three primitives and geometry as the Globe SVG donor in scripts/figma/icons.json. The donor's #000000 is a serialization placeholder; the React component default is currentColor."
+  },
+  "sizingAndCaller": {
+    "default": "24x24 CSS px at viewBox 24x24.",
+    "sizeProp": "size sets width and height; explicit width or height can override each dimension independently. Default strokeWidth=2 scales with the 24-unit viewBox unless absoluteStrokeWidth/nonScalingStroke is used.",
+    "cmsGlobeCallsites": [
+      {
+        "path": "apps/cms/src/components/settings/page-settings/previews.tsx",
+        "lines": "3, 28-42",
+        "jsx": "import { Globe } from \"lucide-react\";\n\nconst [failedFavicon, setFailedFavicon] = useState<string | null>(null);\n\n<span className=\"grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-cms-raised\">\n  {faviconSrc && failedFavicon !== faviconSrc ? (\n    <img alt=\"\" className=\"size-4 object-contain\" onError={() => setFailedFavicon(faviconSrc)} src={faviconSrc} />\n  ) : <Globe aria-hidden=\"true\" className=\"text-cms-subtle\" size={12} />}\n</span>",
+        "sizePx": 12,
+        "nominalRenderedStrokeAtDefaultStrokeWidthPx": 1,
+        "parentGeometryAndSpacing": "24x24px circular bg-cms-raised slot, with the 12px icon centered. The row uses gap-2 (8px); these are caller styles, not glyph padding or spacing."
+      }
+    ],
+    "fallbackBehavior": "When faviconSrc is empty or equals failedFavicon, render Globe. Otherwise render the favicon img; its onError stores faviconSrc in failedFavicon, which selects Globe on the next render. This state belongs to SearchResultPreview, not to Globe.",
+    "callerColor": "text-cms-subtle resolves through --color-cms-subtle (#9A9A98) and is inherited as currentColor stroke. The glyph itself declares no color or color token.",
+    "catalogSizingReconciliation": {
+      "designMasterTarget": {
+        "widthPx": 16,
+        "heightPx": 16,
+        "opticalStrokePx": 1
+      },
+      "callerTarget": {
+        "widthPx": 12,
+        "heightPx": 12,
+        "strokeWidthUserUnits": 2,
+        "renderedStrokePx": 1
+      },
+      "status": "Design ahead of this source use in glyph size: the canonical catalog master is 16x16 while the only direct product callsite renders Globe at 12x12. Both use a nominal 1px optical stroke. Retain the source caller's fallback size and report the size difference truthfully."
+    }
+  },
+  "sharedDesignContract": {
+    "sourceArtifact": "docs/design-system/triads/icons/code.json revision 2; docs/design-system/triads/icons/design.json revision 3; docs/design-system/triads/icons/verify.json PASS",
+    "target": {
+      "nodeId": "17:151",
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1
+    },
+    "foregroundBinding": {
+      "variableId": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "scope": "shared catalog foreground/stroke variable per shared icon design artifact",
+      "sourceEquivalence": "Figma catalog uses a fixed shared foreground binding. Product source inherits currentColor from text-cms-subtle (#9A9A98) in its sole caller."
+    },
+    "existingFamilyEvidence": "Shared design artifact identifies Icon/Globe as 17:151. The family verification reports 39/39 primitive-count parity, existing geometry preserved, and all masters 16x16/stroke 1 with round caps/joins and the shared foreground variable. Keep this as secondary family evidence; obtain live target-specific readback in design/verify."
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/settings/page-settings/previews.tsx:28-42",
+    "jsxExcerptIsExactSource": true,
+    "context": "Exact caller excerpt showing the local state and favicon fallback branch; SearchResultPreview retains its full production SearchResultPreviewProps signature.",
+    "jsx": "const [failedFavicon, setFailedFavicon] = useState<string | null>(null);\nreturn (\n  <PreviewFrame label=\"Search result\">\n    <div className=\"grid gap-1.5 rounded-cms-lg border border-cms-line-strong bg-cms-surface p-3\">\n      <div className=\"flex min-w-0 items-center gap-2\">\n        <span className=\"grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-cms-raised\">\n          {faviconSrc && failedFavicon !== faviconSrc ? (\n            <img alt=\"\" className=\"size-4 object-contain\" onError={() => setFailedFavicon(faviconSrc)} src={faviconSrc} />\n          ) : <Globe aria-hidden=\"true\" className=\"text-cms-subtle\" size={12} />}\n        </span>\n        <span className=\"grid min-w-0\">\n          <span className=\"truncate text-ui text-cms-text\">{siteName || hostOf(url)}</span>\n          <span className=\"truncate text-micro text-cms-subtle\">{breadcrumbUrl(url)}</span>\n        </span>\n      </div>\n      <p className=\"m-0 text-field font-medium text-cms-pending\">{clip(title, TITLE_LIMIT) || \"Untitled page\"}</p>\n      <p className=\"m-0 line-clamp-3 text-ui leading-5 text-cms-muted\">\n        {description ? clip(description, DESCRIPTION_LIMIT) : <span className=\"text-cms-subtle\">No description — search engines will pick text from the page.</span>}\n      </p>\n    </div>\n  </PreviewFrame>\n);"
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve Icon/Globe node 17:151 and verify its circle (cx=12, cy=12, r=10) and two exact paths against the 24x24 source geometry; do not redraw or detach the master.",
+    "Represent the icon catalog glyph at 16x16 with 1px optical stroke, round caps/joins and the existing Theme/color/text foreground variable; note separately that the source fallback uses size=12 and inherits text-cms-subtle (#9A9A98), also producing a nominal 1px stroke.",
+    "Show the real SearchResultPreview favicon/fallback condition, 24px circular wrapper and error-to-fallback state in a code-shaped example. Keep aria-hidden=true on Globe; no accessible name or interaction belongs to the glyph.",
+    "Do not add variants, icon-specific layout, spacing, state, or product wrapper API. No Figma inspection or source/product edit was done by this code role."
+  ]
+}

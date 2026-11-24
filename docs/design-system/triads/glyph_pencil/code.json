@@ -1,0 +1,158 @@
+{
+  "artifact": "code",
+  "task": "glyph_pencil",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/Pencil",
+    "figmaNodeId": "17:130",
+    "kind": "glyph"
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 10, 20-21, 38-39, 59-60: package identity/version/license, ESM module and declaration entries, React peer range"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/pencil.mjs",
+      "evidence": "lines 10-28: Pencil vector data, default 24-unit geometry and generated component export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 1299: public Pencil, PencilIcon and LucidePencil names point to the same generated component"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42, 26692-26693: SVG attribute/ref type, LucideProps size and stroke options, LucideIcon forward-ref signature, Pencil and PencilLine exports"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: SVG defaults including 24x24, currentColor stroke, width 2, round caps and joins"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-50, 55-58: viewBox, size/width/height overrides, stroke-width calculation, classes, accessibility and vector rendering behavior"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26: generated icon is a React.forwardRef component forwarding SVG attributes and SVGSVGElement ref"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 JSON property Pencil: static 24x24 SVG donor with two paths; black stroke is a donor placeholder, not a product color"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status-meta.ts",
+      "evidence": "lines 1, 29-37: the product draft status maps to PencilLine, not Pencil"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/pencil-line.mjs",
+      "evidence": "lines 10-28: PencilLine shares the Pencil body and adds the distinct bottom rule `M13 21h8`"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "evidence": "lines 35-39: StatusGlyph renders the status-selected glyph at 13px with status color and aria-hidden=true; the draft mapping resolves to PencilLine"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "component": {
+    "publicExport": "Pencil",
+    "additionalPublicAliases": [
+      "PencilIcon",
+      "LucidePencil"
+    ],
+    "implementationExport": "Pencil",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "pencil",
+    "exportForm": "Named React.forwardRef SVG component; ref points to SVGSVGElement.",
+    "signature": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGSVGElement attributes and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean.",
+    "props": "Accepts size, width, height, strokeWidth, color and SVG attributes such as className, style, aria-label, aria-hidden, role, title and event handlers; ref is forwarded. The icon has no product-specific prop, slot or composition API.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-pencil"
+      ]
+    },
+    "sizing": "size sets both SVG width and height. Explicit width and height each override size independently; the viewBox remains 0 0 24 24. strokeWidth is measured in viewBox units, so its default of 2 renders at 2*renderedSize/24 CSS px for a square SVG unless absoluteStrokeWidth or nonScalingStroke is enabled. At the 16px icon-catalog size, that default is about 1.33px.",
+    "accessibility": "Decorative usage should pass aria-hidden=true. Lucide also defaults to aria-hidden when no accessibility prop is supplied; the parent control or status component owns its accessible name.",
+    "stateAndInteraction": "The standalone SVG has no state, variants or interaction. Source scan found no Pencil imports or JSX renderings under apps/cms/src or packages. The nearby product draft-status glyph is PencilLine, a separate vector with an extra bottom rule; do not claim that Icon/Pencil is used for draft status."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "tag": "path",
+        "attributes": {
+          "d": "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        }
+      },
+      {
+        "tag": "path",
+        "attributes": {
+          "d": "m15 5 4 4"
+        }
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg>",
+    "rawVectorColorNote": "scripts/figma/icons.json stores stroke=#000000 as a static vector-donor placeholder. The React component default is stroke=currentColor; caller CSS controls its visible color."
+  },
+  "sourceCallsites": {
+    "pencil": [],
+    "scanEvidence": "Search of apps/cms/src and packages for Pencil returned only the status-meta import/mapping for PencilLine. No product caller renders the Pencil export itself.",
+    "relatedRealCaller": {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "lines": "35-39",
+      "jsx": "export function StatusGlyph({ status, size = 13 }: { status: PublishStatus; size?: number }) {\n  const Glyph = statusGlyphs[status];\n  return (\n    <span className={cn(statusTextVariants({ status }), \"gap-0\")}>\n      <Glyph aria-hidden=\"true\" className=\"shrink-0\" size={size} />\n    </span>\n  );\n}",
+      "mapping": "apps/cms/src/components/atoms/status-meta.ts:33-37 maps draft to PencilLine. This caller demonstrates the related, source-backed shape but is not a Pencil use. PencilLine includes an extra bottom horizontal rule."
+    },
+    "apiIllustrationOnly": {
+      "jsx": "import { Pencil } from \"lucide-react\";\n\n<Pencil aria-hidden=\"true\" size={16} />",
+      "note": "Valid standalone API illustration, not an existing Three Acts caller. Do not present it as an app composition or claim it is a live product usage."
+    }
+  },
+  "callerStyleAndTokens": {
+    "wrapperExports": "Pencil is not a Three Acts component. No app callsite supplies a wrapper. The SVG owns no padding, gap, typography or layout.",
+    "cssClass": null,
+    "colorToken": null,
+    "colorBehavior": "No Pencil-specific source color token or caller class exists. Preserve inherited currentColor behavior. The static black vector-donor stroke is not a product color token.",
+    "fontAndSpacing": "None on the SVG. No real Pencil caller spacing is available to document."
+  },
+  "sizingReconciliation": {
+    "actualCallerSizesCssPx": [],
+    "installedComponentDefault": {
+      "widthCssPx": 24,
+      "heightCssPx": 24,
+      "strokeWidthViewBoxUnits": 2,
+      "defaultStrokeAtCatalogSize16CssPx": 1.333333
+    },
+    "designSystemCatalogTarget": {
+      "widthCssPx": 16,
+      "heightCssPx": 16,
+      "opticalStrokeCssPx": 1
+    },
+    "status": "There are no app callers of Pencil. The source component defaults to 24px and 2 units; a 16px SVG using that default renders an approximately 1.33px stroke. The icon catalog target is 16x16 with a 1px optical stroke, so catalog artwork is a design-system rendering choice rather than source-callsite parity. Do not use the separate PencilLine caller's 13px size to describe Pencil."
+  },
+  "designAcceptanceChecks": [
+    "Use the installed Lucide 1.43.0 Pencil shape exactly: one diagonal pencil body path and one separate short parallel tip/cap line, in a 24x24 viewBox. Do not add PencilLine's extra bottom rule.",
+    "Represent the catalog icon at 16x16 with a 1px optical stroke per the shared icon-catalog target. State that this is a catalog design target; the installed component default is 24x24 with a 2-unit stroke and there are no real Pencil callsites.",
+    "Preserve the runtime inherited currentColor semantics. Do not use the black vector-donor stroke as a product token or invent a Pencil-specific color binding.",
+    "Do not assign the glyph layout, padding, text, spacing, state, action or control semantics. The SVG accepts generic Lucide SVG props only.",
+    "Do not show Icon/Pencil as the Draft status glyph. The actual product status component maps Draft to PencilLine, whose vector adds `M13 21h8`; document that distinction if the neighboring component is included as context.",
+    "Any JSX rendered as an app-context specimen must be identified as API-only illustration unless it comes from a real source caller. Do not invent an edit button or other Pencil composition."
+  ]
+}

@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_root",
+  "artifact": "verify-copy-only-probe",
+  "role": "independent verification",
+  "status": "INCONCLUSIVE",
+  "summary": "The copy-only candidate physically wraps a linked EditorLayout.Root and its nested Children#170:0 slot accepts ordinary text, a FILL/HUG frame, and a linked Header. Reset and re-edit also work on a verifier-owned copy. The original Children#63:2 property is removed from the candidate and replaced by an exposed nested Children#170:0 property. The copied Root instance has empty componentProperties; exposedInstances contains the nested Layout.Root. The actual Figma instance property panel could not be inspected because macOS was locked, so a usable public Children control is not proven. No live Root, Header, Footer, or EditorLayout master was changed.",
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "page": {
+      "id": "60:2",
+      "name": "Masters"
+    },
+    "privateProbeArea": {
+      "id": "170:9775",
+      "name": "PRIVATE PROBE · RecordEditor.Root slot forwarding · DO NOT PUBLISH"
+    },
+    "productionMigrationAuthorized": false
+  },
+  "artifacts": {
+    "contract": {
+      "path": "output/figma/.triad-runtime/record_editor_root/slot-forwarding-contract.json",
+      "sha256": "e865799375291b6843da61b032874a51bea3e1ff30844a947994a2d88091f709"
+    },
+    "designerProbe": {
+      "path": "output/figma/.triad-runtime/record_editor_root/copy-only-probe.json",
+      "sha256": "8a52fd51fab81b36d52b5480981ba69abeadd18d4b99ad70024c0b09cd17935f"
+    },
+    "codeContract": {
+      "path": "output/figma/.triad-runtime/record_editor_root/code.json",
+      "sha256": "2360c937636cc4c7a7f7b22d9e82e7a473cc29e27294adaa38c536964d76207f"
+    },
+    "nativeResponses": {
+      "freshProbeRead": "output/figma/.triad-runtime/desktop-broker/responses/0001794105545914-3b102eb8-f547-4010-aba0-5c179b2e29f9.json",
+      "propertyPanelSelection": "output/figma/.triad-runtime/desktop-broker/responses/0001794105790887-405a0474-c657-41cb-8ff7-2951fab8a78e.json",
+      "independentVerifierEditReset": "output/figma/.triad-runtime/desktop-broker/responses/0001794106274500-3f11f155-b973-4b98-97b9-238f2054dba0.json"
+    },
+    "renders": {
+      "runtime": "output/figma/.triad-runtime/record_editor_root/renders/copy-only-probe.png",
+      "tracked": "docs/design-system/triads/record_editor_root/copy-only-probe-render.png",
+      "sha256": "557fded5876d988f01f4f4131c4bee14b02e77b1687ed0ff8ac62f4d94a7d4ca",
+      "dimensions": {
+        "width": 1190,
+        "height": 168
+      }
+    }
+  },
+  "findings": {
+    "freshRead": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "mastersPage": "60:2",
+      "probeAreaAncestry": [
+        {
+          "id": "170:9775",
+          "name": "PRIVATE PROBE · RecordEditor.Root slot forwarding · DO NOT PUBLISH",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        }
+      ],
+      "candidateGroupAncestry": [
+        {
+          "id": "170:11321",
+          "name": "Candidate 3 · exposed nested Children property",
+          "type": "FRAME"
+        },
+        {
+          "id": "170:9775",
+          "name": "PRIVATE PROBE · RecordEditor.Root slot forwarding · DO NOT PUBLISH",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        }
+      ],
+      "copiedRootAncestry": [
+        {
+          "id": "170:11322",
+          "name": "PRIVATE COPY · RecordEditor.Root · exposed nested-slot candidate",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "170:11321",
+          "name": "Candidate 3 · exposed nested Children property",
+          "type": "FRAME"
+        },
+        {
+          "id": "170:9775",
+          "name": "PRIVATE PROBE · RecordEditor.Root slot forwarding · DO NOT PUBLISH",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        }
+      ]
+    },
+    "copiedRoot": {
+      "id": "170:11322",
+      "name": "PRIVATE COPY · RecordEditor.Root · exposed nested-slot candidate",
+      "mainComponentDefinitions": {},
+      "childIds": [
+        "170:11337"
+      ],
+      "layoutInstanceId": "170:11337",
+      "layoutMainComponentId": "170:7606",
+      "layoutInstanceExposed": true
+    },
+    "copiedRootInstance": {
+      "id": "170:11643",
+      "mainComponentId": "170:11322",
+      "componentProperties": {},
+      "exposedInstances": [
+        {
+          "id": "I170:11643;170:11337",
+          "name": "EditorLayout.Root · linked semantic frame",
+          "type": "INSTANCE"
+        }
+      ]
+    },
+    "nestedLayoutInstance": {
+      "id": "170:11337",
+      "mainComponentId": "170:7606",
+      "isExposedInstance": true,
+      "componentProperties": {
+        "Children#170:0": {
+          "type": "SLOT",
+          "preferredValues": []
+        }
+      },
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG"
+    },
+    "nestedSlot": {
+      "id": "I170:11643;170:11337;170:7607",
+      "parentId": "I170:11643;170:11337",
+      "componentPropertyReferences": {
+        "slotContentId": "Children#170:0"
+      },
+      "childCount": 4,
+      "children": [
+        {
+          "id": "I170:11643;170:11337;170:7607;170:11678",
+          "name": "Caller supplied children · example only",
+          "type": "TEXT",
+          "characters": "Caller supplied children · example only"
+        },
+        {
+          "id": "170:11676",
+          "name": "Probe re-edit after reset · caller text",
+          "type": "TEXT",
+          "characters": "ROOT-SLOT-PROBE · re-edit after reset text"
+        },
+        {
+          "id": "170:11680",
+          "name": "Probe re-edit after reset · caller frame",
+          "type": "FRAME"
+        },
+        {
+          "id": "170:11684",
+          "name": "Probe re-edit after reset · linked RecordEditor.Header",
+          "type": "INSTANCE",
+          "mainComponentId": "12:99"
+        }
+      ]
+    },
+    "candidateMapping": {
+      "oldOuterProperty": "Children#63:2",
+      "oldDefinitionRemovedFromCopy": true,
+      "newExposedProperty": "Children#170:0",
+      "originalOuterRootPropertyDefinitionUnchanged": true
+    },
+    "independentContentEditResetReedit": {
+      "success": true,
+      "copyMap": {
+        "sourceRootId": "63:1659",
+        "candidateCopyId": "170:11322",
+        "testInstanceId": "170:11996",
+        "linkedLayoutRootId": "170:7606"
+      },
+      "originalIdsTouched": [],
+      "originalsUnchanged": true,
+      "verifierGroupRemoved": true,
+      "verifierTestInstanceRemoved": true,
+      "areaChildrenRestored": true,
+      "text": {
+        "id": "170:12029",
+        "parentId": "I170:11996;170:11337;170:7607",
+        "characters": "VERIFY-ROOT-SLOT · re-edit after reset text",
+        "pathToRoot": [
+          {
+            "id": "170:12029",
+            "name": "Verifier re-edit after reset · caller text",
+            "type": "TEXT"
+          },
+          {
+            "id": "I170:11996;170:11337;170:7607",
+            "name": "Children",
+            "type": "SLOT"
+          },
+          {
+            "id": "I170:11996;170:11337",
+            "name": "EditorLayout.Root · linked semantic frame",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "170:11996",
+            "name": "VERIFIER COPY ONLY · candidate Root test instance",
+            "type": "INSTANCE"
+          }
+        ]
+      },
+      "frame": {
+        "id": "170:12033",
+        "parentId": "I170:11996;170:11337;170:7607",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "childTextId": "170:12035",
+        "pathToRoot": [
+          {
+            "id": "170:12033",
+            "name": "Verifier re-edit after reset · caller frame",
+            "type": "FRAME"
+          },
+          {
+            "id": "I170:11996;170:11337;170:7607",
+            "name": "Children",
+            "type": "SLOT"
+          },
+          {
+            "id": "I170:11996;170:11337",
+            "name": "EditorLayout.Root · linked semantic frame",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "170:11996",
+            "name": "VERIFIER COPY ONLY · candidate Root test instance",
+            "type": "INSTANCE"
+          }
+        ]
+      },
+      "linkedHeader": {
+        "id": "170:12037",
+        "parentId": "I170:11996;170:11337;170:7607",
+        "mainComponentId": "12:99",
+        "componentProperties": {
+          "Children#63:0": {
+            "type": "SLOT",
+            "preferredValues": []
+          },
+          "Label#12:5": {
+            "type": "TEXT",
+            "value": "Nested objects and repeatable results"
+          }
+        },
+        "pathToRoot": [
+          {
+            "id": "170:12037",
+            "name": "Verifier re-edit after reset · linked RecordEditor.Header",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "I170:11996;170:11337;170:7607",
+            "name": "Children",
+            "type": "SLOT"
+          },
+          {
+            "id": "I170:11996;170:11337",
+            "name": "EditorLayout.Root · linked semantic frame",
+            "type": "INSTANCE"
+          },
+          {
+            "id": "170:11996",
+            "name": "VERIFIER COPY ONLY · candidate Root test instance",
+            "type": "INSTANCE"
+          }
+        ]
+      },
+      "firstEdit": {
+        "text": {
+          "id": "170:12000",
+          "parentId": "I170:11996;170:11337;170:7607",
+          "characters": "VERIFY-ROOT-SLOT · first independent edit text",
+          "pathToRoot": [
+            {
+              "id": "170:12000",
+              "name": "Verifier first independent edit · caller text",
+              "type": "TEXT"
+            },
+            {
+              "id": "I170:11996;170:11337;170:7607",
+              "name": "Children",
+              "type": "SLOT"
+            },
+            {
+              "id": "I170:11996;170:11337",
+              "name": "EditorLayout.Root · linked semantic frame",
+              "type": "INSTANCE"
+            },
+            {
+              "id": "170:11996",
+              "name": "VERIFIER COPY ONLY · candidate Root test instance",
+              "type": "INSTANCE"
+            }
+          ]
+        },
+        "frame": {
+          "id": "170:12004",
+          "parentId": "I170:11996;170:11337;170:7607",
+          "horizontal": "FILL",
+          "vertical": "HUG",
+          "childTextId": "170:12006",
+          "pathToRoot": [
+            {
+              "id": "170:12004",
+              "name": "Verifier first independent edit · caller frame",
+              "type": "FRAME"
+            },
+            {
+              "id": "I170:11996;170:11337;170:7607",
+              "name": "Children",
+              "type": "SLOT"
+            },
+            {
+              "id": "I170:11996;170:11337",
+              "name": "EditorLayout.Root · linked semantic frame",
+              "type": "INSTANCE"
+            },
+            {
+              "id": "170:11996",
+              "name": "VERIFIER COPY ONLY · candidate Root test instance",
+              "type": "INSTANCE"
+            }
+          ]
+        },
+        "linkedHeader": {
+          "id": "170:12008",
+          "parentId": "I170:11996;170:11337;170:7607",
+          "mainComponentId": "12:99",
+          "componentProperties": {
+            "Children#63:0": {
+              "type": "SLOT",
+              "preferredValues": []
+            },
+            "Label#12:5": {
+              "type": "TEXT",
+              "value": "Nested objects and repeatable results"
+            }
+          },
+          "pathToRoot": [
+            {
+              "id": "170:12008",
+              "name": "Verifier first independent edit · linked RecordEditor.Header",
+              "type": "INSTANCE"
+            },
+            {
+              "id": "I170:11996;170:11337;170:7607",
+              "name": "Children",
+              "type": "SLOT"
+            },
+            {
+              "id": "I170:11996;170:11337",
+              "name": "EditorLayout.Root · linked semantic frame",
+              "type": "INSTANCE"
+            },
+            {
+              "id": "170:11996",
+              "name": "VERIFIER COPY ONLY · candidate Root test instance",
+              "type": "INSTANCE"
+            }
+          ]
+        },
+        "slotChildIds": [
+          "I170:11996;170:11337;170:7607;170:12002",
+          "170:12000",
+          "170:12004",
+          "170:12008"
+        ]
+      },
+      "reset": {
+        "slotId": "I170:11996;170:11337;170:7607",
+        "childIds": [
+          "I170:11996;170:11337;170:7607;170:12002"
+        ]
+      },
+      "finalSlot": {
+        "id": "I170:11996;170:11337;170:7607",
+        "parentId": "I170:11996;170:11337",
+        "propertyId": "Children#170:0",
+        "childIds": [
+          "I170:11996;170:11337;170:7607;170:12002",
+          "170:12029",
+          "170:12033",
+          "170:12037"
+        ],
+        "reeditTextCharacters": "VERIFY-ROOT-SLOT · re-edit after reset text"
+      }
+    },
+    "designerResetReeditEvidence": {
+      "firstEdit": {
+        "text": {
+          "id": "170:11647",
+          "parentId": "I170:11643;170:11337;170:7607",
+          "characters": "ROOT-SLOT-PROBE · first edit text",
+          "pathToRoot": [
+            "170:11647",
+            "I170:11643;170:11337;170:7607",
+            "I170:11643;170:11337",
+            "170:11643"
+          ]
+        },
+        "frame": {
+          "id": "170:11651",
+          "parentId": "I170:11643;170:11337;170:7607",
+          "horizontal": "FILL",
+          "vertical": "HUG",
+          "childTextId": "170:11653",
+          "pathToRoot": [
+            "170:11651",
+            "I170:11643;170:11337;170:7607",
+            "I170:11643;170:11337",
+            "170:11643"
+          ]
+        },
+        "linkedInstance": {
+          "id": "170:11655",
+          "parentId": "I170:11643;170:11337;170:7607",
+          "mainComponentId": "12:99",
+          "pathToRoot": [
+            "170:11655",
+            "I170:11643;170:11337;170:7607",
+            "I170:11643;170:11337",
+            "170:11643"
+          ]
+        }
+      },
+      "reset": {
+        "slotId": "I170:11643;170:11337;170:7607",
+        "parentId": "I170:11643;170:11337",
+        "propertyId": "Children#170:0",
+        "propertyType": "SLOT",
+        "defaultContentRestored": [
+          "Caller supplied children · example only"
+        ]
+      },
+      "reedit": {
+        "textId": "170:11676",
+        "textParentId": "I170:11643;170:11337;170:7607",
+        "frameId": "170:11680",
+        "frameParentId": "I170:11643;170:11337;170:7607",
+        "frameSizing": {
+          "horizontal": "FILL",
+          "vertical": "HUG"
+        },
+        "linkedInstanceId": "170:11684",
+        "linkedMainComponentId": "12:99"
+      }
+    },
+    "untouchedOriginals": {
+      "originalRoot": {
+        "id": "63:1659",
+        "parent": "69:414",
+        "page": "60:2",
+        "publicPropertyDefinitions": {
+          "Children#63:2": {
+            "type": "SLOT",
+            "description": null,
+            "preferredValues": []
+          }
+        },
+        "directChildren": [
+          {
+            "id": "63:1660",
+            "type": "SLOT",
+            "name": "Children",
+            "componentPropertyReferences": {
+              "slotContentId": "Children#63:2"
+            },
+            "childCount": 3
+          }
+        ]
+      },
+      "rootInstances": [
+        {
+          "id": "69:417",
+          "mainComponentId": "63:1659",
+          "componentProperties": {
+            "Children#63:2": {
+              "type": "SLOT",
+              "preferredValues": []
+            }
+          },
+          "slotContent": [
+            {
+              "id": "I69:417;63:1691",
+              "type": "INSTANCE",
+              "mainComponentId": "12:99"
+            },
+            {
+              "id": "I69:417;63:1717",
+              "type": "INSTANCE",
+              "mainComponentId": "12:146"
+            },
+            {
+              "id": "I69:417;63:1723",
+              "type": "INSTANCE",
+              "mainComponentId": "12:108"
+            }
+          ]
+        },
+        {
+          "id": "170:8520",
+          "mainComponentId": "63:1659",
+          "componentProperties": {
+            "Children#63:2": {
+              "type": "SLOT",
+              "preferredValues": []
+            }
+          },
+          "slotContent": [
+            {
+              "id": "170:8562",
+              "type": "INSTANCE",
+              "mainComponentId": "12:99"
+            }
+          ]
+        }
+      ],
+      "editorLayoutRoot": {
+        "id": "170:7606",
+        "publicPropertyDefinitions": {
+          "Children#170:0": {
+            "type": "SLOT",
+            "description": null,
+            "preferredValues": []
+          }
+        },
+        "slotId": "170:7607",
+        "slotReference": {
+          "slotContentId": "Children#170:0"
+        }
+      },
+      "header": {
+        "id": "12:99",
+        "propertyDefinitions": {
+          "Label#12:5": {
+            "type": "TEXT",
+            "defaultValue": "Nested objects and repeatable results"
+          },
+          "Children#63:0": {
+            "type": "SLOT",
+            "description": null,
+            "preferredValues": []
+          }
+        },
+        "directChildIds": [
+          "63:1599"
+        ]
+      },
+      "footer": {
+        "id": "12:108",
+        "propertyDefinitions": {
+          "Children#63:1": {
+            "type": "SLOT",
+            "description": null,
+            "preferredValues": []
+          }
+        },
+        "directChildIds": [
+          "63:1617"
+        ]
+      },
+      "beforeAfterSnapshotEquality": true,
+      "rootInstancesBeforeAfter": [
+        {
+          "id": "170:8520",
+          "mainComponentId": "63:1659",
+          "componentProperties": {
+            "Children#63:2": {
+              "type": "SLOT",
+              "preferredValues": []
+            }
+          },
+          "children": [
+            {
+              "id": "I170:8520;63:1660",
+              "name": "Children",
+              "slotRef": "Children#63:2"
+            }
+          ]
+        },
+        {
+          "id": "69:417",
+          "mainComponentId": "63:1659",
+          "componentProperties": {
+            "Children#63:2": {
+              "type": "SLOT",
+              "preferredValues": []
+            }
+          },
+          "children": [
+            {
+              "id": "I69:417;63:1660",
+              "name": "Children",
+              "slotRef": "Children#63:2"
+            }
+          ]
+        }
+      ]
+    },
+    "selectionTransaction": {
+      "selectedId": "170:11643",
+      "mainComponentId": "170:11322",
+      "pageId": "60:2",
+      "waitMs": 45000,
+      "documentChanges": false
+    },
+    "instancePropertyPanel": {
+      "status": "INCONCLUSIVE",
+      "reason": "The macOS CUA inventory reported no native apps and “The Mac is locked and automatic unlock could not unlock it.” The copied instance selection was successfully set by the broker, but the actual property panel was not visible. ExposedInstances plus nested componentProperties do not prove panel behavior by themselves.",
+      "apiEvidence": {
+        "rootComponentProperties": {},
+        "rootExposedInstances": [
+          {
+            "id": "I170:11643;170:11337",
+            "name": "EditorLayout.Root · linked semantic frame",
+            "type": "INSTANCE"
+          }
+        ],
+        "nestedComponentProperties": {
+          "Children#170:0": {
+            "type": "SLOT",
+            "preferredValues": []
+          }
+        }
+      }
+    },
+    "preservedSourceContract": {
+      "liveRootStillUsesOldProperty": true,
+      "liveRootStillLacksNestedEditorLayoutRoot": true,
+      "reason": "No production migration was authorized; the actual Root 63:1659 and instance overrides remain unchanged."
+    },
+    "layout": {
+      "copiedWrapper": {
+        "layoutMode": "VERTICAL",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "fills": 0,
+        "strokes": 0
+      },
+      "nestedInstance": {
+        "horizontal": "FILL",
+        "vertical": "HUG"
+      },
+      "frameFILLHUG": true,
+      "grid": "Designer recursive audit reported zero GRID nodes in candidate and test trees; this ephemeral independent test did not require a separate GRID scan."
+    }
+  },
+  "results": {
+    "copiedWrapperLinksEditorLayoutRoot": "PASS",
+    "nestedContentPhysicalAncestry": "PASS",
+    "textFrameAndLinkedHeaderEdit": "PASS",
+    "resetAndReedit": "PASS",
+    "rootAndSiblingOriginalsUnchanged": "PASS",
+    "noDuplicateRootPaint": "PASS",
+    "exactOriginalChildrenPropertyIdPreserved": "FAIL on copy; exact ID is replaced by Children#170:0",
+    "userFacingChildrenPanelControl": "INCONCLUSIVE",
+    "productionMigration": "NOT AUTHORIZED",
+    "overall": "INCONCLUSIVE"
+  },
+  "auditTrail": {
+    "failedVerifierAttempt1": {
+      "response": "output/figma/.triad-runtime/desktop-broker/responses/0001794106111142-05cd75da-1d8d-4d0c-b9b1-7f5dd2b127f0.json",
+      "reason": "Verifier attempted to read characters on a virtual default text clone; cleaned only verifier-owned group; originalsUnchanged:true."
+    },
+    "failedVerifierAttempt2": {
+      "response": "output/figma/.triad-runtime/desktop-broker/responses/0001794106199447-aa714fc4-07ca-4b87-91b9-238f2054dba0.json",
+      "reason": "Verifier attempted to read name on a virtual default text clone; cleaned only verifier-owned group; originalsUnchanged:true."
+    },
+    "successfulVerifierAttempt": {
+      "response": "output/figma/.triad-runtime/desktop-broker/responses/0001794106274500-3f11f155-b973-4b98-97b9-238f2054dba0.json",
+      "reason": "Reads slot child IDs only and completed independent edit/reset/re-edit; cleaned verifier-owned group; originalsUnchanged:true."
+    }
+  },
+  "disposition": "Keep live RecordEditor.Root 63:1659 and existing instances unchanged until the parent reviews a concrete migration plan. The candidate copy proves nesting and slot insertion/reset behavior through the exposed nested instance, but the old outer property ID is not retained and the Figma instance panel remains unverified."
+}

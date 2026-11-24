@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_root",
+  "role": "design",
+  "status": "awaiting_slot_forwarding_contract",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/code.json",
+    "revision": 1,
+    "sha256": "2360c937636cc4c7a7f7b22d9e82e7a473cc29e27294adaa38c536964d76207f"
+  },
+  "authority": "Root source contract restored, current native ancestry inspected through the shared broker, scoped Root and shared-family updates applied, and current native renders saved. Parent has clarified that the wrapper must consume the linked EditorLayout.Root primitive. Production slot rewiring is paused until the same code role supplies an exact forwarding contract and the copy-only prototype is independently verified.",
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "title": "RecordEditor.Root",
+    "kind": "public part",
+    "figmaKeys": [
+      "RecordEditor/Root"
+    ],
+    "figmaNodes": {
+      "RecordEditor/Root": "63:1659"
+    },
+    "ownershipBoundary": "Own RecordEditor.Root layout repairs only if current native inspection proves they are needed, plus the shared RecordEditor family introduction and its real workspace composition. Preserve part-owned subsections and unique nodes owned by sibling triads. Do not edit shared token, style, icon, or Doc/Code sync masters; do not overwrite global figma-state.json."
+  },
+  "sourceBackedDesignContext": {
+    "api": "RecordEditor.Root is the public session-aware semantic section, exported through the RecordEditor namespace. It accepts React.ComponentPropsWithRef<'section'> and optional ordinary children. It defines no visual variants, named slots, or default child arrangement.",
+    "sessionAndRecordGate": "Root requires WorkspaceProvider or RecordEditor.Provider source={...}. It returns null if there is no selected record; RecordEditor.Loading is a separate component.",
+    "composition": "For a selected record, RootContent is keyed by record id, provides editor-local UI context, renders caller-supplied children through Layout.Root, and renders a controlled confirmation dialog adjacent to the section. Screens choose child parts and order; Root does not inject DefaultLayout.",
+    "behavior": "Root owns editable-record Meta/Ctrl+S handling, caller-first onBlur followed by optional flush, mount focus intent, confirmation state, Write/Preview view state, Show field navigation/progress, compact state and focus restoration. Compact context is true at max-width 1023px or max-height 699px and affects composed child parts, not Root's frame variant.",
+    "ref": "Current source composes the consumer ref with Root's internal focus ref through the Base UI useRender ref-array pattern. Both refs receive the section and the consumer ref is cleared at unmount. Do not retain the previous ref-override caveat.",
+    "frame": "Layout.Root renders a semantic section with flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg. Root adds a 200ms ease-out entrance from opacity 0 and translate-x 1 (4px). No Root padding, margin, gap, border, radius, direct typography, max width, fixed height or minimum height is source-defined.",
+    "tokens": {
+      "backgroundAlias": "bg-cms-bg / --color-cms-bg",
+      "sourceValue": "#1A1A19",
+      "inheritedContext": "CMS shell supplies --font-sans Inter/Avenir Next/system sans, --text-ui 11.5px/16px, and --color-cms-text #EFEFEE. These are inherited host styles, not typography declared by Root.",
+      "mode": "The app uses the Dark CMS workspace. No light Root mode or Root-specific token set is source-defined."
+    }
+  },
+  "preparedDocumentationPlan": {
+    "familyBoardLastKnown": {
+      "pageId": "6:273",
+      "pageName": "Components — Layout",
+      "boardId": "69:404",
+      "source": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/reads/family-board.current.native.json and shared-broker current reads",
+      "qualification": "Current live ancestry: 69:404 RecordEditor directly under Components — Layout 6:273."
+    },
+    "familyIntro": "WorkspaceProvider supplies the default EditorSource. For a screen-owned session, use <RecordEditor.Provider source={source}>; Provider requires source and children, gives an explicit source precedence, and adds no DOM or editor UI context. Root returns null without an open record, accepts ordinary children, and provides shared editor UI state plus confirmation behavior. Screens choose the composition and order; Root does not insert DefaultLayout. Content includes Fields, Relations, and Details by default.",
+    "apiDescription": "RecordEditor.Root(props: React.ComponentPropsWithRef<'section'>). Optional ordinary children and native section props. Requires WorkspaceProvider or RecordEditor.Provider source. A missing record renders nothing; use RecordEditor.Loading for the separate loading state. Consumer and internal focus refs are composed on the same section.",
+    "individualRootSample": "<RecordEditor.Root id=\"record-editor\">{callerComposedParts}</RecordEditor.Root>",
+    "fullComposition": {
+      "source": "apps/cms/src/screens/editor-pane.tsx:10-36",
+      "jsx": "<RecordEditor.Root id=\"record-editor\">\n  <RecordEditor.Header>\n    <RecordEditor.Heading>\n      <RecordEditor.Back />\n      <RecordEditor.Title>\n        <RecordEditor.StatusLine>\n          <RecordEditor.SaveState />\n          <RecordEditor.LiveState />\n          <RecordEditor.CompactIssueNavigation />\n        </RecordEditor.StatusLine>\n      </RecordEditor.Title>\n    </RecordEditor.Heading>\n    <RecordEditor.Actions>\n      <RecordEditor.Status />\n      <RecordEditor.PublishActions />\n      <RecordEditor.SaveButton />\n      <RecordEditor.MoreActions />\n    </RecordEditor.Actions>\n  </RecordEditor.Header>\n  <RecordEditor.Alerts />\n  <RecordEditor.Content />\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>",
+      "qualification": "Exact current workspace composition under WorkspaceProvider; Root does not provide this child tree. The existing Root specimen remains linked and shows a consumer-supplied Header, EditorSection, and Footer. Its caller-content copy is an abstract slot sample; it does not claim to render every dynamic field/control in EditorPane."
+    },
+    "alternateSessionNote": "The settings caller supplies a separate EditorSource through RecordEditor.Provider; Provider details remain with its part owner.",
+    "docSync": "Reused Doc / Code sync instance 69:407. Source#38:4 now reads apps/cms/src/components/editor/record-editor.tsx. The manual status stays Design ahead while sibling-owned RecordEditor part docs and examples are being completed; no automatic synchronization is claimed.",
+    "composedExample": "Retained linked Root specimen 69:417 with Root master 63:1659 and existing Header, internal EditorSection, and Footer instances. No slot or sibling-owned example was recreated, detached, or reordered."
+  },
+  "layoutRules": [
+    "Use the Preflight hierarchy: family title, editable Doc/Code sync, source description, exact nested JSX assembly, named individual parts and a separate composed visual.",
+    "Use nested horizontal/vertical Auto Layout for related children; do not use actual GRID.",
+    "Keep content containers HUG vertically. Use FILL only inside a verified bounded auto-layout parent. Do not freeze card, row, text, form or composition heights.",
+    "Reuse current Root, sibling instances, styles, variables and documentation utilities. Preserve main component IDs and instance links; do not detach or delete components.",
+    "Inspect current node ancestry and owned subtree before editing. Change only the Root frame/family introduction/layout; leave part-owned subsections and unique examples to their registered owners."
+  ],
+  "nativePreparation": {
+    "transport": "shared desktop broker via scripts/figma/triads/desktop-call.mjs",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "inspectedRoot": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/reads/root-master.native.json",
+    "inspectedFamily": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/reads/family-board.current.native.json",
+    "masterMutationResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/reads/root-master.mutation.response.json",
+    "familyMutationResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/reads/family-board.mutation.response.json",
+    "rootMasterAncestry": [
+      "63:1659",
+      "69:414",
+      "60:2"
+    ],
+    "familyBoardAncestry": [
+      "69:404",
+      "6:273"
+    ]
+  },
+  "lastKnownNativeIds": {
+    "rootMaster": "63:1659",
+    "rootMasterParent": "69:414",
+    "rootMasterPage": "60:2",
+    "familyBoard": "69:404",
+    "familyBoardPage": "6:273",
+    "titleRow": "69:405",
+    "syncInstance": "69:407",
+    "descriptionText": "69:411",
+    "codeExample": "69:412",
+    "rootLabel": "69:416",
+    "rootSpecimen": "69:417",
+    "editorLayoutRootPrimitive": "170:7606",
+    "headerLabel": "69:451",
+    "headerSpecimen": "69:452",
+    "footerLabel": "69:469",
+    "footerSpecimen": "69:470",
+    "provenance": "Current successful native reads and mutation responses saved under the persistent runtime."
+  },
+  "changedNodeIds": [
+    "63:1659",
+    "69:407",
+    "I69:407;56:16",
+    "69:411",
+    "69:412",
+    "I69:412;38:57"
+  ],
+  "createdNodeIds": [],
+  "removedNodeIds": [],
+  "statePatches": [
+    {
+      "nodeId": "63:1659",
+      "key": "RecordEditor/Root",
+      "parentChain": [
+        "69:414",
+        "60:2"
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "horizontal": "FILL",
+        "vertical": "HUG",
+        "noGrid": true
+      },
+      "fill": {
+        "variableId": "VariableID:6:207",
+        "variableName": "color/bg",
+        "sourceAlias": "Theme/color/bg",
+        "color": "#1A1A19"
+      },
+      "componentDescription": "Session-aware semantic section for a selected record; reads EditorSource and renders caller children with shared editor state."
+    },
+    {
+      "boardId": "69:404",
+      "pageId": "6:273",
+      "changedNodeIds": [
+        "69:407",
+        "I69:407;56:16",
+        "69:411",
+        "69:412",
+        "I69:412;38:57"
+      ],
+      "familyIntro": "WorkspaceProvider supplies the default EditorSource. For a screen-owned session, use <RecordEditor.Provider source={source}>; Provider requires source and children, gives an explicit source precedence, and adds no DOM or editor UI context. Root returns null without an open record, accepts ordinary children, and provides shared editor UI state plus confirmation behavior. Screens choose the composition and order; Root does not insert DefaultLayout. Content includes Fields, Relations, and Details by default.",
+      "sourcePath": "apps/cms/src/components/editor/record-editor.tsx",
+      "syncStatus": "Design ahead",
+      "exactComposition": "<RecordEditor.Root id=\"record-editor\">\n  <RecordEditor.Header>\n    <RecordEditor.Heading>\n      <RecordEditor.Back />\n      <RecordEditor.Title>\n        <RecordEditor.StatusLine>\n          <RecordEditor.SaveState />\n          <RecordEditor.LiveState />\n          <RecordEditor.CompactIssueNavigation />\n        </RecordEditor.StatusLine>\n      </RecordEditor.Title>\n    </RecordEditor.Heading>\n    <RecordEditor.Actions>\n      <RecordEditor.Status />\n      <RecordEditor.PublishActions />\n      <RecordEditor.SaveButton />\n      <RecordEditor.MoreActions />\n    </RecordEditor.Actions>\n  </RecordEditor.Header>\n  <RecordEditor.Alerts />\n  <RecordEditor.Content />\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>"
+    }
+  ],
+  "tokenAndStyleBindings": [
+    {
+      "nodeId": "63:1659",
+      "property": "fills[0].color",
+      "variableId": "VariableID:6:207",
+      "variableName": "Theme/color/bg",
+      "source": "--color-cms-bg #1A1A19"
+    }
+  ],
+  "screenshots": [
+    {
+      "nodeId": "69:404",
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/renders/family-board.current.png",
+      "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/renders/family-board.current.response.json",
+      "dimensions": [
+        847,
+        1568
+      ],
+      "capturedScale": 0.8078310149407522,
+      "sha256": "e86953d63bf3c9feddc5b6816a572e3ce246f23815c5e230da7ee8b423e9a22d"
+    },
+    {
+      "nodeId": "63:1659",
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/renders/root-master.current.png",
+      "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/renders/root-master.current.response.json",
+      "dimensions": [
+        1568,
+        284
+      ],
+      "capturedScale": 1.568,
+      "sha256": "863ef1bdf8b31695da7fe79b980290e68e86faef84ddee4459ff93a551650c7a"
+    }
+  ],
+  "sourceParity": {
+    "status": "dependency_link_pending_probe",
+    "syncStatus": "Design ahead",
+    "notes": [
+      "Root master uses the source-defined flex column, FILL width, HUG height, semantic section slot, and Theme/color/bg binding; no Root sizing or layout mode was changed.",
+      "Family example JSX equals code.json compositionExamples[0].jsx byte-for-byte (821 characters) and follows apps/cms/src/screens/editor-pane.tsx.",
+      "The shared source field now contains apps/cms/src/components/editor/record-editor.tsx.",
+      "Manual Design ahead remains truthful while sibling-owned family part docs are still in progress.",
+      "Current live RecordEditor.Root still has direct slot 63:1660 and no linked 170:7606 child. Parent requires the linked primitive; preserve live state until copy-only slot-forwarding probe is verified."
+    ]
+  },
+  "blocker": null,
+  "checks": {
+    "codeArtifactReviewed": "PASS: current code.json hash and source contract recorded.",
+    "sourceRefFix": "PASS per the same code role's typecheck and browser ref/focus/unmount evidence.",
+    "ownershipBoundary": "PASS: changed only Root 63:1659, shared intro 69:411, code example 69:412, and source metadata 69:407; sibling-owned parts preserved.",
+    "currentNativeStructure": "PASS for live ancestry: root master 63:1659 → 69:414 → 60:2; family board 69:404 → 6:273.",
+    "wrapperPrimitiveLink": "INCONCLUSIVE/PENDING: live Root has only direct SLOT 63:1660 and does not yet contain linked EditorLayout.Root 170:7606. Production rewire paused for exact code-role contract plus copy-only prototype and independent review.",
+    "rootFillBinding": "PASS: native mutation returned fills[0] bound to VariableID:6:207 (Theme/color/bg).",
+    "currentSizingAndBindings": "PASS for the scoped Root: VERTICAL, FILL width, HUG height and bound background; mutation did not alter sizing. Pre-mutation recursive inspection found no GRID and no fixed-height content layout containers.",
+    "currentFamilyBoardAndComposition": "PASS: board mutation returned HUG board height 1941; the linked Root specimen remains present. Exact source composition is displayed in the Doc / Code example.",
+    "taskRender": "PASS: fresh current native PNGs captured for board 69:404 and Root 63:1659 and visually reviewed. Limitation: the existing Root specimen's center uses a generic caller-content slot sample rather than a full dynamic fields render.",
+    "productSourceChangedByDesigner": false,
+    "globalLedgerChanged": false,
+    "testsRunByDesigner": false
+  },
+  "handoff": {
+    "status": "awaiting_same_code_slot_forwarding_contract",
+    "verifier": "/root/component_triads/record_editor_root_verify",
+    "request": "Parent has paused live mutation and asked this same designer to finish in standby while the same Root_code identity researches native forwarding. On reactivation, read the exact contract, prototype only on a COPY in the owned private probe area, and hand the copy IDs plus native evidence to the same verifier. Do not modify live Root 63:1659 until parent decides based on the copy-only probe."
+  },
+  "wrapperDependency": {
+    "requiredPrimitive": {
+      "key": "EditorLayout.Root",
+      "nodeId": "170:7606",
+      "owner": "editor_layout_root"
+    },
+    "currentLiveState": {
+      "rootId": "63:1659",
+      "directChild": "63:1660",
+      "directChildType": "SLOT",
+      "primitiveNested": false
+    },
+    "productionStatus": "paused_pending_copy_probe",
+    "parentDirection": "Keep the primitive linked, preserve the public Root component ID and slot API if possible, avoid duplicate slot APIs, and do not rewrite the child-owned primitive master."
+  }
+}

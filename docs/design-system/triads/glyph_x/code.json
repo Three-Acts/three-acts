@@ -1,0 +1,207 @@
+{
+  "artifact": "code",
+  "task": "glyph_x",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/X",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:12",
+      "catalogKey": "Icon/X",
+      "source": "/tmp/three-acts-figma-triads/manifest.json",
+      "ownership": "preserve the existing master/component ID; this source role did not inspect or mutate Figma"
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 25-29, 59-60; installed lucide-react@1.43.0, ESM/type entrypoints and React peer support"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/x.mjs",
+      "evidence": "lines 10-21; source icon data name x, size 24, two path primitives, exported default component"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 1807; public named X export points to ./icons/x.mjs and is not an implementation alias"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; creates a React forwardRef component and passes SVG props to shared Icon"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-53; defaults size 24, strokeWidth 2 and currentColor, accepts caller width/height/size and SVG props, accessibility props are forwarded"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42, 23455, 27297; SVG forwardRef LucideIcon props/type, public declaration X, named export X"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "entry X; supplemental raw 24x24 vector donor with two paths, round caps and joins, stroke #000000; not product runtime source"
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2; shared icon source/default contract and canonical design reconciliation"
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3; existing Icon/X is mapped to node 17:12; all 39 existing masters are 16x16 with 1px optical stroke and shared foreground variable VariableID:6:216"
+    },
+    {
+      "path": "docs/design-system/triads/icons/verify.json",
+      "evidence": "PASS; shared catalog independently checked for primitive-count parity, preserved existing vectors, 16x16 size, 1px stroke, round caps/joins, and shared foreground variable"
+    },
+    {
+      "path": "docs/design-system/figma-state.json",
+      "evidence": "lines 168, 1550; Theme/color/text maps to VariableID:6:216 and existing icon fill binding is color/text"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/X",
+    "import": "import { X } from \"lucide-react\";",
+    "publicExport": "X",
+    "implementationExport": "X",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "x",
+    "componentType": "LucideIcon: a React forwardRef SVG component whose ref targets SVGSVGElement.",
+    "props": "LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean. Standard SVG props include className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "accessibility": "Lucide renders the SVG aria-hidden when no aria-*, role or title is provided. The glyph itself is decorative and has no interaction or state; its owning button/host supplies the accessible name.",
+    "slotAndVariantContract": "No curated child slot, component variants, state, or interaction API. Children are generic SVGProps passthrough."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor in React; the supplemental icons.json donor serializes #000000",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M18 6 6 18"
+      },
+      {
+        "element": "path",
+        "d": "m6 6 12 12"
+      }
+    ],
+    "sourceVectorProof": "The x.mjs icon data and scripts/figma/icons.json X entry both contain these two path commands. The catalog donor is supplemental; the installed React component is the runtime source."
+  },
+  "sizing": {
+    "packageDefault": "24x24 CSS px over a 24x24 viewBox",
+    "sizeProp": "size sets width and height; explicit width/height override independently. strokeWidth is in source viewBox units unless absoluteStrokeWidth is enabled.",
+    "callsiteExplicitSizeRangePx": {
+      "minimum": 11,
+      "maximum": 15,
+      "mostCommon": 13,
+      "callsiteCount": 9
+    },
+    "callSites": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "3, 830",
+        "sizePx": 14,
+        "jsx": "<X size={14} />"
+      },
+      {
+        "path": "apps/cms/src/components/editor/structured-control.tsx",
+        "lines": "2, 174",
+        "sizePx": 13,
+        "jsx": "<X aria-hidden=\"true\" size={13} />"
+      },
+      {
+        "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+        "lines": "2, 97",
+        "sizePx": 13,
+        "jsx": "<X aria-hidden=\"true\" size={13} />"
+      },
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "lines": "2, 100",
+        "sizePx": 13,
+        "jsx": "<X size={13} />"
+      },
+      {
+        "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+        "lines": "2, 118",
+        "sizePx": 12,
+        "jsx": "<X aria-hidden=\"true\" size={12} />"
+      },
+      {
+        "path": "apps/cms/src/components/workspace/publish-review.tsx",
+        "lines": "2, 76",
+        "sizePx": 13,
+        "jsx": "<X aria-hidden=\"true\" size={13} />"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/toast.tsx",
+        "lines": "4, 94",
+        "sizePx": 13,
+        "jsx": "<X size={13} />"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/tag-input.tsx",
+        "lines": "3, 119",
+        "sizePx": 11,
+        "jsx": "<X aria-hidden=\"true\" size={11} />"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/modal.tsx",
+        "lines": "2, 40",
+        "sizePx": 15,
+        "jsx": "<X size={15} />"
+      }
+    ],
+    "nominalRenderedStrokeAtSize13Px": 1.083,
+    "note": "The source-size scan is for X callsites (11–15px), not the surrounding button boxes. Existing shared Icons contract uses a canonical 16x16 catalog master with 1px optical stroke, ahead of these source callsite sizes and Lucide's 24x24/2-unit defaults."
+  },
+  "colorAndTokens": {
+    "sourceColorAlias": "No X-specific wrapper or source token. React SVG defaults stroke to currentColor, inheriting the caller's text color; callers may override with SVG props or className.",
+    "expectedCatalogAlias": {
+      "name": "Theme/color/text",
+      "resolvedFigmaVariableName": "color/text",
+      "id": "VariableID:6:216",
+      "role": "shared icon foreground/stroke variable used by existing icon masters"
+    },
+    "sourceDesignDifference": "The design catalog explicitly binds this shared foreground variable; product callsites inherit their own current text color and are not all explicitly bound to this Figma variable."
+  },
+  "sharedIconsContract": {
+    "target": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1
+    },
+    "targetNode": "17:12",
+    "existingEvidence": "The shared Icons design artifact maps Icon/X to node 17:12, reports all 39 existing masters at 16x16/1px and shared foreground VariableID:6:216; its verifier reports source primitive parity and preserved vector geometry.",
+    "sourceStatus": "Design ahead of source: Lucide has a 24x24 viewBox and 2-unit default stroke, while X callsites explicitly size the icon between 11px and 15px (most commonly 13px).",
+    "handoffRecommendation": "Keep the existing Icon/X master and its stable ID. Compare its two native paths against the source paths, verify 16x16/1px optical stroke and the shared Theme/color/text binding, and do not redraw or detach it."
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/editor/record-editor.tsx:828-832",
+    "jsx": "import { X } from \"lucide-react\";\n\n<Tooltip content=\"Dismiss\">\n  <BareIconButton aria-label=\"Dismiss\" onClick={() => { actions.dismissStatusIssue?.(); restoreFocus(); }}>\n    <X size={14} />\n  </BareIconButton>\n</Tooltip>",
+    "contract": "The parent button owns the accessible name and behavior; X is a decorative SVG."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve the existing stable target Icon/X node 17:12; inspect its native paths against M18 6 6 18 and m6 6 12 12.",
+    "Verify the catalog master is 16x16 with 1px optical stroke, round caps/joins, and the shared Theme/color/text variable VariableID:6:216; preserve the existing master rather than redrawing or detaching it.",
+    "Document the mismatch accurately: Lucide source default is 24x24/strokeWidth 2; actual X callsites are explicit size 11–15px and mostly 13px; do not infer SVG size from enclosing buttons.",
+    "Show a real caller snippet, keeping the icon decorative and the button's accessible name at its parent.",
+    "Keep source files and product code unchanged; source-role inspection did not make Figma changes."
+  ]
+}

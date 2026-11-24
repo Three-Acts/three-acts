@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "task": "input",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for the Input family. No product or Figma source was changed.",
+  "manifest": {
+    "path": "docs/design-system/triad-manifest.json",
+    "kind": "component",
+    "figmaKeys": [
+      "Input/Default",
+      "Input/Focus",
+      "Input/Error",
+      "Input/Disabled",
+      "Input/ReadOnly"
+    ],
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/input.tsx",
+      "apps/cms/src/components/atoms/styles.ts"
+    ],
+    "ledgerLookupOnly": {
+      "source": "docs/design-system/figma-state.json",
+      "ids": {
+        "Input/Default": "61:274",
+        "Input/Focus": "61:276",
+        "Input/Error": "61:278",
+        "Input/Disabled": "61:280",
+        "Input/ReadOnly": "61:282"
+      },
+      "warning": "These IDs are lookup context only; the design and verify roles must inspect the live current nodes."
+    }
+  },
+  "api": {
+    "kind": "React wrapper around Base UI Input",
+    "export": {
+      "name": "Input",
+      "path": "apps/cms/src/components/atoms/input.tsx:12-14",
+      "barrel": "apps/cms/src/components/atoms/index.ts:16",
+      "refForwarding": false
+    },
+    "props": {
+      "base": "ComponentPropsWithoutRef<typeof BaseInput> from @base-ui/react/input, with className omitted then reintroduced as optional string. This passes through supported native/Base UI input props, including type, value, onChange, placeholder, disabled, readOnly, required, autoComplete, inputMode and accessibility attributes.",
+      "custom": {
+        "className": "Optional utility class additions, merged after the base classes via cn().",
+        "mono": "Optional boolean. When true, adds font-mono tabular-nums; source comment identifies character-by-character scanning of identifiers/slugs as the reason."
+      },
+      "defaults": "Input supplies no explicit type, value, label, placeholder, disabled/readOnly state, width, or variant configuration. It invokes inputVariants() with defaults and spreads all remaining props onto BaseInput.",
+      "childrenOrSlots": "None; this is a single input element, not a compound component or render-prop API.",
+      "relatedExport": "inputVariants is separately re-exported from atoms/index.ts:25-43. Its internal utility variant `tone=display` is not an Input prop; Input invokes inputVariants() without options."
+    },
+    "exactImplementation": "export function Input({ className, mono, ...props }: InputProps) {\n  return <BaseInput className={cn(inputVariants(), mono && \"font-mono tabular-nums\", className)} {...props} />;\n}",
+    "noExtraAnatomy": "Do not document a public Input.Root/Input.Value/Label or child slot. FormField is a separate caller-side wrapper."
+  },
+  "sourceBackedBehavior": {
+    "singleLine": {
+      "fact": "Input wraps Base UI's single native input element, not a textarea. The wrapper does not add multiline behavior or content-driven height. Long values remain on one line; they do not wrap or make the control taller. Native input behavior horizontally scrolls the value viewport as needed to keep the caret visible, with text outside the viewport clipped. The source adds no ellipsis/truncate styling to the input value.",
+      "implicationForStaticFigma": "A long sample value must remain one line within the input's available width and must not add a second line or increase field height. Keep it visually clipped to the value viewport; do not claim ellipsis is source behavior. The live input can scroll horizontally while editing; a static specimen need not simulate caret scrolling.",
+      "limits": "Neither input.tsx nor inputVariants defines maxLines, white-space, text truncation, or Figma textAutoResize. `maxLines=1` is not a React Input prop or source implementation fact."
+    },
+    "height": {
+      "fact": "inputVariants sets min-h-7 (28px), not a fixed height. The source comment calls the control 28px tall. With text-field's 18px line-height, py-1 (4px top + 4px bottom), and 1px border on each side, the normal single-line box sums to 28px. It remains at least 28px; there is no source-driven vertical growth for a longer single-line value.",
+      "source": [
+        "apps/cms/src/components/atoms/styles.ts:133-145",
+        "apps/cms/src/theme.css:71-72,76-79"
+      ]
+    },
+    "width": "w-full (fill the width provided by the caller); no source max-width or fixed width.",
+    "readOnly": "Native/Base UI `readOnly` is passed through. Input has no read-only-specific class; its source styling is the same as the default field. The `tone=display` utility documented in styles.ts is not exposed as an Input prop.",
+    "disabled": "Base UI/native disabled state sets data-disabled; styles apply cursor-not-allowed and opacity-50. No separate disabled background or border is set.",
+    "validation": "Invalid appearance is keyed by data-invalid (Base UI Field) or aria-invalid (plain caller): border-cms-danger and outline-cms-danger/25. FormField error={...} marks Field.Root invalid; plain callers also pass aria-invalid.",
+    "focus": "focus-visible changes the border to cms-accent and draws a 3px solid outline at offset 0. The outline color is the base outline-cms-accent/20 (20% alpha); no focus-visible:outline-cms-accent override is present.",
+    "other": "Placeholder is cms-subtle; editable text is cms-text. A subtle accent outline color is declared at rest, but outline-hidden suppresses the visible outline until focus-visible. Color changes transition."
+  },
+  "tokensAndGeometry": {
+    "classes": [
+      "min-h-7",
+      "w-full",
+      "rounded-cms",
+      "border border-cms-line-strong",
+      "bg-cms-surface",
+      "px-2 py-1",
+      "text-field text-cms-text",
+      "placeholder:text-cms-subtle",
+      "shadow-cms-well transition-colors",
+      "outline-cms-accent/20 outline-hidden",
+      "focus-visible:border-cms-accent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-0",
+      "data-invalid:border-cms-danger data-invalid:outline-cms-danger/25 aria-invalid:border-cms-danger aria-invalid:outline-cms-danger/25",
+      "data-disabled:cursor-not-allowed data-disabled:opacity-50"
+    ],
+    "values": {
+      "minHeight": "28px (min-h-7; minimum, not fixed)",
+      "width": "100% of containing block",
+      "horizontalPadding": "8px per side (px-2)",
+      "verticalPadding": "4px top and bottom (py-1)",
+      "border": "1px; cms-line-strong #373736",
+      "radius": "4px (cms radius)",
+      "background": "cms-surface #232323",
+      "text": "cms-text #EFEFEE",
+      "placeholder": "cms-subtle #9A9A98",
+      "font": "text-field = 11.5px / 18px; sans family Inter, Avenir Next, system UI fallback",
+      "mono": "When mono=true: JetBrains Mono, tabular numerals",
+      "focus": "Border cms-accent #2064EC; 3px solid outline at zero offset, colored by the base cms-accent/20 utility (20% alpha), not full accent.",
+      "invalid": "cms-danger #E4715C; border + 25%-alpha danger outline",
+      "disabled": "50% opacity; not-allowed cursor",
+      "shadow": "cms-well = inset 0px 2px 6px rgb(0 0 0 / 0.15)"
+    },
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "133-155",
+        "supports": "Input classes, focus/invalid/disabled states, display utility, and default utility tone."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "10-25,34-37,43,58-79,98-100",
+        "supports": "Font families, semantic colors, 11.5/18 field typography, 4px CMS radius, and well shadow."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/input.tsx",
+        "lines": "1-14",
+        "supports": "Public wrapper API and prop forwarding."
+      }
+    ]
+  },
+  "states": {
+    "Input/Default": "Base classes with editable default appearance; value/placeholder text remains one line.",
+    "Input/Focus": "Same geometry; focus-visible border is cms-accent; 3px solid outline at offset zero uses cms-accent/20 (20% alpha).",
+    "Input/Error": "Same geometry; data-invalid or aria-invalid danger border and 25%-alpha danger outline. A FormField may additionally show its separate error message below.",
+    "Input/Disabled": "Same geometry; data-disabled not-allowed cursor and 50% opacity.",
+    "Input/ReadOnly": "Native readOnly semantics, but visually the same as Default under the Input wrapper source. Do not invent a muted/read-only visual class for Input itself."
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/settings/page-settings/fields.tsx:35-65",
+      "fact": "SeoTextField composes Input under FormField; passes aria-invalid, caller className, mono, onChange, placeholder and value. The multiline branch is a separate Textarea. This is evidence that Input remains the single-line option.",
+      "exactJsx": "<FormField label={label} required={required}>\n  <Input\n    aria-invalid={error ? true : undefined}\n    className={cn(error && \"border-cms-danger\")}\n    mono={mono}\n    onChange={(event) => onChange(event.target.value)}\n    placeholder={placeholder}\n    value={value}\n  />\n</FormField>"
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx:430-437",
+      "fact": "Slug Input receives native readOnly when the whole form/field is locked or references prevent edits; surrounding FormField supplies label/help/error. This is a concrete ReadOnly use; no read-only class is added.",
+      "exactJsx": "<FormField descriptionId={field.helpText ? helpId : undefined} error={error} description={field.helpText} label={slugLabel} required={field.required}>\n  <Input\n    aria-describedby={[field.helpText ? helpId : null, lockedByReferences ? referenceUsesId : null].filter(Boolean).join(\" \") || undefined}\n    onChange={(event) => onUpdateValue(field.key, event.target.value)}\n    readOnly={fieldReadOnly || lockedByReferences}\n    required={field.required}\n    value={String(value)}\n  />\n</FormField>"
+    },
+    {
+      "path": "apps/cms/src/screens/login-screen.tsx:45-66",
+      "fact": "Email and password caller composition uses the same Input wrapper with native type, autoComplete, required, controlled value and onChange attributes; labels are owned by FormField."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx:130-138",
+      "fact": "An editable image-alt caption is a nested Base UI Field with a plain Input; image-card owns this caller context."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/link-control.tsx:56-74",
+      "fact": "A destination helper composes FormField + Input and chooses type/inputMode from URL/email/phone context."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/number-input.tsx:20-44",
+      "fact": "A distinct NumberInput uses the shared inputVariants classes on Base UI NumberField.Input with flex-1/tabular-nums; this does not make Input a NumberInput or add its stepper to Input."
+    }
+  ],
+  "figmaImplementationEvidence": {
+    "sourceBoundary": "Figma textAutoResize is not a property in the React input API or styles.ts; there is no source-backed textAutoResize setting to copy.",
+    "repositoryScaffold": [
+      {
+        "path": "scripts/figma/helpers.js:15",
+        "fact": "The shared Figma text helper starts text nodes with WIDTH_AND_HEIGHT; when expand=true it sets horizontal sizing to FILL and textAutoResize to HEIGHT."
+      },
+      {
+        "path": "scripts/figma/core.js:26-30",
+        "fact": "Input variants use the expanding Field text helper. The Input section describes min-height28; the variant text helper call has expand=true, which sets HEIGHT auto-resize."
+      },
+      {
+        "path": "scripts/figma/verify-composition.js:5",
+        "fact": "Repository QA scaffold specifies a long one-line Input specimen in a 320px container and expects width===320 and height===28. Coordination reports current rendering at 46px, so this is a known failing proof to repair and re-check."
+      }
+    ],
+    "requiredResolution": "Inspect the live target's actual text node sizing properties and render. Preserve one line and the source-backed 28px minimum without vertical growth; do not infer a source textAutoResize mode from React. The current scaffold's HEIGHT behavior is a likely contributor, not proof that the live node still has that value."
+  },
+  "acceptanceChecks": [
+    "Preserve the five manifest state keys and verify each against the source state semantics above.",
+    "Input body width fills its containing field; field minimum height is 28px, with content/HUG sizing rather than an arbitrary fixed control height.",
+    "At a 320px bounded field width, a long sample value stays single-line and the Input remains 28px tall; no second text line or vertical growth. Text outside its available value viewport is clipped; no source ellipsis is claimed.",
+    "Default padding is 8px horizontal and 4px vertical; font is 11.5px/18px; radius 4px; border/background/text/placeholder/shadow bind to source equivalents.",
+    "Focus, invalid, disabled and native readOnly states match the source tokens and modifiers. ReadOnly has no source-only muted styling.",
+    "Documentation JSX must show only exported Input and caller-owned FormField; do not invent Input parts/slots, tone or maxLines props.",
+    "If a static text layer represents a long value, inspect its live textAutoResize/layout properties; it must not wrap into a taller field. React source supplies no textAutoResize setting."
+  ],
+  "verification": "Read-only inspection of the manifest, source implementation/styles/theme, pertinent callers, Figma helper scaffolding, and the repository's long-value QA assertion. No product changes, Figma reads/writes, tests, builds, or Git operations were performed.",
+  "reviewReset": {
+    "purpose": "One fresh independent native snapshot of the complete Input set; compare all assertions, return every defect together with exact IDs/properties/render evidence.",
+    "sourcePaths": {
+      "component": {
+        "path": "apps/cms/src/components/atoms/input.tsx",
+        "lines": "1-14"
+      },
+      "styles": {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "133-155"
+      },
+      "tokens": {
+        "path": "apps/cms/src/theme.css",
+        "lines": "10-25,34-37,43,58-79,98-100"
+      },
+      "barrel": {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "lines": "16,25-43"
+      },
+      "formField": {
+        "path": "apps/cms/src/components/atoms/form-field.tsx",
+        "lines": "5-40"
+      },
+      "readOnlyCaller": {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "430-437"
+      },
+      "genericCaller": {
+        "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+        "lines": "35-65"
+      },
+      "loginCaller": {
+        "path": "apps/cms/src/screens/login-screen.tsx",
+        "lines": "45-66"
+      },
+      "docsAssembly": {
+        "path": "scripts/figma/rebuild-core-docs.js",
+        "lines": "6"
+      }
+    },
+    "sourceContract": {
+      "api": [
+        "Input is a named export wrapping @base-ui/react/input. InputProps = Omit<ComponentPropsWithoutRef<typeof BaseInput>, 'className'> plus optional className:string and mono?:boolean. It spreads other Base UI/native input props to BaseInput; no ref forwarding.",
+        "Custom props are className (merged after base classes) and mono (adds font-mono tabular-nums). Native type/value/onChange/placeholder/disabled/readOnly/required/autoComplete/accessibility props pass through.",
+        "No wrapper-authored value, type, placeholder, width, fixed height, label, child slot, maxLines, or textAutoResize. Browser/native defaults apply when an attr is omitted. Figma State variants are not React props.",
+        "inputVariants is separately exported from atoms/index.ts, but tone=display is only a utility option and is not exposed through Input."
+      ],
+      "baseClasses": "min-h-7 w-full rounded-cms border border-cms-line-strong bg-cms-surface px-2 py-1 text-field text-cms-text placeholder:text-cms-subtle shadow-cms-well transition-colors outline-cms-accent/20 outline-hidden",
+      "focusClasses": "focus-visible:border-cms-accent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-0",
+      "invalidClasses": "data-invalid:border-cms-danger data-invalid:outline-cms-danger/25 aria-invalid:border-cms-danger aria-invalid:outline-cms-danger/25",
+      "disabledClasses": "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+      "geometryAndPaint": {
+        "sizing": "min-h-7 = 28px minimum; w-full fills caller; not fixed-height. One-line content is 18px line-height + 8px vertical padding + 2px border = 28px.",
+        "padding": "px-2 = 8px left/right; py-1 = 4px top/bottom.",
+        "border": "Tailwind `border` (1px); default line-strong #373736; focused accent #2064EC; invalid danger #E4715C.",
+        "radius": "rounded-cms = 4px.",
+        "fill": "cms-surface #232323.",
+        "enteredText": "cms-text #EFEFEE; placeholder is cms-subtle #9A9A98.",
+        "type": "text-field = 11.5px / 18px; Inter, Avenir Next, system UI fallback. mono=true switches to JetBrains Mono/tabular numerals.",
+        "shadow": "cms-well = inset 0px 2px 6px rgb(0 0 0 / 0.15), present from base class; color transition.",
+        "baseOutline": "outline-hidden suppresses outline style at rest; outline-cms-accent/20 is not a visible resting ring.",
+        "focusOutline": "3px solid outline with zero offset; color remains cms-accent/20 (20% alpha) from the base utility. Border color is full cms-accent #2064EC.",
+        "invalidOutline": "danger/25 color utility is present; in the unfocused Error variant the border is the visible invalid mark. The outline is visible only when focus supplies solid style and width.",
+        "darkTheme": "CMS source defines the dark palette only; apps/cms/src/styles.css:4-9 sets color-scheme:dark. Do not claim CMS Light values are source-backed."
+      },
+      "singleLine": "This is an input, not Textarea. Long values do not wrap or increase control height; native editing scrolls horizontally as needed to keep the caret visible, clipping off-viewport text. Source defines no ellipsis/truncate rule, maxLines, or textAutoResize.",
+      "readOnly": "readOnly passes through as a native/Base UI prop. Input adds no readOnly class; its appearance matches Default (text remains cms-text, opacity 100%).",
+      "disabled": "disabled passes through; data-disabled styling supplies opacity 50% and not-allowed cursor. Source does not change border/fill/text tokens for Disabled.",
+      "invalid": "Base UI Field may supply data-invalid; plain callers may set aria-invalid. Either selects danger border and outline color. A surrounding FormField owns error copy."
+    },
+    "normalizedAssertionMatrix": {
+      "common": [
+        "Each of five root variants: FILL width in bounded parent, HUG height, minHeight 28; no fixed height. Resize an instance to 320px and confirm one-line height 28px.",
+        "Each state retains 8px horizontal / 4px vertical padding; 1px border; 4px radius; surface fill; 11.5/18 typography; cms-well shadow; same horizontal geometry.",
+        "Entered value uses primary text #EFEFEE; only an actual placeholder uses subtle #9A9A98. No source default value is defined.",
+        "No source hover effect, max-width, multiline behavior, public Input label/slot/tone/maxLines prop, or wrapper textAutoResize setting."
+      ],
+      "states": [
+        {
+          "key": "Input/Default",
+          "meaning": "Editable, valid, unfocused.",
+          "border": "line-strong #373736, 1px",
+          "outline": "Hidden at rest",
+          "opacity": "100%",
+          "text": "cms-text; placeholder only if supplied by caller"
+        },
+        {
+          "key": "Input/Focus",
+          "meaning": "Keyboard :focus-visible.",
+          "border": "accent #2064EC, 1px",
+          "outline": "3px solid cms-accent/20 (20% alpha), offset 0; border is full cms-accent #2064EC.",
+          "opacity": "100%",
+          "text": "cms-text"
+        },
+        {
+          "key": "Input/Error",
+          "meaning": "Invalid, unfocused (Base UI data-invalid or aria-invalid).",
+          "border": "danger #E4715C, 1px",
+          "outline": "Unfocused Error has no visible outline. When focused+invalid, the danger/25 outline color utility combines with focus width/style; focused+invalid is not one of the five listed variants.",
+          "opacity": "100%",
+          "text": "cms-text; error message belongs to FormField/caller"
+        },
+        {
+          "key": "Input/Disabled",
+          "meaning": "Native disabled passed through; Base UI data-disabled style.",
+          "border": "line-strong #373736, 1px",
+          "outline": "Hidden unless separately focused",
+          "opacity": "50% whole control",
+          "text": "cms-text at whole-control opacity; do not separately mute",
+          "cursor": "not-allowed"
+        },
+        {
+          "key": "Input/ReadOnly",
+          "meaning": "Native readOnly passed through; not editable, no readOnly decoration.",
+          "border": "Same as Default",
+          "outline": "Same as Default unless independently focused",
+          "opacity": "100%",
+          "text": "Same as Default: cms-text, not cms-muted"
+        }
+      ],
+      "sourcePerState": "apps/cms/src/components/atoms/styles.ts:136-155; token values in apps/cms/src/theme.css:15,18,23-25,34,43,63-72,78,99. Input prop forwarding in apps/cms/src/components/atoms/input.tsx:6-14."
+    },
+    "figmaRepresentation": {
+      "boundary": "Figma textAutoResize/textTruncation/maxLines/clipsContent are design-file properties, not React Input API or source behavior.",
+      "currentDesignerReportToRecheck": "Designer reports five masters 984×28 with minHeight=28; value text WIDTH_AND_HEIGHT + HUG, textTruncation=DISABLED, maxLines=null; each Input root clips content. A 320px long-value instance rendered 320×28, one line, clipped at right without ellipsis. This is not independent verification.",
+      "acceptance": "Freshly inspect all five live variants: root minHeight=28, height HUG, width fill/resizable, clipsContent=true; value text single-line by intrinsic WIDTH_AND_HEIGHT + HUG, truncation disabled, maxLines null. Inspect an instance resized to 320px: one line, 28px tall, right-edge clip, no wrap/ellipsis. Do not treat 984px canvas master width as source width contract."
+    },
+    "documentationAssertions": {
+      "exactAssembly": "<FormField label=\"Title\" required>\n  <Input value={title} onChange={updateTitle} required />\n</FormField>",
+      "meaning": "FormField/caller owns label, help, required marker, and error message; Input owns only the input. The assembly is in scripts/figma/rebuild-core-docs.js:6 and matches the public component boundary.",
+      "require": [
+        "Show only public exported Input API; do not invent Input label/slot/state props.",
+        "Describe the Figma text sample as editable illustrative content, not a source default `value`.",
+        "If sample is a value, use cms-text. If documenting placeholder behavior, use cms-subtle."
+      ]
+    },
+    "allAtOnceVerificationRequest": {
+      "target": "/root/component_triads/input_verify",
+      "request": "Perform one fresh read-only native snapshot of the complete Input set and 320px long-value instance. Compare every common assertion and all five rows above, plus the documentation assertions. Return every defect together with exact IDs, actual/expected property values, and render evidence; PASS/FAIL each assertion. Do not rely on the designer report, omit states, or split discoverable defects across rounds.",
+      "capture": [
+        "All five variant IDs; dimensions; minHeight; horizontal/vertical sizing; padding; radius; border/stroke; fill; shadow/effects; opacity; outline/ring; properties; text sizing/autoResize/truncation/maxLines; clipsContent.",
+        "320px instance actual width/height and rendered pixels with long value; confirm one line, edge clipping, no ellipsis.",
+        "Disabled whole-control opacity exactly 50%; ReadOnly paint matches Default; focus/error state paints and outlines match their separate unfocused/focused meanings.",
+        "Doc status/source path/editability and exact public API; flag misleading `label`, `value` default, `maxLines` or textAutoResize claim."
+      ]
+    }
+  },
+  "artifactRevision": 2
+}

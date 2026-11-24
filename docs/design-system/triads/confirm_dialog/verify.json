@@ -1,0 +1,435 @@
+{
+  "task": "confirm_dialog",
+  "role": "verify",
+  "status": "PASS",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "reviewedArtifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/confirm_dialog/code.json",
+      "revision": 1,
+      "sha256": "886f0146b3ef653d1bf1d43e8f9b8cbc0cc78359e6a581ac34fc326dc15539bd"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/confirm_dialog/design.json",
+      "status": "ready_for_verification",
+      "documentationBoard": "70:140",
+      "codeAheadRationaleIncludes": [
+        "The optional source confirmLabel is not exposed on the Figma wrapper because its label belongs to the attached shared Button instance.",
+        "The source width caps to viewport width minus 48px; the static 380px master cannot shrink."
+      ]
+    }
+  },
+  "independentSourceReview": {
+    "files": [
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/components/atoms/confirm-dialog.tsx",
+        "lines": "6-14, 16-21, 23-51",
+        "findings": [
+          "ConfirmDialog is the only public visual export here; it accepts open, title, description, confirmLabel (default Delete), onConfirm and onOpenChange.",
+          "No children, trigger, className, render prop, footer or action-slot API exists.",
+          "The wrapper uses Base UI AlertDialog, an AlertDialog.Close rendered as the normal Cancel Button, and a danger Button whose handler calls onConfirm before onOpenChange(false).",
+          "Popup is 380px wide with max-w-viewport (viewport width minus 48px), p-4, intrinsic height, and no internal scrolling."
+        ]
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "363-375",
+        "findings": [
+          "The live editable JSX example matches the real caller, including parent-owned open state and callbacks."
+        ]
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/components/atoms/modal.tsx",
+        "lines": "18-39",
+        "findings": [
+          "Modal is a separate Base UI Dialog wrapper with children, optional footer, close icon and scroll area; its Dialog retains outside-pointer dismissal."
+        ]
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/node_modules/@base-ui/react/dialog/popup/DialogPopup.d.ts",
+        "lines": "12-28",
+        "findings": [
+          "Default focus goes to the first tabbable element for keyboard/mouse opening, and to the popup on touch."
+        ]
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/node_modules/@base-ui/react/dialog/root/useRenderDialogRoot.js",
+        "lines": "27-36",
+        "findings": [
+          "AlertDialog forces modal behavior and disables pointer dismissal."
+        ]
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/node_modules/@base-ui/react/dialog/root/useDialogRoot.js",
+        "lines": "41-79",
+        "findings": [
+          "The modal root traps focus and keeps scroll locked."
+        ]
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/node_modules/@base-ui/react/floating-ui-react/hooks/useDismiss.js",
+        "lines": "97-123",
+        "findings": [
+          "Escape dismissal remains enabled for the topmost dialog."
+        ]
+      }
+    ],
+    "packageVersion": "@base-ui/react 1.9.0 (resolved in package-lock.json)",
+    "semanticsConclusion": "The Figma documentation accurately describes a modal focus trap, Cancel-first initial focus for keyboard/mouse, popup focus on touch, pointer-away dismissal prevention, and Escape dismissal."
+  },
+  "liveFigmaReview": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "method": "Read-only official Figma use_figma calls. First resolved each node's actual page ancestry under global scope; subsequent calls used the independently confirmed page scopes.",
+    "actualPages": {
+      "master": {
+        "nodeId": "13:82",
+        "pageId": "60:2",
+        "pageName": "Masters",
+        "type": "COMPONENT"
+      },
+      "documentation": {
+        "nodeId": "70:140",
+        "pageId": "6:274",
+        "pageName": "Components — Overlays",
+        "type": "FRAME"
+      },
+      "standaloneExample": {
+        "nodeId": "70:153",
+        "pageId": "6:274",
+        "mainComponentId": "13:82"
+      },
+      "composedViewport": {
+        "nodeId": "133:3665",
+        "pageId": "6:274"
+      }
+    },
+    "master": {
+      "componentSetParent": null,
+      "componentPropertyDefinitions": {
+        "title": {
+          "type": "TEXT",
+          "defaultValue": "Delete 3 articles?"
+        },
+        "description": {
+          "type": "TEXT",
+          "defaultValue": "These items will be permanently deleted. This cannot be undone."
+        }
+      },
+      "componentPropertiesConclusion": "Title and description are exposed. confirmLabel is not exposed, and the design documents this source-only difference.",
+      "bounds": {
+        "width": 380,
+        "height": 142
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "width": "FIXED at source-backed 380px",
+        "height": "HUG",
+        "primaryAxisSizingMode": "AUTO",
+        "minimumHeight": null,
+        "maximumHeight": null,
+        "internalScrollArea": false,
+        "gridNodeIds": []
+      },
+      "content": {
+        "copyFrame": {
+          "nodeId": "13:83",
+          "layout": "VERTICAL",
+          "width": "FILL",
+          "height": "HUG",
+          "gap": 8
+        },
+        "title": {
+          "nodeId": "13:84",
+          "text": "Delete 3 articles?",
+          "font": "Inter Semi Bold",
+          "fontSize": 13,
+          "lineHeight": 20,
+          "height": "HUG"
+        },
+        "description": {
+          "nodeId": "13:88",
+          "text": "These items will be permanently deleted. This cannot be undone.",
+          "font": "Inter Regular",
+          "fontSize": 11.5,
+          "lineHeight": 20,
+          "height": "HUG"
+        },
+        "actions": {
+          "nodeId": "13:89",
+          "layout": "HORIZONTAL",
+          "width": "FILL",
+          "height": "HUG",
+          "alignment": "right",
+          "gap": 6
+        },
+        "cancel": {
+          "nodeId": "13:90",
+          "mainComponentId": "41:365",
+          "variant": "Normal",
+          "label": "Cancel",
+          "width": "HUG",
+          "height": "HUG",
+          "minimumHeight": 24
+        },
+        "confirm": {
+          "nodeId": "13:92",
+          "mainComponentId": "41:443",
+          "variant": "Danger",
+          "label": "Delete",
+          "width": "HUG",
+          "height": "HUG",
+          "minimumHeight": 24
+        }
+      },
+      "appearance": {
+        "background": {
+          "token": "Theme/bg",
+          "variableId": "VariableID:6:207"
+        },
+        "border": {
+          "token": "Theme/color/line-strong",
+          "variableId": "VariableID:6:211",
+          "weight": 1
+        },
+        "radius": {
+          "token": "Layout/radius/large",
+          "variableId": "VariableID:6:254",
+          "value": 8
+        },
+        "borderWidth": {
+          "token": "Layout/border/default",
+          "variableId": "VariableID:6:255",
+          "value": 1
+        },
+        "popupEffect": {
+          "style": "CMS/Popup",
+          "styleId": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,",
+          "offset": {
+            "x": 0,
+            "y": 16
+          },
+          "blur": 40,
+          "colorOpacity": 0.55
+        }
+      }
+    },
+    "documentation": {
+      "pageBounds": {
+        "x": 4480,
+        "y": 0,
+        "width": 1048,
+        "height": 2070,
+        "layout": "VERTICAL",
+        "heightSizing": "HUG"
+      },
+      "siblingIntersectionAudit": {
+        "siblingCount": 9,
+        "overlaps": [],
+        "finalPageScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:274",
+        "repair": "An earlier position overlapped the Alerts and Empty state boards. The designer moved only ConfirmDialog to the clear column at x=4480; this independent final read found no overlap."
+      },
+      "layout": {
+        "mode": "VERTICAL Auto Layout",
+        "height": "HUG",
+        "layoutModeCounts": {
+          "VERTICAL": 22,
+          "HORIZONTAL": 20,
+          "NONE": 1,
+          "GRID": 0
+        },
+        "gridNodeIds": [],
+        "verticalSizing": {
+          "HUG": 96,
+          "FILL": 0,
+          "FIXED": 3
+        },
+        "fixedGeometry": [
+          {
+            "nodeId": "133:3665",
+            "name": "CMS records · bounded viewport",
+            "size": "984×420"
+          },
+          {
+            "nodeId": "133:3666",
+            "name": "CMS records screen · composed example",
+            "size": "984×420",
+            "role": "viewport backing screen"
+          },
+          {
+            "nodeId": "133:3674",
+            "name": "Backdrop · Theme/scrim at 70%",
+            "size": "984×420",
+            "role": "viewport overlay geometry"
+          }
+        ],
+        "rowSizing": "The three dimmed record-row frames are HUG vertically; no row, field or popup height is frozen."
+      },
+      "sourceDocumentation": {
+        "syncInstanceId": "70:143",
+        "status": "Code ahead",
+        "sourcePath": "apps/cms/src/components/atoms/confirm-dialog.tsx",
+        "editableCodeInstanceId": "70:148",
+        "codeProperty": "Code#38:5",
+        "callerMatch": true,
+        "publicProps": [
+          "open",
+          "title",
+          "description",
+          "confirmLabel",
+          "onConfirm",
+          "onOpenChange"
+        ],
+        "extraApiInvented": false,
+        "responsiveWidthDifferenceDocumented": true
+      },
+      "composition": {
+        "viewport": {
+          "nodeId": "133:3665",
+          "size": "984×420",
+          "layoutMode": "NONE"
+        },
+        "underlay": {
+          "nodeId": "133:3666",
+          "visibleText": [
+            "Articles",
+            "Cedar House · Draft",
+            "Studio opening hours · Published",
+            "Garden route · Draft"
+          ]
+        },
+        "scrim": {
+          "nodeId": "133:3674",
+          "token": "Theme/scrim",
+          "variableId": "VariableID:6:219",
+          "opacity": 0.7
+        },
+        "popup": {
+          "nodeId": "133:3675",
+          "mainComponentId": "13:82",
+          "size": "380×142",
+          "height": "HUG"
+        }
+      },
+      "typography": {
+        "documentationTitle": "20px / 28px",
+        "documentationBody": "12px / 16px",
+        "editableCode": "11.5px / 18px",
+        "productUi": "11.5px with code-backed line heights"
+      },
+      "sourceParity": {
+        "status": "Code ahead",
+        "differences": [
+          "Figma master uses the default Delete label; the wrapper accepts dynamic confirmLabel.",
+          "Figma master is statically 380px wide; source caps it to viewport width minus 48px."
+        ],
+        "disclosureTruthful": true
+      }
+    }
+  },
+  "tokenAudit": {
+    "collectionModes": [
+      "Base",
+      "Theme (Dark/Light)",
+      "Layout",
+      "Spacing"
+    ],
+    "resolvedAliases": [
+      {
+        "role": "Theme/bg",
+        "variableId": "VariableID:6:207",
+        "resolvesTo": "Base/color/neutral/1a1a19 (#1A1A19)"
+      },
+      {
+        "role": "Theme/color/line-strong",
+        "variableId": "VariableID:6:211",
+        "resolvesTo": "Base/color/neutral/373736 (#373736)"
+      },
+      {
+        "role": "Theme/color/text",
+        "variableId": "VariableID:6:216",
+        "resolvesTo": "Base/color/neutral/efefee (#EFEFEE)"
+      },
+      {
+        "role": "Theme/color/muted",
+        "variableId": "VariableID:6:217",
+        "resolvesTo": "Base/color/neutral/a8a8a7 (#A8A8A7)"
+      },
+      {
+        "role": "Theme/scrim",
+        "variableId": "VariableID:6:219",
+        "resolvesTo": "Base/color/orange/171512 (#171512)"
+      },
+      {
+        "role": "Theme/danger-fill",
+        "variableId": "VariableID:6:228",
+        "resolvesTo": "Base/color/red/c92e39 (#C92E39)"
+      },
+      {
+        "role": "Layout/radius/large",
+        "variableId": "VariableID:6:254",
+        "resolvesTo": "Base/number/8"
+      },
+      {
+        "role": "Layout/border/default",
+        "variableId": "VariableID:6:255",
+        "resolvesTo": "Base/number/1"
+      },
+      {
+        "role": "Spacing/lg",
+        "variableId": "VariableID:6:263",
+        "resolvesTo": "Base/number/16"
+      },
+      {
+        "role": "Spacing/sm",
+        "variableId": "VariableID:6:261",
+        "resolvesTo": "Base/number/8"
+      },
+      {
+        "role": "Base/number/6",
+        "variableId": "VariableID:8:2",
+        "resolvesTo": "6"
+      },
+      {
+        "role": "Base/typography/line-height/20",
+        "variableId": "VariableID:6:199",
+        "resolvesTo": "20"
+      }
+    ],
+    "popupEffectStyle": "CMS/Popup matches source shadow-cms-popup: 0 16px 40px rgb(0 0 0 / 0.55). No shared variables or styles changed."
+  },
+  "visualReview": {
+    "reusedDesignerScreenshots": [
+      {
+        "path": "/tmp/three-acts-figma-triads/confirm_dialog/confirm-dialog-docs-final.png",
+        "nodeId": "70:140",
+        "renderedSize": "1037×2048",
+        "sha256": "0caa8d3b2ed277e9a32c316097a126331be6e1bcca4e8fb90545eddd393d785a",
+        "shaMatchesDesignJson": true,
+        "review": "Current screenshot shows the final viewport-width note, editable exact caller JSX, six public props, accurate AlertDialog focus/dismissal guidance, the distinct Modal API, standalone popup, and three CMS rows behind the 70% scrim. Text and controls are unclipped and readable at the rendered scale."
+      },
+      {
+        "path": "/tmp/three-acts-figma-triads/confirm_dialog/confirm-dialog-master-final.png",
+        "nodeId": "13:82",
+        "renderedSize": "444×190",
+        "sha256": "7f78c8fa51c0749d27a5347a70c447eb3a0d010b0f3f7d07f559673aa78fd4be",
+        "shaMatchesDesignJson": true,
+        "review": "Source-shaped popup fits its content; Cancel precedes the solid-danger Delete action; no X or invented action slot is present."
+      }
+    ],
+    "preflightReference": "/tmp/preflight-property-list-reference.png",
+    "visualFit": "The documentation hierarchy and density follow the Preflight reference: title/sync/source, concise summary, editable JSX, API anatomy, internal parts, then standalone and composed examples."
+  },
+  "repairsAndRemainder": {
+    "initialFinding": "Final page inspection discovered the expanded docs board overlapped Alerts and Empty state; designer moved the board to the clear x=4480 column.",
+    "finalPageCheck": "Independent scoped Figma read found 0 intersecting page siblings.",
+    "unresolved": []
+  },
+  "toolCompliance": {
+    "figmaCalls": "Official `figma_use_figma` only, using session e025212e-331e-42eb-b799-b1bce12fb252; every call was protected by its correct page/global scope lock and released in finally.",
+    "screenshotPolicy": "Reused the latest actual designer screenshots; no duplicate captures were made.",
+    "testsRun": false,
+    "productCodeChanged": false,
+    "figmaEditsByVerifier": false
+  }
+}

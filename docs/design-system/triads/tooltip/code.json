@@ -1,0 +1,246 @@
+{
+  "artifact": "code",
+  "task": "tooltip",
+  "revision": 2,
+  "inspectedAt": "2026-11-08",
+  "component": {
+    "title": "Tooltip",
+    "kind": "single public React wrapper around Base UI Tooltip primitives",
+    "figmaTarget": {
+      "id": "22:46",
+      "source": "output/figma/.triad-runtime/manifest.json task tooltip",
+      "ownership": "Tooltip target only. This code role inspected source and callers; no Figma reads or mutations."
+    }
+  },
+  "sourceSnapshot": {
+    "hashAlgorithm": "SHA-256",
+    "hashScope": "Current working-tree bytes at artifact creation; locators below are current one-based source line numbers.",
+    "files": [
+      {
+        "path": "apps/cms/src/components/atoms/tooltip.tsx",
+        "sha256": "4d514fd65a3ab8fb37b70436d40f0b4d51ac9398a47bcb3bdc9969c88b1e85f6",
+        "locators": "1-33"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "sha256": "983eb5a8dd3d95b8b7a163e5556098a31e7866ccfd03404590540349c5132898",
+        "locators": "20-24"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "sha256": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+        "locators": "63-67"
+      },
+      {
+        "path": "packages/utils/src/class-names.ts",
+        "sha256": "d43b669ef881ebcf5c51379f9d86cf65d940f729eb8181e39f5550722fb5926d",
+        "locators": "1-28"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "locators": "9-25, 58-80, 98-100"
+      },
+      {
+        "path": "apps/cms/src/styles.css",
+        "sha256": "f03eecd21d4cb2e2199cdc282c29f5bb5de6528aa926db3b48329ce5fa4bf6af",
+        "locators": "1-10, 40-59"
+      },
+      {
+        "path": "apps/cms/src/app.tsx",
+        "sha256": "18cc46c4ed4c7d078eca5af8029aec9558a26fe63ea15ea0a0685fbf070126af",
+        "locators": "9-22"
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+        "locators": "553-561, 784-798, 823-835, 1061-1068"
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "sha256": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0",
+        "locators": "130-132, 325-340, 410-472"
+      },
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+        "locators": "350-367"
+      },
+      {
+        "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+        "sha256": "5a30fc341d4fc801795860a5ee23ecfad10227ae7d10881d7b19602ed418143e",
+        "locators": "17-24, 32-41, 49-83"
+      },
+      {
+        "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+        "sha256": "65aa9c1639aa5586f1ebb1d41884834444bb6cd05263c7caba923ed85bdbfbef",
+        "locators": "76-83"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/status.tsx",
+        "sha256": "f7cdf47be24d139403cbda1b220dfb401f64029289028d03140215983a784559",
+        "locators": "9-23, 65-90"
+      },
+      {
+        "path": "apps/cms/src/components/workspace/record-table.tsx",
+        "sha256": "aaa2268d9eebd78d584b8e5b26e52a3f864090e16fa66e63b75f6c3dc30cd86a",
+        "locators": "300-318"
+      },
+      {
+        "path": "apps/cms/src/components/editor/reference-control.tsx",
+        "sha256": "42c09cf1826c8d7c73af33e5549fd1e6996f8fe014b223746a422a38e51cad6c",
+        "locators": "55-71"
+      },
+      {
+        "path": "docs/design-system/rebuild-contract.md",
+        "sha256": "0edec7ae481a92a5d85c8dd744a807f6bce1ce941c81d753b02b0dda85031859",
+        "locators": "1-40, structural/API and source-fidelity constraints"
+      }
+    ]
+  },
+  "publicApi": {
+    "import": "import { Tooltip } from \"../atoms\";",
+    "implementationExport": "Tooltip",
+    "implementationExportPath": "apps/cms/src/components/atoms/tooltip.tsx",
+    "barrelExportPath": "apps/cms/src/components/atoms/index.ts",
+    "propsTypeVisibility": "TooltipProps is a private, non-exported type alias. Tooltip and TooltipProvider are separate public function exports from tooltip.tsx and the atoms barrel.",
+    "props": {
+      "children": {
+        "type": "ReactElement<Record<string, unknown>>",
+        "required": true,
+        "meaning": "One caller-provided trigger React element, passed to BaseTooltip.Trigger via its render prop. Source JSDoc says it must accept a render prop or forward props to a DOM element. The trigger's visual content and semantics belong to the caller."
+      },
+      "content": {
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Caller-provided popup contents. Real callers use plain strings, dynamic template strings, variables, and composed ReactNode markup with nested styled spans."
+      },
+      "side": {
+        "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+        "required": false,
+        "default": "bottom",
+        "meaning": "Requested Positioner side. All four sides occur in source callers."
+      }
+    },
+    "notExposed": [
+      "No wrapper className, id, open/defaultOpen, onOpenChange, disabled, alignment, offset, or optional-trigger prop is declared.",
+      "TooltipProps is not a named public type export.",
+      "BaseTooltip.Root, Trigger, Portal, Positioner and Popup are private implementation anatomy, not independent local exports or configurable compound parts."
+    ]
+  },
+  "composition": {
+    "exactWrapperAssembly": "<BaseTooltip.Root>\n  <BaseTooltip.Trigger render={children} />\n  <BaseTooltip.Portal>\n    <BaseTooltip.Positioner className=\"z-70\" side={side} sideOffset={6}>\n      <BaseTooltip.Popup className={cn(popupClass, \"max-w-60 rounded-cms px-2 py-1 text-ui text-cms-muted\")}>\n        {content}\n      </BaseTooltip.Popup>\n    </BaseTooltip.Positioner>\n  </BaseTooltip.Portal>\n</BaseTooltip.Root>",
+    "truthfulCallerExample": {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:553-561",
+      "jsx": "<Tooltip content=\"Back to table\">\n  <BareIconButton aria-label=\"Back to table\" onClick={actions.back}>\n    <ArrowLeft size={16} />\n  </BareIconButton>\n</Tooltip>",
+      "meaning": "Caller provides the visible interactive trigger, accessible name and action. Tooltip provides popup content. Do not model the child as an internal Tooltip button."
+    },
+    "richContentExample": {
+      "source": "apps/cms/src/components/rich-text/rich-text-editor.tsx:130-132",
+      "jsx": "<Tooltip content={<span>{label} <span className=\"text-cms-subtle\">{shortcut}</span></span>} side=\"top\">{children}</Tooltip>",
+      "meaning": "Popup content is arbitrary ReactNode composition, not text-only."
+    },
+    "compositionBoundary": "One simple wrapper API with a required ReactElement trigger child and required ReactNode content prop. TooltipProvider is a separate public wrapper and separate manifest component task."
+  },
+  "stateAndBehavior": {
+    "sourceDocumentedIntent": "The source comment describes this as a title-attribute replacement that is keyboard accessible, announced by screen readers, and readable on touch.",
+    "stateOwnership": "Wrapper renders BaseTooltip.Root with no controlled open/defaultOpen/onOpenChange props and contains no local state. Open/close behavior is delegated to Base UI. There is no public Tooltip state prop or local visual-state branch.",
+    "provider": {
+      "separateComponent": "TooltipProvider",
+      "delayMs": 400,
+      "implementationEvidence": "tooltip.tsx:13-16: BaseTooltip.Provider delay={400}",
+      "applicationMount": "app.tsx:9-22 wraps both authenticated and unauthenticated screen branches",
+      "boundary": "The shared delay is owned by the separate TooltipProvider, not by Tooltip props or Popup anatomy."
+    },
+    "placement": "A Portal contains a Positioner with class z-70, side={side} and sideOffset={6}. Wrapper provides no explicit align or collision policy.",
+    "motion": "Shared popupClass includes cms-popup-motion. styles.css:46-59 defines 150ms ease-out opacity/scale transitions, transform origin from --transform-origin with center fallback, 0.98 scale/zero opacity for starting and ending styles, and an @starting-style entry. Global styles.css:4-10 applies reduced motion by reducing animation and transition duration to 0.01ms."
+  },
+  "visualContract": {
+    "trigger": "Caller-owned child is passed to the trigger render prop; local Tooltip source adds no trigger styling. Callers include buttons, whole row buttons, inline text labels, status marks, and field hint adornments.",
+    "popup": {
+      "positioning": "Portal -> Positioner; z-70; side default bottom / caller-selectable top, bottom, left or right; 6px side offset.",
+      "width": "Popup classes set max-w-60 (15rem / 240px at a 16px root size) and no explicit width or min-width. The class does not set a max-height.",
+      "height": "No fixed, min, or max height is assigned. Keep the rendered popup content-hugging; do not invent a fixed source-less height.",
+      "padding": {
+        "horizontal": "px-2 = 8px per side",
+        "vertical": "py-1 = 4px per side"
+      },
+      "type": "text-ui = 11.5px / 16px line height",
+      "foreground": "text-cms-muted",
+      "radius": "Effective rounded-cms = 4px. cn() is project-configured tailwind-merge; the later tooltip utility wins over shared rounded-cms-lg = 8px.",
+      "border": "border (1px) border-cms-line-strong",
+      "fill": "bg-cms-surface",
+      "shadow": "shadow-cms-popup = 0 16px 40px rgb(0 0 0 / 0.55)",
+      "outline": "outline-none from shared popupSurfaceClass"
+    },
+    "classResolution": "popupClass expands to cms-popup-motion plus popupSurfaceClass. popupSurfaceClass contributes rounded-cms-lg, border, border-cms-line-strong, bg-cms-surface, text-cms-text, shadow-cms-popup and outline-none. cn() uses tailwind-merge (class-names.ts:1, 14-28); Tooltip's later rounded-cms and text-cms-muted utilities resolve the radius and foreground conflicts. Project utility configuration keeps text-ui font-size separate from text-cms-muted color. Global styles.css imports Tailwind and theme.css; global box-sizing is border-box.",
+    "tokenDefinitions": {
+      "font": "--font-sans: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif (theme.css:10)",
+      "surface": "--color-cms-surface: #232323 (theme.css:15)",
+      "mutedText": "--color-cms-muted: #A8A8A7 (theme.css:24)",
+      "strongLine": "--color-cms-line-strong: #373736 (theme.css:18)",
+      "radius": "--radius-cms: 4px; --radius-cms-lg: 8px (theme.css:76-79)",
+      "popupShadow": "--shadow-cms-popup: 0 16px 40px rgb(0 0 0 / 0.55) (theme.css:100)",
+      "uiType": "--text-ui: 11.5px with 16px line-height (theme.css:63-64)"
+    }
+  },
+  "actualCallers": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "556-560, 786-788, 793-797, 828-833, 1063-1067",
+      "uses": "Default-side text tips on back/save/dismiss controls; left-side READ_ONLY_HINT over an inline Lock/read-only label; includes disabled Button and loading-screen back compositions."
+    },
+    {
+      "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+      "lines": "130-132, 327-340, 410-472",
+      "uses": "Top-side toolbar tips; popup can combine a label and subtle shortcut span; caller supplies toolbar button trigger."
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "361-367",
+      "uses": "Left-side field hint over inline SVG icon and screen-reader-only hint text."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+      "lines": "36-41, 49-83",
+      "uses": "Default-side create button and right-side full status summary around an entire row button. The status is also placed in an aria-describedby element outside the button."
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/page-list.tsx",
+      "lines": "81-83",
+      "uses": "Conditional right-side full status summary on a row button."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "lines": "65-89",
+      "uses": "Default-side live-marker hint around the marker in compact and full status badges."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx",
+      "lines": "310-316",
+      "uses": "Dynamic template-string missing-reference explanation around truncated inline text, icon and screen-reader-only label."
+    },
+    {
+      "path": "apps/cms/src/components/editor/reference-control.tsx",
+      "lines": "61-69",
+      "uses": "Default-side explanation around a decorative live-status dot in trailing option content."
+    }
+  ],
+  "designAcceptanceChecks": [
+    "Document one public Tooltip wrapper, not invented exported Trigger/Content parts, controlled state props or a wrapper className prop.",
+    "Use one caller-provided trigger ReactElement and one required content ReactNode. Keep caller-owned trigger visuals and accessibility semantics separate from the popup.",
+    "Show an exact source-shaped JSX assembly plus a real composed example. If a popup-only individual master omits the trigger, label it as popup/internal anatomy, not complete Tooltip usage.",
+    "Allow strings and rich ReactNode contents such as a label with a separately styled shortcut; don't restrict the content slot to plain text.",
+    "Represent the portalled popup, z-70, sideOffset 6px, supported sides with bottom default, max-width 15rem, x/y padding 8px/4px, 11.5px/16px type, 4px effective radius, strong border, surface fill, muted text and popup shadow.",
+    "Keep popup dimensions content-driven, with the source-backed 15rem max-width and no invented height/minimum/maximum-height or truncation rule.",
+    "Record the shared 150ms opacity/scale motion and reduced-motion handling; don't imply Tooltip exposes a persistent/open state prop.",
+    "Keep TooltipProvider separate from Tooltip. The app wraps screens in the provider, which sets the shared 400ms delay.",
+    "Use editable real source syntax and report design/source differences honestly. Source role did not inspect or mutate Figma."
+  ],
+  "inspection": {
+    "scope": "Read current source, barrel exports, caller compositions, shared popup styles, token definitions and rebuild contract. Hashes identify inspected working-tree source files.",
+    "productEdits": "None.",
+    "figmaReadsOrMutations": "None.",
+    "testsOrBuild": "Not run; this is source contract research and tests were not requested."
+  }
+}

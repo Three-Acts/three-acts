@@ -1,0 +1,223 @@
+{
+  "agent": "code_editor_code",
+  "scope": "read_only_source_and_contract_research",
+  "component": {
+    "name": "CodeEditor",
+    "kind": "controlled JSON text editor",
+    "sourcePath": "apps/cms/src/components/atoms/code-editor.tsx",
+    "sourceLines": "1-113",
+    "productSourceExport": "CodeEditor (named export)",
+    "otherExports": [],
+    "propsType": "CodeEditorProps is file-local and not exported",
+    "publicFigmaKey": "CodeEditor",
+    "manifestKind": "component"
+  },
+  "publicApi": {
+    "props": {
+      "id": {
+        "type": "string",
+        "required": true,
+        "purpose": "ID applied to CodeMirror content attributes"
+      },
+      "labelledBy": {
+        "type": "string",
+        "required": true,
+        "purpose": "ID referenced by aria-labelledby on the editor content"
+      },
+      "describedBy": {
+        "type": "string",
+        "required": false,
+        "purpose": "Optional ID referenced by aria-describedby"
+      },
+      "value": {
+        "type": "string",
+        "required": true,
+        "purpose": "Controlled editor value"
+      },
+      "onChange": {
+        "type": "(value: string) => void",
+        "required": true,
+        "purpose": "Receives edited text"
+      },
+      "readOnly": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "purpose": "Sets both CodeMirror readOnly and editable flags; changes placeholder and active-line setup"
+      },
+      "required": {
+        "type": "boolean",
+        "required": false,
+        "purpose": "Sets aria-required on editor content; this component does not add a native required attribute"
+      }
+    },
+    "controlled": true,
+    "childrenOrSlots": "None",
+    "classNameProp": false,
+    "disabledProp": false,
+    "sourceEvidence": "apps/cms/src/components/atoms/code-editor.tsx:68-79"
+  },
+  "syntaxBehavior": {
+    "engine": "CodeMirror via @uiw/react-codemirror",
+    "languageExtension": "json() is installed unconditionally; there is no language or mode prop.",
+    "editingModel": "The public value remains a string. The editor accepts text edits and sends the resulting string to onChange; JSON is used for language parsing and highlighting, not as a component-level parse/format/validation gate.",
+    "highlighting": {
+      "propertyNames": "--color-cms-pending",
+      "strings": "--color-cms-success",
+      "numbersBooleansNull": "--color-cms-draft",
+      "punctuation": "--color-cms-muted",
+      "invalidSyntax": "--color-cms-danger"
+    },
+    "configuration": [
+      "Autocompletion is disabled.",
+      "Line wrapping is enabled.",
+      "Tab does not indent.",
+      "A custom fold gutter is installed with a 12x12 SVG chevron; the default basic-setup fold gutter is disabled.",
+      "Active line and active-line gutter highlighting are enabled only when readOnly is false.",
+      "CodeMirror search panels and controls have local theme rules; the component has no search-specific public prop."
+    ],
+    "sourceEvidence": "apps/cms/src/components/atoms/code-editor.tsx:9-66,79-109"
+  },
+  "states": {
+    "editable": {
+      "readOnly": false,
+      "placeholder": "Enter JSON…",
+      "editable": true,
+      "ariaReadOnly": "false",
+      "activeLineHighlight": true,
+      "activeLineGutterHighlight": true
+    },
+    "readOnly": {
+      "readOnly": true,
+      "placeholder": "No value",
+      "editable": false,
+      "ariaReadOnly": "true",
+      "activeLineHighlight": false,
+      "activeLineGutterHighlight": false,
+      "note": "No distinct disabled treatment or disabled API exists. The same field frame is used; only the content editability, placeholder and active-line setup change."
+    },
+    "disabled": {
+      "supported": false,
+      "note": "There is no disabled prop or disabled visual state in CodeEditorProps. Do not add one to the Figma component API."
+    },
+    "required": {
+      "ariaAttribute": "aria-required={String(Boolean(required))}",
+      "visualIndicator": "No required mark is rendered by CodeEditor; its FormField caller renders the label mark when FormField.required is true."
+    },
+    "error": {
+      "source": "FormField parent composition",
+      "treatment": "Field.Root data-invalid changes .cms-control-frame border to cms-danger; CodeEditor itself has no error prop."
+    },
+    "sourceEvidence": [
+      "apps/cms/src/components/atoms/code-editor.tsx:78-109",
+      "apps/cms/src/components/atoms/form-field.tsx:40-64"
+    ]
+  },
+  "geometry": {
+    "width": "Normal block width within its parent; the outer frame has min-width: 0 and no explicit fixed width or max-width. The design contract calls controls fill-width.",
+    "height": {
+      "minimum": "180px (CodeMirror minHeight and scroller/content min-height)",
+      "maximum": "360px (CodeMirror maxHeight)",
+      "behavior": "Grows with editor content within its 180-360px viewport bounds; longer content scrolls in CodeMirror. No fixed height is set on the outer wrapper."
+    },
+    "outerFrame": {
+      "classes": [
+        "cms-control-frame",
+        "min-w-0",
+        "overflow-hidden",
+        "rounded-cms",
+        "border",
+        "border-cms-line-strong",
+        "shadow-cms-well"
+      ],
+      "radius": "--radius-cms = 4px",
+      "border": "1px solid --color-cms-line-strong",
+      "focusWithin": "accent border plus 3px solid accent/20 outline",
+      "errorFromParent": "danger border"
+    },
+    "editorInterior": {
+      "font": "--font-mono (JetBrains Mono, ui-monospace fallback)",
+      "fontSize": "--text-field = 11.5px",
+      "lineHeight": "20px",
+      "contentVerticalPadding": "8px top and bottom",
+      "lineHorizontalPadding": "10px on each side",
+      "lineWrapping": true,
+      "gutter": "Auto height, 1px strong-line divider; line-number gutter padding 0 6px 0 10px; fold-gutter trailing padding 4px"
+    },
+    "sourceEvidence": [
+      "apps/cms/src/components/atoms/code-editor.tsx:31-58,96-109",
+      "apps/cms/src/theme.css:10-25,34-43,71-79",
+      "docs/design-system/rebuild-contract.md:33-38"
+    ]
+  },
+  "tokens": {
+    "font": {
+      "mono": "--font-mono",
+      "field": "--text-field (11.5px)"
+    },
+    "surfaces": {
+      "editor": "--color-cms-surface (#232323)",
+      "gutter": "--color-cms-bg (#1A1A19)",
+      "activeLineAndFoldPlaceholder": "--color-cms-raised (#2E2E2D)"
+    },
+    "textAndLines": {
+      "editorTextAndCaret": "--color-cms-text (#EFEFEE)",
+      "gutterText": "--color-cms-subtle (#9A9A98)",
+      "mutedSyntaxAndSearchLabels": "--color-cms-muted (#A8A8A7)",
+      "strongLines": "--color-cms-line-strong (#373736)"
+    },
+    "focusAndSelection": {
+      "focus": "--color-cms-accent (#2064EC)",
+      "selection": "--color-cms-accent-press (#1E4FAF)",
+      "selectedSearchMatchOutline": "--color-cms-accent"
+    },
+    "syntax": {
+      "propertyName": "--color-cms-pending (#9CC2E8)",
+      "string": "--color-cms-success (#7FD3A0)",
+      "numberBooleanNull": "--color-cms-draft (#E7A15A)",
+      "invalid": "--color-cms-danger (#E4715C)"
+    },
+    "searchPanel": {
+      "background": "--color-cms-bg",
+      "text": "--color-cms-text",
+      "font": "--font-sans at --text-ui (11.5px)",
+      "searchMatch": "raised fill with pending outline; selected match uses accent-press fill and accent outline"
+    }
+  },
+  "composition": {
+    "parent": "FormField in the field-control editor branch when isCodeFormat(field) is true",
+    "callerSourceLines": "apps/cms/src/components/editor/field-control.tsx:275-301",
+    "exactCallerJsx": "<FormField error={error} description={field.helpText} descriptionId={descriptionId} htmlFor={uploadId} label={field.label} labelId={labelId} required={fieldReadOnly ? undefined : field.required}>\n  <Suspense fallback={<div className=\"grid min-h-45 place-items-center rounded-cms border border-cms-line-strong text-ui text-cms-muted\" role=\"status\">Loading code editor…</div>}>\n    <CodeEditor\n      describedBy={field.helpText ? descriptionId : undefined}\n      id={uploadId}\n      key={uploadId}\n      labelledBy={labelId}\n      onChange={(next) => onUpdateValue(field.key, next)}\n      readOnly={fieldReadOnly}\n      required={field.required}\n      value={fieldReadOnly ? formatJsonDisplay(value) : String(value)}\n    />\n  </Suspense>\n</FormField>",
+    "callerBehavior": [
+      "The enclosing FormField supplies the visible label, optional description, required marker, error message and invalid border treatment.",
+      "The caller passes describedBy only when help text exists.",
+      "Editable mode receives String(value); read-only mode receives formatJsonDisplay(value).",
+      "The caller passes required={field.required} to CodeEditor even when readOnly, while hiding the FormField required indicator in read-only mode. Preserve this source behavior if documenting caller states."
+    ],
+    "sourceAssembly": "The exported component owns a single wrapper div and one CodeMirror instance. Its gutter, line numbers, fold marker, search UI and syntax decorations are CodeMirror internals; there are no exported child components, slots or subparts.",
+    "sourceEvidence": [
+      "apps/cms/src/components/atoms/code-editor.tsx:96-111",
+      "apps/cms/src/components/atoms/form-field.tsx:40-78",
+      "apps/cms/src/components/editor/field-control.tsx:275-301"
+    ]
+  },
+  "visualAcceptance": [
+    "Show an editable JSON example with the fixed JSON syntax treatment and line wrapping; do not suggest a selectable language mode.",
+    "Preserve a fill-width frame with a 180px source minimum and a 360px maximum editor viewport; keep frame height content-driven inside those bounds.",
+    "Match the 11.5px JetBrains Mono field text and 20px source line height, gutters, line wrapping, selection and focus details from source.",
+    "Represent read-only as the same framed editor with noneditable content, no active-line highlight and the 'No value' empty placeholder; do not invent a disabled style.",
+    "Keep FormField label, help text, required marker and error display outside the CodeEditor component boundary.",
+    "Treat fold gutter and syntax decorations as internal anatomy, not Figma-exportable API parts."
+  ],
+  "interactionAcceptance": [
+    "In editable state, edits call onChange with a string; the value remains controlled by the caller.",
+    "In read-only state, editing is disabled and aria-readonly is true.",
+    "The content uses role=textbox, tabindex=0 and aria-multiline=true, with explicit labelledBy and optional describedBy associations.",
+    "required is reflected in aria-required; CodeEditor does not provide its own visible required marker or native required field behavior.",
+    "The frame shows the source focus-within treatment; a parent FormField error colors its border danger."
+  ],
+  "researchLimitations": [
+    "This is source and contract research only; no product source was changed and no live CodeMirror or browser UI was exercised.",
+    "No disabled prop, language selector, formatter, parser-based rejection flow, or editor child/slot API is present in the inspected source."
+  ]
+}

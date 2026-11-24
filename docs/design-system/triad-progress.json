@@ -1,0 +1,4185 @@
+{
+  "generatedAt": "2026-11-08T02:08:40.609Z",
+  "note": "Artifact index and recorded verifier verdicts; not an independent live Figma acceptance check. Artifact timestamps are retained for revision review. registeredRoleAssignments counts canonical role identities reserved in agents.json; it does not mean those roles are currently spawned or active.",
+  "summary": {
+    "totalEntries": 192,
+    "registeredTriads": 130,
+    "registeredRoleAssignments": 390,
+    "artifacts": {
+      "code": 113,
+      "design": 92,
+      "verify": 85
+    },
+    "recordedPasses": 80
+  },
+  "entries": [
+    {
+      "id": "foundations",
+      "agents": {
+        "code": "/root/component_triads/foundations_code",
+        "design": "/root/component_triads/foundations_design",
+        "verify": "/root/component_triads/foundations_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/foundations/code.json",
+          "updatedAt": "2026-11-07T22:11:46.942Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/foundations/design.json",
+          "updatedAt": "2026-11-07T22:11:46.945Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/foundations/verify.json",
+          "updatedAt": "2026-11-07T22:11:46.950Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "icons",
+      "agents": {
+        "code": "/root/component_triads/icons_code",
+        "design": "/root/component_triads/icons_design",
+        "verify": "/root/component_triads/icons_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icons/code.json",
+          "updatedAt": "2026-11-07T22:11:46.979Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icons/design.json",
+          "updatedAt": "2026-11-07T22:11:46.989Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icons/verify.json",
+          "updatedAt": "2026-11-07T22:11:46.995Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "code_sync",
+      "agents": {
+        "code": "/root/component_triads/code_sync_code",
+        "design": "/root/component_triads/code_sync_design",
+        "verify": "/root/component_triads/code_sync_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_sync/code.json",
+          "updatedAt": "2026-11-07T22:11:47.037Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_sync/design.json",
+          "updatedAt": "2026-11-07T22:11:47.045Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_sync/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.047Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "button",
+      "agents": {
+        "code": "/root/button_code",
+        "design": "/root/button_design",
+        "verify": "/root/button_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/button/code.json",
+          "updatedAt": "2026-11-07T22:11:47.054Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/button/design.json",
+          "updatedAt": "2026-11-07T22:11:47.056Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/button/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.068Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "icon_button",
+      "agents": {
+        "code": "/root/component_triads/icon_button_code",
+        "design": "/root/component_triads/icon_button_design",
+        "verify": "/root/component_triads/icon_button_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icon_button/code.json",
+          "updatedAt": "2026-11-07T22:11:47.114Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icon_button/design.json",
+          "updatedAt": "2026-11-07T22:11:47.125Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/icon_button/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.127Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "checkbox",
+      "agents": {
+        "code": "/root/component_triads/checkbox_code",
+        "design": "/root/component_triads/checkbox_design",
+        "verify": "/root/component_triads/checkbox_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/checkbox/code.json",
+          "updatedAt": "2026-11-07T22:11:47.133Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/checkbox/design.json",
+          "updatedAt": "2026-11-07T22:11:47.136Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/checkbox/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.139Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "toggle",
+      "agents": {
+        "code": "/root/component_triads/toggle_code",
+        "design": "/root/component_triads/toggle_design",
+        "verify": "/root/component_triads/toggle_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toggle/code.json",
+          "updatedAt": "2026-11-07T22:11:47.151Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toggle/design.json",
+          "updatedAt": "2026-11-07T22:11:47.152Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toggle/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.153Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "input",
+      "agents": {
+        "code": "/root/component_triads/input_code",
+        "design": "/root/component_triads/input_design",
+        "verify": "/root/component_triads/input_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/input/code.json",
+          "updatedAt": "2026-11-07T22:11:47.164Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/input/design.json",
+          "updatedAt": "2026-11-07T22:11:47.178Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/input/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.181Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "textarea",
+      "agents": {
+        "code": "/root/component_triads/textarea_code",
+        "design": "/root/component_triads/textarea_design",
+        "verify": "/root/component_triads/textarea_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/textarea/code.json",
+          "updatedAt": "2026-11-07T22:11:47.205Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/textarea/design.json",
+          "updatedAt": "2026-11-07T22:11:47.210Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/textarea/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.212Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "select",
+      "agents": {
+        "code": "/root/component_triads/select_code",
+        "design": "/root/component_triads/select_design",
+        "verify": "/root/component_triads/select_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/select/code.json",
+          "updatedAt": "2026-11-07T22:11:47.219Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/select/design.json",
+          "updatedAt": "2026-11-07T22:11:47.221Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/select/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.224Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "search_input",
+      "agents": {
+        "code": "/root/component_triads/search_input_code",
+        "design": "/root/component_triads/search_input_design",
+        "verify": "/root/component_triads/search_input_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/search_input/code.json",
+          "updatedAt": "2026-11-07T22:11:47.233Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/search_input/design.json",
+          "updatedAt": "2026-11-07T22:11:47.234Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/search_input/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.235Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "number_input",
+      "agents": {
+        "code": "/root/component_triads/number_input_code",
+        "design": "/root/component_triads/number_input_design",
+        "verify": "/root/component_triads/number_input_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/number_input/code.json",
+          "updatedAt": "2026-11-07T22:11:47.244Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/number_input/design.json",
+          "updatedAt": "2026-11-07T22:11:47.246Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/number_input/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.248Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "tag_input",
+      "agents": {
+        "code": "/root/component_triads/tag_input_code",
+        "design": "/root/component_triads/tag_input_design",
+        "verify": "/root/component_triads/tag_input_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tag_input/code.json",
+          "updatedAt": "2026-11-07T22:11:47.254Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tag_input/design.json",
+          "updatedAt": "2026-11-07T22:11:47.257Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tag_input/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.259Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "code_editor",
+      "agents": {
+        "code": "/root/component_triads/code_editor_code",
+        "design": "/root/component_triads/code_editor_design",
+        "verify": "/root/component_triads/code_editor_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_editor/code.json",
+          "updatedAt": "2026-11-07T22:11:47.303Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_editor/design.json",
+          "updatedAt": "2026-11-07T22:11:47.311Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/code_editor/verify.json",
+          "updatedAt": "2026-11-07T22:11:47.313Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "status",
+      "agents": {
+        "code": "/root/component_triads/status_code",
+        "design": "/root/component_triads/status_design",
+        "verify": "/root/component_triads/status_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/status/code.json",
+          "updatedAt": "2026-11-07T22:11:47.324Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/status/design.json",
+          "updatedAt": "2026-11-07T22:11:48.118Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/status/verify.json",
+          "updatedAt": "2026-11-07T22:11:48.124Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "form_field",
+      "agents": {
+        "code": "/root/component_triads/form_field_code",
+        "design": "/root/component_triads/form_field_design",
+        "verify": "/root/component_triads/form_field_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/form_field/code.json",
+          "updatedAt": "2026-11-07T22:11:48.489Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/form_field/design.json",
+          "updatedAt": "2026-11-07T22:11:48.491Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/form_field/verify.json",
+          "updatedAt": "2026-11-07T22:11:48.493Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_control",
+      "agents": {
+        "code": "/root/component_triads/asset_control_code",
+        "design": "/root/component_triads/asset_control_design",
+        "verify": "/root/component_triads/asset_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/code.json",
+          "updatedAt": "2026-11-08T00:50:55.273Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/design.json",
+          "updatedAt": "2026-11-08T01:34:31.575Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_control/verify.json",
+          "updatedAt": "2026-11-08T01:33:25.584Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_code",
+        "design": "/root/component_triads/asset_tile_design",
+        "verify": "/root/component_triads/asset_tile_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile/code.json",
+          "updatedAt": "2026-11-07T22:11:48.812Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile/design.json",
+          "updatedAt": "2026-11-07T22:11:48.863Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile/verify.json",
+          "updatedAt": "2026-11-07T22:11:48.915Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "confirm_dialog",
+      "agents": {
+        "code": "/root/component_triads/confirm_dialog_code",
+        "design": "/root/component_triads/confirm_dialog_design",
+        "verify": "/root/component_triads/confirm_dialog_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/confirm_dialog/code.json",
+          "updatedAt": "2026-11-07T22:11:49.027Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/confirm_dialog/design.json",
+          "updatedAt": "2026-11-07T22:11:49.125Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/confirm_dialog/verify.json",
+          "updatedAt": "2026-11-07T22:11:49.127Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "file_drop_zone",
+      "agents": {
+        "code": "/root/component_triads/file_drop_zone_code",
+        "design": "/root/component_triads/file_drop_zone_design",
+        "verify": "/root/component_triads/file_drop_zone_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/code.json",
+          "updatedAt": "2026-11-07T22:11:49.345Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/design.json",
+          "updatedAt": "2026-11-08T01:47:21.202Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/verify.json",
+          "updatedAt": "2026-11-08T01:46:40.314Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "image_card",
+      "agents": {
+        "code": "/root/component_triads/image_card_code",
+        "design": "/root/component_triads/image_card_design",
+        "verify": "/root/component_triads/image_card_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/code.json",
+          "updatedAt": "2026-11-08T00:53:05.039Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/design.json",
+          "updatedAt": "2026-11-08T01:27:37.161Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/verify.json",
+          "updatedAt": "2026-11-08T01:32:26.461Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "image_control",
+      "agents": {
+        "code": "/root/component_triads/image_control_code",
+        "design": "/root/component_triads/image_control_design",
+        "verify": "/root/component_triads/image_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_control/code.json",
+          "updatedAt": "2026-11-08T00:52:30.395Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_control/design.json",
+          "updatedAt": "2026-11-08T02:05:26.717Z"
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "image_gallery_control",
+      "agents": {
+        "code": "/root/component_triads/image_gallery_control_code",
+        "design": "/root/component_triads/image_gallery_control_design",
+        "verify": "/root/component_triads/image_gallery_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/code.json",
+          "updatedAt": "2026-11-08T00:52:32.953Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_gallery_control/design.json",
+          "updatedAt": "2026-11-08T01:52:42.175Z"
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "link_control",
+      "agents": {
+        "code": "/root/component_triads/link_control_code",
+        "design": "/root/component_triads/link_control_design",
+        "verify": "/root/component_triads/link_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/link_control/code.json",
+          "updatedAt": "2026-11-07T22:11:49.865Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/link_control/design.json",
+          "updatedAt": "2026-11-07T22:11:49.867Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/link_control/verify.json",
+          "updatedAt": "2026-11-07T22:11:49.869Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "logo",
+      "agents": {
+        "code": "/root/component_triads/logo_code",
+        "design": "/root/component_triads/logo_design",
+        "verify": "/root/component_triads/logo_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/logo/code.json",
+          "updatedAt": "2026-11-07T22:11:50.004Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/logo/design.json",
+          "updatedAt": "2026-11-07T22:11:50.107Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/logo/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.110Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "video_control",
+      "agents": {
+        "code": "/root/component_triads/video_control_code",
+        "design": "/root/component_triads/video_control_design",
+        "verify": "/root/component_triads/video_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/video_control/code.json",
+          "updatedAt": "2026-11-08T02:03:08.618Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "file_control",
+      "agents": {
+        "code": "/root/component_triads/file_control_code",
+        "design": "/root/component_triads/file_control_design",
+        "verify": "/root/component_triads/file_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/code.json",
+          "updatedAt": "2026-11-08T00:54:18.142Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/design.json",
+          "updatedAt": "2026-11-08T01:04:36.075Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_control/verify.json",
+          "updatedAt": "2026-11-08T01:23:15.850Z"
+        }
+      },
+      "recordedVerdict": "FAIL"
+    },
+    {
+      "id": "modal",
+      "agents": {
+        "code": "/root/component_triads/modal_code",
+        "design": "/root/component_triads/modal_design",
+        "verify": "/root/component_triads/modal_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/modal/code.json",
+          "updatedAt": "2026-11-07T22:11:50.347Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/modal/design.json",
+          "updatedAt": "2026-11-07T22:11:50.369Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/modal/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.382Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "panel_header",
+      "agents": {
+        "code": "/root/component_triads/panel_header_code",
+        "design": "/root/component_triads/panel_header_design",
+        "verify": "/root/component_triads/panel_header_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/panel_header/code.json",
+          "updatedAt": "2026-11-07T22:11:50.532Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/panel_header/design.json",
+          "updatedAt": "2026-11-07T22:11:50.586Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/panel_header/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.632Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "scroll_area",
+      "agents": {
+        "code": "/root/component_triads/scroll_area_code",
+        "design": "/root/component_triads/scroll_area_design",
+        "verify": "/root/component_triads/scroll_area_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/scroll_area/code.json",
+          "updatedAt": "2026-11-07T22:11:50.658Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/scroll_area/design.json",
+          "updatedAt": "2026-11-07T22:11:50.659Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/scroll_area/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.660Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "sortable_list",
+      "agents": {
+        "code": "/root/component_triads/sortable_list_code",
+        "design": "/root/component_triads/sortable_list_design",
+        "verify": "/root/component_triads/sortable_list_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/sortable_list/code.json",
+          "updatedAt": "2026-11-07T22:11:50.708Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/sortable_list/design.json",
+          "updatedAt": "2026-11-07T22:11:50.729Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/sortable_list/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.732Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "split_button",
+      "agents": {
+        "code": "/root/component_triads/split_button_code",
+        "design": "/root/component_triads/split_button_design",
+        "verify": "/root/component_triads/split_button_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/split_button/code.json",
+          "updatedAt": "2026-11-07T22:11:50.751Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/split_button/design.json",
+          "updatedAt": "2026-11-07T22:11:50.761Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/split_button/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.766Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "menu_button",
+      "agents": {
+        "code": "/root/component_triads/menu_button_code",
+        "design": "/root/component_triads/menu_button_design",
+        "verify": "/root/component_triads/menu_button_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/code.json",
+          "updatedAt": "2026-11-08T00:53:38.631Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/design.json",
+          "updatedAt": "2026-11-08T01:35:12.628Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify.json",
+          "updatedAt": "2026-11-08T01:38:50.179Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "toast_provider",
+      "agents": {
+        "code": "/root/component_triads/toast_provider_code",
+        "design": "/root/component_triads/toast_provider_design",
+        "verify": "/root/component_triads/toast_provider_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_provider/code.json",
+          "updatedAt": "2026-11-07T22:11:50.783Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_provider/design.json",
+          "updatedAt": "2026-11-07T22:11:50.796Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_provider/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.798Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "tooltip_provider",
+      "agents": {
+        "code": "/root/component_triads/tooltip_provider_code",
+        "design": "/root/component_triads/tooltip_provider_design",
+        "verify": "/root/component_triads/tooltip_provider_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip_provider/code.json",
+          "updatedAt": "2026-11-07T22:11:50.809Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip_provider/design.json",
+          "updatedAt": "2026-11-07T22:11:50.810Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip_provider/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.816Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "tooltip",
+      "agents": {
+        "code": "/root/component_triads/tooltip_code",
+        "design": "/root/component_triads/tooltip_design",
+        "verify": "/root/component_triads/tooltip_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/code.json",
+          "updatedAt": "2026-11-08T01:04:03.970Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/design.json",
+          "updatedAt": "2026-11-08T01:46:39.302Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/tooltip/verify.json",
+          "updatedAt": "2026-11-08T02:05:52.132Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "detail_row",
+      "agents": {
+        "code": "/root/component_triads/detail_row_code",
+        "design": "/root/component_triads/detail_row_design",
+        "verify": "/root/component_triads/detail_row_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/detail_row/code.json",
+          "updatedAt": "2026-11-07T22:11:50.831Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/detail_row/design.json",
+          "updatedAt": "2026-11-07T22:11:50.970Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/detail_row/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.976Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "editor_section",
+      "agents": {
+        "code": "/root/component_triads/editor_section_code",
+        "design": "/root/component_triads/editor_section_design",
+        "verify": "/root/component_triads/editor_section_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_section/code.json",
+          "updatedAt": "2026-11-07T22:11:50.993Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_section/design.json",
+          "updatedAt": "2026-11-07T22:11:50.994Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_section/verify.json",
+          "updatedAt": "2026-11-07T22:11:50.996Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "field_control",
+      "agents": {
+        "code": "/root/component_triads/field_control_code",
+        "design": "/root/component_triads/field_control_design",
+        "verify": "/root/component_triads/field_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/code.json",
+          "updatedAt": "2026-11-08T00:58:27.764Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/design.json",
+          "updatedAt": "2026-11-08T01:47:24.784Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/field_control/verify.json",
+          "updatedAt": "2026-11-08T01:50:12.178Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "markdown_control",
+      "agents": {
+        "code": "/root/component_triads/markdown_control_code",
+        "design": "/root/component_triads/markdown_control_design",
+        "verify": "/root/component_triads/markdown_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_control/code.json",
+          "updatedAt": "2026-11-08T00:55:46.115Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_control/verify.json",
+          "updatedAt": "2026-11-08T01:03:52.424Z"
+        }
+      },
+      "recordedVerdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "markdown_preview",
+      "agents": {
+        "code": "/root/component_triads/markdown_preview_code",
+        "design": "/root/component_triads/markdown_preview_design",
+        "verify": "/root/component_triads/markdown_preview_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_preview/code.json",
+          "updatedAt": "2026-11-08T01:04:15.365Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_preview/design.json",
+          "updatedAt": "2026-11-08T01:49:30.177Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_preview/verify.json",
+          "updatedAt": "2026-11-08T02:06:22.505Z"
+        }
+      },
+      "recordedVerdict": "FAIL"
+    },
+    {
+      "id": "multi_reference_control",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "editor_layout_root",
+      "agents": {
+        "code": "/root/component_triads/editor_layout_root_code",
+        "design": "/root/component_triads/editor_layout_root_design",
+        "verify": "/root/component_triads/editor_layout_root_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_root/code.json",
+          "updatedAt": "2026-11-08T00:57:49.979Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_root/design.json",
+          "updatedAt": "2026-11-08T01:43:05.489Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_root/verify.json",
+          "updatedAt": "2026-11-08T02:01:03.019Z"
+        }
+      },
+      "recordedVerdict": "FAIL"
+    },
+    {
+      "id": "editor_layout_header",
+      "agents": {
+        "code": "/root/component_triads/editor_layout_header_code",
+        "design": "/root/component_triads/editor_layout_header_design",
+        "verify": "/root/component_triads/editor_layout_header_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_header/code.json",
+          "updatedAt": "2026-11-08T00:59:35.763Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_header/design.json",
+          "updatedAt": "2026-11-08T02:00:30.018Z"
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "editor_layout_body",
+      "agents": {
+        "code": "/root/component_triads/editor_layout_body_code",
+        "design": "/root/component_triads/editor_layout_body_design",
+        "verify": "/root/component_triads/editor_layout_body_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_body/code.json",
+          "updatedAt": "2026-11-08T00:58:08.479Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_body/design.json",
+          "updatedAt": "2026-11-08T01:50:38.117Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_body/verify.json",
+          "updatedAt": "2026-11-08T01:50:37.054Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "editor_layout_footer",
+      "agents": {
+        "code": "/root/component_triads/editor_layout_footer_code",
+        "design": "/root/component_triads/editor_layout_footer_design",
+        "verify": "/root/component_triads/editor_layout_footer_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/code.json",
+          "updatedAt": "2026-11-08T00:59:32.200Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/design.json",
+          "updatedAt": "2026-11-08T01:50:31.776Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/editor_layout_footer/verify.json",
+          "updatedAt": "2026-11-08T02:05:53.961Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "record_editor_provider",
+      "agents": {
+        "code": "/root/component_triads/record_editor_provider_code",
+        "design": "/root/component_triads/record_editor_provider_design",
+        "verify": "/root/component_triads/record_editor_provider_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_provider/code.json",
+          "updatedAt": "2026-11-07T22:11:51.127Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_provider/design.json",
+          "updatedAt": "2026-11-07T22:11:51.148Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_provider/verify.json",
+          "updatedAt": "2026-11-07T22:11:51.153Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "record_editor_root",
+      "agents": {
+        "code": "/root/component_triads/record_editor_root_code",
+        "design": "/root/component_triads/record_editor_root_design",
+        "verify": "/root/component_triads/record_editor_root_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/code.json",
+          "updatedAt": "2026-11-08T00:56:03.345Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_root/design.json",
+          "updatedAt": "2026-11-08T01:45:34.375Z"
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_scope",
+      "agents": {
+        "code": "/root/component_triads/record_editor_scope_code",
+        "design": "/root/component_triads/record_editor_scope_design",
+        "verify": "/root/component_triads/record_editor_scope_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_scope/code.json",
+          "updatedAt": "2026-11-07T22:11:51.184Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_scope/design.json",
+          "updatedAt": "2026-11-07T22:11:51.185Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_scope/verify.json",
+          "updatedAt": "2026-11-07T22:11:51.187Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "record_editor_header",
+      "agents": {
+        "code": "/root/component_triads/record_editor_header_code",
+        "design": "/root/component_triads/record_editor_header_design",
+        "verify": "/root/component_triads/record_editor_header_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/code.json",
+          "updatedAt": "2026-11-08T01:01:42.991Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/design.json",
+          "updatedAt": "2026-11-08T01:49:46.651Z"
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_footer",
+      "agents": {
+        "code": "/root/component_triads/record_editor_footer_code",
+        "design": "/root/component_triads/record_editor_footer_design",
+        "verify": "/root/component_triads/record_editor_footer_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_footer/code.json",
+          "updatedAt": "2026-11-08T01:01:15.020Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_heading",
+      "agents": {
+        "code": "/root/component_triads/record_editor_heading_code",
+        "design": "/root/component_triads/record_editor_heading_design",
+        "verify": "/root/component_triads/record_editor_heading_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_actions",
+      "agents": {
+        "code": "/root/component_triads/record_editor_actions_code",
+        "design": "/root/component_triads/record_editor_actions_design",
+        "verify": "/root/component_triads/record_editor_actions_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_more_actions",
+      "agents": {
+        "code": "/root/component_triads/record_editor_more_actions_code",
+        "design": "/root/component_triads/record_editor_more_actions_design",
+        "verify": "/root/component_triads/record_editor_more_actions_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/code.json",
+          "updatedAt": "2026-11-08T02:06:09.621Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/design.json",
+          "updatedAt": "2026-11-08T01:53:51.782Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_more_actions/verify.json",
+          "updatedAt": "2026-11-08T02:08:02.577Z"
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_back",
+      "agents": {
+        "code": "/root/component_triads/record_editor_back_code",
+        "design": "/root/component_triads/record_editor_back_design",
+        "verify": "/root/component_triads/record_editor_back_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_title",
+      "agents": {
+        "code": "/root/component_triads/record_editor_title_code",
+        "design": "/root/component_triads/record_editor_title_design",
+        "verify": "/root/component_triads/record_editor_title_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_status_line",
+      "agents": {
+        "code": "/root/component_triads/record_editor_status_line_code",
+        "design": "/root/component_triads/record_editor_status_line_design",
+        "verify": "/root/component_triads/record_editor_status_line_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_save_state",
+      "agents": {
+        "code": "/root/component_triads/record_editor_save_state_code",
+        "design": "/root/component_triads/record_editor_save_state_design",
+        "verify": "/root/component_triads/record_editor_save_state_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_live_state",
+      "agents": {
+        "code": "/root/component_triads/record_editor_live_state_code",
+        "design": "/root/component_triads/record_editor_live_state_design",
+        "verify": "/root/component_triads/record_editor_live_state_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_status",
+      "agents": {
+        "code": "/root/component_triads/record_editor_status_code",
+        "design": "/root/component_triads/record_editor_status_design",
+        "verify": "/root/component_triads/record_editor_status_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_publish_actions",
+      "agents": {
+        "code": "/root/component_triads/record_editor_publish_actions_code",
+        "design": "/root/component_triads/record_editor_publish_actions_design",
+        "verify": "/root/component_triads/record_editor_publish_actions_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_save_button",
+      "agents": {
+        "code": "/root/component_triads/record_editor_save_button_code",
+        "design": "/root/component_triads/record_editor_save_button_design",
+        "verify": "/root/component_triads/record_editor_save_button_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_alerts",
+      "agents": {
+        "code": "/root/component_triads/record_editor_alerts_code",
+        "design": "/root/component_triads/record_editor_alerts_design",
+        "verify": "/root/component_triads/record_editor_alerts_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_compact_issue_navigation",
+      "agents": {
+        "code": "/root/component_triads/record_editor_compact_issue_navigation_code",
+        "design": "/root/component_triads/record_editor_compact_issue_navigation_design",
+        "verify": "/root/component_triads/record_editor_compact_issue_navigation_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_compact_issue_navigation/code.json",
+          "updatedAt": "2026-11-08T01:57:34.851Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_fields",
+      "agents": {
+        "code": "/root/component_triads/record_editor_fields_code",
+        "design": "/root/component_triads/record_editor_fields_design",
+        "verify": "/root/component_triads/record_editor_fields_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_fields/code.json",
+          "updatedAt": "2026-11-08T01:46:12.196Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_details",
+      "agents": {
+        "code": "/root/component_triads/record_editor_details_code",
+        "design": "/root/component_triads/record_editor_details_design",
+        "verify": "/root/component_triads/record_editor_details_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_details/code.json",
+          "updatedAt": "2026-11-08T01:47:14.879Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_relations",
+      "agents": {
+        "code": "/root/component_triads/record_editor_relations_code",
+        "design": "/root/component_triads/record_editor_relations_design",
+        "verify": "/root/component_triads/record_editor_relations_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_relations/code.json",
+          "updatedAt": "2026-11-08T01:58:20.474Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_preview",
+      "agents": {
+        "code": "/root/component_triads/record_editor_preview_code",
+        "design": "/root/component_triads/record_editor_preview_design",
+        "verify": "/root/component_triads/record_editor_preview_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_preview/code.json",
+          "updatedAt": "2026-11-08T01:58:49.722Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_content",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_duplicate",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_discard",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_delete",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_loading",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_editor_default_layout",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_preview",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "reference_uses_note",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_relations",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "reference_control",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "settings_publish_actions",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "structured_control",
+      "agents": {
+        "code": "/root/component_triads/structured_control_code",
+        "design": "/root/component_triads/structured_control_design",
+        "verify": "/root/component_triads/structured_control_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "import_dialog",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "body_content",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "rich_text_editor",
+      "agents": {
+        "code": "/root/component_triads/rich_text_editor_code",
+        "design": "/root/component_triads/rich_text_editor_design",
+        "verify": "/root/component_triads/rich_text_editor_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/rich_text_editor/code.json",
+          "updatedAt": "2026-11-08T01:59:59.494Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "rich_text_skeleton",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "seo_text_field",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "schema_markup_field",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "page_list",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "search_result_preview",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "social_card_preview",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "page_settings_view",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "collection_settings_view",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "redirect_settings_view",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "media_settings_view",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "site_settings_view",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "collection_sidebar",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "publish_review",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_filter_bar",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_status_control",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_sort_control",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_result_count",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_filters",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_list_pane",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "record_table",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_root",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_title",
+      "agents": {
+        "code": "/root/component_triads/records_toolbar_title_code",
+        "design": "/root/component_triads/records_toolbar_title_design",
+        "verify": "/root/component_triads/records_toolbar_title_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_title/code.json",
+          "updatedAt": "2026-11-07T22:11:51.633Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_title/design.json",
+          "updatedAt": "2026-11-07T22:11:51.635Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_title/verify.json",
+          "updatedAt": "2026-11-07T22:11:51.642Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "records_toolbar_selection_title",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_actions",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_search",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_start_selection",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_cancel_selection",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_search_chip",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_export_view",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_export_selected",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_delete_selected",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_update_items",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_separator",
+      "agents": {
+        "code": "/root/component_triads/records_toolbar_separator_code",
+        "design": "/root/component_triads/records_toolbar_separator_design",
+        "verify": "/root/component_triads/records_toolbar_separator_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_separator/code.json",
+          "updatedAt": "2026-11-07T22:11:51.652Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_separator/design.json",
+          "updatedAt": "2026-11-07T22:11:51.654Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/records_toolbar_separator/verify.json",
+          "updatedAt": "2026-11-07T22:11:51.656Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "records_toolbar_import",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "records_toolbar_create",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "top_bar",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "workspace_tabs",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "cms_workspace",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "editor_pane",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "field_controls_page",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "login_screen",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "asset_tile_root",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_root_code",
+        "design": "/root/component_triads/asset_tile_root_design",
+        "verify": "/root/component_triads/asset_tile_root_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_root/code.json",
+          "updatedAt": "2026-11-07T22:11:51.663Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_root/design.json",
+          "updatedAt": "2026-11-07T22:11:51.665Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_root/verify.json",
+          "updatedAt": "2026-11-07T22:11:51.666Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_preview",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_preview_code",
+        "design": "/root/component_triads/asset_tile_preview_design",
+        "verify": "/root/component_triads/asset_tile_preview_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_preview/code.json",
+          "updatedAt": "2026-11-07T22:11:51.678Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_preview/design.json",
+          "updatedAt": "2026-11-07T22:11:51.685Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_preview/verify.json",
+          "updatedAt": "2026-11-07T22:11:51.690Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_icon",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_icon_code",
+        "design": "/root/component_triads/asset_tile_icon_design",
+        "verify": "/root/component_triads/asset_tile_icon_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_icon/code.json",
+          "updatedAt": "2026-11-07T22:11:51.707Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_icon/design.json",
+          "updatedAt": "2026-11-07T22:11:51.715Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_icon/verify.json",
+          "updatedAt": "2026-11-07T22:11:51.717Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_details",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_details_code",
+        "design": "/root/component_triads/asset_tile_details_design",
+        "verify": "/root/component_triads/asset_tile_details_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_details/code.json",
+          "updatedAt": "2026-11-07T22:11:52.027Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_details/design.json",
+          "updatedAt": "2026-11-07T22:11:52.030Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_details/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.031Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_title",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_title_code",
+        "design": "/root/component_triads/asset_tile_title_design",
+        "verify": "/root/component_triads/asset_tile_title_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_title/code.json",
+          "updatedAt": "2026-11-07T22:11:52.047Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_title/design.json",
+          "updatedAt": "2026-11-07T22:11:52.214Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_title/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.216Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_meta",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_meta_code",
+        "design": "/root/component_triads/asset_tile_meta_design",
+        "verify": "/root/component_triads/asset_tile_meta_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_meta/code.json",
+          "updatedAt": "2026-11-07T22:11:52.335Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_meta/design.json",
+          "updatedAt": "2026-11-07T22:11:52.348Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_meta/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.349Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_caption",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_caption_code",
+        "design": "/root/component_triads/asset_tile_caption_design",
+        "verify": "/root/component_triads/asset_tile_caption_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_caption/code.json",
+          "updatedAt": "2026-11-07T22:11:52.354Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_caption/design.json",
+          "updatedAt": "2026-11-07T22:11:52.355Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_caption/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.367Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_actions",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_actions_code",
+        "design": "/root/component_triads/asset_tile_actions_design",
+        "verify": "/root/component_triads/asset_tile_actions_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_actions/code.json",
+          "updatedAt": "2026-11-07T22:11:52.388Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_actions/design.json",
+          "updatedAt": "2026-11-07T22:11:52.392Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_actions/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.394Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_replace",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_replace_code",
+        "design": "/root/component_triads/asset_tile_replace_design",
+        "verify": "/root/component_triads/asset_tile_replace_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_replace/code.json",
+          "updatedAt": "2026-11-07T22:11:52.412Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_replace/design.json",
+          "updatedAt": "2026-11-07T22:11:52.415Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_replace/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.416Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_delete",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_delete_code",
+        "design": "/root/component_triads/asset_tile_delete_design",
+        "verify": "/root/component_triads/asset_tile_delete_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_delete/code.json",
+          "updatedAt": "2026-11-07T22:11:52.424Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_delete/design.json",
+          "updatedAt": "2026-11-07T22:11:52.425Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_delete/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.431Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_open_link",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_open_link_code",
+        "design": "/root/component_triads/asset_tile_open_link_design",
+        "verify": "/root/component_triads/asset_tile_open_link_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_open_link/code.json",
+          "updatedAt": "2026-11-07T22:11:52.444Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_open_link/design.json",
+          "updatedAt": "2026-11-07T22:11:52.450Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_open_link/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.550Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "asset_tile_rejected_note",
+      "agents": {
+        "code": "/root/component_triads/asset_tile_rejected_note_code",
+        "design": "/root/component_triads/asset_tile_rejected_note_design",
+        "verify": "/root/component_triads/asset_tile_rejected_note_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_rejected_note/code.json",
+          "updatedAt": "2026-11-07T22:11:52.554Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_rejected_note/design.json",
+          "updatedAt": "2026-11-07T22:11:52.556Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/asset_tile_rejected_note/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.560Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "doc_code_example",
+      "agents": {
+        "code": "/root/component_triads/doc_code_example_code",
+        "design": "/root/component_triads/doc_code_example_design",
+        "verify": "/root/component_triads/doc_code_example_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/doc_code_example/code.json",
+          "updatedAt": "2026-11-07T22:11:52.566Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/doc_code_example/design.json",
+          "updatedAt": "2026-11-07T22:11:52.567Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/doc_code_example/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.568Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "slug_field",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "link_target_toggle",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "reference_row",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "object_card",
+      "agents": {
+        "code": "/root/component_triads/object_card_code",
+        "design": "/root/component_triads/object_card_design",
+        "verify": "/root/component_triads/object_card_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/code.json",
+          "updatedAt": "2026-11-08T01:27:29.474Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/object_card/design.json",
+          "updatedAt": "2026-11-08T01:57:21.004Z"
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "repeatable_objects",
+      "agents": {
+        "code": "/root/component_triads/repeatable_objects_code",
+        "design": "/root/component_triads/repeatable_objects_design",
+        "verify": "/root/component_triads/repeatable_objects_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/code.json",
+          "updatedAt": "2026-11-08T01:49:38.691Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/design.json",
+          "updatedAt": "2026-11-08T02:05:59.994Z"
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "settings_navigation",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "settings_header",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "menu_composition",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "empty_state",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "loading_state",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "editor_alerts",
+      "agents": null,
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "toast_composition",
+      "agents": {
+        "code": "/root/component_triads/toast_composition_code",
+        "design": "/root/component_triads/toast_composition_design",
+        "verify": "/root/component_triads/toast_composition_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_composition/code.json",
+          "updatedAt": "2026-11-07T22:11:52.582Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_composition/design.json",
+          "updatedAt": "2026-11-07T22:11:52.583Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/toast_composition/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.584Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_plus",
+      "agents": {
+        "code": "/root/component_triads/glyph_plus_code",
+        "design": "/root/component_triads/glyph_plus_design",
+        "verify": "/root/component_triads/glyph_plus_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_plus/code.json",
+          "updatedAt": "2026-11-07T22:11:52.719Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_plus/design.json",
+          "updatedAt": "2026-11-07T22:11:52.721Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_plus/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.725Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_x",
+      "agents": {
+        "code": "/root/component_triads/glyph_x_code",
+        "design": "/root/component_triads/glyph_x_design",
+        "verify": "/root/component_triads/glyph_x_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_x/code.json",
+          "updatedAt": "2026-11-07T22:11:52.729Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_x/design.json",
+          "updatedAt": "2026-11-07T22:11:52.731Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_x/verify.json",
+          "updatedAt": "2026-11-07T22:11:52.733Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_chevron_down",
+      "agents": {
+        "code": "/root/component_triads/glyph_chevron_down_code",
+        "design": "/root/component_triads/glyph_chevron_down_design",
+        "verify": "/root/component_triads/glyph_chevron_down_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevron_down/code.json",
+          "updatedAt": "2026-11-07T22:11:52.747Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevron_down/design.json",
+          "updatedAt": "2026-11-07T22:11:52.748Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevron_down/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.050Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_chevrons_up_down",
+      "agents": {
+        "code": "/root/component_triads/glyph_chevrons_up_down_code",
+        "design": "/root/component_triads/glyph_chevrons_up_down_design",
+        "verify": "/root/component_triads/glyph_chevrons_up_down_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevrons_up_down/code.json",
+          "updatedAt": "2026-11-07T22:11:53.068Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevrons_up_down/design.json",
+          "updatedAt": "2026-11-07T22:11:53.080Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_chevrons_up_down/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.082Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_arrow_left",
+      "agents": {
+        "code": "/root/component_triads/glyph_arrow_left_code",
+        "design": "/root/component_triads/glyph_arrow_left_design",
+        "verify": "/root/component_triads/glyph_arrow_left_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_arrow_left/code.json",
+          "updatedAt": "2026-11-07T22:11:53.117Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_arrow_left/design.json",
+          "updatedAt": "2026-11-07T22:11:53.119Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_arrow_left/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.121Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_grip_vertical",
+      "agents": {
+        "code": "/root/component_triads/glyph_grip_vertical_code",
+        "design": "/root/component_triads/glyph_grip_vertical_design",
+        "verify": "/root/component_triads/glyph_grip_vertical_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_grip_vertical/code.json",
+          "updatedAt": "2026-11-07T22:11:53.127Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_grip_vertical/design.json",
+          "updatedAt": "2026-11-07T22:11:53.128Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_grip_vertical/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.130Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_search",
+      "agents": {
+        "code": "/root/component_triads/glyph_search_code",
+        "design": "/root/component_triads/glyph_search_design",
+        "verify": "/root/component_triads/glyph_search_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_search/code.json",
+          "updatedAt": "2026-11-07T22:11:53.145Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_search/design.json",
+          "updatedAt": "2026-11-07T22:11:53.147Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_search/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.148Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_link2",
+      "agents": {
+        "code": "/root/component_triads/glyph_link2_code",
+        "design": "/root/component_triads/glyph_link2_design",
+        "verify": "/root/component_triads/glyph_link2_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_link2/code.json",
+          "updatedAt": "2026-11-07T22:11:53.160Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_link2/design.json",
+          "updatedAt": "2026-11-07T22:11:53.162Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_link2/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.383Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_database",
+      "agents": {
+        "code": "/root/component_triads/glyph_database_code",
+        "design": "/root/component_triads/glyph_database_design",
+        "verify": "/root/component_triads/glyph_database_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_database/code.json",
+          "updatedAt": "2026-11-07T22:11:53.389Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_database/design.json",
+          "updatedAt": "2026-11-07T22:11:53.390Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_database/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.408Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_file_text",
+      "agents": {
+        "code": "/root/component_triads/glyph_file_text_code",
+        "design": "/root/component_triads/glyph_file_text_design",
+        "verify": "/root/component_triads/glyph_file_text_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_file_text/code.json",
+          "updatedAt": "2026-11-07T22:11:53.414Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_file_text/design.json",
+          "updatedAt": "2026-11-07T22:11:53.416Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_file_text/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.418Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_settings2",
+      "agents": {
+        "code": "/root/component_triads/glyph_settings2_code",
+        "design": "/root/component_triads/glyph_settings2_design",
+        "verify": "/root/component_triads/glyph_settings2_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_settings2/code.json",
+          "updatedAt": "2026-11-07T22:11:53.426Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_settings2/design.json",
+          "updatedAt": "2026-11-07T22:11:53.429Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_settings2/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.433Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_image",
+      "agents": {
+        "code": "/root/component_triads/glyph_image_code",
+        "design": "/root/component_triads/glyph_image_design",
+        "verify": "/root/component_triads/glyph_image_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/code.json",
+          "updatedAt": "2026-11-07T20:35:10.090Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/design.json",
+          "updatedAt": "2026-11-08T01:19:59.142Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/verify.json",
+          "updatedAt": "2026-11-08T01:40:53.875Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_upload",
+      "agents": {
+        "code": "/root/component_triads/glyph_upload_code",
+        "design": "/root/component_triads/glyph_upload_design",
+        "verify": "/root/component_triads/glyph_upload_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_upload/code.json",
+          "updatedAt": "2026-11-07T22:11:53.450Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_upload/design.json",
+          "updatedAt": "2026-11-07T22:11:53.452Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_upload/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.454Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_refresh_cw",
+      "agents": {
+        "code": "/root/component_triads/glyph_refresh_cw_code",
+        "design": "/root/component_triads/glyph_refresh_cw_design",
+        "verify": "/root/component_triads/glyph_refresh_cw_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_refresh_cw/code.json",
+          "updatedAt": "2026-11-07T22:11:53.460Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_refresh_cw/design.json",
+          "updatedAt": "2026-11-07T22:11:53.462Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_refresh_cw/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.463Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_trash2",
+      "agents": {
+        "code": "/root/component_triads/glyph_trash2_code",
+        "design": "/root/component_triads/glyph_trash2_design",
+        "verify": "/root/component_triads/glyph_trash2_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_trash2/code.json",
+          "updatedAt": "2026-11-07T22:11:53.468Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_trash2/design.json",
+          "updatedAt": "2026-11-07T22:11:53.474Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_trash2/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.480Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_check",
+      "agents": {
+        "code": "/root/component_triads/glyph_check_code",
+        "design": "/root/component_triads/glyph_check_design",
+        "verify": "/root/component_triads/glyph_check_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_check/code.json",
+          "updatedAt": "2026-11-07T22:11:53.490Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_check/design.json",
+          "updatedAt": "2026-11-07T22:11:53.494Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_check/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.496Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_circle_check",
+      "agents": {
+        "code": "/root/component_triads/glyph_circle_check_code",
+        "design": "/root/component_triads/glyph_circle_check_design",
+        "verify": "/root/component_triads/glyph_circle_check_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_circle_check/code.json",
+          "updatedAt": "2026-11-07T22:11:53.515Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_circle_check/design.json",
+          "updatedAt": "2026-11-07T22:11:53.521Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_circle_check/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.525Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_clock",
+      "agents": {
+        "code": "/root/component_triads/glyph_clock_code",
+        "design": "/root/component_triads/glyph_clock_design",
+        "verify": "/root/component_triads/glyph_clock_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_clock/code.json",
+          "updatedAt": "2026-11-07T22:11:53.532Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_clock/design.json",
+          "updatedAt": "2026-11-07T22:11:53.534Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_clock/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.537Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_pencil",
+      "agents": {
+        "code": "/root/component_triads/glyph_pencil_code",
+        "design": "/root/component_triads/glyph_pencil_design",
+        "verify": "/root/component_triads/glyph_pencil_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_pencil/code.json",
+          "updatedAt": "2026-11-07T22:11:53.542Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_pencil/design.json",
+          "updatedAt": "2026-11-07T22:11:53.544Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_pencil/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.545Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_eye_off",
+      "agents": {
+        "code": "/root/component_triads/glyph_eye_off_code",
+        "design": "/root/component_triads/glyph_eye_off_design",
+        "verify": "/root/component_triads/glyph_eye_off_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_eye_off/code.json",
+          "updatedAt": "2026-11-07T22:11:53.550Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_eye_off/design.json",
+          "updatedAt": "2026-11-07T22:11:53.552Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_eye_off/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.557Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_ellipsis",
+      "agents": {
+        "code": "/root/component_triads/glyph_ellipsis_code",
+        "design": "/root/component_triads/glyph_ellipsis_design",
+        "verify": "/root/component_triads/glyph_ellipsis_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_ellipsis/code.json",
+          "updatedAt": "2026-11-07T22:11:53.565Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_ellipsis/design.json",
+          "updatedAt": "2026-11-07T22:11:53.567Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_ellipsis/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.581Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_globe",
+      "agents": {
+        "code": "/root/component_triads/glyph_globe_code",
+        "design": "/root/component_triads/glyph_globe_design",
+        "verify": "/root/component_triads/glyph_globe_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_globe/code.json",
+          "updatedAt": "2026-11-07T22:11:53.824Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_globe/design.json",
+          "updatedAt": "2026-11-07T22:11:53.828Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_globe/verify.json",
+          "updatedAt": "2026-11-07T22:11:53.830Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_bold",
+      "agents": {
+        "code": "/root/component_triads/glyph_bold_code",
+        "design": "/root/component_triads/glyph_bold_design",
+        "verify": "/root/component_triads/glyph_bold_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_italic",
+      "agents": {
+        "code": "/root/component_triads/glyph_italic_code",
+        "design": "/root/component_triads/glyph_italic_design",
+        "verify": "/root/component_triads/glyph_italic_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_list",
+      "agents": {
+        "code": "/root/component_triads/glyph_list_code",
+        "design": "/root/component_triads/glyph_list_design",
+        "verify": "/root/component_triads/glyph_list_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_code",
+      "agents": {
+        "code": "/root/component_triads/glyph_code_code",
+        "design": "/root/component_triads/glyph_code_design",
+        "verify": "/root/component_triads/glyph_code_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_quote",
+      "agents": {
+        "code": "/root/component_triads/glyph_quote_code",
+        "design": "/root/component_triads/glyph_quote_design",
+        "verify": "/root/component_triads/glyph_quote_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": null,
+          "updatedAt": null
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_undo",
+      "agents": {
+        "code": "/root/component_triads/glyph_undo_code",
+        "design": "/root/component_triads/glyph_undo_design",
+        "verify": "/root/component_triads/glyph_undo_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/code.json",
+          "updatedAt": "2026-11-08T01:15:09.670Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/design.json",
+          "updatedAt": "2026-11-08T01:48:27.659Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/verify.json",
+          "updatedAt": "2026-11-08T01:47:05.716Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_redo",
+      "agents": {
+        "code": "/root/component_triads/glyph_redo_code",
+        "design": "/root/component_triads/glyph_redo_design",
+        "verify": "/root/component_triads/glyph_redo_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/code.json",
+          "updatedAt": "2026-11-08T01:39:37.036Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/design.json",
+          "updatedAt": "2026-11-08T01:41:25.473Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo/verify.json",
+          "updatedAt": "2026-11-08T01:45:45.509Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_type",
+      "agents": {
+        "code": "/root/component_triads/glyph_type_code",
+        "design": "/root/component_triads/glyph_type_design",
+        "verify": "/root/component_triads/glyph_type_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_type/code.json",
+          "updatedAt": "2026-11-08T01:19:18.297Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_type/design.json",
+          "updatedAt": "2026-11-08T01:28:36.564Z"
+        },
+        "verify": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_type/verify.json",
+          "updatedAt": "2026-11-08T01:35:06.128Z"
+        }
+      },
+      "recordedVerdict": "PASS"
+    },
+    {
+      "id": "glyph_external_link",
+      "agents": {
+        "code": "/root/component_triads/glyph_external_link_code",
+        "design": "/root/component_triads/glyph_external_link_design",
+        "verify": "/root/component_triads/glyph_external_link_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_external_link/code.json",
+          "updatedAt": "2026-11-08T01:56:20.010Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_lock",
+      "agents": {
+        "code": "/root/component_triads/glyph_lock_code",
+        "design": "/root/component_triads/glyph_lock_design",
+        "verify": "/root/component_triads/glyph_lock_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_lock/code.json",
+          "updatedAt": "2026-11-08T01:57:37.408Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_copy",
+      "agents": {
+        "code": "/root/component_triads/glyph_copy_code",
+        "design": "/root/component_triads/glyph_copy_design",
+        "verify": "/root/component_triads/glyph_copy_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_copy/code.json",
+          "updatedAt": "2026-11-08T01:55:50.463Z"
+        },
+        "design": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_copy/design.json",
+          "updatedAt": "2026-11-08T02:07:25.944Z"
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_log_out",
+      "agents": {
+        "code": "/root/component_triads/glyph_log_out_code",
+        "design": "/root/component_triads/glyph_log_out_design",
+        "verify": "/root/component_triads/glyph_log_out_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_log_out/code.json",
+          "updatedAt": "2026-11-08T01:56:43.395Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_menu",
+      "agents": {
+        "code": "/root/component_triads/glyph_menu_code",
+        "design": "/root/component_triads/glyph_menu_design",
+        "verify": "/root/component_triads/glyph_menu_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_menu/code.json",
+          "updatedAt": "2026-11-08T01:57:42.925Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_check_square",
+      "agents": {
+        "code": "/root/component_triads/glyph_check_square_code",
+        "design": "/root/component_triads/glyph_check_square_design",
+        "verify": "/root/component_triads/glyph_check_square_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_check_square/code.json",
+          "updatedAt": "2026-11-08T01:57:06.498Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_circle",
+      "agents": {
+        "code": "/root/component_triads/glyph_circle_code",
+        "design": "/root/component_triads/glyph_circle_design",
+        "verify": "/root/component_triads/glyph_circle_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_circle/code.json",
+          "updatedAt": "2026-11-08T01:58:01.380Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_alert_circle",
+      "agents": {
+        "code": "/root/component_triads/glyph_alert_circle_code",
+        "design": "/root/component_triads/glyph_alert_circle_design",
+        "verify": "/root/component_triads/glyph_alert_circle_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_alert_circle/code.json",
+          "updatedAt": "2026-11-08T01:57:45.746Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_loader2",
+      "agents": {
+        "code": "/root/component_triads/glyph_loader2_code",
+        "design": "/root/component_triads/glyph_loader2_design",
+        "verify": "/root/component_triads/glyph_loader2_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_loader2/code.json",
+          "updatedAt": "2026-11-08T01:58:14.337Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_ellipsis_vertical",
+      "agents": {
+        "code": "/root/component_triads/glyph_ellipsis_vertical_code",
+        "design": "/root/component_triads/glyph_ellipsis_vertical_design",
+        "verify": "/root/component_triads/glyph_ellipsis_vertical_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_ellipsis_vertical/code.json",
+          "updatedAt": "2026-11-08T02:07:38.077Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_redo2",
+      "agents": {
+        "code": "/root/component_triads/glyph_redo2_code",
+        "design": "/root/component_triads/glyph_redo2_design",
+        "verify": "/root/component_triads/glyph_redo2_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_redo2/code.json",
+          "updatedAt": "2026-11-08T02:06:57.780Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "glyph_undo2",
+      "agents": {
+        "code": "/root/component_triads/glyph_undo2_code",
+        "design": "/root/component_triads/glyph_undo2_design",
+        "verify": "/root/component_triads/glyph_undo2_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo2/code.json",
+          "updatedAt": "2026-11-08T02:06:53.946Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    },
+    {
+      "id": "catalog_layout",
+      "agents": {
+        "code": "/root/component_triads/catalog_layout_code_source",
+        "design": "/root/component_triads/catalog_layout_design",
+        "verify": "/root/component_triads/catalog_layout_verify"
+      },
+      "artifacts": {
+        "code": {
+          "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/catalog_layout/code.json",
+          "updatedAt": "2026-11-08T02:00:22.944Z"
+        },
+        "design": {
+          "file": null,
+          "updatedAt": null
+        },
+        "verify": {
+          "file": null,
+          "updatedAt": null
+        }
+      },
+      "recordedVerdict": null
+    }
+  ]
+}

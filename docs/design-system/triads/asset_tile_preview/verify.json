@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_preview",
+  "role": "verify",
+  "status": "PASS",
+  "summary": "AssetTile.Preview’s public API, master, slot, sizing, tokens, editable source docs, static branch examples, and live composed ImageCard use all pass independent verification. The previous shared Root specimen defect was repaired with source-fixture media and the correct 1.6 Preview ratio. The family-level Design ahead badge truthfully records the remaining 16px Figma versus 13px source action-icon mismatch; no part-level sync badge is claimed.",
+  "artifacts": {
+    "sourceContract": "/tmp/three-acts-figma-triads/asset_tile_preview/code.json",
+    "design": "/tmp/three-acts-figma-triads/asset_tile_preview/design.json",
+    "designerFinalRender": "/tmp/three-acts-figma-triads/asset_tile_preview/preview-docs-final-v3.png",
+    "independentComposedRender": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-composed-live.png",
+    "priorContrastReview": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-live.png",
+    "priorRowFillReview": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-live-v2.png",
+    "finalComposedRender": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-composed-final.png"
+  },
+  "sourceAudit": {
+    "status": "PASS",
+    "source": "apps/cms/src/components/atoms/asset-tile.tsx:58-70,188-201",
+    "publicApi": "AssetTile.Preview is a property on the exported AssetTile compound object, not a named export. Its required children: ReactNode and optional aspectRatio?: number are its only inputs.",
+    "branches": [
+      "Truthy aspectRatio uses the proportional full-row-height branch and width:auto; <=520px centers the frame and sets width to min(10rem, calc(10rem * ratio)).",
+      "Falsy/omitted aspectRatio uses aspect-square h-24, producing a clipped 96×96 viewport."
+    ],
+    "interactions": "The source Preview wrapper has no event handlers, focusability or ARIA behavior; child media events and fit remain caller-owned."
+  },
+  "master": {
+    "status": "PASS",
+    "nodeId": "62:3340",
+    "type": "COMPONENT",
+    "actualPage": {
+      "id": "60:2",
+      "name": "Masters"
+    },
+    "ancestry": [
+      "62:3340 AssetTile.Preview COMPONENT",
+      "71:1291 AssetTile / Master FRAME",
+      "60:2 Masters PAGE"
+    ],
+    "componentProperties": {
+      "Children#62:6": {
+        "type": "SLOT",
+        "description": "Maps to children: ReactNode; caller content only."
+      }
+    },
+    "onlyProperty": "Children SLOT; no aspectRatio variant/property or media-specific property exists.",
+    "slot": {
+      "id": "62:3341",
+      "name": "Children",
+      "layoutSizingVertical": "FILL",
+      "childCount": 0
+    },
+    "geometry": {
+      "width": 96,
+      "height": 96,
+      "clipsContent": true,
+      "layoutMode": "VERTICAL",
+      "layoutSizingVertical": "FIXED",
+      "primaryAxisSizingMode": "FIXED"
+    },
+    "tokens": [
+      {
+        "property": "fill",
+        "sourceUtility": "bg-cms-bg",
+        "variableId": "VariableID:6:207",
+        "name": "Theme/color/bg",
+        "scope": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ]
+      },
+      {
+        "property": "four corner radii",
+        "sourceUtility": "rounded-cms",
+        "variableId": "VariableID:6:253",
+        "name": "Layout/radius/default",
+        "scope": [
+          "CORNER_RADIUS"
+        ]
+      }
+    ],
+    "reactions": [],
+    "recursiveAudit": {
+      "gridNodes": [],
+      "verticalFixedNodes": [
+        {
+          "id": "62:3340",
+          "height": 96,
+          "exception": "bounded clipped compact preview viewport, source h-24; aspect-square supplies width"
+        }
+      ]
+    }
+  },
+  "documentation": {
+    "status": "PASS",
+    "nodeId": "133:3523",
+    "actualPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "ancestry": [
+      "133:3523 AssetTile.Preview · part documentation FRAME",
+      "62:3303 AssetTile FRAME",
+      "6:272 Components — Fields PAGE"
+    ],
+    "bounds": {
+      "width": 984,
+      "height": 492
+    },
+    "layout": {
+      "mode": "VERTICAL",
+      "width": "FILL",
+      "height": "HUG"
+    },
+    "theme": {
+      "collection": "Theme",
+      "mode": "Dark",
+      "modeId": "6:6",
+      "sectionFillVariable": "VariableID:6:207 (Theme/color/bg)"
+    },
+    "editableSource": {
+      "instanceId": "133:3543",
+      "mainComponentId": "38:56",
+      "textNodeId": "I133:3543;38:57",
+      "textAutoResize": "HEIGHT",
+      "parity": "The editable Code property contains the actual Preview function body and both JSX branches, matching source lines 58-70. It identifies the public AssetTile compound property and does not invent a named export."
+    },
+    "contractCopy": "The doc contract accurately states the exposed compound API, children: ReactNode, optional aspectRatio?: number, compact 96×96 branch, proportional row-height branch, and narrow width min(10rem, 10rem × ratio).",
+    "specimens": [
+      {
+        "id": "133:3529",
+        "width": 96,
+        "height": 96,
+        "meaning": "Compact source-backed preview viewport."
+      },
+      {
+        "id": "133:3534",
+        "width": 170.6667,
+        "height": 96,
+        "meaning": "Static 16:9 ratio sample at 96px row height; not a component variant."
+      },
+      {
+        "id": "133:3539",
+        "width": 160,
+        "height": 90,
+        "meaning": "Static 16:9 narrow sample; min(160px,160px×16/9) preserves 160×90; not a variant."
+      }
+    ],
+    "tokenBindings": [
+      "Theme/color/bg for the section and Preview instances",
+      "Theme/color/text and Theme/color/muted for headings/body copy",
+      "Theme/color/surface and Theme/color/line-strong for sample cards",
+      "Layout/radius/default and Spacing/sm for card geometry/gaps",
+      "Base typography variables for Inter 12/16 docs and JetBrains Mono 11.5/18 source"
+    ],
+    "syncStatus": "No subpart sync badge is presented as an independent claim. The parent-owned family badge was not modified or reclassified.",
+    "recursiveAudit": {
+      "gridNodes": [],
+      "verticalFixedNodes": [
+        {
+          "id": "133:3529",
+          "width": 96,
+          "height": 96,
+          "exception": "compact source preview viewport specimen"
+        },
+        {
+          "id": "133:3534",
+          "width": 170.6667,
+          "height": 96,
+          "exception": "bounded 16:9 viewport geometry specimen"
+        },
+        {
+          "id": "133:3539",
+          "width": 160,
+          "height": 90,
+          "exception": "bounded narrow 16:9 viewport geometry specimen"
+        }
+      ],
+      "otherVerticalFixedNodes": 0,
+      "row": {
+        "id": "133:3526",
+        "mode": "HORIZONTAL",
+        "width": 984,
+        "height": 186,
+        "layoutSizingVertical": "HUG",
+        "fills": []
+      }
+    },
+    "render": {
+      "status": "PASS",
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/preview-docs-final-v3.png",
+      "provenance": "Designer’s post-repair live Figma screenshot, independently reviewed after fresh live API checks. The dark section and muted copy are legible, the three geometry cards are fully visible without white gutters, and the editable code/source path fit."
+    },
+    "repairsVerified": [
+      "Bound the documentation subtree background to Theme/color/bg under Dark mode after finding light text on white.",
+      "Corrected the narrow ratio prose to min(10rem, 10rem × ratio).",
+      "Removed the layout-only geometry row’s unbound white fill."
+    ]
+  },
+  "dependentComposition": {
+    "status": "PASS",
+    "owner": "Shared AssetTile family composition, repaired by /root/component_triads/asset_tile_design.",
+    "nodeId": "71:1300",
+    "actualPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "previewInstance": {
+      "id": "I71:1300;62:3314;71:1302",
+      "mainComponentId": "62:3340",
+      "width": 185.6,
+      "height": 116,
+      "aspectRatio": 1.6,
+      "expectedAspectRatio": 1.6
+    },
+    "slot": {
+      "id": "I71:1300;62:3314;71:1302;62:3341",
+      "name": "Children",
+      "childCount": 1,
+      "child": "I71:1300;62:3314;71:1302;62:3341;139:1675 (caller media SVG frame)"
+    },
+    "finding": "Resolved: the family composition now has one caller-supplied sample-cover.svg SVG in the Preview slot. At the 116px Root row height, Preview is 185.6×116 for ratio 1.6, matching the 640×400 fixture. The current live render shows the SVG, matching filename, metadata and alt text.",
+    "screenshot": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-composed-final.png",
+      "provenance": "Fresh official Figma get_screenshot captured independently after the family composition repair; shows the supplied SVG and matching 1.6-ratio frame."
+    },
+    "sampleMedia": {
+      "fileName": "sample-cover.svg",
+      "sourcePath": "apps/cms/src/screens/field-controls/sample-cover.svg",
+      "intrinsicDimensions": "640×400",
+      "alt": "A blue circle and arch on a warm background"
+    },
+    "repair": {
+      "changedBy": "/root/component_triads/asset_tile_design",
+      "designArtifact": "/tmp/three-acts-figma-triads/asset_tile/design.json",
+      "render": "/tmp/three-acts-figma-triads/asset_tile/family-composed-final.png",
+      "independentRender": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-composed-final.png",
+      "liveStructure": "Re-read under page lock after final design: Preview remains linked to master 62:3340; slot childCount=1; media frame and viewport are 185.6×116."
+    },
+    "priorFailureScreenshot": "/tmp/three-acts-figma-triads/asset_tile_preview/verify-composed-live.png"
+  },
+  "reviewHistory": [
+    {
+      "finding": "White section fill conflicted with explicit Dark mode and near-white text.",
+      "resolution": "Fixed; section now binds Theme/color/bg. Rechecked live API and screenshot."
+    },
+    {
+      "finding": "Narrow-width contract text omitted min(10rem, …).",
+      "resolution": "Fixed; prose now matches source min formula."
+    },
+    {
+      "finding": "Geometry row had unbound white fill.",
+      "resolution": "Fixed; row fills=[]; no white gutters in final screenshot."
+    },
+    {
+      "finding": "Composed Root example had an empty Preview Children slot and a square viewport despite 1600×1000 image metadata.",
+      "resolution": "Fixed by family composition designer using real sample-cover.svg 640×400 fixture content and a 185.6×116 Preview viewport; independently rechecked live and captured a fresh screenshot."
+    }
+  ],
+  "figmaReads": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "lockScopesUsed": [
+      "*",
+      "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+      "KYhh7BX4OwVVbUPkaRwN7Z/6:272"
+    ],
+    "mutationByVerifier": false,
+    "additionalHeaderQuery": "Last optional read returned the official Figma MCP plan call-limit error after all primary master/docs/composition reads and screenshots had succeeded. Header status is evidenced by the current family-board screenshot and design artifacts."
+  },
+  "familyStatus": {
+    "status": "Design ahead",
+    "scope": "family-level; no Preview-part badge",
+    "reason": "16px Figma action icons vs 13px source Lucide icons",
+    "provenance": "Visible in the official post-change family-board render and recorded in the family/root design artifacts. A final optional API lookup of the badge was blocked by the Figma MCP seat call limit; this does not affect the verified Preview master/docs or composed screenshot."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_icon",
+  "role": "design",
+  "status": "complete",
+  "authority": "Figma documentation-only addition for the source-backed AssetTile.Icon usage wrapper. No product source was changed.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_icon/code.json",
+    "sha256": "7eb4d5ac6e18d2e10859600bfe192095c31dc5810c88f15ca96d681a9776d2d9",
+    "status": "read and followed"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "ownedPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "actualAncestry": [
+      {
+        "id": "62:3303",
+        "name": "AssetTile",
+        "type": "FRAME"
+      },
+      {
+        "id": "6:272",
+        "name": "Components — Fields",
+        "type": "PAGE"
+      },
+      {
+        "id": "0:0",
+        "name": "Document",
+        "type": "DOCUMENT"
+      }
+    ],
+    "familyBoardId": "62:3303",
+    "createdNodeIds": [
+      "133:4266",
+      "133:4267",
+      "133:4268",
+      "133:4269",
+      "133:4270",
+      "I133:4270;38:57",
+      "133:4272",
+      "133:4273",
+      "133:4274",
+      "I133:4274;62:3341",
+      "I133:4274;62:3341;133:4278",
+      "I133:4274;62:3341;133:4283",
+      "I133:4274;62:3341;133:4284",
+      "I133:4274;62:3341;133:4285",
+      "I133:4274;62:3341;133:4286"
+    ],
+    "mutatedNodeIds": [
+      "62:3303",
+      "I133:4274;62:3341;133:4283"
+    ],
+    "root": {
+      "id": "133:4266",
+      "name": "AssetTile.Icon part documentation",
+      "bounds": {
+        "width": 984,
+        "height": 196
+      },
+      "parentId": "62:3303"
+    },
+    "partContent": {
+      "titleId": "133:4267",
+      "explanationId": "133:4268",
+      "exampleRowId": "133:4269",
+      "codeExampleInstanceId": "133:4270",
+      "codeTextId": "I133:4270;38:57",
+      "specimenFrameId": "133:4272",
+      "captionId": "133:4273",
+      "codeExampleMasterId": "38:56",
+      "previewMasterId": "62:3340",
+      "previewMasterPageId": "60:2",
+      "previewInstanceId": "133:4274",
+      "previewSlotId": "I133:4274;62:3341",
+      "wrapperFrameId": "I133:4274;62:3341;133:4278",
+      "callerSvgFrameId": "I133:4274;62:3341;133:4283",
+      "callerSvgVectorIds": [
+        "I133:4274;62:3341;133:4284",
+        "I133:4274;62:3341;133:4285",
+        "I133:4274;62:3341;133:4286"
+      ],
+      "siblingExampleCode": "<AssetTile.Preview>\n  <AssetTile.Icon>\n    <ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n  </AssetTile.Icon>\n</AssetTile.Preview>"
+    },
+    "ownershipBoundary": "Added one new direct child subtree to the existing AssetTile family board. Existing family title/sync/intro/composed example/assembly and other sibling-owned subtrees were not edited. The reused Preview and Doc/Code example masters were not edited. No Icon master, Figma key, or catalog glyph component was created.",
+    "documentationStatus": "The existing family-level Doc / Code sync instance was left untouched; no standalone Icon-level sync claim was added."
+  },
+  "sourceParity": {
+    "publicApi": "AssetTile.Icon remains a public property of the exported AssetTile compound object, implemented internally as a wrapper accepting required ReactNode children. No standalone named export or icon-name/size/color/className prop was invented.",
+    "sourceBehavior": "The wrapper fills Preview width and height and centers caller-owned children on both axes. The child glyph and its color, size and accessibility remain caller-owned.",
+    "exampleSource": {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "99-101",
+      "description": "Real image-load-failure callsite supplies ImageIcon aria-hidden=true, text-cms-muted and size={22}."
+    },
+    "specimen": "The documentation subtree places a source-matched Image SVG inside a full-size centered frame, itself inside the real AssetTile.Preview component instance and its Children slot. The SVG root is 22x22 with Lucide Image paths, stroke width 2 and source-resolved text-cms-muted #A8A8A7. Its imported frame fill was cleared so the SVG remains transparent.",
+    "noMasterRationale": "The manifest has no AssetTile.Icon Figma key or node. Icon is a centering wrapper rather than a glyph or independent visual master, so the documentation records a real usage specimen without creating a fake reusable master.",
+    "syncLimit": "The family header currently has a pre-existing Synced status instance; it was not changed by this part task. The Icon part has no standalone Figma master."
+  },
+  "tokensAndStyles": {
+    "reused": [
+      "Part title and explanatory text are clones of the family board's text nodes and retain their existing typography and color bindings.",
+      "Code sample is an instance of Doc / Code example (38:56) with its Code text property overridden; it retains the existing code panel fill, border, spacing and typography bindings.",
+      "Preview sample is an instance of AssetTile.Preview (62:3340), retaining its background variable binding VariableID:6:207 and corner radius binding VariableID:6:253."
+    ],
+    "oneOffSourceSvgException": "The caller-owned SVG specimen uses the exact resolved source color #A8A8A7 from text-cms-muted as a literal vector stroke rather than creating or changing a shared variable. It is a one-off example and not a new icon master."
+  },
+  "sizingAudit": {
+    "ownedRootId": "133:4266",
+    "ownedDescendantCount": 14,
+    "gridNodes": [],
+    "layout": "All documentation layout/content frames use vertical or horizontal Auto Layout. The centering wrapper fills both dimensions of the slot and centers on both axes; no Figma GRID layout is used.",
+    "fillAndHug": "The documentation root, text, row, code sample and specimen container use HUG/FILL sizing. No fixed-height layout/content container exists in the owned subtree.",
+    "sourceGeometryExceptions": [
+      {
+        "id": "133:4274",
+        "name": "AssetTile.Preview · Icon usage specimen",
+        "geometry": "96x96",
+        "reason": "The source Preview's default square h-24 viewport."
+      },
+      {
+        "id": "I133:4274;62:3341;133:4283",
+        "name": "ImageIcon · caller-owned SVG · 22px",
+        "geometry": "22x22",
+        "reason": "Intrinsic SVG dimensions from the actual size={22} callsite; vectors remain intrinsic editable paths."
+      }
+    ],
+    "evidence": "Recursive Figma read of every descendant under 133:4266: zero GRID nodes; the only FIXED vertical sizing nodes are the Preview viewport and the intrinsic SVG frame. SVG vector paths have intrinsic vector bounds."
+  },
+  "visualReview": {
+    "screenshotPath": "/tmp/three-acts-figma-triads/asset_tile_icon/after.png",
+    "screenshotSha256": "722cb1602b99410af51ceff8d01fc9196946f544ad9dd136c90b3011670d5887",
+    "nodeId": "133:4266",
+    "renderedPixels": "984x196",
+    "checks": [
+      "Title and source contract are readable.",
+      "The editable code sample is not clipped.",
+      "The Image glyph is visibly centered within the Preview viewport.",
+      "No opaque SVG frame remains behind the caller-owned vector."
+    ]
+  },
+  "statePatch": {
+    "documentationNodes": {
+      "AssetTile.Icon": "133:4266",
+      "AssetTile.Icon/Preview specimen": "133:4274"
+    },
+    "componentKeyPatch": null,
+    "note": "No standalone component key/master exists for AssetTile.Icon."
+  },
+  "verificationHandoff": {
+    "agent": "/root/component_triads/asset_tile_icon_verify",
+    "status": "pending",
+    "requested": "Independently inspect root 133:4266 on actual page 6:272 against code.json, including the source API, Preview slot, true page ancestry, screenshot, tokens, and recursive FIXED/GRID audit."
+  },
+  "limitations": [
+    "AssetTile.Icon has no independently exported glyph or master by design.",
+    "The existing family-level sync badge was outside this part subtree and was not changed."
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "artifact": "independent-verification",
+  "task": "logo",
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "The live Logo and Wordmark masters match their source SVG geometry, tokens, and sizing. The Brand documentation is editable, source-accurate, HUG, uses nested Auto Layout without GRID, and renders both distinct assets clearly.",
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/logo/code.json",
+      "sha256": "0b6302a96b6c1e765f863c118259e812fe1980ec864fca54431edd278f352c3a"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/logo/design.json",
+      "status": "complete",
+      "wordmarkName": "Brand/Wordmark"
+    }
+  },
+  "evidence": {
+    "source": {
+      "manifest": "/tmp/three-acts-figma-triads/manifest.json task logo maps Icon/Brand -> 17:267 and Brand/Wordmark -> 29:435.",
+      "cmsLogo": {
+        "path": "apps/cms/src/components/atoms/logo.tsx",
+        "lines": "4-19",
+        "api": "One named React export Logo with optional alt and className only; no size/color variant, children slot, or compound API.",
+        "accessibility": "alt defaults to Three Acts CMS; alt=\"\" makes the SVG decorative; focusable=false.",
+        "geometry": "24px size-6 default; viewBox 0 0 86 86; three filled currentColor paths; no strokes."
+      },
+      "astroWordmark": {
+        "path": "apps/web/src/components/brand/wordmark.astro",
+        "lines": "3-14",
+        "api": "Astro component accepts class only; not a React export or CMS barrel component.",
+        "geometry": "h-9 w-auto (36px high); viewBox 0 0 230 87; eight currentColor paths, with the A path fill-rule=evenodd; no strokes.",
+        "caller": "apps/web/src/layouts/BaseLayout.astro supplies aria-label={resolved.siteName} and text-ink on the link."
+      },
+      "sourceMap": "docs/design-system/component-source-map.json:950-954 maps Brand/Wordmark to 29:435 and the Astro source."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "inspectionMethod": "Official Figma MCP live inspection and screenshot under the scoped page lock; actual parent PAGE IDs were checked in the inspection code.",
+      "mastersPageId": "60:2",
+      "masters": {
+        "Icon/Brand": {
+          "id": "17:267",
+          "pageId": "60:2",
+          "type": "COMPONENT",
+          "size": [
+            24,
+            24
+          ],
+          "layout": [
+            "HORIZONTAL",
+            "HUG",
+            "HUG"
+          ],
+          "componentProperties": {},
+          "vectorCount": 3,
+          "fill": "All three solid fills are bound to VariableID:6:216; resolved token var(--color-cms-text) = #efefee.",
+          "strokes": 0,
+          "windingRules": [
+            "NONZERO",
+            "NONZERO",
+            "NONZERO"
+          ]
+        },
+        "Brand/Wordmark": {
+          "id": "29:435",
+          "pageId": "60:2",
+          "type": "COMPONENT",
+          "size": [
+            95.1724167,
+            36
+          ],
+          "layout": [
+            "HORIZONTAL",
+            "HUG",
+            "HUG"
+          ],
+          "componentProperties": {},
+          "vectorCount": 8,
+          "nameMatchesManifestExactly": true,
+          "fill": "All eight solid fills are bound to VariableID:104:2063; resolved token var(--color-ink) = #000000.",
+          "strokes": 0,
+          "evenoddVector": "29:442",
+          "windingRules": {
+            "evenodd": [
+              "29:442"
+            ],
+            "nonzero": [
+              "29:437",
+              "29:438",
+              "29:439",
+              "29:440",
+              "29:441",
+              "29:443",
+              "29:444"
+            ]
+          }
+        }
+      },
+      "sourceGeometryComparison": {
+        "method": "Parsed source SVG path commands; scaled CMS coordinates by 24/86 and Astro coordinates by 36/87; translated to each live vector bounding-box origin; normalized H/V to L.",
+        "pathsCompared": "11/11",
+        "iconBrandMaxAbsoluteCoordinateError": 0.0000016911,
+        "wordmarkMaxAbsoluteCoordinateError": 0.0000078329,
+        "allPathsMatch": true
+      },
+      "variables": {
+        "icon": "Official get_variable_defs on 17:267 returned var(--color-cms-text) = #efefee.",
+        "wordmark": "Official get_variable_defs on 29:435 returned var(--color-ink) = #000000."
+      }
+    },
+    "documentation": {
+      "id": "45:218",
+      "pageId": "6:271",
+      "name": "Brand",
+      "sourcePaths": "apps/cms/src/components/atoms/logo.tsx · apps/web/src/components/brand/wordmark.astro",
+      "status": "Synced",
+      "syncTextAndSourcePathsAreEditable": true,
+      "examples": [
+        {
+          "source": "apps/cms/src/screens/login-screen.tsx",
+          "snippet": "<Logo />",
+          "specimenMainComponent": "Icon/Brand"
+        },
+        {
+          "source": "apps/web/src/layouts/BaseLayout.astro",
+          "snippet": "<a href=\"/\" aria-label={resolved.siteName} class=\"focus-ring inline-flex shrink-0 items-center text-ink\">\n  <Wordmark />\n</a>",
+          "specimenMainComponent": "Brand/Wordmark"
+        }
+      ],
+      "sourceNote": "Correctly distinguishes the 24px CMS named image/decorative API from the 36px public custom-path Wordmark and documents text-cms-text vs caller-provided text-ink.",
+      "layout": {
+        "root": "1048x396 VERTICAL Auto Layout, vertical HUG; fixed width is the documentation column width.",
+        "exampleRow": "HORIZONTAL Auto Layout with two VERTICAL Auto Layout columns; child content HUG.",
+        "gridLayouts": 0,
+        "fontSizes": {
+          "title": 20,
+          "labels": 12,
+          "note": 12,
+          "code": 11.5
+        }
+      }
+    },
+    "render": {
+      "image": "/tmp/three-acts-figma-triads/logo/verify-live.png",
+      "size": "1048x396",
+      "method": "Official Figma screenshot of node 45:218 with contentsOnly=true, captured after the live tree page check.",
+      "result": "CMS mark is visibly legible on the dark CMS sample; the black public Wordmark is legible on the white sample; labels, full source paths, caller snippets and note are visible without clipping or overlap."
+    }
+  },
+  "documentedDifference": "The Astro Wordmark source uses currentColor and permits a class override; the Figma master binds public-ink for the documented current BaseLayout caller, whose link supplies text-ink. The docs state this context explicitly, so the token binding is not presented as a universal source default.",
+  "checks": {
+    "sourceAPIAndAccessibility": "PASS — both assets and their distinct APIs/callers are documented accurately.",
+    "manifestNameAndLivePage": "PASS — exact mapped names and actual parent page IDs verified live.",
+    "svgGeometryFillRulesAndStrokes": "PASS — 11/11 paths match within 0.000008 coordinates; no strokes; 29:442 retains EVENODD.",
+    "tokenBindingsAndColor": "PASS — CMS text token resolves to #efefee; public ink resolves to #000000.",
+    "variantsPropertiesAndSizing": "PASS — both are single components without properties/variants; source-sized HUG masters.",
+    "editableSourceDocsAndCallerExamples": "PASS — text layers are editable and examples match source files/API.",
+    "hugAutoLayoutNoGridAndActualRender": "PASS — nested H/V Auto Layout, content HUG, no GRID, live screenshot reviewed."
+  },
+  "productSourceChanged": false,
+  "testsRun": false
+}

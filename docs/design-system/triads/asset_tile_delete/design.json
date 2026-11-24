@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_delete",
+  "title": "AssetTile.Delete",
+  "role": "design",
+  "status": "ready_for_verification",
+  "authority": "Source-backed documentation-only addition for AssetTile.Delete. No standalone master, product source, shared token/style or unrelated family node was changed.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_delete/code.json",
+    "sha256": "40f34472b467c61758055bb5ccaa805c2663e50f91c1af55c7289dae2fbe5559"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "documentationBoard": {
+      "id": "62:3303",
+      "name": "AssetTile"
+    },
+    "ownedSection": {
+      "id": "134:3247",
+      "name": "AssetTile.Delete / Part docs",
+      "pageId": "6:272",
+      "bounds": {
+        "x": 32,
+        "y": 4968,
+        "width": 984,
+        "height": 392
+      }
+    },
+    "actualPageAssertions": [
+      {
+        "nodeId": "62:3303",
+        "actualAncestorPageId": "6:272"
+      },
+      {
+        "nodeId": "133:3035",
+        "actualAncestorPageId": "6:272"
+      },
+      {
+        "nodeId": "134:3247",
+        "actualAncestorPageId": "6:272"
+      }
+    ],
+    "ownershipBoundary": "Appended one unique Delete-specific docs subtree under the existing AssetTile family board. The family intro, shared code sample, composed AssetTile.Root example, assembly, sibling sections and masters were preserved. No master was created or edited."
+  },
+  "inspectedIds": [
+    "62:3303",
+    "62:3304",
+    "62:3310",
+    "62:3311",
+    "71:1300",
+    "I71:1300;62:3314;71:1303;62:3318;71:1309;62:3326;71:1315",
+    "133:3035",
+    "133:3037",
+    "133:3038",
+    "133:3039",
+    "133:3045",
+    "133:3047",
+    "41:443"
+  ],
+  "createdNodeIds": [
+    "134:3247",
+    "134:3248",
+    "134:3249",
+    "134:3250",
+    "134:3251",
+    "134:3252",
+    "134:3253",
+    "134:3254",
+    "134:3255",
+    "I134:3255;38:57",
+    "134:3256",
+    "134:3257",
+    "134:3258",
+    "I134:3258;38:57"
+  ],
+  "changedNodeIds": [
+    "62:3303",
+    "134:3247",
+    "134:3248",
+    "134:3249",
+    "134:3250",
+    "134:3251",
+    "134:3252",
+    "134:3253",
+    "134:3254",
+    "134:3255",
+    "I134:3255;38:57",
+    "134:3256",
+    "134:3257",
+    "134:3258",
+    "I134:3258;38:57"
+  ],
+  "documentation": {
+    "sectionId": "134:3247",
+    "boardId": "62:3303",
+    "layout": {
+      "mode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG",
+      "heightPx": 392,
+      "children": [
+        "Delete API row",
+        "behavior note",
+        "two-column source examples"
+      ]
+    },
+    "apiRow": {
+      "id": "134:3248",
+      "name": "Delete API",
+      "titleNode": "134:3249",
+      "title": "AssetTile.Delete",
+      "propsNode": "134:3250",
+      "propsText": "onClick?: () => void · label?: string (default \"Delete\") · object?: string"
+    },
+    "behaviorNode": {
+      "id": "134:3251",
+      "text": "AssetTile.Delete is public as a member of the AssetTile compound export; Delete itself is module-private and accepts no children. A truthy onClick renders Button variant=\"danger\" with the decorative 13px Trash2 icon and visible label (default \"Delete\"); without it, the component returns null, not a disabled button. The caller owns availability and the delete callback. A truthy object adds aria-label `${label} ${object}` (for example, \"Delete cover image\"); otherwise aria-label is unset and the visible label names the control."
+    },
+    "implementation": {
+      "panelId": "134:3253",
+      "panelLabel": "Internal implementation",
+      "exampleInstanceId": "134:3255",
+      "mainComponentId": "38:56",
+      "editableProperty": "Code#38:5",
+      "code": "function Delete({ onClick, label = \"Delete\", object }: { onClick?: () => void; label?: string; object?: string }) {\n  if (!onClick) {\n    return null;\n  }\n  return (\n    <Button aria-label={object ? `${label} ${object}` : undefined} onClick={onClick} variant=\"danger\">\n      <Trash2 aria-hidden=\"true\" size={13} />\n      {label}\n    </Button>\n  );\n}"
+    },
+    "actualCaller": {
+      "panelId": "134:3256",
+      "panelLabel": "Actual caller · VideoControl",
+      "exampleInstanceId": "134:3258",
+      "mainComponentId": "38:56",
+      "editableProperty": "Code#38:5",
+      "source": "apps/cms/src/components/atoms/media-controls.tsx:81-99",
+      "code": "<AssetTile.Delete object={assetObjectName(field.label, \"video\")} onClick={canDelete ? onClear : undefined} />"
+    },
+    "familyRenderedExample": {
+      "nodeId": "71:1300",
+      "description": "Existing composed AssetTile.Root sample remains intact and contains its Button/Danger Delete instance; this child docs section does not create a second master or alter the sample."
+    },
+    "familyAssembly": {
+      "nodeId": "71:1352",
+      "preserved": true
+    }
+  },
+  "codeSync": {
+    "status": "Synced",
+    "markerInstanceId": "62:3306",
+    "markerScope": "Existing AssetTile family header; not duplicated or modified.",
+    "rationale": "The new child section shows the exact internal source implementation and an actual caller invocation, while the existing family header remains Synced. No Delete Figma master is claimed."
+  },
+  "tokenAndStyleUsage": {
+    "reusedTextStyles": [
+      {
+        "name": "CMS/UI/Page title",
+        "id": "S:85b2374fe0b70084c187261882dfb96e63335c17,",
+        "role": "part heading"
+      },
+      {
+        "name": "CMS/UI/Section eyebrow",
+        "id": "S:9dcd9d7195a8f9d4d5e695376590f358c5ef91ba,",
+        "role": "prop row and example labels"
+      },
+      {
+        "name": "CMS/Doc/Body",
+        "id": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+        "role": "behavior note, 12px/16px"
+      },
+      {
+        "name": "CMS/Doc/Code",
+        "id": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,",
+        "role": "editable source examples, 11.5px/18px"
+      }
+    ],
+    "reusedVariables": [
+      {
+        "name": "Theme/color/text",
+        "id": "VariableID:6:216"
+      },
+      {
+        "name": "Theme/color/muted",
+        "id": "VariableID:6:217"
+      },
+      {
+        "name": "Theme/color/surface",
+        "id": "VariableID:6:208"
+      }
+    ],
+    "layout": "Copied the existing AssetTile part-docs pattern: 12px section gap, 16px between example columns, 8px inside each code panel. No variables or shared styles were created or changed."
+  },
+  "sourceParity": {
+    "status": "matched",
+    "checks": [
+      "AssetTile.Delete is represented only as a member of AssetTile; no standalone Delete export, DeleteProps type, or children API is invented.",
+      "The prop row gives the real optional onClick, label default, and object behavior.",
+      "The implementation code shows the null branch, imported danger Button, aria-label expression, 13px aria-hidden Trash2 icon, and visible label.",
+      "The caller example shows real permission gating and delegates the deletion callback to the caller.",
+      "The documentation says missing onClick removes the node rather than disabling it; no fake disabled, loading, confirmation, or deletion state is shown.",
+      "The existing family composition above remains the only visual Delete button example, using its linked Button/Danger instance."
+    ],
+    "knownRepresentationLimits": [
+      "Figma documentation is static: the snippet describes the null/render branches but does not simulate an interactive callback or DOM result.",
+      "Delete inherits Button danger styling and caller-owned action-row layout; this section assigns it no independent token, spacing, size, breakpoint, or local state."
+    ]
+  },
+  "sizingAudit": {
+    "documentationSection": {
+      "rootId": "134:3247",
+      "recursiveNodeCount": 14,
+      "gridNodes": [],
+      "verticalFixedContainers": [],
+      "verticalFixedChildren": [],
+      "allowedFixedGeometryExceptions": [],
+      "evidence": "Recursive traversal of the created subtree was returned in the mutation response; every frame was VERTICAL or HORIZONTAL Auto Layout, every owned node used HUG or source-appropriate FILL on the vertical axis, and the audit found no GRID or vertical FIXED nodes."
+    },
+    "boardAtMutation": {
+      "id": "62:3303",
+      "width": 1048,
+      "height": 5392,
+      "layoutMode": "VERTICAL",
+      "verticalSizing": "HUG",
+      "childCount": 17,
+      "preexistingChildIdsPreserved": true
+    }
+  },
+  "screenshots": {
+    "final": "/tmp/three-acts-figma-triads/asset_tile_delete/design.png",
+    "renderedNodeId": "134:3247",
+    "renderedSize": "984x392",
+    "reviewed": true,
+    "observations": [
+      "The title and optional prop summary fit on one row.",
+      "The behavior note is fully visible and distinguishes null rendering from a disabled control.",
+      "The two editable code examples are legible on the existing dark code surface; the internal implementation grows by content and the shorter actual caller remains HUG.",
+      "The section uses the same sibling part-docs visual language and has no overlapping or clipped content."
+    ]
+  },
+  "productFilesChanged": false,
+  "sharedMastersChanged": false,
+  "sharedVariablesOrStylesChanged": false,
+  "testsRun": false,
+  "statePatch": {
+    "documentation": {
+      "AssetTile.Delete": {
+        "boardId": "62:3303",
+        "sectionId": "134:3247",
+        "pageId": "6:272",
+        "status": "Synced"
+      }
+    },
+    "masters": {},
+    "figmaNodes": {},
+    "note": "This task-local patch adds only the documentation section mapping; the global figma-state.json was not overwritten."
+  },
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verificationAgent": "/root/component_triads/asset_tile_delete_verify",
+    "requestedCheck": "Confirm the live section and screenshot, editable Code#38:5 properties, source parity, page ancestry, 14-node no-GRID/no-vertical-FIXED subtree audit, and unchanged family/sibling nodes."
+  }
+}

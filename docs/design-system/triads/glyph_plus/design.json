@@ -1,0 +1,146 @@
+{
+  "artifact": "design",
+  "task": "glyph_plus",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_master_without_changes",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "target": {
+      "id": "17:6",
+      "name": "Icon/Plus",
+      "type": "COMPONENT"
+    },
+    "requestedScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestry": [
+      {
+        "id": "17:6",
+        "type": "COMPONENT",
+        "name": "Icon/Plus"
+      },
+      {
+        "id": "47:13",
+        "type": "FRAME",
+        "name": "Icon/Plus"
+      },
+      {
+        "id": "102:910",
+        "type": "FRAME",
+        "name": "Icon row 1"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "inspectedIds": [
+      "17:6",
+      "17:7",
+      "17:8",
+      "17:9",
+      "47:13",
+      "102:910",
+      "47:12",
+      "47:2",
+      "46:79"
+    ],
+    "changedIds": [],
+    "statePatches": [],
+    "screenshot": {
+      "file": "/tmp/three-acts-figma-triads/glyph_plus/live-master.png",
+      "nodeId": "47:13",
+      "dimensions": "131x40",
+      "observed": "Catalog cell shows the plus glyph and its Plus label; no clipping or stray geometry."
+    }
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "component": "Plus",
+      "viewBox": "0 0 24 24",
+      "width": 24,
+      "height": 24,
+      "defaultStrokeWidth": 2,
+      "fill": "none",
+      "stroke": "currentColor",
+      "linecap": "round",
+      "linejoin": "round",
+      "paths": [
+        "M5 12h14",
+        "M12 5v14"
+      ]
+    },
+    "liveMaster": {
+      "width": 16,
+      "height": 16,
+      "childVectors": [
+        {
+          "id": "17:8",
+          "x": 3.333331823348999,
+          "y": 8,
+          "width": 9.333333969116211,
+          "height": 0,
+          "path": "M 0 0 L 9.333333969116211 0",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND"
+        },
+        {
+          "id": "17:9",
+          "x": 8,
+          "y": 3.333327054977417,
+          "width": 0,
+          "height": 9.333333969116211,
+          "path": "M 0 0 L 0 9.333333969116211",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND"
+        }
+      ],
+      "geometryMapping": "The horizontal source path becomes x=3.333..12.667 at y=8; the vertical path becomes x=8 from y=3.333..12.667. Both are the source's 24-unit coordinates scaled by 16/24.",
+      "primitiveCount": "2 source paths / 2 native vector nodes"
+    },
+    "sourceStatus": "Design ahead of source sizing: React remains 24x24 with strokeWidth 2; Figma canonical master is 16x16 with 1px optical stroke. The code artifact records four current callsites: three at 13px and one at 15px, with caller-owned currentColor behavior."
+  },
+  "tokenBindings": [
+    {
+      "property": "stroke color on vectors 17:8 and 17:9",
+      "variableId": "VariableID:6:216",
+      "variableName": "color/text",
+      "collectionId": "VariableCollectionId:6:97",
+      "supportedScope": "STROKE_COLOR",
+      "meaning": "Shared foreground color binding confirmed by the live Figma read and the icons family verification."
+    }
+  ],
+  "documentationAndOwnership": {
+    "codeCallerExample": "import { Plus } from \"lucide-react\";\n\nexport function Create({ label, ...props }: ActionProps & { label: string }) {\n  return (\n    <Button data-toolbar-action=\"create\" variant=\"primary\" {...props}>\n      <Plus size={13} />\n      New {label}\n    </Button>\n  );\n}",
+    "note": "The shared Icons catalog and its documentation are owned by the icons task. This glyph task confirms the existing master only; it does not edit the catalog, documentation, styles, variables, other glyphs, or product source."
+  },
+  "validation": {
+    "targetResolvesAndNameMatches": "PASS",
+    "requestedPageMatchesActualAncestor": "PASS — actual page 46:79 (Icons); the earlier 60:2 probe was read-only and confirmed the target is not under Masters.",
+    "exactSourceGeometryAndPrimitiveCount": "PASS",
+    "canonicalDimensionsAndStroke": "PASS — 16x16, 1px, ROUND caps and joins",
+    "sharedForegroundVariable": "PASS — Theme collection variable VariableID:6:216 / color/text is bound to both vector strokes.",
+    "screenshotReview": "PASS — live-master.png shows the catalog cell rendering.",
+    "mutations": "None — existing IDs, geometry, references, and catalog membership remain intact."
+  }
+}

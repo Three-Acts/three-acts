@@ -1,0 +1,136 @@
+{
+  "artifact": "component-verification",
+  "componentId": "split_button",
+  "task": "SplitButton",
+  "status": "PASS",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/split_button/code.json",
+    "revision": 2
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/split_button/design.json",
+    "revision": 3
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "actualPageAssertions": [
+      {
+        "nodeId": "22:36",
+        "type": "COMPONENT",
+        "pageId": "60:2",
+        "pageName": "Masters",
+        "result": "PASS"
+      },
+      {
+        "nodeId": "45:188",
+        "type": "FRAME",
+        "pageId": "6:271",
+        "pageName": "Components — Core",
+        "result": "PASS"
+      },
+      {
+        "iconComponentId": "17:18",
+        "pageId": "46:79",
+        "pageName": "Icons",
+        "result": "PASS"
+      }
+    ]
+  },
+  "sourceAudit": {
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/split-button.tsx",
+      "apps/cms/src/components/atoms/button.tsx",
+      "apps/cms/src/components/atoms/styles.ts",
+      "apps/cms/src/styles.css",
+      "apps/cms/src/components/editor/record-editor.tsx"
+    ],
+    "api": "PASS",
+    "publicProps": [
+      "disabled?",
+      "label",
+      "onClick",
+      "options",
+      "primaryDisabled?"
+    ],
+    "optionShape": [
+      "disabled?",
+      "label",
+      "onSelect"
+    ],
+    "caller": "PASS: RecordEditor PublishActions is the sole direct caller; uses disabled, label, onClick, options; conditionally renders the split group only when there are secondary options.",
+    "behavior": "PASS: disabled disables both controls; primaryDisabled disables only the primary control; per-item disabled and selection callbacks are supported.",
+    "jsx": "PASS: code sample uses the actual SplitButton API, no children/icon slot or MenuButton API is invented."
+  },
+  "liveFigmaChecks": [
+    {
+      "name": "Master structure",
+      "result": "PASS",
+      "evidence": "22:36 is a HORIZONTAL COMPONENT with HUG sizing on both axes; 142×24. It composes the existing Button/Primary instance 22:37 and adjacent trigger 22:39."
+    },
+    {
+      "name": "Primary Button reuse and label edit",
+      "result": "PASS",
+      "evidence": "22:37 remains an INSTANCE of Button/Primary (41:404); its Label#41:293 text property remains editable. No detach or invented root property."
+    },
+    {
+      "name": "Dropdown trigger",
+      "result": "PASS",
+      "evidence": "22:39 is 32×24 with source aliases for Base/number/32, Layout/button/small/height, Spacing/xs padding, Theme/color/accent fill, Theme/color/accent-press divider, Layout/radius/default; CMS/Control effect style. itemSpacing is numeric6px for source gap-1.5 and has no spacing-variable binding."
+    },
+    {
+      "name": "Canonical icon reuse",
+      "result": "PASS",
+      "evidence": "Master trigger instance 143:899 and documentation glyph instances 143:2692/143:2695 link to COMPONENT 17:18 (Icon/ChevronDown) at 14×14; the shared 16×16 icon master is unmodified."
+    },
+    {
+      "name": "Icon color and honest sync status",
+      "result": "PASS",
+      "evidence": "The three linked icon vector overrides bind to VariableID:6:223 (Theme/color/accent-ink, #FFFFFF), matching source currentColor. The catalog glyph remains 16×16/1px while source Lucide is 14px/default strokeWidth2 (~1.17px); Figma correctly marks the doc Design ahead."
+    },
+    {
+      "name": "Documentation structure and layout",
+      "result": "PASS",
+      "evidence": "45:188 is a 1048×770 VERTICAL HUG documentation frame on Components — Core. Live recursive audit found 81 descendants, 0 GRID layouts, and 0 text nodes with missing/zero dimensions."
+    },
+    {
+      "name": "Vertical fixed audit",
+      "result": "PASS",
+      "evidence": "20 descendants have layoutSizingVertical=FIXED: five source-backed trigger samples (32×24 fine pointer, 40×40 coarse pointer, three 32×24 composed triggers) plus 15 intrinsic linked icon/frame/vector geometry nodes. No fixed-height content panels."
+    },
+    {
+      "name": "Tokens, text styles and editable documentation",
+      "result": "PASS",
+      "evidence": "Live bindings resolve to the documented Base/Theme/Layout/Spacing collections and CMS/Control style. Title/body/code/UI styles are CMS/Doc/Title 20/28, CMS/Doc/Body 12/16, CMS/Doc/Code 11.5/18 and CMS/UI 11.5/16. Code and source text are editable component properties."
+    },
+    {
+      "name": "Code example and state coverage",
+      "result": "PASS",
+      "evidence": "Editable JSX is valid. Internal parts show separate primary action, dropdown trigger and portal popup; composed examples show default, primary-disabled and both-disabled states; menu rows show ordinary, highlighted and disabled behavior."
+    },
+    {
+      "name": "Post-repair visual review",
+      "result": "PASS",
+      "evidence": "Current master 22:36 and documentation 45:188 were rendered inline by the official use_figma node.screenshot method after the white accent-ink override. Both render cleanly; documentation fits and text remains legible with no clipping."
+    }
+  ],
+  "knownLimitations": [
+    "The SplitButton root exposes no Figma component properties. Its label remains editable through nested Button property Label#41:293; the disabled states are static documentation examples rather than a live Figma prototype.",
+    "The canonical icon catalog is 16×16/1px while source Lucide renders at 14px with ~1.17px stroke. This design difference is documented and the Doc/Code sync status is Design ahead."
+  ],
+  "screenshots": {
+    "postRepairMaster": "Official use_figma inline node.screenshot for 22:36 (scale2), captured after the accent-ink override.",
+    "postRepairDocumentation": "Official use_figma inline node.screenshot for 45:188 (scale1), captured after the accent-ink override.",
+    "priorLocalScreenshots": "master-final.png and doc-final.png are pre-repair and not relied on for the final visual PASS."
+  },
+  "figmaCallTypes": [
+    "use_figma global ancestry audit",
+    "use_figma global master/token/style audit",
+    "use_figma registered Core page documentation audit",
+    "use_figma global canonical icon audit",
+    "get_screenshot pre-repair captures",
+    "use_figma post-repair structure and inline renders",
+    "use_figma post-repair accent-ink verification and inline renders"
+  ],
+  "mutationsByVerifier": false
+}

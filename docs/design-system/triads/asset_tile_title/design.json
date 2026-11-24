@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_title",
+  "title": "AssetTile.Title",
+  "role": "design",
+  "revision": 1,
+  "status": "ready_for_independent_verification",
+  "authority": "Scoped Figma documentation and contextual rendering for the source-confirmed AssetTile.Title public compound member.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_title/code.json",
+    "sha256": "1c05095e4892904598d2cfcf2344a7b4294999c8e2a6291d3ed997c449bab5c0"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "documentationPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "familyBoard": {
+      "id": "62:3303",
+      "name": "AssetTile"
+    },
+    "partDocumentation": {
+      "id": "134:3202",
+      "name": "AssetTile.Title — part documentation",
+      "parentId": "62:3303",
+      "boundsAtInsertion": {
+        "x": 32,
+        "y": 4530,
+        "width": 984,
+        "height": 414
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "verticalFixedDescendants": [],
+        "gridDescendants": []
+      }
+    },
+    "componentMaster": {
+      "id": "62:3336",
+      "name": "AssetTile.Title",
+      "actualPageId": "60:2",
+      "actualPageName": "Masters",
+      "mutated": false,
+      "note": "The existing master already matched the source. It was inspected and reused in two live examples; it was not modified."
+    },
+    "ownership": "Appended one Title-specific documentation subtree beneath the family board. Shared family intro, full composed example, assembly, family master and sibling part documentation were not edited."
+  },
+  "inspectedNodeIds": [
+    "6:272",
+    "60:2",
+    "62:3303",
+    "62:3304",
+    "62:3305",
+    "62:3306",
+    "62:3310",
+    "62:3311",
+    "62:3336",
+    "62:3337",
+    "71:1351",
+    "134:3202"
+  ],
+  "createdNodeIds": [
+    "134:3202",
+    "134:3203",
+    "134:3204",
+    "134:3205",
+    "I134:3205;56:10",
+    "I134:3205;56:11",
+    "I134:3205;56:12",
+    "134:3209",
+    "134:3210",
+    "134:3211",
+    "134:3212",
+    "134:3213",
+    "134:3214",
+    "I134:3214;38:57",
+    "134:3216",
+    "134:3217",
+    "134:3218",
+    "I134:3218;38:57",
+    "134:3220",
+    "134:3221",
+    "134:3222",
+    "134:3223",
+    "134:3224",
+    "134:3228",
+    "I134:3228;62:3337",
+    "134:3225",
+    "134:3226",
+    "134:3227",
+    "134:3230",
+    "I134:3230;62:3337",
+    "134:3232"
+  ],
+  "changedNodeIds": [
+    "62:3303",
+    "134:3202",
+    "134:3203",
+    "134:3204",
+    "134:3205",
+    "I134:3205;56:10",
+    "I134:3205;56:11",
+    "I134:3205;56:12",
+    "134:3209",
+    "134:3210",
+    "134:3211",
+    "134:3212",
+    "134:3213",
+    "134:3214",
+    "I134:3214;38:57",
+    "134:3216",
+    "134:3217",
+    "134:3218",
+    "I134:3218;38:57",
+    "134:3220",
+    "134:3221",
+    "134:3222",
+    "134:3223",
+    "134:3224",
+    "134:3228",
+    "I134:3228;62:3337",
+    "134:3225",
+    "134:3226",
+    "134:3227",
+    "134:3230",
+    "I134:3230;62:3337",
+    "134:3232"
+  ],
+  "removedNodeIds": [],
+  "partContract": {
+    "publicMember": "AssetTile.Title",
+    "exportShape": "Public member on the exported AssetTile compound object. The Title function and its inline props type remain module-private.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true
+      }
+    ],
+    "semantics": "Native paragraph; not a heading, link, button or interactive control.",
+    "sourceImplementation": "function Title({ children }: { children: ReactNode }) {\n  return <p className=\"m-0 truncate text-ui font-medium text-cms-text\">{children}</p>;\n}",
+    "publicUsage": "<AssetTile.Details>\n  <div className=\"min-w-0 px-0.5\">\n    <AssetTile.Title>{fileName}</AssetTile.Title>\n  </div>\n</AssetTile.Details>",
+    "restrictionsReflected": [
+      "No standalone named export or exported TitleProps type is invented.",
+      "No title, className, width, height or interaction prop is shown.",
+      "The caller-owned min-w-0 px-0.5 wrapper is identified through the real Details caller composition."
+    ],
+    "styling": {
+      "paragraphMargin": "m-0",
+      "truncation": "truncate: overflow hidden, no-wrap, ending ellipsis",
+      "fontFamily": "Inter",
+      "fontSizePx": 11.5,
+      "lineHeightPx": 16,
+      "fontWeight": 500,
+      "textColor": {
+        "token": "Theme/color/text",
+        "variableId": "VariableID:6:216",
+        "darkValue": "#EFEFEE"
+      },
+      "intrinsicHeight": "HUG from the 16px line box; no fixed or minimum Title height"
+    }
+  },
+  "sourceParity": {
+    "matched": true,
+    "masterId": "62:3336",
+    "masterTextId": "62:3337",
+    "masterSizing": {
+      "horizontal": "FILL",
+      "vertical": "HUG"
+    },
+    "liveText": {
+      "fontStyle": "Inter Medium",
+      "fontSizePx": 11.5,
+      "lineHeightPx": 16,
+      "textAutoResize": "HEIGHT",
+      "textTruncation": "ENDING",
+      "textStyleId": "S:072892f0111ea659e6059bece236f9bc5ad21ccc,"
+    },
+    "boundVariables": {
+      "fontFamily": {
+        "token": "Base/typography/family/sans",
+        "id": "VariableID:6:186"
+      },
+      "fontSize": {
+        "token": "Base/typography/size/11_5",
+        "id": "VariableID:6:190"
+      },
+      "lineHeight": {
+        "token": "Base/typography/line-height/16",
+        "id": "VariableID:6:197"
+      },
+      "fontWeight": {
+        "token": "Base/typography/weight/500",
+        "id": "VariableID:6:204"
+      },
+      "textColor": {
+        "token": "Theme/color/text",
+        "id": "VariableID:6:216"
+      }
+    },
+    "status": "Synced — current master styling, truncation and children-only API match the source contract."
+  },
+  "documentation": {
+    "statusInstance": {
+      "id": "134:3205",
+      "componentProperties": {
+        "Status": "Synced",
+        "Source#38:4": "apps/cms/src/components/atoms/asset-tile.tsx"
+      }
+    },
+    "nodes": {
+      "title": "134:3204",
+      "description": "134:3209",
+      "sourceBehavior": "134:3210",
+      "publicUsageCodeExample": "134:3214",
+      "internalImplementationCodeExample": "134:3218",
+      "renderedBehaviorLabel": "134:3220",
+      "shortFilenameExample": "134:3228",
+      "constrainedFilenameExample": "134:3230",
+      "callerWidthNote": "134:3232"
+    },
+    "codeExamples": {
+      "publicUsage": "<AssetTile.Details>\n  <div className=\"min-w-0 px-0.5\">\n    <AssetTile.Title>{fileName}</AssetTile.Title>\n  </div>\n</AssetTile.Details>",
+      "internalImplementation": "function Title({ children }: { children: ReactNode }) {\n  return <p className=\"m-0 truncate text-ui font-medium text-cms-text\">{children}</p>;\n}"
+    },
+    "specimens": [
+      {
+        "instanceId": "134:3228",
+        "mainComponentId": "62:3336",
+        "childText": "courtyard.jpg",
+        "availableWidthPx": 462,
+        "verticalSizing": "HUG"
+      },
+      {
+        "instanceId": "134:3230",
+        "mainComponentId": "62:3336",
+        "childText": "cedar-house-courtyard-large-original-2026-11-07-approved-production-asset-archive-hero-image-retouched-web-delivery-v03.tiff",
+        "availableWidthPx": 462,
+        "verticalSizing": "HUG",
+        "visibleBehavior": "One-line ending ellipsis in the final screenshot; child text value remains intact."
+      }
+    ],
+    "designSystemStyles": {
+      "reused": true,
+      "documentationTitle": "Doc/Title",
+      "documentationBody": "Doc/Body",
+      "code": "Doc/Code",
+      "componentTextStyle": "Label",
+      "noNewTextStyles": true,
+      "noNewVariables": true
+    },
+    "tokenBindings": [
+      {
+        "role": "family canvas",
+        "token": "Theme/color/bg",
+        "id": "VariableID:6:207"
+      },
+      {
+        "role": "code/specimen surface",
+        "token": "Theme/color/surface",
+        "id": "VariableID:6:208"
+      },
+      {
+        "role": "specimen border",
+        "token": "Theme/color/line",
+        "id": "VariableID:6:210"
+      },
+      {
+        "role": "internal gap",
+        "token": "Spacing/xs",
+        "id": "VariableID:6:260"
+      },
+      {
+        "role": "sample row gap",
+        "token": "Spacing/sm",
+        "id": "VariableID:6:261"
+      },
+      {
+        "role": "component-section gap and specimen padding",
+        "token": "Spacing/md",
+        "id": "VariableID:6:262"
+      },
+      {
+        "role": "specimen radius",
+        "token": "Layout/radius/default",
+        "id": "VariableID:6:253"
+      },
+      {
+        "role": "specimen border weight",
+        "token": "Layout/border/default",
+        "id": "VariableID:6:255"
+      }
+    ]
+  },
+  "layoutAudit": {
+    "recursiveOwnedSubtreeInspected": true,
+    "gridNodes": [],
+    "verticalFixedSizingNodes": [],
+    "verticalFixedFrames": [],
+    "allowedVerticalFixedExceptions": [],
+    "heightBehavior": "Every owned content node is HUG; title samples inherit the 16px text line box. New wrappers use nested HORIZONTAL/VERTICAL Auto Layout. No actual GRID or fixed-height content container.",
+    "boundedSizing": "The two live Title instances FILL their equal-width specimen panels; their available width is parent-provided (462px) and does not alter the master."
+  },
+  "visualReview": {
+    "screenshotRead": true,
+    "screenshotObservation": "The Title row and source chip are legible on the dark family canvas; both editable code panels are readable. The short filename stays whole. The constrained long filename ends with an ellipsis; its underlying instance child remains the full value.",
+    "visualFix": "Cleared default white fills from the five new structural Auto Layout wrappers and moved each Title instance between its label and note.",
+    "screenshotDimensions": {
+      "width": 984,
+      "height": 414
+    },
+    "screenshotNodeId": "134:3202",
+    "screenshotContentsOnly": false
+  },
+  "reference": {
+    "path": "/tmp/preflight-property-list-reference.png",
+    "node": "uEYtQCTsOKLDEA5j4QF6Mu/317:1136",
+    "observation": "Preflight keeps component title, editable Doc/Code sync, source status and documentation on one dark canvas. The AssetTile family board already has the shared composed example; this part adds only its own API/source/specimen subtree."
+  },
+  "screenshots": {
+    "final": "/tmp/three-acts-figma-triads/asset_tile_title/final.png",
+    "initialFamilyBoard": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_title/before.png",
+      "dimensions": {
+        "width": 1048,
+        "height": 852
+      },
+      "note": "Captured before sibling part documentation was appended; retained as initial family composition context, not as a direct pre-insertion baseline."
+    }
+  },
+  "statePatch": {
+    "documentationParts": {
+      "AssetTile.Title": "134:3202"
+    },
+    "masters": {},
+    "variables": {},
+    "note": "Do not edit the global figma-state.json here; the parent orchestrator merges the part documentation ID."
+  },
+  "preservedFamilyChildren": {
+    "atInsertion": [
+      "62:3304",
+      "62:3310",
+      "62:3311",
+      "71:1300",
+      "71:1351",
+      "71:1352",
+      "133:3035",
+      "133:3481",
+      "133:3495",
+      "133:3523",
+      "133:3558",
+      "133:3572",
+      "133:4200",
+      "133:4237",
+      "133:4266"
+    ],
+    "unchangedOrderAtInsertion": true,
+    "changedSharedIntroOrAssembly": false
+  },
+  "mismatchesAndExceptions": [],
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verificationAgent": "/root/component_triads/asset_tile_title_verify"
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_meta",
+  "role": "design",
+  "status": "complete",
+  "codeArtifact": "/tmp/three-acts-figma-triads/asset_tile_meta/code.json",
+  "codeArtifactStatus": "complete",
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "ownedMaster": {
+      "id": "62:3338",
+      "name": "AssetTile.Meta",
+      "actualPageId": "60:2",
+      "actualPageName": "Masters",
+      "ancestry": [
+        "62:3338",
+        "71:1291",
+        "60:2"
+      ]
+    },
+    "ownedDocumentation": {
+      "familyBoardId": "62:3303",
+      "familyBoardName": "AssetTile",
+      "actualPageId": "6:272",
+      "actualPageName": "Components — Fields",
+      "sectionId": "133:3035",
+      "sectionName": "AssetTile.Meta / Part docs",
+      "ancestry": [
+        "133:3035",
+        "62:3303",
+        "6:272"
+      ]
+    },
+    "ownershipBoundary": "Changed only the Meta component master and appended the Meta-specific documentation subtree. The shared AssetTile intro, Doc/Code sync instance, family source example, composed AssetTile instance, assembly, and sibling part masters were preserved."
+  },
+  "inspection": {
+    "preflightReference": "/tmp/preflight-property-list-reference.png",
+    "beforeFamilyBoardScreenshot": "/tmp/three-acts-figma-triads/asset_tile_meta/before-family-board.png",
+    "masterBefore": {
+      "nodeId": "62:3338",
+      "type": "COMPONENT",
+      "width": 1000,
+      "height": 16,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "itemSpacing": 4,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "id": "62:3339",
+          "name": "1600 × 1000",
+          "type": "TEXT",
+          "fontSize": 11.5,
+          "lineHeight": 16,
+          "textAutoResize": "HEIGHT",
+          "textTruncation": "ENDING",
+          "maxLines": 1,
+          "textStyle": "CMS/UI",
+          "colorVariableId": "VariableID:6:218"
+        }
+      ]
+    },
+    "familyBoardBefore": {
+      "id": "62:3303",
+      "width": 1048,
+      "height": 852,
+      "children": [
+        "62:3304",
+        "62:3310",
+        "62:3311",
+        "71:1300",
+        "71:1351",
+        "71:1352"
+      ]
+    }
+  },
+  "changes": [
+    {
+      "id": "62:3338",
+      "name": "AssetTile.Meta",
+      "change": "Set internal itemSpacing from 4 to 0. Meta renders one paragraph and source adds no internal gap; intrinsic vertical sizing and FILL width remain unchanged.",
+      "before": {
+        "itemSpacing": 4,
+        "height": 16
+      },
+      "after": {
+        "itemSpacing": 0,
+        "height": 16
+      }
+    },
+    {
+      "id": "62:3303",
+      "name": "AssetTile",
+      "change": "Appended the Meta-only documentation section. The family board remains vertical Auto Layout and grows by content from 852px to 1092px with HUG height."
+    },
+    {
+      "id": "133:3035",
+      "name": "AssetTile.Meta / Part docs",
+      "change": "Created a HUG vertical Auto Layout section with the required children contract, source behavior note, implementation snippet, and a real optional caller composition. Its transparent wrapper frames use existing text styles and token bindings."
+    },
+    {
+      "ids": [
+        "133:3035",
+        "133:3036",
+        "133:3040",
+        "133:3041",
+        "133:3042"
+      ],
+      "change": "Cleared default white fills from the new Auto Layout wrapper frames after the first render exposed a contrast problem. All remain transparent; the reused Doc/Code example instances retain their existing surface fill."
+    }
+  ],
+  "createdNodeIds": [
+    "133:3035",
+    "133:3036",
+    "133:3037",
+    "133:3038",
+    "133:3039",
+    "133:3040",
+    "133:3041",
+    "133:3042",
+    "133:3043",
+    "133:3044",
+    "133:3045",
+    "I133:3045;38:57",
+    "133:3047",
+    "I133:3047;38:57"
+  ],
+  "mutatedNodeIds": [
+    "62:3338",
+    "62:3303",
+    "133:3035",
+    "133:3036",
+    "133:3040",
+    "133:3041",
+    "133:3042",
+    "133:3037",
+    "133:3038",
+    "133:3039",
+    "133:3043",
+    "133:3044",
+    "133:3045",
+    "I133:3045;38:57",
+    "133:3047",
+    "I133:3047;38:57",
+    "62:3339"
+  ],
+  "documentationContent": {
+    "sectionId": "133:3035",
+    "apiLine": "children: ReactNode · required",
+    "behaviorText": "Renders its required ReactNode directly in a native paragraph. Meta adds no margin or padding; its one-line ellipsis responds to a width constrained by the caller. The caller decides whether to render optional detailLabel.",
+    "implementation": {
+      "instanceId": "133:3045",
+      "mainComponentId": "38:56",
+      "componentProperty": "Code#38:5",
+      "value": "function Meta({ children }: { children: ReactNode }) {\n  return <p className=\"m-0 truncate text-ui text-cms-subtle\">{children}</p>;\n}"
+    },
+    "callerComposition": {
+      "instanceId": "133:3047",
+      "mainComponentId": "38:56",
+      "componentProperty": "Code#38:5",
+      "source": "apps/cms/src/components/atoms/image-card.tsx:117-121",
+      "value": "<div className=\"min-w-0 px-0.5\">\n  <AssetTile.Title>{fileName}</AssetTile.Title>\n  {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}\n</div>"
+    },
+    "sharedCodeExampleMasterReused": "38:56",
+    "noNewExportOrPropsInvented": true
+  },
+  "tokensAndStyles": {
+    "master": {
+      "textStyle": {
+        "id": "S:ddc47078027102e79287d7c81312c57e352377dc,",
+        "name": "CMS/UI",
+        "size": 11.5,
+        "lineHeight": 16
+      },
+      "textColorVariable": {
+        "id": "VariableID:6:218",
+        "name": "color/subtle"
+      }
+    },
+    "documentation": {
+      "textStyles": [
+        {
+          "id": "S:85b2374fe0b70084c187261882dfb96e63335c17,",
+          "name": "CMS/UI/Page title",
+          "size": 15,
+          "lineHeight": 20
+        },
+        {
+          "id": "S:9dcd9d7195a8f9d4d5e695376590f358c5ef91ba,",
+          "name": "CMS/UI/Section eyebrow",
+          "size": 11.5,
+          "lineHeight": 16
+        },
+        {
+          "id": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+          "name": "CMS/Doc/Body",
+          "size": 12,
+          "lineHeight": 16
+        },
+        {
+          "id": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,",
+          "name": "CMS/Doc/Code",
+          "size": 11.5,
+          "lineHeight": 18
+        }
+      ],
+      "variables": [
+        {
+          "id": "VariableID:6:216",
+          "name": "color/text"
+        },
+        {
+          "id": "VariableID:6:217",
+          "name": "color/muted"
+        },
+        {
+          "id": "VariableID:6:208",
+          "name": "color/surface"
+        }
+      ]
+    },
+    "createdOrChangedSharedVariablesOrStyles": false
+  },
+  "sourceParity": {
+    "status": "matched",
+    "checks": [
+      "AssetTile.Meta remains the compound member; no standalone Meta export or exported props type was introduced.",
+      "Master remains an unfilled, unbordered, zero-padding component with an intrinsic 16px line and FILL width in its Auto Layout parent.",
+      "The editable master text uses CMS/UI at 11.5px/16px and the existing color/subtle alias; sample child text is one line and text auto-resizes by height.",
+      "The part documentation states required ReactNode children, native paragraph semantics, no part-owned spacing, and caller-owned conditional rendering and width constraint.",
+      "The caller snippet is source-backed and keeps the min-w-0 px-0.5 wrapper outside Meta.",
+      "The Figma text node is configured with textTruncation=ENDING and maxLines=1 while retaining HEIGHT auto-resize and HUG vertical sizing, matching the one-line truncate behavior without a fixed height."
+    ],
+    "knownMismatches": [],
+    "behaviorLimitation": "The 1000px master screenshot shows the short metadata sample in full; ending ellipsis is represented by the verified textTruncation=ENDING and maxLines=1 settings and the source truncate class, rather than by a narrow-width variant."
+  },
+  "sizingAudit": {
+    "master": {
+      "rootId": "62:3338",
+      "nodeCount": 2,
+      "gridNodes": [],
+      "verticalFixedContainers": [],
+      "verticalFixedChildren": [],
+      "allowedExceptions": []
+    },
+    "documentationSection": {
+      "rootId": "133:3035",
+      "nodeCount": 14,
+      "gridNodes": [],
+      "verticalFixedContainers": [],
+      "verticalFixedChildren": [],
+      "allowedExceptions": []
+    },
+    "auditEvidence": "Recursive Figma Plugin API audit after the final layout and fill repair; the Meta master and owned docs subtree use no GRID, no vertical FIXED sizing, and require no fixed-geometry exception."
+  },
+  "visualEvidence": {
+    "finalFamilyBoardScreenshot": "/tmp/three-acts-figma-triads/asset_tile_meta/after-family-board.png",
+    "finalMasterScreenshot": "/tmp/three-acts-figma-triads/asset_tile_meta/after-meta-master.png",
+    "familyBoardDimensions": {
+      "width": 1048,
+      "height": 1092
+    },
+    "masterDimensions": {
+      "width": 1000,
+      "height": 16
+    },
+    "review": "At native size, the existing AssetTile title, shared code, composed card, and assembly remain in place. The appended Meta contract and behavior text are legible on the dark canvas; both editable code panels fit and grow by content. The Meta master renders as a single subtle, unpadded line, and its text node retains HUG height with one-line ending truncation."
+  },
+  "productFilesChanged": false,
+  "testsRun": false,
+  "statePatch": {
+    "componentNodeId": "62:3338",
+    "documentationBoardId": "62:3303",
+    "documentationSectionId": "133:3035",
+    "note": "Patch is local to this task artifact; docs/design-system/figma-state.json was not overwritten."
+  },
+  "operations": [
+    {
+      "nodeId": "62:3339",
+      "operation": "Reasserted Figma one-line ending truncation settings after checking the current TextNode API.",
+      "before": {
+        "textAutoResize": "HEIGHT",
+        "textTruncation": "ENDING",
+        "maxLines": 1,
+        "width": 1000,
+        "height": 16,
+        "layoutSizingVertical": "HUG"
+      },
+      "after": {
+        "textAutoResize": "HEIGHT",
+        "textTruncation": "ENDING",
+        "maxLines": 1,
+        "width": 1000,
+        "height": 16,
+        "layoutSizingVertical": "HUG"
+      },
+      "result": "Already matched source; no value or visual change."
+    }
+  ]
+}

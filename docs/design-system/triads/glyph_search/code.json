@@ -1,0 +1,173 @@
+{
+  "artifact": "code",
+  "task": "glyph_search",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/Search",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:45",
+      "source": "/tmp/three-acts-figma-triads/manifest.json task glyph_search",
+      "ownership": "preserve the existing master/component ID; this source role did not inspect or mutate Figma"
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 26-29, 56-63; installed lucide-react 1.43.0 package release, module/type entries, ISC license and React peer support"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/search.mjs",
+      "evidence": "lines 10-21; Search icon data name, nominal size 24, path and circle primitives, and Search implementation export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; generated icon is a React forwardRef component and spreads SVG props through to Lucide Icon"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 17-62; default size 24, stroke width 2, color currentColor, SVG sizing and accessibility handling"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 34-42 and 26862, 27377; Lucide SVG props/ref type and public named export Search"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1, Search SVG donor entry; supplementary serialized vector donor, not a product component source"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/search-input.tsx",
+      "evidence": "lines 1-39; source caller composition, icon use, field sizing, spacing, theme utilities, controlled input and accessible name"
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "evidence": "lines 65-83; RecordsToolbar.Search adapts native input props/ref into SearchInput and derives its default placeholder from contextual title"
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "evidence": "line 446; live caller supplies list.setSearch and controlled search value to RecordsToolbar.Search"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/code.json",
+      "evidence": "shared icon catalog contract: Lucide defaults/currentColor, 16px/1px canonical design scale and explicit Design-ahead status"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/design.json",
+      "evidence": "revision 3: existing icon masters preserve IDs, are 16x16 with 1px optical stroke and bind shared Theme/color/text VariableID:6:216"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/verify.json",
+      "evidence": "PASS: prior family verification confirms primitive-count parity, master size/stroke, shared color binding, and design-ahead/source documentation"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Search",
+    "import": "import { Search } from \"lucide-react\";",
+    "publicExport": "Search",
+    "implementationExport": "Search",
+    "implementationExportIsAlias": false,
+    "sourceVectorName": "search",
+    "type": "LucideIcon: React ForwardRefExoticComponent accepting Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>; ref targets SVGSVGElement.",
+    "props": "SVGSVGElement props, including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children; plus size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean.",
+    "defaultAccessibility": "Lucide emits aria-hidden=true when no a11y prop/role/title or children is supplied. The icon has no state or action behavior; accessibility naming and decorative use are caller-owned.",
+    "slotContract": "No curated child slot, compound API or variants. Generic SVG children can be forwarded, but are not an icon composition API."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "m21 21-4.34-4.34"
+      },
+      {
+        "element": "circle",
+        "cx": 11,
+        "cy": 11,
+        "r": 8
+      }
+    ],
+    "sourceVectorProof": "node_modules/lucide-react/dist/esm/icons/search.mjs contains these exact two primitive records. scripts/figma/icons.json contains matching path and circle geometry but serializes SVG stroke as #000000; React source renders stroke=currentColor."
+  },
+  "sizing": {
+    "default": "24x24 CSS px at a 24x24 viewBox; default strokeWidth=2 SVG units.",
+    "sizeProp": "size sets SVG width and height; width and height may override independently. strokeWidth is in viewBox units unless absoluteStrokeWidth/nonScalingStroke behavior is requested.",
+    "currentSearchCallsites": [
+      {
+        "path": "apps/cms/src/components/atoms/search-input.tsx",
+        "lines": "2, 18-38",
+        "jsx": "<Search size={14} aria-hidden=\"true\" />",
+        "sizePx": 14,
+        "context": "Inside the h-7 search field label, before a flex-1 Base UI search input."
+      }
+    ],
+    "nominalRenderedStrokeAtCurrentSize14Px": 1.167,
+    "designMaster": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1
+    },
+    "status": "Design ahead: the catalog master is intentionally 16x16 / 1px optical stroke, while this Lucide source renders 24x24 / strokeWidth 2 by default and the current SearchInput explicitly requests 14px (nominal 1.17px stroke)."
+  },
+  "colorAndTokens": {
+    "sourceColor": "No CMS Search wrapper or Search-specific source color token. React stroke=currentColor inherits from its caller; in SearchInput the parent label sets text-cms-subtle and changes to text-cms-muted under focus-within.",
+    "callerLayoutAndTokens": [
+      "SearchInput outer label: flex h-7 min-w-0 items-center gap-1.5 rounded-cms border border-cms-line-strong bg-cms-surface px-2 text-cms-subtle transition-colors, plus wellShadow and focus-within border/text/outline utilities.",
+      "SearchInput BaseInput: min-w-0 flex-1 bg-transparent text-ui text-cms-text outline-none placeholder:text-cms-subtle.",
+      "Search glyph has no independent source token, padding, focus behavior, or layout contract; it inherits currentColor and is aria-hidden."
+    ],
+    "designVariableFromSharedIconsContract": {
+      "id": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "role": "shared foreground variable used by existing icon catalog masters",
+      "sourceEquivalence": "Design uses an explicit shared foreground binding; source SVG uses currentColor and follows this field label’s inherited utility/token in the SearchInput callsite."
+    }
+  },
+  "callerComposition": {
+    "primary": {
+      "export": "SearchInput",
+      "path": "apps/cms/src/components/atoms/search-input.tsx",
+      "props": {
+        "ariaLabel": "optional string; defaults to \"Search records\"",
+        "className": "optional string applied to the outer label",
+        "inputRender": "optional ReactElement<Record<string, unknown>> passed to BaseInput render for composing an input part",
+        "onChange": "required (value: string) => void",
+        "placeholder": "optional string",
+        "value": "required controlled string"
+      },
+      "behavior": "BaseInput type=search; onValueChange forwards the next string to onChange; value is controlled. Outer label provides the input accessible name through aria-label. Search SVG is decorative aria-hidden=true.",
+      "exactSourceShapedAssembly": "import { Search } from \"lucide-react\";\nimport { Input as BaseInput } from \"@base-ui/react/input\";\n\n<label className=\"flex h-7 min-w-0 items-center gap-1.5 rounded-cms border border-cms-line-strong bg-cms-surface px-2 text-cms-subtle\">\n  <Search size={14} aria-hidden=\"true\" />\n  <BaseInput\n    aria-label={ariaLabel}\n    className=\"min-w-0 flex-1 bg-transparent text-ui text-cms-text outline-none placeholder:text-cms-subtle\"\n    onValueChange={(next) => onChange(next)}\n    placeholder={placeholder}\n    render={inputRender}\n    type=\"search\"\n    value={value}\n  />\n</label>"
+    },
+    "recordsToolbarAdapter": {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "65-83",
+      "props": "ComponentPropsWithRef<\"input\"> except onChange/value/type, plus onChange(value: string) and value: string.",
+      "behavior": "Forwards remaining DOM props/ref to the native input through inputRender; sizes SearchInput with w-55 max-w-full; default placeholder is Search <lowercase title>…."
+    },
+    "productScreenCaller": {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "line": 446,
+      "jsx": "<RecordsToolbar.Search onChange={list.setSearch} value={search} />"
+    }
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/atoms/search-input.tsx:18-38",
+    "jsx": "import type { ReactElement } from \"react\";\nimport { Search } from \"lucide-react\";\nimport { Input as BaseInput } from \"@base-ui/react/input\";\n\nexport function SearchInput({ ariaLabel = \"Search records\", className, inputRender, onChange, placeholder, value }: SearchInputProps) {\n  return (\n    <label className={cn(\"flex h-7 min-w-0 items-center gap-1.5 rounded-cms border border-cms-line-strong bg-cms-surface px-2 text-cms-subtle transition-colors\", wellShadow, \"outline-hidden focus-within:border-cms-accent focus-within:text-cms-muted focus-within:outline-1 focus-within:outline-solid focus-within:outline-offset-0 focus-within:outline-cms-accent\", className)}>\n      <Search size={14} aria-hidden=\"true\" />\n      <BaseInput aria-label={ariaLabel} className=\"min-w-0 flex-1 bg-transparent text-ui text-cms-text outline-none placeholder:text-cms-subtle\" onValueChange={(next) => onChange(next)} placeholder={placeholder} render={inputRender} type=\"search\" value={value} />\n    </label>\n  );\n}"
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve Figma Icon/Search target component ID 17:45 and verify its actual master renders the same two source primitives: path m21 21-4.34-4.34 and circle cx=11, cy=11, r=8; do not redraw or invent added internal parts.",
+    "Keep icon as one decorative SVG glyph with no state, interaction, button role, or composed slot. The exact source callsite is Search size={14} aria-hidden=\"true\" inside SearchInput.",
+    "Represent the existing icon-catalog design honestly: 16x16 master / 1px optical stroke with shared Theme/color/text variable VariableID:6:216; source remains 24x24 / 2 units by default and SearchInput requests 14px. Keep status Design ahead until source and design sizing rules match.",
+    "Check that the design does not treat the containing search input or toolbar as part of this glyph master. Caller composition owns inherited color, focus response, accessible name, controlled value and interaction.",
+    "No product source files or Figma nodes were changed by the code role."
+  ]
+}

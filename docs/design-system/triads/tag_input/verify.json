@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "task": "tag_input",
+  "role": "verify",
+  "status": "PASS",
+  "reviewedAt": "2026-11-07T20:10:00Z",
+  "codeArtifact": "/tmp/three-acts-figma-triads/tag_input/code.json",
+  "designArtifact": "/tmp/three-acts-figma-triads/tag_input/design.json",
+  "source": {
+    "path": "apps/cms/src/components/atoms/tag-input.tsx",
+    "publicApiEvidence": "Lines 8-15 define value, onChange, placeholder, readOnly, required; line 29 exports TagInput. There is no public Tag export; the token is internal li anatomy.",
+    "behaviorEvidence": [
+      "Lines 43-52 call onChange only for accepted additions, and provide tag-specific polite announcements for additions and duplicates.",
+      "Lines 54-68 serialize removals, announce them, commit on Enter/comma and remove the last token on Backspace from an empty draft.",
+      "Lines 71-77 intercept comma/newline paste and parse it with the current draft; blur commit is at 128-131.",
+      "Lines 79-85 render read-only populated tokens as a bare ul and read-only empty as an em dash display field.",
+      "Lines 87-150 define editable wrapping frame, duplicate highlight/note, live region, required behavior and focus restoration on remove at 113-116."
+    ],
+    "layoutAndStyleEvidence": [
+      "tag-input.tsx:92-94 uses h-auto/min-h-7, flex-wrap and 4px gap; 100-123 use a wrapping list and 20px token with 2px gap, 8px leading padding, 3px radius via rounded-cms-sm, and a truncating label.",
+      "tag-input.tsx:125-141 uses a 20px draft input, 96px minimum width and required only when no tags exist.",
+      "styles.ts:133-155 and theme.css:98-100 provide the shared field geometry and CMS/Well inset shadow.",
+      "field-control.tsx:327-332 is the actual FormField + TagInput caller composition."
+    ]
+  },
+  "liveFigma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageChecks": [
+      {
+        "expectedPage": "60:2",
+        "resolvedAncestorPage": "60:2",
+        "nodes": [
+          {
+            "id": "21:205",
+            "name": "TagInput",
+            "type": "COMPONENT",
+            "size": "1000x28",
+            "layout": "HORIZONTAL/WRAP, width FILL, height HUG",
+            "wellEffect": "CMS/Well style S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c; inner shadow black 15%, x0/y2, blur6, spread0"
+          },
+          {
+            "id": "7:306",
+            "name": "Tag",
+            "type": "COMPONENT",
+            "size": "76x20",
+            "description": "Accurately calls Tag internal TagInput li anatomy, not a public React export; covers remove button behavior, icon rest/hover color and pointer-size rule."
+          },
+          {
+            "id": "7:307",
+            "name": "Tag label",
+            "textTruncation": "ENDING",
+            "maxLines": 1
+          }
+        ],
+        "tagInputInstances": [
+          {
+            "id": "21:206",
+            "size": "76x20"
+          },
+          {
+            "id": "21:211",
+            "size": "81x20"
+          }
+        ]
+      },
+      {
+        "expectedPage": "6:272",
+        "resolvedAncestorPage": "6:272",
+        "nodes": [
+          {
+            "id": "67:1387",
+            "name": "TagInput documentation",
+            "size": "1048x512",
+            "layout": "VERTICAL, width FIXED, height HUG",
+            "descendantCount": 84,
+            "actualGridNodes": []
+          },
+          {
+            "id": "67:1390",
+            "status": "Synced",
+            "sourcePath": "apps/cms/src/components/atoms/tag-input.tsx"
+          },
+          {
+            "id": "67:1395",
+            "callerSource": "field-control.tsx:327-332",
+            "callerExample": "Actual FormField composition with value, onChange, readOnly and required props; no invented component props."
+          },
+          {
+            "id": "67:1394",
+            "summary": "Accurately documents add triggers, comma-space normalization, duplicate feedback versus polite tag-specific live announcements, empty-draft Backspace removal, focus restoration after remove, required behavior, focus-visible frame, and FormField ownership."
+          },
+          {
+            "id": "67:1400",
+            "editablePopulated": "304x28, FILL/HUG, CMS/Well effect inherited"
+          },
+          {
+            "id": "112:2634",
+            "wrappedEditable": "240x46, HUG height, CMS/Well effect inherited"
+          },
+          {
+            "id": "112:2650",
+            "editableEmpty": "304x28, FILL/HUG, CMS/Well effect inherited"
+          },
+          {
+            "id": "112:2627",
+            "internalLongTag": "76x20; long label is fixed at a bounded 44px slot and ellipsizes with textAutoResize TRUNCATE, textTruncation ENDING, maxLines 1."
+          },
+          {
+            "id": "112:2680",
+            "readOnlyPopulated": "Bare 304x20 wrapping static list; no outer field/effect; HUG height."
+          },
+          {
+            "id": "112:2686",
+            "readOnlyEmpty": "304x28 display field with em dash and directly bound CMS/Well effect."
+          }
+        ]
+      }
+    ],
+    "tokenAndStyleEvidence": {
+      "well": "Live style ID S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c is applied to TagInput master 21:205, editable instances 67:1400/112:2634/112:2650, and read-only empty frame 112:2686.",
+      "sourceBackedVariables": "The prior bounded live token read confirmed the frame surface/strong border, raised token fill, text/muted/subtle/accent/draft colors, 28px input minimum, 2/4/8px spacing, 3/4px radii, 1px border and 20px token dimensions are bound to the existing Theme/Layout/Spacing variables. Tag-owned remove icon is muted at rest; shared Icon/X master is unchanged."
+    },
+    "renders": [
+      {
+        "nodeId": "67:1387",
+        "path": "/tmp/three-acts-figma-triads/tag_input/verify-live.png",
+        "size": "1048x512",
+        "observation": "Live Figma screenshot visibly shows synced source, accurate caller JSX and summary, populated/wrapping/empty editable states, static read-only tags and empty read-only display, duplicate feedback, and the long-label Tag rendered as Comm… in the 44px slot."
+      },
+      {
+        "nodeId": "21:205",
+        "path": "/tmp/three-acts-figma-triads/tag_input/verify-master-live.png",
+        "size": "1000x28",
+        "observation": "Live master renders the 28px-minimum wrapping well field with the editable tags and draft region."
+      }
+    ]
+  },
+  "knownLimitations": [
+    "Figma cannot encode the source's responsive parent-relative max-w-full width on the nested token label. The master uses single-line ENDING; the doc instance fixes the inherited text slot at 44px and visibly demonstrates ellipsis. The limitation is explicitly documented in the master description, design artifact, and specimen caption."
+  ],
+  "reviewOutcome": "The four latest repair items were independently confirmed: CMS/Well effect binding and inheritance, Tag label one-line truncation plus long-label render, remove-button focus-restoration copy, and readable Tag master description. The bounded live read also confirms the page ancestry, Synced source metadata, HUG/no-GRID documentation layout, and actual source composition. No remaining actionable discrepancy found.",
+  "verificationMethod": "Read-only source inspection, bounded live official Figma reads under page-scoped lock, and official live screenshots inspected locally. No source/Figma edits or tests."
+}

@@ -1,0 +1,320 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_redo",
+  "codeRevision": 3,
+  "designRevision": 5,
+  "verifiedAt": "2026-11-08",
+  "status": "PASS",
+  "summary": "Icon/Redo passes independent verification. Live master 17:198 remains the mapped COMPONENT on Icons page 46:79; its two native vectors reproduce the two lucide-react Redo paths at 16×16 with 1px round strokes bound to Theme/color/text. The dedicated editable docs section and linked specimen match source, identify the actual CMS Redo2 caller as a separate icon, use H/V Auto Layout with HUG content, and contain no GRID. Current renders show no clipping or overlap.",
+  "evidence": {
+    "source": {
+      "package": "lucide-react 1.43.0",
+      "implementationPath": "node_modules/lucide-react/dist/esm/icons/redo.mjs",
+      "implementationSha256": "f1d1a39239a4af27b1602e4f72ff235b94cdfae6191e6db52e072bcae87e7773",
+      "publicExport": "Redo (aliases RedoIcon and LucideRedo); distinct from Redo2; decorative forward-ref SVG with standard SVG props and no icon-specific behavior.",
+      "viewBox": "0 0 24 24",
+      "defaultSvg": {
+        "fill": "none",
+        "stroke": "currentColor",
+        "strokeWidth": 2,
+        "strokeLinecap": "round",
+        "strokeLinejoin": "round"
+      },
+      "expectedPaths": [
+        "M21 7v6h-6",
+        "M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"
+      ],
+      "donorPath": "scripts/figma/icons.json:Redo",
+      "donorSvgSha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd",
+      "donorParity": "PASS — the donor's two path commands exactly match the installed Redo module. Its serialized black stroke is an import paint; Lucide React defaults to currentColor.",
+      "relatedRedo2Paths": [
+        "m15 14 5-5-5-5",
+        "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"
+      ],
+      "relatedRedo2IsDistinct": true,
+      "cmsCallsite": {
+        "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "sha256": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0",
+        "sourceRange": "10,467-471",
+        "finding": "The CMS toolbar imports and renders Redo2 at size 15; no Redo import/JSX callsite was found. Redo2's vectors differ from the mapped Redo icon.",
+        "liveCodeExample": "The Figma Code property exactly matches the current source import line and toolbar excerpt after removal of the source's six-space common indentation. It includes the closing ToolbarTooltip at line 471."
+      },
+      "designContract": "Canonical icon masters use 16×16 bounds and 1px optical stroke. Lucide source remains 24×24 with 2 user-unit default stroke. This master is accurately marked Design ahead of a shared sizing/adoption rule."
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "verificationOwner": "/root/component_triads/glyph_redo_verify",
+      "latestNativeResponse": "output/figma/.triad-runtime/glyph_redo/responses/verify-final.response.json",
+      "latestNativeRead": "output/figma/.triad-runtime/glyph_redo/reads/verify-final.native.json",
+      "nativeSuccess": true,
+      "currentPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "mappedTarget": {
+        "id": "17:198",
+        "name": "Icon/Redo",
+        "type": "COMPONENT",
+        "key": "478bf6c658b0bb1716cc04af29e1a1777a0b14d4",
+        "width": 16,
+        "height": 16,
+        "layoutMode": "HORIZONTAL",
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+      },
+      "ancestry": [
+        {
+          "id": "17:198",
+          "name": "Icon/Redo",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "47:69",
+          "name": "Icon/Redo",
+          "type": "FRAME"
+        },
+        {
+          "id": "102:913",
+          "name": "Icon row 4",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:12",
+          "name": "Icon catalog",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:2",
+          "name": "Icons",
+          "type": "FRAME"
+        },
+        {
+          "id": "46:79",
+          "name": "Icons",
+          "type": "PAGE"
+        }
+      ],
+      "masterGeometry": {
+        "vectorCount": 2,
+        "vectors": [
+          {
+            "id": "17:200",
+            "bounds": {
+              "x": 10,
+              "y": 4.666654,
+              "width": 4,
+              "height": 4
+            },
+            "path": "M 4 0 L 4 4 L 0 4",
+            "strokeWeight": 1,
+            "strokeAlign": "CENTER",
+            "strokeCap": "ROUND",
+            "strokeJoin": "ROUND",
+            "fillCount": 0,
+            "strokeVariableId": "VariableID:6:216"
+          },
+          {
+            "id": "17:201",
+            "bounds": {
+              "x": 2,
+              "y": 5.333346,
+              "width": 12,
+              "height": 6
+            },
+            "path": "M 0 6 C 5.921189464667501e-16 4.408701101938884 0.6321409543355305 2.882577419281006 1.757359186808268 1.757359186808268 C 2.882577419281006 0.6321409543355305 4.408701101938884 2.3684757858670005e-15 6 0 C 7.476585229237874 0.0015036365948617458 8.900764544804892 0.5474391778310139 10 1.5333334604899087 L 12 3.333333333333333",
+            "strokeWeight": 1,
+            "strokeAlign": "CENTER",
+            "strokeCap": "ROUND",
+            "strokeJoin": "ROUND",
+            "fillCount": 0,
+            "strokeVariableId": "VariableID:6:216"
+          }
+        ],
+        "mapping": "The 24-unit source geometry scales uniformly by 16/24. Vector 17:200 maps M21 7v6h-6 to absolute points (14,4.667) → (14,8.667) → (10,8.667). Vector 17:201 maps the source arc endpoints (2,11.333) → (8,5.333) → (12,6.867) → (14,8.667); Figma represents the two circular arcs as equivalent cubic Bézier segments. The master has exactly two vectors and no fill."
+      },
+      "foregroundBinding": {
+        "variableId": "VariableID:6:216",
+        "nativeVariableName": "color/text",
+        "collection": "Theme",
+        "resolvedType": "COLOR",
+        "scopesInclude": "STROKE_COLOR",
+        "modes": [
+          "Dark",
+          "Light"
+        ],
+        "boundOnVectors": [
+          "17:200",
+          "17:201"
+        ],
+        "nativeEvidence": "output/figma/.triad-runtime/glyph_redo/reads/verify-final.native.json"
+      },
+      "fixedGeometryException": "Frame 17:199 is a layout-NONE, fixed 16×16 intrinsic vector viewport containing only the two fixed-size vector leaves. The HUG component frame 17:198 wraps this exact viewport. The documentation section itself has no fixed-size descendants; all 15 scoped non-instance nodes use HUG/FILL sizing.",
+      "linkedInstances": {
+        "count": 5,
+        "allMainComponentIds": "17:198",
+        "readMethod": "Component.getInstancesAsync followed by getMainComponentAsync",
+        "specimenId": "170:7414",
+        "specimenMainComponentId": "17:198",
+        "evidence": "output/figma/.triad-runtime/glyph_redo/reads/verify-instances-and-flow.native.json"
+      },
+      "documentation": {
+        "section": {
+          "id": "170:7390",
+          "name": "Glyph documentation · Icon/Redo",
+          "pageId": "46:79",
+          "bounds": {
+            "x": 32,
+            "y": 6382,
+            "width": 1216,
+            "height": 334
+          },
+          "layoutMode": "VERTICAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "nodeCount": 15,
+          "fixedSizedNodes": 0,
+          "gridNodeCount": 0
+        },
+        "syncInstance": {
+          "id": "170:7393",
+          "mainComponentId": "56:13",
+          "sourceText": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/redo.mjs · apps/cms/src/components/rich-text/rich-text-editor.tsx (related Redo2)",
+          "status": "Design ahead",
+          "statusVariant": "editable variant",
+          "sourceProperty": "editable text"
+        },
+        "codeInstance": {
+          "id": "170:7407",
+          "mainComponentId": "38:56",
+          "sourceRange": "apps/cms/src/components/rich-text/rich-text-editor.tsx:10,467-471",
+          "codeProperty": "editable text override",
+          "directRedoCallerClaimed": false,
+          "relatedAction": "The actual source caller is Redo2 at size 15; the text explicitly says this is related Redo2 source and not a use of Icon/Redo."
+        },
+        "specimen": {
+          "id": "170:7414",
+          "mainComponentId": "17:198",
+          "description": "Icon/Redo · 16×16 · decorative"
+        }
+      },
+      "layout": {
+        "iconsBoard": {
+          "id": "47:2",
+          "width": 1280,
+          "height": 7254,
+          "layoutMode": "VERTICAL",
+          "layoutSizingVertical": "HUG",
+          "directChildCount": 19
+        },
+        "adjacentSections": [
+          {
+            "name": "Icon/Quote",
+            "y": 5708,
+            "height": 650,
+            "bottom": 6358
+          },
+          {
+            "name": "Icon/Redo",
+            "y": 6382,
+            "height": 334,
+            "bottom": 6716
+          },
+          {
+            "name": "Icon/Type",
+            "y": 6740,
+            "height": 212,
+            "bottom": 6952
+          },
+          {
+            "name": "Icon/Undo",
+            "y": 6976,
+            "height": 246,
+            "bottom": 7222
+          }
+        ],
+        "visibleGaps": [
+          24,
+          24,
+          24
+        ],
+        "overlapCount": 0,
+        "layoutAudit": "0 GRID nodes found among 483 accessible non-instance nodes on the Icons board. The owned 15-node section is fully scanned. The linked CodeSync and CodeExample component masters were independently traversed and use H/V Auto Layout with HUG height and no GRID. The mapped icon master and its intrinsic geometry were independently traversed."
+      },
+      "docMasters": {
+        "codeSync": {
+          "componentId": "56:13",
+          "variantParentId": "38:55",
+          "variantParentName": "Doc / Code sync",
+          "sourceProperty": "Source#38:4 · TEXT",
+          "statusProperty": "Status · VARIANT",
+          "statusOptions": [
+            "Code ahead",
+            "Not in code",
+            "Synced",
+            "Design ahead"
+          ],
+          "nodes": 4,
+          "allHug": true,
+          "gridCount": 0
+        },
+        "codeExample": {
+          "componentId": "38:56",
+          "sourceProperty": "Code#38:5 · TEXT",
+          "nodes": 2,
+          "allHug": true,
+          "gridCount": 0
+        }
+      },
+      "render": {
+        "sectionImage": "output/figma/.triad-runtime/glyph_redo/renders/glyph-doc-section.png",
+        "sectionScreenshotResponse": "output/figma/.triad-runtime/glyph_redo/responses/section-screenshot-latest.response.json",
+        "sectionCapturedAt": "2026-11-08T01:40:59.085Z",
+        "sectionSize": "1568×431",
+        "sectionObservation": "Current section render was independently reviewed: title, Design ahead state, source and sizing note, linked glyph specimen, explicit Redo2 boundary and code example are visible without clipping or overlap.",
+        "catalogCellImage": "output/figma/.triad-runtime/glyph_redo/renders/live-master.png",
+        "catalogCellScreenshotResponse": "output/figma/.triad-runtime/glyph_redo/responses/master-screenshot-current.response.json",
+        "catalogCellSize": "524×160",
+        "catalogCellObservation": "Isolated current catalog cell render shows the Redo icon and label clearly; master geometry remained unchanged since this export."
+      }
+    },
+    "codeArtifact": {
+      "path": "output/figma/.triad-runtime/glyph_redo/code.json",
+      "revision": 3,
+      "sha256": "87cbe3717be7ef0f15316284427a8e98abde84467bf32c4f79caa4daf6e15df5"
+    },
+    "designArtifact": {
+      "path": "output/figma/.triad-runtime/glyph_redo/design.json",
+      "revision": 5,
+      "sha256": "684067a4d7317f1dfedf7e5c7b9ed012de6767f456ee3a9d95f37cb674e7ef0d"
+    },
+    "sourceProof": {
+      "path": "output/figma/.triad-runtime/glyph_redo/source-proof.json",
+      "sha256": "8ad58e4c705d4dbc0c7e90d402af127c41136661c621d7974643e14f8aea07de"
+    }
+  },
+  "checks": {
+    "SourceAndDonorGeometry": "PASS — installed Lucide Redo and scripts/figma/icons.json paths match exactly; Redo2 is confirmed to be a separate export with different paths.",
+    "PreservedMasterIdentityAndPageAncestry": "PASS — node 17:198 is still COMPONENT Icon/Redo with its registered key and resolves through the catalog to Icons page 46:79.",
+    "16pxGeometryAndOpticalStroke": "PASS — both native vectors map source geometry at 2/3 coordinates, have no fills, and use centered 1px round strokes.",
+    "ThemeForegroundBinding": "PASS — both vector stroke paints alias Theme/color/text VariableID:6:216, a COLOR variable with STROKE_COLOR scope.",
+    "LinkedReferences": "PASS — all five current component instances resolve to mainComponentId 17:198; the owned specimen 170:7414 remains linked.",
+    "SourceTruthAndEditableDocs": "PASS — editable Source and Status fields identify Design ahead; the related Redo2 action is explicitly separate from the mapped Redo glyph. Current source snippet and line range 10,467-471 match the file after common-indent normalization.",
+    "RecursiveSizingAndNoGrid": "PASS — the owned section, its two documentation component masters, and the icon master were recursively inspected. Content uses HUG/FILL, intrinsic icon viewport geometry is fixed at 16×16, and no GRID was found in the inspected scope.",
+    "CurrentRenderAndPageFlow": "PASS — latest exported section PNG is current and legible. The owned section has 24px vertical gaps from adjacent HUG sections with no overlap.",
+    "PageWideGridAudit": "INCONCLUSIVE — no GRID was found among the 483 accessible non-instance nodes on the Icons board; the scan deliberately did not recurse into unrelated instance internals after the Figma API returned a stale instance-sublayer error. All target-owned instances and their main component masters were independently verified."
+  },
+  "findings": [],
+  "limitations": [
+    "The page-wide GRID audit excludes the children of unrelated component instances. The Icon/Redo master, owned 15-node documentation section, linked CodeSync/CodeExample masters, and owned linked specimen were fully inspected. The accessible board scan found zero GRID nodes.",
+    "The 16×16 fixed FRAME 17:199 is an intrinsic vector viewport containing only the two fixed-size vector shapes; it is a geometry exception, not a fixed-height documentation/content container.",
+    "The CMS has no direct Redo caller. The documentation therefore labels the Redo2 toolbar snippet as a related, different icon export."
+  ],
+  "proceduralNotes": [
+    "The verifier's first broad, read-only board traversal failed on unrelated stale instance sublayer I152:6536;17:83. The full native error is preserved in responses/verify-current-failed.response.json. The successful recursive board scan omitted instance internals, scanned 483 accessible non-instance nodes, and independently inspected each target-owned instance's main component.",
+    "An initial read-only component-property query attempted componentPropertyDefinitions on Status=Design ahead variant 56:13 and correctly failed because Figma exposes those definitions on parent COMPONENT_SET 38:55. The corrected read succeeded against the parent set and recorded the editable Status and Source properties; no native state changed.",
+    "No product files or Figma nodes were mutated by verification; no tests were run."
+  ],
+  "mutationsByVerifier": 0,
+  "productSourceEdits": 0,
+  "testsRun": 0
+}

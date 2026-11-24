@@ -1,0 +1,410 @@
+{
+  "agent": "checkbox_design",
+  "status": "ready_for_independent_verification",
+  "scope": "Checkbox masters and Checkbox documentation section only",
+  "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+  "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/checkbox/code.json",
+    "sha256": "e79e8583bb4dcabb55ee6264d8b93fcabe8bd239071bc34630915583b8702b3d",
+    "bytes": 8209
+  },
+  "inspectedNodeIds": [
+    "6:271",
+    "60:57",
+    "60:60",
+    "60:64",
+    "60:65",
+    "60:85",
+    "60:88",
+    "60:67",
+    "60:69",
+    "60:73",
+    "60:75",
+    "60:79",
+    "60:81",
+    "110:2313",
+    "110:2314",
+    "110:2323",
+    "110:2329",
+    "110:2336"
+  ],
+  "changes": {
+    "componentSet": {
+      "id": "60:85",
+      "variants": [
+        {
+          "id": "60:67",
+          "key": "Checkbox/Off",
+          "properties": {
+            "Checked": "false",
+            "State": "Default"
+          },
+          "controlId": "60:68"
+        },
+        {
+          "id": "60:69",
+          "key": "Checkbox/On",
+          "properties": {
+            "Checked": "true",
+            "State": "Default"
+          },
+          "controlId": "60:70"
+        },
+        {
+          "id": "60:73",
+          "state": "Focus / unchecked",
+          "properties": {
+            "Checked": "false",
+            "State": "Focus"
+          },
+          "controlId": "60:74",
+          "focusRingId": "110:2306"
+        },
+        {
+          "id": "60:75",
+          "state": "Focus / checked",
+          "properties": {
+            "Checked": "true",
+            "State": "Focus"
+          },
+          "controlId": "60:76",
+          "focusRingId": "110:2309"
+        },
+        {
+          "id": "60:79",
+          "state": "Disabled / unchecked",
+          "properties": {
+            "Checked": "false",
+            "State": "Disabled"
+          }
+        },
+        {
+          "id": "60:81",
+          "state": "Disabled / checked",
+          "properties": {
+            "Checked": "true",
+            "State": "Disabled"
+          }
+        }
+      ],
+      "componentSetPreserved": true,
+      "registeredKeysOnly": [
+        "Checkbox/Off",
+        "Checkbox/On"
+      ],
+      "geometry": {
+        "controlBox": "Default Off/On and Focus Off/On controls are 16×16; width and height bind to VariableID:7:5 (Layout/checkbox/size).",
+        "focusFootprint": "Focus master roots hug at 24×24 to contain the 16×16 control and visible 2px offset, 2px accent outline. Root has 4px Auto Layout padding; outline rectangle is 20×20 at x2/y2 with 2px outside stroke and 5px radius.",
+        "internalLayout": "Horizontal Auto Layout; zero spacing token VariableID:6:258; no GRID.",
+        "radius": "3px, bound to VariableID:6:252 (Layout/radius/small).",
+        "border": "1px, bound to VariableID:6:255 (Layout/border/default).",
+        "noFixedRowOrLabelHeights": true
+      },
+      "tokenBindings": {
+        "offFill": "VariableID:6:208 (Theme/color/surface)",
+        "offBorder": "VariableID:6:212 (Theme/color/track)",
+        "onFillAndBorder": "VariableID:6:220 (Theme/color/accent)",
+        "focusRing": "VariableID:6:220 (Theme/color/accent)",
+        "indicator": "VariableID:6:223 (Theme/color/accent-ink)",
+        "zeroSpacing": "VariableID:6:258 (Spacing/none)"
+      },
+      "indicators": {
+        "defaultOnFrame": "110:2304",
+        "defaultOnVector": "110:2305",
+        "focusOnFrame": "110:2307",
+        "focusOnVector": "110:2308",
+        "dimensions": "11×11 source glyph size; Figma vector effective stroke is 1.375px (source Lucide strokeWidth 3 scaled from 24px).",
+        "glyph": "Check",
+        "sharedIconMastersModified": false
+      },
+      "layoutMode": "NONE",
+      "layout": "Canvas positioning with nested H/V Auto Layout retained inside each component; no GRID",
+      "canvasPositions": {
+        "60:67": {
+          "x": 0,
+          "y": 0
+        },
+        "60:69": {
+          "x": 40,
+          "y": 0
+        },
+        "60:73": {
+          "x": 0,
+          "y": 40
+        },
+        "60:75": {
+          "x": 40,
+          "y": 40
+        },
+        "60:79": {
+          "x": 0,
+          "y": 80
+        },
+        "60:81": {
+          "x": 40,
+          "y": 80
+        }
+      },
+      "variantIdsPreserved": true
+    },
+    "documentation": {
+      "pageId": "6:271",
+      "pageName": "Components — Core",
+      "boardId": "60:57",
+      "boardName": "Checkbox",
+      "position": {
+        "x": 1120,
+        "y": 3806
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "heightSizing": "HUG",
+        "width": 1048,
+        "height": 992,
+        "clipsContent": false
+      },
+      "statusInstanceId": "60:60",
+      "status": "Code ahead",
+      "sourcePath": "apps/cms/src/components/atoms/checkbox.tsx",
+      "introId": "60:64",
+      "standaloneEditableCodeExampleId": "60:65",
+      "editableCodeTextId": "I60:65;38:57",
+      "comparisonFrameId": "60:88",
+      "sourceOnlyIndeterminateRowId": "110:2314",
+      "sourceOnlyPreview": "Static 16px Minus illustration and explicit note that no registered Figma variant key exists.",
+      "unsupportedStateTreatment": "Removed the Disabled row from the component comparison; existing Disabled master variants 60:79 and 60:81 remain untouched and are documented as unsupported by this wrapper's public API.",
+      "composition": {
+        "frameId": "110:2323",
+        "titleTextId": "110:2324",
+        "noteTextId": "110:2325",
+        "tablePreviewId": "110:2326",
+        "liveHeaderCheckboxInstanceId": "110:2329",
+        "codeExampleInstanceId": "110:2336",
+        "context": "Matches record-table.tsx:130 live Select all header checkbox. Notes that focusable body rows draw an aria-hidden visual mirror rather than nesting another Checkbox."
+      },
+      "newTextBindings": {
+        "110:2313": "VariableID:6:217 Theme/color/text-secondary",
+        "110:2316": "VariableID:6:216 Theme/color/text-primary",
+        "110:2322": "VariableID:6:217 Theme/color/text-secondary",
+        "110:2324": "VariableID:6:216 Theme/color/text-primary",
+        "110:2325": "VariableID:6:217 Theme/color/text-secondary",
+        "110:2331": "VariableID:6:216 Theme/color/text-primary",
+        "110:2335": "VariableID:6:216 Theme/color/text-primary"
+      },
+      "layouts": "All new composition and preview content uses nested HORIZONTAL/VERTICAL Auto Layout, HUG content sizing, and no actual GRID.",
+      "accessibilityTextId": "60:64",
+      "accessibilityGuidance": "No text/children slot is exposed, so provide an accessible name with ariaLabel.",
+      "introHeight": 48
+    }
+  },
+  "sourceParity": {
+    "publicAPI": "Named Checkbox export only; controlled checked and onChange required; ariaLabel, className, and indeterminate optional. No children, disabled, ref, or other native props added.",
+    "useSite": "<Checkbox ariaLabel=\"Select all\" checked={allSelected} indeterminate={someSelected && !allSelected} onChange={onToggleSelectAll} />",
+    "focus": "Shared focusRing is CSS :focus-visible, 2px accent outline with 2px offset. It adds no React focus prop.",
+    "indeterminate": "Source supports a Minus state, documented as source-only because it has no assigned Figma component key.",
+    "disabled": "Legacy Disabled variants remain in the component set but are not represented in source API or docs comparison rows.",
+    "syncStatus": "Code ahead is truthful: source exposes indeterminate without a registered Figma key, while legacy Disabled master variants remain.",
+    "accessibility": "ariaLabel is optional in the type; the doc explicitly tells callers to provide an accessible name because no text/children slot is exposed."
+  },
+  "structuralVerification": {
+    "pageAndDocResolved": true,
+    "docSectionDoesNotOverlapSelect": true,
+    "inspectedDocPlacement": "Checkbox at x1120,y3806; neighbor ScrollArea at x0,y3806; Select ends at y3724.",
+    "componentSetVariants": 6,
+    "documentedComparisonRows": [
+      "Default",
+      "Focus",
+      "Indeterminate · source-only"
+    ],
+    "focusControls": "60:74 and 60:76 are 16×16, each surrounded by a complete visible outline within the 24×24 focus footprint.",
+    "addedTextColorBindings": 7,
+    "screenshotVisualChecks": [
+      "Focus rings render as complete outlines around both unchecked and checked controls.",
+      "New labels and sample table text are readable against the dark surface.",
+      "Source-only indeterminate and live composed example are visible.",
+      "Code ahead status and source path are visible.",
+      "The refreshed master render shows all six component variants inside the set bounds after GRID removal.",
+      "Accessible-name guidance is visible in the doc intro."
+    ],
+    "componentSetLayout": "NONE (manual canvas positioning)",
+    "componentSetGridChildren": 0,
+    "componentSetChildrenRemainComponents": true,
+    "allSixVariantsWithin1000x108Bounds": true,
+    "variantCanvasPositions": {
+      "60:67": {
+        "x": 0,
+        "y": 0
+      },
+      "60:69": {
+        "x": 40,
+        "y": 0
+      },
+      "60:73": {
+        "x": 0,
+        "y": 40
+      },
+      "60:75": {
+        "x": 40,
+        "y": 40
+      },
+      "60:79": {
+        "x": 0,
+        "y": 80
+      },
+      "60:81": {
+        "x": 40,
+        "y": 80
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "path": "/tmp/three-acts-figma-triads/checkbox/checkbox-render.png",
+      "nodeId": "60:57",
+      "width": 1048,
+      "height": 992,
+      "description": "Final Checkbox section render after focus, contrast, placement, GRID, and accessible-name copy repairs."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/checkbox/checkbox-masters-after.png",
+      "nodeId": "60:85",
+      "width": 1000,
+      "height": 108,
+      "description": "All six Checkbox component variants in the no-GRID component set canvas layout."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/checkbox/checkbox-live-verify.png",
+      "nodeId": "60:57",
+      "width": 1048,
+      "height": 992,
+      "description": "Independent live screenshot; reviewer confirmed it matches the final design render."
+    }
+  ],
+  "changedNodeIds": [
+    "60:57",
+    "60:60",
+    "I60:60;56:18",
+    "I60:60;56:20",
+    "60:64",
+    "60:65",
+    "I60:65;38:57",
+    "60:67",
+    "60:68",
+    "60:69",
+    "60:70",
+    "60:73",
+    "60:74",
+    "60:75",
+    "60:76",
+    "60:88",
+    "110:2306",
+    "110:2309",
+    "110:2313",
+    "110:2314",
+    "110:2315",
+    "110:2316",
+    "110:2317",
+    "110:2318",
+    "110:2319",
+    "110:2320",
+    "110:2321",
+    "110:2322",
+    "110:2323",
+    "110:2324",
+    "110:2325",
+    "110:2326",
+    "110:2327",
+    "110:2328",
+    "110:2329",
+    "110:2331",
+    "110:2332",
+    "110:2333",
+    "110:2334",
+    "110:2335",
+    "110:2336",
+    "60:85",
+    "60:79",
+    "60:81"
+  ],
+  "createdNodeIds": [
+    "110:2305",
+    "110:2304",
+    "110:2306",
+    "110:2308",
+    "110:2307",
+    "110:2309",
+    "110:2313",
+    "110:2314",
+    "110:2315",
+    "110:2316",
+    "110:2317",
+    "110:2318",
+    "110:2319",
+    "110:2320",
+    "110:2321",
+    "110:2322",
+    "110:2323",
+    "110:2324",
+    "110:2325",
+    "110:2326",
+    "110:2327",
+    "110:2328",
+    "110:2329",
+    "110:2331",
+    "110:2332",
+    "110:2333",
+    "110:2334",
+    "110:2335",
+    "110:2336"
+  ],
+  "removedNodeIds": [
+    "60:71",
+    "60:77",
+    "60:113"
+  ],
+  "statePatch": {
+    "documentation": {
+      "Checkbox": "60:57"
+    },
+    "masters": {
+      "Checkbox": "60:85",
+      "Checkbox/Off": "60:67",
+      "Checkbox/On": "60:69"
+    },
+    "checkboxFocusVariants": {
+      "Checkbox/Off Focus": "60:73",
+      "Checkbox/On Focus": "60:75"
+    },
+    "checkboxDocumentationExamples": {
+      "root": "60:57",
+      "comparison": "60:88",
+      "sourceOnlyIndeterminate": "110:2314",
+      "recordTableComposition": "110:2323",
+      "headerCheckboxInstance": "110:2329",
+      "compositionCode": "110:2336"
+    },
+    "noGlobalLedgerOverwrite": true
+  },
+  "exclusions": [
+    "No product source code edited.",
+    "No Git staging or commits.",
+    "No tests or builds run."
+  ],
+  "repairLog": [
+    {
+      "issue": "Checkbox component set used prohibited GRID layout.",
+      "repair": "Set layoutMode=NONE and manually arranged all six COMPONENT children in two columns and three rows without reparenting or replacing variants.",
+      "verification": "Master render shows all six states; all child IDs and types are preserved; canvas positions fit within the existing 1000×108 set bounds."
+    },
+    {
+      "issue": "Documentation described ariaLabel as optional without explaining how callers name this control.",
+      "repair": "Added a source-backed note that the wrapper has no text/children slot and callers should provide an accessible name with ariaLabel.",
+      "verification": "Rendered doc intro visibly includes the naming guidance; body text is HUG and grows to 48px."
+    }
+  ],
+  "independentVerification": {
+    "status": "PASS",
+    "artifact": "/tmp/three-acts-figma-triads/checkbox/verify.json"
+  }
+}

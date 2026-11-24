@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "task": "markdown_control",
+  "role": "verify",
+  "status": "INCONCLUSIVE",
+  "summary": "The persistent source contract was reviewed and the verification criteria are ready, but the fresh design handoff and independent live Figma evidence are unavailable. No PASS is claimed.",
+  "sourceArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_control/code.json",
+    "sha256": "65d4b5816681628e95bb934495c679b9c7f8e68252acdf772222dda0f9a76174",
+    "status": "reviewed"
+  },
+  "designArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_control/design.json",
+    "status": "not-produced"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "independentLiveReads": [],
+    "blockingEvidence": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/markdown_control/component-search.json",
+      "error": "Cannot connect to Figma Desktop at ws://localhost:9231. No design changes or live reads were performed for this review."
+    }
+  },
+  "sourceCriteriaPrepared": [
+    "One named MarkdownControl wrapper with field, value, onChange, optional readOnly, and optional error; no public children, slots, or compound API.",
+    "Editable anatomy: FormField label/help, Source heading and helper, controlled textarea, Preview heading, rendered Markdown output. Read-only omits source editing and the Preview heading while retaining field metadata, error, and rendered preview; required marker is suppressed.",
+    "Source and preview headings use source typography: 11.5px with 20px line height and semibold headings. Theme/color/text binding is required for Source and Preview text.",
+    "Textarea is full-width with 144px minimum height, HUG parent sizing, native default row behavior, no auto-grow on typing, vertical manual resize, JetBrains Mono 11.5px/20px, and shared 8px horizontal/4px vertical padding. The 4px vertical padding corresponds to py-1.",
+    "Source group and FormField gaps are 6px; source title/helper row gap is 8px; preview child gap is 12px; outer FormField trailing margin is 16px unless last-child styling applies.",
+    "Preview uses react-markdown and remark-gfm. GFM table has no authored border, divider, cell padding, or row gap; raw HTML is skipped. Sample should show source-backed table, task-list, and strikethrough output.",
+    "Where the existing FormField and Textarea masters support the composition, use linked child instances rather than duplicated manual substitutes; audit actual child main-component IDs.",
+    "Verify actual master and documentation ancestry, CodeSync source/status, current render, recursive HUG sizing, no native GRID, and absence of fixed content heights."
+  ],
+  "pendingReview": [
+    "Fresh designer design.json revision and handoff render exports.",
+    "Independent current live reads of master 10:579 and documentation frame 67:1331 under their actual pages, including ancestry and current node IDs.",
+    "Live inspection of heading typography and Theme/color/text bindings, textarea min-height and vertical padding, FormField/Textarea linked instances, and table stroke/divider/padding rules.",
+    "Recursive no-GRID and fixed-content-height audit, HUG/fill sizing review, source/status/API review, and fresh master/documentation PNG exports."
+  ],
+  "nextAction": "Resume the independent live review after Figma Desktop Bridge reconnects and the designer supplies a fresh design.json. Update this report with current native evidence; do not reuse pre-reboot evidence."
+}

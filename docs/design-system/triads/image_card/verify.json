@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "agent": "/root/component_triads/image_card_verify",
+  "task": "image_card",
+  "status": "PASS",
+  "finalReview": true,
+  "independent": true,
+  "sourceContract": {
+    "path": "output/figma/.triad-runtime/image_card/code.json",
+    "sha256": "f8663054b9352bcaf060dbb944cabe8fbff868a9de3e3fcc6a6b2b32f296b2f6",
+    "artifactRevision": 1,
+    "status": "complete",
+    "primarySource": {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "sha256": "824cc9f373a549df70f9ca936dd3a8b87d809b66f7526d1e87e6c79055a9ec2e",
+      "lines": "1-162"
+    },
+    "sourceHashMatchesWorkspace": true
+  },
+  "designHandoff": {
+    "path": "output/figma/.triad-runtime/image_card/design.json",
+    "sha256": "2ed5897f13f67c05b79645aad831a0da49292b541122d69735f4829bc1843be5",
+    "artifactRevision": 3,
+    "status": "complete",
+    "codeContractSha256": "f8663054b9352bcaf060dbb944cabe8fbff868a9de3e3fcc6a6b2b32f296b2f6",
+    "codeContractMatches": true,
+    "handoffReady": true
+  },
+  "transport": {
+    "kind": "shared native Desktop Bridge broker",
+    "invocation": "scripts/figma/triads/desktop-call.mjs",
+    "owner": "/root/component_triads/image_card_verify",
+    "lease": "Broker owned GLOBAL lease for every call. No direct MCP call, manual lock, or Figma mutation.",
+    "primaryFileKey": "KYhh7BX4OwVVbUPkaRwN7Z"
+  },
+  "liveEvidence": {
+    "search": {
+      "responseFile": "output/figma/.triad-runtime/image_card/verify-search-response.json",
+      "sha256": "57fe92da3da9728685e5f91f5310588b3cc2dd09f536230fc6622a58de9d0f82",
+      "success": true,
+      "matches": [
+        {
+          "name": "ImageCard",
+          "nodeId": "10:418",
+          "type": "component",
+          "defaultSize": {
+            "width": 1000,
+            "height": 134
+          }
+        },
+        {
+          "name": "ImageCard / Narrow",
+          "nodeId": "21:249",
+          "type": "component",
+          "defaultSize": {
+            "width": 1000,
+            "height": 242
+          }
+        },
+        {
+          "name": "ImageCard / No alt text",
+          "nodeId": "36:413",
+          "type": "component",
+          "defaultSize": {
+            "width": 1000,
+            "height": 80
+          }
+        }
+      ]
+    },
+    "masters": {
+      "pageId": "60:2",
+      "pageName": "Masters",
+      "responseFile": "output/figma/.triad-runtime/image_card/verify-masters-live-response-r2.json",
+      "sha256": "7dbd6034635723b47e97f4f295f9d36102f95a449f1d98124d21c087d707cffd",
+      "rawBrokerResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101332151-acbf288a-9417-4515-ae70-04221b864553.json",
+      "capturedAt": "2026-11-08T01:28:52.460Z",
+      "renders": {
+        "wrapper": "output/figma/.triad-runtime/image_card/verify-masters-wrapper-r2.png",
+        "default": "output/figma/.triad-runtime/image_card/verify-masters-default-r2.png",
+        "narrow": "output/figma/.triad-runtime/image_card/verify-masters-narrow-r2.png",
+        "noAlt": "output/figma/.triad-runtime/image_card/verify-masters-noalt-r2.png"
+      },
+      "renderSha256": {
+        "wrapper": "e75d3f071d62bdb7422734852adaa53ed98836dcbd29d6b24eaf696116ba4bd9",
+        "default": "1ecec2aaede12251d009e7da6bccededa2146676a11fd9ccd909fb6215ce3fc9",
+        "narrow": "4814f1a79ce88741782cb753fae8b91e0224103d95076959b592916ed7e918c0",
+        "noAlt": "b9492f9c278334f629dbb518fe03abe76f4c559246526ff2aea99c6c5f4bada7"
+      }
+    },
+    "fields": {
+      "pageId": "6:272",
+      "pageName": "Components — Fields",
+      "responseFile": "output/figma/.triad-runtime/image_card/verify-fields-live-response-r2.json",
+      "sha256": "aa92a1bc96b2380a2f714e9dcf807a3d3cd69bae4c5c9c5be6168d762d758539",
+      "rawBrokerResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101347424-c47eed46-23f6-425d-90d0-402d13a50ca8.json",
+      "capturedAt": "2026-11-08T01:29:07.777Z",
+      "render": "output/figma/.triad-runtime/image_card/verify-fields-full-r2.png",
+      "renderSha256": "f6980844a28543aaca695ae1676b497cb09e02f77d9c2a571182fa462724475c"
+    },
+    "priorVisibilityAudit": {
+      "responseFile": "output/figma/.triad-runtime/image_card/verify-narrow-icon-visibility-response.json",
+      "sha256": "0c3f76f9349ed46f4db2efe230d32dd99e9fee6a93bb77e4e4abd8bba84f98bc",
+      "rawBrokerResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794100815731-6e6cd2a9-b61f-4bde-9b26-36f56ac08fef.json",
+      "render4x": "output/figma/.triad-runtime/image_card/verify-narrow-icon-visibility-4x.png"
+    }
+  },
+  "checks": {
+    "contractIntegrity": {
+      "result": "PASS",
+      "details": "Current durable code.json and image-card.tsx SHA-256 values match the revision 3 design handoff. The source exposes one ImageCard named export and no public children/slot/width/height/variant API; it composes AssetTile members internally."
+    },
+    "nativeIdentityAndAncestry": {
+      "result": "PASS",
+      "details": "Independent live Masters read confirms components 10:418, 21:249 and 36:413 each descend through ImageCard / Master 67:952 to Masters 60:2. Fields root 67:942 descends to page 6:272; documented samples 67:955, 67:993, 67:1031 resolve to their mapped masters."
+    },
+    "linkedCompositionAndImageSlots": {
+      "result": "PASS",
+      "details": "Default and NoAlt use linked AssetTile.Root main 62:3313. Narrow uses helper main 74:744, whose instance is labeled “Figma internal”. Every preview is linked to AssetTile.Preview main 62:3340; each image slot contains the same seeded 1600×1000 image hash cbdd72f4f710ab55d10a0f6b496c4812467a34d0 in FIT mode."
+    },
+    "ratioAndNoAlt": {
+      "result": "PASS",
+      "details": "The 1600×1000 source ratio is 1.6. Live Preview bounds are 185.6×116, 160×100 and 99.2×62, all ratio 1.6. Visual exports show the image in every specimen. The NoAlt specimen removes the visible caption/input; its label and docs describe showAltText={false}, while source img alt remains image.alt ?? \"\"."
+    },
+    "narrowResponsive": {
+      "result": "PASS",
+      "details": "Source always sets stackOnNarrow and the breakpoint is 520px. The documented Narrow instance is 242×242 FIXED-width/HUG-height, providing a bounded viewport below the breakpoint; visual evidence shows the centered 160×100 preview above the stacked Details. The private Stacked helper is accurately disclosed and is not presented as a React export or prop."
+    },
+    "tokens": {
+      "result": "PASS_WITH_SCOPE_NOTE",
+      "details": "Native recursive audits resolve 27 direct variable aliases on the three Masters and 33 in the Fields subtree across Theme, Layout, Spacing and Base collections. Alias references cover the visible color, border, radius, spacing, sizing and typography roles. The audit records bound aliases and their default values; it does not recursively dereference every alias to a terminal palette variable."
+    },
+    "hugSizing": {
+      "result": "PASS",
+      "details": "Masters are 1000×134, 1000×242 and 1000×80, all vertical Auto Layout with horizontal FILL and vertical HUG. Fields frame is 1048×988 vertical/HUG; examples are 984×134 FILL/HUG, 242×242 FIXED/HUG, and 984×80 FILL/HUG."
+    },
+    "gridAndFixedGeometry": {
+      "result": "PASS",
+      "details": "Native recursion reports zero GRID nodes in each master and the 119-node Fields subtree. Fixed geometry is limited to 16×16 icon frames and the approved 160×100 narrow Preview viewport; no outer card or content height is fixed."
+    },
+    "codeSyncAndDocs": {
+      "result": "PASS",
+      "details": "Live CodeSync 67:945 shows Status=Design ahead and Source=apps/cms/src/components/atoms/image-card.tsx. The description explains the private Figma-only responsive helper, shows NoAlt behavior, and accurately describes the ≤520px stack. The JSX example uses supported ImageCard props. The full Fields export is readable and unclipped."
+    },
+    "sourceActionIconIdentity": {
+      "result": "PASS",
+      "details": "Replace and Delete actions are visibly enabled in all three masters. Narrow actions have Show icon=true and visible 16×16 frames linked to RefreshCw 17:96 and Trash2 17:104. Their source call sites render 13px glyphs while the shared catalog masters are 16px/1px optical stroke; that difference is accurately documented as design-ahead."
+    },
+    "visualRenders": {
+      "result": "PASS",
+      "details": "Fresh independent PNG exports from both Masters and Fields pages were inspected. Masters show all three populated image variants; Narrow visibly shows both action glyphs. Fields render shows all three specimens, visible Narrow glyphs, 242px responsive viewport, source/status, helper disclosure, code example and no-alt sample."
+    }
+  },
+  "defects": [
+    {
+      "id": "narrow-action-icons-hidden",
+      "severity": "blocking",
+      "status": "resolved-and-independently-rechecked",
+      "history": "The first independent Masters export found Show icon=false on both Narrow actions and text-only buttons. Designer corrected the two component-property overrides. Fresh native response 0001794101332151-acbf288a-9417-4515-ae70-04221b864553 confirms Show icon=true, visible icon frames, RefreshCw 17:96 and Trash2 17:104; the re-export visibly shows both glyphs.",
+      "evidence": "output/figma/.triad-runtime/image_card/verify-masters-live-response-r2.json and output/figma/.triad-runtime/image_card/verify-masters-narrow-r2.png",
+      "required": "None; correction was live and confirmed in the final independent re-read."
+    }
+  ],
+  "nextStep": "None. Final independent native and visual review passed.",
+  "noMutations": true,
+  "tests": "Not run; read-only verification only.",
+  "reviewNotes": {
+    "independentLiveReads": true,
+    "freshRendersInspected": true,
+    "finalHandoffSha256": "2ed5897f13f67c05b79645aad831a0da49292b541122d69735f4829bc1843be5",
+    "priorDefectResolved": true,
+    "initialSyntaxFailure": "One prepared request failed before Figma execution because of a local JavaScript syntax error. The corrected request was then run successfully; it caused no Figma state change.",
+    "noProductCodeOrFigmaMutation": true
+  }
+}

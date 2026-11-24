@@ -1,0 +1,141 @@
+{
+  "artifact": "figma-triad-verification",
+  "schemaVersion": 1,
+  "role": "verify",
+  "task": "markdown_preview",
+  "status": "FAIL",
+  "verifiedAt": "2026-11-08",
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "primarySourcePath": "apps/cms/src/components/editor/markdown-preview.tsx",
+    "primarySourceSha256": "a7304d1ea9bd0d49dec62fdc4556f17a39ae6b38639a4e9ebdb877dbb81eee0b",
+    "codeArtifactPath": "code.json",
+    "codeArtifactSha256": "3587765547b1cdf63b8e076ea16af12baa16828168dbf74532a3d4ef2d16569b",
+    "designArtifactPath": "design.json",
+    "designArtifactSha256": "a05ad16326d0c3bee86657d9fa9b9bb122c38e32e1224ed2c969dd166f8ddac4"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "nativeReadOnly": true,
+    "transport": "shared desktop broker",
+    "nodeIds": {
+      "component": "170:7735",
+      "masterFrame": "170:7425",
+      "docsFrame": "170:8166",
+      "renderedExample": "170:8179",
+      "codeSync": "170:8169",
+      "codeExample": "170:8176"
+    }
+  },
+  "evidence": {
+    "nativeCalls": [
+      {
+        "purpose": "live structure, ancestry, token bindings, collections, properties, sizing and recursive audit",
+        "request": "verify-live-audit.request.json",
+        "response": "verify-live-audit.response.json",
+        "nativeSuccess": true,
+        "warning": null,
+        "capturedAt": "2026-11-08T01:56:07.265Z",
+        "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z"
+      },
+      {
+        "purpose": "independent list-row layout inspection",
+        "request": "verify-list-layout.request.json",
+        "response": "verify-list-layout.response.json",
+        "nativeSuccess": true,
+        "warning": null,
+        "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z"
+      },
+      {
+        "purpose": "independent source style and token check",
+        "request": "verify-style-details.request.json",
+        "response": "verify-style-details.response.json",
+        "nativeSuccess": true,
+        "warning": null,
+        "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z"
+      },
+      {
+        "purpose": "fresh docs/preview render capture",
+        "request": "verify-docs-screenshot.request.json",
+        "response": "verify-docs-screenshot.response.json",
+        "nativeSuccess": true,
+        "warning": null,
+        "nodeId": "170:8166",
+        "captureSource": "plugin_export_async",
+        "png": "verify-docs.png",
+        "pngSha256": "54e2206ccddabdffcda358e7b6577ce59a64a5c6dc4663f1d593e7e098308911"
+      }
+    ],
+    "currentPreviewScreenshot": {
+      "path": "verify-docs.png",
+      "nodeId": "170:8166",
+      "dimensions": [
+        1048,
+        1497
+      ],
+      "review": "Readable current documentation specimen and rendered MarkdownPreview at 984px instance width; short list items do not expose the fixed-row wrapping defect visually."
+    }
+  },
+  "checks": [
+    {
+      "id": "public-api-and-code-sync",
+      "status": "PASS",
+      "evidence": "Live component has no Figma component properties; docs code example is <MarkdownPreview source={markdown} />. CodeSync exposes Source#38:4=apps/cms/src/components/editor/markdown-preview.tsx and Status=Synced. Preview instance 170:8179 resolves to 170:7735."
+    },
+    {
+      "id": "ancestry",
+      "status": "PASS",
+      "evidence": "Live ancestry: component 170:7735 -> master 170:7425 -> Masters PAGE 60:2. Docs frame 170:8166 -> Components — Fields PAGE 6:272; rendered instance 170:8179 is nested under docs and resolves to master 170:7735."
+    },
+    {
+      "id": "root-sizing-and-flow",
+      "status": "PASS",
+      "evidence": "Root 170:7735 is VERTICAL Auto Layout, 12px gap (VariableID:6:262), horizontal FILL, vertical HUG, transparent, unclipped, with no minimum/maximum sizing. Recursive audit reports gridNodes=[] and minMaxNodes=[]."
+    },
+    {
+      "id": "tokens-and-typography",
+      "status": "PASS",
+      "evidence": "Live bindings match source: Inter 11.5/20, JetBrains Mono 11.5/20, text/accent/surface/strong-line aliases, 8px code padding, 3px radius, and 24px list indent. Link 170:7817 is underlined with accent alias VariableID:6:220; code frame 170:7831 uses surface alias VariableID:6:208, Spacing/sm, Layout/radius/small. Four expected collections and four relevant text styles were present."
+    },
+    {
+      "id": "rendered-specimen",
+      "status": "PASS",
+      "evidence": "Fresh plugin_export_async capture of docs frame 170:8166 is saved as verify-docs.png. The title, source/status, usage, rendered CommonMark/GFM specimen, and caller-boundary notes are legible. Current static examples are a visual specimen rather than live React execution."
+    },
+    {
+      "id": "variable-height-list-items",
+      "status": "FAIL",
+      "severity": "major",
+      "evidence": "Live list audit: ordered rows 170:7822/170:7825 and GFM task rows 170:7844/170:7849 are layoutMode NONE, layoutSizingVertical FIXED, height 20px. Their list parents 170:7821/170:7843 are vertical HUG containers that advance each following row by the fixed 20px. Text children include 170:7824 and 170:7852 with textAutoResize HEIGHT, but their parent rows remain fixed at 20px. With source whitespace-normal and arbitrary Markdown input, a wrapped item may extend outside its row and overlap the next item; the current short sample does not demonstrate this at render time."
+    }
+  ],
+  "findings": [
+    {
+      "id": "MDPREVIEW-001",
+      "severity": "major",
+      "status": "open",
+      "summary": "Ordered and GFM task list item wrappers are manually positioned fixed-height rows.",
+      "affectedNodeIds": [
+        "170:7822",
+        "170:7825",
+        "170:7844",
+        "170:7849"
+      ],
+      "relatedTextNodeIds": [
+        "170:7824",
+        "170:7827",
+        "170:7848",
+        "170:7852"
+      ],
+      "expected": "Each Markdown list item row flows horizontally and HUGs its content height; marker/checkbox geometry remains intrinsic, and the label can wrap while subsequent rows flow after it.",
+      "observed": "The four item frames use layoutMode NONE and vertical FIXED at 20px. Their text labels use HEIGHT auto-resize and sit inside fixed 20px rows; following rows remain positioned by fixed sibling heights.",
+      "impact": "Multiline or narrow-width Markdown list items can overflow their row and overlap adjacent content. This diverges from the source’s whitespace-normal, arbitrary Markdown output.",
+      "recommendedRepair": "Use horizontal Auto Layout and vertical HUG for list item wrappers, keep marker/checkbox dimensions intrinsic, make label width fill and height content-driven, and preserve source-backed 24px outer list indent. Include a multiline/wrapping sample in the refreshed screenshot if practical."
+    }
+  ],
+  "limitations": [
+    "Figma’s editable specimen is not an execution of react-markdown. The native audit verifies component structure and visual sample, not browser rendering of every Markdown input.",
+    "The current sample uses short list labels, so the open defect is established from live native sizing/flow structure and source wrapping behavior rather than a visible overlap in this screenshot."
+  ],
+  "conclusion": "Native ancestry, API metadata, tokens, root sizing, and current visual specimen pass. The fixed-height ordered/task list rows fail responsive content sizing, so this component is not accepted pending designer repair and fresh independent verification."
+}

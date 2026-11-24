@@ -1,0 +1,457 @@
+{
+  "artifact": "design",
+  "task": "glyph_image",
+  "revision": 2,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-08T01:17:13.631Z",
+  "decision": "preserved the Icon/Image master and added a source-backed FileDropZone caller specimen using the shared linked master",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "target": {
+      "id": "17:82",
+      "name": "Icon/Image",
+      "type": "COMPONENT",
+      "width": 16,
+      "height": 16
+    },
+    "scopeResolution": {
+      "readScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "reason": "Final live audit confirms the owned Image section and composed sample are descendants of the registered Icons page."
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestry": [
+      {
+        "id": "17:82",
+        "name": "Icon/Image",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:35",
+        "name": "Icon/Image",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:911",
+        "name": "Icon row 2",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "inspectedIds": [
+      "46:79",
+      "47:2",
+      "152:6531",
+      "152:6550",
+      "152:6551",
+      "170:6553",
+      "I170:6553;132:3860",
+      "152:6536",
+      "17:82",
+      "17:83",
+      "17:84",
+      "17:85",
+      "17:86",
+      "10:409",
+      "132:3866",
+      "10:416",
+      "47:12",
+      "47:35"
+    ],
+    "changedIds": [
+      "47:2",
+      "152:6531",
+      "170:6553",
+      "152:6536",
+      "152:6550",
+      "152:6535",
+      "152:6541",
+      "152:6542",
+      "152:6543"
+    ],
+    "statePatches": [
+      {
+        "id": "152:6531",
+        "change": "Kept the Image-owned section ID and updated its composition by replacing the hand-built FileDropZone card with the linked FileDropZone instance; section grew from 326px to 346px."
+      },
+      {
+        "id": "170:6553",
+        "change": "Reused the exact FileDropZone instance created during the first interrupted request; main component is 10:409, inserted under the Image section at FILL/HUG."
+      },
+      {
+        "id": "152:6536",
+        "change": "Preserved the existing Icon/Image instance and moved it into the linked FileDropZone Icon slot at 20×20."
+      },
+      {
+        "id": "152:6550",
+        "change": "Extended Image-owned sizing/color/source note with shared source-wrapper spacing facts."
+      },
+      {
+        "id": "152:6535",
+        "change": "Removed the old hand-built FileDropZone frame after preserving the Image instance."
+      },
+      {
+        "id": "152:6541",
+        "change": "Removed old manually typed title child when removing the hand-built card."
+      },
+      {
+        "id": "152:6542",
+        "change": "Removed old manually typed subtitle child when removing the hand-built card."
+      },
+      {
+        "id": "152:6543",
+        "change": "Removed old direct Browse button instance when removing the hand-built card."
+      },
+      {
+        "id": "47:2",
+        "change": "Auto-layout board reflowed with the Image section height increase; no sibling section nodes were manually changed."
+      }
+    ],
+    "screenshot": {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-catalog-cell.png",
+      "nodeId": "47:35",
+      "dimensions": "131x40 at 2× export",
+      "observed": "Fresh live catalog cell export shows the 16px Image glyph and Image label without clipping."
+    },
+    "glyphOnlyScreenshot": {
+      "file": null,
+      "observed": "Not separately exported in this revision; current catalog-cell and composed-section exports are attached."
+    },
+    "transport": "shared-native-desktop",
+    "sectionScreenshot": {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-image-section.png",
+      "nodeId": "152:6531",
+      "dimensions": "1216x346 at 1× export",
+      "observed": "Fresh live export shows a linked FileDropZone instance with the Image glyph in its Icon slot, source title/subtitle/Browse arrangement, caller note, and JSX snippet."
+    },
+    "catalogScreenshot": {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-catalog.png",
+      "nodeId": "47:12",
+      "dimensions": "1216x328 at 1× export"
+    },
+    "boardScreenshot": {
+      "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-icons-board.png",
+      "nodeId": "47:2",
+      "dimensions": "1280x6398 at 0.5× export"
+    }
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "publicExports": [
+        "Image",
+        "ImageIcon",
+        "LucideImage"
+      ],
+      "implementationExport": "Image",
+      "viewBox": "0 0 24 24",
+      "width": 24,
+      "height": 24,
+      "defaultStrokeWidth": 2,
+      "stroke": "currentColor",
+      "linecap": "round",
+      "linejoin": "round",
+      "sourcePrimitives": [
+        "rect width=18 height=18 x=3 y=3 rx=2 ry=2",
+        "circle cx=9 cy=9 r=2",
+        "path m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
+      ]
+    },
+    "liveMaster": {
+      "componentId": "17:82",
+      "wrapper": {
+        "id": "17:83",
+        "type": "FRAME",
+        "width": 16,
+        "height": 16,
+        "fillVisible": false,
+        "clipsContent": true
+      },
+      "childVectors": [
+        {
+          "id": "17:84",
+          "x": 2,
+          "y": 2,
+          "width": 12,
+          "height": 12,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:85",
+          "x": 4.666654,
+          "y": 4.666654,
+          "width": 2.666667,
+          "height": 2.666667,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:86",
+          "x": 4,
+          "y": 7.552284,
+          "width": 10,
+          "height": 6.447715,
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        }
+      ],
+      "geometryMapping": "At 16/24 scale, the source rect maps to a 12x12 rounded outline at (2,2) with 1.333px radius; the circle maps to a 2.667px diameter outline centered at (6,6); and the landscape path starts at (14,10), follows the scaled 2.057px diagonal and 1.333px arc geometry, and terminates at (4,14). The native path data and bounds align with these scaled source primitives.",
+      "primitiveCount": "3 source elements / 3 native vector nodes"
+    },
+    "sourceStatus": "Design ahead of source sizing: CMS callsites use 20px and 22px with Lucide's default 2-unit stroke (about 1.67px and 1.83px at those sizes); the canonical Figma catalog master is 16x16 with a 1px optical stroke."
+  },
+  "tokenBindings": [
+    {
+      "property": "stroke color on vector 17:84",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text (color/text)",
+      "evidence": "Live stroke paint boundVariables.color ID; shared Icons PASS resolves the shared foreground variable."
+    },
+    {
+      "property": "stroke color on vector 17:85",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text (color/text)",
+      "evidence": "Live stroke paint boundVariables.color ID; shared Icons PASS resolves the shared foreground variable."
+    },
+    {
+      "property": "stroke color on vector 17:86",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text (color/text)",
+      "evidence": "Live stroke paint boundVariables.color ID; shared Icons PASS resolves the shared foreground variable."
+    }
+  ],
+  "sourceProof": {
+    "componentSource": "The installed Lucide Image module defines a 24-unit icon with one rect, one circle, and one path; the public Image, ImageIcon, and LucideImage names point to the same implementation.",
+    "runtimeDefaults": "Lucide runtime uses a 24x24 viewBox, stroke=currentColor, strokeWidth=2, and round caps and joins.",
+    "donorParity": "scripts/figma/icons.json contains the same three Image primitives; its static black stroke is a donor placeholder, not the runtime product color.",
+    "sharedCatalogProof": "Icons code revision 2, design revision 3, and independent verification PASS establish the 16x16/1px canonical catalog target, source primitive-count parity, preserved vector geometry, and shared Theme/color/text binding. This role independently confirmed the Image vectors, bounds, round strokes, and live token IDs."
+  },
+  "catalogDocumentation": {
+    "sharedIconsDesignRevision": 3,
+    "sharedIconsVerification": "PASS",
+    "placement": "Icon/Image remains in the Icons catalog; the new source-backed caller example is in its distinct Image-owned section on the existing Icons board.",
+    "callerContexts": "The section demonstrates Image as the decorative 20px FileDropZone icon. The source contract records 20px dropzone and 22px preview-fallback contexts, including AssetControl and ImageCard."
+  },
+  "ownership": {
+    "owned": [
+      "Icon/Image master 17:82 and its existing three native vectors"
+    ],
+    "changedIds": [
+      "47:2",
+      "152:6531",
+      "170:6553",
+      "152:6536",
+      "152:6550",
+      "152:6535",
+      "152:6541",
+      "152:6542",
+      "152:6543"
+    ],
+    "preserved": [
+      "Icon/Image master identity 17:82",
+      "existing three vector IDs 17:84, 17:85 and 17:86",
+      "shared foreground Theme/color/text binding VariableID:6:216",
+      "catalog membership and all sibling sections",
+      "shared FileDropZone master 10:409 and Browse wrapper 132:3866"
+    ],
+    "note": "The Image instance was moved into the Icon slot of a linked FileDropZone instance; no Image master or shared FileDropZone master mutation was made."
+  },
+  "validation": {
+    "targetResolvesAndNameMatches": "PASS — live node 17:82 is COMPONENT Icon/Image.",
+    "requestedPageMatchesActualAncestor": "PASS — section 152:6531 and catalog glyph 17:82 resolve to PAGE 46:79 (Icons).",
+    "sourceGeometryAndPrimitiveParity": "PASS — rect, circle, and path are represented by three native vectors with 16/24-scaled bounds and matching contours.",
+    "canonicalDimensionsAndOpticalStroke": "PASS — master is 16x16; all three vectors use 1px strokes with ROUND caps and joins and no fills.",
+    "sharedForegroundVariable": "PASS — each live vector stroke binds to VariableID:6:216; shared Icons verification resolves it as Theme/color/text / color/text.",
+    "sourceSizingMismatchTruthful": "PASS — canonical catalog target stays 16×16/1px; source callsites at 20px and 22px use Lucide default 2-unit stroke.",
+    "screenshotReview": "PASS — fresh section, catalog, catalog-cell, and full-board renders were captured and reviewed.",
+    "mutations": "Only the owned Image section/sample/note changed: the original Icon/Image master 17:82, its three vectors, bindings, catalog membership, and shared FileDropZone master 10:409 were preserved.",
+    "compositionUsesLinkedFileDropZone": "PASS — instance 170:6553 links to master 10:409 and its Icon slot contains existing Image instance 152:6536 linked to 17:82.",
+    "sourceSpacing": "PASS — linked wrapper 132:3866 remains HUG with paddingTop4; root gap4 plus wrapper padding4 measures 8px from subtitle to Browse button.",
+    "sizeAndColorHandoff": "PASS — live Image instance is 20×20; source JSX records text-cms-muted/currentColor #A8A8A7; native Image strokes bind to VariableID:6:216 (Theme/color/text).",
+    "recursiveSizingAndNoGrid": "PASS — section and linked FileDropZone source-frame audit found HUG/FILL sizing as expected and zero GRID frames in the scoped traversal."
+  },
+  "composition": {
+    "section": {
+      "id": "152:6531",
+      "name": "Icon/Image callsite · FileDropZone image field",
+      "parentId": "47:2",
+      "actualAncestorPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "width": 1216,
+      "height": 346,
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "itemSpacing": 8,
+      "directChildIds": [
+        "152:6532",
+        "152:6533",
+        "152:6534",
+        "170:6553",
+        "152:6550",
+        "152:6551"
+      ]
+    },
+    "linkedFileDropZone": {
+      "instanceId": "170:6553",
+      "mainComponentId": "10:409",
+      "sourceMasterName": "FileDropZone",
+      "sourceMasterPage": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "parentId": "152:6531",
+      "width": 1216,
+      "height": 126,
+      "layoutMode": "VERTICAL",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "minHeight": 112,
+      "itemSpacing": 4,
+      "padding": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "componentProperties": {
+        "Icon#132:31": {
+          "type": "SLOT",
+          "preferredValues": []
+        },
+        "Show subtitle#132:34": {
+          "type": "BOOLEAN",
+          "value": true
+        },
+        "Subtitle#132:33": {
+          "type": "TEXT",
+          "value": "or click to browse for a file"
+        },
+        "Title#132:32": {
+          "type": "TEXT",
+          "value": "Drag your image here"
+        }
+      },
+      "iconSlotId": "I170:6553;132:3860",
+      "iconSlotChildIds": [
+        "152:6536"
+      ],
+      "iconSlotViolations": []
+    },
+    "imageInstance": {
+      "id": "152:6536",
+      "mainComponentId": "17:82",
+      "parentId": "I170:6553;132:3860",
+      "width": 20,
+      "height": 20,
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED"
+    },
+    "sourceSpacing": {
+      "fileDropZoneRootGap": 4,
+      "browseWrapperMasterId": "132:3866",
+      "instanceWrapperId": "I170:6553;132:3866",
+      "wrapperPaddingTop": 4,
+      "wrapperPaddingVariableId": "VariableID:6:260",
+      "buttonMasterId": "10:416",
+      "buttonInstanceId": "I170:6553;10:416",
+      "subtitleBottom": 77,
+      "buttonTop": 85,
+      "measuredSubtitleToButtonGap": 8,
+      "wrapperLayoutSizingVertical": "HUG",
+      "sharedMasterMutated": false
+    },
+    "callerSizingAndColor": {
+      "source": "apps/cms/src/components/atoms/image-controls.tsx:79",
+      "jsx": "icon={<ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={20} />}",
+      "sourceColor": "currentColor via text-cms-muted",
+      "cmsDarkColor": "#A8A8A7",
+      "masterStrokeTokenId": "VariableID:6:216",
+      "masterStrokeToken": "Theme/color/text",
+      "specimenSize": [
+        20,
+        20
+      ]
+    },
+    "documentation": {
+      "noteId": "152:6550",
+      "codeExampleId": "152:6551",
+      "codeExampleMainComponentId": "38:56",
+      "codeExampleText": "import { Image as ImageIcon } from \"lucide-react\";\n\nicon={<ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={20} />}",
+      "noteText": "Source: apps/cms/src/components/atoms/image-controls.tsx:79 and theme.css:24. The caller uses size={20} with text-cms-muted, which supplies currentColor #A8A8A7 in the CMS dark theme. This linked example scales the canonical 16×16/1px master to 20px (1.25px optical stroke); Lucide’s 24×24/2-unit source renders about 1.67px at 20px. Design ahead. Source layout uses the linked FileDropZone master 10:409: 4px root gap plus its shared Browse wrapper 132:3866 with 4px top padding (source mt-1)."
+    },
+    "sourceSizingMismatch": {
+      "canonicalCatalog": {
+        "size": [
+          16,
+          16
+        ],
+        "opticalStroke": 1
+      },
+      "actualCMSCallsites": [
+        20,
+        22
+      ],
+      "lucideDefaultStrokeWidth": 2,
+      "renderedStrokeAt20": 1.666667,
+      "renderedStrokeAt22": 1.833333,
+      "status": "Design ahead; canonical Figma master remains 16×16/1px while application callsites use 20px and 22px with Lucide default stroke."
+    }
+  },
+  "sourceAPIHandoff": {
+    "sourceContract": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/code.json",
+    "lucidePackage": "lucide-react@1.43.0",
+    "export": "Image (aliases ImageIcon and LucideImage point to the same implementation)",
+    "semantics": "24×24 viewBox, stroke=currentColor, default strokeWidth=2, round caps/joins; decorative in these CMS callers, with aria-hidden=true.",
+    "compositionAPI": "Passes Image as a ReactNode through the public FileDropZone.icon prop. No Image-specific Three Acts component, props, state, events, or accessibility label were added.",
+    "otherCallerContexts": "apps/cms/src/components/atoms/asset-field.tsx uses size 20 in the empty image dropzone and 22 in preview fallback; apps/cms/src/components/atoms/image-card.tsx uses size 22 for failed-image preview.",
+    "sourceBrowseLayout": "apps/cms/src/components/atoms/file-drop-zone.tsx applies parent gap-1 (4px) and Browse wrapper mt-1 (4px); live shared master 10:409 + wrapper 132:3866 renders an 8px subtitle-to-button gap."
+  },
+  "evidence": {
+    "liveResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-audit-response.json",
+    "summary": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-audit-summary.json",
+    "queueId": "0001794100633135-b7a2c84d-57ff-4905-8057-09aeb8d924de",
+    "renders": [
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-image-section.png",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-catalog.png",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-catalog-cell.png",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_image/final-icons-board.png"
+    ],
+    "nativeSuccess": true,
+    "recursiveAuditScope": "Owned Image section 152:6531 and linked FileDropZone source frames under master 10:409; instances are treated as linked leaves."
+  },
+  "nativeOperationNotes": {
+    "recovery": "The first repair request created FileDropZone instance 170:6553 before failing to set FILL at page root. A later scoped repair reused that exact instance; its mutation completed, then its post-mutation recursive check errored when it queried stale internal instance sublayer I152:6536;17:83.",
+    "readOnlyConfirmation": "A subsequent read-only audit confirmed the exact live tree, Image instance slot, old-card removal, source wrapper geometry, measured gap, and fresh renders. The final audit also passed.",
+    "currentState": "Complete and ready for independent verifier review; no retry or further repair is pending."
+  }
+}

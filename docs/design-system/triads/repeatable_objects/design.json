@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "task": "repeatable_objects",
+  "title": "Repeatable objects",
+  "role": "design",
+  "status": "complete",
+  "sourceContract": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/code.json",
+    "sha256": "96b93832dc19cb17d86e3d10f88d830c73db6ebbc785dbcd29d3d1f27b18147a",
+    "sourceCommit": "bef0c41925f563d8d7686595e7f156df4099c83e",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/structured-control.tsx",
+      "apps/cms/src/components/atoms/sortable-list.tsx",
+      "apps/cms/src/components/editor/field-control.tsx",
+      "packages/cms-schema/src/types.ts",
+      "packages/cms-schema/src/studio.ts",
+      "packages/cms-schema/src/seed/studio.ts",
+      "apps/cms/src/theme.css"
+    ]
+  },
+  "nativeTarget": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "fileName": "Three Acts",
+    "master": {
+      "id": "10:489",
+      "name": "RepeatedObjects",
+      "type": "COMPONENT",
+      "ancestry": [
+        {
+          "id": "10:489",
+          "name": "RepeatedObjects",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "67:1131",
+          "name": "StructuredControl / Master",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        }
+      ]
+    },
+    "documentationBoard": {
+      "id": "170:9414",
+      "name": "RepeatableObjects",
+      "type": "FRAME",
+      "ancestry": [
+        {
+          "id": "170:9414",
+          "name": "RepeatableObjects",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:272",
+          "name": "Components — Fields",
+          "type": "PAGE"
+        }
+      ],
+      "position": {
+        "x": 3360,
+        "y": 8580
+      },
+      "bounds": {
+        "width": 1048,
+        "height": 1878
+      }
+    }
+  },
+  "ownership": {
+    "owned": [
+      "RepeatedObjects master10:489",
+      "RepeatableObjects part documentation board170:9414"
+    ],
+    "excluded": [
+      "ObjectCard master10:466 and its part documentation",
+      "shared Button family master41:365 / component set41:677",
+      "parent StructuredControl documentation/composition board67:1121",
+      "parent board subsection nodes67:1175 and67:1176",
+      "global docs/design-system/figma-state.json",
+      "product source and Git history"
+    ],
+    "parentCompositionInstance": {
+      "id": "67:1176",
+      "linkedMainComponentId": "10:489",
+      "mutatedByDesignRole": false
+    }
+  },
+  "changes": {
+    "changedIDs": [
+      "10:489",
+      "10:490",
+      "I10:491;11:154;62:580",
+      "I10:491;62:679",
+      "I10:514;62:675",
+      "I10:514;11:154;62:580",
+      "I10:514;11:162",
+      "I10:514;62:679",
+      "10:537",
+      "170:9414",
+      "170:9571",
+      "170:9577",
+      "170:9578",
+      "170:9580",
+      "170:9581",
+      "170:9682",
+      "170:9683",
+      "170:9684",
+      "170:9685",
+      "170:9686",
+      "170:9687"
+    ],
+    "masterDescription": "Internal StructuredControl render composition for ObjectField values with cardinality=\"multiple\". Ordered object ids are handled by SortableList; each row is the separately owned ObjectCard master10:466 with schema-generated FieldControl children. The parent FormField owns label, help text and error; StructuredControl sends updates through its parent callback and the RecordEditor owns saving and persistence. There is no public RepeatableObjects export, props type, free children API, or component-level save state. Source: apps/cms/src/components/editor/structured-control.tsx and apps/cms/src/components/atoms/sortable-list.tsx.",
+    "removedNode": {
+      "id": "10:490",
+      "name": "Repeatable result objects",
+      "reason": "This is the dynamic parent FormField label; it belongs outside the repeated list."
+    },
+    "sourceSeedSample": [
+      {
+        "item": "Item 1",
+        "result": "Faster content updates",
+        "changePercent": "41",
+        "context": "Median time to update a campaign page after handover.",
+        "verified": true
+      },
+      {
+        "item": "Item 2",
+        "result": "More complete briefs",
+        "changePercent": "27",
+        "context": "Increase in briefs with every required detail on first review.",
+        "verified": false
+      }
+    ],
+    "addAction": {
+      "instanceId": "10:537",
+      "mainComponentId": "41:365",
+      "iconMainId": "17:6",
+      "showIcon": true,
+      "label": "Add Repeatable result objects"
+    },
+    "linkedParts": [
+      {
+        "instanceId": "10:491",
+        "mainComponentId": "10:466",
+        "item": "Item 1"
+      },
+      {
+        "instanceId": "10:514",
+        "mainComponentId": "10:466",
+        "item": "Item 2"
+      },
+      {
+        "instanceId": "10:537",
+        "mainComponentId": "41:365",
+        "role": "Add action"
+      }
+    ]
+  },
+  "documentationBoard": {
+    "id": "170:9414",
+    "title": "RepeatedObjects",
+    "status": "Synced (manual review; no automatic synchronization claim)",
+    "source": "apps/cms/src/components/editor/structured-control.tsx",
+    "sourceExcerpt": "Selected internal JSX from structured-control.tsx. Surrounding parsing and focus callbacks are explicitly marked omitted. Shows the fieldset/legend, Item header, generated FieldControl children and Add with Plus {field.label}; no RepeatableObjects JSX export is invented.",
+    "includes": [
+      "Internal ownership and API limits",
+      "Source-backed JSX excerpt",
+      "Live linked RepeatedObjects instance with source-seeded Composer examples.results values",
+      "Composition and linked ObjectCard ownership",
+      "Pointer/keyboard reorder and focus behavior",
+      "Read-only, maxItems, parse error and upload busy states"
+    ],
+    "layout": {
+      "mode": "VERTICAL",
+      "width": "FIXED 1048px",
+      "height": "HUG 1878px",
+      "padding": 32,
+      "itemSpacing": 24,
+      "gridNodes": 0
+    },
+    "parentBoard": {
+      "id": "67:1121",
+      "unchanged": true,
+      "sevenDirectChildIDsPreserved": true,
+      "sectionHeader": "67:1175",
+      "linkedInstance": "67:1176"
+    },
+    "darkTheme": {
+      "collectionId": "VariableCollectionId:6:97",
+      "modeId": "6:6",
+      "backgroundVariableId": "VariableID:6:207",
+      "bodyFontSize": 12,
+      "bodyLineHeight": 16
+    }
+  },
+  "checks": {
+    "nativeMasterMutationSuccess": true,
+    "finalNativeAuditSuccess": true,
+    "masterAncestry": "10:489 → 67:1131 → PAGE60:2 Masters",
+    "docsAncestry": "170:9414 → PAGE6:272 Components — Fields",
+    "masterSizing": {
+      "layoutMode": "VERTICAL",
+      "horizontal": "FILL",
+      "vertical": "HUG",
+      "height": 670,
+      "itemSpacing": 4,
+      "boundSpacingVariableId": "VariableID:6:260"
+    },
+    "cardSizing": {
+      "horizontal": "FILL",
+      "vertical": "HUG",
+      "height": 319,
+      "itemSpacing": 8,
+      "padding": 8
+    },
+    "buttonSizing": {
+      "horizontal": "HUG",
+      "vertical": "HUG",
+      "width": 204,
+      "height": 24
+    },
+    "rootComponentPropertyDefinitions": {},
+    "gridNodesInMasterOrDocs": 0,
+    "objectCardMainIDs": [
+      "10:466",
+      "10:466"
+    ],
+    "buttonMainID": "41:365",
+    "docsLinkedSpecimenMainID": "10:489",
+    "parentLinkedInstanceMainID": "10:489",
+    "sourceDataMatchesRepositorySeed": true,
+    "darkThemeOnly": true,
+    "existingParentCompositionSubsectionUntouched": true
+  },
+  "designAhead": {
+    "status": "KNOWN_MISMATCH",
+    "item": "The linked Button/Normal instance keeps its shared Icon/Plus child at16×16. The source callsite uses Lucide Plus size13. The nested instance remains linked to Button master41:365 and Icon/Plus master17:6; two owned-instance resize attempts retained16×16, so neither shared master was changed. Expose this as a design-ahead geometry difference for later shared-button reconciliation."
+  },
+  "scopedLedgerPatch": {
+    "components": {
+      "RepeatedObjects": "10:489"
+    },
+    "documentation": {
+      "RepeatableObjects": "170:9414"
+    },
+    "note": "No global ledger file was written by the design role; parent merges the scoped IDs."
+  },
+  "evidence": {
+    "currentMasterRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/evidence/repeatable-objects-master.current.png",
+    "currentDocumentationRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/evidence/repeatable-objects-docs.current.png",
+    "readOnlyBaselineRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/evidence/repeatable-objects-master.before.png",
+    "finalNativeAudit": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/audit-final-design.json",
+    "finalNativeAuditRaw": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/audit-final-design.raw.json",
+    "sourceArtifact": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/code.json",
+    "sourceArtifactSha256": "96b93832dc19cb17d86e3d10f88d830c73db6ebbc785dbcd29d3d1f27b18147a",
+    "masterScreenshot": {
+      "nodeId": "10:489",
+      "format": "PNG",
+      "scale": 1,
+      "dimensions": "1001×672"
+    },
+    "documentationScreenshot": {
+      "nodeId": "170:9414",
+      "format": "PNG",
+      "scale": 0.8349307774227902,
+      "dimensions": "875×1568",
+      "nativeBounds": "1048×1878",
+      "note": "Scale was capped because the board is tall; native text remains 12/16."
+    }
+  },
+  "nativeCalls": [
+    {
+      "id": "0001794103355533-3fb43a3b-34fe-4325-8da8-95e6557eb2fc",
+      "kind": "read-only final audit",
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/0001794103355533-3fb43a3b-34fe-4325-8da8-95e6557eb2fc.raw.json",
+      "summary": "Success=true. Captured master, dedicated docs board, parent board and linked dependency state."
+    },
+    {
+      "id": "0001794102690507-fe3a17c6-f0aa-4931-ace6-7dba2381ff22",
+      "kind": "owned master mutation",
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/0001794102690507-fe3a17c6-f0aa-4931-ace6-7dba2381ff22.raw.json",
+      "summary": "Success=true. Updated source seed values and Add Button properties; removed parent FormField label; retained links and HUG/FILL sizing."
+    },
+    {
+      "id": "0001794103116708-79be932a-b672-4ed9-b54b-ec1e3be1e4b9",
+      "kind": "documentation board mutation",
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/0001794103116708-79be932a-b672-4ed9-b54b-ec1e3be1e4b9.raw.json",
+      "summary": "Success=true. Added board170:9414 with token-bound docs and linked master instance; left parent board and its seven children unchanged."
+    },
+    {
+      "id": "0001794103364526-ace3e5c5-8f4c-4850-8b02-df0a1bbdf6b9",
+      "kind": "current master PNG export",
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/0001794103364526-ace3e5c5-8f4c-4850-8b02-df0a1bbdf6b9.raw.json",
+      "summary": "Success=true; node10:489 at scale1."
+    },
+    {
+      "id": "0001794103372526-f8d70899-e671-46d0-91f1-34a8cf713f1e",
+      "kind": "current docs board PNG export",
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/0001794103372526-f8d70899-e671-46d0-91f1-34a8cf713f1e.raw.json",
+      "summary": "Success=true; capped scale0.835 from1x because the board is tall."
+    }
+  ],
+  "knownFailedAttempts": [
+    {
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/0001794101581424-9489a6d7-6da5-4dab-a605-69f967c134a3.raw.json",
+      "attempt": "Read-only screenshot used lowercase format png; native validation requires PNG. No mutation; corrected request succeeded."
+    },
+    {
+      "responseFile": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/repeatable_objects/reads/0001794103226903-afa4d7e5-1c44-4ad0-90c3-208c4c51852c.raw.json",
+      "attempt": "Read-only audit used deprecated node.mainComponent in dynamic-page mode. It failed before any mutation; replaced with getMainComponentAsync and final audit succeeded."
+    }
+  ],
+  "limitations": [
+    "Product source is dark-only; no Light treatment was added.",
+    "The 13px source Plus callsite remains represented by the linked 16px Button icon and is logged as a known Design ahead mismatch.",
+    "Static Figma examples do not implement sorting; pointer/keyboard/focus/persistence behavior is documented and covered by the code role’s focused browser evidence."
+  ],
+  "handoff": {
+    "verifier": "repeatable_objects_verify",
+    "requested": "Independently inspect master10:489, docs board170:9414, parent instance67:1176, linked ObjectCard/Button components, seed data, HUG/FILL sizing, tokens, no GRID, source-truthful metadata and the current render.",
+    "readyForIndependentVerification": true
+  }
+}

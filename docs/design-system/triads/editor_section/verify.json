@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_section",
+  "role": "verify",
+  "status": "PASS",
+  "verdict": "PASS",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "master": {
+      "id": "12:146",
+      "actualPage": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "ancestorChain": [
+        "60:2",
+        "69:616",
+        "12:146"
+      ]
+    },
+    "documentation": {
+      "id": "69:606",
+      "actualPage": {
+        "id": "6:273",
+        "name": "Components — Layout"
+      },
+      "ancestorChain": [
+        "6:273",
+        "69:606"
+      ]
+    }
+  },
+  "artifacts": {
+    "code": {
+      "path": "/tmp/three-acts-figma-triads/editor_section/code.json",
+      "sha256": "b474a357d85d4c07108c35b86169f497b986bf81018561d6ce662037ca8a126b"
+    },
+    "design": {
+      "path": "/tmp/three-acts-figma-triads/editor_section/design.json",
+      "sha256": "4516b9721cf0f11fd9e738712019b377839bf16a00e8b3b43dff3ebbf81a4321"
+    },
+    "designerFinalRender": {
+      "path": "/tmp/three-acts-figma-triads/editor_section/final-section.png",
+      "sha256": "d2096799fa996e1444ff165d93764accb63d56ba74b11d6560f05c7f4377fc9f"
+    },
+    "independentLiveRenders": [
+      {
+        "nodeId": "12:146",
+        "path": "/tmp/three-acts-figma-triads/editor_section/verify-master-live.png",
+        "dimensions": "1000x81"
+      },
+      {
+        "nodeId": "69:606",
+        "path": "/tmp/three-acts-figma-triads/editor_section/verify-docs-live.png",
+        "dimensions": "1048x838",
+        "sha256": "d2096799fa996e1444ff165d93764accb63d56ba74b11d6560f05c7f4377fc9f",
+        "byteIdenticalTo": "/tmp/three-acts-figma-triads/editor_section/final-section.png"
+      }
+    ]
+  },
+  "sourceEvidence": [
+    {
+      "path": "apps/cms/src/components/editor/editor-section.tsx:9-17",
+      "fact": "EditorSection returns one semantic section, a level-selected h2/h3 with the same styling, then the required ReactNode children."
+    },
+    {
+      "path": "apps/cms/src/components/editor/index.ts:2",
+      "fact": "EditorSection is a single public export; there are no public compound Root/Heading/Content exports."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts:70",
+      "fact": "The shared eyebrow class provides text-ui, medium weight, uppercase, tracking-label and cms-text."
+    },
+    {
+      "path": "apps/cms/src/theme.css:10,17,23,58-64,90-91",
+      "fact": "Source tokens resolve to the Inter sans stack, cms-line #2A2929, cms-text #EFEFEE, 11.5/16 UI text, and 0.09em label tracking."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:894-899",
+      "fact": "The live documentation code property exactly matches the real grouped Fields composition using EditorSection and FieldSlot."
+    }
+  ],
+  "checks": {
+    "ancestry": {
+      "status": "PASS",
+      "evidence": "Read-only Figma queries independently returned PAGE 60:2 for master 12:146 and PAGE 6:273 for docs 69:606; both match the registered scope used for each call."
+    },
+    "publicApiAndSemantics": {
+      "status": "PASS",
+      "evidence": "12:146 is a COMPONENT with an editable Title TEXT property and native children SLOT property. The only defined properties are Title and children; there is no visual level property/variant. The description documents title:string and children:ReactNode as required and level?:2|3 default 2 as semantic h2/h3 selection. The master instance points to 12:146."
+    },
+    "masterSizingAndAnatomy": {
+      "status": "PASS",
+      "evidence": "Recursive tree has 5 nodes. Master is vertical Auto Layout, primaryAxisSizingMode AUTO, height HUG, horizontal FILL within its bounded master parent, and 16px padding on all sides. The internal heading frame HUGs and uses a 16px bottom padding to model mb-4; the native children slot is vertical, FILL width, HUG height, with zero padding and zero gap. No child-layout wrapper or extra inter-child spacing is added."
+    },
+    "divider": {
+      "status": "PASS",
+      "evidence": "Live master stroke weights are top/right/left 0 and bottom 1. Bottom stroke color and weight bind to Theme/color/line (VariableID:6:210) and Layout/border/default (VariableID:6:255). In the docs, the individual and first composed section keep a 1px bottom rule; final Search instance 136:3092 has all side stroke weights 0."
+    },
+    "tokensAndTypography": {
+      "status": "PASS_WITH_DOCUMENTED_EXCEPTION",
+      "evidence": "Master uses Spacing/none (VariableID:6:258), Spacing/lg (VariableID:6:263), Theme/color/line (VariableID:6:210), Layout/border/default (VariableID:6:255), Theme/color/text (VariableID:6:216), and bound Base typography variables for 11.5px size, Inter family, 16px line-height, and 500 weight. The live heading applies 9% letter spacing and textCase UPPER, matching source. Existing CMS/UI/Section eyebrow text style has identical font, size, line-height, and tracking but textCase ORIGINAL; the upper-case override leaves node textStyleId empty. The exact difference is documented in design.json; all size/family/line-height/weight/color values are variable-bound, tracking and uppercase match by value, and the rendered result matches the source. No shared style was changed."
+    },
+    "docsAndSync": {
+      "status": "PASS",
+      "evidence": "The live documentation board contains the EditorSection title, editable Doc / Code sync instance (Source#38:4 = components/editor/editor-section.tsx; Status = Synced), source-backed description, editable multiline code example, single section specimen, internal anatomy labels, and separate composed Page/Search example. The Source and Code instance properties are editable. The live code property Code#38:5 matches the real record-editor.tsx caller JSX and uses JetBrains Mono 11.5/18. The composition uses vertical Auto Layout with zero gap and demonstrates the last-child divider removal."
+    },
+    "recursiveLayoutAudit": {
+      "status": "PASS",
+      "masterNodeCount": 5,
+      "documentationNodeCount": 39,
+      "gridLayouts": [],
+      "verticalFixedSizing": [],
+      "methodology": "Inspected every descendant in both owned trees. The audit checks layoutMode GRID, layoutSizingVertical FIXED, and vertical fixed axis sizing (VERTICAL primary FIXED or HORIZONTAL counter FIXED). All visible content containers and text use HUG vertically; nested rows/compositions use horizontal or vertical Auto Layout."
+    },
+    "renderedResult": {
+      "status": "PASS",
+      "evidence": "Fresh official Figma screenshots were taken after releasing the page-specific locks and viewed independently. The documentation render is 1048x838 and is byte-identical to the designer final render; it has no clipping or overlap. The master render is 1000x81 and visibly shows the uppercase PAGE heading, caller content and bottom divider. Code grows to seven lines; the first composed section has a divider and final Search does not."
+    }
+  },
+  "exceptions": [
+    {
+      "nodeId": "69:606",
+      "property": "horizontal sizing is fixed at 1048px",
+      "reason": "This is the pre-existing bounded documentation panel, not the source component; it remains HUG vertically. EditorSection itself is FILL width in its bounded parent."
+    },
+    {
+      "nodeId": "12:147",
+      "property": "textStyleId is empty",
+      "reason": "Source requires uppercase while the shared CMS/UI/Section eyebrow style is textCase ORIGINAL. Figma drops the style ID after the UPPER override; independent read-back confirms equal Inter Medium 11.5/16, 9% tracking and bound color/typography variables."
+    }
+  ],
+  "result": "PASS: live EditorSection master, editable documentation and composed example match the source contract and layout rules. The two documented exceptions do not create a visual or sizing mismatch.",
+  "changeBoundaries": {
+    "productSourceChanged": false,
+    "figmaChangedByVerifier": false,
+    "testsRun": false,
+    "gitChangedByVerifier": false
+  }
+}

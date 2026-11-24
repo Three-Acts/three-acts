@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "task": "input",
+  "role": "verify",
+  "status": "PASS",
+  "artifactRevision": 1,
+  "independence": "Fresh read-only inspection of source, live Figma masters, current documentation tree, semantic variables/effect style, and a fresh board screenshot. No product code, Figma content, or tests were changed by verification.",
+  "source": {
+    "references": [
+      {
+        "path": "apps/cms/src/components/atoms/input.tsx",
+        "lines": "1-14",
+        "evidence": "Named Input export wraps Base UI Input. InputProps preserves native/Base UI props other than className and adds optional className and mono. Props are spread to BaseInput; the wrapper supplies no value or defaultValue of its own. Caller-supplied value/defaultValue, required, placeholder, readOnly, disabled, type, and change handlers are forwarded."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "133-155",
+        "evidence": "inputVariants defines min-h-7, w-full, rounded-cms, border, bg-cms-surface, px-2 py-1, text-field text-cms-text, placeholder:text-cms-subtle, shadow-cms-well, outline-cms-accent/20 outline-hidden, focus-visible accent border/3px solid/offset0, danger invalid styles, and disabled opacity-50."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/form-field.tsx",
+        "lines": "5-40",
+        "evidence": "FormField owns label, description, required marker, validation state, and error copy around child controls."
+      },
+      {
+        "path": "scripts/figma/rebuild-core-docs.js",
+        "lines": "6",
+        "evidence": "The documented FormField + Input JSX assembly matches the current source-owned example exactly."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "10-25,34-37,43,58-79,98-100",
+        "evidence": "Source token values: CMS dark surface #232323, line-strong #373736, text #EFEFEE, subtle #9A9A98, accent #2064EC, danger #E4715C, 11.5px/18px field type, 4px radius, and inset well shadow."
+      }
+    ],
+    "apiContract": {
+      "publicExport": "Input",
+      "customProps": [
+        "className?: string",
+        "mono?: boolean"
+      ],
+      "nativeProps": "Base UI/native input props, including value and defaultValue, pass through.",
+      "wrapperDefault": "None. A caller may provide value or defaultValue; the wrapper supplies neither.",
+      "labelOwnership": "FormField/caller owns the visible label; Input has no wrapper-authored label prop, slot, state prop, width, fixed height, maxLines, or textAutoResize API.",
+      "singleLine": "Input is a native single-line control. The source defines no wrap, ellipsis, multiline, or auto-resize behavior. The live input uses native caret-following horizontal scrolling; the Figma long-value specimen is a static text layer clipped by its input frame."
+    }
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "masterPage": {
+      "id": "60:2",
+      "name": "Masters",
+      "actualAncestorEvidence": [
+        "61:284 Input component set",
+        "61:285 Input / Master frame",
+        "60:2 PAGE Masters"
+      ]
+    },
+    "documentationPage": {
+      "id": "6:272",
+      "name": "Components — Fields",
+      "actualAncestorEvidence": [
+        "98:2023 Input documentation frame",
+        "6:272 PAGE Components — Fields"
+      ]
+    },
+    "master": {
+      "panel": {
+        "id": "61:285",
+        "size": "1048×144",
+        "verticalSizing": "HUG"
+      },
+      "componentSet": {
+        "id": "61:284",
+        "name": "Input",
+        "size": "1000×60 (variant shelf allocation; not the Input width API)",
+        "layoutMode": "HORIZONTAL",
+        "layoutSizing": "FILL width / HUG height",
+        "itemSpacing": "8px, bound to Spacing/sm VariableID:6:261",
+        "defaultVariantId": "61:274",
+        "propertyDefinitions": {
+          "State": {
+            "type": "VARIANT",
+            "defaultValue": "Default",
+            "variantOptions": [
+              "Default",
+              "Focus",
+              "Error",
+              "Disabled",
+              "ReadOnly"
+            ]
+          },
+          "Value sample#61:14": {
+            "type": "TEXT",
+            "defaultValue": "Enter a value",
+            "meaning": "Editable Figma specimen text only; not a wrapper-provided React default. The board now explains this distinction."
+          }
+        },
+        "variantOrder": [
+          "Input/Default",
+          "Input/Focus",
+          "Input/Error",
+          "Input/Disabled",
+          "Input/ReadOnly"
+        ]
+      },
+      "commonVariantGeometry": {
+        "width": "FILL in the bounded component-set row; current shelf allocation is about 187.2px per variant and does not define the React width.",
+        "height": "28px actual content height, HUG vertically, minHeight 28px; no fixed/max height.",
+        "padding": "8px horizontal / 4px vertical; each variant binds left/right to Spacing/sm VariableID:6:261 and top/bottom to Spacing/xs VariableID:6:260.",
+        "radius": "4px, bound to radius/default VariableID:6:253.",
+        "border": "1px inside, bound to border/default VariableID:6:255 for default/error/disabled/readonly; focus color bound to accent VariableID:6:220.",
+        "fill": "color/surface VariableID:6:208 (#232323).",
+        "text": "color/text VariableID:6:216 (#EFEFEE). Text child is HUG/HUG, WIDTH_AND_HEIGHT, truncation disabled, maxLines null, Inter Regular 11.5px/18px.",
+        "minimum": "input/min-height VariableID:6:242 (28px).",
+        "clipping": "Each root clips content; no text ellipsis or maxLines constraint is set."
+      },
+      "variants": [
+        {
+          "key": "Input/Default",
+          "nodeId": "61:274",
+          "textNodeId": "61:275",
+          "size": "187.2×28 in current shelf allocation",
+          "layout": "FILL/HUG, minHeight 28",
+          "paint": "Surface fill; 1px line-strong border; cms-text value; 100% opacity; no visible resting outline.",
+          "effect": "CMS/Well inner shadow.",
+          "status": "PASS"
+        },
+        {
+          "key": "Input/Focus",
+          "nodeId": "61:276",
+          "textNodeId": "61:277",
+          "size": "187.2×28 in current shelf allocation",
+          "layout": "FILL/HUG, minHeight 28",
+          "paint": "Surface fill; 1px full accent border; cms-text value; 100% opacity.",
+          "outline": "Visible DROP_SHADOW ring with offset (0,0), radius 0, spread 3, alpha 0.2; accent variable bound. This matches 3px solid cms-accent/20 at offset0.",
+          "effect": "Same CMS/Well inner shadow as other states, plus the focus ring. The combined effect stack is present even though Figma has no single effectStyleId for the stack.",
+          "status": "PASS"
+        },
+        {
+          "key": "Input/Error",
+          "nodeId": "61:278",
+          "textNodeId": "61:279",
+          "size": "187.2×28 in current shelf allocation",
+          "layout": "FILL/HUG, minHeight 28",
+          "paint": "Surface fill; 1px danger border bound to color/danger VariableID:6:227; cms-text value; 100% opacity.",
+          "outline": "No visible unfocused outline, matching outline-hidden. The source danger/25 outline color applies when focus supplies outline width/style; combined focused+invalid is not one of the five requested variants.",
+          "effect": "CMS/Well inner shadow.",
+          "status": "PASS"
+        },
+        {
+          "key": "Input/Disabled",
+          "nodeId": "61:280",
+          "textNodeId": "61:281",
+          "size": "187.2×28 in current shelf allocation",
+          "layout": "FILL/HUG, minHeight 28",
+          "paint": "Same surface, line-strong border, and cms-text bindings as Default; root opacity 0.5 (50% whole control).",
+          "effect": "CMS/Well inner shadow.",
+          "status": "PASS"
+        },
+        {
+          "key": "Input/ReadOnly",
+          "nodeId": "61:282",
+          "textNodeId": "61:283",
+          "size": "187.2×28 in current shelf allocation",
+          "layout": "FILL/HUG, minHeight 28",
+          "paint": "Same surface, line-strong border, cms-text binding, and 100% opacity as Default; no muted/readOnly-specific treatment.",
+          "effect": "CMS/Well inner shadow.",
+          "status": "PASS"
+        }
+      ],
+      "sharedEffect": {
+        "styleId": "S:ce0ed2c6422b06e94d2a933fc7b31b0064fbe52c,",
+        "styleName": "CMS/Well",
+        "type": "EFFECT",
+        "effect": "INNER_SHADOW black alpha 0.15, offset (0,2), radius 6, spread 0, NORMAL",
+        "liveBinding": "Default/Error/Disabled/ReadOnly use the style ID; Focus contains the identical inner shadow in its two-effect stack."
+      },
+      "semanticVariableNames": {
+        "VariableID:6:208": "color/surface",
+        "VariableID:6:211": "color/line-strong",
+        "VariableID:6:216": "color/text",
+        "VariableID:6:220": "color/accent",
+        "VariableID:6:227": "color/danger",
+        "VariableID:6:242": "input/min-height",
+        "VariableID:6:253": "radius/default",
+        "VariableID:6:255": "border/default",
+        "VariableID:6:260": "Spacing/xs",
+        "VariableID:6:261": "Spacing/sm"
+      }
+    },
+    "documentation": {
+      "boardId": "98:2023",
+      "size": "1048×516",
+      "verticalSizing": "HUG",
+      "layout": "VERTICAL Auto Layout, HUG height; no GRID descendants found.",
+      "docSync": {
+        "instanceId": "98:2026",
+        "mainComponentId": "56:9",
+        "status": "Synced",
+        "visibleSource": "components/atoms/input.tsx",
+        "sourceResolution": "Relative to the CMS source root; current source is apps/cms/src/components/atoms/input.tsx."
+      },
+      "behaviorAndSourceNote": {
+        "nodeId": "98:2027",
+        "currentText": "Single native input, never multiline. It fills its caller with a 28px minimum; focus and invalid styles act on the edge, while readOnly matches Default. Wrap with FormField for a visible label. A static long value clips at the right edge; a live input scrolls to keep the caret visible. The displayed Figma text is editable sample content only; Input supplies no default value (callers may pass value or defaultValue).",
+        "status": "PASS"
+      },
+      "exactAssembly": {
+        "source": "scripts/figma/rebuild-core-docs.js:6",
+        "codeNodeId": "I98:2028;38:57",
+        "mainComponentId": "38:56",
+        "text": "<FormField label=\"Title\" required>\n  <Input value={title} onChange={updateTitle} required />\n</FormField>",
+        "apiAssessment": "Exact source-owned composition. Visible label/required marker belong to FormField; Input receives supported value, onChange, and required props. No invented Input label/slot/state/maxLines/textAutoResize prop is shown.",
+        "status": "PASS"
+      },
+      "stateExamples": {
+        "rowId": "98:2046",
+        "instanceIds": [
+          "98:2049",
+          "98:2053",
+          "98:2057",
+          "98:2061",
+          "98:2065"
+        ],
+        "mainMasterIds": [
+          "61:274",
+          "61:276",
+          "61:278",
+          "61:280",
+          "61:282"
+        ],
+        "order": [
+          "Default",
+          "Focus",
+          "Error",
+          "Disabled",
+          "ReadOnly"
+        ],
+        "status": "PASS"
+      },
+      "composition": {
+        "formFieldInstance": "98:2068",
+        "inputInstance": "I98:2068;62:572",
+        "inputSize": "320×28",
+        "inputSizing": "FILL/HUG, minHeight 28, clipsContent true",
+        "longValueTextNode": "I98:2068;62:572;61:275",
+        "longValueText": "A long single-line value that does not turn an input into a textarea",
+        "textSize": "356×18, HUG/HUG, WIDTH_AND_HEIGHT, truncation DISABLED, maxLines null, cms-text",
+        "renderResult": "One line stays within the 28px-high input; overflow is clipped at the right edge without ellipsis or a second line.",
+        "status": "PASS"
+      }
+    }
+  },
+  "renderEvidence": {
+    "tool": "mcp__codex_apps__figma_get_screenshot",
+    "nodeId": "98:2023",
+    "pageId": "6:272",
+    "size": "1048×516",
+    "url": "https://www.figma.com/api/mcp/asset/8fdb0ed3-f04c-4afb-b3ee-72bffdb6b65b.png",
+    "localFile": "/tmp/three-acts-input-independent-final-r3.png",
+    "visualChecks": [
+      "All five state specimens render in the expected order.",
+      "Focus displays the full accent border and subtle outer ring; Error displays the danger border; Disabled is dimmed; ReadOnly visually matches Default.",
+      "The composed long value remains one line and is clipped at the 320px input edge without ellipsis or height growth.",
+      "The new sample/no-default note is visible in the current board render."
+    ]
+  },
+  "assertions": [
+    {
+      "id": "source-api-and-state-contract",
+      "status": "PASS",
+      "evidence": "Input.tsx is a native Base UI Input wrapper with caller-provided value/defaultValue support and no wrapper default. Styles match the five documented visual states."
+    },
+    {
+      "id": "master-page-ancestry-and-set",
+      "status": "PASS",
+      "evidence": "Live ancestry resolves set 61:284 and panel 61:285 to PAGE 60:2. Set contains exactly five component variants in Default/Focus/Error/Disabled/ReadOnly order; State defaultValue and defaultVariant are Default."
+    },
+    {
+      "id": "sizing-and-minimum",
+      "status": "PASS",
+      "evidence": "All five roots are FILL width and HUG height with minHeight 28. A 320px composed instance remains 320×28. Variant shelf widths are bounded-layout allocation, not an Input API width."
+    },
+    {
+      "id": "geometry-and-token-bindings",
+      "status": "PASS",
+      "evidence": "All five variants use 8px/4px padding bound to Spacing/sm and Spacing/xs; 4px radius, 1px border, surface/text/state colors, and 28px minimum bind to their semantic variables. The CMS/Well effect style matches the source inset shadow."
+    },
+    {
+      "id": "all-five-state-paints",
+      "status": "PASS",
+      "evidence": "Default, Focus, Error, Disabled, and ReadOnly node paint/opacity/effects each match the source contract; ReadOnly equals Default, Disabled root opacity is 0.5, and Focus is 3px accent/20 ring with 1px full-accent border."
+    },
+    {
+      "id": "long-single-line-render",
+      "status": "PASS",
+      "evidence": "Live `I98:2068;62:572` is 320×28 and clips. Its 356×18 text child is HUG and WIDTH_AND_HEIGHT with truncation disabled/maxLines null. Fresh screenshot shows a single line ending at the viewport edge without ellipsis or vertical growth."
+    },
+    {
+      "id": "documentation-and-api-truthfulness",
+      "status": "PASS",
+      "evidence": "Documentation JSX equals the source assembly. FormField owns label/required marker; the Input component text property is explicitly named Value sample and the board says it is editable illustration only, the wrapper supplies no default, and callers may pass value/defaultValue."
+    },
+    {
+      "id": "layout-and-render",
+      "status": "PASS",
+      "evidence": "Current Fields board is 1048×516 HUG in VERTICAL Auto Layout. No GRID nodes were found in its tree. Fresh 1048×516 render shows the five states, exact code sample, sample disclosure, and clipped 320px composition."
+    },
+    {
+      "id": "documentation-sync",
+      "status": "PASS",
+      "evidence": "Live Doc / Code sync instance reports Synced and `components/atoms/input.tsx`, the source-root-relative path to the inspected Input source."
+    }
+  ],
+  "resolvedDuringReview": [
+    "Long-value field height/wrapping corrected to a 320×28 clipped one-line specimen.",
+    "ReadOnly paint now matches Default; the component set uses Auto Layout and Default is the default variant; the composed Input is 320px wide and HUG/min28.",
+    "CMS/Well shadow and source-correct 20%-alpha Focus ring added and rechecked.",
+    "Padding aliases added to all five variants and inherited by the 320px instance.",
+    "Figma-only text property renamed to Value sample; board now distinguishes editable sample text from wrapper defaults and public caller-provided value/defaultValue."
+  ],
+  "scopeNotes": [
+    "Master properties, component-set defaults, token aliases, effects, Fields documentation tree, and final render were independently inspected. The final screenshot verifies static Figma clipping; native live caret-following behavior is derived from the source-backed single-line input API, not an interactive browser gesture test.",
+    "No source/API discrepancy remains in the final reviewed design."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "taskId": "asset_tile_replace",
+  "artifactType": "independent_verification",
+  "subject": "AssetTile.Replace",
+  "status": "PASS",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_replace/code.json",
+    "sha256": "0e362dde202765b3b98a1eb1df91f2b7675b077461ab2a0a9cf728e3ba37d691"
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_replace/design.json",
+    "status": "complete",
+    "sectionId": "133:3495",
+    "familyBoardId": "62:3303"
+  },
+  "verification": {
+    "sourceTruth": {
+      "result": "PASS",
+      "accessPath": "AssetTile.Replace",
+      "exportBoundary": "AssetTile is exported; Replace is a module-internal function exposed only as a member of the exported AssetTile object. There is no standalone named Replace export or standalone tile/master API.",
+      "source": "apps/cms/src/components/atoms/asset-tile.tsx:96-137, 188-201",
+      "api": "The documented member uses accept, describedBy, inputId, isUploading, object, onFile and onRejected; it has no children or className slot.",
+      "callerTruth": "ImageCard, AssetField, VideoControl and FileControl place Replace inside AssetTile.Actions within populated AssetTile compositions.",
+      "documentedBehavior": "The live behavior note accurately describes first-file accept/reject callbacks, input reset, disabled upload input, and caller-owned upload/rejection state."
+    },
+    "liveFigma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "page": {
+        "id": "6:272",
+        "name": "Components — Fields",
+        "registeredScope": true
+      },
+      "familyBoard": {
+        "id": "62:3303",
+        "actualPageAncestry": [
+          "62:3303 FRAME AssetTile",
+          "6:272 PAGE Components — Fields"
+        ],
+        "layout": {
+          "mode": "VERTICAL",
+          "layoutSizingVertical": "HUG"
+        },
+        "currentDimensions": {
+          "width": 1048,
+          "height": 5984
+        }
+      },
+      "ownedSection": {
+        "id": "133:3495",
+        "actualPageAncestry": [
+          "133:3495 FRAME AssetTile.Replace action docs",
+          "62:3303 FRAME AssetTile",
+          "6:272 PAGE Components — Fields"
+        ],
+        "directParentIsFamilyBoard": true,
+        "dimensions": {
+          "width": 984,
+          "height": 396
+        },
+        "layout": {
+          "mode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "descendantCount": 6,
+          "gridNodes": 0,
+          "verticalFixedNodes": 0
+        }
+      },
+      "documentation": {
+        "heading": {
+          "id": "133:3496",
+          "text": "AssetTile.Replace",
+          "style": "CMS/UI/Page title, 15/20"
+        },
+        "summary": {
+          "id": "133:3497",
+          "style": "CMS/Doc/Body, 12/16"
+        },
+        "codeExample": {
+          "instanceId": "133:3498",
+          "componentId": "38:56",
+          "componentName": "Doc / Code example",
+          "editableProperty": "Code#38:5",
+          "textNodeId": "I133:3498;38:57",
+          "textStyle": "CMS/Doc/Code, 11.5/18",
+          "apiPlacement": "The sample puts <AssetTile.Replace ... /> inside <AssetTile.Actions>; it does not present a standalone tile, wrapper, or export."
+        },
+        "behaviorNoteId": "133:3500",
+        "standaloneReplaceMasterCreated": false
+      },
+      "familyComposition": {
+        "rootInstanceId": "71:1300",
+        "replaceVisual": {
+          "buttonInstanceMainComponent": "41:365",
+          "buttonVariant": "Size=sm, Variant=Normal, State=Default",
+          "iconMainComponent": "17:96",
+          "iconName": "Icon/RefreshCw",
+          "iconFrame": {
+            "width": 16,
+            "height": 16
+          },
+          "iconStrokeWeight": 1,
+          "iconActualPage": {
+            "id": "46:79",
+            "name": "Icons"
+          }
+        }
+      },
+      "familySync": {
+        "instanceId": "62:3306",
+        "mainComponentId": "56:13",
+        "status": "Design ahead",
+        "sourceProperty": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "sourceIsEditable": true,
+        "resolution": "A separate family-level owner changed the per-instance status after review. The 16×16/1px Figma RefreshCw versus the source 13px Lucide icon remains explicit and is now labeled Design ahead; shared masters were not changed."
+      }
+    },
+    "screenshots": {
+      "ownedSection": "/tmp/three-acts-figma-triads/asset_tile_replace/verify-section.png",
+      "composedAssetTile": "/tmp/three-acts-figma-triads/asset_tile_replace/verify-composition.png",
+      "familySyncAfterRepair": "/tmp/three-acts-figma-triads/asset_tile_replace/verify-family-sync.png",
+      "preflightReference": "/tmp/preflight-property-list-reference.png"
+    }
+  },
+  "findings": [
+    "The actual PAGE ancestry was independently checked against the live Plugin API and registered scope.",
+    "The Replace documentation section is HUG vertically, fills board width, uses Auto Layout, and has no GRID or vertical FIXED descendants.",
+    "The code example is an editable instance of the existing Doc / Code example component, with the exact public compound member inside a real Actions context.",
+    "No fake standalone Replace master or API was created. Documentation clearly says Figma does not simulate the hidden input or browser picker.",
+    "The family-level sync badge now reads Design ahead, matching the known 16px/1px icon master versus 13px source icon difference."
+  ],
+  "repairHistory": {
+    "initialFinding": "Family sync instance 62:3306 was Synced despite the 16px/1px versus 13px source icon mismatch.",
+    "resolvedBy": "The family-level owner changed only the instance status to Design ahead; the shared Doc / Code sync component and icon master were not changed.",
+    "recheckedLive": true
+  },
+  "mutationAndTestStatus": {
+    "figmaMutationsByVerifier": false,
+    "productFilesChanged": false,
+    "testsRun": false
+  }
+}

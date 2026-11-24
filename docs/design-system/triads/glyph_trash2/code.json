@@ -1,0 +1,248 @@
+{
+  "artifact": "code",
+  "task": "glyph_trash2",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/Trash2",
+    "figmaNodeId": "17:104",
+    "kind": "glyph",
+    "sourceOfTarget": "/tmp/three-acts-figma-triads/manifest.json; Icon/Trash2 -> 17:104",
+    "ownership": "Existing icon family master; this source-only role did not inspect or mutate Figma."
+  },
+  "sources": [
+    {
+      "path": "/tmp/three-acts-figma-triads/manifest.json",
+      "evidence": "Task glyph_trash2: Icon/Trash2 maps to node 17:104; sourcePaths include lucide-react package.json and scripts/figma/icons.json."
+    },
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 59-60; installed lucide-react 1.43.0, ISC license, React peer range; package metadata points to ESM module entry dist/esm/lucide-react.mjs."
+    },
+    {
+      "path": "apps/cms/package.json",
+      "evidence": "line 30 declares lucide-react ^1.21.0; installed workspace version is 1.43.0."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/trash.mjs",
+      "evidence": "lines 10-25; icon data name is trash, size 24, five path nodes, alias trash-2; named implementation is Trash created by createLucideIcon."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/trash-2.mjs",
+      "evidence": "line 8 re-exports default from trash.mjs; Trash2 is a public alias, not a distinct implementation."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 238 exports Trash2 and Trash2Icon (alongside Trash, TrashIcon, LucideTrash2, LucideTrash) from icons/trash.mjs."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 26-42 define LucideProps and LucideIcon: SVG props with size, absoluteStrokeWidth, nonScalingStroke and an SVGSVGElement ref; the large named-export line includes Trash2 aliases."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; defaults are 24x24, viewBox 0 0 24 24, fill none, currentColor stroke, stroke-width 2, round caps and joins."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-64; size sets width and height unless individually overridden; SVG props and ref are forwarded; default currentColor, strokeWidth 2 and aria-hidden behavior are applied."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 Trash2 donor SVG contains a 24x24 vector with the same five path commands; #000000 is a static export placeholder, not React runtime color."
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "evidence": "revision 2 catalog entry: Icon/Trash2 imports public alias Trash2, implementation export Trash, implementationExportIsAlias=true, sourceVectorName=trash; shared catalog size is 16x16 / 1px optical stroke."
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "evidence": "revision 3: maps Icon/Trash2 to existing icon-family master on the Icons page, records 16x16 masters with 1px stroke and vertical/horizontal Auto Layout catalog rows; design is ahead of source sizing."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "evidence": "lines 140-149: internal Delete part renders Trash2 at size 13 in a danger Button, hides it from assistive tech and derives an optional aria-label from label/object; omits the action when onClick is absent."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "evidence": "lines 85, 143-150: DeleteSelected accepts Button props except children and renders Trash2 size 13 beside visible Delete text in a danger Button."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "evidence": "lines 1044-1048: RecordEditor.Delete renders decorative Trash2 size 13 beside Delete, disables while busy and calls confirm(\"delete\")."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 98-118: Button uses inline-flex, gap-1.5, sm height 24px by default; danger style uses bg-cms-danger-fill, text-cms-accent-ink, hover/active danger-fill variants."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/button.tsx",
+      "evidence": "lines 6-14: Button is a native Base UI button wrapper; default type button, size sm, variant normal; passes DOM props to the button."
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "evidence": "lines 393-405: DeleteSelected is only shown with selected records and its onClick prepares the pending bulk-delete confirmation data."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "evidence": "lines 329-337: selection-mode composition passes selected IDs to pending deletion through DeleteSelected onClick."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "evidence": "lines 97 and 190: AssetTile.Delete is passed a descriptive video/file object name and a callback gated by canDelete."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "evidence": "line 156: AssetTile.Delete gets an object name and a deletion callback gated by canDelete."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "evidence": "line 187: AssetTile.Delete receives an object name and onClear callback."
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "appDeclaredRange": "^1.21.0",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "component": {
+    "kind": "single decorative SVG glyph",
+    "import": "import { Trash2 } from \"lucide-react\";",
+    "catalogKey": "Icon/Trash2",
+    "publicExport": "Trash2",
+    "implementationExport": "Trash",
+    "implementationExportIsAlias": true,
+    "additionalPublicAliases": [
+      "Trash2Icon",
+      "TrashIcon",
+      "Trash",
+      "LucideTrash2",
+      "LucideTrash"
+    ],
+    "sourceVectorName": "trash",
+    "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "All SVGSVGElement props plus size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. SVG children are generic prop passthrough, not a curated icon slot; no component-specific variants or compound API.",
+    "defaults": {
+      "width": 24,
+      "height": 24,
+      "viewBox": "0 0 24 24",
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "classNames": [
+        "lucide",
+        "lucide-trash",
+        "lucide-trash-2"
+      ]
+    },
+    "sizing": "size sets SVG width and height; explicit width and height override independently. ViewBox remains 0 0 24 24. With strokeWidth=2 and ordinary scaling, screen stroke is 2 × size/24 CSS px. nonScalingStroke requests vector-effect=non-scaling-stroke.",
+    "accessibility": "Lucide emits aria-hidden=true when no aria-*, role or title property is provided. All current product uses accompany the glyph with visible Delete text; two explicitly pass aria-hidden=true, and the toolbar use relies on Lucide default decorative handling.",
+    "stateAndInteraction": "No state, variants, product interaction or event handler belongs to the Trash2 glyph. Delete buttons own activation, accessible naming, disabled/availability behavior and confirmation."
+  },
+  "geometry": {
+    "sourceVectorName": "trash",
+    "sourceAlias": "trash-2",
+    "viewBox": "0 0 24 24",
+    "primitives": [
+      {
+        "element": "path",
+        "d": "M10 11v6"
+      },
+      {
+        "element": "path",
+        "d": "M14 11v6"
+      },
+      {
+        "element": "path",
+        "d": "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
+      },
+      {
+        "element": "path",
+        "d": "M3 6h18"
+      },
+      {
+        "element": "path",
+        "d": "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+      }
+    ],
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash lucide-trash-2\" aria-hidden=\"true\"><path d=\"M10 11v6\"></path><path d=\"M14 11v6\"></path><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"></path><path d=\"M3 6h18\"></path><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"></path></svg>",
+    "rawVectorColorNote": "The #000000 donor stroke in scripts/figma/icons.json is a static export placeholder; Lucide React uses currentColor by default."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "3, 139-149",
+      "jsx": "import { Trash2 } from \"lucide-react\";\n\nfunction Delete({ onClick, label = \"Delete\", object }: { onClick?: () => void; label?: string; object?: string }) {\n  if (!onClick) return null;\n  return (\n    <Button aria-label={object ? `${label} ${object}` : undefined} onClick={onClick} variant=\"danger\">\n      <Trash2 aria-hidden=\"true\" size={13} />\n      {label}\n    </Button>\n  );\n}",
+      "compositionBehavior": "AssetTile.Delete is an internal compound part exported as AssetTile.Delete. It is omitted when no onClick is available; otherwise the visible label remains (default Delete), and optional object names the button for assistive technology. Current callers gate deletion by canDelete and provide object names for asset/video/file contexts."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+      "lines": "2, 85, 143-150",
+      "jsx": "import { Trash2 } from \"lucide-react\";\n\nexport function DeleteSelected(props: ActionProps) {\n  return (\n    <Button variant=\"danger\" {...props}>\n      <Trash2 size={13} />\n      Delete\n    </Button>\n  );\n}",
+      "compositionBehavior": "ActionProps passes native Button props except children; the consumer supplies onClick. Selection-mode callers set the pending delete IDs/impact, and the icon inherits the danger button foreground."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "3, 1044-1048",
+      "jsx": "import { Trash2 } from \"lucide-react\";\n\nexport function Delete() {\n  const { confirm } = useEditorUi();\n  const busy = useEditor(selectBusy);\n  return <Button className=\"ml-auto\" variant=\"danger\" disabled={busy} onClick={() => confirm(\"delete\")}><Trash2 aria-hidden=\"true\" size={13} />Delete</Button>;\n}",
+      "compositionBehavior": "RecordEditor.Delete is one compound editor footer part; it is disabled while busy and delegates its action to the editor confirmation flow. The glyph is explicitly decorative."
+    }
+  ],
+  "callerStyleAndTokens": {
+    "actualGlyphSizePx": [
+      13
+    ],
+    "nominalRenderedStrokeAt13Px": 1.083333,
+    "inheritedColor": "No caller passes color/stroke; the SVG default stroke=currentColor inherits text-cms-accent-ink from Button variant=danger.",
+    "buttonContext": {
+      "source": "apps/cms/src/components/atoms/styles.ts:98-118",
+      "defaultSize": "sm = 24px high, px-2; button text uses text-ui; base gap is 1.5.",
+      "dangerVariant": [
+        "bg-cms-danger-fill",
+        "text-cms-accent-ink",
+        "hover:bg-cms-danger-fill-hover",
+        "active:bg-cms-danger-fill-press"
+      ],
+      "note": "These size, gap, background and text styles belong to the surrounding Button, not to the icon glyph."
+    },
+    "iconSpecificSourceToken": "None. The SVG follows CSS currentColor; its color is caller button text color.",
+    "catalogVariableContract": {
+      "source": "docs/design-system/triads/icons/design.json revision 3",
+      "target": "16x16 master with 1px optical stroke",
+      "foregroundVariable": "Theme/color/text (shared icons contract; VariableID:6:216)",
+      "sourceEquivalence": "A catalog design binding is a fixed foreground choice; product React use remains currentColor and inherits caller text-cms-accent-ink."
+    }
+  },
+  "sourceDesignReconciliation": {
+    "sourceCallsites": {
+      "actualSizesCssPx": [
+        13
+      ],
+      "sourceViewBox": "24x24",
+      "lucideStrokeWidthUserUnits": 2,
+      "nominalRenderedStrokePxAt13": 1.083333
+    },
+    "designCatalog": {
+      "sizeCssPx": [
+        16,
+        16
+      ],
+      "opticalStrokeCssPx": 1
+    },
+    "status": "Design ahead: the existing canonical icon catalog master is 16x16 with 1px optical stroke. Product React callsites explicitly use 13x13 in a 24x24 viewBox with strokeWidth 2, approximately 1.08px rendered stroke. Keep the source/design difference explicit; the donor #000 stroke is not a product token."
+  },
+  "designAcceptanceChecks": [
+    "Preserve node Icon/Trash2 17:104 and source alias geometry: five path nodes exactly as listed, with a 24x24 source viewBox, round caps and joins.",
+    "Keep the existing catalog target 16x16 / 1px optical stroke; do not claim exact source callsite parity with the 13px size and 2-unit source stroke.",
+    "Use the shared catalog foreground variable Theme/color/text (VariableID:6:216) only as the design catalog choice; source React stroke remains currentColor and inherits text-cms-accent-ink in current destructive Button callsites.",
+    "Show the glyph individually and in a real delete-button composition with visible Delete text; preserve the caller-owned accessible name and interaction.",
+    "Do not add variants, internal padding, gap, state, or interaction to Trash2 itself; the source icon is one decorative SVG component.",
+    "Keep the supplied donor #000000 value out of product color semantics and preserve all five path commands and round joins/caps.",
+    "No product source edits or Figma calls were made by this code role."
+  ]
+}

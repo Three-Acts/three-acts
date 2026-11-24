@@ -1,0 +1,73 @@
+{
+  "artifact": "independent-verification",
+  "task": "icons",
+  "codeRevision": 2,
+  "designRevision": 3,
+  "verifiedAt": "2026-11-07",
+  "status": "PASS",
+  "summary": "The source contract correction is verified. The live icon catalog, documentation, and composed Workspace tabs example pass independent review against source and design revisions 2 and 3.",
+  "evidence": {
+    "source": {
+      "package": "node_modules/lucide-react/package.json reports lucide-react 1.43.0.",
+      "sharedIconButtonStyles": "apps/cms/src/components/atoms/styles.ts defines 24px bare, 28px raised, and 40px coarse-pointer containers; these are container sizes, not glyph sizes.",
+      "workspaceTabs": "apps/cms/src/components/workspace/workspace-tabs.tsx imports Database, FileText, Settings2, and renders <Icon size={14} /> for the three tabs.",
+      "observedLucideSizes": {
+        "scan": "Static JSX scan of imported lucide-react symbols under apps/cms/src found 98 explicit numeric size props.",
+        "minimumPx": 11,
+        "maximumPx": 22,
+        "maximumExamples": [
+          "apps/cms/src/components/atoms/media-controls.tsx: FileText size={22}",
+          "apps/cms/src/components/atoms/media-controls.tsx: Film size={22}"
+        ],
+        "commonSizePx": 13
+      }
+    },
+    "figma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+      "pageId": "46:79",
+      "boardId": "47:2",
+      "inspectionMethod": "Official Figma MCP live structural inspection and screenshot under the serialized Figma lock.",
+      "iconMasters": {
+        "count": 39,
+        "allExpectedKeysResolved": true,
+        "all16x16": true,
+        "allStrokeWeight1": true,
+        "roundCapsAndJoins": true,
+        "sharedBoundColorVariable": "VariableID:6:216 (color/text)",
+        "sourcePrimitiveCountParity": "39/39",
+        "existingVectorGeometryPreserved": true
+      },
+      "layout": {
+        "catalog": "VERTICAL with AUTO primary axis and HUG height; five HORIZONTAL/FILL/HUG rows contain 8, 8, 8, 8, and 7 icons.",
+        "gridFramesOnIconsPage": 0,
+        "workspaceTabsComposition": "VERTICAL/HUG wrapper with the individual Database/CMS, Settings2/Site, and FileText/Page icon instances in a horizontal Auto Layout row."
+      },
+      "documentation": {
+        "status": "Design ahead",
+        "editableSourceProperty": "lucide-react 1.43.0 · node_modules/lucide-react/package.json · apps/cms/src/components/atoms/styles.ts · apps/cms/src/components/workspace/workspace-tabs.tsx",
+        "sourceTextLayer": "I47:5;56:16, Source paths",
+        "codeTextLayer": "I47:10;38:57, Code example",
+        "workspaceTabsSnippet": "Uses the actual imported icons, label mapping, button element, and size={14} from the production WorkspaceTabs implementation."
+      },
+      "render": {
+        "size": "1280×782",
+        "image": "/tmp/three-acts-figma-triads/icons/after.png",
+        "reviewedImage": "/tmp/three-acts-figma-triads/icons/after-review.png",
+        "result": "All icon labels and glyphs are visible; the source path fits, status and source-size reconciliation are visible, and the Workspace tabs composition has no overlap or clipping."
+      }
+    }
+  },
+  "checks": {
+    "39CatalogKeysAndAliases": "PASS — all expected Icon/* masters remain linked; the public alias names are documented.",
+    "SourceVectorsAnd16px1pxDesign": "PASS — 39/39 primitive counts match; every master is 16×16 with a 1px stroke and shared bound foreground color.",
+    "SourceSizingReconciliationInDesign": "PASS — the board truthfully distinguishes 24×24/strokeWidth 2 Lucide vectors, common size 13 (~1.08px nominal stroke), explicit 11–22px uses, and 24/28/40px button containers; it remains marked Design ahead.",
+    "SourceArtifactExplicitSizeRange": "PASS — icons/code.json revision 2 reports 11–22px and records exact 11px and 22px source callsites.",
+    "NoActualGridAndAutoLayout": "PASS — no GRID frames on the Icons page; the catalog, rows, and composition use H/V Auto Layout with HUG content height.",
+    "EditableSourceAndStatusMetadata": "PASS — source property is editable, the full package and source paths are present, and Design ahead is truthful.",
+    "WorkspaceTabsIndividualAndComposedExamples": "PASS — the live render shows individual icon masters and the composed three-tab example using linked icon instances.",
+    "ActualRender": "PASS — reviewed the refreshed 1280×782 render; no clipping or overlap observed."
+  },
+  "findings": [],
+  "limitations": []
+}

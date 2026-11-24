@@ -1,0 +1,186 @@
+{
+  "artifact": "code",
+  "task": "glyph_lock",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract. No Figma calls, product source edits, tests, or Git operations were made by this role.",
+  "target": {
+    "figmaKey": "Icon/Lock",
+    "figmaNodeId": "17:218",
+    "nodeIdProvenance": "Ledger pointer from output/figma/.triad-runtime/manifest.json task glyph_lock. The code role did not inspect native Figma state.",
+    "kind": "single decorative SVG glyph"
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 10, 20-21, 38-39, 59-60: installed package name/version/license, ESM and declaration entries, and React peer range",
+      "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/lock.mjs",
+      "evidence": "lines 10-21: 24-unit Lock vector data (one rect and one path), generated named component binding, and default module export",
+      "sha256": "d6cdb58fdcdef7c67b3f7cfa54204c955c35ce109f08f66ee08198f5e9e67460"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 1095: public named Lock export and the LockIcon/LucideLock aliases point to the same icon module",
+      "sha256": "373392873c0c599f843737c6adef929e4a08261507b5d9c575e401cd21e5aa37"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 26-42 and 12719-12730: SVG/ref prop type, Lucide size and stroke props, and public Lock declaration",
+      "sha256": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18: shared SVG defaults including viewBox, currentColor and round 2-unit stroke",
+      "sha256": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 17-23, 32-50, 52-59: viewBox derivation, size and independent dimension overrides, aria-hidden default, and SVG primitive materialization",
+      "sha256": "e11f21271e487c66ee6f6e775381a0c44f271d0766a3c83a428b323dd565d9e1"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26: generated icon is a React forwardRef component forwarding SVG props and the SVGSVGElement ref",
+      "sha256": "6f297f05af57cee3666003c8abd9cbe06e4ee87d91bd16e4f028ad423dfd4dcf"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65: defaults and prop precedence for dimensions, stroke, color and accessibility; SVG output and forwarded ref",
+      "sha256": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "line 1 JSON property Lock: 24x24 Lucide SVG donor with the exact installed rect and path geometry; static black stroke is a donor placeholder",
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "evidence": "lines 3, 774-789: Lock import and the read-only SaveButton notice callsite",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "evidence": "lines 2, 335-369, 420-438: Lock import, read-only field hint and reference-locked slug label callsites",
+      "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "evidence": "lines 23-25: caller color token values cms-muted #A8A8A7 and cms-subtle #9A9A98 in the inspected dark source theme",
+      "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "version": "1.43.0",
+    "license": "ISC",
+    "moduleEntry": "dist/esm/lucide-react.mjs",
+    "typeEntry": "dist/lucide-react.d.ts",
+    "reactPeerRange": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "publicComponentApi": {
+    "import": "import { Lock } from \"lucide-react\";",
+    "publicExport": "Lock",
+    "implementationExport": "Lock",
+    "implementationExportIsAlias": false,
+    "additionalAliases": [
+      "LockIcon",
+      "LucideLock"
+    ],
+    "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. Ref targets SVGSVGElement.",
+    "props": "Generic SVGSVGElement attributes and children, plus Lucide size/absoluteStrokeWidth/nonScalingStroke props. The glyph defines no product-specific props, variants, curated slots, state, or interaction.",
+    "accessibility": "Lucide defaults to aria-hidden=true when no children, aria-* attribute, role, or title is present. All three inspected product render sites explicitly pass aria-hidden=true. Semantic labels/tooltips belong to the surrounding UI."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "iconSize": 24,
+    "fill": "none",
+    "stroke": "currentColor",
+    "strokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "rect",
+        "attributes": {
+          "width": "18",
+          "height": "11",
+          "x": "3",
+          "y": "11",
+          "rx": "2",
+          "ry": "2"
+        }
+      },
+      {
+        "element": "path",
+        "d": "M7 11V7a5 5 0 0 1 10 0v4"
+      }
+    ],
+    "sourceVectorName": "lock",
+    "sourceVectorFileSha256": "d6cdb58fdcdef7c67b3f7cfa54204c955c35ce109f08f66ee08198f5e9e67460",
+    "lucideModuleLineEvidence": "node_modules/lucide-react/dist/esm/icons/lock.mjs:10-16",
+    "rawVectorDonor": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-lock\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"></rect><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path></svg>",
+    "rawDonorUtf8Sha256": "324cf9816cfc1c0f5fabe61a724517d708722bda95291db59d8a7cc953d0e7c4",
+    "vectorComparison": "The Lock donor's rect attributes and path d match the installed Lucide lock.mjs data exactly. The donor's explicit #000000 stroke is a static Figma import placeholder; React renders currentColor by default. This is a donor color serialization difference, not a geometry mismatch."
+  },
+  "sourceCallsites": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "3, 784-789",
+      "jsx": "<Tooltip content={READ_ONLY_HINT} side=\"left\"><span className=\"inline-flex items-center gap-1.5 text-ui text-cms-muted\"><Lock aria-hidden=\"true\" size={12} />Read-only<span className=\"sr-only\">{READ_ONLY_HINT}</span></span></Tooltip>",
+      "behavior": "Decorative glyph preceding the visible Read-only notice. Tooltip and sr-only hint supply explanation; Lock itself is not interactive or named.",
+      "inheritedColor": "currentColor from text-cms-muted; dark source value #A8A8A7"
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "2, 335-369",
+      "jsx": "const HintIcon = isComputedField(field) ? Calculator : Lock;\n\n<Tooltip content={hint} side=\"left\"><span className={cn(\"absolute right-2.5 inline-flex items-center text-cms-subtle\", field.type === \"textarea\" ? \"top-2.5\" : \"top-1/2 -translate-y-1/2\")}><HintIcon aria-hidden=\"true\" size={12} /><span className=\"sr-only\">{hint}</span></span></Tooltip>",
+      "behavior": "Decorative trailing hint for a read-only non-computed field. Computed fields use Calculator instead. The tooltip and screen-reader-only text communicate the field hint.",
+      "inheritedColor": "currentColor from text-cms-subtle; dark source value #9A9A98"
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "lines": "2, 420-438",
+      "jsx": "const lockedByReferences = Boolean(references?.length);\nconst slugLabel = lockedByReferences ? <>{field.label}<Lock aria-hidden=\"true\" className=\"text-cms-subtle\" size={12} /></> : field.label;",
+      "behavior": "Decorative label marker when a slug is read-only because references exist. The field label and associated explanatory text describe the restriction; Lock has no interaction.",
+      "inheritedColor": "currentColor from text-cms-subtle; dark source value #9A9A98"
+    }
+  ],
+  "sizingAndColor": {
+    "actualProductCallsiteSizeCssPx": 12,
+    "actualProductCallsiteCount": 3,
+    "nominalRenderedStrokeCssPxAtDefault": 1,
+    "calculation": "strokeWidth 2 user units × rendered size 12 / 24-unit viewBox = 1 CSS px",
+    "colorBehavior": "All inspected sites inherit currentColor. CMS classes select the source theme tokens; the glyph has no hard-coded product color.",
+    "designCatalogReference": {
+      "artifact": "output/figma/.triad-runtime/icons/design.json",
+      "revision": 3,
+      "reportedTarget": "16x16 catalog master with 1px optical stroke",
+      "reportedStatus": "Design ahead of the shared source sizing rule; catalog masters retain Lucide vectors and source callers choose their own size.",
+      "lockSpecificReconciliation": "The three Lock callers are explicitly 12px, with a nominal 1px rendered stroke. The family catalog target is 16px. Document this catalog-versus-callsite size difference; do not represent the 16px master as a literal caller size."
+    }
+  },
+  "sourceTruth": {
+    "isUsedByProduct": true,
+    "directRenderSites": 3,
+    "importingFiles": [
+      "apps/cms/src/components/editor/record-editor.tsx",
+      "apps/cms/src/components/editor/field-control.tsx"
+    ],
+    "assetStatus": "Used decorative asset, not an unused catalog-only glyph.",
+    "mismatchStatus": "No Lock geometry mismatch between installed lucide-react 1.43.0 and scripts/figma/icons.json. The difference is only donor stroke color serialization (#000000 placeholder) versus runtime currentColor. Product callsite sizing (12px) differs from the 16px Figma catalog target.",
+    "existingVectorRecommendation": "Preserve Icon/Lock component identity 17:218 and retain the existing two primitives when their native geometry matches this source contract. Do not redraw or replace correct existing vectors. The code role has not inspected native Figma geometry; design/verify must make that native comparison."
+  },
+  "acceptanceChecks": [
+    "Keep Icon/Lock as one decorative 24-unit SVG glyph with exactly the source rect and path shown above; do not add product state, interaction, variants, or an icon-specific child API.",
+    "Preserve the exact existing target identity Icon/Lock 17:218. If native vectors match the source geometry, accept them as-is and do not redraw them.",
+    "Retain all three source usages: the read-only save notice, read-only non-computed field hint, and reference-locked slug label. The glyph is used in product code.",
+    "Report source sizing truthfully: all product usages are size 12px (nominal 1px stroke); the family catalog target is 16x16 with 1px optical stroke.",
+    "Use the Lucide currentColor runtime behavior. Do not treat scripts/figma/icons.json #000000 donor placeholder as the product color or as a vector discrepancy.",
+    "Keep tooltip/accessibility semantics, label content, locked-field behavior and surrounding layout on source callers, not on the glyph."
+  ]
+}

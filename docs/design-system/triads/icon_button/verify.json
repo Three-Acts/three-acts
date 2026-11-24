@@ -1,0 +1,421 @@
+{
+  "artifact": "verify",
+  "componentId": "icon_button",
+  "revision": 1,
+  "status": "PASS",
+  "codeArtifact": "/tmp/three-acts-figma-triads/icon_button/code.json#revision-2",
+  "designArtifact": "/tmp/three-acts-figma-triads/icon_button/design.json#revision-2",
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252"
+  },
+  "sourceReview": {
+    "files": [
+      {
+        "path": "apps/cms/src/components/atoms/bare-icon-button.tsx",
+        "facts": "BareIconButton is a named wrapper around Base UI Button; accepts ordinary button props/ref, render, nativeButton, and caller children. Defaults to type=button and bare tone."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/icon-button.tsx",
+        "facts": "IconButton is a named wrapper around Base UI Button; accepts button attributes and render, defaults to type=button and raised tone; declared props omit a wrapper ref."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "facts": "Bare: size-6, coarse min-size-10, muted resting foreground, raised/text hover. Raised: size-7, coarse min-size-10, surface/text and CMS/Control shadow. Shared focusRing is 2px solid accent with 2px offset; disabled opacity 50% and not-allowed cursor."
+      },
+      {
+        "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+        "facts": "The connection reorder handle has explicit text-cms-connection; the remove X has source-default muted and hover:text-cms-danger. No other runtime Bare caller adds a resting text-color override."
+      }
+    ],
+    "runtimeCallers": {
+      "BareIconButton": 11,
+      "IconButton": 0,
+      "explicitConnectionRest": 1,
+      "explicitDangerHover": 1,
+      "explicitRestText": 0
+    },
+    "apiMatchesDocumentation": true
+  },
+  "aliases": {
+    "ledgerFile": "docs/design-system/figma-state.json",
+    "sourceCorrectDefaults": {
+      "IconButton/Bare": "99:1544",
+      "IconButton/Raised": "100:1560"
+    },
+    "componentSets": {
+      "BareIconButton": "99:1565",
+      "IconButton": "100:1581"
+    },
+    "mastersFrame": "61:123",
+    "actualMastersPage": "60:2"
+  },
+  "liveMasters": {
+    "actualPage": {
+      "id": "60:2",
+      "name": "Masters"
+    },
+    "publicSets": [
+      {
+        "id": "99:1565",
+        "name": "BareIconButton",
+        "variants": 4,
+        "layout": "HORIZONTAL",
+        "grid": false,
+        "properties": {
+          "Icon#99:4": {
+            "type": "INSTANCE_SWAP",
+            "default": "17:12"
+          },
+          "State": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Disabled"
+          ]
+        }
+      },
+      {
+        "id": "100:1581",
+        "name": "IconButton",
+        "variants": 4,
+        "layout": "HORIZONTAL",
+        "grid": false,
+        "properties": {
+          "Icon#100:4": {
+            "type": "INSTANCE_SWAP",
+            "default": "17:12"
+          },
+          "State": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Disabled"
+          ]
+        }
+      }
+    ],
+    "stateGeometryAndPaints": {
+      "bare": {
+        "default": {
+          "id": "99:1544",
+          "size": "24x24",
+          "fill": "transparent",
+          "icon": "Theme/muted (VariableID:6:217)"
+        },
+        "hover": {
+          "id": "99:1549",
+          "size": "24x24",
+          "fill": "Theme/raised (VariableID:6:209)",
+          "icon": "Theme/text (VariableID:6:216)"
+        },
+        "focus": {
+          "id": "99:1554",
+          "size": "24x24",
+          "ring": {
+            "id": "99:1559",
+            "size": "32x32",
+            "stroke": "Theme/accent (VariableID:6:220)",
+            "weight": 2
+          }
+        },
+        "disabled": {
+          "id": "99:1560",
+          "size": "24x24",
+          "opacity": 0.5,
+          "icon": "Theme/muted (VariableID:6:217)"
+        }
+      },
+      "raised": {
+        "default": {
+          "id": "100:1560",
+          "size": "28x28",
+          "fill": "Theme/surface (VariableID:6:208)",
+          "icon": "Theme/text (VariableID:6:216)",
+          "effectStyle": "CMS/Control"
+        },
+        "hover": {
+          "id": "100:1565",
+          "size": "28x28",
+          "fill": "Theme/raised (VariableID:6:209)",
+          "icon": "Theme/text (VariableID:6:216)",
+          "effectStyle": "CMS/Control"
+        },
+        "focus": {
+          "id": "100:1570",
+          "size": "28x28",
+          "ring": {
+            "id": "100:1575",
+            "size": "36x36",
+            "stroke": "Theme/accent (VariableID:6:220)",
+            "weight": 2
+          },
+          "effectStyle": "CMS/Control"
+        },
+        "disabled": {
+          "id": "100:1576",
+          "size": "28x28",
+          "opacity": 0.5,
+          "icon": "Theme/text (VariableID:6:216)",
+          "effectStyle": "CMS/Control"
+        }
+      },
+      "defaultGlyph": {
+        "component": "Icon/X",
+        "id": "17:12",
+        "size": "16x16",
+        "reusedAsInstance": true
+      },
+      "noToneProperty": true,
+      "tokenBindingsVerified": true
+    },
+    "publicDuplicateCheck": {
+      "registeredActualPages": 10,
+      "setsNamedBareIconButtonOrIconButton": 2,
+      "bothOnlyOnMasters": true
+    },
+    "noGridInPublicSets": true
+  },
+  "legacyRetirement": {
+    "setId": "61:122",
+    "lookupStillReturnsDetachedOrphan": true,
+    "parent": null,
+    "pageAncestry": null,
+    "presentInAnyPageTree": false,
+    "variantIdsAndGlobalInstanceCounts": [
+      [
+        "61:82",
+        0
+      ],
+      [
+        "61:87",
+        0
+      ],
+      [
+        "61:92",
+        0
+      ],
+      [
+        "61:97",
+        0
+      ],
+      [
+        "61:102",
+        0
+      ],
+      [
+        "61:107",
+        0
+      ],
+      [
+        "61:112",
+        0
+      ],
+      [
+        "61:117",
+        0
+      ]
+    ],
+    "oldReferencesByActualPage": [
+      [
+        "0:1",
+        0
+      ],
+      [
+        "6:270",
+        0
+      ],
+      [
+        "6:271",
+        0
+      ],
+      [
+        "6:272",
+        0
+      ],
+      [
+        "6:273",
+        0
+      ],
+      [
+        "6:274",
+        0
+      ],
+      [
+        "6:275",
+        0
+      ],
+      [
+        "46:79",
+        0
+      ],
+      [
+        "46:80",
+        0
+      ],
+      [
+        "60:2",
+        0
+      ]
+    ],
+    "note": "The obsolete set remains retrievable by ID only as a detached orphan; it is absent from all ten registered page trees and every old variant reports zero instances."
+  },
+  "sourceMappedOverrides": {
+    "connectionRest": {
+      "count": 28,
+      "token": "Theme/connection (VariableID:6:235)",
+      "icon": "Icon/GripVertical (17:35)",
+      "directPageGroups": {
+        "core": {
+          "page": "6:271",
+          "count": 3,
+          "ids": [
+            "I132:3733;10:358;62:582",
+            "I132:3733;10:337;62:582",
+            "I132:3733;10:316;62:582"
+          ]
+        },
+        "fields": {
+          "page": "6:272",
+          "count": 8,
+          "ids": [
+            "I67:644;62:582",
+            "I67:671;10:316;62:582",
+            "I67:671;10:337;62:582",
+            "I67:671;10:358;62:582",
+            "I67:755;62:809",
+            "I67:782;22:314;62:809",
+            "I67:782;22:315;62:809",
+            "I67:782;22:316;62:809"
+          ]
+        },
+        "masters": {
+          "page": "60:2",
+          "count": 8,
+          "ids": [
+            "62:582",
+            "I10:316;62:582",
+            "I10:337;62:582",
+            "I10:358;62:582",
+            "62:809",
+            "I22:314;62:809",
+            "I22:315;62:809",
+            "I22:316;62:809"
+          ]
+        },
+        "screens": {
+          "page": "6:275",
+          "count": 9,
+          "ids": [
+            "I14:1118;10:337;62:582",
+            "I14:1118;10:316;62:582",
+            "I14:2085;22:315;62:809",
+            "I14:2213;22:315;62:809",
+            "I14:2213;22:316;62:809",
+            "I14:2213;22:314;62:809",
+            "I14:2085;22:314;62:809",
+            "I14:2085;22:316;62:809",
+            "I14:1118;10:358;62:582"
+          ]
+        }
+      },
+      "evidence": "Core/Fields/Masters/Screens groups were live-read under their actual page scopes; Masters and Screens readbacks directly showed six solid vector strokes each, all bound to VariableID:6:235. The independent Core and Fields readbacks recorded the same token on all listed grips."
+    },
+    "dangerHover": {
+      "id": "I132:3733;10:358;62:594",
+      "page": "6:271",
+      "state": "Hover",
+      "icon": "Icon/X (17:12)",
+      "token": "Theme/danger (VariableID:6:227)",
+      "background": "Theme/raised (VariableID:6:209)"
+    },
+    "nestedArrowLeftReplacement": {
+      "page": "6:273",
+      "actualPageAncestorVerified": true,
+      "oldId": "I69:417;63:1691;63:1604",
+      "newId": "I69:417;63:1691;102:1744",
+      "componentDefault": "99:1544",
+      "icon": "Icon/ArrowLeft (17:29)",
+      "size": "24x24 button / 16x16 icon",
+      "strokes": "both vectors bind Theme/muted (VariableID:6:217)",
+      "siblingSpecimen": "I69:452;63:1599;102:1683 (same new icon and token)"
+    },
+    "touchTargets": {
+      "page": "6:272",
+      "count": 8,
+      "size": "40x40",
+      "evidence": "Fields MultiReferenceControl/Touch and ReferenceRow/Touch instances preserve 40x40 buttons; normal handles remain 24x24."
+    },
+    "reportedHistoricIconSwapCount": {
+      "value": 23,
+      "status": "UNVERIFIED",
+      "reason": "No pre-migration instance-ID/Icon# value list, before snapshot, or saved migration log exists. Current live Icon INSTANCE_SWAP values and the explicit ArrowLeft replacement were checked; the exact historical 23-item baseline cannot be reconstructed."
+    }
+  },
+  "documentation": {
+    "nodeId": "61:72",
+    "actualPage": "6:271",
+    "syncStatus": "Synced",
+    "measured": {
+      "width": 1048,
+      "height": 1008,
+      "layout": "VERTICAL",
+      "primarySizing": "AUTO",
+      "verticalSizing": "HUG",
+      "grids": 0,
+      "fixedHeightLayoutContent": 0
+    },
+    "sectionNodes": [
+      {
+        "id": "111:543",
+        "name": "Public components",
+        "verticalSizing": "HUG"
+      },
+      {
+        "id": "111:578",
+        "name": "Composed example",
+        "verticalSizing": "HUG"
+      },
+      {
+        "id": "111:594",
+        "name": "CSS state previews",
+        "verticalSizing": "HUG"
+      },
+      {
+        "id": "111:685",
+        "name": "API and accessibility notes",
+        "verticalSizing": "HUG"
+      }
+    ],
+    "codeSnippetsMatchSource": true,
+    "examples": {
+      "count": 11,
+      "BareIconButton": "24x24",
+      "IconButton": "28x28",
+      "surroundingContainers": "HUG"
+    },
+    "screenshotReviewed": "/tmp/three-acts-figma-triads/icon_button/documentation-final.png",
+    "visualReview": "At 1048x1008, title/source sync, the two individual examples, Tooltip composition, state galleries, API/accessibility notes, and focus/disabled appearance are readable without clipping or sibling overlap. Focus and disabled specimens are identified as static CSS-state previews, not React props.",
+    "preflightComparison": "Matches the established dark documentation hierarchy and density while using the current UI and Doc text styles."
+  },
+  "renderedContextReview": {
+    "screenshots": [
+      "/tmp/three-acts-figma-triads/icon_button/multireference-context.png",
+      "/tmp/three-acts-figma-triads/icon_button/fields-multireference-context.png",
+      "/tmp/three-acts-figma-triads/icon_button/masters-multireference-context.png",
+      "/tmp/three-acts-figma-triads/icon_button/masters-multireference-touch-context.png"
+    ],
+    "findings": "Purple connection grips remain visible in Core, Fields, Masters, and Touch contexts; the Core remove X shows danger hover. The Touch context retains the 40x40 target."
+  },
+  "migrationAudit": {
+    "designerReportedMigratedReferences": 44,
+    "legacySetZeroReferencesVerified": true,
+    "currentLiveInstanceScan": "All registered page trees contain only active component-set instances; global getInstancesAsync likewise reports zero instances for all eight old variants. Active instance totals differ slightly across hydrated scans and are not treated as a migration invariant.",
+    "historicalOverrides": "Exact 23 custom icon-swap baseline remains unverified, as documented above. Parent accepted this provenance limitation; source-mapped paints, current icon swaps, the explicit ArrowLeft replacement, and 40x40 touch targets were checked live."
+  },
+  "auditNotes": [
+    "A first Screens-scope read also queried two ArrowLeft nodes; their parent chains showed they belong to Layout page 6:273. I informed the coordinator and repeated both reads under the correct 6:273 lock, confirming the same component, icon, geometry and muted token.",
+    "All ten registered page roots were fetched and type-checked as PAGE before their page-scoped old-reference scan.",
+    "Only official Figma MCP tools were used; no product source/design code was written by the verifier. The only output written is this verification artifact."
+  ]
+}

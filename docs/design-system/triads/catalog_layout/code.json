@@ -1,0 +1,1190 @@
+{
+  "artifact": "code",
+  "task": "catalog_layout",
+  "revision": 1,
+  "inspectedAt": "2026-11-08",
+  "status": "source_contract_complete",
+  "scope": "Source-only contract for final catalog page reflow and acceptance. No product source changes, native Figma inspection/mutation, tests, Git operations, or shared ledger edits were performed by this CODE role.",
+  "manifestAudit": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "title": "Catalog / component-section compositions",
+    "kind": "catalog composition",
+    "sourcePaths": [
+      "docs/design-system/rebuild-contract.md"
+    ],
+    "entries": 189,
+    "sha256": "a643e986f5131a5bf2c9b3a4ed615860aa5bbf0874aa29c5ff36da26ceb42c3a",
+    "declaredApplicationSourcePaths": 234,
+    "uniqueDeclaredSourcePaths": 71,
+    "missingDeclaredSourcePaths": [],
+    "taskCountsByKind": {
+      "component": 62,
+      "composition": 16,
+      "public part": 58,
+      "internal composition": 13,
+      "glyph": 39,
+      "catalog composition": 1
+    },
+    "exportEvidence": [
+      {
+        "manifestTasks": "component (excluding Foundations, Icon catalog, Doc / Code sync)",
+        "count": 59,
+        "evidence": "Actual React exports in the declared component source modules; mixed named and default exports are represented by the manifest title and sourcePaths."
+      },
+      {
+        "manifestTasks": "public part",
+        "count": 58,
+        "evidence": "EditorLayout and RecordEditor named exports, RecordsToolbar named exports, and AssetTile object members. See module/barrel locators below."
+      },
+      {
+        "manifestTasks": "composition",
+        "count": 16,
+        "evidence": "Named React component exports except EditorPane, which is the real default export; AssetTile is the exported compound object."
+      },
+      {
+        "manifestTasks": "internal composition",
+        "count": 13,
+        "evidence": "Twelve private CMS JSX/control compositions in their declared modules plus the docs-only Doc / Code example; they are not additional public React exports."
+      },
+      {
+        "manifestTasks": "non-React documentation/foundation entries",
+        "count": 4,
+        "evidence": "Foundations, Icon catalog, Doc / Code sync, and Catalog / component-section compositions are documentation/foundation scope; they are not CMS React exports."
+      }
+    ],
+    "exactFamilyLocators": [
+      "apps/cms/src/components/editor/record-editor.tsx:97,238,454,489-1087 — exported RecordEditor parts and DefaultLayout; apps/cms/src/components/editor/index.ts:1 exposes them as the RecordEditor namespace.",
+      "apps/cms/src/components/editor/record-editor-layout.tsx:15,28,64,94 — EditorLayout.Root/Header/Body/Footer exports.",
+      "apps/cms/src/components/workspace/records-toolbar.tsx:30-172 — fifteen RecordsToolbar named exports; apps/cms/src/components/workspace/index.ts:3 exposes the namespace.",
+      "apps/cms/src/components/atoms/asset-tile.tsx:188-201 — AssetTile exports its twelve public object members (the member implementations are private functions); apps/cms/src/components/atoms/editor.ts:5-13 is the editor-only barrel.",
+      "apps/cms/src/screens/editor-pane.tsx:7 — EditorPane is a default export and composes actual RecordEditor parts at lines 10-36; it is not a named export."
+    ],
+    "boundedClarifications": [
+      "Manifest task toggle is titled Toggle / Switch, but the CMS public export is Toggle only: apps/cms/src/components/atoms/toggle.tsx:1,10-20 imports Base UI Switch and renders Switch.Root/Thumb internally. Do not document a CMS React Switch export or a Switch-specific compound API.",
+      "Manifest composition doc_code_example is a documentation JSX specimen from docs/design-system/rebuild-contract.md, not a React component. catalog_layout likewise has documentation authority only."
+    ],
+    "reactExportCheck": {
+      "symbolClaimsChecked": 135,
+      "missing": 0,
+      "method": "Checked current declared sourcePaths for named/default React component exports or exported AssetTile members against manifest component, public-part, and composition titles. Toggle is checked as its sole CMS export; the title’s “Switch” refers to imported Base UI implementation anatomy, not a CMS export."
+    }
+  },
+  "sourceCoverage": {
+    "authority": "The manifest is the source/task inventory. The declared sourcePaths cover 234 references across 71 unique existing paths (no missing paths). CMS React-backed scope is 59 component entries, 58 public-part entries, 16 exported compositions, and 12 private source JSX compositions; doc_code_example is documentation only. The remaining non-React tasks are Foundations, Icon catalog, Doc / Code sync, and this catalog layout.",
+    "callsiteBoundary": "Final reflow must use each task code.json and its manifest sourcePaths as the component/API authority. Preserve exact exports, default-export status, children/ref/DOM props, and actual composition callers. Do not infer React exports from Figma names, family labels, or private helpers.",
+    "compositionRequirement": "Each documented public component/family keeps a distinct named section. Exact assembly text must match real JSX and link the parts used by that JSX; code text alone is not proof of a visual composition. For public compound APIs, use native slots only where source supports caller-supplied children. Do not fabricate child slots or exported parts for simple wrappers such as Button, ScrollArea, or SortableList.",
+    "ownership": "Catalog layout owns only final catalog page-level reflow and the final rubric evidence. Component masters, part APIs, slot appearance, SVG geometry, and component documentation changes stay with their scoped owners; route concrete findings to the matching owner."
+  },
+  "cmsLucideAudit": {
+    "package": {
+      "name": "lucide-react",
+      "version": "1.43.0",
+      "packagePath": "node_modules/lucide-react/package.json",
+      "packageSha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814"
+    },
+    "donor": {
+      "path": "scripts/figma/icons.json",
+      "keyCount": 40,
+      "glyphKeys": 39,
+      "exactManifestGlyphKeysInDonor": 39,
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd",
+      "note": "The extra donor key is Brand; it is not a manifest glyph task."
+    },
+    "currentCmsGlyphAuditScope": "Static named-import/callsite scan of apps/cms/src files importing lucide-react, cross-checked against all 39 manifest Icon/* names. Per-key import/use line locators follow.",
+    "manifestGlyphs": [
+      {
+        "task": "glyph_plus",
+        "figmaKey": "Icon/Plus",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Plus",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/structured-control.tsx",
+            "local": "Plus",
+            "importLine": 2,
+            "useLines": [
+              276
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+            "local": "Plus",
+            "importLine": 2,
+            "useLines": [
+              130
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+            "local": "Plus",
+            "importLine": 2,
+            "useLines": [
+              175
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/record-list-pane.tsx",
+            "local": "Plus",
+            "importLine": 2,
+            "useLines": [
+              38
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_x",
+        "figmaKey": "Icon/X",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "X",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "X",
+            "importLine": 3,
+            "useLines": [
+              830
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/editor/structured-control.tsx",
+            "local": "X",
+            "importLine": 2,
+            "useLines": [
+              174
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+            "local": "X",
+            "importLine": 2,
+            "useLines": [
+              97
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+            "local": "X",
+            "importLine": 2,
+            "useLines": [
+              100,
+              118
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/publish-review.tsx",
+            "local": "X",
+            "importLine": 2,
+            "useLines": [
+              76
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/toast.tsx",
+            "local": "X",
+            "importLine": 4,
+            "useLines": [
+              94
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/modal.tsx",
+            "local": "X",
+            "importLine": 2,
+            "useLines": [
+              40
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/tag-input.tsx",
+            "local": "X",
+            "importLine": 3,
+            "useLines": [
+              119
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_chevron_down",
+        "figmaKey": "Icon/ChevronDown",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "ChevronDown",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/workspace/top-bar.tsx",
+            "local": "ChevronDown",
+            "importLine": 2,
+            "useLines": [
+              54,
+              82
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/number-input.tsx",
+            "local": "ChevronDown",
+            "importLine": 1,
+            "useLines": [
+              41
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/split-button.tsx",
+            "local": "ChevronDown",
+            "importLine": 2,
+            "useLines": [
+              39,
+              78
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_chevrons_up_down",
+        "figmaKey": "Icon/ChevronsUpDown",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "ChevronsUpDown",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/atoms/select.tsx",
+            "local": "ChevronsUpDown",
+            "importLine": 1,
+            "useLines": [
+              81
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_arrow_left",
+        "figmaKey": "Icon/ArrowLeft",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "ArrowLeft",
+        "callsites": [
+          {
+            "path": "apps/cms/src/screens/field-controls-page.tsx",
+            "local": "ArrowLeft",
+            "importLine": 2,
+            "useLines": [
+              124
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "ArrowLeft",
+            "importLine": 3,
+            "useLines": [
+              558,
+              1065
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_grip_vertical",
+        "figmaKey": "Icon/GripVertical",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "GripVertical",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/structured-control.tsx",
+            "local": "GripVertical",
+            "importLine": 2,
+            "useLines": [
+              190,
+              196
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/editor/multi-reference-control.tsx",
+            "local": "GripVertical",
+            "importLine": 2,
+            "useLines": [
+              68
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_search",
+        "figmaKey": "Icon/Search",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Search",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/atoms/search-input.tsx",
+            "local": "Search",
+            "importLine": 2,
+            "useLines": [
+              18,
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_link2",
+        "figmaKey": "Icon/Link2",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Link2",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/reference-control.tsx",
+            "local": "Link2",
+            "importLine": 2,
+            "useLines": [
+              60,
+              137
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/editor/record-relations.tsx",
+            "local": "Link2",
+            "importLine": 2,
+            "useLines": [
+              21
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+            "local": "Link2",
+            "importLine": 10,
+            "useLines": [
+              338
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/link-control.tsx",
+            "local": "Link2",
+            "importLine": 2,
+            "useLines": [
+              13,
+              191
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_database",
+        "figmaKey": "Icon/Database",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Database",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+            "local": "Database",
+            "importLine": 1,
+            "useLines": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_file_text",
+        "figmaKey": "Icon/FileText",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "FileText",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/settings/page-settings-view.tsx",
+            "local": "FileText",
+            "importLine": 2,
+            "useLines": [
+              176
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/import/import-dialog.tsx",
+            "local": "FileText",
+            "importLine": 3,
+            "useLines": [
+              182
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+            "local": "FileText",
+            "importLine": 1,
+            "useLines": [
+              12
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/media-controls.tsx",
+            "local": "FileText",
+            "importLine": 2,
+            "useLines": [
+              132,
+              162
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/asset-field.tsx",
+            "local": "FileText",
+            "importLine": 2,
+            "useLines": [
+              55
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/link-control.tsx",
+            "local": "FileText",
+            "importLine": 2,
+            "useLines": [
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_settings2",
+        "figmaKey": "Icon/Settings2",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Settings2",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/settings/site-settings-view.tsx",
+            "local": "Settings2",
+            "importLine": 3,
+            "useLines": [
+              156
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/workspace-tabs.tsx",
+            "local": "Settings2",
+            "importLine": 1,
+            "useLines": [
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_image",
+        "figmaKey": "Icon/Image",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Image",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/atoms/asset-field.tsx",
+            "local": "ImageIcon",
+            "importLine": 2,
+            "useLines": [
+              48
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/image-card.tsx",
+            "local": "ImageIcon",
+            "importLine": 4,
+            "useLines": [
+              100
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/image-controls.tsx",
+            "local": "ImageIcon",
+            "importLine": 3,
+            "useLines": [
+              79,
+              236
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_upload",
+        "figmaKey": "Icon/Upload",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Upload",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/import/import-dialog.tsx",
+            "local": "Upload",
+            "importLine": 3,
+            "useLines": [
+              261
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+            "local": "Upload",
+            "importLine": 2,
+            "useLines": [
+              165
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+            "local": "Upload",
+            "importLine": 3,
+            "useLines": [
+              119
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_refresh_cw",
+        "figmaKey": "Icon/RefreshCw",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "RefreshCw",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+            "local": "RefreshCw",
+            "importLine": 3,
+            "useLines": [
+              113
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_trash2",
+        "figmaKey": "Icon/Trash2",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Trash2",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "Trash2",
+            "importLine": 3,
+            "useLines": [
+              1047
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+            "local": "Trash2",
+            "importLine": 2,
+            "useLines": [
+              146
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+            "local": "Trash2",
+            "importLine": 3,
+            "useLines": [
+              146
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_check",
+        "figmaKey": "Icon/Check",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Check",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "Check",
+            "importLine": 3,
+            "useLines": [
+              611
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/publish-review.tsx",
+            "local": "Check",
+            "importLine": 2,
+            "useLines": [
+              89
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/record-table.tsx",
+            "local": "Check",
+            "importLine": 2,
+            "useLines": [
+              191
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/select.tsx",
+            "local": "Check",
+            "importLine": 1,
+            "useLines": [
+              119
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/checkbox.tsx",
+            "local": "Check",
+            "importLine": 1,
+            "useLines": [
+              30
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_circle_check",
+        "figmaKey": "Icon/CircleCheck",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "CircleCheck",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+            "local": "CircleCheck",
+            "importLine": 2,
+            "useLines": [
+              93
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/status-meta.ts",
+            "local": "CircleCheck",
+            "importLine": 1,
+            "useLines": [
+              34,
+              61
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_clock",
+        "figmaKey": "Icon/Clock",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Clock",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/atoms/status-meta.ts",
+            "local": "Clock",
+            "importLine": 1,
+            "useLines": [
+              36,
+              62
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_pencil",
+        "figmaKey": "Icon/Pencil",
+        "sourceStatus": "no exact current callsite; related source use",
+        "lucideExport": "Pencil",
+        "classification": "related but different source vectors",
+        "note": "CMS uses PenLine for the Write tab and PencilLine for draft status; neither is the cataloged Pencil export.",
+        "relatedCallsites": [
+          {
+            "lucideImport": "PenLine",
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "PenLine",
+            "importLine": 3,
+            "useLines": [
+              1015
+            ]
+          },
+          {
+            "lucideImport": "PencilLine",
+            "path": "apps/cms/src/components/atoms/status-meta.ts",
+            "local": "PencilLine",
+            "importLine": 1,
+            "useLines": [
+              35
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_eye_off",
+        "figmaKey": "Icon/EyeOff",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "EyeOff",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/atoms/status-meta.ts",
+            "local": "EyeOff",
+            "importLine": 1,
+            "useLines": [
+              37
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_ellipsis",
+        "figmaKey": "Icon/Ellipsis",
+        "sourceStatus": "no exact current callsite; related source use",
+        "lucideExport": "Ellipsis",
+        "classification": "Lucide export alias, same source vector; CMS import spelling is MoreHorizontal",
+        "note": "Lucide exports MoreHorizontal and Ellipsis from the same icons/ellipsis.mjs module; CMS uses this horizontal glyph for publish options.",
+        "relatedCallsites": [
+          {
+            "lucideImport": "MoreHorizontal",
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "MoreHorizontal",
+            "importLine": 3,
+            "useLines": [
+              752
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_globe",
+        "figmaKey": "Icon/Globe",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Globe",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/settings/page-settings/previews.tsx",
+            "local": "Globe",
+            "importLine": 3,
+            "useLines": [
+              37
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_bold",
+        "figmaKey": "Icon/Bold",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Bold",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+            "local": "Bold",
+            "importLine": 10,
+            "useLines": [
+              385
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_italic",
+        "figmaKey": "Icon/Italic",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Italic",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+            "local": "Italic",
+            "importLine": 10,
+            "useLines": [
+              386
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_list",
+        "figmaKey": "Icon/List",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "List",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+            "local": "List",
+            "importLine": 10,
+            "useLines": [
+              391
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_code",
+        "figmaKey": "Icon/Code",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Code",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+            "local": "Code",
+            "importLine": 10,
+            "useLines": [
+              387
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_quote",
+        "figmaKey": "Icon/Quote",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Quote",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+            "local": "Quote",
+            "importLine": 10,
+            "useLines": [
+              393
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_undo",
+        "figmaKey": "Icon/Undo",
+        "sourceStatus": "no exact current callsite; related source use",
+        "lucideExport": "Undo",
+        "classification": "same action, different glyph geometry",
+        "note": "The toolbar action is Undo2, not Undo.",
+        "relatedCallsites": [
+          {
+            "lucideImport": "Undo2",
+            "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+            "local": "Undo2",
+            "importLine": 10,
+            "useLines": [
+              464
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_redo",
+        "figmaKey": "Icon/Redo",
+        "sourceStatus": "no exact current callsite; related source use",
+        "lucideExport": "Redo",
+        "classification": "same action, different glyph geometry",
+        "note": "The toolbar action is Redo2, not Redo.",
+        "relatedCallsites": [
+          {
+            "lucideImport": "Redo2",
+            "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+            "local": "Redo2",
+            "importLine": 10,
+            "useLines": [
+              469
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_type",
+        "figmaKey": "Icon/Type",
+        "sourceStatus": "no current CMS Lucide import/callsite found",
+        "lucideExport": "Type",
+        "evidence": "Present in the scoped Figma SVG donor set; absence is limited to current apps/cms/src callsites."
+      },
+      {
+        "task": "glyph_external_link",
+        "figmaKey": "Icon/ExternalLink",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "ExternalLink",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/field-control.tsx",
+            "local": "ExternalLink",
+            "importLine": 2,
+            "useLines": [
+              451
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/settings/page-settings-view.tsx",
+            "local": "ExternalLink",
+            "importLine": 2,
+            "useLines": [
+              298
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_lock",
+        "figmaKey": "Icon/Lock",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Lock",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/field-control.tsx",
+            "local": "Lock",
+            "importLine": 2,
+            "useLines": [
+              343,
+              427
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "Lock",
+            "importLine": 3,
+            "useLines": [
+              787
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_copy",
+        "figmaKey": "Icon/Copy",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Copy",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "Copy",
+            "importLine": 3,
+            "useLines": [
+              288,
+              1029
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_log_out",
+        "figmaKey": "Icon/LogOut",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "LogOut",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/workspace/top-bar.tsx",
+            "local": "LogOut",
+            "importLine": 2,
+            "useLines": [
+              65
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_menu",
+        "figmaKey": "Icon/Menu",
+        "sourceStatus": "no current CMS Lucide import/callsite found",
+        "lucideExport": "Menu",
+        "evidence": "Present in the scoped Figma SVG donor set; absence is limited to current apps/cms/src callsites."
+      },
+      {
+        "task": "glyph_check_square",
+        "figmaKey": "Icon/CheckSquare",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "CheckSquare",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/workspace/records-toolbar.tsx",
+            "local": "CheckSquare",
+            "importLine": 2,
+            "useLines": [
+              91
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_circle",
+        "figmaKey": "Icon/Circle",
+        "sourceStatus": "no exact current callsite; related source use",
+        "lucideExport": "Circle",
+        "classification": "related status symbol, different source vector",
+        "note": "CircleDot represents the attention tone; it is not the cataloged Circle glyph.",
+        "relatedCallsites": [
+          {
+            "lucideImport": "CircleDot",
+            "path": "apps/cms/src/components/atoms/status-meta.ts",
+            "local": "CircleDot",
+            "importLine": 1,
+            "useLines": [
+              63
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_alert_circle",
+        "figmaKey": "Icon/AlertCircle",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "AlertCircle",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/editor/record-editor.tsx",
+            "local": "AlertCircle",
+            "importLine": 3,
+            "useLines": [
+              824
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/top-bar.tsx",
+            "local": "AlertCircle",
+            "importLine": 2,
+            "useLines": [
+              89
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/publish-review.tsx",
+            "local": "AlertCircle",
+            "importLine": 2,
+            "useLines": [
+              103
+            ]
+          }
+        ]
+      },
+      {
+        "task": "glyph_loader2",
+        "figmaKey": "Icon/Loader2",
+        "sourceStatus": "current Lucide export used",
+        "lucideExport": "Loader2",
+        "callsites": [
+          {
+            "path": "apps/cms/src/components/workspace/top-bar.tsx",
+            "local": "Loader2",
+            "importLine": 2,
+            "useLines": [
+              80,
+              89
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/workspace/publish-review.tsx",
+            "local": "Loader2",
+            "importLine": 2,
+            "useLines": [
+              100
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/toast.tsx",
+            "local": "Loader2",
+            "importLine": 4,
+            "useLines": [
+              26
+            ]
+          },
+          {
+            "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+            "local": "Loader2",
+            "importLine": 3,
+            "useLines": [
+              110
+            ]
+          }
+        ]
+      }
+    ],
+    "evidenceBackedGap": {
+      "glyph": "EllipsisVertical",
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "importLine": 3,
+      "callsiteLine": 536,
+      "geometry": "vertical dots",
+      "sizePx": 15,
+      "context": "RecordEditor.MoreActions uses the vertical icon for record actions. The same module documents it as distinct from the horizontal More publish options at lines 534-536 and uses MoreHorizontal at line 752.",
+      "catalogCoverage": "The manifest has Icon/Ellipsis (the horizontal Lucide vector; MoreHorizontal is a package alias from the same icons/ellipsis.mjs module), but no Icon/EllipsisVertical.",
+      "action": "Record as one bounded source-coverage gap for owner disposition; never substitute the horizontal Ellipsis for the current vertical source glyph. This evidence does not justify cataloging every other Lucide export."
+    },
+    "currentIconExportNotInCatalog": "EllipsisVertical is the evidenced current CMS icon missing from the scoped glyph manifest. Many other Lucide exports exist outside the 39-glyph catalog; the catalog-layout task does not authorize broad third-party icon expansion or renames.",
+    "keyEvidence": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "locator": "line 3 imports EllipsisVertical and MoreHorizontal; lines 534-536 describe/use vertical dots for More actions; line 752 uses horizontal MoreHorizontal for More publish options."
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "locator": "line 10 imports Undo2/Redo2; lines 462-469 render them for the semantic Undo/Redo controls. The Icon/Undo and Icon/Redo named exports are not those vectors."
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "locator": "line 1015 uses PenLine for the Write tab; apps/cms/src/components/atoms/status-meta.ts:1,35 uses PencilLine for the draft status glyph. Neither is the cataloged Pencil vector."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/status-meta.ts",
+        "locator": "lines 60-65 use CircleDot for the attention tone; this is not the manifest Circle glyph."
+      },
+      {
+        "path": "apps/cms/src/components/settings/page-settings/previews.tsx",
+        "locator": "line 3 imports Globe and line 37 renders it when a favicon is unavailable; publish-review.tsx:2,84 uses the distinct Globe2 icon in a publish destination row."
+      },
+      {
+        "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+        "locator": "line 85 exports Ellipsis and MoreHorizontal from the same icons/ellipsis.mjs module; line 84 exposes EllipsisVertical from a separate vertical-glyph module."
+      }
+    ]
+  },
+  "finalAcceptanceContract": {
+    "sequencing": [
+      "Wait until all scoped component/part/composition design and verification handoffs are finished and the current mapped ID/alias state is merged.",
+      "Then perform the catalog page reflow as the final native design operation after scoped task changes.",
+      "Capture readable section renders, the final page overview, and the independent eight-area rubric after reflow; fix concrete page-level defects and recapture/review affected evidence."
+    ],
+    "finalVerifierEvidenceRequired": [
+      "Fresh native read proves every catalog section node is a descendant of its intended PAGE and each required manifest mapping/ID resolves; preserve existing main component IDs and component/instance links; record actual parent/page IDs, not inferred page names.",
+      "Read back links and aliases for components, parts, docs, and instances after reflow. Record broken/detached main-component links, unresolved aliases, accidental duplicates, overlaps, and each repaired item. Do not infer link integrity from object counts.",
+      "Recursively inspect every layout subtree: no actual GRID layout anywhere; grid-like arrangement uses nested horizontal/vertical Auto Layout. All content/docs/cards/rows are HUG height with source-backed minima, controls and rows fill width, and buttons hug. Permit FILL only for a genuinely bounded viewport and intrinsic dimensions only for SVG/control-outline geometry; record each exception and source reason.",
+      "Inspect every SLOT node’s default fill and a nonempty linked-instance render. Accept only semantically/source-backed fills. Send an accidental unbound white tile to the slot master owner for scoped repair; never clear all SLOT fills as a bulk workaround. Confirm slots only reflect true source children APIs and the composition uses actual linked parts.",
+      "Re-read exact doc source paths/status and JSX as editable native text and compare the displayed assembly against current exports/callers. Manual Doc / Code sync remains a reviewed status claim, not live Figma/GitHub sync or Code Connect.",
+      "Read current native variables/styles and variable-alias targets; confirm exactly Base, Theme(Dark/Light), Layout, Spacing collections, appropriate scope/bindings and no broken aliases. Refresh docs/design-system/figma-variables.json from the final live inventory before citing it."
+    ],
+    "eightEqualWeightRubric": {
+      "minimumPerArea": 9,
+      "minimumUnweightedMean": 9,
+      "roundingBelowThresholdAllowed": false,
+      "evidenceSource": "docs/design-system/rebuild-contract.md:49-71",
+      "areas": [
+        {
+          "area": "Visual craft",
+          "checks": "Readable native renders; deliberate color, icon geometry, spacing and alignment."
+        },
+        {
+          "area": "UX and readability",
+          "checks": "Clear hierarchy, meaningful states, understandable controls and compositions."
+        },
+        {
+          "area": "Density and typography",
+          "checks": "11.5px product UI, source line heights, consistent documentation hierarchy, no clipping."
+        },
+        {
+          "area": "Sizing and responsiveness",
+          "checks": "HUG content, fill-width controls, source-backed minima, explicit viewport/intrinsic exceptions, no GRID."
+        },
+        {
+          "area": "Composition and API fidelity",
+          "checks": "Real public APIs and slots, truthful internal anatomy, individual parts plus actual compositions."
+        },
+        {
+          "area": "Tokens and theming",
+          "checks": "Exactly four collections, appropriate aliases/scopes/bindings, truthful source syntax, Dark/Light distinction."
+        },
+        {
+          "area": "Documentation and sync truth",
+          "checks": "Editable source/status metadata, exact JSX, explicit design-ahead differences, no automatic-sync claim."
+        },
+        {
+          "area": "Catalog usability",
+          "checks": "Distinct named sections, grid-like H/V arrangement, no overlaps, intact component/instance links."
+        }
+      ],
+      "independentVerifierRecord": "For each area record numeric score/10, concrete pass/fail observations, node IDs, screenshot/render evidence, and any defects; compute the unweighted mean without rounding a subthreshold area or mean into PASS."
+    },
+    "separation": "Keep this final library rubric separate from the older CMS workflow scorecard. Static Figma renders, links and properties do not establish live CMS behavior.",
+    "prohibitedShortcuts": [
+      "Component PASS counts are progress evidence only, not the rubric.",
+      "Do not claim native PASS from this source-only handoff.",
+      "Do not treat the old variable export as current: docs/design-system/figma-variables.json contains 207 variables; parent handoff reports 228 in the current native inventory, and this role did not independently verify it. The final owner must refresh and compare the live export.",
+      "Do not claim final page evidence before scoped component task changes and native catalog reflow are complete."
+    ]
+  },
+  "sourceEvidence": {
+    "manifest": "output/figma/.triad-runtime/manifest.json; sha256 a643e986f5131a5bf2c9b3a4ed615860aa5bbf0874aa29c5ff36da26ceb42c3a",
+    "contract": "docs/design-system/rebuild-contract.md:10-47,49-71; sha256 0edec7ae481a92a5d85c8dd744a807f6bce1ce941c81d753b02b0dda85031859",
+    "checkpoint": "docs/design-system/triad-checkpoint.md:164-219; sha256 43de857c1a73c4b0e62e15c5f392453cb73e4969ada4bff53f868fdb32b28427",
+    "sourceHashes": {
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/editor/record-editor-layout.tsx": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c",
+      "apps/cms/src/components/workspace/records-toolbar.tsx": "b08eacd4c7fb99df3ecd267dc0c410b3af76139ce7e6b2b2cdd90bf75af80a23",
+      "apps/cms/src/components/atoms/asset-tile.tsx": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+      "apps/cms/src/components/rich-text/rich-text-editor.tsx": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0",
+      "apps/cms/src/components/atoms/status-meta.ts": "84361641d054ae594e8443ecf323b10ebb6a0dc1f8e16d1d8eee65b73d887b1a",
+      "apps/cms/src/components/settings/page-settings/previews.tsx": "b50e7e31125bb5e336b975156990ac0f1ab6fba4a431f2a755246d50f0c8d33b",
+      "docs/design-system/figma-variables.json": "5ceb20360b00164fc19dc4d88522171fd09e8d190c56d986935f3c1c4c248581"
+    },
+    "notes": [
+      "No native Figma snapshot or screenshot was inspected by this role.",
+      "No test suite was run; the source inventory/line scans were read-only research checks, not acceptance tests."
+    ]
+  }
+}

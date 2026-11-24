@@ -1,0 +1,182 @@
+{
+  "agent": "asset_tile_rejected_note_design",
+  "task": "AssetTile.RejectedNote",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "scope": "One source-backed public-part documentation subtree inside the existing AssetTile family board; no standalone component master or new API.",
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageId": "6:272",
+    "pageScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+    "actualPageAssertion": {
+      "boardId": "62:3303",
+      "boardName": "AssetTile",
+      "actualPageId": "6:272",
+      "actualPageName": "Components — Fields"
+    }
+  },
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_rejected_note/code.json",
+    "sha256": "435a135b230c5592bbef0719363687aa2b7affaf7a7236b4f19a67a21faac761"
+  },
+  "sourceOfTruth": [
+    "apps/cms/src/components/atoms/asset-tile.tsx:160-200",
+    "apps/cms/src/components/atoms/asset-field.tsx:115-130",
+    "apps/cms/src/components/atoms/file-drop-zone.tsx:23-24,118,124-130",
+    "apps/cms/src/components/atoms/image-card.tsx:143-154",
+    "apps/cms/src/components/atoms/image-controls.tsx:74-123,231-252",
+    "apps/cms/src/components/atoms/media-controls.tsx:35-55,64-103,130-148,157-196"
+  ],
+  "inspected": [
+    "62:3303",
+    "62:3311",
+    "133:3035",
+    "133:3045",
+    "133:3047",
+    "133:3481",
+    "133:3495"
+  ],
+  "changed": [
+    "134:3949",
+    "134:3950",
+    "134:3951",
+    "134:3952",
+    "134:3953",
+    "134:3963",
+    "134:3964",
+    "134:3966",
+    "134:3967",
+    "134:3965",
+    "134:3968",
+    "134:3969",
+    "134:3954",
+    "134:3955",
+    "134:3956",
+    "134:3957",
+    "I134:3957;38:57",
+    "134:3958",
+    "134:3959",
+    "134:3960",
+    "I134:3960;38:57"
+  ],
+  "documentation": {
+    "root": {
+      "id": "134:3949",
+      "name": "AssetTile.RejectedNote / Part docs",
+      "parentBoardId": "62:3303",
+      "bounds": {
+        "x": 32,
+        "y": 5384,
+        "width": 984,
+        "height": 568
+      },
+      "layout": "VERTICAL Auto Layout",
+      "verticalSizing": "HUG",
+      "sourceTemplate": "133:3035 / AssetTile.Meta / Part docs"
+    },
+    "sections": [
+      {
+        "id": "134:3950",
+        "name": "AssetTile.RejectedNote API",
+        "header": "AssetTile.RejectedNote",
+        "signature": "id?: string · visible: boolean · required"
+      },
+      {
+        "id": "134:3953",
+        "name": "RejectedNote behavior",
+        "content": "The function is a private member exposed through AssetTile. visible=false returns null; visible=true mounts one paragraph with role=alert. The caller owns rejection state. If id is supplied, callers reference it through aria-describedby; FileDropZone forwards describedBy to Browse and the hidden input."
+      },
+      {
+        "id": "134:3963",
+        "name": "Visibility and rendered states",
+        "layout": "HORIZONTAL Auto Layout, HUG height, no surface",
+        "visible": {
+          "id": "optional; caller supplied",
+          "text": "That file type isn't accepted here.",
+          "role": "alert"
+        },
+        "hidden": {
+          "id": "134:3969",
+          "text": "Returns null; no paragraph is present in the DOM or accessibility tree."
+        }
+      },
+      {
+        "id": "134:3954",
+        "name": "RejectedNote source and caller examples",
+        "layout": "HORIZONTAL Auto Layout",
+        "sourceExample": {
+          "id": "134:3957",
+          "labelId": "134:3956",
+          "label": "Source implementation",
+          "editableCodeTextId": "I134:3957;38:57"
+        },
+        "callerExample": {
+          "id": "134:3960",
+          "labelId": "134:3959",
+          "label": "FileDropZone caller",
+          "editableCodeTextId": "I134:3960;38:57",
+          "source": "asset-field.tsx:115-130; caller's FileDropZone.describedBy uses rejectedNoteId(inputId), matching AssetTile.RejectedNote.id"
+        }
+      }
+    ],
+    "parentBoard": {
+      "id": "62:3303",
+      "layout": "VERTICAL Auto Layout",
+      "verticalSizing": "HUG",
+      "heightBeforeAppend": 5392,
+      "heightAfterAppend": 5984,
+      "reason": "The board's existing HUG layout grew naturally after appending the new section. Its sizing mode and existing siblings were preserved."
+    },
+    "master": "None created. RejectedNote remains documented only as AssetTile.RejectedNote; no separate export or props API was invented.",
+    "status": "No part-level sync badge was added. The existing family-level Doc/Code status and composed sample were not edited."
+  },
+  "tokensAndStyles": {
+    "paragraph": {
+      "font": "Inter Regular",
+      "fontSize": "11.5px",
+      "lineHeight": "16px",
+      "matches": "text-ui"
+    },
+    "dangerColor": {
+      "figmaToken": "Theme/color/danger",
+      "variableId": "VariableID:6:227",
+      "binding": "Bound to the visible rendered paragraph text fill",
+      "sourceValue": "#E4715C"
+    },
+    "documentation": "Cloned the existing AssetTile.Meta part-doc subtree so its title, body, source panels, type ramp, and existing reusable Doc/Code text panel instances retain the family documentation styles. No shared variable, text style, master, or token was changed."
+  },
+  "layoutAudit": {
+    "ownedNodeCount": 21,
+    "gridNodes": [],
+    "fixedVerticalSizingNodes": [],
+    "contentContainers": "HUG height; nested examples use HORIZONTAL/VERTICAL Auto Layout. Source code includes the source CSS class `grid gap-1.5`; no Figma GRID was created.",
+    "componentMasterOrSetCreated": false,
+    "parentOrSiblingEdits": "No existing sibling subtree was edited or moved. The HUG board only recalculated its height after append."
+  },
+  "sourceParity": {
+    "publicMember": "AssetTile.RejectedNote",
+    "exactSource": "function RejectedNote({ id, visible }: { id?: string; visible: boolean }) {\n  if (!visible) {\n    return null;\n  }\n  return (\n    <p className=\"m-0 text-ui text-cms-danger\" id={id} role=\"alert\">\n      That file type isn&apos;t accepted here.\n    </p>\n  );\n}",
+    "callerState": "Caller sets visible after rejection; this part does not validate files or own rejection state.",
+    "accessibility": "The caller's matching id is passed through to the paragraph. FileDropZone maps describedBy to aria-describedby on Browse and the hidden input; Replace accepts the related describedBy id for its hidden file input.",
+    "sourceArtifactMismatch": "Resolved by the code owner: code.json renderContract.visibleText now uses the straight ASCII apostrophe produced by the JSX entity &apos;. The source implementation, visible sample, and contract agree."
+  },
+  "screenshot": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_rejected_note/after.png",
+    "nodeId": "134:3949",
+    "dimensions": {
+      "width": 984,
+      "height": 568
+    },
+    "visualReview": "Shows the part signature and behavior, the visible inline danger-colored sentence with role/id metadata, the hidden null state, and editable source/caller examples. The note has no border, background, icon, padding, or Figma wrapper surface."
+  },
+  "verification": {
+    "visualRenderInspected": true,
+    "structureAuditedRecursively": true,
+    "pageScopeAsserted": "6:272",
+    "noGrid": true,
+    "noFixedContentHeights": true,
+    "automatedTestsRun": false
+  }
+}

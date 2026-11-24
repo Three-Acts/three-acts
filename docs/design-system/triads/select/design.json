@@ -1,0 +1,484 @@
+{
+  "task": "Select",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "codeArtifact": "/tmp/three-acts-figma-triads/select/code.json",
+  "codeArtifactRevision": 1,
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "source": "apps/cms/src/components/atoms/select.tsx",
+    "documentationPage": {
+      "nodeId": "61:316",
+      "pageId": "6:271",
+      "pageName": "Components — Core",
+      "ancestryVerified": true
+    },
+    "masterPage": {
+      "nodeId": "61:352",
+      "pageId": "60:2",
+      "pageName": "Masters",
+      "ancestryVerified": true
+    }
+  },
+  "inspectedIds": [
+    "61:316",
+    "61:319",
+    "61:323",
+    "61:324",
+    "61:326",
+    "61:327",
+    "61:328",
+    "61:331",
+    "61:336",
+    "61:341",
+    "61:346",
+    "61:351",
+    "61:352",
+    "61:354",
+    "61:366",
+    "61:374",
+    "61:358",
+    "61:382",
+    "61:390",
+    "17:23",
+    "17:113",
+    "17:118",
+    "17:124",
+    "17:130"
+  ],
+  "changedIds": [
+    "61:316",
+    "61:319",
+    "61:323",
+    "61:324",
+    "61:326",
+    "61:327",
+    "61:328",
+    "61:331",
+    "61:332",
+    "61:333",
+    "61:336",
+    "61:337",
+    "61:338",
+    "61:341",
+    "61:342",
+    "61:343",
+    "61:346",
+    "61:347",
+    "61:348",
+    "61:351",
+    "61:352",
+    "61:354",
+    "61:358",
+    "61:366",
+    "61:374",
+    "61:382",
+    "61:390",
+    "61:391",
+    "61:369",
+    "61:377",
+    "61:361",
+    "61:385",
+    "61:393",
+    "127:2940",
+    "127:2941",
+    "127:2942",
+    "127:2943",
+    "127:2944",
+    "127:2945",
+    "127:2956",
+    "127:2957",
+    "127:2958",
+    "127:2959",
+    "127:2960",
+    "127:2961",
+    "127:2962",
+    "127:2963",
+    "127:2967",
+    "127:2968",
+    "127:2969",
+    "127:2970",
+    "127:2971",
+    "127:2975",
+    "127:2976",
+    "127:2977",
+    "127:2978",
+    "127:2981",
+    "127:2982",
+    "127:2986",
+    "127:2987",
+    "127:2988"
+  ],
+  "createdIds": [
+    "125:2239",
+    "125:2240",
+    "125:2244",
+    "125:2248",
+    "125:2249",
+    "125:2253",
+    "125:2257",
+    "125:2258",
+    "125:2259",
+    "125:2263",
+    "125:2267",
+    "125:2268",
+    "125:2269",
+    "125:2273",
+    "125:2277",
+    "125:2278",
+    "125:2282",
+    "127:2940",
+    "127:2941",
+    "127:2942",
+    "127:2943",
+    "127:2944",
+    "127:2945",
+    "127:2956",
+    "127:2957",
+    "127:2958",
+    "127:2959",
+    "127:2960",
+    "127:2961",
+    "127:2962",
+    "127:2963",
+    "127:2967",
+    "127:2968",
+    "127:2969",
+    "127:2970",
+    "127:2971",
+    "127:2975",
+    "127:2976",
+    "127:2977",
+    "127:2978",
+    "127:2981",
+    "127:2982",
+    "127:2986",
+    "127:2987",
+    "127:2988"
+  ],
+  "removedIds": [
+    "61:328",
+    "61:333",
+    "61:338",
+    "61:343",
+    "61:348"
+  ],
+  "componentSet": {
+    "id": "61:351",
+    "size": {
+      "width": 1000,
+      "height": 236
+    },
+    "layoutMode": "VERTICAL",
+    "primaryAxisSizingMode": "AUTO",
+    "layoutSizing": "HUG",
+    "children": [
+      "61:326",
+      "61:331",
+      "61:336",
+      "61:341",
+      "61:346"
+    ],
+    "order": [
+      "Default",
+      "Focus",
+      "Error",
+      "Disabled",
+      "ReadOnly"
+    ],
+    "childSizing": "FILL width; HUG height",
+    "triggerMinimumHeight": "28px, retained token binding Layout/input/min-height",
+    "properties": {
+      "Label#61:20": {
+        "type": "TEXT",
+        "defaultValue": "Published"
+      },
+      "Selected option icon#132:10": {
+        "type": "INSTANCE_SWAP",
+        "defaultValue": "17:118",
+        "sourceMapping": "SelectOption.icon"
+      },
+      "Show selected option icon#132:16": {
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "sourceMapping": "SelectOption.icon presence"
+      },
+      "State": {
+        "type": "VARIANT",
+        "options": [
+          "Default",
+          "Focus",
+          "Error",
+          "Disabled",
+          "ReadOnly"
+        ]
+      }
+    }
+  },
+  "tokensAndStyles": {
+    "theme": [
+      "Theme/color/surface",
+      "Theme/color/raised",
+      "Theme/color/line",
+      "Theme/color/line-strong",
+      "Theme/color/text",
+      "Theme/color/muted",
+      "Theme/color/subtle",
+      "Theme/color/accent",
+      "Theme/color/success",
+      "Theme/color/draft",
+      "Theme/color/pending",
+      "Theme/color/danger"
+    ],
+    "layout": [
+      "Layout/input/min-height",
+      "Layout/radius/small",
+      "Layout/radius/default",
+      "Layout/radius/large",
+      "Layout/border/default",
+      "Base/number/3"
+    ],
+    "textStyles": [
+      "CMS/UI",
+      "CMS/Field",
+      "Doc/Body",
+      "Doc/Code",
+      "Doc/Title"
+    ],
+    "measurements": {
+      "triggerPadding": "8px horizontal, 4px vertical",
+      "triggerGap": "8px",
+      "valueIconGap": "6px source-derived",
+      "iconSize": "16px canonical catalog size",
+      "outline": "3px source outline",
+      "popupMaximumWidth": "352px, source 22rem cap",
+      "popupPadding": "4px",
+      "optionPadding": "8px horizontal; 6px vertical without description; 8px with description"
+    },
+    "spacingBindings": [
+      {
+        "nodeIds": [
+          "61:326",
+          "61:331",
+          "61:336",
+          "61:341",
+          "61:346"
+        ],
+        "fields": {
+          "paddingTop": "Spacing/xs (VariableID:6:260)",
+          "paddingBottom": "Spacing/xs (VariableID:6:260)",
+          "paddingLeft": "Spacing/sm (VariableID:6:261)",
+          "paddingRight": "Spacing/sm (VariableID:6:261)",
+          "itemSpacing": "Spacing/sm (VariableID:6:261)"
+        }
+      },
+      {
+        "nodeIds": [
+          "Select.Value frames in each variant"
+        ],
+        "fields": {
+          "itemSpacing": "Base/number/6 (VariableID:8:2)"
+        }
+      },
+      {
+        "nodeIds": [
+          "61:351"
+        ],
+        "fields": {
+          "itemSpacing": "Spacing/xl (VariableID:6:264)",
+          "padding": "Spacing/none (VariableID:6:258)"
+        }
+      },
+      {
+        "nodeIds": [
+          "127:2940"
+        ],
+        "fields": {
+          "padding": "Spacing/lg (VariableID:6:263)",
+          "itemSpacing": "Spacing/md (VariableID:6:262)"
+        }
+      },
+      {
+        "nodeIds": [
+          "127:2943"
+        ],
+        "fields": {
+          "itemSpacing": "Spacing/sm (VariableID:6:261)"
+        }
+      },
+      {
+        "nodeIds": [
+          "127:2958"
+        ],
+        "fields": {
+          "padding": "Spacing/xs (VariableID:6:260)",
+          "itemSpacing": "Spacing/none (VariableID:6:258)"
+        }
+      },
+      {
+        "nodeIds": [
+          "Popup option rows"
+        ],
+        "fields": {
+          "horizontalPadding": "Spacing/sm (VariableID:6:261)",
+          "gap": "Spacing/sm (VariableID:6:261)",
+          "verticalPaddingWithDescriptions": "Spacing/sm (VariableID:6:261)",
+          "AllStatusesVerticalPadding": "Base/number/6 (VariableID:8:2)"
+        }
+      },
+      {
+        "nodeIds": [
+          "Option text stack frames"
+        ],
+        "fields": {
+          "itemSpacing": "Spacing/2xs (VariableID:6:259)"
+        }
+      }
+    ],
+    "typographyBindings": [
+      {
+        "style": "CMS/UI",
+        "styleId": "S:ddc47078027102e79287d7c81312c57e352377dc,",
+        "value": "11.5px / 16px",
+        "nodeIds": [
+          "127:2944",
+          "127:2969",
+          "127:2977",
+          "127:2988"
+        ],
+        "sourceUse": "Field.Label and Select option descriptions"
+      },
+      {
+        "style": "CMS/Field",
+        "styleId": "S:cb7203b065024ef5c7771ced74131a265b76a636,",
+        "value": "11.5px / 18px",
+        "nodeIds": [
+          "127:2961",
+          "127:2968",
+          "127:2976",
+          "127:2987"
+        ],
+        "sourceUse": "Select popup option labels"
+      }
+    ],
+    "effectStyles": [
+      {
+        "style": "CMS/Popup",
+        "styleId": "S:28208abf3f103e89bf81c9b43639e121f59f33d0,",
+        "nodeIds": [
+          "127:2958"
+        ],
+        "effect": "DROP_SHADOW 0px 16px 40px rgba(0,0,0,0.55)"
+      }
+    ]
+  },
+  "documentation": {
+    "sourcePath": "apps/cms/src/components/atoms/select.tsx",
+    "syncStatus": "Design ahead",
+    "description": "Controlled single-value select. Field/FormField supplies the label and error; Select renders trigger and portal listbox. Option icon/trailing/description and popupHeader behavior documented. No readOnly prop/state.",
+    "exactAssemblyIncluded": true,
+    "stateRows": [
+      "Default",
+      "Focus",
+      "Error",
+      "Disabled",
+      "ReadOnly (not in code)"
+    ],
+    "composedExample": "Record status Field.Root, 168px Select, source-faithful status options and descriptions, and static popup shown in flow as a portal example.",
+    "screenshotPath": "/tmp/three-acts-figma-triads/select/final-doc.png"
+  },
+  "sourceParity": {
+    "controlledSingleValue": true,
+    "fieldOwnsLabelAndError": true,
+    "disabledOpacity": 0.5,
+    "focusAndErrorAreContextual": true,
+    "readonly": "Manifest-only legacy variant; visually same as Default and explicitly labeled not in code.",
+    "iconSizeMismatch": "16px design catalog icons versus 13px source Lucide icons. Reflected in Design ahead status.",
+    "popupShadow": "Source popup shadow is represented by the shared CMS/Popup effect style on node 127:2958."
+  },
+  "renderProof": {
+    "master": {
+      "path": "/tmp/three-acts-figma-triads/select/final-master.png",
+      "pageId": "60:2",
+      "width": 1048,
+      "height": 320,
+      "visualReview": "Default, Focus, Error, Disabled, and visually default-like ReadOnly are legible; rings align to full 1000px variants; icons and Published default render correctly."
+    },
+    "documentation": {
+      "path": "/tmp/three-acts-figma-triads/select/final-doc.png",
+      "pageId": "6:271",
+      "width": 1048,
+      "height": 1060,
+      "visualReview": "Updated render shows CMS/Popup shadow, 11.5/18 option labels, 11.5/16 Status label and descriptions, readable sync/source metadata, state table, and composed status field."
+    }
+  },
+  "behaviorChecks": [
+    "All five variant components remain children of ComponentSet 61:351; no variant was detached or deleted.",
+    "Component set is VERTICAL Auto Layout; no actual GRID layout is used.",
+    "All five text children reference Label#61:20; default value Published. Existing URL instance override now resolves correctly.",
+    "All five selected-option icon instances reference the INSTANCE_SWAP and BOOLEAN properties; icon components are shared instances and were not edited.",
+    "Focus and Error outline rectangles use STRETCH constraints and match their 1000×28 parent variants.",
+    "Disabled parent uses 50% opacity. Legacy ReadOnly remains visually default-like.",
+    "Core documentation ancestry and Masters ancestry each resolved to the correct page IDs and matching scoped locks.",
+    "Select example Status label and option descriptions use CMS/UI text style at 11.5px/16px.",
+    "Select popup option labels use CMS/Field text style at 11.5px/18px.",
+    "The CMS/UI and CMS/Field text style IDs are applied directly; theme-muted/subtle fill variables remain bound.",
+    "Select popup frame 127:2958 uses the shared CMS/Popup DROP_SHADOW style."
+  ],
+  "pendingVerification": "Independent reviewer should re-check the corrected text style IDs, popup effect style, render, properties, HUG sizing, and source/API parity.",
+  "statePatch": {
+    "masters": {
+      "selectMaster": "61:352",
+      "componentSet": "61:351",
+      "layoutMode": "VERTICAL",
+      "variantOrder": [
+        "Default",
+        "Focus",
+        "Error",
+        "Disabled",
+        "ReadOnly"
+      ]
+    },
+    "documentation": {
+      "selectBoard": "61:316",
+      "pageId": "6:271",
+      "sourcePath": "apps/cms/src/components/atoms/select.tsx",
+      "status": "Design ahead"
+    },
+    "componentProperties": {
+      "Label#61:20": {
+        "defaultValue": "Published",
+        "references": [
+          "61:327",
+          "61:332",
+          "61:337",
+          "61:342",
+          "61:347"
+        ]
+      },
+      "Selected option icon#132:10": {
+        "type": "INSTANCE_SWAP",
+        "defaultComponentId": "17:118",
+        "references": [
+          "125:2240",
+          "125:2249",
+          "125:2259",
+          "125:2269",
+          "125:2278"
+        ]
+      },
+      "Show selected option icon#132:16": {
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "references": [
+          "125:2240",
+          "125:2249",
+          "125:2259",
+          "125:2269",
+          "125:2278"
+        ]
+      }
+    },
+    "noGlobalLedgerEdit": true
+  }
+}

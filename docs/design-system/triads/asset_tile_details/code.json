@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_details",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only product-source contract for the AssetTile.Details public compound part.",
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "1-7, 76-78, 181-201",
+      "facts": [
+        "Details is declared as a module-local function at lines 76-78 and included as the Details property of the exported AssetTile object at lines 188-200. It is public as AssetTile.Details, not as a separately named module export.",
+        "The editor-only atoms barrel re-exports the AssetTile object (apps/cms/src/components/atoms/editor.ts:1-7); consumers import the compound namespace rather than a standalone Details export.",
+        "The family comment identifies AssetTile as the shared populated-asset tile composition used by image, video, and file controls. Details is its right-side content wrapper; the shared family overview and full assembled example are owned by the AssetTile family composition task."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "7-25, 58-71",
+        "facts": [
+          "The CMS theme defines a compact 4px spacing grid and the product UI text scale at 11.5px/16px. Details itself does not set typography or color; these styles are used by child parts and content.",
+          "The CMS source theme is dark-only. Details has no fill or text-color utility of its own, so its surface/text appearance comes from its caller and children."
+        ]
+      },
+      {
+        "path": "apps/cms/package.json",
+        "lines": "20-45",
+        "facts": [
+          "The CMS uses Tailwind CSS 4.3.1; `gap-1.5` resolves to 0.375rem (6px) on the default 4px spacing scale. This is a generated utility value, not a Details-specific custom token."
+        ]
+      }
+    ],
+    "callers": [
+      {
+        "path": "apps/cms/src/components/atoms/image-card.tsx",
+        "lines": "117-159",
+        "use": "ImageCard places a min-width-zero title/meta group first, then optional Caption content (including an alt-text field), followed by optional Replace/Delete Actions. This is the richest current Details child composition."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/media-controls.tsx",
+        "lines": "73-100, 166-193",
+        "use": "Video and file details place a title/meta group, an OpenLink, then optional Replace/Delete Actions. Details has no role in the link or action behavior; it only arranges the supplied children."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "170-190",
+        "use": "The generic asset field uses the same title/meta, OpenLink, and Replace/Delete Actions sequence."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "lines": "37-43, 58-70",
+        "use": "Root supplies the surrounding grid card and Details occupies its second grid track; Preview or its children influence the overall card sizing. ImageCard opts into Root's one-column layout at max-width 520px, while video/file callers retain the two-column layout."
+      }
+    ]
+  },
+  "api": {
+    "publicName": "AssetTile.Details",
+    "moduleExport": "AssetTile is a named export; Details is a property of that object and is not a separately named export.",
+    "propsType": "{ children: ReactNode }",
+    "props": {
+      "children": "Required ReactNode content. The source does not define named slots or enforce a child type/order; callers supply ordinary React nodes and other AssetTile compound parts.",
+      "classNameOrDomProps": "Not supported by the declared props. Details does not spread or forward arbitrary DOM attributes, className, ref, or style."
+    },
+    "slotPattern": "Composition-only wrapper, not a headless provider. Common children are a div grouping AssetTile.Title and optional AssetTile.Meta, then optionally AssetTile.Caption, AssetTile.OpenLink, or AssetTile.Actions. These are caller patterns, not enforced slots.",
+    "behavior": "Stateless layout wrapper. It has no internal state, interactions, variants, accessibility attributes, or conditional rendering. Its children own their own behavior and semantics.",
+    "semanticElement": "A div with no role, label, or other attributes supplied by Details. The surrounding AssetTile.Root owns the article and accessible card label."
+  },
+  "render": {
+    "element": "div",
+    "exactSource": "function Details({ children }: { children: ReactNode }) {\n  return <div className=\"grid min-w-0 content-start gap-1.5\">{children}</div>;\n}",
+    "defaultClassNames": [
+      "grid",
+      "min-w-0",
+      "content-start",
+      "gap-1.5"
+    ],
+    "layout": {
+      "direction": "CSS Grid; its children auto-place into one implicit column and successive rows, so the visual flow is vertical.",
+      "ownWidth": "No explicit width or max-width. As a grid item under AssetTile.Root it stretches across the second minmax(0, 1fr) track by default; min-w-0 allows that track/item to shrink below min-content width. In ImageCard's narrow Root mode it instead occupies the sole grid column.",
+      "ownHeight": "No fixed height or min-height. Grid rows and wrapper height are content-driven; when Details is taller than the sibling preview, the outer card may grow to fit it.",
+      "alignment": "content-start aligns grid tracks at the start of the available content area. No padding, margin, border, or alignment of individual child contents is declared.",
+      "spacing": "6px row and column gap from gap-1.5. Because the grid is one column, the visible inter-child spacing is vertical. Details adds no outer spacing."
+    },
+    "typography": {
+      "family": "None declared by Details; children and surrounding application styles determine type.",
+      "size": "None declared by Details. The CMS theme's product UI token is 11.5px/16px for relevant child text, not an inherited Details-specific style.",
+      "weight": "None declared by Details."
+    },
+    "color": {
+      "background": "None; Details is transparent.",
+      "text": "None declared by Details. Child parts apply their own text tokens/classes."
+    },
+    "responsive": "Details declares no breakpoint or viewport-specific rules. Its available width follows Root's CSS grid tracks: ImageCard passes stackOnNarrow, which switches Root to one column at max-width 520px; video/file/asset-field callers do not pass that prop and stay two-column. Do not invent a Details-only breakpoint or fixed width."
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css and Tailwind CSS 4.3.1 default spacing scale",
+    "css": {
+      "gap-1.5": "6px (0.375rem; default Tailwind spacing scale)",
+      "min-w-0": "min-width: 0",
+      "content-start": "align-content: flex-start",
+      "grid": "display: grid"
+    },
+    "customComponentTokens": [],
+    "notes": [
+      "Do not add a Details-specific text, surface, border, or sizing token: the source defines none.",
+      "Use the existing 6px spacing value for the child gap; do not replace it with an arbitrary larger stack spacing."
+    ]
+  },
+  "compositionExamples": [
+    {
+      "kind": "Video asset Details composition",
+      "source": "apps/cms/src/components/atoms/media-controls.tsx:73-100",
+      "jsx": "<AssetTile.Details>\n  <div className=\"min-w-0 px-0.5\">\n    <AssetTile.Title>{fileName}</AssetTile.Title>\n    {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}\n  </div>\n  <AssetTile.OpenLink href={video.src} label={`Play ${fileName} in new tab`}>\n    Play\n  </AssetTile.OpenLink>\n  {canReplace || canDelete ? (\n    <AssetTile.Actions>\n      {canReplace ? (\n        <AssetTile.Replace\n          accept={field.accept}\n          describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n          inputId={inputId}\n          isUploading={isUploading}\n          object={assetObjectName(field.label, \"video\")}\n          onFile={(file) => {\n            setHasRejectedFile(false);\n            onFile(file);\n          }}\n          onRejected={() => setHasRejectedFile(true)}\n        />\n      ) : null}\n      <AssetTile.Delete object={assetObjectName(field.label, \"video\")} onClick={canDelete ? onClear : undefined} />\n    </AssetTile.Actions>\n  ) : null}\n</AssetTile.Details>",
+      "assembly": "Source-faithful child order: title/meta group, link, then optional action row. The title/meta wrapper's 2px horizontal padding and min-width-zero are caller-owned and are not part of Details."
+    },
+    {
+      "kind": "Image Details child pattern",
+      "source": "apps/cms/src/components/atoms/image-card.tsx:117-159",
+      "jsx": "<AssetTile.Details>\n  <div className=\"min-w-0 px-0.5\">\n    <AssetTile.Title>{fileName}</AssetTile.Title>\n    {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}\n  </div>\n  {showAltText ? (\n    <AssetTile.Caption>\n      {/* Caller supplies read-only alt text or an editable Field/Input. */}\n    </AssetTile.Caption>\n  ) : null}\n  {canReplace || canDelete ? (\n    <AssetTile.Actions>\n      {/* Caller conditionally supplies Replace and Delete controls. */}\n    </AssetTile.Actions>\n  ) : null}\n</AssetTile.Details>",
+      "assembly": "The source ImageCard uses Caption for optional alt text and an editable field. Caption is a sibling compound part whose implementation returns its children unchanged; it is not a slot implemented by Details."
+    }
+  ],
+  "designAcceptance": [
+    "Represent the API as AssetTile.Details with one required children: ReactNode prop. Do not invent a named Details export, className prop, native div props, or named/configurable slots.",
+    "Render a transparent div with a vertical one-column CSS Grid flow, min-width 0, align-content start, and 6px inter-child spacing. Do not add intrinsic typography, color, border, padding, background, interaction, or state.",
+    "Keep the Details height content-driven and avoid a fixed or minimum height. Its width belongs to the parent grid: normally the second minmax(0, 1fr) track, or the full single column when ImageCard's Root stacks at max-width 520px.",
+    "Use the exact supplied child order for a chosen caller example. Video/file use title/meta group, link, optional Actions; ImageCard can add optional Caption between title/meta and Actions. Do not treat these as required or enforced Details slots.",
+    "Keep caller-owned 2px horizontal padding on the title/meta grouping wrapper separate from Details' 6px gap. Show child text and controls as their own compound parts; Details itself adds no text style or color.",
+    "The full AssetTile family intro and composed Root/Preview/Details example belong to the family composition triad. This task owns only the Details master and its part documentation."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "76-78, 188-200",
+      "supports": "Exact Details implementation and export as the public AssetTile.Details property."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "1-7",
+      "supports": "Editor-only barrel exports the AssetTile namespace; no standalone Details export."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "117-159",
+      "supports": "Actual ImageCard children, optional Caption and Actions, and caller-owned title/meta wrapper padding."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "73-100, 166-193",
+      "supports": "Actual video/file Detail child sequence with title/meta, OpenLink, and optional Replace/Delete Actions."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "170-190",
+      "supports": "Generic asset-field caller uses the same composition pattern."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "7-25, 58-71",
+      "supports": "CMS theme typography and dark-only source context; Details defines no typography/color of its own."
+    },
+    {
+      "path": "apps/cms/package.json",
+      "lines": "20-45",
+      "supports": "Tailwind CSS 4.3.1 dependency used for interpreting utility sizing."
+    }
+  ],
+  "currentLedgerReferences": {
+    "manifestLookupOnly": {
+      "AssetTile/Details": "62:3317"
+    },
+    "note": "The manifest node ID is a lookup reference only; the design and verify roles must inspect the live artifact before using it as current evidence."
+  },
+  "verification": "Read-only source and caller inspection only. No Figma content, product code, tests, or build output changed or run."
+}

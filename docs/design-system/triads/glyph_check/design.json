@@ -1,0 +1,458 @@
+{
+  "artifact": "design",
+  "task": "glyph_check",
+  "revision": 4,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "46:79",
+      "name": "Icons",
+      "registryEntry": "KYhh7BX4OwVVbUPkaRwN7Z/46:79"
+    },
+    "actualAncestry": [
+      {
+        "id": "17:113",
+        "name": "Icon/Check",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:43",
+        "name": "Icon/Check",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:911",
+        "name": "Icon row 2",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "pageAssertion": "PASS — the actual ancestor PAGE of 17:113 is the registered Icons page 46:79.",
+    "checkboxSourceComponent": {
+      "id": "60:69",
+      "key": "Checkbox/On",
+      "name": "Checked=true, State=Default",
+      "type": "COMPONENT",
+      "componentSet": {
+        "id": "60:85",
+        "name": "Checkbox"
+      },
+      "variantProperties": {
+        "Checked": "true",
+        "State": "Default"
+      },
+      "actualAncestorPage": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "actualAncestryAssertion": "PASS — the canonical Checkbox/On variant lives in the existing Checkbox component set on Masters page60:2."
+    },
+    "ownedCompositionActualPage": {
+      "id": "46:79",
+      "name": "Icons",
+      "assertion": "PASS — the owned Glyph Check composition and its new linked Checkbox instance live on registered Icons page46:79."
+    }
+  },
+  "master": {
+    "id": "17:113",
+    "name": "Icon/Check",
+    "type": "COMPONENT",
+    "bounds": {
+      "width": 16,
+      "height": 16
+    },
+    "layout": {
+      "mode": "HORIZONTAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG"
+    },
+    "componentProperties": "None. The glyph remains a static SVG component with no state or interaction API.",
+    "directChild": {
+      "id": "17:114",
+      "name": "Icon/Check",
+      "type": "FRAME",
+      "width": 16,
+      "height": 16,
+      "layoutMode": "NONE",
+      "layoutSizingHorizontal": "FIXED",
+      "layoutSizingVertical": "FIXED"
+    },
+    "vectors": [
+      {
+        "id": "17:115",
+        "bounds": {
+          "x": 2.6666167,
+          "y": 4,
+          "width": 10.666667,
+          "height": 7.3333335
+        },
+        "path": "M 10.666666984558105 0 L 3.333333432674408 7.333333492279052 L 0 4.000000086697665",
+        "stroke": "1px, ROUND cap, ROUND join, CENTER alignment",
+        "boundStrokeVariable": {
+          "id": "VariableID:6:216",
+          "name": "color/text"
+        },
+        "sourceMatch": "Exact uniform 16/24 scale of source path M20 6 9 17l-5-5; source vertices map to (13.333,4), (6,11.333), and (2.667,8)."
+      }
+    ],
+    "instanceIdentity": "Preserved. The existing master and its vector IDs remain in place; no Figma nodes were created, replaced, detached, or mutated."
+  },
+  "sourceAndDesignReconciliation": {
+    "source": "lucide-react 1.43.0 exports Check as a React forwardRef SVG icon; the source viewBox is 0 0 24 24, with fill=none, stroke=currentColor, strokeWidth=2, and round caps/joins by default.",
+    "runtimeCallsites": "The checked code contract identifies five actual callers: Checkbox and RecordTable use 11px / strokeWidth 3; SaveState uses 12px / 2; Select uses 13px / 2; PublishReview uses 14px / 2.",
+    "catalogTarget": "The shared Figma catalog uses a 16×16 master with a 1px optical stroke. This is Design ahead of source defaults and caller sizing, not a literal match for every runtime rendering.",
+    "color": "React currentColor inherits each caller's foreground; the Figma catalog stroke binds to shared Theme/color/text VariableID:6:216. Caller colors and semantics remain outside this glyph."
+  },
+  "documentation": {
+    "surface": {
+      "id": "47:2",
+      "name": "Icons",
+      "pageId": "46:79"
+    },
+    "decision": "Reuse the existing Icons family documentation verified PASS in icons/verify.json revision 1 and add one Check-specific editable glyph documentation section. The new section preserves the shared master and shared docs components, shows an individual linked Check instance, carries a truthful Design ahead status and source path, and contains the actual Checkbox caller JSX from code.json.",
+    "status": "Design ahead — accurate while the catalog's 16×16 / 1px master differs from Lucide's 24×24 / 2-unit default and actual Check uses at 11–14px with strokeWidth 2–3.",
+    "editableSourceAndCode": "Family verification confirms the source paths and JSX are editable text. The existing code example is a real Workspace tabs composition with Lucide icons; it does not claim to be a Check caller.",
+    "glyphSpecificSection": {
+      "id": "142:53",
+      "name": "Glyph documentation · Icon/Check",
+      "layout": "VERTICAL Auto Layout, AUTO primary axis, FILL width, HUG height; appended to the existing Icons board.",
+      "titleAndStatus": {
+        "rowId": "142:54",
+        "titleTextId": "142:55",
+        "statusInstanceId": "142:56",
+        "status": "Design ahead",
+        "editableSourceProperty": "lucide-react 1.43.0 · node_modules/lucide-react/dist/esm/icons/check.mjs · apps/cms/src/components/atoms/checkbox.tsx"
+      },
+      "sourceSizingNoteId": "142:60",
+      "individualExample": {
+        "rowId": "142:61",
+        "columnId": "142:62",
+        "linkedMasterInstanceId": "142:65",
+        "masterId": "17:113",
+        "codeLabelId": "142:68",
+        "description": "Icon/Check · 16×16 · decorative"
+      },
+      "compositionExample": {
+        "columnId": "142:69",
+        "descriptionTextId": "142:71",
+        "codeExampleInstanceId": "142:72",
+        "codeTextId": "I142:72;38:57",
+        "source": "apps/cms/src/components/atoms/checkbox.tsx",
+        "sourceAccuracy": "Exact truthful JSX from the inspected Check/Minus indicator composition; Root owns the accessible name, checked/indeterminate state, and state changes.",
+        "description": "The note states that the Root owns the accessible name and checkbox state; Lucide supplies the default aria-hidden behavior for this decorative Check glyph.",
+        "descriptionText": "The Base UI Checkbox.Root owns the accessible name and checked/indeterminate state. Lucide keeps this Check decorative with its default aria-hidden behavior; the Indicator shows it only when checked and not indeterminate.",
+        "liveVisual": {
+          "rowId": "152:6525",
+          "linkedInstanceId": "152:6526",
+          "componentKey": "Checkbox/On",
+          "mainComponentId": "60:69",
+          "componentSetId": "60:85",
+          "actualMasterName": "Checked=true, State=Default",
+          "variantProperties": {
+            "Checked": "true",
+            "State": "Default"
+          },
+          "sourceBacking": "Current Checkbox triad design.json revision 1 and docs/design-system/figma-state.json both map Checkbox/On to master 60:69. The source wrapper renders its Check indicator when checked and not indeterminate.",
+          "instanceDescendants": [
+            "I152:6526;60:70",
+            "I152:6526;110:2304",
+            "I152:6526;110:2305"
+          ],
+          "checkIndicatorVector": {
+            "id": "I152:6526;110:2305",
+            "visible": true,
+            "width": 7.3333335,
+            "height": 5.041667,
+            "pathCount": 1
+          }
+        }
+      },
+      "bounds": {
+        "width": 1216,
+        "height": 444
+      },
+      "sourceAndCodeInstancesRemainLinked": true,
+      "sharedMastersMutated": false,
+      "stateLabel": "Checkbox/On · Checked=true · State=Default",
+      "sharedCheckboxMasterMutated": false
+    }
+  },
+  "layoutAndConstraints": {
+    "checkCatalogCell": {
+      "id": "47:43",
+      "layoutMode": "VERTICAL",
+      "width": 131,
+      "height": 40,
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "itemSpacing": 8,
+      "label": {
+        "id": "47:44",
+        "type": "TEXT",
+        "width": 131,
+        "height": 16,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      }
+    },
+    "row": {
+      "id": "102:911",
+      "layoutMode": "HORIZONTAL",
+      "width": 1216,
+      "height": 40,
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "cellCount": 8
+    },
+    "catalog": {
+      "id": "47:12",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "width": 1216,
+      "height": 328,
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "rowCount": 5
+    },
+    "board": {
+      "id": "47:2",
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingVertical": "HUG"
+    },
+    "actualGridFramesOnPage": 0,
+    "intrinsicGeometryException": "Fixed 16×16 child viewport and SVG vector geometry are intrinsic icon dimensions, allowed by the content sizing rule. The component, catalog cell, label, row, catalog, and board use HUG vertical sizing; the cell, row, and board width behavior is FILL or existing page framing.",
+    "glyphDocumentationSection": {
+      "id": "142:53",
+      "width": 1216,
+      "height": 444,
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG",
+      "titleRow": {
+        "id": "142:54",
+        "layoutMode": "HORIZONTAL",
+        "width": 1216,
+        "height": 28,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      "sourceText": {
+        "id": "142:60",
+        "width": 1216,
+        "height": 32,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "textAutoResize": "HEIGHT"
+      },
+      "examplesRow": {
+        "id": "142:61",
+        "layoutMode": "HORIZONTAL",
+        "width": 1216,
+        "height": 52,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG"
+      },
+      "columns": [
+        {
+          "id": "142:62",
+          "width": 600,
+          "height": 36,
+          "layoutMode": "VERTICAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+        },
+        {
+          "id": "142:69",
+          "width": 600,
+          "height": 88,
+          "layoutMode": "VERTICAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+        }
+      ],
+      "codeExample": {
+        "id": "142:72",
+        "width": 1216,
+        "height": 260,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "codeTextAutoResize": "HEIGHT"
+      },
+      "pageGridFrames": 0,
+      "fixedGeometry": "Only the 16×16 intrinsic icon viewport and vector geometry are fixed; new documentation and text containers are HUG height.",
+      "compositionNote": {
+        "id": "142:71",
+        "width": 600,
+        "height": 48,
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "textAutoResize": "HEIGHT"
+      },
+      "composedCheckboxRow": {
+        "id": "152:6525",
+        "layoutMode": "HORIZONTAL",
+        "primaryAxisSizingMode": "FIXED",
+        "counterAxisSizingMode": "AUTO",
+        "layoutSizingHorizontal": "FILL",
+        "layoutSizingVertical": "HUG",
+        "width": 600,
+        "height": 16
+      },
+      "checkboxInstance": {
+        "id": "152:6526",
+        "mainComponentId": "60:69",
+        "variantProperties": {
+          "Checked": "true",
+          "State": "Default"
+        },
+        "width": 16,
+        "height": 16,
+        "intrinsicControlGeometry": true
+      },
+      "intrinsicGeometryException": "The Icon/Check glyph viewport/vector and source-backed Checkbox/On control are both intrinsic 16×16 geometry; the containing documentation, composition, row, and text containers use HUG vertical sizing."
+    },
+    "fixedGeometry": "undefined The checked Checkbox/On example is a source-backed 16×16 control instance; this intrinsic control geometry is permitted."
+  },
+  "changes": {
+    "createdNodeIds": [
+      "142:53",
+      "142:54",
+      "142:55",
+      "142:56",
+      "I142:56;56:14",
+      "I142:56;56:15",
+      "I142:56;56:16",
+      "142:60",
+      "142:61",
+      "142:62",
+      "142:63",
+      "142:64",
+      "142:65",
+      "I142:65;17:114",
+      "I142:65;17:115",
+      "142:68",
+      "142:69",
+      "142:70",
+      "142:71",
+      "142:72",
+      "I142:72;38:57",
+      "152:6525",
+      "152:6526",
+      "I152:6526;60:70",
+      "I152:6526;110:2304",
+      "I152:6526;110:2305",
+      "152:6530"
+    ],
+    "mutatedNodeIds": [
+      "47:2",
+      "142:71",
+      "142:69",
+      "142:53"
+    ],
+    "deletedNodeIds": [],
+    "reason": "Parent review found that the Checkbox composition column needed an actual checked control. Added a linked instance of the canonical Checkbox/On master (60:69; Checked=true, State=Default) to the owned composition frame only. The live nested check vector is visible. Icon/Check master17:113 and sibling sections remain unchanged.",
+    "productSourceFilesChanged": false,
+    "globalFigmaStateOverwritten": false,
+    "bridgeMutation": {
+      "transport": "Recovered Desktop Bridge figma_execute",
+      "ownerScope": "*",
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "requestFile": "/tmp/three-acts-figma-triads/glyph_check/bridge-checkbox-visual.json",
+      "responseFile": "/tmp/three-acts-figma-triads/console-bridge/responses/0001794086898148-2c3f3952-5327-48eb-a6b0-7cf65e270836.json",
+      "currentPage": "46:79 Icons",
+      "pngExports": {
+        "sectionExport": "/tmp/three-acts-figma-triads/console-bridge/responses/0001794086898148-2c3f3952-5327-48eb-a6b0-7cf65e270836-0.png",
+        "catalogCellExport": "/tmp/three-acts-figma-triads/console-bridge/responses/0001794086898148-2c3f3952-5327-48eb-a6b0-7cf65e270836-1.png",
+        "copiedSection": "/tmp/three-acts-figma-triads/glyph_check/check-doc-checked-final.png",
+        "copiedCatalogCell": "/tmp/three-acts-figma-triads/glyph_check/check-catalog-cell-final.png",
+        "exportFormat": "PNG via native node.exportAsync; raw bytes extracted by bridge"
+      }
+    }
+  },
+  "statePatch": {
+    "pages": {
+      "Icons": "46:79"
+    },
+    "documentation": {
+      "Icons": "47:2",
+      "Glyph documentation · Icon/Check": "142:53"
+    },
+    "components": {
+      "Icon/Check": "17:113",
+      "Checkbox/On": "60:69"
+    },
+    "nodes": {
+      "Icons/catalog": "47:12",
+      "Icons/checkCatalogCell": "47:43",
+      "GlyphCheck/CheckboxComposition": "142:69",
+      "GlyphCheck/checkedStateRow": "152:6525",
+      "GlyphCheck/CheckboxOnInstance": "152:6526"
+    },
+    "masterMutation": false,
+    "patchType": "documentation composition instance only; no shared master or global ledger mutation"
+  },
+  "visualReview": {
+    "liveScreenshot": "/tmp/three-acts-figma-triads/glyph_check/master-live.png",
+    "nodeId": "47:43",
+    "size": "131×40",
+    "observations": [
+      "The Checkbox/On instance is visibly checked and shows a white Check indicator on the existing accent fill.",
+      "The label identifies the source-backed Checked=true, State=Default variant.",
+      "The individual Icon/Check glyph remains separately displayed from the composed checkbox control.",
+      "The section title, Design ahead status, editable source paths, source-sizing note, and real Checkbox JSX remain visible without clipping or overlap.",
+      "The catalog-cell export still shows the untouched Icon/Check master and separate Check label."
+    ],
+    "masterScreenshot": "/tmp/three-acts-figma-triads/glyph_check/master-live.png",
+    "sectionScreenshot": "/tmp/three-acts-figma-triads/glyph_check/check-doc-checked-final.png",
+    "sectionId": "142:53",
+    "sectionSize": "1216×444",
+    "catalogScreenshot": "/tmp/three-acts-figma-triads/glyph_check/check-catalog-cell-final.png",
+    "catalogCellSize": "131×40",
+    "bridgeProvenance": "Native Desktop Bridge figma_execute / exportAsync on the active Three Acts file, after mutation; screenshots are exported directly from Figma, not recreated locally."
+  },
+  "checks": {
+    "livePageAncestry": "PASS — target ancestor page 46:79 equals the registered Icons page.",
+    "componentIdentityAndInstances": "PASS — existing master ID 17:113 and vector ID 17:115 remain untouched; no nodes were detached or replaced.",
+    "sourceGeometry": "PASS — live vector is one path with the exact source path scaled uniformly by 16/24.",
+    "16pxAnd1pxOpticalStroke": "PASS — master is 16×16; vector stroke is 1px with round caps and joins.",
+    "sharedForegroundToken": "PASS — stroke color binds to Theme/color/text VariableID:6:216.",
+    "decorativeNoInteraction": "PASS — no component properties, state, click behavior, or container API were introduced.",
+    "sourceSizingReconciliation": "PASS — design remains explicitly Design ahead of 24×24/2 defaults and 11–14px runtime caller uses with stroke widths 2–3.",
+    "hugNoGridAndIntrinsicGeometry": "PASS — cell, label, row, catalog, and board heights HUG; live page has 0 GRID frames. Only intrinsic icon viewport/vector dimensions are fixed.",
+    "documentationReuse": "PASS — reused editable family documentation and truthful status from independent Icons family verification.",
+    "renderedProof": "PASS — official live screenshot of catalog cell 47:43 shows the glyph and label without clipping or overlap.",
+    "checkSpecificEditableCallerExample": "PASS — linked Doc/CodeExample instance 142:72 contains the actual Check/Minus composition from Checkbox source; editable code text is I142:72;38:57.",
+    "documentationStatusTruth": "PASS — the Check section remains Design ahead and records the exact 16×16/1px versus 11–14px caller sizing difference.",
+    "noGridAfterDocumentationAddition": "PASS — live page query found 0 FRAME nodes with layoutMode GRID after the section was added.",
+    "newContentHug": "PASS — new section, rows, columns, source text, code card, and composition note all report HUG vertical sizing.",
+    "checkDecorativeAccessibility": "PASS — the note states Lucide default aria-hidden behavior for Check and records that the parent Root owns its accessible name and checkbox state.",
+    "sourceBackedCheckedCheckboxVisual": "PASS — new instance152:6526 resolves to the canonical Checkbox/On master60:69 from component set60:85, with Checked=true and State=Default per the Checkbox design triad and system ledger.",
+    "visibleCheckIndicator": "PASS — instance subtree contains visible vector I152:6526;110:2305 (one path, visible=true, 7.33×5.04px).",
+    "preservedIconMasterAndSiblings": "PASS — Icon/Check master17:113 and its catalog cell47:43 were not mutated; new content was appended only within owned composition frame142:69.",
+    "actualHugAndNoGridAudit": "PASS — live bridge return: section142:53 and composition142:69 are VERTICAL/AUTO/HUG; row152:6525 is HORIZONTAL/HUG; Icons page has zero GRID frames.",
+    "bridgeExports": "PASS — fresh native Desktop Bridge PNG exports saved for the owned section and catalog cell."
+  },
+  "openIssues": []
+}

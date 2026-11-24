@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "artifactRevision": 3,
+  "task": "image_card",
+  "role": "design",
+  "status": "complete",
+  "authority": "Source-backed Figma design handoff for the registered ImageCard default, Narrow and NoAlt components and their owned documentation section.",
+  "sourceContract": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/code.json",
+    "artifactRevision": 1,
+    "sha256": "f8663054b9352bcaf060dbb944cabe8fbff868a9de3e3fcc6a6b2b32f296b2f6",
+    "primarySource": {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "sha256": "824cc9f373a549df70f9ca936dd3a8b87d809b66f7526d1e87e6c79055a9ec2e",
+      "lines": "1-162"
+    },
+    "manifestPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "manifestSha256": "4080348be45fd248598a6f2d2c360fa1a25588bcde6e18d11edb39b5c5e8d651"
+  },
+  "execution": {
+    "transport": "shared-native-desktop",
+    "tool": "figma_execute",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "provenance": "Fresh read-only native calls, one page per call, through scripts/figma/triads/desktop-call.mjs. Each call is serialized by the shared broker, which acquires and releases the GLOBAL lease and saves full MCP result and PNGs before returning.",
+    "nativeSuccess": true,
+    "responses": [
+      {
+        "page": "Masters",
+        "nodeId": "60:2",
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/masters-live-response.json",
+        "sha256": "f71682d3c93b7ebfa0af5f45d365a22a391f19f35fbcc0f1bf48abc2d235ae90",
+        "callId": "0001794100121137-edd59da2-9c72-495f-8518-28ec4cadad62"
+      },
+      {
+        "page": "Components — Fields",
+        "nodeId": "6:272",
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/fields-live-response.json",
+        "sha256": "73dd9ecd216107863ba5f88acae27a80be5c58a407ae7ceeef0234feaf5c01d2",
+        "callId": "0001794100161479-e039f6cd-e58c-482c-a5ac-5a4db34c1d59"
+      },
+      {
+        "page": "Masters",
+        "nodeId": "60:2",
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/narrow-icon-visible-response.json",
+        "sha256": "5e1752a9bbd2df3d4be00247b747cc9250374195e7a2f31f24b51e75b3674758",
+        "callId": "0001794101084024-bc8b73de-aabd-460e-8d94-23ddaebec249",
+        "purpose": "Set only the Narrow Replace/Delete Show icon#41:292 overrides true, assert icon links/visibility, and export current Masters wrapper plus Narrow master."
+      },
+      {
+        "page": "Components — Fields",
+        "nodeId": "6:272",
+        "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/codesync-path-response.json",
+        "sha256": "a8d5e126cec02eccb4f5b0465b6bbfd1bddcee035e211168fa3c9b14d6fdd48e",
+        "callId": "0001794101089817-dcd63f64-113f-4a73-b7a0-e9bd0bc13057",
+        "purpose": "Normalize owned CodeSync source path and export current Fields ImageCard docs board."
+      }
+    ],
+    "failedPreflight": "An earlier corrected-request attempt was rejected before native execution because desktop-call requires {name,arguments}; it did not acquire the lease or mutate Figma. The successful calls listed above use the correct shape."
+  },
+  "scope": {
+    "mastersPage": {
+      "id": "60:2",
+      "name": "Masters"
+    },
+    "documentationPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "masterWrapper": {
+      "id": "67:952",
+      "name": "ImageCard / Master",
+      "boundsPx": [
+        1048,
+        604
+      ]
+    },
+    "documentationBoard": {
+      "id": "67:942",
+      "name": "ImageCard",
+      "boundsPx": [
+        1048,
+        988
+      ],
+      "layoutMode": "VERTICAL",
+      "horizontalSizing": "FIXED",
+      "verticalSizing": "HUG"
+    },
+    "registeredMasters": {
+      "ImageCard": "10:418",
+      "ImageCard/Narrow": "21:249",
+      "ImageCard/NoAlt": "36:413"
+    },
+    "documentationExamples": {
+      "ImageCard": "67:955",
+      "ImageCard/Narrow": "67:993",
+      "ImageCard/NoAlt": "67:1031"
+    },
+    "preservedMasterIds": [
+      "10:418",
+      "21:249",
+      "36:413"
+    ]
+  },
+  "statePatch": {
+    "masters": [
+      {
+        "id": "10:418",
+        "name": "ImageCard",
+        "ancestry": [
+          "10:418 ImageCard",
+          "67:952 ImageCard / Master",
+          "60:2 Masters"
+        ],
+        "boundsPx": [
+          1000,
+          134
+        ],
+        "layoutMode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "recursiveNodeCount": 37,
+        "gridCount": 0,
+        "mainRoot": {
+          "id": "62:3313",
+          "name": "AssetTile.Root"
+        },
+        "preview": {
+          "instanceId": "I65:433;62:3314;65:441",
+          "boundsPx": [
+            185.60000610351562,
+            116
+          ],
+          "ratio": 1.600000052616514,
+          "mainComponent": {
+            "id": "62:3340",
+            "name": "AssetTile.Preview"
+          },
+          "childId": "I65:433;62:3314;65:441;62:3341;158:850",
+          "imageHash": "cbdd72f4f710ab55d10a0f6b496c4812467a34d0",
+          "scaleMode": "FIT"
+        }
+      },
+      {
+        "id": "21:249",
+        "name": "ImageCard / Narrow",
+        "ancestry": [
+          "21:249 ImageCard / Narrow",
+          "67:952 ImageCard / Master",
+          "60:2 Masters"
+        ],
+        "boundsPx": [
+          1000,
+          242
+        ],
+        "layoutMode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "recursiveNodeCount": 37,
+        "gridCount": 0,
+        "mainRoot": {
+          "id": "74:744",
+          "name": "AssetTile.Root / Stacked"
+        },
+        "stackedHelperInstance": {
+          "id": "76:745",
+          "name": "AssetTile.Root / Stacked · Figma internal",
+          "mainComponentId": "74:744"
+        },
+        "preview": {
+          "instanceId": "I76:745;74:745;76:753",
+          "boundsPx": [
+            160,
+            100
+          ],
+          "ratio": 1.6,
+          "mainComponent": {
+            "id": "62:3340",
+            "name": "AssetTile.Preview"
+          },
+          "childId": "I76:745;74:745;76:753;62:3341;158:853",
+          "imageHash": "cbdd72f4f710ab55d10a0f6b496c4812467a34d0",
+          "scaleMode": "FIT"
+        }
+      },
+      {
+        "id": "36:413",
+        "name": "ImageCard / No alt text",
+        "ancestry": [
+          "36:413 ImageCard / No alt text",
+          "67:952 ImageCard / Master",
+          "60:2 Masters"
+        ],
+        "boundsPx": [
+          1000,
+          80
+        ],
+        "layoutMode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "recursiveNodeCount": 32,
+        "gridCount": 0,
+        "mainRoot": {
+          "id": "62:3313",
+          "name": "AssetTile.Root"
+        },
+        "preview": {
+          "instanceId": "I65:505;62:3314;65:513",
+          "boundsPx": [
+            99.19999694824219,
+            62
+          ],
+          "ratio": 1.5999999507780998,
+          "mainComponent": {
+            "id": "62:3340",
+            "name": "AssetTile.Preview"
+          },
+          "childId": "I65:505;62:3314;65:513;62:3341;158:856",
+          "imageHash": "cbdd72f4f710ab55d10a0f6b496c4812467a34d0",
+          "scaleMode": "FIT"
+        }
+      }
+    ],
+    "allActionIcons": {
+      "Replace": {
+        "mainComponentId": "17:96",
+        "name": "Icon/RefreshCw",
+        "instanceFramePx": [
+          16,
+          16
+        ]
+      },
+      "Delete": {
+        "mainComponentId": "17:104",
+        "name": "Icon/Trash2",
+        "instanceFramePx": [
+          16,
+          16
+        ]
+      },
+      "sourceSizeQualification": "The React callsites use Lucide size=13; the shared Figma icon library uses 16×16 frames / 1px optical stroke. This explicit canonical icon size difference remains Design ahead and is reflected by CodeSync; the glyph identities are source-correct in all three masters."
+    },
+    "documentation": {
+      "id": "67:942",
+      "pageId": "6:272",
+      "ancestry": [
+        "67:942 ImageCard",
+        "6:272 Components — Fields",
+        "0:0 Three Acts"
+      ],
+      "boundsPx": [
+        1048,
+        988
+      ],
+      "layoutMode": "VERTICAL",
+      "verticalSizing": "HUG",
+      "recursiveNodeCount": 119,
+      "gridCount": 0,
+      "examples": [
+        {
+          "id": "67:955",
+          "name": "ImageCard",
+          "boundsPx": [
+            984,
+            134
+          ],
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "mainComponentId": "10:418"
+        },
+        {
+          "id": "67:993",
+          "name": "ImageCard / Narrow",
+          "boundsPx": [
+            242,
+            242
+          ],
+          "horizontalSizing": "FIXED",
+          "verticalSizing": "HUG",
+          "mainComponentId": "21:249"
+        },
+        {
+          "id": "67:1031",
+          "name": "ImageCard / No alt text",
+          "boundsPx": [
+            984,
+            80
+          ],
+          "horizontalSizing": "FILL",
+          "verticalSizing": "HUG",
+          "mainComponentId": "36:413"
+        }
+      ],
+      "codeSync": {
+        "id": "67:945",
+        "status": "Design ahead",
+        "source": "apps/cms/src/components/atoms/image-card.tsx",
+        "statusVariantId": "56:13",
+        "isManualStatus": true
+      },
+      "descriptionNode": {
+        "id": "67:949",
+        "boundsPx": [
+          984,
+          48
+        ],
+        "sizing": [
+          "FILL",
+          "HUG"
+        ],
+        "text": "One ImageCard export composed from AssetTile.Root: Preview, then Details with Title, optional Meta, Caption and Actions. It stacks at ≤520px. The Narrow sample uses a private Figma-only Stacked helper to show this source CSS behavior; the helper is not a React export or prop. NoAlt hides the visible caption with showAltText={false}; img alt stays unchanged."
+      },
+      "codeExampleNode": {
+        "id": "67:950",
+        "name": "Doc / Code example",
+        "boundsPx": [
+          984,
+          152
+        ],
+        "text": "<ImageCard\n  image={image}\n  onAltChange={setAlt}\n  onReplace={replaceImage}\n  replaceInputId=\"cover-image\"\n  onDelete={clearImage}\n/>"
+      }
+    },
+    "fixedGeometryExceptions": {
+      "masters": "Only 16×16 canonical action/icon frames and the Narrow 160×100 Preview viewport. No fixed outer or content card heights.",
+      "documentation": "Only the same 16×16 canonical action/icon frames and the Narrow 160×100 Preview viewport. Docs root and all card examples are HUG vertically."
+    },
+    "narrowActionButtons": {
+      "parentMasterId": "21:249",
+      "replace": {
+        "buttonId": "I76:745;74:745;76:758;62:3318;76:784;62:3326;76:789",
+        "showIconProperty": "Show icon#41:292",
+        "showIcon": true,
+        "leadingIconVisible": true,
+        "iconMainComponentId": "17:96",
+        "iconName": "Icon/RefreshCw",
+        "iconFramePx": [
+          16,
+          16
+        ]
+      },
+      "delete": {
+        "buttonId": "I76:745;74:745;76:758;62:3318;76:784;62:3326;76:799",
+        "showIconProperty": "Show icon#41:292",
+        "showIcon": true,
+        "leadingIconVisible": true,
+        "iconMainComponentId": "17:104",
+        "iconName": "Icon/Trash2",
+        "iconFramePx": [
+          16,
+          16
+        ]
+      },
+      "nativeResponseId": "0001794101084024-bc8b73de-aabd-460e-8d94-23ddaebec249"
+    }
+  },
+  "componentTruth": {
+    "publicApi": "One named React export ImageCard with ImageCardProps; no width/height/variant prop, no children prop, no named ImageCard subcomponents. The Figma-only Stacked helper is labeled internal and documented as a visual representation of source stackOnNarrow CSS.",
+    "noAlt": "The NoAlt sample omits visible Caption; source still passes img alt={image.alt ?? \"\"}.",
+    "sourceStructure": "AssetTile.Root → Preview → Details with Title/conditional Meta, conditional Caption, conditional Actions. RejectedNote is a caller sibling.",
+    "responsive": "ImageCard passes stackOnNarrow. Source stacks at max-width 520px; the 242px docs instance demonstrates the responsive branch with centered 160×100 Preview.",
+    "manualSync": "CodeSync is a manually reviewed status. It is Design ahead because canonical Figma icons remain 16×16 while source caller size is 13px and the private responsive helper exists only in Figma. No automatic synchronization is claimed."
+  },
+  "changesAndPreservation": {
+    "verifiedLiveState": [
+      "Corrected default Preview from 1:1 to 185.6×116 (1.6:1).",
+      "Placed the exact seeded 1600×1000 image into all three existing Preview Children slots with FIT.",
+      "Bounded only the Narrow documentation example to 242px and preserved HUG height.",
+      "Changed Narrow Replace/Delete glyph identities to the real RefreshCw/Trash2 masters; retained the linked Stacked helper and labeled its instance Figma internal.",
+      "Set CodeSync status to Design ahead and expanded the owned description to distinguish source JSX from the private helper.",
+      "Enabled Show icon on only the Narrow Replace and Delete Button instances; both source-correct RefreshCw/Trash2 glyphs now render visibly, while swaps, geometry, component links and shared masters remain unchanged.",
+      "Normalized the owned CodeSync Source value to apps/cms/src/components/atoms/image-card.tsx; Design ahead status remains manually reviewed."
+    ],
+    "preserved": [
+      "Master component IDs 10:418, 21:249, 36:413.",
+      "AssetTile.Root and AssetTile.Preview main component links, their slots and the shared AssetTile master family.",
+      "Default/NoAlt row compositions and no-alt caption omission.",
+      "No FileDropZone or AssetTile family master composition edits."
+    ],
+    "tokenChanges": "None. This design task reused existing AssetTile/Button/Icon instances and did not change shared variable/style collections. Independent verification should validate alias bindings."
+  },
+  "recursiveAudit": {
+    "masters": {
+      "10:418": {
+        "nodeCount": 37,
+        "gridCount": 0
+      },
+      "21:249": {
+        "nodeCount": 37,
+        "gridCount": 0
+      },
+      "36:413": {
+        "nodeCount": 32,
+        "gridCount": 0
+      }
+    },
+    "documentation": {
+      "nodeCount": 119,
+      "gridCount": 0
+    },
+    "sizing": "All mapped masters and docs examples use HUG vertical sizing; only the Narrow docs viewport has bounded width. No fixed outer/content height was found."
+  },
+  "screenshots": {
+    "mastersWrapper": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/final-masters.png",
+      "sha256": "e75d3f071d62bdb7422734852adaa53ed98836dcbd29d6b24eaf696116ba4bd9"
+    },
+    "defaultMaster": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/final-default.png",
+      "sha256": "1ecec2aaede12251d009e7da6bccededa2146676a11fd9ccd909fb6215ce3fc9"
+    },
+    "narrowMaster": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/final-narrow.png",
+      "sha256": "4814f1a79ce88741782cb753fae8b91e0224103d95076959b592916ed7e918c0"
+    },
+    "noAltMaster": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/final-noalt.png",
+      "sha256": "b9492f9c278334f629dbb518fe03abe76f4c559246526ff2aea99c6c5f4bada7"
+    },
+    "fieldsDocumentation": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/image_card/final-fields.png",
+      "sha256": "f6980844a28543aaca695ae1676b497cb09e02f77d9c2a571182fa462724475c"
+    }
+  },
+  "review": {
+    "visualReview": "Post-correction native Masters, Narrow, and Fields PNGs were inspected. The Narrow master now visibly renders the RefreshCw and Trash2 glyphs alongside Replace/Delete; the Fields board shows the canonical source path and Design ahead status. Seeded 1.6:1 image, bounded 242px Narrow viewport, 160×100 preview, NoAlt caption omission, HUG sizing and zero-GRID audit remain as recorded.",
+    "limitations": "This is a static Figma design handoff. It does not establish browser/runtime behavior. Independent read-only verification of the post-correction native state is pending."
+  },
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verificationAgent": "/root/component_triads/image_card_verify",
+    "message": "Please independently verify the live source-backed API, linked masters/slots, source ratios, Narrow responsive example and visible Replace/Delete icons (Show icon true; RefreshCw17:96/Trash2 17:104), NoAlt semantics, icon size qualification, canonical CodeSync source path with Design ahead status, variable aliases, HUG sizing, no-GRID audit and current renders. Corrective response/PNG evidence is durable under this task directory."
+  }
+}

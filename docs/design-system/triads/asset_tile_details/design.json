@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_details",
+  "title": "AssetTile.Details",
+  "role": "design",
+  "revision": 1,
+  "status": "ready_for_independent_verification",
+  "authority": "Scoped Figma master refinement and Details-specific documentation for the source-confirmed AssetTile.Details public compound member.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_details/code.json",
+    "sha256": "943c67956edc347d4e62746126df03612e08c331c0b0d7c36a037949968fa926"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "documentationPage": {
+      "id": "6:272",
+      "name": "Components — Fields"
+    },
+    "familyBoard": {
+      "id": "62:3303",
+      "name": "AssetTile"
+    },
+    "partDocumentation": {
+      "id": "133:4237",
+      "name": "AssetTile.Details / Part documentation",
+      "parentId": "62:3303",
+      "boundsAtInsertion": {
+        "x": 32,
+        "y": 3980,
+        "width": 984,
+        "height": 306
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "verticalFixedDescendants": [],
+        "gridDescendants": []
+      }
+    },
+    "componentMaster": {
+      "id": "62:3317",
+      "name": "AssetTile.Details",
+      "actualPageId": "60:2",
+      "actualPageName": "Masters",
+      "slotId": "62:3318",
+      "slotName": "Children",
+      "slotProperty": "Children#62:1",
+      "slotType": "SLOT",
+      "defaultSlotContentId": "62:3319",
+      "mutated": true,
+      "mutations": [
+        "Set master root itemSpacing to 6px, matching gap-1.5.",
+        "Set root description to the public children-only API and transparent layout behavior.",
+        "Set the Children slot to clipsContent=false and retained its 6px vertical spacing."
+      ],
+      "note": "Master root and native slot IDs were preserved. The root itemSpacing has no visible extra effect because its only direct child is the Children slot; the slot's 6px spacing controls the supplied children."
+    },
+    "ownership": "Appended only the Details-specific documentation subtree beneath the existing AssetTile family board and refined the existing Details master. Shared family introduction, family composition example, Root/Preview assembly, and sibling documentation are outside this task."
+  },
+  "inspectedNodeIds": [
+    "6:272",
+    "60:2",
+    "62:3303",
+    "62:3304",
+    "62:3310",
+    "62:3311",
+    "62:3317",
+    "62:3318",
+    "62:3319",
+    "71:1291",
+    "71:1300",
+    "71:1351",
+    "71:1352",
+    "133:4237"
+  ],
+  "createdNodeIds": [
+    "133:4237",
+    "133:4238",
+    "133:4239",
+    "133:4240",
+    "I133:4240;38:57",
+    "133:4242",
+    "133:4243",
+    "I133:4243;62:3318",
+    "I133:4243;62:3318;133:4249",
+    "I133:4243;62:3318;133:4249;I133:4249;62:3336",
+    "I133:4243;62:3318;133:4249;I133:4249;62:3338",
+    "I133:4243;62:3318;I133:4243;62:3321"
+  ],
+  "changedNodeIds": [
+    "62:3317",
+    "62:3318",
+    "133:4237",
+    "133:4238",
+    "133:4239",
+    "133:4240",
+    "I133:4240;38:57",
+    "133:4242",
+    "133:4243",
+    "I133:4243;62:3318",
+    "I133:4243;62:3318;133:4249"
+  ],
+  "removedNodeIds": [],
+  "partContract": {
+    "publicMember": "AssetTile.Details",
+    "exportShape": "Details is a property of the exported AssetTile compound object, not a separate module export.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true
+      }
+    ],
+    "semantics": "Transparent, stateless div that arranges caller-supplied children. Details adds no role, label, interaction, text style, or color.",
+    "sourceImplementation": "function Details({ children }: { children: ReactNode }) {\n  return <div className=\"grid min-w-0 content-start gap-1.5\">{children}</div>;\n}",
+    "documentedUsage": "The subtree documents a title/meta group followed by an optional Caption, matching the image caller. Its title/meta wrapper, children, and child order are caller-owned; the sample does not model enforced slots.",
+    "restrictionsReflected": [
+      "No standalone Details export is claimed.",
+      "Only required children: ReactNode is documented; no className, style, ref, arbitrary DOM props, or named/configurable slots are invented.",
+      "The native Figma layout uses vertical Auto Layout rather than GRID while preserving the source's one-column vertical flow."
+    ]
+  },
+  "sourceParity": {
+    "matched": true,
+    "masterId": "62:3317",
+    "sourcePath": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "sourceLines": "76-78, 188-200",
+    "mapping": {
+      "display:grid": "VERTICAL Auto Layout approximates the single implicit column and vertical child flow.",
+      "min-w-0": "No minimum width constraint is set in Figma (minWidth remains null); the root and slot fill available bounded width and can shrink.",
+      "content-start": "Root and Children slot place content from the top.",
+      "gap-1.5": "Children slot uses 6px itemSpacing, matching 0.375rem. The master root also uses 6px but has a single direct slot child, so this does not double the content gap.",
+      "height": "Root and slot use HUG/AUTO vertical sizing; content determines height."
+    },
+    "masterSizing": {
+      "root": {
+        "layoutMode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "itemSpacingPx": 6,
+        "minWidth": null,
+        "fills": [],
+        "strokes": [],
+        "clipsContent": false
+      },
+      "childrenSlot": {
+        "layoutMode": "VERTICAL",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "itemSpacingPx": 6,
+        "fills": [],
+        "strokes": [],
+        "clipsContent": false
+      }
+    },
+    "note": "The Figma API rejected setting minWidth to numeric 0 and instructed that null unsets the constraint; null is retained as the unconstrained, shrinkable representation. No Details-specific sizing, typography, color, border, surface, or interaction was added."
+  },
+  "documentation": {
+    "nodes": {
+      "section": "133:4237",
+      "title": "133:4238",
+      "descriptionAndApi": "133:4239",
+      "sourceImplementationExample": "133:4240",
+      "codeText": "I133:4240;38:57",
+      "renderedPartLabel": "133:4242",
+      "renderedPartInstance": "133:4243",
+      "renderedChildrenSlot": "I133:4243;62:3318",
+      "titleMetaWrapper": "I133:4243;62:3318;133:4249"
+    },
+    "description": "Public member of the AssetTile compound export; required prop: children: ReactNode. Details is a transparent, stateless div with no className or DOM-prop forwarding, role, typography, or color. It stacks caller-supplied children at a 6px gap and min-width zero; callers own child order. Common content is a Title/Meta group, optional Caption or OpenLink, then optional Actions. Source: apps/cms/src/components/atoms/asset-tile.tsx:76–78.",
+    "codeExample": "function Details({ children }: { children: ReactNode }) {\n  return <div className=\"grid min-w-0 content-start gap-1.5\">{children}</div>;\n}",
+    "specimen": {
+      "instanceId": "133:4243",
+      "mainComponentId": "62:3317",
+      "widthPx": 984,
+      "heightPx": 86,
+      "layoutMode": "VERTICAL",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG",
+      "children": [
+        "Existing Title and Meta masters inside a transparent caller-owned Asset summary wrapper",
+        "Existing Caption master with caller-provided alt text content"
+      ],
+      "childText": "Morning light in the courtyard"
+    },
+    "designSystemStyles": {
+      "reused": true,
+      "documentationTitle": {
+        "styleId": "S:4eb19cf29c15f6246cc38aa9d5947d757eb12c84,",
+        "description": "Doc/Title, Inter Semi Bold 20/28, existing bound text color variable VariableID:6:216"
+      },
+      "documentationBody": {
+        "styleId": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+        "description": "Doc/Body, Inter Regular 12/16, existing bound text color variable VariableID:6:217"
+      },
+      "code": {
+        "styleId": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,",
+        "description": "Doc/Code, JetBrains Mono Regular 11.5/18, existing subdued text color alias"
+      },
+      "noNewTextStyles": true,
+      "noNewVariables": true,
+      "noNewComponentMasters": true
+    },
+    "tokenBindings": [
+      {
+        "role": "family canvas",
+        "token": "Theme/color/bg",
+        "id": "VariableID:6:207"
+      },
+      {
+        "role": "documentation title",
+        "token": "Theme/color/text",
+        "id": "VariableID:6:216"
+      },
+      {
+        "role": "documentation body",
+        "token": "Theme/color/muted",
+        "id": "VariableID:6:217"
+      },
+      {
+        "role": "code and specimen surface",
+        "token": "Theme/color/surface",
+        "id": "VariableID:6:208"
+      },
+      {
+        "role": "specimen border",
+        "token": "Theme/color/line",
+        "id": "VariableID:6:210"
+      }
+    ]
+  },
+  "layoutAudit": {
+    "recursiveOwnedSubtreeInspected": true,
+    "gridNodes": [],
+    "verticalFixedSizingNodes": [],
+    "verticalFixedFrames": [],
+    "allowedVerticalFixedExceptions": [],
+    "heightBehavior": "Every owned documentation and component wrapper is HUG vertically. The nested existing Input instance has minHeight 28px while its own vertical sizing remains HUG; this is the existing source-like input minimum, not a fixed frame height.",
+    "boundedSizing": "The section fills the 984px content width of the 1048px family board. The standalone Details instance fills that bounded width and hugs its title/meta and Caption children. The master itself has no fixed or minimum content height."
+  },
+  "visualReview": {
+    "screenshotRead": true,
+    "screenshotObservation": "The whole-board screenshot shows the Details heading, API text, exact source code panel, and rendered Title/Meta plus Caption sample legibly against the dark family canvas. The Details subtree has no white fill band.",
+    "visualFix": "Cleared accidental default white fills from the new documentation section and caller-owned Asset summary wrapper, then refreshed the full-board screenshot. The isolated diagnostic screenshot is not acceptance evidence because its transparent content is shown against a white viewer background.",
+    "screenshotDimensions": {
+      "width": 1048,
+      "height": 5984
+    },
+    "screenshotNodeId": "62:3303",
+    "screenshotContentsOnly": false
+  },
+  "reference": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_details/details-master-final.png",
+    "node": "KYhh7BX4OwVVbUPkaRwN7Z/62:3317",
+    "observation": "The master render shows the existing Children slot as the component's only visual content; the full family-board screenshot is the authoritative documentation/specimen context."
+  },
+  "screenshots": {
+    "finalFamilyBoard": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_details/family-board-final.png",
+      "sha256": "170a5b3b1df55f4ae21f7af6c736872917373215a82fe9992bc1c3da02feb9f7",
+      "dimensions": {
+        "width": 1048,
+        "height": 5984
+      },
+      "provenance": "Official Figma screenshot of the final AssetTile family board after the Details subtree and fill correction."
+    },
+    "finalMaster": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_details/details-master-final.png",
+      "sha256": "9fb4e8a654156abfc749d133e49b2dd594a3d615ff760d63ef46b133c6031821",
+      "dimensions": {
+        "width": 1000,
+        "height": 28
+      },
+      "provenance": "Official Figma screenshot of AssetTile.Details master 62:3317 after source-parity refinement."
+    },
+    "beforeMaster": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_details/before-master.png",
+      "dimensions": {
+        "width": 1000,
+        "height": 28
+      }
+    },
+    "initialFamilyBoard": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_details/before-family-board.png",
+      "dimensions": {
+        "width": 1048,
+        "height": 852
+      },
+      "note": "Captured before the Details-specific subtree and sibling docs; context only."
+    },
+    "excludedDiagnostic": "/tmp/three-acts-figma-triads/asset_tile_details/details-part-isolated-no-background-diagnostic.png"
+  },
+  "statePatch": {
+    "documentationParts": {
+      "AssetTile.Details": "133:4237"
+    },
+    "masters": {
+      "AssetTile.Details": "62:3317"
+    },
+    "variables": {},
+    "note": "This artifact records the assigned part only. Do not edit the global figma-state.json; the parent orchestrator merges the part documentation ID."
+  },
+  "preservedFamilyChildren": {
+    "sharedTitleStatusIntroExampleAndAssemblyUntouched": true,
+    "siblingDocumentationUntouched": true,
+    "noGlobalLedgerEdits": true,
+    "note": "Only the Details master and Details-specific subtree were changed. The shared AssetTile intro, composed Root/Preview/Details example, assembly tree, and all sibling part docs remain owned by their respective family/part tasks."
+  },
+  "mismatchesAndExceptions": [
+    {
+      "item": "Figma minWidth numeric zero",
+      "resolution": "The official Figma mutation rejected zero with `minWidth cannot be set to 0, use null to unset`; root remains without a minimum width constraint and fills its bounded container."
+    },
+    {
+      "item": "Details source uses CSS Grid",
+      "resolution": "Figma component uses native vertical Auto Layout to represent its one-column vertical child flow; no GRID node was introduced."
+    }
+  ],
+  "handoff": {
+    "readyForIndependentVerification": true,
+    "verificationAgent": "/root/component_triads/asset_tile_details_verify",
+    "requestedChecks": [
+      "Independently inspect the current live master, slot, page ancestry, and Details documentation subtree.",
+      "Refresh the official whole-board screenshot and assess heading/body/code/sample legibility.",
+      "Confirm transparent fills, source parity, recursive HUG/GRID audit, and that family/sibling-owned nodes remain untouched."
+    ]
+  }
+}

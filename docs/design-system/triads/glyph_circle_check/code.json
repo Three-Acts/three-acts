@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "task": "glyph_circle_check",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for the Icon/CircleCheck glyph. No product source or Figma content was changed.",
+  "manifest": {
+    "id": "glyph_circle_check",
+    "kind": "glyph",
+    "figmaKeys": [
+      "Icon/CircleCheck"
+    ],
+    "figmaNodes": {
+      "Icon/CircleCheck": "17:118"
+    },
+    "sourcePaths": [
+      "node_modules/lucide-react/package.json",
+      "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "node_modules/lucide-react/dist/cjs/lucide-react.js",
+      "scripts/figma/icons.json",
+      "apps/cms/src/components/atoms/status-meta.ts",
+      "apps/cms/src/components/atoms/status.tsx",
+      "apps/cms/src/components/settings/page-settings/fields.tsx",
+      "apps/cms/src/components/atoms/styles.ts",
+      "apps/cms/src/theme.css"
+    ],
+    "sourceScope": "Inspected installed Lucide package metadata, generated CircleCheck declaration/runtime data, the static Figma SVG export, and all CircleCheck callsites in apps/cms/src. No Figma calls or product edits."
+  },
+  "api": {
+    "kind": "Lucide React SVG glyph",
+    "export": {
+      "namedExport": "CircleCheck",
+      "importPath": "lucide-react",
+      "packageVersion": "1.43.0 (installed; lockfile pins 1.43.0; apps/cms declares ^1.21.0)",
+      "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>",
+      "typeDeclarationPath": "node_modules/lucide-react/dist/lucide-react.d.ts:4933",
+      "runtimeDataPath": "node_modules/lucide-react/dist/cjs/lucide-react.js:6278-6288",
+      "aliases": [
+        "check-circle-2"
+      ]
+    },
+    "props": {
+      "size": {
+        "type": "string | number",
+        "default": 24,
+        "meaning": "Sets both SVG width and height unless width or height is passed separately."
+      },
+      "color": {
+        "type": "string",
+        "default": "currentColor",
+        "meaning": "Lucide's color prop sets the SVG stroke; when omitted, stroke inherits the surrounding CSS text color."
+      },
+      "strokeWidth": {
+        "type": "number | string (inherited SVGProps)",
+        "default": 2,
+        "meaning": "Sets the SVG stroke width."
+      },
+      "className": {
+        "type": "string (inherited SVGProps)",
+        "default": "",
+        "meaning": "Caller classes are merged with Lucide's generated classes."
+      },
+      "svgAttributes": {
+        "type": "React SVG props, including width, height, fill, viewBox, role, aria-*, title and event handlers; SVG ref is forwarded",
+        "meaning": "This is an SVG component, not a button or status wrapper. Accessible naming and interaction remain the caller's responsibility."
+      },
+      "absoluteStrokeWidth": {
+        "type": "boolean",
+        "default": false,
+        "meaning": "Deprecated Lucide option; use nonScalingStroke where a non-scaling stroke is needed. Neither is used at observed callsites."
+      },
+      "nonScalingStroke": {
+        "type": "boolean",
+        "default": false,
+        "meaning": "Lucide SVG stroke behavior option; not used at observed callsites."
+      }
+    },
+    "childrenOrSlots": "No component-specific slot or child API. Lucide accepts inherited SVGProps children, but observed CircleCheck callsites use only its fixed two-node glyph geometry.",
+    "exactRenderedJsx": "<CircleCheck aria-hidden=\"true\" className=\"mt-0.5 shrink-0\" size={12} />"
+  },
+  "visibleOutput": {
+    "geometry": {
+      "viewBox": "0 0 24 24",
+      "defaultSize": "24x24",
+      "shapeNodes": [
+        {
+          "element": "circle",
+          "attributes": {
+            "cx": "12",
+            "cy": "12",
+            "r": "10"
+          }
+        },
+        {
+          "element": "path",
+          "attributes": {
+            "d": "m16 9-5.5 5.5L8 12"
+          }
+        }
+      ],
+      "svgDefaults": {
+        "fill": "none",
+        "stroke": "currentColor",
+        "strokeWidth": 2,
+        "strokeLinecap": "round",
+        "strokeLinejoin": "round"
+      },
+      "semantics": "A round outlined circle containing a two-segment check mark. No background fill, label, or surrounding control is rendered."
+    },
+    "renderingAndAccessibility": "Lucide's runtime makes an SVG with width/height 24 by default, fill none, currentColor stroke, 2px stroke, round caps and joins. It marks the SVG aria-hidden by default unless an aria-*, role, title, or children provide an accessibility signal. All inspected product callsites explicitly use aria-hidden=true because adjacent text or the parent row supplies meaning.",
+    "interaction": "Static, non-interactive SVG; no state, event behavior, focusability, tooltip, or status semantics are added by this glyph."
+  },
+  "sizingAndTokens": {
+    "sourceDefaults": "Lucide's 24x24 viewBox and default 2px stroke are package defaults. The individual glyph has no CSS sizing, min/max constraints, layout, responsive behavior, spacing, or typography of its own.",
+    "observedSizes": [
+      {
+        "size": 12,
+        "context": "Valid JSON-LD inline result in page SEO settings."
+      },
+      {
+        "size": 13,
+        "context": "Published status, success tone badge, and status glyph; passed by the shared Status component."
+      }
+    ],
+    "colorBehavior": "The SVG uses currentColor by default. Caller/parent styles establish color; no product color token is baked into CircleCheck. The static export in scripts/figma/icons.json uses stroke #000000 as an SVG authoring value, while the React component uses currentColor.",
+    "observedSemanticColors": [
+      {
+        "token": "text-cms-success / --color-cms-success",
+        "value": "#7fd3a0",
+        "context": "published and success status glyphs; also valid JSON-LD result text/icon."
+      }
+    ],
+    "iconCatalogParity": "Source is ahead only in size/stroke defaults: Lucide/default exported SVG is 24x24 with 2px stroke; observed product instances explicitly request 12px or 13px size and inherit 2px stroke. Coordination defines the canonical Figma icon catalog as 16px/1px optical stroke and Design ahead of source defaults; preserve that distinction in sync metadata instead of claiming exact sizing parity."
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/settings/page-settings/fields.tsx:2,92-95",
+      "kind": "direct inline validation result",
+      "fact": "SeoTextField renders CircleCheck when JSON-LD parses successfully and the value is nonempty. The SVG is explicitly decorative, size 12, shrink-0, and offset by mt-0.5; its surrounding Field.Description carries text-cms-success and the adjacent text reports the validation result and object count.",
+      "jsx": "<Field.Description className={cn(\"m-0 flex min-w-0 items-start gap-1\", result.ok ? \"text-cms-success\" : \"text-cms-danger\")}><CircleCheck aria-hidden=\"true\" className=\"mt-0.5 shrink-0\" size={12} /> Valid JSON-LD · {result.value.length} object{result.value.length === 1 ? \"\" : \"s\"}</Field.Description>"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status-meta.ts:1,33-38,60-66",
+      "kind": "status icon mapping",
+      "fact": "The published status and success tone map to CircleCheck as a LucideIcon. Draft, queued, unpublished and the other tones use separate glyphs. This mapping exports data/components by reference; it does not render a CircleCheck wrapper.",
+      "jsx": "export const statusGlyphs: Record<PublishStatus, LucideIcon> = { published: CircleCheck, draft: PencilLine, queued_to_publish: Clock, not_published: EyeOff }; export const toneGlyphs: Record<ListColumnTone, LucideIcon> = { success: CircleCheck, pending: Clock, attention: CircleDot, danger: CircleX, neutral: CircleMinus };"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx:34-41,50-59,61-89",
+      "kind": "shared status glyph/badge composition",
+      "fact": "StatusGlyph and StatusBadge select the mapped component. They render it at 13px with shrink-0 and aria-hidden in text-colored status/tone wrappers; compact StatusBadge hides the parent span from assistive technology. The parent supplies published/success semantic color. The live marker is a separate status dot and is not part of CircleCheck.",
+      "jsx": "const Glyph = statusGlyphs[status]; return <span className={cn(statusTextVariants({ status }), \"gap-0\")}><Glyph aria-hidden=\"true\" className=\"shrink-0\" size={13} /></span>;"
+    }
+  ],
+  "designAcceptance": [
+    "Represent the icon glyph only: one circular outline and the internal check path. Do not add a status badge, label, backdrop, interaction, container, or separate component API.",
+    "Preserve the source SVG anatomy (24x24 viewBox, circle cx=12 cy=12 r=10, path m16 9-5.5 5.5L8 12, no fill, round stroke caps/joins). The design catalog may use its canonical 16px/1px optical drawing scale per coordination; document that as a deliberate Design ahead from source package defaults.",
+    "Treat color as inherited currentColor. In real product examples, published/success contexts inherit text-cms-success (#7fd3a0); do not bake that tone into a reusable glyph master.",
+    "Show truthful examples from real source: 12px decorative glyph for the JSON-LD success message and 13px glyph used by status mappings. These are caller sizes, not intrinsic master size constraints.",
+    "Expose or document the Lucide CircleCheck export only; do not invent a product-level wrapper or prop API. Source has no responsive variants, states, spacing, typography, or independent interactions.",
+    "Keep Doc / Code sync truthful: size/stroke differ from the canonical 16px/1px icon catalog spec while the app defaults and geometry come from Lucide 1.43.0."
+  ],
+  "evidence": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "lines": "4,11-12",
+      "supports": "Installed Lucide React version 1.43.0 and package identity."
+    },
+    {
+      "path": "apps/cms/package.json",
+      "lines": "30",
+      "supports": "CMS declares lucide-react dependency range ^1.21.0; the local lockfile resolves 1.43.0."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "lines": "34-42,4933",
+      "supports": "LucideProps accepts SVG props, size and Lucide stroke options; CircleCheck is exported as LucideIcon."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/cjs/lucide-react.js",
+      "lines": "6278-6288",
+      "supports": "CircleCheck intrinsic 24px geometry, name, alias and generated component."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "lines": "8-17",
+      "supports": "Default SVG fill, currentColor stroke, 24x24 dimensions, 2px stroke and round cap/join."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "lines": "13-44",
+      "supports": "Runtime SVG attributes, currentColor/size overrides, generated classes, and default aria-hidden unless explicit a11y props are supplied."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "lines": "1",
+      "supports": "Static CircleCheck SVG export uses the same 24x24 geometry and #000000 stroke serialization."
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/fields.tsx",
+      "lines": "2,92-95",
+      "supports": "Direct 12px CircleCheck use with decorative aria-hidden, caller offset/shrink classes and semantic success text color."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status-meta.ts",
+      "lines": "1,33-38,60-66",
+      "supports": "CircleCheck is mapped to published status and success tone."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx",
+      "lines": "34-41,50-59,61-89",
+      "supports": "Mapped glyph renders at 13px, aria-hidden, shrink-0, with color provided by the status/tone wrapper."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "157-180",
+      "supports": "Published status and success tone wrappers apply text-cms-success; other status/tone colors are separate mappings."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "39-43",
+      "supports": "The CMS semantic success color token value is #7fd3a0."
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/coordination.md",
+      "lines": "Design authority and constraints / Tokens",
+      "supports": "Figma icon catalog canonical 16px/1px optical stroke is Design ahead of Lucide source defaults."
+    }
+  ],
+  "verification": "Read-only inspection of source declarations, installed runtime package data, static SVG export, token definitions and all CircleCheck callsites. No Figma access, product source edits, tests, or builds were performed."
+}

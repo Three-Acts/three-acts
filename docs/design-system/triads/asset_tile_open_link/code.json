@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_open_link",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only product-source contract for the AssetTile.OpenLink public compound part.",
+  "component": {
+    "publicName": "AssetTile.OpenLink",
+    "kind": "public part of the AssetTile compound export",
+    "source": {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "implementationLines": "152-158",
+      "exportLines": "188-201",
+      "implementationSymbol": "function OpenLink({ href, label, children }: { href: string; label: string; children: ReactNode })",
+      "publicExport": "export const AssetTile = { Root, Preview, Icon, Details, Title, Meta, Caption, Actions, Replace, Delete, OpenLink, RejectedNote }",
+      "exportBoundary": "OpenLink and its inline prop type are module-private. The supported public entry is AssetTile.OpenLink on the exported AssetTile object, re-exported from apps/cms/src/components/atoms/editor.ts:6. Do not introduce a standalone named OpenLink export or an exported OpenLinkProps type."
+    }
+  },
+  "api": {
+    "propsType": "{ href: string; label: string; children: ReactNode }",
+    "props": [
+      {
+        "name": "href",
+        "type": "string",
+        "required": true,
+        "meaning": "Passed to the native anchor href; observed callers pass the populated asset URL."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "meaning": "Passed to the native anchor aria-label; callers describe the destination and the new-tab action."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Visible link content rendered unchanged inside the anchor; observed labels are Open or Play."
+      }
+    ],
+    "childrenAndSlots": {
+      "children": "One required ReactNode children prop. It can be text or other React-renderable content; OpenLink does not transform it.",
+      "namedSlots": "None. No variant, className, style, ref, onClick, disabled, or other DOM props are declared or forwarded.",
+      "semantics": "Renders one native <a> element. The part itself is the link; there is no separate icon button or visual-control export for opening the asset."
+    },
+    "state": "Stateless. No internal state, callback, conditional rendering, or custom event handling."
+  },
+  "render": {
+    "element": "a",
+    "exactSource": "function OpenLink({ href, label, children }: { href: string; label: string; children: ReactNode }) {\n  return (\n    <a className={cn(\"w-fit max-w-full truncate rounded-cms px-0.5 text-ui text-cms-muted underline underline-offset-2 hover:text-cms-text\", focusRing)} href={href} rel=\"noreferrer\" target=\"_blank\" aria-label={label}>\n      {children}\n    </a>\n  );\n}",
+    "attributes": {
+      "href": "Required caller-provided URL.",
+      "target": "_blank; activates the destination in a new browsing context.",
+      "rel": "noreferrer.",
+      "aria-label": "Required label prop; overrides the accessible name derived from visible children."
+    },
+    "classes": [
+      "w-fit",
+      "max-w-full",
+      "truncate",
+      "rounded-cms",
+      "px-0.5",
+      "text-ui",
+      "text-cms-muted",
+      "underline",
+      "underline-offset-2",
+      "hover:text-cms-text",
+      "outline-hidden",
+      "focus-visible:outline-2",
+      "focus-visible:outline-solid",
+      "focus-visible:outline-offset-2",
+      "focus-visible:outline-cms-accent"
+    ],
+    "layout": {
+      "display": "Native inline anchor; source adds no display utility. w-fit, max-w-full, and truncate are present as source classes, but no block or inline-block display is set.",
+      "width": "No fixed width or explicit minimum width. The source classes include w-fit and max-w-full; no separate size props exist.",
+      "height": "No fixed height or explicit minimum height. Height follows the text line box and horizontal padding.",
+      "spacing": "px-0.5 gives 2px horizontal padding on each side in the project spacing scale. No vertical padding, border, or gap is added.",
+      "decoration": "4px rounded corners via rounded-cms. Text is underlined with a 2px underline offset. No fill or border is applied.",
+      "overflow": "truncate is applied as a utility; the markup remains an inline anchor and supplies no explicit block display."
+    },
+    "typography": {
+      "class": "text-ui",
+      "token": "--text-ui / --text-ui--line-height",
+      "value": "11.5px / 16px",
+      "fontFamily": "Inherited CMS sans stack: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif.",
+      "weight": "Normal/inherited; no font-weight utility is set."
+    },
+    "color": {
+      "rest": {
+        "class": "text-cms-muted",
+        "cssVariable": "--color-cms-muted",
+        "currentThemeValue": "#A8A8A7"
+      },
+      "hover": {
+        "class": "hover:text-cms-text",
+        "cssVariable": "--color-cms-text",
+        "currentThemeValue": "#EFEFEE"
+      },
+      "focus": {
+        "class": "focus-visible:outline-cms-accent",
+        "cssVariable": "--color-cms-accent",
+        "currentThemeValue": "#2064EC"
+      }
+    },
+    "responsive": "OpenLink declares no breakpoint or responsive variant. Its source classes include max-w-full; available width comes from the caller composition."
+  },
+  "interactionAndAccessibility": {
+    "behavior": "Native hyperlink navigation to href in a new tab/context because target is _blank. There is no click handler or custom navigation logic.",
+    "keyboard": "Native anchor keyboard behavior with href; shared focusRing uses outline-hidden at rest and a 2px solid accent outline with 2px offset on focus-visible.",
+    "accessibleName": "Required label prop is forwarded to aria-label. Visible children remain the displayed link text.",
+    "iconOrControl": "No icon is rendered by OpenLink and the source has no separate open-link button/control. It is a plain text anchor with underline styling.",
+    "callerActions": "Replace and Delete are separate siblings inside AssetTile.Actions in editable caller compositions. They are not part of OpenLink; media callers keep OpenLink when readOnly and omit the separate Replace/Delete action group."
+  },
+  "callerCompositions": [
+    {
+      "kind": "Populated AssetField, any asset kind",
+      "source": "apps/cms/src/components/atoms/asset-field.tsx:142-191",
+      "jsx": "<AssetTile.OpenLink href={value} label={`Open ${fileName} in new tab`}>Open</AssetTile.OpenLink>",
+      "detail": "The link is a direct Details child after the caller-owned title/meta group. It remains present in read-only mode; Replace/Delete are separate controls and are conditional."
+    },
+    {
+      "kind": "Populated video control",
+      "source": "apps/cms/src/components/atoms/media-controls.tsx:64-100",
+      "jsx": "<AssetTile.OpenLink href={video.src} label={`Play ${fileName} in new tab`}>\n  Play\n</AssetTile.OpenLink>",
+      "detail": "The same link part uses the visible word Play for video. It remains present in read-only mode; action buttons are separately conditional."
+    },
+    {
+      "kind": "Populated file control",
+      "source": "apps/cms/src/components/atoms/media-controls.tsx:157-194",
+      "jsx": "<AssetTile.OpenLink href={file.src} label={`Open ${fileName} in new tab`}>Open</AssetTile.OpenLink>",
+      "detail": "The visible word is Open and href is the parsed file URL. The caller places it after Title/Meta inside Details."
+    }
+  ],
+  "familyOwnership": {
+    "sharedComposition": "The AssetTile family task owns the shared family introduction and complete composed example. This task documents only the unique OpenLink part and its actual link API; do not create another AssetTile family intro or duplicate a full tile example.",
+    "partBoundary": "Keep OpenLink represented as AssetTile.OpenLink, a native anchor part. Do not create a standalone component export, an external-link icon control, or a button-shaped API."
+  },
+  "designAcceptance": [
+    "Represent only AssetTile.OpenLink as a member of the AssetTile compound export; do not invent a standalone named export, exported props type, variant, or additional DOM/event props.",
+    "Show the exact required href:string, label:string, and children:ReactNode contract. label becomes aria-label; children are the visible link content.",
+    "Represent a native anchor with href, target=\"_blank\", rel=\"noreferrer\", and the shared focus-visible accent ring; do not render an extra open-link icon or separate button for this part.",
+    "Use the text-link treatment: text-ui 11.5px/16px, muted text (#A8A8A7) at rest, text (#EFEFEE) on hover, underline with 2px offset, rounded-cms 4px corners, and 2px horizontal padding.",
+    "Keep the link content-sized and intrinsically tall, with no fixed or minimum dimensions, vertical padding, border, background, or internal gap.",
+    "Use a real caller example. AssetField displays Open; VideoControl displays Play. In both, Replace/Delete live in a separate optional AssetTile.Actions sibling and are not OpenLink behaviors.",
+    "The shared AssetTile family intro and full composed tile example belong to the family task; this part task owns only unique OpenLink documentation."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "2, 7, 152-158, 188-201",
+      "supports": "ReactNode type, focusRing import, exact native anchor implementation, and public AssetTile compound member."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "6",
+      "supports": "AssetTile object is re-exported through the editor atoms entry; OpenLink is not separately exported."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "14-15",
+      "supports": "Shared focus ring classes and accent outline behavior."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "10, 23-25, 34, 63-64, 77-79",
+      "supports": "Inherited sans font, muted/text/accent theme values, UI type scale, and 4px rounded-cms radius."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "142-191",
+      "supports": "AssetField uses visible Open, caller-provided href/accessible label, and separate conditional Actions."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "64-102, 157-195",
+      "supports": "Video uses visible Play and file uses Open; link is retained in read-only composition while Replace/Delete Actions are separate."
+    }
+  ],
+  "currentLedgerReferences": {
+    "manifest": "The asset_tile_open_link task entry has figmaKeys=[] and figmaNodes={}; no Figma node ID is assigned by this code task.",
+    "note": "Do not infer a standalone OpenLink master or node from the manifest. The design role should inspect the live AssetTile family and scope any part documentation to the existing family/component structure."
+  },
+  "verification": "Read-only inspection of source and actual AssetField, VideoControl, and FileControl callers. No product source, Figma content, tests, or build output changed or run."
+}

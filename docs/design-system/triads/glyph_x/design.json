@@ -1,0 +1,174 @@
+{
+  "artifact": "design",
+  "task": "glyph_x",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07",
+  "decision": "accepted_existing_master_without_changes",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "target": {
+      "id": "17:12",
+      "name": "Icon/X",
+      "type": "COMPONENT"
+    },
+    "scopeResolution": {
+      "initialStructuralReadScope": "*",
+      "screenshotReadScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+      "reason": "The master page was treated as unknown until the live ancestry read resolved it."
+    },
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestry": [
+      {
+        "id": "17:12",
+        "type": "COMPONENT",
+        "name": "Icon/X"
+      },
+      {
+        "id": "47:15",
+        "type": "FRAME",
+        "name": "Icon/X"
+      },
+      {
+        "id": "102:910",
+        "type": "FRAME",
+        "name": "Icon row 1"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "inspectedIds": [
+      "17:12",
+      "17:14",
+      "17:15",
+      "47:15",
+      "102:910",
+      "47:12",
+      "47:2",
+      "46:79"
+    ],
+    "changedIds": [],
+    "statePatches": [],
+    "screenshot": {
+      "file": "/tmp/three-acts-figma-triads/glyph_x/live-master.png",
+      "nodeId": "47:15",
+      "dimensions": "131x40",
+      "observed": "The live catalog cell displays the X glyph and its X label; no clipping or extra geometry is visible."
+    }
+  },
+  "sourceDesignParity": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "component": "X",
+      "publicExport": "X",
+      "implementationExport": "X",
+      "implementationExportIsAlias": false,
+      "viewBox": "0 0 24 24",
+      "width": 24,
+      "height": 24,
+      "defaultStrokeWidth": 2,
+      "fill": "none",
+      "stroke": "currentColor",
+      "linecap": "round",
+      "linejoin": "round",
+      "paths": [
+        "M18 6 6 18",
+        "m6 6 12 12"
+      ]
+    },
+    "liveMaster": {
+      "width": 16,
+      "height": 16,
+      "childVectors": [
+        {
+          "id": "17:14",
+          "x": 4,
+          "y": 4,
+          "width": 8,
+          "height": 8,
+          "path": "M 8 0 L 0 8",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:15",
+          "x": 4,
+          "y": 4,
+          "width": 8,
+          "height": 8,
+          "path": "M 0 0 L 8 8",
+          "strokeWeight": 1,
+          "strokeCap": "ROUND",
+          "strokeJoin": "ROUND",
+          "fillCount": 0,
+          "strokeColorVariableId": "VariableID:6:216"
+        }
+      ],
+      "geometryMapping": "Both source diagonals are scaled by 16/24. M18 6 6 18 maps to absolute points (12,4)→(4,12), represented by vector 17:14 at (4,4) with local path M 8 0 L 0 8. m6 6 12 12 maps to (4,4)→(12,12), represented by vector 17:15 at (4,4) with local path M 0 0 L 8 8.",
+      "primitiveCount": "2 source paths / 2 native vector nodes"
+    },
+    "sourceStatus": "Design ahead of source sizing: React remains 24x24 with strokeWidth 2 and currentColor; X callsites request 11–15px, most commonly 13px. The canonical Figma master is 16x16 with a 1px optical stroke."
+  },
+  "tokenBindings": [
+    {
+      "property": "stroke color on vector 17:14",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text (color/text)",
+      "evidence": "Live stroke paint boundVariables.color alias and shared Icons PASS variable resolution."
+    },
+    {
+      "property": "stroke color on vector 17:15",
+      "variableId": "VariableID:6:216",
+      "variableName": "Theme/color/text (color/text)",
+      "evidence": "Live stroke paint boundVariables.color alias and shared Icons PASS variable resolution."
+    }
+  ],
+  "sourceProof": {
+    "componentSource": "node_modules/lucide-react/dist/esm/icons/x.mjs exports source icon data with paths M18 6 6 18 and m6 6 12 12.",
+    "runtimeDefaults": "node_modules/lucide-react/dist/esm/Icon.mjs sets 24x24, strokeWidth 2, stroke=currentColor, and rounded caps/joins.",
+    "donorParity": "scripts/figma/icons.json X entry contains the same two source path commands; it is a supplemental vector donor, not the runtime source.",
+    "sharedCatalogProof": "Icons code/design revisions 2/3 and independent Icons verification PASS establish the 16x16/1px target, unchanged source vectors, primitive parity, and shared Theme/color/text variable VariableID:6:216. This role separately confirmed X geometry, sizing, and bindings live."
+  },
+  "ownership": {
+    "owned": [
+      "Icon/X master 17:12 and its two existing native vectors"
+    ],
+    "notChanged": [
+      "catalog layout",
+      "shared styles and variables",
+      "other glyph masters",
+      "product source"
+    ],
+    "note": "The catalog/docs and global token definitions belong to their shared triads. No node was redrawn, detached, resized, renamed, or rebound."
+  },
+  "validation": {
+    "targetResolvesAndNameMatches": "PASS — live node 17:12 is COMPONENT Icon/X.",
+    "requestedPageMatchesActualAncestor": "PASS — live ancestry ends at page 46:79 (Icons).",
+    "exactSourceGeometryAndPrimitiveCount": "PASS — both path mappings match the installed Lucide source at a 16/24 scale; 2 source paths / 2 live vector nodes.",
+    "canonicalDimensionsAndStroke": "PASS — master is 16x16; both vectors use 1px strokes with ROUND caps and joins.",
+    "sharedForegroundVariable": "PASS — both live vector stroke paints bind to VariableID:6:216; shared Icons verification resolves this as Theme/color/text / color/text.",
+    "screenshotReview": "PASS — live-master.png shows the rendered catalog cell and label without clipping.",
+    "mutations": "None — existing IDs, geometry, bindings, and catalog membership remain intact."
+  }
+}

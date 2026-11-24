@@ -1,0 +1,137 @@
+{
+  "agent": "checkbox_code",
+  "scope": "read_only_product_source",
+  "component": {
+    "name": "Checkbox",
+    "module": "apps/cms/src/components/atoms/checkbox.tsx",
+    "sourceLines": "1-34",
+    "barrelExport": "apps/cms/src/components/atoms/index.ts:9",
+    "exports": [
+      "Checkbox named function export, re-exported by atoms/index.ts",
+      "CheckboxProps is private and not exported",
+      "No Checkbox.Root / Checkbox.Indicator compound public API"
+    ],
+    "props": {
+      "ariaLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "behavior": "Passed to BaseCheckbox.Root as aria-label; the wrapper does not require a non-empty accessible name."
+      },
+      "checked": {
+        "type": "boolean",
+        "required": true,
+        "behavior": "Controlled value. Consumer must update it from onChange for state to update."
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false,
+        "behavior": "Merged into source classes via cn()."
+      },
+      "indeterminate": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": false,
+        "behavior": "Passed to Base UI; changes the state styling and displays Minus."
+      },
+      "onChange": {
+        "type": "(checked: boolean) => void",
+        "required": true,
+        "behavior": "Base UI onCheckedChange is adapted as onChange(value === true)."
+      },
+      "unsupported": "No children, disabled, defaultChecked, readOnly, name, required, native event props, or ref are exposed/forwarded."
+    }
+  },
+  "sourceAssembly": {
+    "jsx": "import { Check, Minus } from \"lucide-react\";\nimport { Checkbox as BaseCheckbox } from \"@base-ui/react/checkbox\";\nimport { cn } from \"@three-acts/utils\";\nimport { focusRing } from \"./styles\";\n\ntype CheckboxProps = {\n  ariaLabel?: string;\n  checked: boolean;\n  className?: string;\n  indeterminate?: boolean;\n  onChange: (checked: boolean) => void;\n};\n\nexport function Checkbox({ ariaLabel, checked, className, indeterminate, onChange }: CheckboxProps) {\n  return (\n    <BaseCheckbox.Root\n      aria-label={ariaLabel}\n      checked={checked}\n      className={cn(\n        \"grid size-4 place-items-center rounded-cms-sm border border-cms-track bg-cms-surface text-cms-accent-ink transition-colors\",\n        \"data-checked:border-cms-accent data-checked:bg-cms-accent\",\n        \"data-indeterminate:border-cms-accent data-indeterminate:bg-cms-accent\",\n        focusRing,\n        className\n      )}\n      indeterminate={indeterminate}\n      onCheckedChange={(value) => onChange(value === true)}\n    >\n      <BaseCheckbox.Indicator className=\"flex\">\n        {indeterminate ? <Minus size={11} strokeWidth={3} /> : <Check size={11} strokeWidth={3} />}\n      </BaseCheckbox.Indicator>\n    </BaseCheckbox.Root>\n  );\n}"
+  },
+  "layout": {
+    "axis": "Single square CSS grid control; place-items-center.",
+    "width": "16px fixed by size-4; current Figma ledger token Layout/checkbox/size is 16px.",
+    "height": "16px fixed by size-4; current Figma ledger token Layout/checkbox/size is 16px.",
+    "border": "1px CSS border; Off uses Theme/color/track; On and indeterminate use Theme/color/accent.",
+    "radius": "3px via rounded-cms-sm (Layout/radius/small).",
+    "paddingAndGap": "0px; no explicit padding or gap.",
+    "indicator": "BaseCheckbox.Indicator is shown when checked or indeterminate. Checked glyph is Lucide Check size=11, strokeWidth=3; indeterminate glyph is Lucide Minus size=11, strokeWidth=3. Glyph color is text-cms-accent-ink (#FFFFFF). These are source-specific dimensions unlike the shared 16px / 1px icon masters.",
+    "containerGuidance": "Checkbox itself is an intrinsic 16x16 control, not a label/control row. In record-table header it is centered in a 36px selection column; that column belongs to the caller."
+  },
+  "states": {
+    "off": {
+      "mapping": "checked=false, indeterminate=false; Checkbox/Off",
+      "background": "Theme/color/surface (#232323)",
+      "border": "Theme/color/track (#525252)",
+      "indicator": "Hidden"
+    },
+    "on": {
+      "mapping": "checked=true; Checkbox/On",
+      "background": "Theme/color/accent (#2064EC)",
+      "border": "Theme/color/accent (#2064EC)",
+      "indicator": "White Check, 11px, strokeWidth 3"
+    },
+    "indeterminate": {
+      "mapping": "indeterminate=true; additional source state, with no registered Figma key in this assignment",
+      "background": "Theme/color/accent (#2064EC)",
+      "border": "Theme/color/accent (#2064EC)",
+      "indicator": "White Minus, 11px, strokeWidth 3"
+    }
+  },
+  "interaction": {
+    "semantics": "Base UI Checkbox Root supplies checkbox role and keyboard interaction; wrapper passes aria-label, checked, indeterminate and onCheckedChange.",
+    "accessibility": "ariaLabel is optional and maps to aria-label. The control needs an accessible name from ariaLabel or external labeling; there is no text/children slot. Base UI supplies checkbox semantics.",
+    "controlled": "checked is required; onChange reports a boolean and the caller updates checked.",
+    "disabled": "No disabled prop or disabled style in this wrapper, and no current checkbox use-site disables it.",
+    "focusVisible": "Shared focusRing in styles.ts: 2px solid Theme/color/accent outline with 2px offset.",
+    "transition": "transition-colors, with no explicit duration utility.",
+    "hoverPressed": "No explicit hover or pressed styling.",
+    "responsive": "No breakpoint or coarse-pointer enlargement; remains 16x16."
+  },
+  "tokens": {
+    "source": "apps/cms/src/theme.css",
+    "designLedgerNamesAndIDs": {
+      "Theme/color/surface": "VariableID:6:208",
+      "Theme/color/track": "VariableID:6:212",
+      "Theme/color/accent": "VariableID:6:220",
+      "Theme/color/accent-ink": "VariableID:6:223",
+      "Layout/radius/small": "VariableID:6:252",
+      "Layout/border/default": "VariableID:6:255",
+      "Layout/checkbox/size": "VariableID:7:5",
+      "Spacing/none": "VariableID:6:258"
+    },
+    "sourceMappings": {
+      "Theme/color/surface": "--color-cms-surface: #232323",
+      "Theme/color/track": "--color-cms-track: #525252",
+      "Theme/color/accent": "--color-cms-accent: #2064EC",
+      "Theme/color/accent-ink": "--color-cms-accent-ink: #FFFFFF",
+      "Layout/checkbox/size": "16px = size-4",
+      "Layout/radius/small": "--radius-cms-sm: 3px",
+      "Layout/border/default": "1px CSS border",
+      "Spacing/none": "No padding or gap",
+      "Theme/color/accent focus ring": "Shared focusRing, 2px width and offset 2px"
+    }
+  },
+  "useSites": [
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx:130",
+      "jsx": "<Checkbox ariaLabel=\"Select all\" checked={allSelected} indeterminate={someSelected && !allSelected} onChange={onToggleSelectAll} />",
+      "context": "Live Checkbox in record-table header selection column; accessible name is Select all."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx:181-193",
+      "context": "Record rows draw an aria-hidden presentational span mirroring the checkbox. The source comment says a live checkbox cannot nest inside the focusable row. This is caller composition, not a Checkbox public part."
+    }
+  ],
+  "acceptanceChecksForDesign": [
+    "Show Off and On with exact 16x16 control geometry, 1px border, 3px radius, and source glyph size/stroke.",
+    "Record indeterminate as an additional source prop/state without claiming it is an exported part or a registered key.",
+    "Do not add a disabled variant absent from the public wrapper.",
+    "Use exact Checkbox JSX and real record-table context; do not invent a label slot or compound API.",
+    "Bind available design variables for colors, size, radius, border, and zero spacing."
+  ],
+  "sourceEvidence": [
+    "apps/cms/src/components/atoms/checkbox.tsx:1-34",
+    "apps/cms/src/components/atoms/index.ts:9",
+    "apps/cms/src/components/atoms/styles.ts:14-15",
+    "apps/cms/src/components/workspace/record-table.tsx:130",
+    "apps/cms/src/components/workspace/record-table.tsx:181-193",
+    "apps/cms/src/theme.css:15,19,34,37,77-79"
+  ]
+}

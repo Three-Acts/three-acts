@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_actions",
+  "role": "verify",
+  "status": "PASS",
+  "designArtifact": "/tmp/three-acts-figma-triads/asset_tile_actions/design.json",
+  "codeArtifact": "/tmp/three-acts-figma-triads/asset_tile_actions/code.json",
+  "codeArtifactSha256": "40106bb2215d3393decfc70128913c380e473b01419b2c4a5bbccfc16caa1fb5",
+  "sourceReview": {
+    "status": "PASS",
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+        "lines": "92-94, 188-201",
+        "finding": "Independently confirmed Actions is a local function exposed as AssetTile.Actions through the exported AssetTile object, not a named module export. It accepts only required children: ReactNode and renders a plain div with flex, flex-wrap, and gap-1.5. Actions adds no semantics, handlers, state, or other styles. The six-pixel gap applies between controls and wrapped rows."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/image-card.tsx",
+        "lines": "143-158",
+        "finding": "The documented conditional caller matches source: the caller owns the canReplace || canDelete gate, Replace is optional, and Delete may render null when onClick is undefined. The snippet uses the real AssetTile.Actions, Replace, and Delete compound members."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/asset-field.tsx",
+        "lines": "176-189"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/media-controls.tsx",
+        "lines": "81-99, 174-192"
+      }
+    ]
+  },
+  "nativeFigmaReview": {
+    "status": "PASS",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "calls": [
+      {
+        "scope": "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+        "tool": "official figma_use_figma read-only master query",
+        "evidence": "Resolved AssetTile.Actions component 62:3325 and its Children slot 62:3326; both ascend to PAGE 60:2 Masters, matching the registered page scope. The root is a COMPONENT with only a Children#62:3 SLOT property. It is 1000x24, FILL width/HUG height. The slot is 1000x24, HORIZONTAL/WRAP, FILL width/HUG height, itemSpacing=6 and counterAxisSpacing=6. Its boundVariables are empty; the source's 6px Tailwind gap-1.5 is represented literally. The slot has no preferred-value restriction and no limit violations; it contains the default Replace Button instance."
+      },
+      {
+        "scope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+        "tool": "official figma_use_figma read-only docs and source metadata query",
+        "evidence": "Resolved docs root 133:4200 under board 62:3303, both on PAGE 6:272 Components — Fields. The source example text is the exact function from asset-tile.tsx:92-94. The editable CodeExample properties contain the conditional ImageCard JSX from image-card.tsx:143-158. The owned subtree has 14 nodes, no GRID layouts, and no vertically FIXED content containers."
+      },
+      {
+        "scope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+        "tool": "official figma_use_figma read-only composed instance query",
+        "evidence": "The real AssetTile.Actions instance I71:1300;62:3314;71:1303;62:3318;71:1309 ascends through the AssetTile.Root example to PAGE 6:272 and remains linked to main component 62:3325. Its Children slot is HORIZONTAL/WRAP with both gaps at 6px and contains Replace (Button/Normal with RefreshCw) and Delete (Button/Danger with Trash2). This confirms editable slot content and the composed action row."
+      },
+      {
+        "scope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+        "tool": "official figma_get_screenshot",
+        "evidence": "Captured AssetTile.Root example 71:1300 after the Actions master change. The live image is 984x134 at /tmp/three-acts-figma-triads/asset_tile_actions/asset-tile-root-live.png."
+      }
+    ],
+    "layout": {
+      "status": "PASS",
+      "evidence": "The Actions master has four descendant nodes and the docs subtree has 14. Recursive live inspection found zero GRID nodes and zero VERTICAL containers with fixed height in either owned tree. The master and slot HUG vertically; the slot fills width. The new docs root uses VERTICAL Auto Layout with HUG height; nested text/code containers grow with content. No fixed-height exception is needed."
+    },
+    "tokensAndStyles": {
+      "status": "PASS",
+      "evidence": "The action Children slot has no bound variable for itemSpacing or counterAxisSpacing; both are literal 6px, matching gap-1.5, which is not a code token. The component wrapper's separate itemSpacing=4 binding is Spacing/xs and applies only between the wrapper and its single slot child. Nested Buttons retain their own Layout/button/gap token for icon-to-label spacing; this is not the action-row gap. No shared variables or styles were changed."
+    },
+    "editableDocumentation": {
+      "status": "PASS",
+      "evidence": "Docs root 133:4200 is nested under the existing AssetTile board. Implementation and caller code are editable Code#38:5 properties on the existing Doc / CodeExample component 38:56, and both live values match source. The shared family Doc / Code sync instance 62:3306 exposes editable Status=Synced and Source#38:4 properties. The Actions-specific docs identify required children: ReactNode and state the caller-owned conditions without adding unsupported props."
+    },
+    "apiAndExamples": {
+      "status": "PASS",
+      "evidence": "The Figma master exposes only a native Children slot, corresponding to the one React children prop; it adds no named export, variant, or invented className/disabled/handler property. The docs show the exact Actions implementation and actual conditional ImageCard composition. The existing shared AssetTile composition uses the linked Actions instance with Replace/Delete children."
+    },
+    "masterOwnership": {
+      "status": "PASS",
+      "evidence": "The existing mapped component 62:3325 was preserved. The only recorded master mutation is Children slot 62:3326 counterAxisSpacing from 0px to 6px; itemSpacing is also 6px. The new documentation subtree 133:4200 is within board 62:3303. Sibling docs and shared family content were not changed by the verifier."
+    }
+  },
+  "visualReview": {
+    "status": "PASS",
+    "currentRender": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_actions/actions-docs-final.png",
+      "nodeId": "133:4200",
+      "size": "984x432",
+      "provenance": "Designer-provided final docs render, independently opened and reviewed; live structural/text properties were checked after handoff."
+    },
+    "liveComposition": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_actions/asset-tile-root-live.png",
+      "nodeId": "71:1300",
+      "size": "984x134",
+      "provenance": "Fresh official Figma screenshot captured by the verifier after the final master mutation."
+    },
+    "masterRender": {
+      "path": "/tmp/three-acts-figma-triads/asset_tile_actions/actions-master-final.png",
+      "nodeId": "62:3325",
+      "size": "1000x24",
+      "provenance": "Designer-provided final master render; current dimensions, hierarchy, slot, and sizing were independently re-read live."
+    },
+    "reference": "/tmp/preflight-property-list-reference.png",
+    "finding": "The part docs follow the Preflight hierarchy with a clear part title/API line, concise behavior copy, exact implementation code, and a separate conditional caller example. Text and code fit without clipping; the code cards expand to their content. The fresh composed AssetTile.Root render shows both controls on one row at the default width. The live slot WRAP property is correct, though no narrow-width composition was added to visually demonstrate wrapping."
+  },
+  "outOfScopeFindings": [
+    {
+      "scope": "Shared AssetTile family title-row metadata; not changed by this Actions part",
+      "finding": "The shared CodeSync instance 62:3306 currently stores Source#38:4 as components/atoms/asset-tile.tsx, while the repository path and Actions-specific references use apps/cms/src/components/atoms/asset-tile.tsx. Its source text layer is still named components/atoms/button.tsx although its visible characters are asset-tile.tsx. I sent this family-level consistency finding to the parent for routing to AssetTile root ownership; it does not change the Actions-specific source examples."
+    },
+    {
+      "scope": "Child control icon sizing; AssetTile.Replace/Delete and Icons tasks",
+      "finding": "The composed instance uses 16px Figma icon components, while the source child controls request 13px Lucide icons. This does not belong to AssetTile.Actions, which only lays out caller children; the design handoff records the mismatch."
+    }
+  ],
+  "repairsRequested": [],
+  "changesByVerifier": [],
+  "testsRun": false,
+  "notes": [
+    "No narrow-width instance was created during verification because the verifier role is read-only. Wrapping is structurally confirmed by the live SLOT's WRAP mode and 6px row/column gaps.",
+    "The code artifact SHA-256 recorded by the designer matches the current code.json. No product code or Figma content was changed by the verifier."
+  ]
+}

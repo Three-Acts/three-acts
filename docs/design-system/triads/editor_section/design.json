@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_section",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "mappedTargetId": "12:146",
+    "actualPageAssertions": {
+      "master": {
+        "id": "60:2",
+        "name": "Masters",
+        "ancestorChain": [
+          "12:146",
+          "69:616",
+          "60:2"
+        ]
+      },
+      "documentation": {
+        "id": "6:273",
+        "name": "Components — Layout",
+        "ancestorChain": [
+          "69:606",
+          "6:273"
+        ]
+      }
+    },
+    "pageScopes": [
+      "KYhh7BX4OwVVbUPkaRwN7Z/60:2",
+      "KYhh7BX4OwVVbUPkaRwN7Z/6:273"
+    ]
+  },
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/editor_section/code.json",
+    "sha256": "b474a357d85d4c07108c35b86169f497b986bf81018561d6ce662037ca8a126b"
+  },
+  "sourceOfTruth": [
+    "apps/cms/src/components/editor/editor-section.tsx:1-17",
+    "apps/cms/src/components/editor/index.ts:1-3",
+    "apps/cms/src/components/atoms/styles.ts:70",
+    "apps/cms/src/theme.css:10,17,23,58-64,90-91",
+    "apps/cms/src/components/editor/record-editor.tsx:894-899"
+  ],
+  "discovery": {
+    "codeConnect": "No EditorSection Code Connect file exists beside the source. Native Code Connect remains outside this manual sync documentation.",
+    "librarySearch": "The target file has no subscribed libraries. Exact searches returned no relevant external EditorSection or Doc utility; the existing local master, Doc / Code sync instance, and Doc / Code example instance were reused.",
+    "preflightReference": "/tmp/preflight-property-list-reference.png",
+    "baselineScreenshots": [
+      "/tmp/three-acts-figma-triads/editor_section/current-master.png",
+      "/tmp/three-acts-figma-triads/editor_section/current-docs.png"
+    ]
+  },
+  "inspected": {
+    "componentMaster": "12:146",
+    "masterParent": "69:616",
+    "documentationBoard": "69:606",
+    "syncInstance": "69:609",
+    "description": "69:613",
+    "editableSourceCodeExample": "69:614",
+    "singleSectionExampleLabel": "69:618",
+    "singleSectionExample": "69:619"
+  },
+  "changed": [
+    "12:146",
+    "12:147",
+    "12:148",
+    "134:5997",
+    "134:5998",
+    "134:6008",
+    "69:606",
+    "69:609",
+    "69:613",
+    "69:614",
+    "69:618",
+    "69:619",
+    "136:3070",
+    "136:3071",
+    "136:3072",
+    "136:3073",
+    "136:3074",
+    "136:3075",
+    "136:3076",
+    "136:3077",
+    "136:3078",
+    "136:3079",
+    "136:3080",
+    "136:3081",
+    "136:3082",
+    "136:3083",
+    "136:3088",
+    "136:3092",
+    "136:3097"
+  ],
+  "removed": [
+    "12:148",
+    "I69:619;134:5998;136:3068",
+    "I136:3083;134:5998;136:3090",
+    "I136:3092;134:5998;136:3099"
+  ],
+  "component": {
+    "id": "12:146",
+    "name": "EditorSection",
+    "page": "60:2",
+    "bounds": {
+      "width": 1000,
+      "height": 81,
+      "horizontalSizing": "FILL within the 1048px Master frame's 24px side padding",
+      "verticalSizing": "HUG",
+      "primaryAxisSizingMode": "AUTO"
+    },
+    "description": "Semantic section wrapper for editor and settings content. Public API: title: string and children: ReactNode are required; level?: 2 | 3 defaults to 2. level selects h2/h3 semantics only; both share the same eyebrow style. Children follow the heading with caller-owned layout. The final sibling omits the bottom rule.",
+    "propertyMapping": {
+      "Title#12:10": {
+        "figmaType": "TEXT",
+        "reactProp": "title: string",
+        "figmaDefault": "Page (specimen value only; code requires title)"
+      },
+      "children#134:0": {
+        "figmaType": "SLOT",
+        "reactProp": "children: ReactNode",
+        "description": "Native Figma drop zone for the built-in React children prop; it does not add a public compound component or named source slot."
+      },
+      "level": {
+        "figmaProperty": null,
+        "reason": "It selects h2 by default or h3 when 3, with identical visual styling. The difference is semantic and not drawn as a visual variant."
+      }
+    },
+    "anatomy": {
+      "section": {
+        "layout": "Vertical Auto Layout; primary axis AUTO; HUG height; FILL width in its bounded parent.",
+        "padding": "Spacing/lg on all four sides (16px).",
+        "border": "Only the 1px bottom stroke is visible. Theme/color/line paint and Layout/border/default weight remain bound. The final-sibling example removes the bottom stroke on that instance."
+      },
+      "heading": {
+        "nodeId": "12:147",
+        "parentId": "134:5997",
+        "role": "Internal title text; not a separate public component.",
+        "font": "Inter Medium, 11.5px / 16px, 9% letter spacing, uppercase display, Theme/color/text.",
+        "spacing": "A private Figma Auto Layout frame uses 16px bottom padding to model the source heading's mb-4 without adding a wrapper around children."
+      },
+      "children": {
+        "slotNodeId": "134:5998",
+        "defaultSampleNodeId": "134:6008",
+        "layout": "FILL width, HUG height, vertical Auto Layout, zero gap and zero padding. Caller-supplied content remains editable in instances.",
+        "sample": "Caller-provided content is a Figma specimen, not a code default."
+      }
+    },
+    "sourceParity": [
+      {
+        "check": "One semantic section followed by its title and children",
+        "status": "pass"
+      },
+      {
+        "check": "Required title string; required ReactNode children; optional level 2 | 3 default 2",
+        "status": "pass"
+      },
+      {
+        "check": "Heading h2/h3 level has no visual distinction",
+        "status": "pass"
+      },
+      {
+        "check": "16px horizontal/vertical padding and 16px heading-to-child margin",
+        "status": "pass"
+      },
+      {
+        "check": "1px cms-line bottom border; omitted for final sibling",
+        "status": "pass"
+      },
+      {
+        "check": "No component-owned child gap, background, radius, shadow, width cap, height, interaction, or state",
+        "status": "pass"
+      },
+      {
+        "check": "Children remain caller-owned; Figma slot is the editable mapping for React children",
+        "status": "pass"
+      }
+    ],
+    "tokensAndStyles": {
+      "boundVariables": [
+        {
+          "name": "Spacing/none",
+          "id": "VariableID:6:258",
+          "use": "zero Auto Layout gaps"
+        },
+        {
+          "name": "Spacing/lg",
+          "id": "VariableID:6:263",
+          "use": "section padding and internal heading margin"
+        },
+        {
+          "name": "Theme/color/line",
+          "id": "VariableID:6:210",
+          "use": "bottom border"
+        },
+        {
+          "name": "Layout/border/default",
+          "id": "VariableID:6:255",
+          "use": "1px bottom stroke"
+        },
+        {
+          "name": "Theme/color/text",
+          "id": "VariableID:6:216",
+          "use": "heading and sample child fill"
+        },
+        {
+          "name": "Base/typography/size/11_5",
+          "id": "VariableID:6:190",
+          "use": "heading and sample child font size"
+        },
+        {
+          "name": "Base/typography/family/sans",
+          "id": "VariableID:6:186",
+          "use": "Inter family"
+        },
+        {
+          "name": "Base/typography/line-height/16",
+          "id": "VariableID:6:197",
+          "use": "heading and sample child line height"
+        },
+        {
+          "name": "Base/typography/weight/500",
+          "id": "VariableID:6:204",
+          "use": "heading Medium weight"
+        },
+        {
+          "name": "Base/typography/weight/400",
+          "id": "VariableID:6:203",
+          "use": "sample child Regular weight"
+        }
+      ],
+      "existingHeadingStyle": {
+        "id": "S:9dcd9d7195a8f9d4d5e695376590f358c5ef91ba,",
+        "name": "CMS/UI/Section eyebrow",
+        "definition": "Inter Medium, 11.5px / 16px, 9% tracking; textCase ORIGINAL.",
+        "nodeTextStyleId": "",
+        "exception": "The source applies CSS uppercase. Setting Figma textCase=UPPER is necessary for editable title values, and Figma does not retain this existing style ID after that override. All typography values are verified as equal to the style and source; font family, size, line-height and weight are token-bound. No shared style was modified."
+      }
+    }
+  },
+  "documentation": {
+    "root": {
+      "id": "69:606",
+      "page": "6:273",
+      "bounds": {
+        "width": 1048,
+        "height": 838
+      },
+      "layout": "Vertical Auto Layout; HUG height; existing fixed width is a bounded documentation panel."
+    },
+    "sync": {
+      "id": "69:609",
+      "status": "Synced",
+      "sourcePath": "components/editor/editor-section.tsx",
+      "sourcePathVisibleInScreenshot": true,
+      "statusBasis": "Source API, responsive sizing, typography, spacing, and last-sibling border behavior match. Figma specimen title and slot text are explicitly documented as sample content, not code defaults."
+    },
+    "apiDescription": "API: title: string and children: ReactNode are required; level?: 2 | 3 defaults to 2. It selects h2 or h3 only; both use the same eyebrow style. Children render after the heading; caller content owns its layout and spacing.",
+    "editableSource": {
+      "instanceId": "69:614",
+      "property": "Code#38:5",
+      "sourcePath": "apps/cms/src/components/editor/record-editor.tsx:894-899",
+      "jsx": "{groupEditorFields(collection.fields, editable).map((group) => (\n  <EditorSection key={group.title} level={3} title={group.title}>\n    {group.fields.map((field) => (\n      <FieldSlot editable={editable} error={errors.get(field.key)} field={field} fields={collection.fields} key={field.key} />\n    ))}\n  </EditorSection>\n))}"
+    },
+    "individualExample": {
+      "labelId": "69:618",
+      "instanceId": "69:619",
+      "title": "Page",
+      "childrenSlot": "children",
+      "childExample": "Page title field (caller content)",
+      "slotContentNodeId": "I69:619;134:5998;136:3069"
+    },
+    "internalAnatomy": {
+      "rootId": "136:3070",
+      "parts": [
+        "Section",
+        "Heading",
+        "Children"
+      ],
+      "note": "These are explanatory anatomy labels, not exported subcomponents. The children row explains that the source component adds no wrapper or inter-child gap."
+    },
+    "composedExample": {
+      "labelId": "136:3080",
+      "noteId": "136:3081",
+      "containerId": "136:3082",
+      "layout": "Vertical Auto Layout, zero gap, HUG height, no GRID.",
+      "sections": [
+        {
+          "instanceId": "136:3083",
+          "title": "Page",
+          "bottomRule": "1px divider retained",
+          "childContent": "Page fields (caller content)",
+          "slotContentNodeId": "I136:3083;134:5998;136:3091"
+        },
+        {
+          "instanceId": "136:3092",
+          "title": "Search",
+          "bottomRule": "removed for final sibling",
+          "childContent": "Search fields (caller content)",
+          "slotContentNodeId": "I136:3092;134:5998;136:3100"
+        }
+      ]
+    },
+    "instanceSlotContentNodeIds": [
+      "I69:619;134:5998;136:3069",
+      "I136:3083;134:5998;136:3091",
+      "I136:3092;134:5998;136:3100"
+    ]
+  },
+  "layoutAudit": {
+    "componentMaster": {
+      "recursiveNodeCount": 5,
+      "verticalFixedSizing": [],
+      "gridLayouts": [],
+      "result": "pass"
+    },
+    "documentationSubtree": {
+      "recursiveNodeCount": 39,
+      "verticalFixedSizing": [],
+      "gridLayouts": [],
+      "result": "pass"
+    },
+    "exceptions": [
+      {
+        "nodeId": "69:606",
+        "property": "horizontal width is fixed at 1048px",
+        "reason": "Existing documentation frame is a bounded page panel; its height remains HUG and this is not the component's source width."
+      },
+      {
+        "nodeId": "12:147",
+        "property": "textStyleId is empty",
+        "reason": "Figma cannot retain CMS/UI/Section eyebrow after the required UPPER textCase override. Read-back verifies the same Inter Medium 11.5/16, 9% metrics and variable bindings; this is recorded rather than treated as a source visual mismatch."
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "nodeId": "12:146",
+      "path": "/tmp/three-acts-figma-triads/editor_section/master-after.png",
+      "width": 1000,
+      "height": 81,
+      "note": "Final source component render; styling-only style ID attempt did not change its appearance."
+    },
+    {
+      "nodeId": "69:606",
+      "path": "/tmp/three-acts-figma-triads/editor_section/final-section.png",
+      "width": 1048,
+      "height": 838,
+      "sha256": "d2096799fa996e1444ff165d93764accb63d56ba74b11d6560f05c7f4377fc9f",
+      "note": "Final documentation board render after API copy, source example, and slot cleanup."
+    },
+    {
+      "nodeId": "300:4766",
+      "path": "/tmp/preflight-property-list-reference.png",
+      "note": "Reference section studied before edit."
+    }
+  ],
+  "visualChecks": {
+    "preflightStructure": "Title + editable Doc / Code sync + source path + prose summary + real multiline JSX + a single-component specimen + individual internal anatomy + a separate composed example.",
+    "rendered": "No clipping or overlap at the native 1048px width. Code block grows to 7 source lines; section instances grow by HUG content. The composed example visibly retains the first divider and removes the last sibling's bottom rule.",
+    "font": "Inter is rendered for product text and JetBrains Mono for the editable code sample.",
+    "editability": "Title is a TEXT component property; children is an editable native slot; Doc sync status/source and code snippet are editable instance properties."
+  },
+  "statePatch": {
+    "components": {
+      "EditorSection": "12:146"
+    },
+    "documentation": {
+      "EditorSection": "69:606"
+    },
+    "masterParent": {
+      "EditorSection / Master": "69:616"
+    },
+    "pages": {
+      "Masters": "60:2",
+      "Components — Layout": "6:273"
+    },
+    "createdNodeIds": [
+      "134:5997",
+      "134:5998",
+      "134:6008",
+      "136:3070",
+      "136:3071",
+      "136:3072",
+      "136:3073",
+      "136:3074",
+      "136:3075",
+      "136:3076",
+      "136:3077",
+      "136:3078",
+      "136:3079",
+      "136:3080",
+      "136:3081",
+      "136:3082",
+      "136:3083",
+      "136:3088",
+      "136:3092",
+      "136:3097"
+    ],
+    "removedNodeIds": [
+      "12:148",
+      "I69:619;134:5998;136:3068",
+      "I136:3083;134:5998;136:3090",
+      "I136:3092;134:5998;136:3099"
+    ]
+  },
+  "changeBoundaries": {
+    "productSourceChanged": false,
+    "sharedTokensOrStylesChanged": false,
+    "otherComponentsOrParentCompositionsChanged": false,
+    "gitOrTestsRun": false
+  },
+  "handoff": {
+    "to": "/root/component_triads/editor_section_verify",
+    "request": "Independently verify the live EditorSection master and documentation board against code.json, including title/children editability, unchanged h2/h3 visual style, bottom-only and last-child border, FILL/HUG sizing, no vertical FIXED/GRID, editable source/sync fields, and the final screenshot."
+  }
+}

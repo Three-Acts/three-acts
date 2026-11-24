@@ -1,0 +1,137 @@
+{
+  "artifact": "design",
+  "task": "glyph_grip_vertical",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-07T20:14:26.720Z",
+  "target": {
+    "name": "Icon/GripVertical",
+    "nodeId": "17:35",
+    "type": "COMPONENT",
+    "page": {
+      "name": "Icons",
+      "id": "46:79"
+    },
+    "decision": "Accepted the existing master in place; no redraw or Figma mutation was needed."
+  },
+  "liveInspection": {
+    "method": "Official Figma MCP use_figma read under the registered page lock, existing session e025212e-331e-42eb-b799-b1bce12fb252.",
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "ancestorChain": [
+      {
+        "id": "17:35",
+        "name": "Icon/GripVertical",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:23",
+        "name": "Icon/GripVertical",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:910",
+        "name": "Icon row 1",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ],
+    "assertions": {
+      "exactOwnedIdAndKey": "PASS — node 17:35 is COMPONENT Icon/GripVertical.",
+      "requestedScopeMatchesActualAncestor": "PASS — actual ancestor PAGE is the registered Icons page 46:79.",
+      "masterBounds": "PASS — 16×16 px.",
+      "nativeGlyphPrimitives": "PASS — six VECTOR children, matching the six source circles.",
+      "sourceCenterParity": "PASS — centers equal the Lucide source centers scaled by 16/24: x=6 and 10; y≈3.333, 8, and 12.667. Each native circular path is 1.333×1.333 px, corresponding to the source radius 1 scaled by 2/3.",
+      "opticalStrokeAndJoins": "PASS — each child has strokeWeight 1, ROUND cap, ROUND join.",
+      "sharedForegroundBinding": "PASS — each child stroke is bound to VariableID:6:216; live variable resolves as color/text, COLOR, collection VariableCollectionId:6:97."
+    },
+    "nativeShapeIds": [
+      "17:37",
+      "17:38",
+      "17:39",
+      "17:40",
+      "17:41",
+      "17:42"
+    ],
+    "geometry": {
+      "vectorSizePx": {
+        "width": 1.333333,
+        "height": 1.333333
+      },
+      "centersPx": [
+        {
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 3.333333
+        },
+        {
+          "x": 6,
+          "y": 12.666667
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 3.333333
+        },
+        {
+          "x": 10,
+          "y": 12.666667
+        }
+      ],
+      "path": "Each child contains one closed circular vector path formed from four cubic Bézier segments; all six path geometries match."
+    }
+  },
+  "visualReview": {
+    "screenshot": "/tmp/three-acts-figma-triads/glyph_grip_vertical/grip-vertical-live.png",
+    "source": "Official Figma get_screenshot for node 17:35, contentsOnly=true; 16×16 PNG.",
+    "result": "All six dots render clearly in two columns and three rows with even spacing; no clipping is visible at the intrinsic 16px size.",
+    "sharedCatalogContext": "/tmp/three-acts-figma-triads/icons/after-review.png",
+    "sharedCatalogVerification": "/tmp/three-acts-figma-triads/icons/verify.json (PASS)."
+  },
+  "sourceAndDesignReconciliation": {
+    "source": "lucide-react 1.43.0 GripVertical SVG is 24×24/viewBox 0 0 24 24, strokeWidth 2, round caps/joins, six circles at (9,5), (9,12), (9,19), (15,5), (15,12), (15,19), radius 1.",
+    "design": "Preserved 16×16 master with six scaled circles, 1px stroke, round caps/joins, Theme/color/text binding.",
+    "sizingDifference": "Design ahead of the shared source sizing rule: source component defaults to 24×24 and strokeWidth 2. All three current CMS product callsites explicitly pass size={13}, rendering nominal stroke 2×13/24≈1.083px. Enclosing BareIconButton size is not glyph size.",
+    "colorDifference": "The source SVG defaults to currentColor and inherits host button text color; the canonical Figma icon master binds its stroke to Theme/color/text (VariableID:6:216).",
+    "syncStatus": "Design ahead; no glyph-specific sync claim was added."
+  },
+  "apiAndUsage": {
+    "publicSource": "import { GripVertical } from \"lucide-react\"; — decorative SVG glyph with no Figma state, variants, or interaction.",
+    "truthfulCaller": "apps/cms/src/components/editor/multi-reference-control.tsx:60-69 renders <GripVertical aria-hidden=\"true\" size={13} /> inside the labeled BareIconButton receiving SortableList handleProps.",
+    "responsibility": "The host button/list supplies the accessible name, pointer drag handling, keyboard reorder behavior, and disabled state; these are not glyph behavior."
+  },
+  "changedNodeIds": [],
+  "createdNodeIds": [],
+  "mutatedNodeIds": [],
+  "statePatch": {
+    "components": {
+      "Icon/GripVertical": "17:35"
+    }
+  },
+  "sourceFilesChanged": false,
+  "globalFigmaStateOverwritten": false,
+  "openIssues": []
+}

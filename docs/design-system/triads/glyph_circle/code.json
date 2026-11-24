@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "task": "glyph_circle",
+  "role": "code",
+  "status": "complete",
+  "inspectedAt": "2026-11-08",
+  "authority": "Read-only source contract for Icon/Circle. No product source or Figma content was changed.",
+  "manifest": {
+    "id": "glyph_circle",
+    "kind": "glyph",
+    "figmaKeys": [
+      "Icon/Circle"
+    ],
+    "figmaNodes": {
+      "Icon/Circle": "17:250"
+    },
+    "sourcePaths": [
+      "node_modules/lucide-react/package.json",
+      "scripts/figma/icons.json"
+    ],
+    "sourceScope": "Inspected the manifest source paths, the installed Lucide Circle module, shared SVG defaults and React renderer/types. Searched apps/ source for the exact Circle identifier; no product callsites were found. The Figma node ID is a ledger pointer only and was not read live."
+  },
+  "api": {
+    "kind": "Lucide React SVG glyph",
+    "export": {
+      "namedExport": "Circle",
+      "importPath": "lucide-react",
+      "packageVersion": "1.43.0 (package-lock.json resolves 1.43.0; apps/cms declares ^1.21.0)",
+      "type": "LucideIcon = ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>",
+      "typeDeclarationPath": "node_modules/lucide-react/dist/lucide-react.d.ts:34-42,5424,27377",
+      "runtimeDataPath": "node_modules/lucide-react/dist/esm/icons/circle.mjs:10-18",
+      "aliases": []
+    },
+    "props": {
+      "size": {
+        "type": "string | number",
+        "default": 24,
+        "meaning": "Sets both SVG width and height unless width or height is passed separately."
+      },
+      "color": {
+        "type": "string",
+        "default": "currentColor",
+        "meaning": "Sets the SVG stroke; when omitted, stroke inherits the surrounding CSS text color."
+      },
+      "strokeWidth": {
+        "type": "number | string (inherited SVGProps)",
+        "default": 2,
+        "meaning": "Sets stroke width in the 24-unit viewBox."
+      },
+      "className": {
+        "type": "string (inherited SVGProps)",
+        "default": "",
+        "meaning": "Caller classes are merged with Lucide's generated icon classes."
+      },
+      "svgAttributes": {
+        "type": "React SVG props, including width, height, viewBox, stroke, role, aria-*, title, children and event handlers; SVG ref is forwarded",
+        "meaning": "Circle is an SVG component, not an interactive or semantic circle control. Accessibility naming and interaction are caller responsibilities."
+      },
+      "absoluteStrokeWidth": {
+        "type": "boolean",
+        "default": false,
+        "meaning": "Deprecated Lucide option; not used by any observed Circle app callsite because none were found."
+      },
+      "nonScalingStroke": {
+        "type": "boolean",
+        "default": false,
+        "meaning": "Lucide SVG stroke behavior option; not used by any observed Circle app callsite because none were found."
+      }
+    },
+    "childrenOrSlots": "No component-specific slot or child API. Generic SVGProps children are accepted by the Lucide SVG component; the Circle glyph itself has one fixed circle primitive.",
+    "observedProductJsx": null,
+    "representativeApiJsx": "<Circle aria-hidden=\"true\" />",
+    "representativeApiJsxNote": "This illustrates the exported SVG API only; it is not an observed product callsite."
+  },
+  "visibleOutput": {
+    "geometry": {
+      "viewBox": "0 0 24 24",
+      "defaultSize": "24x24",
+      "shapeNodes": [
+        {
+          "element": "circle",
+          "attributes": {
+            "cx": "12",
+            "cy": "12",
+            "r": "10"
+          }
+        }
+      ],
+      "svgDefaults": {
+        "fill": "none",
+        "stroke": "currentColor",
+        "strokeWidth": 2,
+        "strokeLinecap": "round",
+        "strokeLinejoin": "round"
+      },
+      "semantics": "A single unfilled circular outline. It has no label, backdrop, text, or surrounding control."
+    },
+    "staticDonor": {
+      "path": "scripts/figma/icons.json",
+      "key": "Circle",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle></svg>",
+      "parity": "The donor has the same 24x24 viewBox and circle cx=12, cy=12, r=10 primitive as Lucide 1.43.0. Its serialized #000000 stroke is a static export value; React source defaults to currentColor."
+    },
+    "renderingAndAccessibility": "Lucide renders an SVG with width and height 24 by default, fill none, currentColor stroke, 2px stroke, round caps and joins. The SVG receives aria-hidden=true by default unless an aria-*, role, title, or children accessibility signal is supplied.",
+    "interaction": "Static non-interactive SVG with no state, event behavior, focus handling, tooltip, or standalone meaning."
+  },
+  "sizingAndTokens": {
+    "sourceDefaults": "Lucide's 24x24 viewBox and default 2px stroke are package defaults. The individual glyph has no CSS layout, min/max constraints, responsive behavior, spacing, or typography.",
+    "observedCircleCallsites": [],
+    "callsiteSearch": {
+      "scope": "apps/ source files",
+      "query": "rg -n '\\bCircle\\b' apps --glob '*.{ts,tsx,js,jsx}' -g '!**/node_modules/**'",
+      "result": "No matches. No direct Circle import, alias, reference, or render was found in app source. Absence of a current caller is not a glyph defect."
+    },
+    "designCatalogReconciliation": {
+      "canonicalMaster": "16x16 frame, 1px optical stroke per docs/design-system/triads/icons/code.json and design.json",
+      "status": "Design ahead of Lucide package defaults: the catalog frame/stroke target is 16x16 / 1px while the source component remains 24x24 / 2 user units. No Circle callsite size is observed, so do not claim an app-specific size or visual usage.",
+      "sharedMasterPointer": "Icon/Circle node 17:250 is registered by the task and shared Icons ledger. The existing node should be retained if independent live inspection confirms its single circle primitive matches source and its catalog sizing/binding contract. This source artifact is not live Figma evidence."
+    },
+    "colorBehavior": "React uses currentColor by default. Caller text color or explicit SVG props determine the rendered stroke; no product color token is baked into the reusable glyph. The static Figma SVG export uses #000000 only as serialization."
+  },
+  "sourceFingerprints": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "sha256": "e5b531dd3375ab4fb6d5d0da97e6d3aede160a05f65d4d9fbd9d76f6b5d73814",
+      "locator": "version/package identity"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "c74bb13830aaf482551c87a2a1cc11aa0309d323d911dbb475c0b8814f8b467b",
+      "locator": "node_modules/lucide-react resolution at lines 11232-11238"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/circle.mjs",
+      "sha256": "dfcda6ee0079c596391fa9f4370322ec5fb163a46526c5fc20040303098f95f7",
+      "locator": "Circle source node and component export at lines 10-18"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "sha256": "6f297f05af57cee3666003c8abd9cbe06e4ee87d91bd16e4f028ad423dfd4dcf",
+      "locator": "forwardRef SVG component creation at lines 10-26"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "sha256": "a4d8acd06d002ef473b4b9321e4cce12fbb0d079cabdffbd8bb969d16cc3bb16",
+      "locator": "LucideProps/LucideIcon at lines 34-42; Circle at 5424; public export list at 27377"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "sha256": "c185ceffa7c53fe3f077d7f411f5be811ac16d8005deb6d7666276d2412ef471",
+      "locator": "SVG viewBox/fill/stroke defaults at lines 8-18"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "sha256": "34006c9bfc3dd1c2664bde54da3f93b7040a3731a9897b904f8610a93e46964c",
+      "locator": "prop overrides, context defaults, SVG rendering and ref forwarding at lines 16-60"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "sha256": "e11f21271e487c66ee6f6e775381a0c44f271d0766a3c83a428b323dd565d9e1",
+      "locator": "default attributes, size/width/height/stroke overrides, viewBox and aria-hidden behavior at lines 14-59"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "sha256": "47209b8cb05c51b94ec9e008ab2b3eec867b18435c44ed7cb5878ed916f38ecd",
+      "locator": "Circle donor SVG on line 1 (JSON key Circle)"
+    }
+  ],
+  "designAcceptance": [
+    "Represent one circle outline only. Preserve the source SVG anatomy: 24x24 viewBox, cx=12, cy=12, r=10, no fill, round caps/joins.",
+    "The canonical icon catalog target is a 16x16 frame with 1px optical stroke; document the deliberate design/source sizing difference without implying a Circle app callsite exists.",
+    "Use the shared icon foreground binding policy for the master while keeping source color behavior truthful: React stroke is currentColor and the static donor's #000000 is serialization.",
+    "Do not invent additional states, variants, wrappers, interactions, accessibility semantics, product examples, or Circle-specific caller sizes.",
+    "The task's registered Icon/Circle node 17:250 is a Figma ledger pointer only. Preserve it if current design inspection confirms identity and source geometry; code inspection did not read or modify Figma."
+  ],
+  "evidence": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "lines": "1-5,26-29,59-60",
+      "supports": "Installed Lucide React package identity, version and package entries."
+    },
+    {
+      "path": "package-lock.json",
+      "lines": "11232-11238",
+      "supports": "Lockfile resolves lucide-react 1.43.0."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/circle.mjs",
+      "lines": "10-18",
+      "supports": "Circle name, 24-unit icon size, one circle primitive (cx=12, cy=12, r=10), and component creation."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "lines": "34-42,5424,27377",
+      "supports": "Lucide SVG/ref/size API and public Circle export."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "lines": "8-18",
+      "supports": "24x24 viewBox, no fill, currentColor stroke, 2px stroke, and round caps/joins."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "lines": "16-60",
+      "supports": "Default context values, width/height/size/stroke behavior, SVG prop passthrough and ref forwarding."
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "lines": "14-59",
+      "supports": "Rendered SVG attributes, generated classes, aria-hidden default and the source primitive node."
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "lines": "1 (JSON key Circle)",
+      "supports": "Static Circle donor SVG matches source primitive geometry; donor stroke is #000000."
+    },
+    {
+      "path": "docs/design-system/triads/icons/code.json",
+      "lines": "catalog entry Icon/Circle; sourceAndDesignReconciliation; acceptanceChecks",
+      "supports": "Shared icon export map, 16x16 / 1px catalog design target, and truthful source sizing reconciliation."
+    },
+    {
+      "path": "docs/design-system/triads/icons/design.json",
+      "lines": "revision 3; statePatch; liveStructuralAudit",
+      "supports": "Existing shared icon set retains 39 master IDs with 16x16 geometry, 1px stroke, round caps/joins and shared foreground variable; this is prior shared-family evidence, not current independent Circle verification."
+    },
+    {
+      "path": "apps/ source search",
+      "lines": "query recorded in sizingAndTokens.callsiteSearch",
+      "supports": "No exact Circle identifier callsites were found in app TypeScript/JavaScript source."
+    }
+  ],
+  "verification": {
+    "sourceDonorParity": "PASS — Lucide 1.43.0 and scripts/figma/icons.json both contain one circle at cx=12, cy=12, r=10 in a 24x24 viewBox.",
+    "publicExportAndProps": "PASS — Circle is a public named LucideIcon SVG export with standard SVG props, size and stroke options.",
+    "callsiteAudit": "PASS — no current app callsite was found; this is documented as absence, not a defect.",
+    "figmaState": "NOT INSPECTED — the registered node ID is only a ledger pointer for the design and verify roles.",
+    "productChanges": "None.",
+    "tests": "Not run; this read-only source inspection did not change product behavior."
+  }
+}

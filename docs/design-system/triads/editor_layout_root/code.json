@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_layout_root",
+  "role": "code",
+  "status": "complete",
+  "inspectedAt": "2026-11-08",
+  "authority": "Read-only source contract rebuilt after reboot from the current working tree. Product code and Figma were not changed or inspected.",
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "files": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c"
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8"
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d"
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "sha256": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56"
+      },
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "sha256": "6087378edd477872ec06e79acddfb9a7897686a95d23993fc1e69ebbbca47161"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+      }
+    ]
+  },
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "entry": "editor_layout_root",
+    "title": "EditorLayout.Root",
+    "kind": "public part",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor-layout.tsx"
+    ],
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "ownershipBoundary": "This family-root task owns only source-backed Root anatomy and the family intro/Root examples. Header, Body, and Footer part documentation belongs to their respective sibling triads."
+  },
+  "component": {
+    "publicName": "EditorLayout.Root",
+    "implementationExport": "Root",
+    "kind": "named semantic layout wrapper using Base UI useRender",
+    "source": {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "implementationLines": "11-21",
+      "exportLine": 15,
+      "exactImplementation": "type RootProps = Omit<ComponentPropsWithRef<\"section\">, \"ref\"> & {\n  ref?: ComponentPropsWithRef<\"section\">[\"ref\"] | NonNullable<ComponentPropsWithRef<\"section\">[\"ref\"]>[];\n};\n\nexport function Root({ className, ref, ...props }: RootProps) {\n  return useRender({\n    defaultTagName: \"section\",\n    ref,\n    props: { ...props, className: cn(\"flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg\", className) }\n  });\n}",
+      "moduleExportBoundary": "Root is a named export from record-editor-layout.tsx. The editor barrel apps/cms/src/components/editor/index.ts exports the RecordEditor namespace, EditorSection, DetailRow, and FieldControl; it does not re-export record-editor-layout.tsx or an EditorLayout namespace. record-editor.tsx imports the module internally as `* as Layout` and calls `Layout.Root`. EditorLayout.Root is the assigned documentation part name; the observed consumer-facing compound API is RecordEditor.Root."
+    }
+  },
+  "api": {
+    "propsType": "Private RootProps = Omit<ComponentPropsWithRef<\"section\">, \"ref\"> & { ref?: ComponentPropsWithRef<\"section\">[\"ref\"] | NonNullable<ComponentPropsWithRef<\"section\">[\"ref\"]>[] }.",
+    "propsSource": "Inherits normal React section attributes except ref, then declares ref as an optional single section ref or an array of non-null section refs. RootProps itself is not exported. Includes normal optional children, className, id, role, aria attributes, style and DOM event handlers from the section element type. No custom props are added.",
+    "requiredProps": [],
+    "childrenOrSlots": "Optional native React children are carried in `props` to useRender. Root does not inspect, require, clone, or transform children and defines no named slots. The source comment describes the frame as independent of record state so screens compose only the regions they need.",
+    "elementBehavior": "useRender is called with defaultTagName `section`, so the default semantic element is section. The public RootProps type does not expose a Base UI `render` prop or another polymorphic element selector.",
+    "refBehavior": "The optional ref is extracted and passed to useRender separately from props. The type permits a normal React section ref or an array of refs, which the RecordEditor caller uses to combine its internal ref with the consumer ref.",
+    "classNameBehavior": "The input className is extracted. useRender receives all remaining props and a className computed by cn(baseClasses, className), with source classes first and consumer className second.",
+    "propForwarding": "All remaining section props, including children, are forwarded in the useRender `props` object. Root itself sets no aria-label, id, role override, event handler, or state.",
+    "stateAndInteractions": "No state, context, custom hook, keyboard behavior, or event logic is implemented by this layout wrapper. Native section handlers remain available through props. RecordEditor.Root adds session-aware behavior around Layout.Root; those behaviors do not belong to EditorLayout.Root."
+  },
+  "sizingAndVisuals": {
+    "layout": {
+      "sourceClasses": [
+        "flex",
+        "min-h-0",
+        "min-w-0",
+        "flex-1",
+        "flex-col"
+      ],
+      "meaning": "A column flex container that grows to fill available parent flex space. min-h-0 and min-w-0 allow it to shrink inside bounded flex layouts so nested regions can manage overflow.",
+      "widthAndHeight": "No explicit width, height, fixed minimum dimension, max-width, or max-height. flex-1 is parent-relative flex sizing, not a hard-coded size. Height behavior depends on the caller's parent layout; the component does not set an intrinsic HUG/fixed-height rule.",
+      "spacing": "No gap, padding, margin, border, or inset is declared on Root.",
+      "overflow": "No overflow or scrolling rule is declared on Root. Scrolling is implemented by the separate Body part and/or surrounding CMS workspace.",
+      "responsive": "Root has no breakpoint, responsive prop, or responsive variant. In the main CMS workspace the surrounding screen changes scroll behavior below 1024px; this is caller/parent behavior and must not be represented as a Root variant."
+    },
+    "color": {
+      "sourceClass": "bg-cms-bg",
+      "themeVariable": "--color-cms-bg",
+      "themeValue": "#1A1A19",
+      "themeSource": "apps/cms/src/theme.css:14",
+      "qualification": "This is the only explicit paint/style token set by Root. It has no explicit text color, font, typography, border color, radius, shadow, or focus style; those can be inherited from the surrounding composition."
+    },
+    "typography": {
+      "rootDeclaration": "None.",
+      "workspaceContext": "In CmsWorkspace, the outer workspace establishes text-ui (11.5px/16px) and text-cms-text. Those are inherited caller context, not styles set by Root."
+    },
+    "responsiveCallerContext": {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "lines": "38-46, 94-96, 127-129, 159-159, 190-192",
+      "fact": "At max-width 1023px, an open CMS record selects scrollAway; the workspace becomes overflow-y-auto and the containing row uses flex-none. The Root wrapper itself has no breakpoint. record-editor-layout.tsx:56-60 separately describes why its Body viewport grows and does not scroll below 1024px. Do not attribute either behavior to Root."
+    }
+  },
+  "composition": {
+    "directImplementationCaller": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "32, 381-382, 428-445",
+      "fact": "record-editor.tsx imports record-editor-layout.tsx as `Layout`; private RootContent renders Layout.Root around caller children. It adds session-aware editor context and dialog as a sibling after the frame.",
+      "exactJsx": "<Layout.Root\n  aria-label={`${title} editor`}\n  ref={consumerRef ? [rootRef, consumerRef] : rootRef}\n  className={cn(\"transition-[opacity,translate] duration-200 ease-out starting:translate-x-1 starting:opacity-0\", className)}\n  {...props}\n  onBlur={(event) => {\n    onBlur?.(event);\n    actions.flush?.();\n  }}\n>\n  {children}\n</Layout.Root>\n{dialog}"
+    },
+    "consumerFacingCaller": {
+      "path": "apps/cms/src/screens/editor-pane.tsx",
+      "lines": "1, 7-37",
+      "fact": "EditorPane imports the RecordEditor namespace from the editor barrel and composes RecordEditor.Root with Header, Alerts, Content, and Footer. RecordEditor.Root is the actual consumer-facing compound part and wraps Layout.Root internally. EditorPane has a loading branch that returns RecordEditor.Loading instead.",
+      "exactJsx": "<RecordEditor.Root id=\"record-editor\">\n  <RecordEditor.Header>\n    <RecordEditor.Heading>\n      <RecordEditor.Back />\n      <RecordEditor.Title>\n        <RecordEditor.StatusLine>\n          <RecordEditor.SaveState />\n          <RecordEditor.LiveState />\n          <RecordEditor.CompactIssueNavigation />\n        </RecordEditor.StatusLine>\n      </RecordEditor.Title>\n    </RecordEditor.Heading>\n    <RecordEditor.Actions>\n      <RecordEditor.Status />\n      <RecordEditor.PublishActions />\n      <RecordEditor.SaveButton />\n      <RecordEditor.MoreActions />\n    </RecordEditor.Actions>\n  </RecordEditor.Header>\n  <RecordEditor.Alerts />\n  <RecordEditor.Content />\n  <RecordEditor.Footer>\n    <RecordEditor.Duplicate />\n    <RecordEditor.Discard />\n    <RecordEditor.Delete />\n  </RecordEditor.Footer>\n</RecordEditor.Root>"
+    },
+    "otherConsumerFacingCaller": {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "lines": "270-322",
+      "fact": "Redirect settings supplies a local RecordEditor source through RecordEditor.Provider and conditionally mounts RecordEditor.Root with a subset of editor regions. It demonstrates that the consumer-facing frame can be used outside the workspace source and with selectively composed regions. Root itself still receives standard section props."
+    },
+    "defaultRecordEditorComposition": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "1086-1117",
+      "fact": "RecordEditor.DefaultLayout is another source-backed composed example: RecordEditor Root wraps Header, Alerts, Content, and Footer, with nested Heading, Actions and status/action parts. This belongs to the RecordEditor compound API, not a public EditorLayout namespace."
+    }
+  },
+  "exactApiExample": {
+    "source": "apps/cms/src/components/editor/record-editor-layout.tsx:15-21",
+    "jsx": "import * as Layout from \"./record-editor-layout\";\n\n<Layout.Root aria-label=\"Article editor\">\n  {children}\n</Layout.Root>",
+    "qualification": "This is valid internal module-namespace usage matching the implementation's `Layout.Root` name. It is not an observed downstream import from the editor barrel. Public application composition should use RecordEditor.Root, which supplies the editor-session behavior. Do not present a standalone EditorLayout namespace as an exported barrel API."
+  },
+  "designAcceptance": [
+    "Represent Root as a semantic wrapper defaulting to section with optional native section props, optional React children, className and the source-supported single-or-array ref type; no custom child slots, variants, or internal state.",
+    "Preserve its source-backed Base UI useRender behavior and exact base classes: flex column, flex-1, min-h-0, min-w-0, and cms-bg. flex-1 depends on parent bounds and must not become a fixed height claim.",
+    "Use the semantic bg-cms-bg alias (theme value #1A1A19). Root has no source-declared typography, text color, border, radius, padding, gap, shadow or overflow.",
+    "Keep Root content generic. The source accepts children without naming slots. In family context, do not take ownership of Header, Body or Footer component anatomy; those are sibling triads.",
+    "Keep caller-level RecordEditor behavior distinct: RecordEditor.Root contributes session context, dynamic aria-label, composed internal/consumer ref, transition, and blur-triggered flush around Layout.Root. Do not attribute these to EditorLayout.Root.",
+    "Do not invent or imply an EditorLayout namespace/barrel export. The implementation module exports named Root, while the editor barrel exports RecordEditor and other documented items, not record-editor-layout.",
+    "No Root breakpoint/variant exists. At <=1023px scrolling changes in CmsWorkspace and in EditorLayout.Body; do not encode that as Root responsiveness.",
+    "Translate the source column flow with vertical Auto Layout in Figma; no actual GRID is implied by this part."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "lines": "6-21",
+      "supports": "Source comment describing state-independent editor frame; RootProps ref extension; Root named export, useRender default semantic tag, base class list, ref handling, class merge, and remaining prop forwarding."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "32, 238-242, 381-445",
+      "supports": "Internal namespace import; distinction between session-aware RecordEditor.Root and Layout.Root; concrete assembly, aria label, composed refs, transition, native prop forwarding and onBlur flush callback."
+    },
+    {
+      "path": "apps/cms/src/components/editor/index.ts",
+      "lines": "1-4",
+      "supports": "Consumer-facing editor barrel API and absence of a record-editor-layout / EditorLayout re-export."
+    },
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx",
+      "lines": "1-38",
+      "supports": "Actual application import and composition through RecordEditor.Root; id is record-editor; actual nested RecordEditor parts."
+    },
+    {
+      "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+      "lines": "270-322",
+      "supports": "Alternative local-source composition through RecordEditor.Provider and selective RecordEditor.Root children."
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "lines": "38-46, 94-96, 127-129, 159, 190-192",
+      "supports": "Caller-owned narrow workspace scrolling and parent flex context, not a Root variant."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-25, 58-79",
+      "supports": "CMS font/color aliases; --color-cms-bg is #1A1A19 and text-ui is 11.5px/16px inherited from the workspace rather than declared by Root."
+    }
+  ],
+  "verification": "Re-read the current Root source, module export boundary, RecordEditor implementation and callers, workspace responsive parent behavior, and CMS theme. No Figma calls, product-source edits, tests, or build output changed or run."
+}

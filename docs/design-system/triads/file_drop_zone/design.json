@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "task": "file_drop_zone",
+  "role": "design",
+  "status": "verified_pass",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/code.json",
+    "revision": 1,
+    "sha256": "1f3c4ec05efcb115907d12122ea1e11f7c35c31c882d64a7cf8084a30f58de76"
+  },
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pages": {
+      "masters": {
+        "id": "60:2",
+        "name": "Masters"
+      },
+      "fields": {
+        "id": "6:272",
+        "name": "Components — Fields"
+      }
+    }
+  },
+  "scope": {
+    "included": [
+      "Existing FileDropZone source master 10:409",
+      "FileDropZone Fields documentation board 67:919"
+    ],
+    "excluded": [
+      "Product source and Git",
+      "AssetControl and FileControl parent composition masters",
+      "Shared Button and icon masters",
+      "FileDropZone / Master parent frame 67:929 direct edits",
+      "Global docs/design-system/figma-state.json"
+    ]
+  },
+  "inspectedIds": [
+    "60:2",
+    "6:272",
+    "10:409",
+    "10:410",
+    "10:414",
+    "10:415",
+    "10:416",
+    "17:89",
+    "38:56",
+    "38:57",
+    "56:9",
+    "67:919",
+    "67:920",
+    "67:921",
+    "67:922",
+    "67:926",
+    "67:927",
+    "67:929",
+    "67:931",
+    "67:932",
+    "67:942",
+    "67:1063",
+    "41:365",
+    "41:677"
+  ],
+  "changedNodeIds": [
+    "10:409",
+    "10:414",
+    "10:415",
+    "10:416",
+    "132:3860",
+    "132:3866",
+    "67:919",
+    "67:920",
+    "67:921",
+    "67:922",
+    "67:926",
+    "67:927",
+    "67:931",
+    "67:932",
+    "I67:932;132:3860",
+    "I67:922;56:10",
+    "I67:922;56:11",
+    "I67:922;56:12",
+    "I67:927;38:57",
+    "133:2747",
+    "I67:932;132:3860;133:2754",
+    "I67:932;132:3860;133:2755",
+    "I67:932;132:3860;133:2756",
+    "I67:932;132:3860;133:2757",
+    "I67:932;10:414",
+    "I67:932;10:415",
+    "I67:932;132:3866",
+    "I67:932;10:416",
+    "I67:932;10:416;41:366",
+    "I67:932;10:416;41:366;17:90",
+    "I67:932;10:416;41:366;17:91",
+    "I67:932;10:416;41:366;17:92",
+    "I67:932;10:416;41:366;17:93",
+    "I67:932;10:416;41:370",
+    "133:2758",
+    "133:2759",
+    "133:2760",
+    "133:2761",
+    "133:2762",
+    "133:2763",
+    "133:2770",
+    "I133:2770;132:3860",
+    "I133:2770;132:3860;133:2772",
+    "I133:2770;132:3860;133:2773",
+    "I133:2770;132:3860;133:2774",
+    "I133:2770;132:3860;133:2775",
+    "I133:2770;132:3860;133:2776",
+    "I133:2770;10:414",
+    "I133:2770;10:415",
+    "I133:2770;132:3866",
+    "I133:2770;10:416",
+    "I133:2770;10:416;41:366",
+    "I133:2770;10:416;41:366;17:90",
+    "I133:2770;10:416;41:366;17:91",
+    "I133:2770;10:416;41:366;17:92",
+    "I133:2770;10:416;41:366;17:93",
+    "I133:2770;10:416;41:370",
+    "133:2764",
+    "133:2765",
+    "133:2766",
+    "133:2793",
+    "I133:2793;132:3860",
+    "I133:2793;132:3860;133:2795",
+    "I133:2793;132:3860;133:2796",
+    "I133:2793;132:3860;133:2797",
+    "I133:2793;132:3860;133:2798",
+    "I133:2793;132:3860;133:2799",
+    "I133:2793;10:414",
+    "I133:2793;10:415",
+    "I133:2793;132:3866",
+    "I133:2793;10:416",
+    "I133:2793;10:416;41:390",
+    "I133:2793;10:416;41:390;17:90",
+    "I133:2793;10:416;41:390;17:91",
+    "I133:2793;10:416;41:390;17:92",
+    "I133:2793;10:416;41:390;17:93",
+    "I133:2793;10:416;41:394",
+    "133:2767",
+    "133:2768",
+    "133:2769",
+    "133:2828",
+    "133:2829",
+    "133:2830",
+    "133:2831",
+    "133:2832",
+    "133:2833",
+    "I133:2833;38:57"
+  ],
+  "createdNodeIds": [
+    "132:3860",
+    "132:3866",
+    "133:2747",
+    "I67:932;132:3860;133:2754",
+    "I67:932;132:3860;133:2755",
+    "I67:932;132:3860;133:2756",
+    "I67:932;132:3860;133:2757",
+    "133:2758",
+    "133:2759",
+    "133:2760",
+    "133:2770",
+    "I133:2770;132:3860",
+    "I133:2770;132:3860;133:2772",
+    "I133:2770;132:3860;133:2773",
+    "I133:2770;132:3860;133:2774",
+    "I133:2770;132:3860;133:2775",
+    "I133:2770;132:3860;133:2776",
+    "I133:2770;10:414",
+    "I133:2770;10:415",
+    "I133:2770;132:3866",
+    "I133:2770;10:416",
+    "I133:2770;10:416;41:366",
+    "I133:2770;10:416;41:366;17:90",
+    "I133:2770;10:416;41:366;17:91",
+    "I133:2770;10:416;41:366;17:92",
+    "I133:2770;10:416;41:366;17:93",
+    "I133:2770;10:416;41:370",
+    "133:2793",
+    "I133:2793;132:3860",
+    "I133:2793;132:3860;133:2795",
+    "I133:2793;132:3860;133:2796",
+    "I133:2793;132:3860;133:2797",
+    "I133:2793;132:3860;133:2798",
+    "I133:2793;132:3860;133:2799",
+    "I133:2793;10:414",
+    "I133:2793;10:415",
+    "I133:2793;132:3866",
+    "I133:2793;10:416",
+    "I133:2793;10:416;41:390",
+    "I133:2793;10:416;41:390;17:90",
+    "I133:2793;10:416;41:390;17:91",
+    "I133:2793;10:416;41:390;17:92",
+    "I133:2793;10:416;41:390;17:93",
+    "I133:2793;10:416;41:394",
+    "133:2829",
+    "133:2830",
+    "133:2831",
+    "133:2832",
+    "133:2833",
+    "I133:2833;38:57",
+    "133:2761",
+    "133:2762",
+    "133:2763",
+    "133:2764",
+    "133:2765",
+    "133:2766",
+    "133:2767",
+    "133:2768",
+    "133:2769",
+    "133:2828"
+  ],
+  "removedNodeIds": [
+    "10:410"
+  ],
+  "master": {
+    "id": "10:409",
+    "name": "FileDropZone",
+    "type": "COMPONENT",
+    "pageId": "60:2",
+    "parentId": "67:929",
+    "sourceBefore": {
+      "bounds": [
+        24,
+        76,
+        1000,
+        142
+      ],
+      "padding": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "children": [
+        {
+          "id": "10:410",
+          "name": "Icon/Upload",
+          "type": "FRAME"
+        },
+        {
+          "id": "10:414",
+          "name": "Drag image here",
+          "type": "TEXT"
+        },
+        {
+          "id": "10:415",
+          "name": "or click to browse for a file",
+          "type": "TEXT"
+        },
+        {
+          "id": "10:416",
+          "name": "Button",
+          "type": "INSTANCE"
+        }
+      ]
+    },
+    "after": {
+      "bounds": [
+        24,
+        76,
+        1000,
+        112
+      ],
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "layoutSizing": [
+        "FILL",
+        "HUG"
+      ],
+      "minHeight": 112,
+      "maxHeight": null,
+      "padding": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "itemSpacing": 4,
+      "cornerRadius": 4,
+      "strokeWeight": 1,
+      "strokeAlign": "INSIDE",
+      "dashPattern": [
+        4,
+        4
+      ],
+      "fill": "Theme/color/surface",
+      "stroke": "Theme/color/track",
+      "children": [
+        {
+          "id": "132:3860",
+          "name": "Icon",
+          "type": "SLOT",
+          "size": [
+            0.0001,
+            0.0001
+          ],
+          "defaultChildren": 0
+        },
+        {
+          "id": "10:414",
+          "name": "Title · required prop sample",
+          "type": "TEXT",
+          "value": "Drag your file here"
+        },
+        {
+          "id": "10:415",
+          "name": "Subtitle · optional prop sample",
+          "type": "TEXT",
+          "value": "or click to browse for a file"
+        },
+        {
+          "id": "132:3866",
+          "name": "Browse files · source mt-1 spacing",
+          "type": "FRAME",
+          "layoutMode": "VERTICAL",
+          "size": [
+            966,
+            28
+          ],
+          "layoutSizing": [
+            "FILL",
+            "HUG"
+          ],
+          "paddingTop": 4
+        }
+      ]
+    },
+    "componentProperties": {
+      "Icon#132:31": {
+        "type": "SLOT",
+        "meaning": "Figma authoring representation of icon?: ReactNode; empty on the master"
+      },
+      "Title#132:32": {
+        "type": "TEXT",
+        "defaultValue": "Drag your file here",
+        "meaning": "Sample value for required title prop"
+      },
+      "Subtitle#132:33": {
+        "type": "TEXT",
+        "defaultValue": "or click to browse for a file"
+      },
+      "Show subtitle#132:34": {
+        "type": "BOOLEAN",
+        "defaultValue": true
+      }
+    },
+    "nestedButton": {
+      "id": "10:416",
+      "label": "Browse files",
+      "size": "sm",
+      "variant": "Normal",
+      "state": "Default",
+      "showIcon": true,
+      "iconComponentId": "17:89",
+      "sharedMasterEdited": false
+    },
+    "tokenBindings": [
+      {
+        "node": "10:409",
+        "property": "fills.color",
+        "token": "Theme/color/surface",
+        "id": "VariableID:6:208"
+      },
+      {
+        "node": "10:409",
+        "property": "strokes.color",
+        "token": "Theme/color/track",
+        "id": "VariableID:6:212"
+      },
+      {
+        "node": "10:409",
+        "property": "strokeWeight",
+        "token": "Layout/border/default",
+        "id": "VariableID:6:255"
+      },
+      {
+        "node": "10:409",
+        "property": "cornerRadius",
+        "token": "Layout/radius/default",
+        "id": "VariableID:6:253"
+      },
+      {
+        "node": "10:409",
+        "property": "paddingLeft/Right/Top/Bottom",
+        "token": "Spacing/lg",
+        "id": "VariableID:6:263"
+      },
+      {
+        "node": "10:409",
+        "property": "itemSpacing",
+        "token": "Spacing/xs",
+        "id": "VariableID:6:260"
+      },
+      {
+        "node": "10:414",
+        "property": "fills.color",
+        "token": "Theme/color/text",
+        "id": "VariableID:6:216"
+      },
+      {
+        "node": "10:414",
+        "property": "fontFamily",
+        "token": "Base/typography/family/sans",
+        "id": "VariableID:6:186"
+      },
+      {
+        "node": "10:414",
+        "property": "fontSize",
+        "token": "Base/typography/size/11_5",
+        "id": "VariableID:6:190"
+      },
+      {
+        "node": "10:414",
+        "property": "lineHeight",
+        "token": "Base/typography/line-height/16",
+        "id": "VariableID:6:197"
+      },
+      {
+        "node": "10:414",
+        "property": "fontWeight",
+        "token": "Base/typography/weight/500",
+        "id": "VariableID:6:204"
+      },
+      {
+        "node": "10:415",
+        "property": "fills.color",
+        "token": "Theme/color/subtle",
+        "id": "VariableID:6:218"
+      },
+      {
+        "node": "10:415",
+        "property": "fontFamily",
+        "token": "Base/typography/family/sans",
+        "id": "VariableID:6:186"
+      },
+      {
+        "node": "10:415",
+        "property": "fontSize",
+        "token": "Base/typography/size/11_5",
+        "id": "VariableID:6:190"
+      },
+      {
+        "node": "10:415",
+        "property": "lineHeight",
+        "token": "Base/typography/line-height/16",
+        "id": "VariableID:6:197"
+      },
+      {
+        "node": "10:415",
+        "property": "fontWeight",
+        "token": "Base/typography/weight/400",
+        "id": "VariableID:6:203"
+      },
+      {
+        "node": "10:409",
+        "property": "minHeight",
+        "token": "Layout/dropzone/min-height",
+        "id": "VariableID:134:3799",
+        "value": 112,
+        "alias": "Base/number/112",
+        "aliasId": "VariableID:134:3798",
+        "sourceMapping": "Tailwind min-h-28"
+      }
+    ],
+    "parentFlowEffect": {
+      "id": "67:929",
+      "directlyEdited": false,
+      "beforeHeight": 242,
+      "afterHeight": 212,
+      "reason": "Auto Layout HUG reflow from the child master resizing; parent properties were not set."
+    }
+  },
+  "documentation": {
+    "id": "67:919",
+    "name": "FileDropZone",
+    "pageId": "6:272",
+    "source": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+    "status": "Design ahead",
+    "sourceInstance": "67:922",
+    "bounds": [
+      0,
+      3014,
+      1048,
+      1586
+    ],
+    "layoutMode": "VERTICAL",
+    "primaryAxisSizingMode": "AUTO",
+    "counterAxisSizingMode": "FIXED",
+    "verticalSizing": "HUG",
+    "padding": 32,
+    "itemSpacing": 24,
+    "tokenBindings": [
+      {
+        "property": "paddingLeft/Right/Top/Bottom",
+        "token": "Spacing/2xl",
+        "id": "VariableID:6:265"
+      },
+      {
+        "property": "itemSpacing",
+        "token": "Spacing/xl",
+        "id": "VariableID:6:264"
+      },
+      {
+        "property": "caller FileText vector strokes in default/drag/disabled specimens",
+        "token": "Theme/color/muted",
+        "id": "VariableID:6:217"
+      },
+      {
+        "property": "FileText vector strokes in default/drag/disabled specimens",
+        "token": "Theme/color/muted",
+        "id": "VariableID:6:217"
+      }
+    ],
+    "sourceSync": {
+      "id": "67:922",
+      "status": "Design ahead",
+      "editableSourcePath": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "iconSizeDifference": "Figma shared Icon/Upload: 16px; React source <Upload size={12} />. Local instance resize was not viable; shared Button/Icon masters were not changed."
+    },
+    "standaloneExample": {
+      "id": "67:927",
+      "code": "<FileDropZone\n  accept={field.accept}\n  icon={<FileText aria-hidden=\"true\" className=\"text-cms-muted\" size={20} />}\n  describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n  inputId={inputId}\n  isUploading={isUploading}\n  onFiles={(files) => {\n    const next = files[0];\n    if (next) {\n      setHasRejectedFile(false);\n      onFile(next);\n    }\n  }}\n  onRejected={() => setHasRejectedFile(true)}\n  subtitle=\"or click to browse for a file\"\n  title=\"Drag your file here\"\n/>"
+    },
+    "individualSpecimen": {
+      "id": "67:932",
+      "mainComponentId": "10:409",
+      "size": [
+        984,
+        126
+      ],
+      "verticalSizing": "HUG",
+      "callerIconFrameId": "133:2747",
+      "callerIconSize": [
+        20,
+        20
+      ],
+      "callerIconToken": "Theme/color/muted"
+    },
+    "anatomyNote": {
+      "id": "133:2758",
+      "content": "One root; caller-provided icon, required title, optional subtitle, Browse files, hidden native input. Button is keyboard tabbable; hidden input is not. browseButtonRef exposes focus restoration; className adds root classes. Drop target has no role or tabindex. Rejection UI is caller-owned; no public compound parts."
+    },
+    "stateExamples": [
+      {
+        "cardId": "133:2761",
+        "instanceId": "133:2770",
+        "name": "Drag over",
+        "notes": "Accent dashed border and raised surface; isDragging is internal state."
+      },
+      {
+        "cardId": "133:2764",
+        "instanceId": "133:2793",
+        "name": "Disabled",
+        "notes": "60% root opacity, disabled Browse files, and skipped input/drop handling."
+      },
+      {
+        "cardId": "133:2767",
+        "frameId": "133:2828",
+        "name": "Uploading",
+        "notes": "Loader2 at 20px and uploadingLabel default “Uploading…” replace normal content; spinner motion is runtime-only."
+      }
+    ],
+    "statesNoteId": "133:2759",
+    "callerComposition": {
+      "labelId": "133:2832",
+      "codeCardId": "133:2833",
+      "sourceUsage": "FileControl single-file caller with separate AssetTile.RejectedNote; no AssetControl or parent composition master changed."
+    },
+    "geometryChecks": {
+      "nextLeftSection": {
+        "id": "67:1063",
+        "name": "VideoControl",
+        "y": 4910
+      },
+      "boardBottom": 4600,
+      "gapToNextLeftSection": 310,
+      "overlaps": [],
+      "actualGridNodes": [],
+      "allBoardChildrenVerticalSizing": "HUG"
+    },
+    "codeExamples": {
+      "standalone": "FileDropZone with accept, icon, describedBy, inputId, isUploading, onFiles, onRejected, subtitle and title from code.json.",
+      "composed": "FileDropZone inside the actual FileControl caller wrapper plus external AssetTile.RejectedNote."
+    }
+  },
+  "sourceParity": {
+    "status": "Design ahead",
+    "evidence": [
+      "Master properties, visual states, and source-backed geometry match the source contract.",
+      "The FileControl sample uses actual single-file behavior; it calls onFiles before onRejected for mixed batches as documented.",
+      "The shared Figma Button uses a 16px Icon/Upload; React source renders Upload size={12}. This difference is disclosed as Design ahead in the Doc/Code status and documentation."
+    ],
+    "exceptions": [
+      "Figma Icon slot is an authoring representation of the optional ReactNode icon prop, not a public named slot or compound API; it is empty on the source master and filled only on the documentation specimen.",
+      "Title/Subtitle Figma property values are illustrative examples; source still requires title and has no default icon.",
+      "The hidden native input is not drawn as a control; its accessibility and behavior are documented.",
+      "Drag/upload states are static documentation specimens; runtime drag state and Loader2 animation are not modelled as React variants.",
+      "The source defines no width/max-width; Figma's 1000px root width is the current bounded Master panel fill sample.",
+      "The source Button `mt-1` is shown with a 4px internal Figma Auto Layout wrapper.",
+      "The nested shared Button icon is 16px in Figma while source passes Upload size={12}; a local instance-size override was not viable, so the shared asset is preserved and status is Design ahead."
+    ]
+  },
+  "checks": {
+    "passed": [
+      "Actual page ancestry resolved and asserted before mutation: master on Masters 60:2, board on Fields 6:272.",
+      "Master root has vertical Auto Layout HUG height with minHeight 112; zero-content icon slot does not inflate height.",
+      "Root has 16px padding, 4px flex gap, 1px dashed border, 4px radius, correct semantic surface/track colors and centered Browse files button with Upload icon.",
+      "Title/subtitle typography and semantic color variables are bound; button uses source sm/normal/default settings.",
+      "Fields board uses vertical Auto Layout HUG height; the actual 20px caller icon expands only the specimen.",
+      "Default, drag-over, disabled and uploading views are visible; the FileControl caller snippet includes the separate rejection note.",
+      "No actual GRID nodes; the original CSS grid class is shown only as factual caller JSX.",
+      "Board ends 310px before next left-column VideoControl; no neighboring overlap; no fixed content heights.",
+      "Final screenshots were visually reviewed; state row/card backgrounds inherit the dark documentation surface and text remains readable.",
+      "Source Sync source path is editable and reports Design ahead for the shared 16px Upload icon versus the 12px React source icon.",
+      "Master minHeight 112 is bound to Layout/dropzone/min-height (VariableID:134:3799), which aliases Base/number/112 (VariableID:134:3798); resolved value is 112px.",
+      "Local nested-instance resizing to 12px was not viable; the shared 16px Button/Icon masters remain unchanged and the source-size difference is documented.",
+      "Fresh post-reboot Figma Console read confirms source spacing: root itemSpacing4 plus wrapper132:3866 paddingTop4, with an 8px measured subtitle-to-Browse gap.",
+      "Fresh native ancestry confirms COMPONENT10:409 → FRAME67:929 → PAGE60:2 Masters; linked Button instance10:416 remains nested in wrapper132:3866.",
+      "Removed the unbound white solid fill from slot132:3860 only; the optional caller icon now renders directly without a white backing, matching source.",
+      "Root10:409, slot132:3860, linked Button10:416, root child order, and component-property IDs were preserved; root remains HUG with minHeight112 and zero GRID nodes in the 12-node subtree.",
+      "GlyphImage independent re-review PASS: its linked 20×20 Icon/Image slot has no fill/strokes and the fresh render has no white tile (GlyphImage verify.json rev3).",
+      "FileDropZone independent review 4 PASS: post-reboot root gap4 plus wrapper padding4 yields 8px; root/wrapper/Button are HUG, linked Button is preserved, and the 12-node master subtree contains no GRID.",
+      "FileDropZone and GlyphImage verifiers confirm the FileDropZone caller slot and linked Icon/Image slots are fill-free; the 20×20 GlyphImage specimen renders without a white tile."
+    ],
+    "productSourceChanged": false,
+    "globalLedgerChanged": false,
+    "testsRun": false,
+    "pending": [],
+    "independentVerification": "PASS in output/figma/.triad-runtime/file_drop_zone/verify.json review 4; GlyphImage review rev3 also PASS.",
+    "preRebootIndependentVerification": "PASS in /tmp/three-acts-figma-triads/file_drop_zone/verify.json; semantic 112px alias, Design ahead icon disclosure, HUG/no-GRID, corrected 310px clearance, source examples, and final renders verified."
+  },
+  "screenshots": {
+    "fields": {
+      "path": null,
+      "size": [
+        1048,
+        1586
+      ],
+      "status": "Prior Fields render is referenced by the durable pre-reboot verify report but its PNG is unavailable after reboot; not represented as a current screenshot."
+    },
+    "master": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101912695-3dc7adb5-287f-4b7e-afb9-841d793d6343-0.png",
+      "size": [
+        1000,
+        112
+      ],
+      "visualReview": "Fresh shared-broker export after slot paint removal; HUG master retains title, subtitle, 8px source spacing and Browse button."
+    },
+    "preflightReference": {
+      "nodeId": "317:1136",
+      "status": "Historical reference; pre-reboot temporary PNG unavailable."
+    },
+    "specimen": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101912695-3dc7adb5-287f-4b7e-afb9-841d793d6343-1.png",
+      "size": [
+        984,
+        126
+      ],
+      "nodeId": "67:932",
+      "mainComponentId": "10:409",
+      "slotId": "I67:932;132:3860",
+      "visualReview": "Fresh linked single-file specimen render; the caller FileText icon appears directly with no white backing."
+    }
+  },
+  "handoff": {
+    "verifier": "/root/component_triads/file_drop_zone_verify",
+    "request": "Independently recheck the shared FileDropZone master after slot paint repair. Native response: output/figma/.triad-runtime/desktop-broker/responses/0001794101912695-3dc7adb5-287f-4b7e-afb9-841d793d6343.json. Confirm slot132:3860 has no fill, still exists as the same Icon SLOT under master10:409, root child/property IDs and linked Button10:416 remain intact, HUG/no-GRID holds, and current specimen67:932 renders its 20px caller FileText icon without a white square. Also retain the source spacing proof: root gap4 + wrapper132:3866 paddingTop4 = measured 8px. Please review both the master export and specimen export recorded in screenshots."
+  },
+  "nativeSpacingEvidence": {
+    "source": "apps/cms/src/components/atoms/file-drop-zone.tsx:118; root gap-1 (4px) and Browse Button mt-1 (4px)",
+    "liveAuditPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/native-spacing-audit.json",
+    "inspectedAt": "2026-11-08",
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "ancestry": [
+      {
+        "id": "10:409",
+        "name": "FileDropZone",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "67:929",
+        "name": "FileDropZone / Master",
+        "type": "FRAME"
+      },
+      {
+        "id": "60:2",
+        "name": "Masters",
+        "type": "PAGE"
+      }
+    ],
+    "root": {
+      "id": "10:409",
+      "bounds": [
+        24,
+        5066,
+        1000,
+        112
+      ],
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingVertical": "HUG",
+      "itemSpacing": 4,
+      "paddingTop": 16
+    },
+    "subtitle": {
+      "id": "10:415",
+      "bounds": [
+        452,
+        5110,
+        144,
+        16
+      ],
+      "bottom": 5126
+    },
+    "wrapper": {
+      "id": "132:3866",
+      "parentId": "10:409",
+      "name": "Browse files · source mt-1 spacing",
+      "bounds": [
+        41,
+        5130,
+        966,
+        28
+      ],
+      "layoutMode": "VERTICAL",
+      "layoutSizingVertical": "HUG",
+      "paddingTop": 4,
+      "childIds": [
+        "10:416"
+      ]
+    },
+    "button": {
+      "id": "10:416",
+      "parentId": "132:3866",
+      "type": "INSTANCE",
+      "bounds": [
+        471.5,
+        5134,
+        105,
+        24
+      ]
+    },
+    "measuredSubtitleToButtonGap": 8,
+    "result": "Source-correct; no master mutation required."
+  },
+  "slotPaintAudit": {
+    "result": "PASS; removed the only unjustified slot background fill.",
+    "requestPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/slot-background-repair.request.json",
+    "preflightPath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/file_drop_zone/slot-background-repair.preflight.json",
+    "nativeResponsePath": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/desktop-broker/responses/0001794101912695-3dc7adb5-287f-4b7e-afb9-841d793d6343.json",
+    "affectedNodeId": "132:3860",
+    "before": {
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": "#FFFFFF",
+          "opacity": 1,
+          "bound": false
+        }
+      ],
+      "parentId": "10:409",
+      "type": "SLOT"
+    },
+    "after": {
+      "fills": [],
+      "parentId": "10:409",
+      "type": "SLOT"
+    },
+    "preserved": {
+      "rootId": "10:409",
+      "slotId": "132:3860",
+      "buttonId": "10:416",
+      "rootChildrenUnchanged": true,
+      "componentPropertyKeysUnchanged": true
+    },
+    "rootUnchanged": {
+      "bounds": [
+        24,
+        5066,
+        1000,
+        112
+      ],
+      "layoutMode": "VERTICAL",
+      "primaryAxisSizingMode": "AUTO",
+      "layoutSizingVertical": "HUG",
+      "minHeight": 112,
+      "itemSpacing": 4
+    },
+    "subtree": {
+      "nodeCount": 12,
+      "gridNodes": []
+    },
+    "linkedSpecimen": {
+      "id": "67:932",
+      "type": "INSTANCE",
+      "mainComponentId": "10:409",
+      "slotId": "I67:932;132:3860",
+      "slotBounds": [
+        514,
+        3599,
+        20,
+        20
+      ],
+      "slotFills": []
+    },
+    "action": "The shared FileDropZone source master was repaired; no consumer-only nodes or shared Button/Icon masters changed."
+  },
+  "followupChangedNodeIds": [
+    "132:3860"
+  ],
+  "independentReviewNotes": {
+    "fileDropZone": "PASS; verifier review 4 confirms source spacing, HUG/no-GRID, preserved slot and Button linkage, min-height alias, and fresh renders.",
+    "glyphImage": "PASS; verifier rev3 confirms the linked 20×20 Icon/Image slot and fresh render have no white tile.",
+    "limitation": "Verifier could not read one nested Icon/Image instance sublayer name (I152:6536;17:83); direct component linkage to17:82, slot/fills and render were confirmed."
+  }
+}

@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_layout_header",
+  "role": "design",
+  "status": "ready_for_independent_verification",
+  "updatedAt": "2026-11-08T01:58:04Z",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "codeArtifact": {
+    "path": "output/figma/.triad-runtime/editor_layout_header/code.json",
+    "sha256": "aad4b8f6d56d8b86d05fd972f57f5fe79d67682b5aee2a7c2a501d0c3f18b976"
+  },
+  "authority": "Source-backed EditorLayout.Header design is created in the canonical Figma file through the shared Desktop Console broker. Live reads, rendered examples, and recursive sizing evidence are saved below. Independent verification is pending.",
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "kind": "public part",
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "ownership": "Own only the EditorLayout.Header base part/master and its distinct part documentation. The EditorLayout Root owner retains the shared family introduction and sync block; Header must not mutate Root, Body, Footer, the RecordEditor.Header sibling master, or shared tokens/styles."
+  },
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "files": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c"
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8"
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d"
+      },
+      {
+        "path": "apps/cms/src/components/settings/redirect-settings-view.tsx",
+        "sha256": "f0c992f638c2d7842c6224810bc9f5dcb1277bba1c65742a64f08f4d8bef7a56"
+      },
+      {
+        "path": "apps/cms/src/screens/cms-workspace.tsx",
+        "sha256": "6087378edd477872ec06e79acddfb9a7897686a95d23993fc1e69ebbbca47161"
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/rich-text-editor.tsx",
+        "sha256": "22fa1cd86b025e75eaac69847934ca1e9936eeef8816a9f7dead5862da98b4b0"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+      }
+    ]
+  },
+  "nativeWork": {
+    "status": "native_complete_ready_for_independent_verification",
+    "consoleHealth": "Coordinator-confirmed shared-broker pilot PASS; all final reads and writes used the local serialized desktop broker.",
+    "transport": "node scripts/figma/triads/desktop-call.mjs /root/component_triads/editor_layout_header_design REQUEST.json; full native responses and extracted images persisted with save-result.mjs.",
+    "nativeCallsMade": 15,
+    "nativeWritesMade": 4,
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "pages": {
+      "masters": {
+        "id": "60:2",
+        "name": "Masters",
+        "type": "PAGE"
+      },
+      "docs": {
+        "id": "6:273",
+        "name": "Components — Layout",
+        "type": "PAGE"
+      }
+    },
+    "ownedNodes": {
+      "masterBoard": {
+        "id": "170:9074",
+        "name": "EditorLayout.Header / Master",
+        "type": "FRAME",
+        "pageId": "60:2",
+        "bounds": {
+          "x": 0,
+          "y": 19700,
+          "width": 1048,
+          "height": 150
+        }
+      },
+      "component": {
+        "id": "170:9076",
+        "name": "EditorLayout.Header",
+        "type": "COMPONENT",
+        "parentId": "170:9074",
+        "pageId": "60:2"
+      },
+      "childrenSlot": {
+        "id": "170:9077",
+        "name": "Children",
+        "type": "SLOT",
+        "parentId": "170:9076",
+        "pageId": "60:2",
+        "propertyKey": "Children#170:2"
+      },
+      "docsBoard": {
+        "id": "170:9330",
+        "name": "EditorLayout.Header",
+        "type": "FRAME",
+        "pageId": "6:273",
+        "bounds": {
+          "x": 3360,
+          "y": 4018,
+          "width": 1048,
+          "height": 1177
+        }
+      },
+      "wideExample": {
+        "id": "170:9340",
+        "type": "INSTANCE",
+        "parentId": "170:9336",
+        "width": 574,
+        "height": 35
+      },
+      "narrowExample": {
+        "id": "170:9355",
+        "type": "INSTANCE",
+        "parentId": "170:9338",
+        "width": 334,
+        "height": 61
+      }
+    },
+    "createdIds": [
+      "170:9074",
+      "170:9075",
+      "170:9076",
+      "170:9077",
+      "170:9330",
+      "170:9331",
+      "170:9332",
+      "170:9333",
+      "170:9334",
+      "170:9335",
+      "170:9336",
+      "170:9337",
+      "170:9340",
+      "I170:9340;170:9077",
+      "170:9342",
+      "170:9345",
+      "170:9347",
+      "170:9349",
+      "170:9351",
+      "170:9353",
+      "170:9338",
+      "170:9339",
+      "170:9355",
+      "I170:9355;170:9077",
+      "170:9357",
+      "170:9360",
+      "170:9362",
+      "170:9364",
+      "170:9366",
+      "170:9368",
+      "170:9370",
+      "170:9371",
+      "170:9372",
+      "170:9373",
+      "170:9374",
+      "170:9375",
+      "I170:9375;38:57",
+      "170:9377",
+      "170:9378",
+      "I170:9378;38:57",
+      "170:9380"
+    ],
+    "changedIds": [
+      "170:9074",
+      "170:9075",
+      "170:9076",
+      "170:9077",
+      "170:9330",
+      "170:9331",
+      "170:9332",
+      "170:9333",
+      "170:9334",
+      "170:9335",
+      "170:9336",
+      "170:9337",
+      "170:9340",
+      "I170:9340;170:9077",
+      "170:9342",
+      "170:9345",
+      "170:9347",
+      "170:9349",
+      "170:9351",
+      "170:9353",
+      "170:9338",
+      "170:9339",
+      "170:9355",
+      "I170:9355;170:9077",
+      "170:9357",
+      "170:9360",
+      "170:9362",
+      "170:9364",
+      "170:9366",
+      "170:9368",
+      "170:9370",
+      "170:9371",
+      "170:9372",
+      "170:9373",
+      "170:9374",
+      "170:9375",
+      "I170:9375;38:57",
+      "170:9377",
+      "170:9378",
+      "I170:9378;38:57",
+      "170:9380"
+    ],
+    "removedIds": [],
+    "actualAncestry": {
+      "masterBoard": [
+        "170:9074",
+        "60:2"
+      ],
+      "component": [
+        "170:9076",
+        "170:9074",
+        "60:2",
+        "0:0"
+      ],
+      "childrenSlot": [
+        "170:9077",
+        "170:9076",
+        "170:9074",
+        "60:2"
+      ],
+      "docsBoard": [
+        "170:9330",
+        "6:273",
+        "0:0"
+      ]
+    },
+    "componentProperties": {
+      "definitions": {
+        "Children#170:2": {
+          "type": "SLOT",
+          "description": null,
+          "preferredValues": []
+        }
+      },
+      "variants": 0,
+      "customProps": 0,
+      "sourceMapping": "The `Children#170:2` Figma SLOT represents React `children`; the source API adds no named slot prop."
+    },
+    "tokenBindings": {
+      "horizontalGapAndInlinePadding": {
+        "id": "VariableID:6:262",
+        "name": "Spacing/md",
+        "value": 12
+      },
+      "verticalGapAndBlockPadding": {
+        "id": "VariableID:6:261",
+        "name": "Spacing/sm",
+        "value": 8
+      },
+      "bottomBorderWeight": {
+        "id": "VariableID:6:255",
+        "name": "Layout/border/default",
+        "value": 1
+      },
+      "bottomBorderColor": {
+        "id": "VariableID:6:210",
+        "name": "Theme/color/line",
+        "value": "#2A2929"
+      },
+      "baseFill": "None on EditorLayout.Header; parent master/docs board surface binds Theme/color/bg VariableID:6:207."
+    },
+    "recursiveAudit": {
+      "masterNodeCount": 4,
+      "masterTree": "output/figma/.triad-runtime/editor_layout_header/master-audit-final.json",
+      "masterGridNodes": [],
+      "masterFixedHeightNodes": [],
+      "componentAndSlot": "Root width fills the 984px bounded master content and vertical size HUG; the generic Children slot fills width and HUGs height. No explicit min-height or fixed-height contract.",
+      "docsNodeCount": 37,
+      "docsTree": "output/figma/.triad-runtime/editor_layout_header/docs-native.json",
+      "docsGridNodes": [],
+      "docsFixedHeightNodes": [],
+      "hostBounds": "Demo cards are fixed-width parent hosts at 600px and 360px; Header instances themselves are FILL width and HUG height.",
+      "reflow": {
+        "wideHostPx": 600,
+        "wideHeaderHeightPx": 35,
+        "narrowHostPx": 360,
+        "narrowHeaderHeightPx": 61,
+        "result": "Same caller content wraps at the narrower host and Header height increases from 35px to 61px."
+      }
+    },
+    "renderEvidence": {
+      "masterPage": "output/figma/.triad-runtime/editor_layout_header/master-after-slot-size-0.png",
+      "docsBoard": "output/figma/.triad-runtime/editor_layout_header/final-docs-render-0.png",
+      "layoutPageCensus": "output/figma/.triad-runtime/editor_layout_header/fresh-layout-0.png",
+      "mastersPageCensus": "output/figma/.triad-runtime/editor_layout_header/fresh-masters-0.png",
+      "visualReview": "Final docs board reviewed. Wide example stays on one row; narrow example wraps with HUG height growth. Both code examples and source notes fit within the board; no clipping or overlap observed."
+    },
+    "sourceAndSiblingBoundary": {
+      "codeContractSha256": "aad4b8f6d56d8b86d05fd972f57f5fe79d67682b5aee2a7c2a501d0c3f18b976",
+      "recordEditorHeader": "12:99 remains owned by RecordEditor.Header and was not modified. The Header designer has the primitive ID and SLOT property for later linked-child integration, currently held pending the Root owner’s bounded slot-forwarding probe.",
+      "rootBodyFooter": "Only the Header reserved regions at Masters x=0,y=19700 and Layout x=3360,y=4018 were mutated. Root, Body, Footer, shared intro/CodeSync, and shared variable definitions were not modified."
+    },
+    "errorsAndRecovery": [
+      {
+        "requestId": "0001794101445277-eba7bfa4-c03f-49ae-a6ec-c316808459fe",
+        "error": "Figma returned Syntax error: expecting comma for an unescaped slash in the inventory regex. No canvas mutation occurred; corrected script and refreshed read succeeded."
+      },
+      {
+        "requestId": "0001794102061256-27f03b8e-4283-4c54-bb3f-34e0ccb41271",
+        "error": "TypeError: not a function. Fresh page read showed no Header nodes. API presence probe found figma.createAutoLayout unavailable in this runtime; the successful build used createFrame() and set layoutMode."
+      },
+      {
+        "requestId": "0001794102202614-90950b3e-5c83-4dd7-b30f-6973cd3595ca",
+        "error": "Figma mutation completed, but response serialization failed with Cannot unwrap symbol. Fresh read confirmed the exact new nodes; later safe audits omitted the mixed-valued strokeWeight getter and verified the final state."
+      }
+    ],
+    "responseArtifacts": [
+      "fresh-masters.json",
+      "fresh-layout.json",
+      "conventions.json",
+      "doc-conventions.json",
+      "create-master-failed.json",
+      "create-master-serialization-failed.json",
+      "master-after-slot-size.json",
+      "docs-native.json",
+      "final-docs-render.json",
+      "master-audit-final.json"
+    ]
+  },
+  "targetResolution": {
+    "manifestNodeId": "170:9076",
+    "historicalLedgerMapping": {
+      "name": "RecordEditor.Header",
+      "id": "12:99",
+      "type": "COMPONENT",
+      "ancestorChain": [
+        "12:99",
+        "69:414",
+        "60:2"
+      ],
+      "status": "live-resolved but separate/public RecordEditor.Header ownership; preserve untouched"
+    },
+    "actualPages": {
+      "docs": {
+        "id": "6:273",
+        "name": "Components — Layout",
+        "type": "PAGE",
+        "directParent": "0:0"
+      },
+      "masters": {
+        "id": "60:2",
+        "name": "Masters",
+        "type": "PAGE",
+        "directParent": "0:0"
+      }
+    },
+    "pageSearch": {
+      "docsBoard": "No owned Header board existed at fresh read; Header documentation board created at x=3360,y=4018 with empty overlap scan.",
+      "master": "No internal EditorLayout.Header existed before creation; Header component created inside its owned master frame after an empty overlap scan. Root 170:7603 and Body 170:7609 remained in disjoint neighboring bounds.",
+      "historicalSibling": "RecordEditor.Header 12:99 is under RecordEditor / Master 69:414 on Masters 60:2 and was not modified."
+    },
+    "ancestry": "Live confirmed: component 170:9076 → Header master frame 170:9074 → Masters PAGE 60:2. Docs board 170:9330 → Components — Layout PAGE 6:273. Historical RecordEditor.Header 12:99 remains a separate sibling master.",
+    "liveNode": {
+      "id": "170:9076",
+      "name": "EditorLayout.Header",
+      "type": "COMPONENT",
+      "pageId": "60:2",
+      "parentId": "170:9074"
+    }
+  },
+  "sourceBackedCriteria": {
+    "api": "Internal record-editor-layout Header is one semantic <header> with ComponentPropsWithRef<\"header\">; public consumer API is RecordEditor.Header. No Header-specific variants or named slots. Children are caller-owned.",
+    "baseLayout": {
+      "direction": "HORIZONTAL with wrapping",
+      "wrap": "WRAP",
+      "primaryAxisAlignItems": "SPACE_BETWEEN",
+      "counterAxisAlignItems": "CENTER",
+      "horizontalGapPx": 12,
+      "verticalGapPx": 8,
+      "padding": {
+        "top": 8,
+        "right": 12,
+        "bottom": 8,
+        "left": 12
+      },
+      "bottomBorder": {
+        "weight": 1,
+        "colorAlias": "cms-line / --color-cms-line"
+      },
+      "fill": "None on base Header; compact-only bg-cms-bg belongs to RecordEditor.Header adapter.",
+      "height": "Content HUG / Auto; source declares no fixed height, min-height, max-height, or overflow.",
+      "width": "Parent-driven with no source width/min/max. A FILL instance inside a confirmed bounded Auto Layout host may be used to demonstrate wrapping; do not add a fixed numeric source width."
+    },
+    "compactAdapter": {
+      "condition": "Root context uses max-width 1023px OR max-height 699px; Scope can provide compact explicitly.",
+      "classes": [
+        "sticky",
+        "top-0",
+        "z-20",
+        "bg-cms-bg",
+        "gap-x-2",
+        "gap-y-1"
+      ],
+      "metrics": {
+        "horizontalGapPx": 8,
+        "verticalGapPx": 4,
+        "paddingBlockPx": 8,
+        "paddingInlinePx": 12
+      },
+      "height": "Still content HUG and may wrap.",
+      "visualRepresentation": "Document as public adapter behavior only; do not create a Header variant or apply compact-only fill/stickiness to the internal base master."
+    },
+    "behavior": "The internal Header publishes its measured offsetHeight to the immediate parent as --cms-editor-header-h; ResizeObserver updates it and cleanup removes it when available. Document behavior; do not represent it as a user interaction or native variant.",
+    "tokens": "Bind only to live-verified existing matching Theme/Spacing variables. Do not create tokens. Do not attribute background or typography to the base Header. No live bindings are claimed yet."
+  },
+  "designPlan": {
+    "inspectBeforeMutation": [
+      "Read live identity/type/parent ancestry for historical 12:99; preserve it if it belongs to the public RecordEditor.Header sibling task.",
+      "Inspect current Masters page and Layout docs page for existing EditorLayout/Header targets, Root-owned intro/sync, clear placement, and linked child instances.",
+      "Use native Slot conventions only if they accurately represent generic React children and do not invent Heading/Actions as Header-owned slots."
+    ],
+    "master": "Created one internal EditorLayout.Header component inside its owned bounded master parent. Root is horizontal wrapping, space-between/center, token-bound 12px/8px gaps, 12px/8px padding, and one 1px cms-line bottom border. Base fill is none; width fills the bounded parent and height HUGs. One generic Children slot translates React children; no variants or extra props.",
+    "docs": "Created a distinct Header-specific board without duplicating the family intro or CodeSync. It documents the internal/public boundary, generic children API, base source excerpt, actual RecordEditor.Header child example, compact context, measured-height publication, and wide/narrow HUG reflow specimens.",
+    "examples": [
+      "Internal Header render excerpt from record-editor-layout.tsx:41–49.",
+      "RecordEditor.Header JSX child example from the EditorPane caller, separately identified as the public adapter API.",
+      "Same generic caller children in bounded 600px and 360px hosts; the narrow instance wraps and grows."
+    ],
+    "compactExample": "If live examples permit, show compact styling only in a RecordEditor public adapter specimen or explanatory note; no fake master variant.",
+    "sync": "Do not claim Synced or mutate the Root-owned sync block. Report source parity/mismatch to the family owner after live comparison.",
+    "nativeWork": "Complete; awaiting independent verification. The public RecordEditor.Header wrapper integration remains with its owner and is held pending the Root owner’s slot-forwarding probe."
+  },
+  "recursiveAudit": {
+    "masterNodeCount": 4,
+    "masterTree": "output/figma/.triad-runtime/editor_layout_header/master-audit-final.json",
+    "masterGridNodes": [],
+    "masterFixedHeightNodes": [],
+    "componentAndSlot": "Root width fills the 984px bounded master content and vertical size HUG; the generic Children slot fills width and HUGs height. No explicit min-height or fixed-height contract.",
+    "docsNodeCount": 37,
+    "docsTree": "output/figma/.triad-runtime/editor_layout_header/docs-native.json",
+    "docsGridNodes": [],
+    "docsFixedHeightNodes": [],
+    "hostBounds": "Demo cards are fixed-width parent hosts at 600px and 360px; Header instances themselves are FILL width and HUG height.",
+    "reflow": {
+      "wideHostPx": 600,
+      "wideHeaderHeightPx": 35,
+      "narrowHostPx": 360,
+      "narrowHeaderHeightPx": 61,
+      "result": "Same caller content wraps at the narrower host and Header height increases from 35px to 61px."
+    }
+  },
+  "pendingChecks": [
+    "Independent verifier to inspect component 170:9076, SLOT 170:9077 / Children#170:2, and docs board 170:9330 using the shared broker.",
+    "Public RecordEditor.Header linked-child integration remains owned by its triad and follows the Root owner’s probe; no change to sibling 12:99 has been made by this design role."
+  ],
+  "statePatch": {
+    "globalLedger": "No shared global ledger write was made. Parent may merge the live mapping into the manifest/ledger after verification."
+  },
+  "liveInspection": {
+    "layoutPageResponse": "output/figma/.triad-runtime/editor_layout_header/layout-page-read.json",
+    "mastersPageResponse": "output/figma/.triad-runtime/editor_layout_header/masters-page-read.json",
+    "componentSearchResponse": "output/figma/.triad-runtime/editor_layout_header/component-search.json",
+    "layoutPagePng": "output/figma/.triad-runtime/editor_layout_header/layout-page-read-0.png",
+    "mastersPagePng": "output/figma/.triad-runtime/editor_layout_header/masters-page-read-0.png",
+    "findings": {
+      "layoutPageTopLevelCount": 14,
+      "recordEditorBoardId": "69:404",
+      "editorSectionBoardId": "69:606",
+      "existingEditorLayoutBoard": false,
+      "mastersTopLevelCount": 58,
+      "recordEditorHeaderComponentId": "12:99",
+      "recordEditorHeaderParentId": "69:414",
+      "searchResults": 0
+    }
+  },
+  "pendingDependency": "RecordEditor.Header wrapper integration is separately owned and held until the Root owner shares the bounded slot-forwarding probe; this Header primitive and its docs are ready for verification.",
+  "nativeMutationPlan": {
+    "masterParent": {
+      "name": "EditorLayout.Header / Master",
+      "pageId": "60:2",
+      "reservedPosition": {
+        "x": 0,
+        "y": 19700,
+        "width": 1048
+      },
+      "condition": "Use only after fresh live inventory confirms clear bounds and no existing owned Header master.",
+      "actual": {
+        "id": "170:9074",
+        "pageId": "60:2",
+        "x": 0,
+        "y": 19700,
+        "width": 1048,
+        "height": 150,
+        "sizing": "VERTICAL AUTO/HUG",
+        "fills": "Theme/color/bg VariableID:6:207"
+      }
+    },
+    "docsParent": {
+      "name": "EditorLayout.Header",
+      "pageId": "6:273",
+      "reservedPosition": {
+        "x": 3360,
+        "y": 4018,
+        "width": 1048
+      },
+      "condition": "Use only after fresh live inventory confirms clear bounds and no overlapping existing board.",
+      "actual": {
+        "id": "170:9330",
+        "pageId": "6:273",
+        "x": 3360,
+        "y": 4018,
+        "width": 1048,
+        "height": 1177,
+        "sizing": "VERTICAL AUTO/HUG",
+        "overlapsBefore": []
+      }
+    },
+    "ownedNodes": "Created only Header master/frame/slot and Header-specific docs/examples. Root introduction/CodeSync, RecordEditor.Header 12:99, Body, Footer, and shared token definitions were preserved.",
+    "nextAction": "Header-owned native work is complete; independent verifier should inspect the recorded live node trees and final render."
+  },
+  "rootOwnerBoundary": {
+    "owner": "/root/component_triads/editor_layout_root_design",
+    "scope": "Family intro/DocCodeSync and EditorLayout.Root part/master; Header must not duplicate or modify them.",
+    "reservedPositions": {
+      "rootMaster": {
+        "page": "60:2",
+        "x": 2240,
+        "y": 19700,
+        "width": 1048
+      },
+      "rootDocs": {
+        "page": "6:273",
+        "x": 1120,
+        "y": 4018,
+        "width": 1048
+      }
+    }
+  },
+  "siblingReservations": {
+    "body": {
+      "master": {
+        "page": "60:2",
+        "x": 1120,
+        "y": 19700,
+        "width": 1048
+      },
+      "docs": {
+        "page": "6:273",
+        "x": 5800,
+        "y": 0,
+        "width": 1048
+      }
+    },
+    "footer": {
+      "master": {
+        "page": "60:2",
+        "x": 3360,
+        "y": 19700,
+        "width": 1048
+      },
+      "docs": {
+        "page": "6:273",
+        "x": 2240,
+        "y": 4018,
+        "width": 1048
+      }
+    }
+  },
+  "renderEvidence": {
+    "masterPage": "output/figma/.triad-runtime/editor_layout_header/master-after-slot-size-0.png",
+    "docsBoard": "output/figma/.triad-runtime/editor_layout_header/final-docs-render-0.png",
+    "layoutPageCensus": "output/figma/.triad-runtime/editor_layout_header/fresh-layout-0.png",
+    "mastersPageCensus": "output/figma/.triad-runtime/editor_layout_header/fresh-masters-0.png",
+    "visualReview": "Final docs board reviewed. Wide example stays on one row; narrow example wraps with HUG height growth. Both code examples and source notes fit within the board; no clipping or overlap observed."
+  },
+  "nativeErrors": [
+    {
+      "requestId": "0001794101445277-eba7bfa4-c03f-49ae-a6ec-c316808459fe",
+      "error": "Figma returned Syntax error: expecting comma for an unescaped slash in the inventory regex. No canvas mutation occurred; corrected script and refreshed read succeeded."
+    },
+    {
+      "requestId": "0001794102061256-27f03b8e-4283-4c54-bb3f-34e0ccb41271",
+      "error": "TypeError: not a function. Fresh page read showed no Header nodes. API presence probe found figma.createAutoLayout unavailable in this runtime; the successful build used createFrame() and set layoutMode."
+    },
+    {
+      "requestId": "0001794102202614-90950b3e-5c83-4dd7-b30f-6973cd3595ca",
+      "error": "Figma mutation completed, but response serialization failed with Cannot unwrap symbol. Fresh read confirmed the exact new nodes; later safe audits omitted the mixed-valued strokeWeight getter and verified the final state."
+    }
+  ],
+  "handoff": {
+    "verifier": "/root/component_triads/editor_layout_header_verify",
+    "inspectIds": [
+      "170:9074",
+      "170:9076",
+      "170:9077",
+      "170:9330",
+      "170:9340",
+      "170:9355",
+      "12:99"
+    ],
+    "expected": "One Children SLOT; no variants; source-aligned row wrapping/gaps/padding/border; transparent base; HUG height/no min-height; docs board with public adapter distinguished; no GRID/fixed vertical content.",
+    "render": "output/figma/.triad-runtime/editor_layout_header/final-docs-render-0.png",
+    "preserve": [
+      "69:414",
+      "12:99",
+      "170:7603",
+      "170:7609",
+      "all Footer-owned nodes",
+      "Root-owned family intro and CodeSync"
+    ]
+  },
+  "knownLimitations": [
+    "Figma SLOT nodes have a 1px empty minimum, so an empty Header renders 18px tall (16px vertical padding + 1px border + 1px empty slot). The source remains content HUG with no min-height; populated specimens reflow and grow as expected.",
+    "The Figma runtime does not expose figma.createAutoLayout; auto-layout frames were created with figma.createFrame() and then configured.",
+    "The public RecordEditor.Header wrapper has not yet been rewired to this component by this design role; its owner is waiting on the Root owner’s bounded forwarding probe."
+  ]
+}

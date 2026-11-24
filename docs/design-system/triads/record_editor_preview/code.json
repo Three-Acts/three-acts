@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_preview",
+  "role": "code",
+  "status": "complete",
+  "authority": "Current source-only contract for the public RecordEditor.Preview part. No Figma calls, product source edits, tests, or Git operations were performed by this CODE role.",
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "title": "RecordEditor.Preview",
+    "kind": "public part",
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "figmaStatePath": "/Users/Craig/Developer/Projects/three-acts/docs/design-system/figma-state.json",
+    "lookupRule": "Component documentation lives on its category page; Documentation page contains only Doc utilities. Resolve IDs directly before claiming missing. Masters may be on Masters page 60:2.",
+    "ownershipBoundary": "This task owns only RecordEditor.Preview and its part documentation/specimen. RecordEditor.Content owns its tabs and composition; RecordEditor.DefaultLayout and workspace compositions reuse Preview through Content. RecordPreview, BodyContent, and CMS schema definitions are implementation dependencies with separate source ownership."
+  },
+  "source": {
+    "repo": "/Users/Craig/Developer/Projects/three-acts",
+    "primary": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "58, 220-223, 975-985, 992-1021, 1086-1116",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "facts": [
+        "Preview is a named public export with the exact signature export function Preview(). It accepts no props, children, native attributes, className, style, ref, callbacks, variants, or named slots.",
+        "The editor barrel re-exports this module as the RecordEditor namespace, so consumers can render <RecordEditor.Preview />. Preview itself is not independently composed by a screen-level caller found in the app; Content renders it inside the Preview tab.",
+        "Preview reads collection and record from the current EditorSource with useEditor(selectCollection/selectRecord). The collection preview mapping and record values are session data, not public props on Preview.",
+        "Preview returns null when the collection has no registry preview mapping or when there is no current record. With both present it renders a Suspense boundary whose status fallback is the exact text Loading preview… and then passes collection and record to the lazy RecordPreview implementation.",
+        "RecordPreview is dynamically imported with React.lazy from ./record-preview. Its loading state is reachable after the Preview tab mounts the lazy component; it is not a separately declared Preview variant prop.",
+        "Preview reads EditorSource through useEditorSource, which requires either the surrounding WorkspaceProvider source or an explicit RecordEditor.Provider source. Preview does not call useEditorUi itself and does not intrinsically require Root, though the regular app composition places it under Root and Content.",
+        "Content shows the Write and Preview tabs only when the collection declares a preview mapping. When no preview mapping exists, Content renders its Write body directly and does not mount Preview. Its Preview tab panel composes Layout.Body around <Preview />.",
+        "DefaultLayout composes Content with no custom children. Content then uses its default Fields, Relations, Details body in Write and the Preview panel in the separate tab. Parent Content owns the tabs; Preview owns only the preview rendering.",
+        "Preview has no authored component variants. Its visible output is determined by whether a record and preview configuration are present, by the configured record values, lazy loading, and image loading failure."
+      ]
+    },
+    "related": [
+      {
+        "path": "apps/cms/src/components/editor/record-preview.tsx",
+        "lines": "1-51",
+        "sha256": "a8d25821ebb0849287ecd1f584f1d940bde89b592865df7cb22dfc1a7c8b1493",
+        "facts": [
+          "RecordPreview is a separate internal named export with props { collection: CmsCollectionSummary; record: CmsRecord }; those implementation props do not belong to RecordEditor.Preview.",
+          "It reads the configured title, optional lede, optional image, and body keys from record.values. Title is trimmed and falls back to Untitled; a lede is shown only when configured and non-empty; image is shown only when configured and a parsed image URL exists; body is rendered from the configured body value.",
+          "A configured image field may be an image or image-gallery; for a gallery only the first image is previewed. If an image with a src fails to load, it becomes a bordered unavailable-image message with an ImageOff glyph. If there is no configured or parsed image, there is no image placeholder.",
+          "The section has aria-label Content preview and px-4 py-6 sm:px-6. It contains a source-authored note, Draft preview of the content. The published site controls the final layout., then a full-width article. The note explicitly limits the preview's claim about final published layout.",
+          "The title is an h3 at 24px with tight line height, semibold weight and tracking; at the sm breakpoint it is 30px. Optional lede text is 16px with 28px line height. The content article has no max-width, fixed height or fixed image dimensions.",
+          "An image uses full available width, max-height 384px, object-cover and the CMS corner radius, with bottom spacing. The failure fallback has a 128px minimum height; it is conditional on an actual configured image URL failing.",
+          "The body uses BodyContent with headingLevel={4}; source comment says the preview title is h3 and body's authored ##/### headings render as h4/h5, preserving the heading outline under the editor title."
+        ]
+      },
+      {
+        "path": "packages/cms-schema/src/types.ts",
+        "lines": "303-309, 312-316",
+        "sha256": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+        "facts": [
+          "CmsCollection.preview is optional and has the exact shape { title: string; lede?: string; image?: string; body: string }.",
+          "The mapping names field keys. Source documentation requires body to refer to a rich-text field and allows image to refer to an image or image-gallery field; gallery preview uses the first image.",
+          "Omitting preview means the collection has no public detail view worth previewing and makes Content omit its Preview tab. This configuration is collection registry data, not an interactive RecordEditor.Preview property API."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/body-content.tsx",
+        "lines": "1-66",
+        "sha256": "86fcfbaffe6c02b4b59753e9f09faebeabadbbfe20ef9455fae4cd0c9731711e",
+        "facts": [
+          "BodyContent parses stored text through the shared article-body AST and renders paragraphs, headings, lists, blockquotes and inline marks; it does not render stored HTML as markup.",
+          "When the parsed body has no blocks, RecordPreview supplies the fallback text Add body text to see the preview. Otherwise the parsed structure is shown using shared prose typography."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/rich-text/prose.css",
+        "lines": "1-103",
+        "sha256": "de0b45a6dc52af49b7204d86751f5eb81692943bd0818ccb145caf6a899ebb09",
+        "facts": [
+          "The shared .cms-prose body uses CMS text color, 11.5px source field type and 18px line height, with overflow-wrap:anywhere. Separate article headings are 15px/22px and 13px/20px with explicit vertical spacing.",
+          "The prose stylesheet also defines list indentation, blockquote styling, inline code, and link decoration. These apply through the shared BodyContent implementation and are not Preview props."
+        ]
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "lines": "1-1",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+        "facts": [
+          "The editor barrel exports record-editor.tsx as namespace RecordEditor."
+        ]
+      },
+      {
+        "path": "apps/cms/src/screens/editor-pane.tsx",
+        "lines": "7-38",
+        "sha256": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d",
+        "facts": [
+          "The primary workspace caller renders RecordEditor.Content under RecordEditor.Root. Content owns the configured Write / Preview tab and mounts Preview in its Preview panel when the collection mapping exists."
+        ]
+      }
+    ],
+    "sourceHashes": {
+      "apps/cms/src/components/editor/record-editor.tsx": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "apps/cms/src/components/editor/record-preview.tsx": "a8d25821ebb0849287ecd1f584f1d940bde89b592865df7cb22dfc1a7c8b1493",
+      "packages/cms-schema/src/types.ts": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+      "apps/cms/src/components/rich-text/body-content.tsx": "86fcfbaffe6c02b4b59753e9f09faebeabadbbfe20ef9455fae4cd0c9731711e",
+      "apps/cms/src/components/rich-text/prose.css": "de0b45a6dc52af49b7204d86751f5eb81692943bd0818ccb145caf6a899ebb09",
+      "apps/cms/src/components/editor/index.ts": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8",
+      "apps/cms/src/screens/editor-pane.tsx": "cf9a49bd7d4268507b7592e9d00957a4980943a72152a429874e3fd582aa325d"
+    }
+  },
+  "publicApi": {
+    "name": "RecordEditor.Preview",
+    "export": "export function Preview()",
+    "import": "import { RecordEditor } from '../components/editor'; render <RecordEditor.Preview />.",
+    "propsType": "No parameter / no public props. The function takes no arguments.",
+    "children": "None. Preview emits its own Suspense fallback or internal preview output; it does not accept, inspect, clone, or forward children.",
+    "nativeProps": "No native HTML tag props, className, style, ref, data attributes, variants, callbacks or property forwarding are declared.",
+    "namedSlots": "None. RecordPreview, BodyContent and the Content tab panel are implementation/composition boundaries, not slots on Preview.",
+    "dynamicDataBoundary": "The active EditorSource supplies collection and record. The optional collection.preview field-key mapping selects title, optional lede, optional image and body values from that record. These values and their registry configuration are session/schema data, not Preview props. A static Figma sample may author representative content as specimen data only.",
+    "relatedComponentBoundary": "Internal RecordPreview accepts collection and record, while BodyContent accepts body, optional className/empty and headingLevel. Those APIs are distinct and must not be copied onto RecordEditor.Preview. Content owns Write/Preview tabs and conditional mounting."
+  },
+  "behavior": {
+    "sourceContext": "Preview's selectors call useEditorSource via useEditor. The surrounding WorkspaceProvider source or explicit RecordEditor.Provider source supplies it. Preview does not call useEditorUi itself; a provider source and a selected record are its relevant context.",
+    "recordGate": "Returns null if collection?.preview is absent or current record is null. No Preview-owned loading, empty-record, or error placeholder appears for those cases.",
+    "lazyLoading": "For a configured collection and current record, the lazy RecordPreview import is wrapped in Suspense. Until it loads, render the exact status message Loading preview… with the CMS subtle text style and px-6 py-6 spacing.",
+    "previewCompositionGate": "Content exposes Write and Preview tabs only when collection.preview is truthy; its Preview tab panel wraps Preview in Layout.Body. If there is no mapping, Content renders the Write body without tabs or Preview.",
+    "contentRules": "Registry field keys select values. Blank or absent title becomes Untitled; optional lede is omitted if not configured or blank. Image is omitted if not configured, unparsable, or lacks src. First gallery image is used. Body text is parsed as the shared content AST, with the Add body text to see the preview. fallback when no blocks exist.",
+    "imageFailure": "A configured image URL first renders as an img. If onError fires for that URL, the current image becomes a 128px minimum-height unavailable-image message with icon. This is a real internal state; it is not selected by a public prop.",
+    "noAuthoredVariantSet": "The source defines registry/session-driven content and runtime loading/image-failure conditions. It defines no visual variant prop or fixed Preview states."
+  },
+  "render": {
+    "element": "When gated data is available, a Suspense boundary containing RecordPreview; RecordPreview renders a semantic section and full-width article. Otherwise Preview returns null.",
+    "jsx": "export function Preview() {\n  const collection = useEditor(selectCollection);\n  const record = useEditor(selectRecord);\n  if (!collection?.preview || !record) return null;\n  return (\n    <Suspense fallback={<p className=\"m-0 px-6 py-6 text-ui text-cms-subtle\" role=\"status\">Loading preview…</p>}>\n      <RecordPreview collection={collection} record={record} />\n    </Suspense>\n  );\n}",
+    "internalPreviewJsx": "export function RecordPreview({ collection, record }: { collection: CmsCollectionSummary; record: CmsRecord }) {\n  const preview = collection.preview;\n  const values = record.values;\n  const [failedImage, setFailedImage] = useState<string | null>(null);\n  if (!preview) return null;\n  const title = String(values[preview.title] ?? \"\").trim();\n  const lede = preview.lede ? String(values[preview.lede] ?? \"\").trim() : \"\";\n  const image = preview.image ? previewImage(collection, values[preview.image]) : null;\n  return (\n    <section aria-label=\"Content preview\" className=\"px-4 py-6 sm:px-6\">\n      <p className=\"mb-6 border-b border-cms-line pb-4 text-ui text-cms-muted\">Draft preview of the content. The published site controls the final layout.</p>\n      <article className=\"w-full\">\n        <header className=\"mb-7\">\n          <h3 className=\"m-0 text-2xl font-semibold leading-tight tracking-tight text-cms-text sm:text-3xl\">{title || \"Untitled\"}</h3>\n          {lede ? <p className=\"mb-0 mt-4 text-base leading-7 text-cms-muted\">{lede}</p> : null}\n        </header>\n        {image?.src ? (\n          failedImage === image.src ? (\n            <div className=\"mb-7 flex min-h-32 items-center justify-center gap-2 rounded-cms border border-cms-line text-ui text-cms-muted\"><ImageOff aria-hidden=\"true\" size={18} />The image is unavailable in this preview.</div>\n          ) : <img alt={image.alt || \"\"} className=\"mb-7 max-h-96 w-full rounded-cms object-cover\" onError={() => setFailedImage(image.src)} src={image.src} />\n        ) : null}\n        <BodyContent body={String(values[preview.body] ?? \"\")} empty={<p>Add body text to see the preview.</p>} headingLevel={4} />\n      </article>\n    </section>\n  );\n}",
+    "layout": {
+      "outerSection": "px-4 py-6 sm:px-6; no explicit width, height, min/max size, overflow or background declared at this level.",
+      "article": "w-full; no max-width or fixed/minimum height.",
+      "previewNote": "One UI-text paragraph in muted CMS text, bottom margin 24px and 16px bottom padding above a 1px CMS line border.",
+      "titleAndLede": "Header bottom margin 28px. Title is 24px at base and 30px at sm, semibold, tight leading/tracking, CMS text. Lede is conditional, 16px/28px, muted, with 16px top margin.",
+      "image": "Conditional full-width image, max-height 384px, object-cover, 4px CMS radius and 28px bottom margin. Error state has 128px minimum height, centered icon/message, 8px gap and line border.",
+      "body": "Shared body AST rendering through .cms-prose; 11.5px/18px, CMS text, arbitrary wrapping. Heading/list/quote/code/link rules come from prose.css. No Preview-level typography for body beyond this imported style.",
+      "parentSizing": "The surrounding Content tab panel uses min-h-0 flex-1 and Layout.Body scroll behavior; Preview inherits available viewport width and height through that parent. Do not infer a fixed Preview canvas height or max-width from Preview source.",
+      "background": "Preview declares no background. It appears on the CMS dark workspace surface supplied by the surrounding composition."
+    }
+  },
+  "callers": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:999-1021",
+      "role": "Composition boundary.",
+      "usage": "Content reads whether the active collection has a preview mapping, owns the Write/Preview tabs and mounts <Preview /> only in the Preview panel. No preview mapping means there is no Preview tab and no Preview part instance."
+    },
+    {
+      "path": "apps/cms/src/screens/editor-pane.tsx:7-38",
+      "role": "Primary workspace composition.",
+      "usage": "The open record screen composes Root and Content; Content owns the configured Preview tab. If there is no open record, EditorPane renders RecordEditor.Loading instead."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx:1087-1116",
+      "role": "DefaultLayout composition reuse.",
+      "usage": "DefaultLayout composes Content without children, so Preview is reachable through Content's conditional tab when collection.preview exists. DefaultLayout does not render Preview directly or own its internal rendering."
+    }
+  ],
+  "designAcceptance": [
+    "Document only the zero-prop public <RecordEditor.Preview /> API. Do not invent record, collection, field mapping, title, lede, image, body, readOnly, className, callback, tab, or slot props.",
+    "Keep the Preview tab owned by Content. Preview is the panel content and should not be represented as its own tab controls or a caller-selected visual variant.",
+    "Use representative preview content only as authored Figma specimen data. The title/lede/image/body keys are registry mapping and session values, not interactive component properties.",
+    "Show the source-authored note that says the published site controls final layout. This preview is based on registry field mappings and does not promise pixel parity with the public page.",
+    "Preserve the semantic section, article, h3 title, optional lede, conditional image, image-load error, and rich-text body hierarchy. Empty body uses the source fallback; no image placeholder appears unless a configured image URL fails.",
+    "Use source-backed responsive typography, spacing, and inherited parent sizing. Preview has no maximum width, fixed height, internal tab controls, or declared background.",
+    "Use CMS tokens for text, muted text, border, radius and surrounding dark workspace where native bindings are proven; CODE has not verified any Figma variable binding or current native node."
+  ],
+  "evidenceLimits": [
+    "CODE role inspected repository source only; it did not inspect native Figma nodes, screenshots, variable bindings, styles, or renders.",
+    "The manifest entry has figmaKeys=[] and figmaNodes={}; this contract makes no claim that a native master or documentation node exists or is absent.",
+    "No application source-level direct <RecordEditor.Preview /> call was found. The real caller in this implementation is Content's Preview tab panel; the public zero-prop symbol remains exported through the RecordEditor namespace.",
+    "Specimen data cannot establish the registry keys, values, image URL success, preview configuration, or final published site layout of any specific runtime collection."
+  ]
+}

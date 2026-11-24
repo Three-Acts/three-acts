@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "task": "doc_code_example",
+  "role": "design",
+  "status": "complete",
+  "authority": "Scoped update to the shared internal Doc/CodeExample Figma master and its own documentation board; not a product runtime component or API.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/doc_code_example/code.json",
+    "sha256": "6695d53c3ce4a63dc5748c0db15542cbeb61926f0d06510a058310bdff74bcf7"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "master": {
+      "id": "38:56",
+      "name": "Doc / Code example",
+      "type": "COMPONENT",
+      "page": {
+        "id": "60:2",
+        "name": "Masters"
+      }
+    },
+    "documentationBoard": {
+      "id": "48:20",
+      "name": "Doc / Code example",
+      "type": "FRAME",
+      "page": {
+        "id": "46:80",
+        "name": "Documentation"
+      }
+    },
+    "inspectedNodeIds": [
+      "38:56",
+      "38:57",
+      "48:20",
+      "48:21",
+      "48:22",
+      "48:23",
+      "48:27",
+      "73:3345",
+      "I73:3345;38:57",
+      "I48:23;38:54"
+    ],
+    "changedNodeIds": [
+      "38:56",
+      "38:57",
+      "73:3345",
+      "I73:3345;38:57",
+      "48:23",
+      "I48:23;38:54"
+    ],
+    "createdNodeIds": [],
+    "deletedNodeIds": [],
+    "excludedNodes": [
+      "CodeSync status variants",
+      "other CodeSync instances",
+      "Icons board and instance"
+    ],
+    "pages": [
+      {
+        "id": "60:2",
+        "name": "Masters",
+        "owns": "Doc/CodeExample shared master"
+      },
+      {
+        "id": "46:80",
+        "name": "Documentation",
+        "owns": "Doc/CodeExample documentation board and local example instances"
+      }
+    ]
+  },
+  "statePatch": {
+    "preservedMappings": {
+      "Doc/CodeExample": "38:56",
+      "Doc / Code example": "48:20"
+    },
+    "component": {
+      "id": "38:56",
+      "name": "Doc / Code example",
+      "type": "COMPONENT",
+      "size": [
+        1000,
+        80
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG"
+      },
+      "properties": {
+        "Code#38:5": {
+          "type": "TEXT",
+          "defaultValue": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>"
+        }
+      },
+      "children": [
+        {
+          "id": "38:57",
+          "name": "Code",
+          "type": "TEXT",
+          "characters": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+          "bounds": [
+            974,
+            54
+          ],
+          "textAutoResize": "HEIGHT",
+          "font": {
+            "family": "JetBrains Mono",
+            "style": "Regular",
+            "size": 11.5,
+            "lineHeight": 18
+          }
+        }
+      ],
+      "pageId": "60:2"
+    },
+    "documentationBoard": {
+      "id": "48:20",
+      "size": [
+        1048,
+        236
+      ],
+      "layout": {
+        "mode": "VERTICAL",
+        "primaryAxisSizingMode": "AUTO",
+        "verticalSizing": "HUG"
+      },
+      "exampleInstance": {
+        "id": "73:3345",
+        "mainComponentId": "38:56",
+        "size": [
+          984,
+          80
+        ],
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "codeTextNodeId": "I73:3345;38:57",
+        "componentPropertyValue": {
+          "Code#38:5": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>"
+        },
+        "note": "Editable Code#38:5 TEXT property mirrors the master default; it is not a distinct local override."
+      },
+      "pageId": "46:80",
+      "sourceMetadataInstance": {
+        "id": "48:23",
+        "mainComponentId": "38:51",
+        "status": "Not in code",
+        "sourceProperty": "Source#38:4",
+        "sourceValue": "docs/design-system/rebuild-contract.md",
+        "sourceLayerId": "I48:23;38:54",
+        "sourceLayerName": "Source path",
+        "note": "Board-local instance override; the CodeSync status variants and all other CodeSync instances are unchanged."
+      }
+    }
+  },
+  "edits": [
+    {
+      "nodeId": "38:57",
+      "property": "name",
+      "from": "<Button variant=\"primary\">Publish</Button>",
+      "to": "Code",
+      "reason": "Generic semantic layer name follows the existing Code text component property, instead of inheriting a stale example as its layer name."
+    },
+    {
+      "nodeId": "38:57",
+      "property": "characters / component-property default Code#38:5",
+      "from": "<Button variant=\"primary\">Publish</Button>",
+      "to": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+      "reason": "Use a source-validated compound JSX example so multiline composition and the editable text property are represented truthfully."
+    },
+    {
+      "nodeId": "73:3345",
+      "property": "Code#38:5 instance property value",
+      "to": "Same value as the master default; exposed and editable on the instance.",
+      "reason": "The board instance displays the master’s updated multiline example. Figma stores no distinct Code override when the value matches the default."
+    },
+    {
+      "nodeId": "48:23",
+      "property": "local Source#38:4 override and source child name",
+      "from": "Figma documentation utility (layer components/atoms/button.tsx)",
+      "to": "docs/design-system/rebuild-contract.md (layer Source path)",
+      "reason": "The Documentation board documents the internal Figma utility using its actual assigned source contract; the source override remains editable and instance-local."
+    }
+  ],
+  "sourceParity": {
+    "kind": "Source-validated internal documentation content; no Doc/CodeExample React API claimed.",
+    "exactJsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n</RecordsToolbar.Root>",
+    "source": "apps/cms/src/components/workspace/records-toolbar.tsx:12-21, 27-44; docs/design-system/component-docs.json (RecordsToolbar)",
+    "claimBoundary": "RecordsToolbar.Root and RecordsToolbar.Title are the displayed public compound API. The Figma-only Code#38:5 property is authoring support, not a product prop or export. This board’s CodeSync Source property is a local override to docs/design-system/rebuild-contract.md; no CodeSync status variant or Icons instance was edited."
+  },
+  "tokensAndStyles": {
+    "changed": [],
+    "preserved": [
+      "Code typography: JetBrains Mono Regular, 11.5px, 18px line height.",
+      "Existing master and board fills, paddings, gaps, font styles, and color bindings were left unchanged."
+    ],
+    "variableOrStyleBindingsChanged": false,
+    "existingBindingsVerified": [
+      "Base typography family/mono, size/11_5, line-height/18, weight/400 on the code text.",
+      "Spacing xs/md; Layout radius/default and border/default.",
+      "Theme color/bg, color/surface, color/line and color/muted.",
+      "Theme/color/doc-not-in-code-surface in Dark/Light modes for the sync status."
+    ],
+    "independentEvidence": "/tmp/three-acts-figma-triads/doc_code_example/verify.json"
+  },
+  "checks": [
+    {
+      "name": "Editable master property preserved",
+      "result": "PASS",
+      "evidence": "Master 38:56 still exposes Code#38:5 as a TEXT component property; its defaultValue matches the multiline snippet and child 38:57 is named Code."
+    },
+    {
+      "name": "Own board text property",
+      "result": "PASS",
+      "evidence": "Instance 73:3345 resolves to main component 38:56 and exposes Code#38:5 as an editable TEXT property. Its current value mirrors the master default; Figma stores no distinct local Code override because the values match."
+    },
+    {
+      "name": "Own board source metadata",
+      "result": "PASS",
+      "evidence": "CodeSync instance 48:23 retains status Not in code and has a local Source#38:4 override to docs/design-system/rebuild-contract.md; child I48:23;38:54 is named Source path."
+    },
+    {
+      "name": "Source API parity",
+      "result": "PASS",
+      "evidence": "The nested Root/Title composition exactly matches the documented and source-commented RecordsToolbar compound example."
+    },
+    {
+      "name": "Sizing and layout constraints",
+      "result": "PASS",
+      "evidence": "Master and example-board content heights use Auto Layout HUG (primary axis AUTO); the snippet text uses HEIGHT auto-resize and 18px source-led line height. Code is FILL inside bounded 1000px/984px component containers. No actual GRID was introduced."
+    },
+    {
+      "name": "Visual review",
+      "result": "PASS",
+      "evidence": "Rendered 1048x236 documentation board screenshot shows the complete 3-line snippet, clear heading/status/description hierarchy, and no overlap or clipping."
+    }
+  ],
+  "screenshots": [
+    {
+      "nodeId": "48:20",
+      "width": 1048,
+      "height": 236,
+      "url": "https://www.figma.com/api/mcp/asset/689d0c53-4025-43bb-8e10-66fa6893e7d1.png",
+      "localPath": "/tmp/three-acts-figma-triads/doc_code_example/doc-code-example.png",
+      "sha256": "b009bf34c049cc610d5a9dfe3398cba38b633d4fc144ae73a47a3734e15cf513",
+      "capturedWith": "mcp__codex_apps__figma_get_screenshot",
+      "capturedAfter": "board-local Source#38:4 override repair"
+    }
+  ],
+  "handoff": {
+    "to": "/root/component_triads",
+    "verification": "PASS",
+    "evidence": "/tmp/three-acts-figma-triads/doc_code_example/verify.json",
+    "summary": "Independent live verification passed after the board-local source path repair. No findings remain."
+  }
+}

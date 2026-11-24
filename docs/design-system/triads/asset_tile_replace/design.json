@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_replace",
+  "role": "design",
+  "status": "complete",
+  "authority": "Source-backed action documentation for the public AssetTile.Replace compound member; no standalone master or new public surface.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_replace/code.json",
+    "sha256": "0e362dde202765b3b98a1eb1df91f2b7675b077461ab2a0a9cf728e3ba37d691"
+  },
+  "scope": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "lockScope": "KYhh7BX4OwVVbUPkaRwN7Z/6:272",
+    "page": {
+      "id": "6:272",
+      "name": "Components — Fields",
+      "registered": true,
+      "verifiedFromActualAncestorChain": true
+    },
+    "documentationBoard": {
+      "id": "62:3303",
+      "name": "AssetTile",
+      "type": "FRAME",
+      "boundsAtFinalCapture": {
+        "width": 1048,
+        "height": 5342
+      },
+      "layout": {
+        "mode": "VERTICAL",
+        "layoutSizingVertical": "HUG"
+      },
+      "ownedSection": {
+        "id": "133:3495",
+        "name": "AssetTile.Replace action docs",
+        "ancestry": [
+          "133:3495",
+          "62:3303",
+          "6:272"
+        ],
+        "boundsAtStructuralAudit": {
+          "x": 32,
+          "y": 1610,
+          "width": 984,
+          "height": 396
+        },
+        "layout": {
+          "mode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "itemSpacing": "Copied from live AssetTile board"
+        }
+      },
+      "ownershipBoundary": "Appended one Replace action documentation subtree after the live last child under the Fields-page lock. The write re-resolved board 62:3303 in the mutation call and did not use cached child positions. Existing title/sync, intro, family source example, composed AssetTile instance, assembly, and sibling sections were preserved. Subsequent sibling docs were appended after this section by their owners."
+    }
+  },
+  "inspectedNodeIds": [
+    "6:272",
+    "62:3303",
+    "62:3304",
+    "62:3305",
+    "62:3306",
+    "62:3310",
+    "62:3311",
+    "71:1300",
+    "71:1351",
+    "71:1352",
+    "133:3035",
+    "133:3481",
+    "133:3495",
+    "133:3496",
+    "133:3497",
+    "133:3498",
+    "I133:3498;38:57",
+    "133:3500"
+  ],
+  "createdNodeIds": [
+    "133:3495",
+    "133:3496",
+    "133:3497",
+    "133:3498",
+    "I133:3498;38:57",
+    "133:3500"
+  ],
+  "changedNodeIds": [
+    "62:3303",
+    "133:3495",
+    "133:3496",
+    "133:3497",
+    "133:3498",
+    "I133:3498;38:57",
+    "133:3500"
+  ],
+  "documentationContent": {
+    "sectionId": "133:3495",
+    "heading": {
+      "id": "133:3496",
+      "text": "AssetTile.Replace",
+      "style": {
+        "id": "S:85b2374fe0b70084c187261882dfb96e63335c17,",
+        "name": "CMS/UI/Page title",
+        "size": 15,
+        "lineHeight": 20,
+        "font": "Inter Semi Bold"
+      }
+    },
+    "summary": {
+      "id": "133:3497",
+      "text": "An editable populated tile places this action inside AssetTile.Actions. The source renders a button-styled label around a visually hidden native file input; it does not render its own tile or Actions container."
+    },
+    "example": {
+      "instanceId": "133:3498",
+      "mainComponentId": "38:56",
+      "codeTextId": "I133:3498;38:57",
+      "codeProperty": "Code#38:5",
+      "value": "<AssetTile.Actions>\n  <AssetTile.Replace\n    accept=\"image/*\"\n    describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n    inputId={inputId}\n    isUploading={isUploading}\n    object=\"cover image\"\n    onFile={onFile}\n    onRejected={onRejected}\n  />\n</AssetTile.Actions>",
+      "context": "This is the public action excerpt inside AssetTile.Actions on a populated AssetTile; it does not claim a standalone tile, wrapper, or export."
+    },
+    "behavior": {
+      "id": "133:3500",
+      "text": "Replace checks the first selected file against accept, calls onFile or onRejected, then clears the input value so the same file can be selected again. object names the input; describedBy links the rejection note. isUploading disables the input, and caller code owns upload and rejection state. RefreshCw is decorative at 13px; the visible label reads Replace."
+    }
+  },
+  "tokensAndStyles": {
+    "reusedTextStyles": [
+      {
+        "id": "S:85b2374fe0b70084c187261882dfb96e63335c17,",
+        "name": "CMS/UI/Page title",
+        "usage": "Replace part heading, 15/20"
+      },
+      {
+        "id": "S:5ecc1cc772b5887748a1a0b5d156407fed60b4cb,",
+        "name": "CMS/Doc/Body",
+        "usage": "Summary and behavior, 12/16"
+      },
+      {
+        "id": "S:3d6661d362c1ce2bccc77fe9730866e456d56fde,",
+        "name": "CMS/Doc/Code",
+        "usage": "Editable code example, 11.5/18"
+      }
+    ],
+    "reusedComponent": {
+      "id": "38:56",
+      "name": "Doc / Code example"
+    },
+    "variablesOrSharedStylesCreatedOrChanged": false
+  },
+  "sourceParity": {
+    "status": "documented-with-visual-limitation",
+    "checks": [
+      "The public access path remains AssetTile.Replace through the exported compound object; no standalone named export, props type, tile, or master was invented.",
+      "The only new code example places Replace inside the real AssetTile.Actions context.",
+      "Documentation matches the label plus visually hidden file input structure, first-file accept/reject branching, input value reset, disabled upload input, accessible naming/description props, and caller-owned upload/rejection state.",
+      "The family-owned composed example and visual action were preserved; the new subtree makes the native-label/input semantics explicit without pretending Figma simulates the file-picker behavior."
+    ],
+    "knownLimitations": [
+      "The existing family composition shows a static Replace visual; it does not simulate the hidden native input, browser picker, focus transfer, file acceptance, callbacks, or value reset.",
+      "There is no manifest Figma key for AssetTile.Replace, so no standalone visual master or component-state mapping was added.",
+      "The existing family composed preview depicts Replace with a Figma Button instance as a visual proxy for the shared button styling; it does not encode the source label and hidden file-input behavior."
+    ],
+    "syncStatus": "The family-level Doc / Code sync badge remains untouched. The action-specific note clarifies hidden-input semantics; the verifier should decide whether the static visual proxy remains an acceptable design-only match."
+  },
+  "sizingAudit": {
+    "rootId": "133:3495",
+    "descendantCount": 5,
+    "gridNodes": [],
+    "verticalFixedContainers": [],
+    "verticalFixedChildren": [],
+    "allowedExceptions": [],
+    "auditEvidence": "Recursive Figma Plugin API audit after insertion and after the heading style adjustment. The owned docs subtree is vertical Auto Layout with HUG height; no GRID or vertical FIXED nodes were found."
+  },
+  "visualEvidence": {
+    "beforeFamilyBoardScreenshot": "/tmp/three-acts-figma-triads/asset_tile_replace/board-before-live.png",
+    "finalFamilyBoardScreenshot": "/tmp/three-acts-figma-triads/asset_tile_replace/board-final.png",
+    "finalScreenshotDimensions": {
+      "width": 1048,
+      "height": 5342
+    },
+    "review": "The Replace title uses the existing 15/20 part-document title style, the editable code panel is readable, and the behavior note wraps by content. At final capture the family board measures 1048×5342 after sibling docs were added by their owners; the Replace subtree itself is 984×396 at x=32, y=1610. The root remains HUG and its final height is not attributed solely to this task."
+  },
+  "productFilesChanged": false,
+  "testsRun": false,
+  "statePatch": {
+    "componentNodeId": null,
+    "documentationBoardId": "62:3303",
+    "documentationSectionId": "133:3495",
+    "note": "Manifest figmaKeys is empty for AssetTile.Replace. This artifact records documentation IDs only; the global figma-state.json was not overwritten."
+  }
+}

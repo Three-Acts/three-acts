@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "artifact": "source-contract",
+  "componentId": "image_gallery_control",
+  "componentName": "ImageGalleryControl",
+  "figmaNodeId": "21:222",
+  "owner": "/root/component_triads/image_gallery_control_code",
+  "createdAt": "2026-11-08T00:52:32.951848+00:00",
+  "repoRoot": "/Users/Craig/Developer/Projects/three-acts",
+  "sourceRevision": "Current workspace snapshot; no parser/API behavior changes in this role.",
+  "sourceFiles": [
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "sha256": "704ccb0333624e76ea4a911713553731062c00ba9d25f7510adb45109902bad4",
+      "lines": "128-303",
+      "relevance": "ImageGalleryControl props, parser call, state, interactions and exact JSX; also adjacent ImageControl legacy URL prop and parser call"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "sha256": "f97bfb6101a522ebe190ac00b1d4f25751c513bae4dfdf434ed95243761decb9",
+      "lines": "1-13",
+      "relevance": "Editor-only barrel exposes the named export"
+    },
+    {
+      "path": "apps/cms/src/components/editor/field-control.tsx",
+      "sha256": "9766bd50c2d52e30094a9e4315d46623ce49d03445b2a91c99ba9e9c06ed8322",
+      "lines": "34-55,139-215",
+      "relevance": "FieldControl public props and production FormField/composite caller"
+    },
+    {
+      "path": "packages/cms-schema/src/types.ts",
+      "sha256": "779269efd6c8a363bf0753d707937a8f5f2e694fa5d60b728c0e099f06fd848c",
+      "lines": "154-184",
+      "relevance": "ImageField and ImageGalleryField schemas; gallery limits are publish-time validation rules"
+    },
+    {
+      "path": "packages/cms-schema/src/images.ts",
+      "sha256": "ac1867857d29fcbc43a824aec8de32446429f553316000315382715b52654d87",
+      "lines": "10-18,80-123,133-187",
+      "relevance": "ImageValue shape, single-image raw URL parser, gallery parser and canonical serializer"
+    },
+    {
+      "path": "packages/cms-schema/src/images.test.ts",
+      "sha256": "ec9f79d56c338d7c41a1b0b1bdc56e9ca4ae9e8826d85b8d6624fa79c8b696e6",
+      "lines": "72-100",
+      "relevance": "Existing parser expectations including raw gallery URL -> [] at line 86"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-drop-zone.tsx",
+      "sha256": "8bf494e058230add0fb65758d8f60b386aa65e8fbaf4305cd84abb1ff9610195",
+      "lines": "8-142",
+      "relevance": "Dropzone API, 112px minimum, visual tokens and file acceptance"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "sha256": "824cc9f373a549df70f9ca936dd3a8b87d809b66f7526d1e87e6c79055a9ec2e",
+      "lines": "10-162",
+      "relevance": "Gallery row composition and item controls"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "sha256": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+      "lines": "9-200",
+      "relevance": "ImageCard frame, responsive layout, actions and states"
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "lines": "9-78",
+      "relevance": "CMS semantic colors, fonts, type scale and radius tokens"
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls/fixtures.ts",
+      "sha256": "2bf5d00a91c29c046bead1f0b31c32f824f78e7c0f09371271edd5d32b041627",
+      "lines": "34-39,78-81",
+      "relevance": "Gallery demo field and populated sample"
+    },
+    {
+      "path": "apps/cms/src/screens/field-controls-page.tsx",
+      "sha256": "fcdbca5b96ff542b3384fdbc5c6addef09439d486597734e1afa28a33576e1ac",
+      "lines": "15-115,159-180",
+      "relevance": "Interactive demo caller and local upload implementation"
+    },
+    {
+      "path": "apps/cms/src/components/editor/structured-control.tsx",
+      "sha256": "a9c86a2605ff14da585f7b695e38d90e26ac3aad9bc9a934e846839b7419d095",
+      "lines": "217-255",
+      "relevance": "Nested gallery caller in structured/repeated object fields"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b",
+      "lines": "925-934",
+      "relevance": "Record editor passes upload callbacks to FieldControl"
+    }
+  ],
+  "publicApi": {
+    "export": "Named export ImageGalleryControl from apps/cms/src/components/atoms/image-controls.tsx; re-exported by the editor-only barrel apps/cms/src/components/atoms/editor.ts:9.",
+    "implementationPath": "apps/cms/src/components/atoms/image-controls.tsx",
+    "propTypeExported": false,
+    "kind": "Controlled React composite field control; it has no children prop, render prop, or slot API.",
+    "ownership": "Parses the supplied gallery value and renders the upload/card states. Upload persistence, value serialization and record mutation belong to the caller."
+  },
+  "props": [
+    {
+      "name": "field",
+      "type": "ImageGalleryField",
+      "required": true,
+      "used": "Reads accept, label and maxItems. minItems/required/helpText are handled by field or publish flows."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "currentComment": "Stored value: ImageValue[] JSON (or empty); legacy plain URLs are supported only by ImageControl.",
+      "used": "Passed to parseImageGallery(value). Canonical persisted format is an ImageValue[] JSON string; the component accepts an empty string as empty."
+    },
+    {
+      "name": "inputIdBase",
+      "type": "string",
+      "required": true,
+      "used": "Base for the add input, per-item replace inputs and rejection-note IDs."
+    },
+    {
+      "name": "isUploading",
+      "type": "boolean",
+      "required": true,
+      "used": "Shows FileDropZone upload state; disables its input, prevents card dragging and omits replace/delete handlers."
+    },
+    {
+      "name": "onAddFiles",
+      "type": "(files: File[]) => void",
+      "required": true,
+      "used": "Receives accepted files from the multi-file dropzone."
+    },
+    {
+      "name": "onReplaceItem",
+      "type": "(index: number, file: File) => void",
+      "required": true,
+      "used": "Receives a replacement file and card index."
+    },
+    {
+      "name": "onRemoveItem",
+      "type": "(index: number) => void",
+      "required": true,
+      "used": "Receives removed card index."
+    },
+    {
+      "name": "onAltChange",
+      "type": "(index: number, alt: string) => void",
+      "required": true,
+      "used": "Receives changed alt text and card index."
+    },
+    {
+      "name": "onReorder",
+      "type": "(fromIndex: number, toIndex: number) => void",
+      "required": true,
+      "used": "Receives reorder indices from keyboard or native drag-and-drop."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "used": "Omits uploader and upload notices, disables card dragging, hides edit actions, and shows “No images” for an empty gallery."
+    }
+  ],
+  "dataContract": {
+    "fieldType": "ImageGalleryField from packages/cms-schema/src/types.ts:178-184; `minItems` and `maxItems` are documented as publish-time rules.",
+    "canonicalStoredValue": "ImageValue[] JSON string. serializeImageGallery always emits a compact JSON array string, including \"[]\" for no images. The component prop comment permits empty string for an empty value.",
+    "parser": "parseImageGallery in packages/cms-schema/src/images.ts:139-179 returns [] for empty or malformed input. It parses canonical JSON array strings; it also accepts live arrays/records for import/draft callers and JSON-encoded single values. A raw, non-JSON URL string returns [].",
+    "legacyUrlDistinction": "ImageControl separately calls parseImageValue, whose documented and implemented legacy behavior maps a raw non-JSON URL to {src:url}. ImageGalleryControl does not have that legacy URL behavior.",
+    "testEvidence": "packages/cms-schema/src/images.test.ts:85-86 already asserts parseImageGallery(\"https://cdn.test/a.png\") deep-equals []. This role did not run tests.",
+    "limits": "ImageGalleryControl uses only field.maxItems to set atMax and disable the add dropzone/show helper text. ImageGalleryField.minItems is not enforced or displayed here; schema source defines these as publish-time rules."
+  },
+  "realComposition": {
+    "primaryCaller": "apps/cms/src/components/editor/field-control.tsx:159-214. For image-gallery, FieldControl wraps ImageGalleryControl with FormField and maps its callbacks to its parent. The parent supplies field label, help text/error and required state.",
+    "recordEditor": "apps/cms/src/components/editor/record-editor.tsx:925-934 passes gallery upload actions into FieldControl.",
+    "demoCaller": "apps/cms/src/screens/field-controls-page.tsx:159-180 renders FieldControl for the interactive field-control demo. Fixture gallery at apps/cms/src/screens/field-controls/fixtures.ts:36-39 uses accept=image/* and maxItems=4; sample at :78-81 has two images.",
+    "nestedCaller": "apps/cms/src/components/editor/structured-control.tsx:217-255 can render a gallery child FieldControl inside structured/repeated object editing, with scoped upload callbacks.",
+    "settingsCallers": "Site and page settings also use the shared FieldControl (site-settings-view.tsx:189 and page-settings-view.tsx:259); gallery rendering is conditional on the supplied field type.",
+    "assemblyDependencies": [
+      "FileDropZone (apps/cms/src/components/atoms/file-drop-zone.tsx:8-142)",
+      "ImageCard (apps/cms/src/components/atoms/image-card.tsx:10-162)",
+      "AssetTile.* composed by ImageCard (apps/cms/src/components/atoms/asset-tile.tsx:9-200)",
+      "ImageIcon from lucide-react"
+    ],
+    "outerFieldLabel": "FormField label/help/error are owned by FieldControl caller, not ImageGalleryControl."
+  },
+  "renderedStructure": {
+    "componentSourceLines": "apps/cms/src/components/atoms/image-controls.tsx:225-303",
+    "sourceJSX": "  return (\n    <div className=\"grid gap-2\" ref={setRootRef}>\n      <div aria-live=\"polite\" className=\"sr-only\">\n        {announcement}\n      </div>\n\n      {readOnly ? null : (\n        <div className=\"grid gap-1.5\">\n          <FileDropZone\n            accept={field.accept}\n            describedBy={hasRejectedFile ? rejectedNoteId(inputIdBase) : undefined}\n            icon={<ImageIcon aria-hidden=\"true\" className=\"text-cms-muted\" size={20} />}\n            inputId={`${inputIdBase}-add`}\n            browseButtonRef={setBrowseRef}\n            disabled={atMax}\n            isUploading={isUploading}\n            multiple\n            onFiles={(files) => {\n              setHasRejectedFile(false);\n              rememberFocus(\"alt\");\n              onAddFiles(files);\n            }}\n            onRejected={() => setHasRejectedFile(true)}\n            subtitle=\"or click to browse for files\"\n            title={atMax ? `Maximum of ${field.maxItems} images reached` : items.length === 0 ? \"Drag your images here\" : \"Drag more images here\"}\n          />\n          <AssetTile.RejectedNote id={rejectedNoteId(inputIdBase)} visible={hasRejectedFile} />\n        </div>\n      )}\n      {atMax && !readOnly ? (\n        <p className=\"m-0 text-ui text-cms-subtle\">\n          Maximum of {field.maxItems} image{field.maxItems === 1 ? \"\" : \"s\"} reached — remove one to add another.\n        </p>\n      ) : null}\n\n      {items.length > 0 ? (\n        <div className=\"grid gap-2\" role=\"list\" aria-label={`${field.label} images`}>\n          {items.map((image, index) => {\n            const occurrence = (keyOccurrences.get(image.src) ?? 0) + 1;\n            keyOccurrences.set(image.src, occurrence);\n\n            return (\n              <div key={`${image.src}#${occurrence}`} role=\"listitem\">\n                <ImageCard\n                  accept={field.accept}\n                  draggable={!readOnly && !isUploading}\n                  image={image}\n                  isDragging={dragIndex === index}\n                  isDropTarget={dropIndex === index && dragIndex !== index}\n                  isUploading={isUploading}\n                  object={`image ${index + 1} of ${items.length}`}\n                  onAltChange={(alt) => onAltChange(index, alt)}\n                  onDelete={isUploading ? undefined : () => {\n                    rememberFocus(\"browse\");\n                    onRemoveItem(index);\n                  }}\n                  onDragEnd={handleDragEnd}\n                  onDragOver={(event) => handleDragOver(index, event)}\n                  onDragStart={(event) => handleDragStart(index, event)}\n                  onDrop={(event) => handleDrop(index, event)}\n                  onMoveKeyDown={(event) => handleKeyDown(index, event)}\n                  onRejected={() => setHasRejectedFile(true)}\n                  onReplace={isUploading ? undefined : (file) => {\n                    rememberFocus(\"alt\");\n                    onReplaceItem(index, file);\n                  }}\n                  positionLabel={`Image ${index + 1} of ${items.length}`}\n                  rejectedNoteId={hasRejectedFile ? rejectedNoteId(inputIdBase) : undefined}\n                  readOnly={readOnly}\n                  replaceInputId={`${inputIdBase}-${index}`}\n                />\n              </div>\n            );\n          })}\n        </div>\n      ) : readOnly ? <p className=\"m-0 text-ui text-cms-subtle\">No images</p> : null}\n    </div>\n  );\n}",
+    "callerSourceLines": "apps/cms/src/components/editor/field-control.tsx:167-214",
+    "callerJSX": "    return (\n      <FormField\n        error={error}\n        description={field.helpText}\n        label={field.label}\n        required={fieldReadOnly ? undefined : field.required}\n      >\n        {isGallery ? (\n          <ImageGalleryControl\n            field={galleryField}\n            inputIdBase={uploadId}\n            isUploading={uploadingField === field.key}\n            onAddFiles={(files) => onGalleryUpload(galleryField, files)}\n            onAltChange={(index, alt) => {\n              const items = parseImageGallery(storedValue);\n              if (items[index]) {\n                const next = [...items];\n                next[index] = { ...next[index], alt };\n                onUpdateValue(field.key, serializeImageGallery(next));\n              }\n            }}\n            onRemoveItem={(index) => {\n              const items = parseImageGallery(storedValue);\n              onUpdateValue(field.key, serializeImageGallery(items.filter((_, itemIndex) => itemIndex !== index)));\n            }}\n            onReorder={(fromIndex, toIndex) =>\n              onUpdateValue(field.key, serializeImageGallery(moveImageItem(parseImageGallery(storedValue), fromIndex, toIndex)))\n            }\n            onReplaceItem={(index, file) => onGalleryItemUpload(galleryField, index, file)}\n            readOnly={fieldReadOnly}\n            value={String(value ?? \"\")}\n          />\n        ) : (\n          <ImageControl\n            field={imageField}\n            inputId={uploadId}\n            isUploading={uploadingField === field.key}\n            onAltChange={(alt) => {\n              const current = parseImageValue(storedValue);\n              onUpdateValue(field.key, current ? serializeImageValue({ ...current, alt }) : \"\");\n            }}\n            onClear={() => onUpdateValue(field.key, \"\")}\n            onFile={(file) => onAssetUpload(imageField, file)}\n            readOnly={fieldReadOnly}\n            value={String(value ?? \"\")}\n          />\n        )}\n      </FormField>",
+    "description": "Gallery root > screen-reader-only polite reorder announcement > editable-only multi-file dropzone and rejection note > editable-only max hint > ordered role=list ImageCard rows; empty read-only state instead shows “No images”. Empty editable state still has the add dropzone. The control offers no child/slot composition API."
+  },
+  "statesAndInteractions": [
+    {
+      "state": "empty editable",
+      "render": "Dropzone title “Drag your images here”; no card list."
+    },
+    {
+      "state": "populated editable",
+      "render": "Dropzone title “Drag more images here”, then ordered ImageCard rows with editable alt text, Replace and Delete. Cards are draggable when not uploading."
+    },
+    {
+      "state": "read only with images",
+      "render": "No dropzone, rejected note or max hint; cards show existing alt text and omit edit actions. Cards are not draggable."
+    },
+    {
+      "state": "read only empty",
+      "render": "Subtle “No images” message."
+    },
+    {
+      "state": "at maxItems",
+      "render": "Dropzone title “Maximum of N images reached”; file input and Browse button disabled; helper says “Maximum of N images reached — remove one to add another.” Existing cards remain editable/removable unless uploading or read-only."
+    },
+    {
+      "state": "uploading",
+      "render": "Dropzone replaces icon, title, subtitle and Browse button with Loader2 and “Uploading…”. Cards stay present; dragging stops and Replace/Delete handlers are omitted. Alt input remains available when not read-only."
+    },
+    {
+      "state": "rejected file",
+      "render": "Inline role=alert text “That file type isn’t accepted here.” The add Browse button points to the note using aria-describedby. Mixed batches pass valid files and also show a rejection notice."
+    },
+    {
+      "state": "dragged card",
+      "render": "Dragged card gets opacity 50%; current drop target uses accent border."
+    },
+    {
+      "interaction": "keyboard reorder",
+      "detail": "Card root handles ArrowUp/ArrowDown only when the card itself is the event target. It prevents default, skips same/out-of-range destinations, calls onReorder and announces “Image N moved to position M of K” via aria-live=polite."
+    },
+    {
+      "interaction": "native drag reorder",
+      "detail": "Whole card is draggable, with no dedicated handle. Starting a drag on button/input/label/link is prevented. Drag payload is the text/plain index; drop calls onReorder; drag end clears transient dragged/target state."
+    },
+    {
+      "interaction": "file acceptance",
+      "detail": "FileDropZone filters files using field.accept. Gallery uses multiple selection; valid files are sent to onAddFiles, and onRejected is called if any selected/dropped files fail the accept filter."
+    },
+    {
+      "interaction": "focus restoration",
+      "detail": "Internal useMediaActionFocus restores focus to the first data-asset-alt-text input after add/replace, or Browse after remove, only while focus has not moved elsewhere. Unchanged-value upload failure clears pending restoration."
+    }
+  ],
+  "visualContract": {
+    "width": "ImageGalleryControl itself has no width or max-width class. It fills the caller FormField width; dropzone and card rows follow parent width.",
+    "height": "Content-driven/HUG. Gallery root/list/card have no fixed height. FileDropZone has source minimum 112px (min-h-28), plus 16px vertical padding. Card height follows content; image preview preserves its aspect ratio.",
+    "responsive": "AssetTile.Root changes from two columns to a single stacked column at max-width:520px. Its image preview on narrow widths uses width min(160px, 160px*aspectRatio) and preserves ratio. Gallery itself remains a vertical stack.",
+    "spacingPx": {
+      "galleryRootGap": 8,
+      "dropzoneAndRejectedNoteGap": 6,
+      "dropzoneInternalGap": 4,
+      "dropzonePaddingX": 16,
+      "dropzonePaddingY": 16,
+      "imageListGap": 8,
+      "assetCardGap": 8,
+      "assetCardPadding": 8,
+      "assetDetailsGap": 6,
+      "assetActionGap": 6
+    },
+    "type": {
+      "family": "Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif",
+      "ui": "11.5px / 16px",
+      "weights": "Dropzone title, card title and field labels use medium weight."
+    },
+    "radius": "rounded-cms = 4px",
+    "sourceTokens": [
+      "cms-bg #1A1A19",
+      "cms-surface #232323",
+      "cms-raised #2E2E2D",
+      "cms-track #525252",
+      "cms-text #EFEFEE",
+      "cms-muted #A8A8A7",
+      "cms-subtle #9A9A98",
+      "cms-accent #2064EC",
+      "cms-danger #e4715c"
+    ],
+    "icons": "ImageIcon=20px, dropzone Upload=12px, Loader2=20px; actual source uses Lucide icons.",
+    "tokenSource": "apps/cms/src/theme.css:9-78 defines CMS semantic tokens. Tailwind numeric spacing uses the compact 4px grid."
+  },
+  "layoutTranslationConstraints": {
+    "sourceLayout": "Source uses CSS grid for the gallery root/list and AssetTile card internals.",
+    "figmaLayout": "Per coordination contract, use nested horizontal/vertical Auto Layout for grid-like patterns; do not use Figma GRID. Preserve width fill and source-backed content height/minimums.",
+    "doNotInvent": "No children slot, visible reorder handle, minItems draft warning, or empty thumbnail placeholder belongs to this component."
+  },
+  "acceptanceChecks": [
+    "Show the core empty editable, populated editable, read-only populated and read-only empty forms; maxItems and uploading can be documented as conditional states.",
+    "Keep gallery/list/card height content-driven. Dropzone alone has its source 112px minimum; it grows if wrapped content needs more room.",
+    "Gallery/card rows fill available caller width. ImageCard preview stacks over details at <=520px.",
+    "Populated example is an ordered vertical list of ImageCard instances with 8px rhythm; do not invent a reorder handle or slot API.",
+    "Record exact component props/callbacks, maxItems/readOnly/upload/rejection behavior and keyboard/native drag reorder.",
+    "Use CMS token identifiers and 11.5px/16px UI text. Preserve parser distinction: raw gallery URL yields []; only single-image ImageControl accepts legacy raw URLs."
+  ],
+  "roleNotes": [
+    "Source and schema inspected read-only for this resumed contract.",
+    "No tests were run or added, per task instruction.",
+    "Parser behavior and component API remain unchanged; only the previously authorized prop-comment correction is present in the product source."
+  ]
+}

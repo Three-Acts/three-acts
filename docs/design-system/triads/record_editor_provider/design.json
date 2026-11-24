@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_provider",
+  "role": "design",
+  "status": "verified_pass",
+  "authority": "Scoped documentation-only Figma change; no source code or global design ledger changes.",
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/record_editor_provider/code.json",
+    "sha256": "be0f8e87ba864f3cee6c97b8a12d84e3cdafa850421416d06cf7774e44c4cc34"
+  },
+  "manifest": {
+    "kind": "public part",
+    "figmaKeys": [],
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor.tsx"
+    ]
+  },
+  "summary": "Documented RecordEditor.Provider as a headless context boundary in the existing RecordEditor family description. Did not create a Provider master, visual specimen, or extra JSX example.",
+  "inspectedIds": {
+    "page": "6:271",
+    "familyBoard": "69:404",
+    "descriptionText": "69:411",
+    "codeExample": "69:412",
+    "rootSpecimen": "69:417",
+    "headerSpecimen": "69:452",
+    "footerSpecimen": "69:470",
+    "detailsSpecimen": "69:480"
+  },
+  "changedIds": [
+    "69:411"
+  ],
+  "createdIds": [],
+  "removedIds": [],
+  "documentationPatch": {
+    "nodeId": "69:411",
+    "before": "Context-driven editor parts for record header/footer and system details; parts require workspace/editor source and Root/Scope context. Keys are Figma labels for exported Header/Footer and component-managed details region. EditorHeader hugs/wraps content; no fixed 40px height. RecordEditor.Details is exported; RecordEditor.Content includes Fields, Relations, and Details by default, so do not duplicate Details unless supplying custom Content children.",
+    "after": "Workspace source is the default; screen-owned records pass an EditorSource through <RecordEditor.Provider source={source}>. Provider requires source: EditorSource and children: ReactNode; explicit source wins. It adds no DOM, visual props, or editor UI context. Root/Scope supply that separately. Header/Footer and Details map exported parts; Header wraps without fixed height. Content includes Fields, Relations, and Details by default.",
+    "publicApi": {
+      "props": {
+        "source": "Required EditorSource",
+        "children": "Required ReactNode"
+      },
+      "sourceBehavior": "The explicit source wins over the workspace-derived fallback and is forwarded as the EditorSourceContext value.",
+      "rendering": "No DOM node, visual props, or visual states are rendered.",
+      "contextBoundary": "Provider supplies EditorSourceContext only; Root or Scope separately supplies EditorUiContext."
+    }
+  },
+  "sourceParity": {
+    "workspaceDefault": "Normal workspace use can omit Provider because useEditorSource falls back to the workspace source.",
+    "screenOwnedSession": "A screen-owned session can pass its EditorSource via Provider source and compose Root or Scope as needed.",
+    "children": "Provider renders children unchanged; no named slots or render prop.",
+    "noAdditionalProps": "No className, ref, variant, size, or DOM wrapper were documented or invented."
+  },
+  "styleAndTokens": {
+    "newBindings": [],
+    "newTokens": [],
+    "existingTypography": "Preserved the existing Inter Regular documentation text style; no token or shared style was mutated."
+  },
+  "statePatch": {
+    "figmaState": "No component-state mapping patch: the manifest has no figmaKeys and Provider has no visual master. The existing documentation text node update is recorded above; global figma-state.json was not edited."
+  },
+  "visualEvidence": {
+    "screenshot": "Captured inline from the official Figma `use_figma` call after the text mutation (family board 69:404).",
+    "screenshotResult": "The updated description fits its existing 984 × 48 px text area; the adjacent code example and component specimens remain unchanged and visible.",
+    "checks": [
+      "Re-read description text from node 69:411 after mutation.",
+      "Confirmed family board children/specimens were left unchanged.",
+      "Confirmed no new Provider visual master or instance was created."
+    ]
+  },
+  "figmaSessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+  "limitations": [
+    "Provider API details are documented as descriptive text only; the API has no standalone visual specimen by design.",
+    "Full type and caller details remain in the code contract artifact."
+  ],
+  "verificationArtifact": "/tmp/three-acts-figma-triads/record_editor_provider/verify.json"
+}

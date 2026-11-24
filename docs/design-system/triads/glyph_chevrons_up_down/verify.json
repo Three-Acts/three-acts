@@ -1,0 +1,136 @@
+{
+  "artifact": "verify",
+  "task": "glyph_chevrons_up_down",
+  "status": "PASS",
+  "summary": "Independent source comparison and page-scoped live Figma inspection confirm the existing ChevronsUpDown master preserves both Lucide paths, its 16×16 bounds, 1px rounded strokes, and shared foreground variable binding.",
+  "verifiedAt": "2026-11-07",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "method": "Read-only official use_figma inspection under the registered Icons page scope; the live node was also rendered inline at scale 4. A focused follow-up read traversed the component subtree after the initial direct-child query did not expose nested vectors.",
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "requestedScope": "KYhh7BX4OwVVbUPkaRwN7Z/46:79",
+    "requestedPageId": "46:79",
+    "actualAncestorPage": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "target": {
+      "id": "17:23",
+      "name": "Icon/ChevronsUpDown",
+      "type": "COMPONENT",
+      "key": "7d2c7ac2b8f2c544712dac9c1aeb2733f570f552",
+      "width": 16,
+      "height": 16,
+      "componentPropertyDefinitions": {}
+    },
+    "ancestry": [
+      {
+        "id": "17:23",
+        "type": "COMPONENT",
+        "name": "Icon/ChevronsUpDown"
+      },
+      {
+        "id": "47:19",
+        "type": "FRAME",
+        "name": "Icon/ChevronsUpDown"
+      },
+      {
+        "id": "102:910",
+        "type": "FRAME",
+        "name": "Icon row 1"
+      },
+      {
+        "id": "47:12",
+        "type": "FRAME",
+        "name": "Icon catalog"
+      },
+      {
+        "id": "47:2",
+        "type": "FRAME",
+        "name": "Icons"
+      },
+      {
+        "id": "46:79",
+        "type": "PAGE",
+        "name": "Icons"
+      }
+    ],
+    "vectors": [
+      {
+        "id": "17:25",
+        "x": 4.666654109954834,
+        "y": 10,
+        "width": 6.666666507720947,
+        "height": 3.3333332538604736,
+        "pathData": "M 0 0 L 3.3333332538604736 3.3333332538604736 L 6.666666507720947 0",
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "boundColorVariable": {
+          "id": "VariableID:6:216",
+          "name": "color/text",
+          "collection": "Theme"
+        }
+      },
+      {
+        "id": "17:26",
+        "x": 4.666654109954834,
+        "y": 2.666672945022583,
+        "width": 6.666666507720947,
+        "height": 3.3333332538604736,
+        "pathData": "M 0 3.3333332538604736 L 3.3333332538604736 0 L 6.666666507720947 3.3333332538604736",
+        "strokeWeight": 1,
+        "strokeCap": "ROUND",
+        "strokeJoin": "ROUND",
+        "boundColorVariable": {
+          "id": "VariableID:6:216",
+          "name": "color/text",
+          "collection": "Theme"
+        }
+      }
+    ],
+    "references": {
+      "instancesReferencingTargetOnIconsPage": [],
+      "scopeNote": "The registered read was page-scoped to Icons; cross-page component instances were not enumerated. The stable master ID and component key were confirmed directly."
+    },
+    "screenshot": {
+      "evidence": "Live component screenshot rendered inline at scale 4 during the first read.",
+      "observation": "Both opposing chevrons render intact and centered within the 16×16 component bounds."
+    },
+    "changedNodeIds": [],
+    "createdNodeIds": [],
+    "mutatedNodeIds": []
+  },
+  "sourceComparison": {
+    "source": {
+      "package": "lucide-react@1.43.0",
+      "export": "ChevronsUpDown",
+      "path": "node_modules/lucide-react/dist/esm/icons/chevrons-up-down.mjs",
+      "viewBox": "0 0 24 24",
+      "defaultSize": "24×24",
+      "defaultStrokeWidth": 2,
+      "stroke": "currentColor",
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round",
+      "paths": [
+        "m7 15 5 5 5-5",
+        "m7 9 5-5 5 5"
+      ]
+    },
+    "liveMapping": "Both native vector paths match the source commands in order after scaling 16/24 (2/3). The down path maps to local M0 0 → L3.333 3.333 → L6.667 0 at x≈4.667,y=10; the up path maps to M0 3.333 → L3.333 0 → L6.667 3.333 at x≈4.667,y≈2.667.",
+    "status": "Design ahead of source sizing: the source defaults to 24×24 with strokeWidth 2; the sole product callsite is size={13} in apps/cms/src/components/atoms/select.tsx. The catalog master is intentionally 16×16 with 1px optical strokes. React currentColor inherits caller styling, while the catalog binds its strokes to the shared foreground variable."
+  },
+  "checks": {
+    "actualPageAncestryAndScope": "PASS — live ancestry terminates at PAGE 46:79 (Icons), matching the requested registered scope.",
+    "stableComponentIdentityAndReferences": "PASS — node 17:23 remains the named COMPONENT with stable key 7d2c7ac2b8f2c544712dac9c1aeb2733f570f552 and unchanged catalog ancestry; there are no references to it on the Icons page. Cross-page instance count is not asserted.",
+    "sourcePrimitiveCountAndPathOrder": "PASS — two live VECTOR nodes 17:25 and 17:26 preserve the two source paths in order under the 2/3 scale transform.",
+    "canonicalBoundsAndOpticalStroke": "PASS — component bounds are 16×16; each path has strokeWeight 1, ROUND caps and joins.",
+    "sharedForegroundAlias": "PASS — both vector stroke paints bind to Theme collection variable VariableID:6:216 / color/text.",
+    "actualRender": "PASS — inline scale-4 live screenshot shows both chevrons intact and centered.",
+    "sourceDesignReconciliation": "PASS — source 24×24 / strokeWidth 2, product size={13}, Figma 16×16 / 1px, and source currentColor behavior are distinguished accurately; the catalog remains Design ahead.",
+    "readOnlyOwnership": "PASS — verification made no node, variable, style, or source changes."
+  },
+  "findings": []
+}

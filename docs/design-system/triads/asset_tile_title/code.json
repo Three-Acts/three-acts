@@ -1,0 +1,99 @@
+{
+  "agent": "asset_tile_title_code",
+  "scope": "read_only_source_and_contract_research",
+  "component": {
+    "name": "AssetTile.Title",
+    "kind": "public part of a compound export",
+    "sourcePath": "apps/cms/src/components/atoms/asset-tile.tsx",
+    "sourceLines": "2, 80-82, 188-201",
+    "implementationSymbol": "function Title({ children }: { children: ReactNode })",
+    "publicMember": "AssetTile.Title",
+    "publicExport": "export const AssetTile = { Root, Preview, Icon, Details, Title, Meta, Caption, Actions, Replace, Delete, OpenLink, RejectedNote }",
+    "exportBoundary": "Title and its inline props type are module-private. The supported public entry is the Title property on the exported AssetTile object, re-exported from apps/cms/src/components/atoms/editor.ts:6. Do not invent a standalone named Title export or a separate exported TitleProps type."
+  },
+  "publicContract": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Content placed inside the paragraph. The JSX prop is required by the function parameter type, although ReactNode itself includes null and undefined."
+      }
+    ],
+    "childrenAndSlots": {
+      "children": "One required children prop typed ReactNode. The implementation renders it directly inside a paragraph.",
+      "namedSlots": "None. No title, label, className, truncation, or other named props are accepted. It does not validate or transform its children.",
+      "composition": "AssetTile.Title is commonly placed in AssetTile.Details by callers. It is an independent wrapper and does not own or enforce the surrounding Details composition."
+    },
+    "semantics": "Renders a <p> paragraph. It is not a heading, link, button, or interactive control."
+  },
+  "sourceSizingAndTokens": {
+    "layout": "Block paragraph with normal block width behavior; no explicit width, height, min-width, max-width, padding, or gap is set by Title. In the observed call sites, a surrounding div supplies min-w-0 px-0.5 to allow content to shrink and adds 2px horizontal padding. That wrapper spacing is caller-owned, not part of AssetTile.Title.",
+    "height": "No fixed or minimum height. Its one-line text style has 16px line-height; rendered height follows the font metrics and line box.",
+    "truncation": "Tailwind truncate applies overflow:hidden, text-overflow:ellipsis, and white-space:nowrap. Long text is clipped to one line with an ellipsis when the available width is constrained. No responsive breakpoint or alternate title state exists.",
+    "spacing": [
+      {
+        "class": "m-0",
+        "effect": "Zeroes the paragraph's default margins."
+      }
+    ],
+    "typography": {
+      "class": "text-ui",
+      "variable": "--text-ui / --text-ui--line-height",
+      "value": "11.5px / 16px",
+      "evidence": "apps/cms/src/theme.css:63-64"
+    },
+    "fontWeight": {
+      "class": "font-medium",
+      "value": "Tailwind font-weight 500"
+    },
+    "textColor": {
+      "class": "text-cms-text",
+      "variable": "--color-cms-text",
+      "currentValue": "#EFEFEE",
+      "evidence": "apps/cms/src/theme.css:23"
+    },
+    "fontFamily": "Inherited from the CMS root sans stack: Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif (apps/cms/src/theme.css:10; apps/cms/src/styles.css:7). Title does not set its own font family.",
+    "noOtherTokens": "No border, background, radius, icon, state, or interaction token is applied by Title."
+  },
+  "interactionAndAccessibility": {
+    "behavior": "Stateless text wrapper. No event handlers, tab stop, focus style, click behavior, tooltip, or state-dependent styling.",
+    "accessibility": "Native paragraph semantics. There is no aria-label/title prop; the text child is the paragraph's content. CSS truncation may visually shorten long filenames, while the full child remains in the DOM."
+  },
+  "truthfulJsx": {
+    "sourceImplementation": "function Title({ children }: { children: ReactNode }) {\n  return <p className=\"m-0 truncate text-ui font-medium text-cms-text\">{children}</p>;\n}",
+    "minimalPublicUsage": "<AssetTile.Title>{fileName}</AssetTile.Title>",
+    "callerComposition": "<AssetTile.Details>\n  <div className=\"min-w-0 px-0.5\">\n    <AssetTile.Title>{fileName}</AssetTile.Title>\n  </div>\n</AssetTile.Details>"
+  },
+  "callerEvidence": [
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "117-121",
+      "supports": "Image card uses Title with fileName inside a caller-owned min-w-0 px-0.5 wrapper in Details."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "73-77, 166-170",
+      "supports": "Video and file tiles use the same Title/fileName composition and wrapper."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "170-174",
+      "supports": "Populated AssetField uses Title with fileName in the same caller-owned wrapper."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/editor.ts",
+      "lines": "5-8",
+      "supports": "AssetTile is re-exported through the editor-only atoms entry alongside image/media control callers."
+    }
+  ],
+  "acceptanceChecks": [
+    "Represent only AssetTile.Title, the compound object's public member; do not create a standalone Title export or extra prop API.",
+    "Show a required ReactNode child rendered in native paragraph semantics.",
+    "Use the source typography and theme aliases: text-ui at 11.5px/16px, medium weight 500, and cms-text (#EFEFEE).",
+    "Preserve zero paragraph margins and single-line ellipsis truncation; do not add a fixed height, padding, border, or interaction.",
+    "Keep Details/wrapper spacing as caller composition rather than attributing it to the Title part.",
+    "Scope the design work to the Title part and its unique documentation; AssetTile family introduction and composed example are owned by the family composition task."
+  ],
+  "verification": "Read-only inspection of source and actual callers. No product source, Figma content, tests, or build output changed or run."
+}

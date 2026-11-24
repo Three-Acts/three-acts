@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "task": "asset_tile_icon",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for AssetTile.Icon. No product source or Figma content was changed.",
+  "manifest": {
+    "id": "asset_tile_icon",
+    "kind": "public part",
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/asset-tile.tsx"
+    ],
+    "sourceScope": "Inspected asset-tile.tsx and only direct AssetTile.Icon callers in asset-field.tsx, image-card.tsx, and media-controls.tsx. No Figma calls or product edits."
+  },
+  "api": {
+    "kind": "AssetTile compound part: full-size centered child wrapper",
+    "export": {
+      "compoundExport": "AssetTile",
+      "compoundExportPath": "apps/cms/src/components/atoms/asset-tile.tsx:188-201",
+      "partName": "AssetTile.Icon",
+      "partImplementation": "Icon",
+      "partPath": "apps/cms/src/components/atoms/asset-tile.tsx:72-74",
+      "namedPartExport": false,
+      "usage": "Icon is a property of the exported AssetTile object. The implementation function is module-private and is not separately named-exported. The AssetTile compound export is re-exported by apps/cms/src/components/editor/editor.ts."
+    },
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "meaning": "Caller-owned content placed in the center of the wrapper. In observed usage this is a Lucide SVG icon element; ReactNode also permits null."
+      }
+    },
+    "childrenOrSlots": "Required children only. No built-in glyph, icon-name prop, named slot, className, ref, event props, accessibility props, size prop, or additional wrapper options. The name AssetTile.Icon describes its common use, not an included icon element.",
+    "exactRenderedJsx": "function Icon({ children }: { children: ReactNode }) {\n  return <div className=\"grid h-full w-full place-items-center\">{children}</div>;\n}"
+  },
+  "visibilityAndFigmaMapping": {
+    "publicSurface": "The part is a public compound-object member at AssetTile.Icon, but its implementation function is internal to asset-tile.tsx.",
+    "visibleOutput": "It renders a full-size centering wrapper in the parent's Preview. The wrapper has no independent decoration or contents; the visible glyph is always supplied by the caller in observed uses.",
+    "figmaMapping": "The task manifest intentionally has no Figma key or node for AssetTile.Icon. There is no standalone exported glyph/master to map. Treat the centering behavior as an internal slot/wrapper represented within an actual AssetTile composition when needed; do not invent a glyph, independent Icon master, or new API.",
+    "distinguishFromGlyph": "Caller children reuse glyphs such as Image, Film, and FileText. Those glyph assets are separate icon-system components and are not part of the AssetTile.Icon implementation."
+  },
+  "sizingAndTokens": {
+    "sourceClasses": [
+      "grid",
+      "h-full",
+      "w-full",
+      "place-items-center"
+    ],
+    "geometry": "The wrapper fills the available Preview width and height (100% x 100%), uses CSS Grid, and centers its children on both axes. It declares no intrinsic/fixed dimensions, min/max size, padding, gap, breakpoint behavior, or aspect ratio of its own. Its geometry is inherited from the parent Preview.",
+    "tokens": "No semantic color, typography, border, radius, or spacing tokens are applied by this wrapper. h-full/w-full are 100% sizing utilities; grid/place-items-center define layout. The caller often gives its glyph text-cms-muted, which maps to --color-cms-muted (#A8A8A7) in apps/cms/src/theme.css:24; that color belongs to the child, not AssetTile.Icon.",
+    "observedChildSizing": "Direct callers provide Lucide SVGs with size={22} or renderKindIcon(kind, 22). The 22px icon size is an explicit caller choice and is not imposed by AssetTile.Icon.",
+    "typography": "None."
+  },
+  "interactionAndAccessibility": {
+    "wrapper": "A plain div with no role, ARIA attributes, focusability, event handlers, state, or built-in interaction.",
+    "child": "Accessibility and behavior belong to children. Observed Lucide glyphs use aria-hidden=true because nearby accessible text/labels identify the asset."
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx:66-72",
+      "kind": "video asset tile",
+      "fact": "VideoControl places a caller-supplied 22px Film glyph inside AssetTile.Icon within AssetTile.Preview. The SVG child has aria-hidden=true and text-cms-muted.",
+      "jsx": "<AssetTile.Preview>\n  <AssetTile.Icon>\n    <Film aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n  </AssetTile.Icon>\n</AssetTile.Preview>"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx:159-165",
+      "kind": "file asset tile",
+      "fact": "FileControl uses the same wrapper with a caller-supplied 22px FileText glyph. The wrapper itself remains unchanged.",
+      "jsx": "<AssetTile.Preview>\n  <AssetTile.Icon>\n    <FileText aria-hidden=\"true\" className=\"text-cms-muted\" size={22} />\n  </AssetTile.Icon>\n</AssetTile.Preview>"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx:46-56,144-170",
+      "kind": "single-asset fallback",
+      "fact": "renderKindIcon(kind, 22) returns ImageIcon, Film, or FileText with aria-hidden=true and text-cms-muted. AssetControl places that element in AssetTile.Icon for fallback/error or non-image/video content; successful image/video media bypasses Icon.",
+      "jsx": "<AssetTile.Preview>\n  {kind === \"image\" && !mediaFailed ? (\n    <img alt=\"\" className=\"size-full object-cover\" onError={() => setMediaFailed(true)} src={value} />\n  ) : kind === \"video\" && !mediaFailed ? (\n    <video className=\"size-full object-contain\" muted onError={() => setMediaFailed(true)} playsInline preload=\"metadata\" src={value} />\n  ) : (\n    <AssetTile.Icon>{renderKindIcon(kind, 22)}</AssetTile.Icon>\n  )}\n</AssetTile.Preview>"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx:97-115",
+      "kind": "gallery image failure fallback",
+      "fact": "ImageCard uses AssetTile.Icon around a 22px ImageIcon only after the image reports a load failure. A successful image is rendered directly in Preview."
+    }
+  ],
+  "designAcceptance": [
+    "Keep the source API as AssetTile.Icon with required ReactNode children only; do not add icon props, size props, classes, or behaviors.",
+    "Do not create a standalone glyph/master for this wrapper. The manifest has no Figma node key; if its centering role is shown, show it only as the internal child wrapper in a real Preview composition.",
+    "Use caller-owned 22px glyphs only as examples, clearly separate from the wrapper's own contract; observed children are Image, Film, and FileText in muted color.",
+    "Preserve full available width and height with centered child placement. Do not claim fixed wrapper dimensions, typography, colors, borders, or responsive behavior.",
+    "Any visual documentation subtree must remain unique to this part and must not duplicate the AssetTile family's shared intro/composed example."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "72-74",
+      "supports": "Private Icon implementation, required ReactNode children, and exact centering/full-size classes."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "188-201",
+      "supports": "AssetTile compound object exposes Icon as a public property; no standalone named export."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/media-controls.tsx",
+      "lines": "65-72, 159-165",
+      "supports": "Video and file use sites: Preview hosts Icon containing caller-supplied 22px muted SVG glyphs."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-field.tsx",
+      "lines": "46-56, 144-170",
+      "supports": "The actual Image/Film/FileText glyph choices and caller-owned size/color/accessibility, plus Icon fallback use."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "97-115",
+      "supports": "ImageCard uses Icon only for image-load failure and otherwise inserts the image directly in Preview."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "24",
+      "supports": "Semantic muted color alias used on observed caller-supplied glyph children; it is not applied by Icon."
+    }
+  ],
+  "verification": "Read-only source and caller inspection. No product code, Figma content, tests, or build output changed or run."
+}

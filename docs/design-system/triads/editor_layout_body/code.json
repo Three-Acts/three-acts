@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "task": "editor_layout_body",
+  "role": "code",
+  "revision": 2,
+  "status": "source_contract_complete",
+  "authority": "Rebuilt source contract after reboot from current repository files. Product source, Figma content, tests and Git state were not changed.",
+  "sourceRevision": {
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03",
+    "files": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+        "sha256": "5a71375aacb5ba365a39e2795f34b9c58b1cb9064e9a4fbd151d9fdc67277e9c"
+      },
+      {
+        "path": "apps/cms/src/components/atoms/scroll-area.tsx",
+        "sha256": "8bb40f59243f25bd1d9fb1dde03c3bcc5b19b04ece873a0290a603f8cec7dd60"
+      },
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "sha256": "168ba6585da2f73a3daef7159111825d8e232c2788b43e59f6cfab18073b0c9b"
+      },
+      {
+        "path": "apps/cms/src/components/editor/index.ts",
+        "sha256": "903a357cfbd115eed84432b866b29d5f56568b2ff128619549ab43e7fd9e88c8"
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf"
+      }
+    ]
+  },
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "entry": "editor_layout_body",
+    "title": "EditorLayout.Body",
+    "kind": "public part",
+    "sourcePaths": [
+      "apps/cms/src/components/editor/record-editor-layout.tsx"
+    ],
+    "figmaKeys": [],
+    "figmaNodes": {},
+    "ownership": "Body subcomponent/API and its own part documentation/example only. The shared EditorLayout family introduction and assembly belong to the family root triad; Root, Header and Footer details belong to their own triads."
+  },
+  "component": {
+    "publicName": "EditorLayout.Body",
+    "implementation": "Body",
+    "export": {
+      "kind": "named module export",
+      "source": "apps/cms/src/components/editor/record-editor-layout.tsx:64",
+      "barrel": "Not re-exported by apps/cms/src/components/editor/index.ts. That barrel exports the RecordEditor namespace and other standalone editor components, but no EditorLayout namespace or Body symbol.",
+      "consumerSurface": "record-editor.tsx imports the module internally as `* as Layout` and invokes `Layout.Body` inside the consumer-facing RecordEditor.Content. Do not label this as RecordEditor.Body or as an editor-barrel export."
+    },
+    "exactImplementation": "type BodyProps = ComponentPropsWithRef<typeof ScrollArea> & { contentClassName?: string };\n\nexport function Body({ children, className, contentClassName, viewportClassName, ...props }: BodyProps) {\n  const content = useRef<HTMLDivElement>(null);\n  // Base UI decides whether the viewport overflows (and so whether it is a Tab\n  // stop) when the viewport itself resizes or scrolls — not when its content\n  // grows, e.g. a lazy-loaded preview after a tab switch. Re-measure then.\n  useEffect(() => {\n    const element = content.current;\n    const viewport = element?.parentElement;\n    if (!element || !viewport || typeof ResizeObserver === \"undefined\") return;\n    const observer = new ResizeObserver(() => {\n      const overflows = viewport.scrollHeight > viewport.clientHeight || viewport.scrollWidth > viewport.clientWidth;\n      if (overflows !== (viewport.tabIndex === 0)) viewport.dispatchEvent(new Event(\"scroll\"));\n    });\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n  return (\n    <ScrollArea\n      {...props}\n      className={cn(\"min-h-0 flex-1\", className)}\n      viewportClassName={cn(\"[overflow-anchor:none] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-cms-accent max-lg:[#record-editor_&]:overflow-visible!\", viewportClassName)}\n    >\n      <div className={cn(\"relative w-full\", contentClassName)} ref={content}>{children}</div>\n    </ScrollArea>\n  );\n}"
+  },
+  "api": {
+    "kind": "Composable editor body/scroll viewport. It supplies layout and overflow behavior; it does not render record data, fields, headings, or tabs itself.",
+    "props": {
+      "children": "The inherited Base UI ScrollArea.Root children slot. Body passes children through its internal viewport content wrapper. There are no named slots or render props.",
+      "className": "Optional className for the outer ScrollArea.Root, merged after the Body default `min-h-0 flex-1`.",
+      "contentClassName": "Body-specific optional className for the internal `relative w-full` wrapper around children.",
+      "viewportClassName": "Optional className for the actual Viewport, merged after Body's focus/overflow defaults.",
+      "inheritedProps": "BodyProps is ComponentPropsWithRef<typeof ScrollArea> plus contentClassName. ScrollArea accepts Base UI Root props/ref, className, viewportClassName and viewportProps. Body extracts the three class/content props it customizes and forwards remaining Root props to ScrollArea.",
+      "viewportProps": "Passes through ScrollArea props to the actual Viewport. It supports viewport DOM attributes, accessible labels, keyboard/event handlers, a viewport ref, and a separately merged className. The component ref inherited from Root props targets the outer Root.",
+      "classMerge": "Body merges Root classes with cn(`min-h-0 flex-1`, className). It merges its viewport defaults with viewportClassName; ScrollArea then merges `size-full overscroll-contain`, that class string, and viewportProps.className on the viewport. Content merges `relative w-full` with contentClassName."
+    },
+    "childrenOrSlots": "One caller-owned React children slot inside a single internal div wrapper. The wrapper exists for relative positioning and width; Body does not create field groups or transform children.",
+    "stateAndInteraction": "No Body-owned React state or event handlers. A useEffect observes the inner content wrapper with ResizeObserver. When the content resizes, it measures overflow in both axes on the parent viewport. If the overflow boolean differs from `viewport.tabIndex === 0`, it dispatches a scroll event so Base UI can refresh whether the viewport is a Tab stop. The observer disconnects on cleanup. If ResizeObserver is unavailable, the effect exits.",
+    "focusAndKeyboard": "Source documentation says Base UI makes the actual viewport a Tab stop when it overflows. The viewport can then scroll by keyboard (PageDown, Space, End, arrows); focus-visible styling is a 2px solid cms-accent outline with a -2px offset. Body itself is not a control and installs no key handlers.",
+    "responsive": "The viewport class `max-lg:[#record-editor_&]:overflow-visible!` applies below 1024px only when the viewport is inside `#record-editor`. Base UI normally sets overflow:scroll inline; this important override lets the workspace page scroll and the viewport grow with content, so sticky parts such as the formatting toolbar bind to the page scroll. This selector is not a configurable general breakpoint API."
+  },
+  "anatomy": {
+    "outerRoot": "Base UI ScrollArea.Root, receiving forwarded Root props/ref. Body's Root defaults are min-h-0 flex-1 plus caller className.",
+    "viewport": "Base UI ScrollArea.Viewport, the actual scroll container and focus target when overflow exists. ScrollArea supplies size-full overscroll-contain; Body adds focus-visible and responsive overflow classes; viewportProps may pass more props/className.",
+    "contentWrapper": "One div around children with relative w-full plus contentClassName; its ref is used for content-size observation. It does not set height, padding, background, typography or child spacing.",
+    "scrollAreaInternalParts": "The ScrollArea implementation also contains vertical and horizontal Scrollbar/Thumb parts and Corner. These are internal anatomy, not exported Body parts or caller-configurable Body variants."
+  },
+  "geometryAndStyles": {
+    "root": {
+      "classes": [
+        "min-h-0",
+        "flex-1",
+        "caller className"
+      ],
+      "sizing": "No fixed dimensions. min-h-0 allows the flex child to shrink in a bounded parent; flex-1 fills its available flex allocation in the desktop editor. Its actual available height is supplied by the containing layout.",
+      "decoration": "Body does not add padding, border, background, radius, shadow or text styling on the root."
+    },
+    "viewport": {
+      "classes": [
+        "size-full",
+        "overscroll-contain",
+        "[overflow-anchor:none]",
+        "outline-none",
+        "focus-visible:outline-2",
+        "focus-visible:-outline-offset-2",
+        "focus-visible:outline-solid",
+        "focus-visible:outline-cms-accent",
+        "max-lg:[#record-editor_&]:overflow-visible!",
+        "caller viewportClassName",
+        "viewportProps.className"
+      ],
+      "sizing": "size-full fills Root width and height by default. Body supplies no fixed, minimum or maximum viewport height.",
+      "scrolling": "The actual viewport scrolls when Base UI finds overflow in the bounded desktop editor. The record-editor-only narrow override changes overflow to visible so the viewport grows with page content.",
+      "focus": "Default outline is absent; focus-visible receives 2px solid cms-accent with -2px outline offset."
+    },
+    "content": {
+      "classes": [
+        "relative",
+        "w-full",
+        "caller contentClassName"
+      ],
+      "sizing": "Width fills the viewport. Height follows content; no fixed or minimum height, padding, gap, max-width or overflow rule is applied.",
+      "purpose": "Relative positioning keeps absolutely positioned screen-reader-only parts of fields (hidden inputs and labels) within the scroll viewport, avoiding extra workspace document scroll area when a field receives focus."
+    },
+    "typography": "No Body-level font or text classes. Children inherit from their caller.",
+    "responsive": "No max-width is imposed. In desktop editor layout the Root fills the bounded flex allocation. In the narrow workspace case, the viewport's visible overflow lets content grow and the page scroll."
+  },
+  "tokensAndValues": {
+    "componentClasses": {
+      "root": "min-h-0 flex-1",
+      "viewport": "[overflow-anchor:none] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-cms-accent max-lg:[#record-editor_&]:overflow-visible!",
+      "content": "relative w-full"
+    },
+    "tokens": [
+      {
+        "class": "outline-cms-accent",
+        "themeToken": "--color-cms-accent",
+        "value": "#2064EC",
+        "source": "apps/cms/src/theme.css:35"
+      },
+      {
+        "class": "size-full",
+        "value": "width:100%; height:100%",
+        "source": "Tailwind utility; applied by ScrollArea at apps/cms/src/components/atoms/scroll-area.tsx:20"
+      },
+      {
+        "class": "min-h-0",
+        "value": "min-height:0",
+        "source": "Tailwind utility"
+      },
+      {
+        "class": "flex-1",
+        "value": "flex:1 1 0%",
+        "source": "Tailwind utility"
+      },
+      {
+        "class": "relative w-full",
+        "value": "position:relative; width:100%",
+        "source": "Tailwind utility"
+      },
+      {
+        "class": "overscroll-contain",
+        "value": "overscroll-behavior:contain",
+        "source": "Tailwind utility; applied by ScrollArea"
+      },
+      {
+        "class": "bg-cms-track / rounded-cms / w-2 / h-2",
+        "value": "Internal scrollbar thumb token #525252, 4px track radius and 8px horizontal/vertical bar thickness; not Body-level styling.",
+        "source": "apps/cms/src/components/atoms/scroll-area.tsx:12-25 and apps/cms/src/theme.css:14-20,77-79"
+      }
+    ],
+    "spacing": "No Body padding or gap. ScrollArea scrollbar details are internal and are not exposed as Body props."
+  },
+  "callerCompositions": [
+    {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:999-1021",
+      "consumerFacingPart": "RecordEditor.Content; it uses Layout.Body internally.",
+      "exactJsx": "const body = children ?? (\n  <>\n    <Fields />\n    <Relations />\n    <Details />\n  </>\n);\n\nif (!hasPreview) return <Layout.Body>{body}</Layout.Body>;\n\nreturn (\n  <Tabs.Root className=\"flex min-h-0 flex-1 flex-col\" onValueChange={(value) => setView(String(value))} value={view}>\n    <Tabs.List aria-label=\"Editor view\" className=\"flex min-h-10 shrink-0 items-center gap-1 border-b border-cms-line px-3 py-1\">\n      <Tabs.Tab className={tabClass} value=\"write\"><PenLine aria-hidden=\"true\" size={13} />Write</Tabs.Tab>\n      <Tabs.Tab className={tabClass} value=\"preview\"><Eye aria-hidden=\"true\" size={13} />Preview</Tabs.Tab>\n    </Tabs.List>\n    <Tabs.Panel className={tabPanelClass} value=\"write\"><Layout.Body>{body}</Layout.Body></Tabs.Panel>\n    <Tabs.Panel className={tabPanelClass} tabIndex={-1} value=\"preview\"><Layout.Body><Preview /></Layout.Body></Tabs.Panel>\n  </Tabs.Root>\n);"
+    },
+    {
+      "source": "apps/cms/src/components/editor/record-editor.tsx:1010,1018-1019",
+      "consumerFacingPart": "The three call sites are one no-preview body, one Write tab panel and one Preview tab panel. None overrides Body's className, contentClassName or viewportClassName."
+    }
+  ],
+  "exactAssemblyForDesign": "export function Body({ children, className, contentClassName, viewportClassName, ...props }: BodyProps) {\n  const content = useRef<HTMLDivElement>(null);\n  useEffect(() => {\n    const element = content.current;\n    const viewport = element?.parentElement;\n    if (!element || !viewport || typeof ResizeObserver === \"undefined\") return;\n    const observer = new ResizeObserver(() => {\n      const overflows = viewport.scrollHeight > viewport.clientHeight || viewport.scrollWidth > viewport.clientWidth;\n      if (overflows !== (viewport.tabIndex === 0)) viewport.dispatchEvent(new Event(\"scroll\"));\n    });\n    observer.observe(element);\n    return () => observer.disconnect();\n  }, []);\n  return (\n    <ScrollArea\n      {...props}\n      className={cn(\"min-h-0 flex-1\", className)}\n      viewportClassName={cn(\"[overflow-anchor:none] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-cms-accent max-lg:[#record-editor_&]:overflow-visible!\", viewportClassName)}\n    >\n      <div className={cn(\"relative w-full\", contentClassName)} ref={content}>{children}</div>\n    </ScrollArea>\n  );\n}",
+  "designAcceptance": [
+    "Body is a named export from record-editor-layout.tsx, but is not re-exported from the editor barrel. The consumer-facing part is RecordEditor.Content, which uses Layout.Body internally; do not invent RecordEditor.Body.",
+    "Show Root, actual Viewport and one internal relative full-width content wrapper. Scrollbars and Corner are ScrollArea internals, not Body exports or configurable variants.",
+    "Document only inherited ScrollArea Root props/ref, children, className, viewportClassName, viewportProps and Body's contentClassName. Do not invent field/data props, preview state, orientation, controlled scroll, or scrollbar styling API.",
+    "Preserve source classes: Root min-h-0 flex-1; viewport full-size overscroll containment, disabled overflow anchoring, focus-visible 2px cms-accent outline at -2px offset, and max-lg #record-editor overflow-visible; content relative w-full.",
+    "No invented padding, background, border, radius, typography, max width, fixed/min/max height, or spacing. Desktop Root fills a bounded flex allocation; content height follows children; the record-editor narrow viewport grows with document content.",
+    "Do not model Body as always scrollable or always keyboard-focusable. Base UI makes the viewport a Tab stop when overflow exists; the content ResizeObserver prompts Base UI to re-evaluate after children resize.",
+    "The responsive overflow override applies only below 1024px inside #record-editor; it is not a general ScrollArea breakpoint prop.",
+    "Use an actual RecordEditor.Content usage as the Body example. Its default children are Fields, Relations, Details; with preview enabled it uses Write and Preview tabs, and the preview Body contains Preview. The Body itself owns none of those parts.",
+    "Root triad owns shared EditorLayout family introduction and overall assembly; this contract covers only the Body part."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/editor/record-editor-layout.tsx",
+      "lines": "51-91",
+      "supports": "Body JSDoc, props, overflow observer, classes, responsive rule and actual content wrapper."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/scroll-area.tsx",
+      "lines": "1-29",
+      "supports": "Inherited ScrollArea API, Root/Viewport forwarding, default viewport sizing and internal scrollbars."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/index.ts",
+      "lines": "14",
+      "supports": "ScrollArea import is barrel-exported from atoms."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "999-1021",
+      "supports": "Consumer-facing Content composition and all three Layout.Body call sites."
+    },
+    {
+      "path": "apps/cms/src/components/editor/index.ts",
+      "lines": "1-4",
+      "supports": "No Layout/Body editor-barrel export."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "14-20,35,77-79",
+      "supports": "Accent focus color and internal ScrollArea track/radius values."
+    }
+  ],
+  "verification": "Re-read current Body implementation, ScrollArea dependency and caller composition after reboot. Confirmed current source hashes, including the root ref-composition change elsewhere in the same source files. No Figma calls, product edits, tests, builds or Git operations were performed."
+}

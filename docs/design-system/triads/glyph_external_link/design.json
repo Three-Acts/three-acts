@@ -1,0 +1,278 @@
+{
+  "artifact": "design",
+  "task": "glyph_external_link",
+  "revision": 1,
+  "codeRevision": 1,
+  "status": "ready_for_independent_verification",
+  "inspectedAt": "2026-11-08",
+  "authority": "Scoped native Figma design and editable documentation for Icon/ExternalLink. The mapped master was audited and preserved; only its Icons documentation subsection and one linked instance were authored.",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_external_link/code.json",
+    "revision": 1,
+    "sha256": "e23c14eee73c2d336c4d73e10f90769b602d7bc6122c04318af4de373028d6cf"
+  },
+  "target": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "page": {
+      "id": "46:79",
+      "name": "Icons"
+    },
+    "documentationBoard": {
+      "id": "47:2",
+      "name": "Icons"
+    },
+    "mappedMaster": {
+      "id": "17:211",
+      "name": "Icon/ExternalLink",
+      "type": "COMPONENT"
+    },
+    "actualMasterAncestry": [
+      {
+        "id": "17:211",
+        "name": "Icon/ExternalLink",
+        "type": "COMPONENT"
+      },
+      {
+        "id": "47:73",
+        "name": "Icon/ExternalLink",
+        "type": "FRAME"
+      },
+      {
+        "id": "102:913",
+        "name": "Icon row 4",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:12",
+        "name": "Icon catalog",
+        "type": "FRAME"
+      },
+      {
+        "id": "47:2",
+        "name": "Icons",
+        "type": "FRAME"
+      },
+      {
+        "id": "46:79",
+        "name": "Icons",
+        "type": "PAGE"
+      }
+    ]
+  },
+  "scope": {
+    "ownedSubsection": {
+      "id": "170:10290",
+      "name": "Glyph documentation · Icon/ExternalLink",
+      "ancestry": [
+        {
+          "id": "170:10290",
+          "name": "Glyph documentation · Icon/ExternalLink",
+          "type": "FRAME"
+        },
+        {
+          "id": "47:2",
+          "name": "Icons",
+          "type": "FRAME"
+        },
+        {
+          "id": "46:79",
+          "name": "Icons",
+          "type": "PAGE"
+        }
+      ]
+    },
+    "noSiblingGlyphsRewritten": true,
+    "sharedTokensEdited": false,
+    "productSourceEdited": false,
+    "globalFigmaStateOverwritten": false
+  },
+  "master": {
+    "id": "17:211",
+    "preserved": true,
+    "bounds": {
+      "width": 16,
+      "height": 16
+    },
+    "sizing": {
+      "horizontal": "HUG",
+      "vertical": "HUG"
+    },
+    "vectorCount": 3,
+    "vectorIds": [
+      "17:213",
+      "17:214",
+      "17:215"
+    ],
+    "strokeWeights": [
+      1,
+      1,
+      1
+    ],
+    "foregroundBinding": {
+      "id": "VariableID:6:216",
+      "name": "color/text",
+      "resolvedType": "COLOR",
+      "collectionId": "VariableCollectionId:6:97"
+    },
+    "sourceGeometry": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 2,
+      "primitives": 3,
+      "transformation": "Existing three Lucide ExternalLink path geometries are proportionally scaled to the shared 16×16 / 1px optical library target. The node ID, paths, and stroke values were unchanged."
+    }
+  },
+  "reconciliation": {
+    "source": "lucide-react 1.43.0 ExternalLink; public aliases ExternalLinkIcon and LucideExternalLink; forwardRef SVG with inherited SVG/Lucide props, currentColor, 24×24 viewBox and strokeWidth 2.",
+    "design": "Canonical Figma icon master is 16×16 with 1px optical stroke.",
+    "sourceCallsites": [
+      {
+        "path": "apps/cms/src/components/editor/field-control.tsx",
+        "lines": "449–456",
+        "sizePx": 12,
+        "semantics": "Decorative icon inside a display-only URL div; parent does not navigate."
+      },
+      {
+        "path": "apps/cms/src/components/settings/page-settings-view.tsx",
+        "lines": "288–300",
+        "sizePx": 12,
+        "semantics": "Decorative icon inside an external anchor; anchor owns navigation, target=\"_blank\" and rel=\"noreferrer\"."
+      }
+    ],
+    "status": "Design ahead of the two observed React size={12} callsites; those retain the source 24×24 / strokeWidth 2 API (nominal 1px stroke at 12px). The Figma reusable master remains 16×16 / 1px and was not resized to 12px.",
+    "accessibility": "No icon interaction or accessible name is authored. Both inspected React callsites pass aria-hidden; host content provides meaning."
+  },
+  "documentation": {
+    "section": {
+      "id": "170:10290",
+      "name": "Glyph documentation · Icon/ExternalLink",
+      "bounds": {
+        "x": 32,
+        "y": 8068,
+        "width": 1216,
+        "height": 442
+      },
+      "layoutMode": "VERTICAL",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG"
+    },
+    "namedPart": {
+      "id": "170:10296",
+      "name": "Individual part · Icon/ExternalLink"
+    },
+    "linkedInstance": {
+      "id": "170:10320",
+      "mainComponentId": "17:211",
+      "size": {
+        "width": 16,
+        "height": 16
+      }
+    },
+    "manualSync": {
+      "instanceId": "170:10293",
+      "mainComponentId": "56:13",
+      "status": "Design ahead",
+      "statusProperty": "Status",
+      "editableSourceProperty": "Source#38:4",
+      "sourceText": "lucide-react 1.43.0 · apps/cms/src/components/editor/field-control.tsx:449–456 · apps/cms/src/components/settings/page-settings-view.tsx:288–300",
+      "automaticSyncClaim": false
+    },
+    "bodyText": "Public API: ExternalLink (aliases ExternalLinkIcon and LucideExternalLink), a forwardRef SVG with Lucide/SVG props and no state or action. Source defaults are a 24×24 viewBox, currentColor and strokeWidth=2 across three paths. The canonical Figma master is 16×16 at a 1px optical stroke (Design ahead). Both inspected CMS callers request size={12} (~1px stroke) and aria-hidden: FieldControl shows the glyph in a display-only URL div; Page Settings places it in an anchor that owns navigation (target=\"_blank\", rel=\"noreferrer\").",
+    "callerSemanticsText": "FieldControl uses this decorative glyph in a display-only URL div. Page Settings uses it inside an external anchor; the anchor owns navigation, target=\"_blank\" and rel=\"noreferrer\".",
+    "editableCodeExample": {
+      "instanceId": "170:10307",
+      "mainComponentId": "38:56",
+      "property": "Code#38:5",
+      "content": "import { ExternalLink } from \"lucide-react\";\n\n// field-control.tsx:449–456 · parent is a display-only div\n<ExternalLink size={12} aria-hidden=\"true\" />\n\n// page-settings-view.tsx:288–300 · anchor owns external navigation\n<a\n  href={canonicalFor(pagePath)}\n  rel=\"noreferrer\"\n  target=\"_blank\"\n>\n  <ExternalLink aria-hidden=\"true\" size={12} />\n  <span className=\"truncate\">{canonicalFor(pagePath)}</span>\n</a>"
+    },
+    "honestScope": "The icon subsection documents actual host semantics in editable text and source excerpts; it does not fabricate CMS host components or change the host anchors."
+  },
+  "audit": {
+    "actualPageAncestryResolved": true,
+    "noActualGridNodes": [],
+    "fixedHeightContentCandidates": [],
+    "sectionVerticalHUG": true,
+    "sectionHorizontalFILL": true,
+    "sectionClipContent": false,
+    "ownedLayoutFramesClipContent": false,
+    "allOwnedTextEditable": true,
+    "instanceLinkRetained": true,
+    "masterGeometryPreserved": true,
+    "foregroundAliasResolved": true,
+    "renderShowsNoVisibleClipping": true,
+    "renderReadableAtAvailableExportScale": true,
+    "remainingIntrinsicClipNodes": [
+      {
+        "id": "I170:10293;56:14",
+        "name": "Sync status",
+        "source": "existing linked Doc / Code sync component"
+      },
+      {
+        "id": "I170:10320;17:212",
+        "name": "Icon/ExternalLink",
+        "source": "existing linked master vector container"
+      }
+    ],
+    "intrinsicClipNote": "These inherited component-internal frames clip their own content to their HUG/intrinsic bounds; the final native render shows the status text and all three glyph paths fully visible."
+  },
+  "visualProof": {
+    "file": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_external_link/evidence/final-section.png",
+    "trackedFile": "docs/design-system/triads/glyph_external_link/final-section.png",
+    "nativeScreenshotRequest": "figma_capture_screenshot nodeId=170:10290, format=PNG, scale=2 (native export capped to scale 1.289)",
+    "renderedDimensions": {
+      "width": 1568,
+      "height": 570
+    },
+    "sha256": "1caeadcc17218faed1f92aa1ff5d2522a49b66ef0f90628c9597eea4ff03049f"
+  },
+  "evidence": {
+    "finalNativeAudit": "output/figma/.triad-runtime/glyph_external_link/evidence/final-live-audit.json",
+    "finalNativeAuditResponse": "output/figma/.triad-runtime/glyph_external_link/evidence/final-live-audit-response.json",
+    "finalScreenshotResponse": "output/figma/.triad-runtime/glyph_external_link/evidence/final-section-screenshot-response.json",
+    "allRoleBrokerResponses": "output/figma/.triad-runtime/glyph_external_link/evidence/broker-responses/",
+    "persistentRequestsAndScripts": "output/figma/.triad-runtime/glyph_external_link/requests/"
+  },
+  "preflight": "Prepared requests were run through scripts/figma/triads/native-preflight.mjs before each native submission. Final audit, source-path update and screenshot requests passed preflight and native response checks.",
+  "executionRecovery": "Figma returned three native failures during initial construction (clone attached at the PAGE level; FILL sizing before Auto Layout attachment; and reappending a removed clone). Each was followed by a read-only inspection of live native state. The partial section was moved into the actual Icons documentation board, the temporary page-level frame was removed, and the final section was simplified to existing editable text/CodeExample components plus one linked master instance. Final ancestry and subtree audits pass.",
+  "checks": {
+    "nativeSourceGeometry": "PASS — three vectors, 1px strokes, shared Theme/color/text alias; master ID 17:211 and geometry unchanged.",
+    "actualInstance": "PASS — instance 170:10320 resolves asynchronously to master 17:211 at 16×16.",
+    "documentation": "PASS — exact external-link public export/aliases and both size 12 callsites are described; Source and CodeExample remain linked editable properties.",
+    "truthfulness": "PASS — Design ahead is explicit; size 12 product callers and parent accessibility/link semantics are not conflated with the 16px master.",
+    "layout": "PASS — actual Icons page ancestry; nested V/H Auto Layout only, no GRID; section HUG height and FILL width; no fixed-height content candidates.",
+    "render": "PASS — fresh live subsection PNG reviewed; title, status, full editable source paths, 16px linked instance, callsite semantics and code block fit without visible clipping.",
+    "productCodeOrTests": "None — no product source edits and no tests run."
+  },
+  "changedIDs": [
+    "170:10290",
+    "170:10291",
+    "170:10292",
+    "170:10293",
+    "170:10294",
+    "170:10295",
+    "170:10296",
+    "170:10297",
+    "170:10298",
+    "170:10300",
+    "170:10301",
+    "170:10302",
+    "170:10306",
+    "170:10307",
+    "170:10320"
+  ],
+  "deletedPartialArtifacts": [
+    {
+      "id": "170:10303",
+      "description": "Obsolete cloned tooltip/button placeholder removed from the owned subsection."
+    },
+    {
+      "id": "170:10471",
+      "description": "Empty partial callsite frame removed from the owned subsection."
+    },
+    {
+      "id": "170:10325",
+      "description": "Accidental temporary page-level frame from the first clone operation removed after native-state inspection."
+    }
+  ],
+  "openIssues": []
+}

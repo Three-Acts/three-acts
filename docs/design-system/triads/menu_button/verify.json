@@ -1,0 +1,914 @@
+{
+  "task": "menu_button",
+  "role": "verify",
+  "status": "PASS",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+  "verifiedAt": "2026-11-08T01:38:02.051Z",
+  "reviewedArtifacts": {
+    "code": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/code.json",
+      "revision": 2,
+      "sha256": "3f685e70cb777b38eb29942e77f0a61dbe078849e6f9161dbbb907a5af6b807e"
+    },
+    "design": {
+      "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/design.json",
+      "status": "ready_for_independent_verification",
+      "codeRevision": 2,
+      "documentationBoard": "45:198",
+      "master": "22:42",
+      "changedNodeIds": [
+        "152:6612",
+        "152:6606",
+        "152:6604",
+        "45:198",
+        "22:45",
+        "152:6575",
+        "152:6576",
+        "152:6577",
+        "152:6585",
+        "152:6578",
+        "152:6579",
+        "152:6580",
+        "152:6581",
+        "152:6582",
+        "152:6583",
+        "152:6584"
+      ]
+    }
+  },
+  "independentSourceReview": {
+    "sourceHashes": [
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/components/atoms/split-button.tsx",
+        "expected": "7038fdc9c05777be275730ee30c2040487376b85134a3a4bd2997ff49d66e48d",
+        "actual": "7038fdc9c05777be275730ee30c2040487376b85134a3a4bd2997ff49d66e48d",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/components/atoms/index.ts",
+        "expected": "983eb5a8dd3d95b8b7a163e5556098a31e7866ccfd03404590540349c5132898",
+        "actual": "983eb5a8dd3d95b8b7a163e5556098a31e7866ccfd03404590540349c5132898",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/components/atoms/styles.ts",
+        "expected": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+        "actual": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/theme.css",
+        "expected": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "actual": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/styles.css",
+        "expected": "f03eecd21d4cb2e2199cdc282c29f5bb5de6528aa926db3b48329ce5fa4bf6af",
+        "actual": "f03eecd21d4cb2e2199cdc282c29f5bb5de6528aa926db3b48329ce5fa4bf6af",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/components/workspace/records-toolbar.tsx",
+        "expected": "b08eacd4c7fb99df3ecd267dc0c410b3af76139ce7e6b2b2cdd90bf75af80a23",
+        "actual": "b08eacd4c7fb99df3ecd267dc0c410b3af76139ce7e6b2b2cdd90bf75af80a23",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/apps/cms/src/screens/cms-workspace.tsx",
+        "expected": "6087378edd477872ec06e79acddfb9a7897686a95d23993fc1e69ebbbca47161",
+        "actual": "6087378edd477872ec06e79acddfb9a7897686a95d23993fc1e69ebbbca47161",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/node_modules/@base-ui/react/menu/trigger/MenuTrigger.d.ts",
+        "expected": "2cafd4c1f32572e30104742eb899064cbd171596a0414e764ff828cfd41f1391",
+        "actual": "2cafd4c1f32572e30104742eb899064cbd171596a0414e764ff828cfd41f1391",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/node_modules/@base-ui/react/menu/root/MenuRoot.d.ts",
+        "expected": "4d51044e6c1ec6d5ea214f988029da7b29ca778e7d0b161e56d3bb07dc4865e3",
+        "actual": "4d51044e6c1ec6d5ea214f988029da7b29ca778e7d0b161e56d3bb07dc4865e3",
+        "match": true
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/node_modules/@base-ui/react/menu/item/MenuItem.d.ts",
+        "expected": "bfbe43b3a7fd7c39bd6e4bdd8c47494f8570de06bbae71efd2685b5b6cc6583c",
+        "actual": "bfbe43b3a7fd7c39bd6e4bdd8c47494f8570de06bbae71efd2685b5b6cc6583c",
+        "match": true
+      }
+    ],
+    "allSourceHashesMatch": true,
+    "api": {
+      "publicExports": [
+        "MenuButton",
+        "MenuButtonOption"
+      ],
+      "props": {
+        "label": "Required string rendered as visible trigger text before the built-in chevron.",
+        "options": "Required MenuButtonOption[]; each item has a required visible label, required zero-argument onSelect callback, and optional disabled flag.",
+        "align": "Optional 'start' | 'end' popup alignment; default is 'end'.",
+        "className": "Optional class appended/merged with the wrapper's computed trigger classes.",
+        "disabled": "Inherited native/Base UI trigger disabled state; explicitly passed to Menu.Trigger after the remaining trigger props are spread.",
+        "render": "Optional ReactElement<Record<string, unknown>> passed to Menu.Trigger for Base UI element composition, such as Toolbar.Button.",
+        "variant": "Optional ButtonVariant ('normal' | 'primary' | 'danger' | 'ghost'); default is 'normal'.",
+        "remainingTriggerProps": "All ComponentPropsWithRef<typeof Menu.Trigger> except children and className. Covers the trigger ref, native button props/events and forwarded DOM/aria/data props, plus Base UI props such as handle, payload, openOnHover, delay and closeDelay. The wrapper owns the visible children and className."
+      },
+      "propsTypeVisibility": "MenuButtonProps is a local non-exported type. MenuButtonOption is publicly re-exported; the MenuButtonProps symbol is not.",
+      "publicComposition": "One public wrapper owns Base UI Menu.Root, Menu.Trigger, Menu.Portal, Menu.Positioner, Menu.Popup and mapped Menu.Item children. These are internal implementation parts, not exported MenuButton compound slots.",
+      "notExposed": [
+        "No public Trigger, Popup, Item, Root or compound component exports.",
+        "No controlled open/defaultOpen state or Menu.Root open-change callback props.",
+        "No option selection/current-value state, selected prop or separate item renderer.",
+        "No size prop on MenuButton; it uses the default sm size from buttonVariants."
+      ]
+    },
+    "behavior": {
+      "open": "The wrapper instantiates an uncontrolled Menu.Root with no root props. Base UI defaults it closed and owns open/close state, focus management and menu navigation. Root-level defaults include modal=true, loopFocus=true and highlightItemOnHover=true.",
+      "trigger": "Base UI Menu.Trigger normally renders a button. Activating it toggles the menu. Trigger props such as openOnHover, delay and closeDelay can be forwarded; disabled is explicitly forwarded.",
+      "items": "Options map in input order to Base UI Menu.Item. The label renders as item content and is also the React key, so sibling labels should be unique. disabled maps per item; onSelect maps to onClick. Base UI closes the popup on item click by default.",
+      "keyboard": "Base UI owns menu keyboard navigation and focus behavior. The trigger uses the shared focusRing utility. MenuButton supplies no state for chosen items.",
+      "motion": "Shared cms-popup-motion gives opacity and scale transitions of 150ms ease-out; app styles include a reduced-motion override."
+    },
+    "visualContract": {
+      "trigger": {
+        "layout": "inline-flex, shrink-0, centered, rounded-cms, font-medium, leading-none, 6px gap, transition-colors. Width hugs label, icon and horizontal padding; no source fixed width.",
+        "height": "buttonVariants default size sm contributes h-6 (24px), px-2 (8px each side) and text-ui. Base variant does not accept a size prop on MenuButton.",
+        "pointerTarget": "Shared buttonVariants enforces min-height/min-width 40px for coarse pointers; MenuButton also specifies pointer-coarse:min-h-10. The appended className can further customize classes.",
+        "focus": "Shared focusRing: hidden at rest, visible accent outline at 2px with 2px offset.",
+        "variants": {
+          "normal": "cms-surface fill, cms-text, cms-raised hover, cms-control shadow.",
+          "primary": "cms-accent fill, cms-accent-ink text, cms-accent-hover hover and cms-accent-press active.",
+          "danger": "cms-danger-fill with cms-accent-ink text, danger-fill-hover and danger-fill-press.",
+          "ghost": "transparent fill, cms-muted text, cms-raised hover and cms-text on hover.",
+          "disabled": "Filled variants use cms-surface/cms-subtle and no shadow; ghost uses transparent/cms-subtle."
+        }
+      },
+      "popup": {
+        "position": "Portal-positioned; align=end by default; sideOffset=4px; z-60. Positioner outline is removed.",
+        "surface": "Shared popup surface uses 8px corner radius, 1px cms-line-strong border, cms-surface fill, cms-text and cms-popup shadow with 150ms motion.",
+        "width": "min-w-46 is a 184px minimum; no fixed or maximum width is assigned.",
+        "items": "Popup uses p-1 (4px) and text-ui. Each item is flex/center with 3px radius, 8px horizontal/6px vertical padding, no explicit height. A one-line 16px line box plus vertical padding yields a typical 28px row. Disabled items use pointer-events-none and 50% opacity; highlighted items use cms-raised fill."
+      },
+      "tokens": {
+        "font": "--font-sans = Inter, Avenir Next, ui-sans-serif, system-ui, sans-serif.",
+        "type": "text-ui = 11.5px with --text-ui--line-height 16px; trigger also has leading-none utility; menu item inherits text-ui line-height.",
+        "colors": [
+          "--color-cms-surface",
+          "--color-cms-raised",
+          "--color-cms-text",
+          "--color-cms-muted",
+          "--color-cms-subtle",
+          "--color-cms-accent",
+          "--color-cms-accent-ink",
+          "--color-cms-accent-hover",
+          "--color-cms-accent-press",
+          "--color-cms-danger-fill",
+          "--color-cms-danger-fill-hover",
+          "--color-cms-danger-fill-press",
+          "--color-cms-line-strong"
+        ],
+        "radii": [
+          "rounded-cms: 4px",
+          "rounded-cms-lg: 8px",
+          "rounded-cms-sm: 3px"
+        ],
+        "shadows": [
+          "shadow-cms-control",
+          "shadow-cms-popup"
+        ],
+        "spacing": "Tailwind 4px spacing scale: gap-1.5=6px, px-2=8px, min-w-46=184px, p-1=4px, item py-1.5=6px, and sideOffset=4px. Coarse pointer minimum button target is 40px."
+      }
+    },
+    "exactSourceAssemblyChars": 916,
+    "actualCaller": {
+      "path": "apps/cms/src/screens/cms-workspace.tsx",
+      "lines": "409-429",
+      "characters": 1086,
+      "compositionBehavior": "This exact source call appears inside RecordsToolbar.Actions at lines 392-430. The containing branch requires selection mode, selectedRecords.length > 0 and publishable. RecordsToolbar.UpdateItems supplies the visible label “Update items”. The three actions are Queue to publish, Move to draft and Unpublish; Queue and Unpublish can be disabled independently. The actual call does not pass render, align, className or variant."
+    }
+  },
+  "nativeEvidence": {
+    "transport": "shared desktop broker via scripts/figma/triads/desktop-call.mjs; read-only figma_execute calls",
+    "coreRequest": {
+      "id": "0001794101630921-a050cbd3-84d3-4369-85d6-913e4ae6f3c7",
+      "nativeSuccess": true,
+      "capturedAt": "2026-11-08T01:33:51.649Z",
+      "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify-core-final-response.json"
+    },
+    "masterRequest": {
+      "id": "0001794101674227-59d6e0f2-abdc-46e5-a2db-15701fdc3865",
+      "nativeSuccess": true,
+      "capturedAt": "2026-11-08T01:34:34.347Z",
+      "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify-master-final-response.json"
+    },
+    "popupStateRequest": {
+      "id": "0001794101074094-6695e790-817e-4115-87b5-f8c5b190b3aa",
+      "nativeSuccess": true,
+      "capturedAt": "2026-11-08T01:24:34.199Z",
+      "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify-popup-states-response.json"
+    },
+    "ancestry": {
+      "documentationBoard": [
+        {
+          "id": "45:198",
+          "name": "MenuButton",
+          "type": "FRAME"
+        },
+        {
+          "id": "6:271",
+          "name": "Components — Core",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ],
+      "master": [
+        {
+          "id": "22:42",
+          "name": "MenuButton",
+          "type": "COMPONENT"
+        },
+        {
+          "id": "73:389",
+          "name": "MenuButton / Master",
+          "type": "FRAME"
+        },
+        {
+          "id": "60:2",
+          "name": "Masters",
+          "type": "PAGE"
+        },
+        {
+          "id": "0:0",
+          "name": "Three Acts",
+          "type": "DOCUMENT"
+        }
+      ]
+    },
+    "master": {
+      "id": "22:42",
+      "name": "MenuButton",
+      "componentProperties": {
+        "Label#22:0": {
+          "type": "TEXT",
+          "defaultValue": "Publish"
+        }
+      },
+      "sizePx": {
+        "width": 76,
+        "height": 24
+      },
+      "layoutMode": "HORIZONTAL",
+      "widthSizing": "HUG",
+      "heightSizing": "FIXED",
+      "gapPx": 6,
+      "paddingPx": {
+        "top": 0,
+        "right": 8,
+        "bottom": 0,
+        "left": 8
+      },
+      "radiusPx": 4,
+      "bindings": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:8:4"
+        },
+        "paddingLeft": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:8:5"
+        },
+        "paddingRight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:8:5"
+        },
+        "height": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:239"
+        },
+        "topLeftRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:253"
+        },
+        "topRightRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:253"
+        },
+        "bottomLeftRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:253"
+        },
+        "bottomRightRadius": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:253"
+        },
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:208"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "INNER_SHADOW",
+          "visible": true,
+          "radius": 0.5,
+          "boundVariables": {},
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 0.10000000149011612
+          },
+          "offset": {
+            "x": 0,
+            "y": 0.5
+          },
+          "spread": 0,
+          "blendMode": "NORMAL"
+        },
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 1,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.800000011920929
+          },
+          "offset": {
+            "x": 0,
+            "y": 0.5
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": true
+        }
+      ],
+      "label": {
+        "text": "Publish",
+        "fontSizePx": 11.5,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 11.5
+        },
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "slnt": 0,
+            "wght": 500
+          }
+        },
+        "boundVariables": {
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:216"
+            }
+          ],
+          "fontFamily": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:186"
+            }
+          ]
+        }
+      },
+      "chevron": {
+        "frameId": "22:44",
+        "sizePx": {
+          "width": 13,
+          "height": 13
+        },
+        "vectorId": "22:45",
+        "pathSizePx": {
+          "width": 6.5,
+          "height": 3.25
+        },
+        "strokeWidth": 1.0833333730697632,
+        "boundVariables": {
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:216"
+            }
+          ]
+        },
+        "themeVariable": {
+          "id": "VariableID:6:216",
+          "name": "color/text",
+          "resolvedType": "COLOR",
+          "collectionName": "Theme",
+          "modes": [
+            {
+              "id": "6:6",
+              "name": "Dark"
+            },
+            {
+              "id": "6:7",
+              "name": "Light"
+            }
+          ],
+          "valuesByMode": {
+            "6:6": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:109"
+            },
+            "6:7": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:100"
+            }
+          }
+        },
+        "strokes": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9372549057006836,
+              "g": 0.9372549057006836,
+              "b": 0.9333333373069763
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:216"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "documentationBoard": {
+      "id": "45:198",
+      "actualPage": {
+        "id": "6:271",
+        "name": "Components — Core"
+      },
+      "sizePx": {
+        "width": 1048,
+        "height": 1704
+      },
+      "layoutMode": "VERTICAL",
+      "heightSizing": "HUG",
+      "descendantCount": 43,
+      "gridDescendants": [],
+      "fixedVerticalLayoutFrames": [],
+      "verticalAutoFrameCount": 7,
+      "spacingPx": 16,
+      "paddingPx": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "boundVariables": {
+        "itemSpacing": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:263"
+        },
+        "paddingLeft": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:265"
+        },
+        "paddingTop": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:265"
+        },
+        "paddingRight": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:265"
+        },
+        "paddingBottom": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:6:265"
+        },
+        "fills": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:6:207"
+          }
+        ]
+      }
+    },
+    "exactCode": {
+      "sourceAssembly": {
+        "nodeId": "45:206",
+        "mainComponentId": "38:56",
+        "characters": 916,
+        "expectedCharacters": 916,
+        "exact": true
+      },
+      "actualCaller": {
+        "nodeId": "152:6612",
+        "mainComponentId": "38:56",
+        "characters": 1086,
+        "expectedCharacters": 1086,
+        "exact": true
+      }
+    },
+    "linkedInstances": {
+      "defaultTrigger": {
+        "id": "73:385",
+        "mainComponentId": "22:42",
+        "componentProperties": {
+          "Label#22:0": {
+            "type": "TEXT",
+            "value": "Publish"
+          }
+        },
+        "width": 76,
+        "height": 24
+      },
+      "callerTrigger": {
+        "id": "152:6608",
+        "mainComponentId": "22:42",
+        "componentProperties": {
+          "Label#22:0": {
+            "type": "TEXT",
+            "value": "Update items"
+          }
+        },
+        "width": 109,
+        "height": 24
+      },
+      "syncBadge": {
+        "id": "57:116",
+        "mainComponentId": "56:13",
+        "componentProperties": {
+          "Source#38:4": {
+            "type": "TEXT",
+            "value": "apps/cms/src/components/atoms/split-button.tsx"
+          },
+          "Status": {
+            "value": "Design ahead",
+            "type": "VARIANT",
+            "boundVariables": {}
+          }
+        }
+      }
+    },
+    "popupSpecimen": {
+      "frameId": "152:6596",
+      "sizePx": {
+        "width": 184,
+        "height": 94
+      },
+      "heightSizing": "HUG",
+      "rows": [
+        {
+          "id": "152:6597",
+          "name": "Menu.Item / Queue to publish",
+          "sizePx": {
+            "width": 174,
+            "height": 28
+          },
+          "heightSizing": "HUG",
+          "opacity": 0.5,
+          "fillBindings": []
+        },
+        {
+          "id": "152:6599",
+          "name": "Menu.Item / Move to draft",
+          "sizePx": {
+            "width": 174,
+            "height": 28
+          },
+          "heightSizing": "HUG",
+          "opacity": 1,
+          "fillBindings": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:209"
+            }
+          ]
+        },
+        {
+          "id": "152:6601",
+          "name": "Menu.Item / Unpublish",
+          "sizePx": {
+            "width": 174,
+            "height": 28
+          },
+          "heightSizing": "HUG",
+          "opacity": 1,
+          "fillBindings": []
+        }
+      ]
+    },
+    "overlapAudit": {
+      "pageChildCount": 18,
+      "visiblePositiveBounds": 17,
+      "menuButtonBoardOverlaps": [],
+      "allUnrelatedVisibleOverlapPairs": [
+        {
+          "a": {
+            "id": "41:355",
+            "name": "Button"
+          },
+          "b": {
+            "id": "45:158",
+            "name": "StatusBadge"
+          }
+        },
+        {
+          "a": {
+            "id": "45:158",
+            "name": "StatusBadge"
+          },
+          "b": {
+            "id": "45:178",
+            "name": "WorkspaceTabs"
+          }
+        },
+        {
+          "a": {
+            "id": "45:188",
+            "name": "SplitButton"
+          },
+          "b": {
+            "id": "45:208",
+            "name": "Tooltip"
+          }
+        },
+        {
+          "a": {
+            "id": "60:57",
+            "name": "Checkbox"
+          },
+          "b": {
+            "id": "61:316",
+            "name": "Select"
+          }
+        }
+      ],
+      "removedMenuButtonOrphans": [
+        {
+          "id": "152:6575",
+          "missing": true
+        },
+        {
+          "id": "152:6576",
+          "missing": true
+        },
+        {
+          "id": "152:6577",
+          "missing": true
+        },
+        {
+          "id": "152:6578",
+          "missing": true
+        },
+        {
+          "id": "152:6579",
+          "missing": true
+        },
+        {
+          "id": "152:6580",
+          "missing": true
+        },
+        {
+          "id": "152:6581",
+          "missing": true
+        },
+        {
+          "id": "152:6582",
+          "missing": true
+        },
+        {
+          "id": "152:6583",
+          "missing": true
+        },
+        {
+          "id": "152:6584",
+          "missing": true
+        },
+        {
+          "id": "152:6585",
+          "missing": true
+        }
+      ],
+      "remainingEmptyNode": {
+        "id": "152:6553",
+        "visible": true,
+        "characters": "",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 15
+        }
+      }
+    },
+    "renders": [
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify-core-final-board.png",
+        "sha256": "5e02f5197f4318d01d7fe234e5cf7cff3c701ca57fcedcf2d236d7a0754ef547",
+        "bytes": 200990,
+        "dimensionsPx": {
+          "width": 1048,
+          "height": 1704
+        }
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify-core-final-caller.png",
+        "sha256": "1070bb9288e67e0790b30c707ff581029e042f9b07744f4688991d894aa397cc",
+        "bytes": 161510,
+        "dimensionsPx": {
+          "width": 1968,
+          "height": 1172
+        }
+      },
+      {
+        "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify-master-final.png",
+        "sha256": "98d7612144ed84bae777078c9e1ecdf1de66324d9cc6091cf510b64d07d4e256",
+        "bytes": 7566,
+        "dimensionsPx": {
+          "width": 312,
+          "height": 104
+        }
+      }
+    ],
+    "masterDetailRequest": {
+      "id": "0001794101881973-cd46f54e-649a-4c28-a694-aa01f1e8bb4b",
+      "nativeSuccess": true,
+      "capturedAt": "2026-11-08T01:38:02.051Z",
+      "response": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/menu_button/verify-master-detail-response.json",
+      "currentIconFrame": {
+        "id": "22:44",
+        "name": "Icon/ChevronDown",
+        "width": 13,
+        "height": 13
+      },
+      "currentIconVector": {
+        "id": "22:45",
+        "name": "Vector",
+        "width": 6.5,
+        "height": 3.25,
+        "strokeWeight": 1.0833333730697632,
+        "boundVariables": {
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:6:216"
+            }
+          ]
+        },
+        "strokes": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9372549057006836,
+              "g": 0.9372549057006836,
+              "b": 0.9333333373069763
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:6:216"
+              }
+            }
+          }
+        ]
+      },
+      "currentRootEffects": [
+        {
+          "type": "INNER_SHADOW",
+          "visible": true,
+          "radius": 0.5,
+          "boundVariables": {},
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 0.10000000149011612
+          },
+          "offset": {
+            "x": 0,
+            "y": 0.5
+          },
+          "spread": 0,
+          "blendMode": "NORMAL"
+        },
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "radius": 1,
+          "boundVariables": {},
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.800000011920929
+          },
+          "offset": {
+            "x": 0,
+            "y": 0.5
+          },
+          "spread": 0,
+          "blendMode": "NORMAL",
+          "showShadowBehindNode": true
+        }
+      ],
+      "iconStrokeMatchesTextToken": true,
+      "exactSourceGeometry": {
+        "trigger": {
+          "width": 76,
+          "height": 24,
+          "gap": 6,
+          "padding": [
+            0,
+            8,
+            0,
+            8
+          ]
+        },
+        "iconFrame": {
+          "id": "22:44",
+          "name": "Icon/ChevronDown",
+          "width": 13,
+          "height": 13
+        },
+        "vectorStroke": 1.0833333730697632
+      }
+    }
+  },
+  "checks": {
+    "sourceParity": {
+      "status": "PASS",
+      "evidence": [
+        "All nine source hashes in code.json revision 2 match the current worktree.",
+        "Native source assembly is an exact 916-character match for source JSX.",
+        "Native RecordsToolbar.UpdateItems caller is an exact 1086-character match for the real source call."
+      ]
+    },
+    "apiAndBehavior": {
+      "status": "PASS",
+      "evidence": [
+        "The design describes one public wrapper and MenuButtonOption; it does not invent public Trigger/Popup/Item slots.",
+        "Required label/options, optional variant, align, disabled, className and render/forwarded Base UI trigger props are documented.",
+        "Uncontrolled open state and per-option/trigger disabled behavior are distinguished."
+      ]
+    },
+    "geometryAndSizing": {
+      "status": "PASS",
+      "evidence": [
+        "Master 22:42 is 76×24px with HUG width and source-fixed 24px height; gap6px, horizontal padding8px, radius4px.",
+        "Documentation board and caller panel are Auto Layout with HUG height. Board has 43 descendants, zero GRID descendants and zero fixed-height vertical layout frames.",
+        "Popup specimen width184px is a minimum, HUG height, 4px inset; its rows are HUG at 174×28px."
+      ]
+    },
+    "tokensAndTypography": {
+      "status": "PASS",
+      "evidence": [
+        "Root surface, 24px height, 6px gap, 8px horizontal padding and radius4 bind to existing Theme/Layout variables.",
+        "Text and chevron both bind to Theme/color/text VariableID:6:216; label is Inter Medium 11.5px.",
+        "The two direct root effects match source controlShadow: 0.5px/10% white inner shadow and 1px/80% black shadow.",
+        "The source ChevronDown size is13px and stroke≈1.083px; Design ahead badge truthfully documents the canonical catalog 16px/1px difference."
+      ]
+    },
+    "compositionAndDocumentation": {
+      "status": "PASS",
+      "evidence": [
+        "Fresh current board render shows the source wrapper anatomy, a separate open-state popup, the actual RecordsToolbar.UpdateItems composition and exact editable source snippets.",
+        "Default and caller trigger instances both link to master22:42 with labels Publish and Update items.",
+        "Disabled Queue row renders at 50% opacity; highlighted Move to draft uses the raised token; caller note documents the conditional selection/publishable state and independent option-disabled logic."
+      ]
+    },
+    "nativeAncestryAndOverlap": {
+      "status": "PASS",
+      "evidence": [
+        "Board 45:198 is on Components — Core page6:271; master22:42 is in the MenuButton / Master frame on Masters page60:2.",
+        "No current visible page sibling overlaps MenuButton board45:198; the four visible MenuButton orphan roots and seven descendants are absent.",
+        "Four other pairwise Core page overlaps remain among unrelated registered boards and were preserved outside this component scope.",
+        "One empty 0px-wide text node152:6553 remains at page origin; it has no characters and no visible bounds."
+      ]
+    },
+    "visualRender": {
+      "status": "PASS",
+      "evidence": [
+        "Fresh native exports from independent Core and Masters reads were visually inspected and saved in the verifier evidence directory."
+      ]
+    }
+  },
+  "limitations": [
+    "The Figma documentation illustrates behavior and source JSX but does not execute the Base UI menu in a browser. Runtime interaction was not tested.",
+    "Unrelated overlapping Core-page board pairs remain: Button/StatusBadge, StatusBadge/WorkspaceTabs, SplitButton/Tooltip, and Checkbox/Select. None intersects MenuButton board45:198."
+  ],
+  "summary": "PASS — the current MenuButton design matches source API, geometry, sizing, tokens, caller composition and rendered documentation. The Chevron text token and visible page-level orphan fragments were repaired and independently rechecked against the live file. No product source was modified and no tests were run by the verifier."
+}

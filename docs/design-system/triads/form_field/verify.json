@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "task": "form_field",
+  "role": "verify",
+  "status": "PASS",
+  "sourceArtifact": {
+    "path": "/tmp/three-acts-figma-triads/form_field/code.json",
+    "sha256": "44bd0426d4495665fb5c73f4e55093ede448ee05f42e9451b047424679e66a69"
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/form_field/design.json",
+    "status": "complete"
+  },
+  "figma": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "independentLiveReads": [
+      {
+        "method": "get_design_context",
+        "nodeId": "67:549",
+        "evidence": "Live FormField master board screenshot and component descriptions were reviewed. It shows the four source-backed field cases and actual input child variants."
+      },
+      {
+        "method": "use_figma",
+        "pageId": "60:2",
+        "evidence": "Read each current Field component's sizing, layout, properties, child main-component IDs, text styles, and bound variables. Required marker, description, error, and shared input references were verified."
+      },
+      {
+        "method": "use_figma",
+        "pageId": "6:272",
+        "nodeId": "67:539",
+        "evidence": "Re-read the final documentation frame, source/status properties, two-field JSX, adjacent Field instances, current spacing token binding, and final live screenshot."
+      }
+    ],
+    "components": {
+      "Field/Default": {
+        "id": "10:247",
+        "layoutMode": "VERTICAL",
+        "itemSpacingPx": 6,
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "sizePx": "1000x72",
+        "childControl": "Input/Default (61:274)",
+        "properties": [
+          "Label TEXT",
+          "Description TEXT",
+          "Control INSTANCE_SWAP"
+        ]
+      },
+      "Field/Required": {
+        "id": "10:251",
+        "layoutMode": "VERTICAL",
+        "itemSpacingPx": 6,
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "sizePx": "1000x72",
+        "labelRow": {
+          "id": "98:3208",
+          "layoutMode": "HORIZONTAL",
+          "itemSpacingPx": 4,
+          "gapBinding": "Spacing/xs (VariableID:6:260)"
+        },
+        "requiredMarker": {
+          "id": "98:3209",
+          "text": "*",
+          "font": "Inter Medium 11.5px/16px",
+          "fillBinding": "Theme/color/danger (VariableID:6:227)"
+        },
+        "childControl": "Input/Default (61:274)",
+        "properties": [
+          "Label TEXT",
+          "Description TEXT",
+          "Control INSTANCE_SWAP"
+        ]
+      },
+      "Field/Error": {
+        "id": "10:255",
+        "layoutMode": "VERTICAL",
+        "itemSpacingPx": 6,
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "sizePx": "1000x94",
+        "errorTextNode": "10:259",
+        "errorFillBinding": "Theme/color/danger (VariableID:6:227)",
+        "childControl": "Input/Error (61:278)",
+        "properties": [
+          "Label TEXT",
+          "Description TEXT",
+          "Error TEXT",
+          "Control INSTANCE_SWAP"
+        ]
+      },
+      "Field/ReadOnly": {
+        "id": "10:260",
+        "layoutMode": "VERTICAL",
+        "itemSpacingPx": 6,
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG",
+        "sizePx": "1000x72",
+        "childControl": "Input/ReadOnly (61:282)",
+        "properties": [
+          "Label TEXT",
+          "Description TEXT",
+          "Control INSTANCE_SWAP"
+        ]
+      }
+    },
+    "tokensAndTypography": {
+      "label": {
+        "style": "CMS/Label",
+        "font": "Inter Medium 11.5px/16px",
+        "fillBinding": "Theme/color/muted (VariableID:6:217)"
+      },
+      "description": {
+        "style": "CMS/UI",
+        "font": "Inter Regular 11.5px/16px",
+        "fillBinding": "Theme/color/subtle (VariableID:6:218)"
+      },
+      "error": {
+        "style": "CMS/UI",
+        "font": "Inter Regular 11.5px/16px",
+        "fillBinding": "Theme/color/danger (VariableID:6:227)"
+      },
+      "required": {
+        "style": "CMS/Label",
+        "font": "Inter Medium 11.5px/16px",
+        "fillBinding": "Theme/color/danger (VariableID:6:227)"
+      },
+      "internalFieldGap": {
+        "px": 6,
+        "source": "gap-1.5",
+        "figmaBinding": "Source-backed literal; no semantic 6px variable exists"
+      },
+      "labelMarkerGap": {
+        "px": 4,
+        "binding": "Spacing/xs (VariableID:6:260)"
+      }
+    },
+    "document": {
+      "id": "67:539",
+      "pageId": "6:272",
+      "sizePx": "1048x1128",
+      "layoutMode": "VERTICAL",
+      "verticalSizing": "HUG",
+      "codeSync": {
+        "source": "apps/cms/src/components/atoms/form-field.tsx",
+        "status": "Synced"
+      },
+      "jsxExample": "<FormField label=\"Name\" description=\"Shown on the public site.\">\n  <Input placeholder=\"Enter a name\" value={name} onChange={(event) => setName(event.target.value)} />\n</FormField>\n<FormField label=\"Email\" required>\n  <Input autoComplete=\"email\" required type=\"email\" value={email} onChange={(event) => setEmail(event.target.value)} />\n</FormField>",
+      "documentationSummary": "Documents required-child validation, read-only and focus ownership by the supplied child, explicit IDs for controls Base UI cannot associate, and that Figma Label/Description/Control are authoring conveniences rather than React props."
+    },
+    "composedStack": {
+      "id": "113:1452",
+      "layoutMode": "VERTICAL",
+      "sizePx": "984x160",
+      "horizontalSizing": "FILL",
+      "verticalSizing": "HUG",
+      "itemSpacingPx": 16,
+      "gapBinding": "Spacing/lg (VariableID:6:263)",
+      "children": [
+        {
+          "id": "113:1453",
+          "component": "Field/Default (10:247)",
+          "childControl": "Input/Default (61:274)"
+        },
+        {
+          "id": "113:1459",
+          "component": "Field/Required (10:251)",
+          "childControl": "Input/Default (61:274)"
+        }
+      ]
+    },
+    "layoutAudit": {
+      "actualGridFramesInDocumentation": 0,
+      "fieldAndCompositionLayoutModes": [
+        "VERTICAL",
+        "HORIZONTAL"
+      ],
+      "contentContainersHugHeight": true,
+      "controlsFillWidth": true,
+      "controlGeometryException": "Nested Input control is 28px high, matching the source-backed minimum control size."
+    },
+    "visualEvidence": {
+      "finalScreenshot": "/tmp/three-acts-figma-triads/form_field/form_field-doc.png",
+      "dimensionsPx": "1048x1128",
+      "result": "All four individual cases and the two-field composition are visible without clipping or overlap. The default and required controls fill the content width; required marker and error styling are visible."
+    }
+  },
+  "sourceChecks": {
+    "publicExport": "FormField is the only public FormField export; props and implementation match code.json and apps/cms/src/components/atoms/form-field.tsx:5-80.",
+    "composition": "The final JSX uses the public FormField wrapper and Input child. The Required case sets required on both FormField and Input.",
+    "error": "The Error case uses the external error message and Input/Error child; source confirms external error takes precedence over messages and sets Field.Root invalid.",
+    "readOnly": "FormField has no readOnly prop/style. The read-only specimen correctly delegates to Input/ReadOnly; source display styling remains caller-owned.",
+    "focus": "No FormField focus prop/variant is implied. apps/cms/src/components/atoms/styles.ts:133-155 gives the child Input focus-visible border and inset outline; documentation assigns focus styling to child controls.",
+    "spacing": "Field Root internal 6px gap, required-marker 4px gap, and composed sibling 16px spacing match source utilities/tokens."
+  },
+  "limitations": [],
+  "verificationNotes": "Independent read-only source and live Figma verification. Shared Input masters were referenced but not changed by this triad. No product code, Figma nodes, tests, or Git state were changed during verification."
+}

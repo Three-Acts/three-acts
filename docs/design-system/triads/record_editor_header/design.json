@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "task": "record_editor_header",
+  "role": "design",
+  "status": "docs_section_complete_waiting_slot_passthrough_decision",
+  "repository": "/Users/Craig/Developer/Projects/three-acts",
+  "authority": "Parent approved the shared Desktop SDK broker pilot and named-envelope route. The Header-only documentation section is now live; the component-master mutation is paused until its linked EditorLayout.Header dependency is available.",
+  "codeArtifact": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/code.json",
+    "sha256": "801ea92748058193dac1c0e0a2fe8c2061ad6240632aaf803106d9eb0a0a305f",
+    "gitHead": "1adbc1cf0e037800ee05dce7bfb4d53afb2e7a03"
+  },
+  "manifest": {
+    "path": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/manifest.json",
+    "kind": "public part",
+    "figmaKeys": [
+      "EditorHeader"
+    ],
+    "figmaNodes": {
+      "EditorHeader": "12:99"
+    },
+    "ownership": "Own only the Header master/part and its unique documentation section. RecordEditor.Root owns the shared family introduction and shared Doc/CodeSync; sibling sections remain out of scope."
+  },
+  "summary": "Added a distinct RecordEditor.Header documentation section on the verified Components — Layout page, preserving the existing Header label/specimen IDs and all sibling nodes. It includes the semantic public API, Root/Scope context, source-backed base/compact/measurement behavior, and an editable exact EditorPane Header JSX excerpt. The public master remains pending coordination with the linked private EditorLayout.Header owner.",
+  "preparedRequest": {
+    "requestJson": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/requests/inspect-owned-docs.request.json",
+    "script": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/scripts/inspect-owned-docs.js",
+    "nativeToolCallCount": 4
+  },
+  "sourceBackedPlan": {
+    "publicApi": "RecordEditor.Header is a semantic <header> wrapper with native header props/ref; children come from the caller. Heading and Actions are separate public parts. Do not invent Header variants, props, named slots, or generated children.",
+    "baseLayout": {
+      "flow": "horizontal and wrapping",
+      "shrink": 0,
+      "gapX": 12,
+      "gapY": 8,
+      "paddingInline": 12,
+      "paddingBlock": 8,
+      "borderBottom": "1px border-cms-line",
+      "width": "parent/content-driven",
+      "height": "intrinsic/HUG"
+    },
+    "compact": {
+      "rootMediaQuery": "(max-width: 1023px), (max-height: 699px)",
+      "scope": "Scope can pass compact explicitly; false by default.",
+      "styles": [
+        "sticky",
+        "top-0",
+        "z-20",
+        "bg-cms-bg (compact only)",
+        "gap-x-2 (8px)",
+        "gap-y-1 (4px)",
+        "data-compact present"
+      ],
+      "height": "intrinsic/HUG; wrap naturally; no fixed row count or Header variant."
+    },
+    "measurement": "The private Layout.Header publishes measured offsetHeight to the immediate parent CSS custom property --cms-editor-header-h for the compact rich-text toolbar offset.",
+    "tokens": "border-cms-line and compact-only bg-cms-bg are source semantics. Header declares no typography. Do not claim a native variable binding without inspecting it.",
+    "example": "Use the exact EditorPane Header composition in code.json. Present a Header-specific example separately from Root owner’s full family composition.",
+    "layoutConstraints": "Nested horizontal/vertical Auto Layout only, no actual GRID. HUG content heights; no fixed header/content/container heights or max-width. FILL only inside proven bounded parents. Preserve current IDs, linked components and child structure."
+  },
+  "nativeStatus": {
+    "targetId": "12:99",
+    "actualPage": "Masters (60:2); documentation: Components — Layout (6:273)",
+    "actualAncestry": "RecordEditor.Header 12:99 → RecordEditor / Master 69:414 → Masters 60:2; owned docs nodes 69:451/69:452 → RecordEditor 69:404 → Components — Layout 6:273",
+    "currentProperties": "Header documentation section is recursively audited: 28 nodes, zero actual GRID/layout-grid nodes, intrinsic/HUG section and body/code content, source-backed 24px Back and 16px icon geometry, source-backed 24px min-height Button. In existing master, title 12:104 is now HUG and public slot 63:1599 no longer clips; component/slot IDs and property definitions are preserved. Public wrapper master layout is still pending linked private primitive integration.",
+    "currentRender": "Docs board rendered after section addition; see renders/header-docs-final.png. Master baseline render is renders/header-master-before.png.",
+    "changedIds": [
+      "69:404",
+      "69:451",
+      "69:452",
+      "170:7866",
+      "170:7860",
+      "170:7861",
+      "170:7862",
+      "170:7864",
+      "170:7865",
+      "12:99",
+      "63:1599",
+      "12:104"
+    ],
+    "createdIds": [
+      "170:7866",
+      "170:7860",
+      "170:7861",
+      "170:7862",
+      "170:7864",
+      "170:7865"
+    ],
+    "screenshots": [
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/renders/header-docs-final.png",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/renders/header-master-before.png",
+      "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/renders/header-master-current.png"
+    ],
+    "reason": "Source-specific nonstructural fixes are applied: Title text HUG and slot clipping off. Parent requires holding the public SLOT 63:1599 rewire until the Root forwarding probe is complete; no duplicate slot or layout restructuring has been made.",
+    "dependency": {
+      "component": {
+        "id": "170:9076",
+        "name": "EditorLayout.Header"
+      },
+      "masterFrame": {
+        "id": "170:9074",
+        "name": "EditorLayout.Header / Master",
+        "page": {
+          "id": "60:2",
+          "name": "Masters"
+        }
+      },
+      "slot": {
+        "id": "170:9077",
+        "name": "Children",
+        "propertyKey": "Children#170:2"
+      },
+      "provenance": "Reported by the owning EditorLayout.Header designer; exact slot key and HUG empty-slot limitation communicated. Public integration remains gated on RecordEditor.Root forwarding probe."
+    },
+    "descriptionProof": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/reads/header-description-write.json",
+    "masterLayoutProof": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/reads/header-title-sizing-write.json",
+    "docsAudit": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/record_editor_header/reads/header-docs-audit.json"
+  },
+  "sourceReview": {
+    "status": "PASS",
+    "evidence": "Current code.json is valid, and its nine source SHA-256 values match current source. It accurately bounds public API, source layout, compact context, tokens and exact caller composition."
+  },
+  "pendingAcceptance": [
+    "Receive Root owner ruling for how the public Children slot 63:1599 should feed the linked EditorLayout.Header slot without creating a second public slot or mutating the primitive owner’s master.",
+    "After the primitive exists, add the linked EditorLayout.Header instance to RecordEditor.Header while preserving both masters/docs and existing child/slot IDs.",
+    "Repair only source-grounded public master behavior that does not duplicate the private primitive layout; audit HUG/min/FILL, no GRID, bindings, API and source syntax.",
+    "Capture the final master render and hand over to independent verification."
+  ],
+  "handoff": {
+    "recipient": "/root/component_triads/record_editor_header_verify",
+    "status": "docs_proof_ready_master_dependency_pending",
+    "note": "Verifier may review the Header-only docs section proof now; final design handoff will follow the linked primitive and public master repair."
+  }
+}

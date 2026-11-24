@@ -1,0 +1,174 @@
+{
+  "agent": "asset_tile_caption_verify",
+  "status": "PASS",
+  "independent": true,
+  "codeArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_caption/code.json",
+    "sha256": "085189833a8109c751d8d1d96b56e50273ed548828e41bc1c12037d2f1c34e66"
+  },
+  "designArtifact": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_caption/design.json",
+    "sha256": "98d5c5e82ea44da488f85f04a8b3afbba5965932fa2ba9531441b6c7ef2505d4"
+  },
+  "sourceEvidence": {
+    "component": "apps/cms/src/components/atoms/asset-tile.tsx:88-90,188-201",
+    "caller": "apps/cms/src/components/atoms/image-card.tsx:123-140",
+    "contract": "AssetTile.Caption is the public member on the AssetTile compound object. It takes required children: ReactNode and returns exactly those children in a React Fragment. There is no standalone Caption export, DOM wrapper, semantic element, style, spacing, intrinsic size, responsive behavior, event handler, or state.",
+    "callerParity": "The ImageCard caller passes a read-only Alt paragraph, an editable Field/Label/Input subtree, null for an empty read-only alt, or omits Caption when showAltText is false. Caption does not own those conditions or child styles."
+  },
+  "figmaEvidence": {
+    "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+    "sessionId": "e025212e-331e-42eb-b799-b1bce12fb252",
+    "pageChecks": [
+      {
+        "nodeId": "62:3321",
+        "name": "AssetTile.Caption",
+        "type": "COMPONENT",
+        "actualPageId": "60:2",
+        "actualPageName": "Masters",
+        "ancestors": [
+          "AssetTile.Caption (62:3321)",
+          "AssetTile / Master (71:1291)",
+          "Masters (60:2)"
+        ],
+        "layout": {
+          "layoutMode": "VERTICAL",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "itemSpacing": 0,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fills": [],
+          "strokes": [],
+          "boundVariables": {}
+        },
+        "childrenSlot": {
+          "id": "62:3322",
+          "type": "SLOT",
+          "layoutMode": "VERTICAL",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG",
+          "itemSpacing": 0,
+          "childCount": 0,
+          "height": 0.0001
+        },
+        "description": "Children-only pass-through corresponding to AssetTile.Caption's React Fragment. The Children slot is a Figma documentation representation; it adds no DOM wrapper, styling, spacing, or semantics."
+      },
+      {
+        "nodeId": "133:3558",
+        "name": "AssetTile.Caption / Part docs",
+        "type": "FRAME",
+        "actualPageId": "6:272",
+        "actualPageName": "Components — Fields",
+        "actualParentId": "62:3303",
+        "size": [
+          984,
+          582
+        ],
+        "layout": {
+          "layoutMode": "VERTICAL",
+          "layoutSizingVertical": "HUG",
+          "itemSpacing": 12
+        },
+        "directChildren": [
+          "Caption API heading row (133:3559)",
+          "Caption behavior copy (133:3562)",
+          "Caption examples (133:3563)"
+        ],
+        "layoutAudit": "Recursive live audit found no GRID container and no vertical FIXED layout sizing. The source phrase `grid gap-1` occurs only as code text."
+      }
+    ],
+    "captionInstanceInventory": {
+      "registeredPagesScanned": [
+        "0:1",
+        "6:270",
+        "6:271",
+        "6:272",
+        "6:273",
+        "6:274",
+        "6:275",
+        "46:79",
+        "46:80",
+        "60:2"
+      ],
+      "currentPageVisibleCount": 8,
+      "breakdown": {
+        "Masters (60:2)": 3,
+        "Components — Fields (6:272)": 5,
+        "other registered pages": 0
+      },
+      "slotContent": "All eight current page-visible instances contain caller-owned Alt text and Input children.",
+      "getInstancesAsync": {
+        "currentResultCount": 12,
+        "withPageAncestor": 8,
+        "withoutPageAncestor": 4,
+        "note": "The four no-page entries are nested source-template instances, not additional page-visible instances. The design artifact records the mutation-boundary API list (10 entries, 7 with PAGE ancestors) separately from this current scan; concurrent AssetTile.Details docs work added one Fields instance after that mutation."
+      },
+      "mutationBoundaryEvidence": "The design agent reports that no Caption instance root was removed and the seven page-visible slot overrides at its mutation boundary were unchanged when default master child 62:3323 was removed. The independent current scan verifies eight visible instances and their populated slots."
+    }
+  },
+  "documentationChecks": {
+    "title": {
+      "text": "AssetTile.Caption",
+      "style": "CMS/Doc/Title",
+      "fontSize": 20,
+      "lineHeight": 28,
+      "variableBound": true,
+      "result": "PASS"
+    },
+    "body": {
+      "fontSize": 12,
+      "lineHeight": 16,
+      "result": "PASS"
+    },
+    "code": {
+      "fontFamily": "JetBrains Mono",
+      "fontSize": 11.5,
+      "lineHeight": 18,
+      "result": "PASS"
+    },
+    "sourceExamples": {
+      "implementation": "Exact Fragment implementation shown.",
+      "caller": "The actual ImageCard read-only and editable branches, including the `showAltText` and empty-alt conditions, are shown.",
+      "figmaStandIn": "The copy explicitly describes the empty Children slot and component frame as a design-time stand-in, not a runtime wrapper.",
+      "result": "PASS"
+    },
+    "sourceStatus": {
+      "sharedRow": "The existing family-level Doc/Code row reads Synced and references components/atoms/asset-tile.tsx (relative to apps/cms/src).",
+      "captionSpecificParity": "PASS; the owned Caption implementation and caller examples match source.",
+      "result": "PASS"
+    }
+  },
+  "renderEvidence": {
+    "path": "/tmp/three-acts-figma-triads/asset_tile_caption/caption-section-final.png",
+    "provenance": "Official Figma get_screenshot for node 133:3558 after the heading-style repair, in session e025212e-331e-42eb-b799-b1bce12fb252.",
+    "dimensions": [
+      984,
+      582
+    ],
+    "visualReview": "PASS. The 20/28 heading and required ReactNode contract are clear; behavior text and both code panels are readable and unclipped. The screenshot matches the final live page structure and heading sizing."
+  },
+  "outOfScopeFinding": {
+    "status": "REPORTED_TO_PARENT",
+    "issue": "The shared family-level CodeExample still contains an illustrative Caption placeholder comment. It is outside this Caption-only subtree; the family owner has been informed. The owned Caption section contains exact source implementation and caller code.",
+    "owner": "AssetTile family documentation task"
+  },
+  "checks": {
+    "publicApiAndProps": "PASS",
+    "sourceAndCallerParity": "PASS",
+    "actualPageAncestry": "PASS",
+    "masterChildrenSlotAndSizing": "PASS",
+    "noGridOrFixedContentHeight": "PASS",
+    "tokensAndStyles": "PASS",
+    "truthfulDocumentationAndStatus": "PASS",
+    "instanceOverrides": "PASS",
+    "render": "PASS"
+  },
+  "tests": "Not run; this was a read-only Figma verification with no product source changes."
+}

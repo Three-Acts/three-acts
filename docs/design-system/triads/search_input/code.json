@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "task": "search_input",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract for SearchInput. No product or Figma source was changed.",
+  "manifest": {
+    "path": "docs/design-system/triad-manifest.json",
+    "kind": "component",
+    "figmaKeys": [
+      "Search/Default",
+      "Search/Focus",
+      "Search/Error",
+      "Search/Disabled",
+      "Search/ReadOnly"
+    ],
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/search-input.tsx"
+    ],
+    "ledgerLookupOnly": {
+      "source": "docs/design-system/figma-state.json",
+      "ids": {
+        "Search/Default": "7:251",
+        "Search/Focus": "54:165",
+        "Search/Error": "54:170",
+        "Search/Disabled": "54:175",
+        "Search/ReadOnly": "7:271"
+      },
+      "warning": "IDs are lookup context only. Design and verify must inspect live current nodes and renders."
+    }
+  },
+  "api": {
+    "kind": "Controlled React wrapper around Base UI Input with an internal search glyph",
+    "export": {
+      "name": "SearchInput",
+      "path": "apps/cms/src/components/atoms/search-input.tsx:18-41",
+      "barrel": "apps/cms/src/components/atoms/index.ts:19",
+      "refForwarding": false
+    },
+    "props": {
+      "shape": "SearchInputProps is a local, non-exported type; this wrapper does not extend native input props.",
+      "ariaLabel": "Optional accessible name for the input; defaults to `Search records`. Source comment says a placeholder alone is not exposed as an accessible name.",
+      "className": "Optional classes merged onto the outer label/frame with cn(). In the existing caller it sizes the frame.",
+      "inputRender": "Optional ReactElement<Record<string, unknown>> passed as BaseInput's render prop, intended for composition with a Base UI part such as `<Toolbar.Input />`. It is the only input-level extension slot on SearchInput.",
+      "onChange": "Required callback receiving the next string value; wired from BaseInput onValueChange.",
+      "placeholder": "Optional native search placeholder.",
+      "value": "Required controlled string value.",
+      "notExposed": "No direct disabled, readOnly, aria-invalid, required, type, name, ref, or arbitrary native input prop is accepted by SearchInput. The caller adapter RecordsToolbar.Search separately accepts native input props and forwards them through inputRender."
+    },
+    "defaults": "ariaLabel defaults to `Search records`. The inner BaseInput receives type=search, controlled value and onValueChange handler. There is no default width or placeholder.",
+    "childrenOrSlots": "No children API and no public compound parts. A fixed decorative Search icon is internal anatomy. inputRender is an implementation composition slot for the inner input, not an icon or label slot.",
+    "exactImplementation": "export function SearchInput({ ariaLabel = \"Search records\", className, inputRender, onChange, placeholder, value }: SearchInputProps) {\n  return (\n    <label className={cn(\n      \"flex h-7 min-w-0 items-center gap-1.5 rounded-cms border border-cms-line-strong bg-cms-surface px-2 text-cms-subtle transition-colors\",\n      wellShadow,\n      \"outline-hidden focus-within:border-cms-accent focus-within:text-cms-muted focus-within:outline-1 focus-within:outline-solid focus-within:outline-offset-0 focus-within:outline-cms-accent\",\n      className\n    )}>\n      <Search size={14} aria-hidden=\"true\" />\n      <BaseInput aria-label={ariaLabel} className=\"min-w-0 flex-1 bg-transparent text-ui text-cms-text outline-none placeholder:text-cms-subtle\" onValueChange={(next) => onChange(next)} placeholder={placeholder} render={inputRender} type=\"search\" value={value} />\n    </label>\n  );\n}",
+    "noExtraAnatomy": "Do not document SearchInput.Root, SearchInput.Icon, a public value part, clear button, separate label part, or variant prop. Only SearchInput is exported. Its glyph remains owned by the shared icon catalog, not this task."
+  },
+  "sourceBackedBehavior": {
+    "controlledSearch": {
+      "fact": "The input is always type=search and controlled by a required string value. BaseInput onValueChange calls `onChange(next)` with the new string. No search submission, filtering, debounce, clear action, or query state is implemented in this component.",
+      "implicationForStaticFigma": "Show an editable text field with a search glyph. Do not invent a submit button or a custom clear button. Native browser type=search behavior may vary by browser/platform and is not a separate component part."
+    },
+    "labeling": {
+      "fact": "The frame is a wrapping `<label>` and the inner input receives aria-label (default `Search records`). The Search icon is aria-hidden. The optional placeholder is not the accessible name.",
+      "implicationForStaticFigma": "The frame itself has no visible label text. Accessible name is supplied to the input and should not be drawn as visible anatomy."
+    },
+    "width": {
+      "fact": "SearchInput sets min-w-0 on its outer frame and min-w-0 flex-1 on the input; it declares no width, min-width beyond zero, or max-width. Width is assigned by the caller.",
+      "callerFact": "RecordsToolbar.Search supplies `w-55 max-w-full`, i.e. 220px ideal width bounded by the available width, through SearchInput.className. Its Actions parent is a wrapping flex group. The direct SearchInput API itself does not default to 220px.",
+      "implicationForStaticFigma": "Represent width as caller-provided/fill within a bounded toolbar group, not as an intrinsic SearchInput token."
+    },
+    "height": {
+      "fact": "The outer label uses h-7, an explicit fixed 28px height. The inner input vertically aligns inside it; no content-driven vertical growth behavior is present.",
+      "implicationForStaticFigma": "The source contract is exactly 28px tall. Coordination requires Figma field containers to use HUG sizing with source-backed minima rather than fixed heights; preserve the visible 28px geometry while using an Auto Layout strategy compliant with that Figma constraint."
+    },
+    "focus": {
+      "fact": "The outer label uses focus-within modifiers: border changes to cms-accent, inherited frame/icon color changes from cms-subtle to cms-muted, and a 1px solid cms-accent outline is drawn at offset 0. The rule reacts to any descendant focus, not only focus-visible. The inner input text remains cms-text and its placeholder remains cms-subtle.",
+      "implicationForStaticFigma": "Focus keeps the same geometry; show the accent border and thin zero-offset outer outline plus the muted search glyph. Do not substitute the separate 3px focus ring used by other controls."
+    },
+    "error": {
+      "fact": "SearchInput defines no invalid prop, data-invalid/aria-invalid frame selector, danger border, danger outline, or validation message. RecordsToolbar.Search can pass aria-invalid to its native rendered input, but SearchInput does not mirror invalidity onto the frame. Its className can be used by a caller to apply explicit frame classes, but there is no automatic error treatment.",
+      "implicationForStaticFigma": "The `Search/Error` manifest key has no source-backed visual state. Do not claim automatic error styling or add a danger appearance as source parity. A danger specimen would be design-ahead or caller-specific and must be labelled honestly."
+    },
+    "disabled": {
+      "fact": "SearchInput has no disabled prop and adds no disabled/data-disabled frame classes. RecordsToolbar.Search accepts standard input props other than onChange/value/type and places them on its rendered native input, so its caller can pass disabled. That changes input interaction semantics; no SearchInput-specific disabled frame treatment is coded.",
+      "implicationForStaticFigma": "The manifest Disabled key can be represented as the native disabled input composed by RecordsToolbar.Search, but the source does not darken or fade the surrounding frame/icon. Do not borrow Input's opacity-50 styling."
+    },
+    "readOnly": {
+      "fact": "SearchInput has no direct readOnly prop or read-only visual class. RecordsToolbar.Search's native input prop adapter accepts readOnly and forwards it to the input. Read-only affects editability, not SearchInput frame styling.",
+      "implicationForStaticFigma": "Represent readOnly as the same appearance/geometry as Default with a non-editable native input only where the caller API supports it. Do not invent muted display styling."
+    }
+  },
+  "tokensAndGeometry": {
+    "classes": [
+      "outer: flex h-7 min-w-0 items-center gap-1.5 rounded-cms border border-cms-line-strong bg-cms-surface px-2 text-cms-subtle transition-colors",
+      "outer shadow: wellShadow = shadow-cms-well",
+      "outer focus: outline-hidden focus-within:border-cms-accent focus-within:text-cms-muted focus-within:outline-1 focus-within:outline-solid focus-within:outline-offset-0 focus-within:outline-cms-accent",
+      "inner input: min-w-0 flex-1 bg-transparent text-ui text-cms-text outline-none placeholder:text-cms-subtle"
+    ],
+    "values": {
+      "height": "28px fixed (h-7); Figma component must visibly match this source height, while following the coordination Auto Layout HUG/minimum sizing requirement.",
+      "width": "Caller-owned; the RecordsToolbar.Search example sets w-55 (220px) max-w-full.",
+      "horizontalPadding": "8px left and right (px-2).",
+      "gap": "6px between glyph and input (gap-1.5).",
+      "icon": "Lucide Search component, 14x14px in this source. `aria-hidden=true`. Icon shape/stroke ownership belongs to the shared Icons task; the catalog's planned 16px/1px optical stroke differs from this 14px Lucide source and must be disclosed rather than silently reassigned here.",
+      "border": "1px solid cms-line-strong #373736 at rest; radius cms = 4px.",
+      "background": "cms-surface #232323.",
+      "glyphColor": "Inherits cms-subtle #9A9A98 at rest and cms-muted #A8A8A7 while the inner input is focused.",
+      "inputText": "cms-text #EFEFEE.",
+      "placeholder": "cms-subtle #9A9A98.",
+      "font": "text-ui = 11.5px / 16px; sans family Inter, Avenir Next, ui-sans-serif, system-ui fallback.",
+      "shadow": "cms-well = inset 0px 2px 6px rgb(0 0 0 / 0.15).",
+      "focus": "1px solid cms-accent #2064EC outline, zero offset; border also cms-accent. No error, disabled, or readOnly styling exists in SearchInput."
+    },
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/atoms/search-input.tsx",
+        "lines": "1-41",
+        "supports": "SearchInput API, all implementation classes, Base UI wiring, fixed icon/size, accessible label and controlled behavior."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "lines": "19",
+        "supports": "Public atoms barrel export."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/styles.ts",
+        "lines": "54-58",
+        "supports": "wellShadow is the shared cms-well token class."
+      },
+      {
+        "path": "apps/cms/src/theme.css",
+        "lines": "10-25,34-37,58-79,87-100",
+        "supports": "Font families, semantic colors, 11.5px/16px UI typography, 4px radius, numeric 4px spacing convention and well shadow."
+      }
+    ]
+  },
+  "states": {
+    "Search/Default": "Default SearchInput appearance: 28px outer frame, 1px cms-line-strong border, cms-surface fill, 4px radius, cms-well shadow, cms-subtle search glyph, editable controlled type=search input; placeholder/value text follows inner classes.",
+    "Search/Focus": "Same geometry as Default. When the inner input is focused, the outer frame border turns cms-accent and draws its 1px solid outline at zero offset; the inherited glyph/frame color turns cms-muted. Inner text stays cms-text.",
+    "Search/Error": "No source-backed invalid frame state. Caller can pass aria-invalid through RecordsToolbar.Search to the input, but SearchInput has no corresponding border/outline treatment. If the key remains, label any danger styling as design-ahead or caller-specific, not synced.",
+    "Search/Disabled": "No direct SearchInput disabled prop or frame styling. RecordsToolbar.Search can pass native disabled to the rendered input; frame/glyph treatment remains the same in SearchInput source.",
+    "Search/ReadOnly": "No direct SearchInput readOnly prop or frame styling. RecordsToolbar.Search can pass native readOnly to the rendered input; visual geometry/tokens remain the same in SearchInput source."
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/components/workspace/records-toolbar.tsx:65-83",
+      "fact": "RecordsToolbar.Search adapts SearchInput to a native input API: it accepts ComponentPropsWithRef<'input'> except onChange/value/type, uses inputRender={<input {...inputProps}/>} and sets the placeholder to the supplied one or `Search ${title.toLowerCase()}…`. It supplies className `w-55 max-w-full`; value and onChange remain required. This is the only SearchInput implementation caller found in the repo.",
+      "exactJsx": "<SearchInput\n  className={cn(\"w-55 max-w-full\", className)}\n  inputRender={<input {...inputProps} />}\n  onChange={onChange}\n  placeholder={inputProps.placeholder ?? `Search ${title.toLowerCase()}…`}\n  value={value}\n/>"
+    },
+    {
+      "path": "apps/cms/src/screens/cms-workspace.tsx:387-463 and apps/cms/src/components/settings/redirect-settings-view.tsx:325-356",
+      "fact": "Both collection and Redirects screens place RecordsToolbar.Search inside RecordsToolbar.Root and RecordsToolbar.Actions; `SearchInput` is surfaced there as Search, not used as a standalone search page composition.",
+      "exactJsx": "<RecordsToolbar.Root title=\"Articles\">\n  <RecordsToolbar.Title />\n  <RecordsToolbar.Actions>\n    <RecordsToolbar.Search onChange={setSearch} value={search} />\n    <RecordsToolbar.StartSelection onClick={startSelection} />\n  </RecordsToolbar.Actions>\n</RecordsToolbar.Root>"
+    }
+  ],
+  "figmaImplementationEvidence": {
+    "ownership": "The Search icon is a shared canonical glyph, owned by the separate Icons task. Keep this component's internal icon reference/slot and do not alter shared icon geometry, export, or master.",
+    "documentation": "A composed example should show the real RecordsToolbar.Root / Actions / Search caller API separately from the SearchInput atom specimen. Do not invent public SearchInput subcomponents or imply the adapter is an export of SearchInput.",
+    "sizing": "Source uses fixed h-7 = 28px. Global coordination forbids fixed heights on Figma field containers; retain 28px visual measurement and use an Auto Layout HUG/minimum representation where possible. Never describe the source height as content-driven."
+  },
+  "acceptanceChecks": [
+    "Preserve the five manifest Search keys, but verify each against actual source semantics: only Default and Focus have intrinsic source styling; Error is absent; Disabled and ReadOnly are caller-native input semantics with no SearchInput frame treatment.",
+    "Show the actual public atom API only: `<SearchInput ariaLabel? className? inputRender? onChange value placeholder? />`; there are no public child parts, visible label part, icon slot, variant, or ref.",
+    "Show the separate caller composition through RecordsToolbar.Search with Root and Actions; do not equate RecordsToolbar.Search's broader native input props with the standalone SearchInput API.",
+    "Visible source geometry: 28px height, 8px horizontal frame padding, 6px icon/input gap, 4px radius, 1px border, 14px source glyph, 11.5px/16px text, and inset well shadow.",
+    "Focus uses focus-within border-accent + 1px zero-offset outline; glyph is inherited muted and editable value text remains cms-text. Do not replace this with Input's 3px focus ring.",
+    "Do not display an error treatment as source-synced: SearchInput has no invalid selector. Do not borrow Input opacity-50 for Disabled. ReadOnly has no visual style.",
+    "The source glyph is Lucide Search 14px; shared catalog/icon task owns final geometry and icon display should disclose the source/catalog mismatch rather than mutating its master."
+  ],
+  "verification": "Read-only inspection of the manifest and current state ledger lookup, SearchInput source, atom barrel, theme and shared shadow source, RecordsToolbar adapter, and its current collection/redirect callers. No Figma reads/writes, product changes, tests, builds, or Git operations were performed."
+}

@@ -1,0 +1,208 @@
+{
+  "artifact": "code",
+  "task": "glyph_check",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "target": {
+    "figmaKey": "Icon/Check",
+    "nodeId": "17:113",
+    "name": "Icon/Check",
+    "kind": "single decorative SVG glyph",
+    "ownership": "Source-only contract. Preserve the existing target/master ID; this role did not inspect or mutate Figma."
+  },
+  "sources": [
+    {
+      "path": "apps/cms/package.json",
+      "evidence": "line 30; app declares lucide-react ^1.21.0"
+    },
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 2-5, 26-29, 59-60; installed lucide-react 1.43.0, ESM/CJS/declaration entry points, ISC license and React peer range"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 560; named public exports Check, CheckIcon and LucideCheck from ./icons/check.mjs"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/check.mjs",
+      "evidence": "lines 10-18; Check data name, 24-unit icon size, exact one-path geometry and generated forwardRef export"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; creates a React.forwardRef component, forwards SVG props and sets displayName from icon name"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; default/context size and stroke, width/height precedence, accessibility and forwarded SVG attributes"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "evidence": "lines 8-18; SVG defaults including currentColor and round line caps/joins"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-50; 24-unit viewBox, computed stroke width, size/width/height props, class names and default aria-hidden behavior"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42; LucideProps and LucideIcon forward-ref types"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "Check entry on line 1; raw 24x24 single-path SVG donor geometry (donor serializes stroke as #000000; React source uses currentColor)"
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "evidence": "lines 1-5, 121-130; no app-wide icon wrapper/color/spacing rule; iconButtonVariants only size the enclosing button"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/code.json",
+      "evidence": "revision 2; shared icon catalog contract defines the canonical 16x16 / 1px optical-stroke design target and Design-ahead reconciliation"
+    }
+  ],
+  "package": {
+    "name": "lucide-react",
+    "declaredRange": "^1.21.0",
+    "installedVersion": "1.43.0",
+    "license": "ISC",
+    "esmEntry": "dist/esm/lucide-react.mjs",
+    "perIconModule": "dist/esm/icons/check.mjs",
+    "peerReact": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "publicApi": {
+    "import": "import { Check } from \"lucide-react\";",
+    "catalogKey": "Icon/Check",
+    "publicExport": "Check",
+    "implementationExport": "Check as default from the check icon module; package export re-exports it as Check, CheckIcon and LucideCheck",
+    "implementationExportIsAlias": false,
+    "type": "LucideIcon: React ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "All SVGSVGElement props, including className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children; plus size?: string | number, deprecated absoluteStrokeWidth?: boolean and nonScalingStroke?: boolean.",
+    "sizing": "Default width and height are 24px. size sets both dimensions; explicit width and height override it independently. strokeWidth is in viewBox units unless absoluteStrokeWidth or nonScalingStroke is enabled.",
+    "childrenAndState": "No app-specific child slot, variants, state or interaction. The generic SVG children prop is accepted by Lucide's SVG wrapper but is not a curated icon composition API.",
+    "accessibility": "Lucide adds aria-hidden=\"true\" when no aria-*, role, title or children prop is supplied. Callers may set aria-hidden explicitly. The glyph itself has no action semantics; containing controls/status messages own names and behavior."
+  },
+  "sourceVector": {
+    "name": "check",
+    "viewBox": "0 0 24 24",
+    "sizeData": {
+      "width": 24,
+      "height": 24
+    },
+    "primitives": [
+      {
+        "type": "path",
+        "d": "M20 6 9 17l-5-5",
+        "geometry": "One open check stroke: (20,6) to (9,17) to (4,12)."
+      }
+    ],
+    "svgDefaults": {
+      "fill": "none",
+      "stroke": "currentColor",
+      "strokeWidth": 2,
+      "strokeLinecap": "round",
+      "strokeLinejoin": "round"
+    },
+    "designContract": {
+      "frame": "16x16px",
+      "opticalStroke": "1px",
+      "geometry": "Preserve the supplied path exactly and scale the 24x24 source coordinate system uniformly to the 16x16 Figma frame (2/3). Path vertices map to (13.333,4), (6,11.333), (2.667,8); do not redraw or simplify.",
+      "sourceDesignReconciliation": "The shared icon catalog target is 16x16 / 1px optical stroke. Lucide defaults are 24x24 / 2 viewBox-unit stroke, and inspected callers use 11px, 12px, 13px or 14px with either 2 or 3 viewBox-unit stroke. Preserve and document this Design-ahead/source-size difference; do not claim a Figma 1px master is a literal screenshot of every runtime callsite."
+    },
+    "effectiveStrokeExamples": [
+      {
+        "sizePx": 11,
+        "strokeWidthUnits": 3,
+        "nominalScreenStrokePx": 1.375,
+        "callers": [
+          "Checkbox",
+          "RecordTable selection mirror"
+        ]
+      },
+      {
+        "sizePx": 12,
+        "strokeWidthUnits": 2,
+        "nominalScreenStrokePx": 1,
+        "callers": [
+          "SaveState"
+        ]
+      },
+      {
+        "sizePx": 13,
+        "strokeWidthUnits": 2,
+        "nominalScreenStrokePx": 1.083,
+        "callers": [
+          "Select.ItemIndicator"
+        ]
+      },
+      {
+        "sizePx": 14,
+        "strokeWidthUnits": 2,
+        "nominalScreenStrokePx": 1.167,
+        "callers": [
+          "PublishReview destination marker"
+        ]
+      }
+    ],
+    "formula": "nominal screen stroke px = strokeWidth viewBox units x rendered SVG px / 24; runtime CSS transforms and device scale can affect final rasterization."
+  },
+  "colorAndLayout": {
+    "runtimeColor": "The SVG stroke defaults to currentColor, inherits caller text color, and may be overridden with SVG props. There is no Check-specific wrapper or icon-spacing token in apps/cms/src/components/atoms/styles.ts.",
+    "callerForegrounds": [
+      "Checkbox: text-cms-accent-ink on checked/indeterminate parent state.",
+      "RecordTable mirror: text-cms-accent-ink when selected; transparent when unselected.",
+      "Select item marker: text-cms-accent.",
+      "SaveState: text-cms-success.",
+      "PublishReview destination marker: text-cms-accent."
+    ],
+    "spacing": "Check contributes no margin, gap, padding, alignment, border or responsive sizing. Parent layouts/controls establish its size and position.",
+    "designVariableFromSharedIconsContract": {
+      "id": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "role": "shared catalog foreground binding; source runtime currentColor continues to inherit each caller's context-specific color"
+    }
+  },
+  "runtimeCallsites": [
+    {
+      "path": "apps/cms/src/components/atoms/checkbox.tsx",
+      "lines": "1, 6-32",
+      "jsx": "{indeterminate ? <Minus size={11} strokeWidth={3} /> : <Check size={11} strokeWidth={3} />}",
+      "context": "Base UI controlled Checkbox indicator. Check appears when not indeterminate; the enclosing 16px Root and its checked state own behavior and accessible label."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx",
+      "lines": "1-2, 139-145, 180-192",
+      "jsx": "<span aria-hidden=\"true\" className={cn(\"grid size-4 place-items-center rounded-cms-sm border\", selected ? \"border-cms-accent bg-cms-accent text-cms-accent-ink\" : \"border-cms-track text-transparent\")}><Check size={11} strokeWidth={3} /></span>",
+      "context": "Presentational mirror in the focusable record row; parent row toggles selection and aria-hidden prevents a nested control."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/select.tsx",
+      "lines": "1, 95-120",
+      "jsx": "<BaseSelect.ItemIndicator className={cn(\"shrink-0 text-cms-accent\", option.description && \"mt-0.5\")}><Check size={13} /></BaseSelect.ItemIndicator>",
+      "context": "Base UI selected-option marker in the popup; Select owns option behavior and selection state."
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "600-618",
+      "jsx": "{state.kind === \"saved\" ? <Check aria-hidden=\"true\" size={12} className=\"text-cms-success\" /> : <span aria-hidden=\"true\" className={cn(\"size-1.5 rounded-full\", state.kind === \"failed\" || state.kind === \"invalid\" || state.kind === \"conflict\" ? \"bg-cms-danger\" : \"bg-cms-pending\")} />}",
+      "context": "Decorative icon for the saved state inside SaveState role=status; state label and live announcement carry meaning."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/publish-review.tsx",
+      "lines": "2, 81-90",
+      "jsx": "<Check aria-hidden=\"true\" className=\"shrink-0 text-cms-accent\" size={14} />",
+      "context": "Decorative current-destination marker; adjacent screen-reader text says Current destination."
+    }
+  ],
+  "truthfulExamples": {
+    "isolatedGlyph": "import { Check } from \"lucide-react\";\n\n<Check aria-hidden=\"true\" size={13} />",
+    "realCallerAssembly": "import { Check, Minus } from \"lucide-react\";\nimport { Checkbox as BaseCheckbox } from \"@base-ui/react/checkbox\";\n\n<BaseCheckbox.Root aria-label={ariaLabel} checked={checked} indeterminate={indeterminate} onCheckedChange={(value) => onChange(value === true)}>\n  <BaseCheckbox.Indicator className=\"flex\">\n    {indeterminate ? <Minus size={11} strokeWidth={3} /> : <Check size={11} strokeWidth={3} />}\n  </BaseCheckbox.Indicator>\n</BaseCheckbox.Root>"
+  },
+  "acceptanceChecks": [
+    "Preserve Icon/Check target component ID 17:113 and confirm the source glyph remains a single SVG path with d=\"M20 6 9 17l-5-5\" in viewBox 0 0 24 24; use round caps/joins, no fill and currentColor stroke at the runtime source default.",
+    "Represent the glyph as a single non-interactive SVG component with no project variants, state, click behavior, container, or invented component props. Checkbox, RecordTable, Select, SaveState and PublishReview own their different state and semantics.",
+    "Use the shared catalog design target of 16x16px / 1px optical stroke and preserve the exact scaled path proportions. Report the catalog as Design ahead where it differs from runtime uses at 11px/3, 12px/2, 13px/2 or 14px/2 stroke units.",
+    "Keep runtime foreground inheritance honest: React SVG uses currentColor; Figma's shared icon catalog binding is Theme/color/text (VariableID:6:216), while product callers apply their own accent, success, or transparent foreground context.",
+    "Verify the glyph independently of its callers: it has no spacing of its own, while any checkbox box, select popup, saved status, selected row or destination marker geometry/behavior belongs to the respective parent composition.",
+    "Use a truthful API example based on an inspected Check callsite, and ensure decorative use is marked aria-hidden or is hidden by Lucide defaults; surrounding controls/status copy own accessible names and meaning."
+  ]
+}

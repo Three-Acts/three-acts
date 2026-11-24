@@ -1,0 +1,227 @@
+{
+  "artifact": "independent-verification",
+  "task": "glyph_undo",
+  "codeRevision": 1,
+  "designRevision": 1,
+  "verifiedAt": "2026-11-08T01:41:50Z",
+  "status": "PASS",
+  "scope": "Icon/Undo master 17:192 and the owned Glyph documentation · Icon/Undo section 170:7572.",
+  "summary": "The existing Icon/Undo master and its new glyph-specific documentation pass independent source, native geometry, paint/token, sizing, API, and render verification. Both Lucide paths are preserved at a uniform 16/24 scale in a 16×16 HUG component, with centered 1px round strokes bound to Theme/color/text. The linked specimen resolves to the existing master, the example is clearly labelled as a standalone public API illustration, and the source documentation distinguishes the unused Undo export from the current Undo2 action. A separate existing RichTextEditor Figma usage mismatch and two evidence-freshness limitations are recorded below for parent routing.",
+  "evidence": {
+    "source": {
+      "codeContract": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/code.json",
+      "codeSha256": "4b426822707e41db8be72af95f22392601029fbd49883e5ee516a172b9edf1ab",
+      "package": "lucide-react 1.43.0.",
+      "module": "node_modules/lucide-react/dist/esm/icons/undo.mjs exports the named Undo component; UndoIcon and LucideUndo are aliases.",
+      "svg": "24×24 viewBox; fill none; stroke currentColor; strokeWidth 2; round caps and joins. The two source paths are M3 7v6h6 and M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13.",
+      "api": "Forward-ref SVG component with normal SVG props, size/absoluteStrokeWidth/nonScalingStroke options, no curated state, variants, action, or child-slot API.",
+      "caller": "The current CMS has no imports or renders of the exact Undo export. RichTextEditor uses the geometrically different Undo2 export at size 15 for its semantic Undo button.",
+      "sourceHashes": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/source-hash-audit.json"
+    },
+    "liveFigma": {
+      "fileKey": "KYhh7BX4OwVVbUPkaRwN7Z",
+      "nativeSuccess": true,
+      "readOnly": true,
+      "currentPage": {
+        "id": "46:79",
+        "name": "Icons"
+      },
+      "target": {
+        "id": "17:192",
+        "name": "Icon/Undo",
+        "type": "COMPONENT",
+        "actualAncestry": [
+          "17:192 COMPONENT Icon/Undo",
+          "47:67 FRAME Icon/Undo",
+          "102:913 FRAME Icon row 4",
+          "47:12 FRAME Icon catalog",
+          "47:2 FRAME Icons",
+          "46:79 PAGE Icons"
+        ],
+        "bounds": "16×16",
+        "layout": "HORIZONTAL Auto Layout, HUG×HUG, AUTO/AUTO primary and counter sizing.",
+        "componentProperties": {},
+        "reactions": 0
+      },
+      "intrinsicViewport": {
+        "id": "17:193",
+        "bounds": "16×16",
+        "layout": "NONE, FIXED×FIXED; the wrapper is the intrinsic icon viewport and clips to that viewport.",
+        "children": [
+          "17:194",
+          "17:195"
+        ]
+      },
+      "vectors": [
+        {
+          "id": "17:194",
+          "source": "M3 7v6h6 uniformly scaled by 2/3.",
+          "boundsInViewport": {
+            "x": 2,
+            "y": 4.666654,
+            "width": 4,
+            "height": 4
+          },
+          "nativePath": "M 0 0 L 0 4 L 4 4",
+          "fillCount": 0,
+          "stroke": {
+            "weight": 1,
+            "align": "CENTER",
+            "cap": "ROUND",
+            "join": "ROUND"
+          },
+          "strokeVariableId": "VariableID:6:216"
+        },
+        {
+          "id": "17:195",
+          "source": "M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13 uniformly scaled by 2/3; the first arc is represented by equivalent cubic segments in Figma.",
+          "boundsInViewport": {
+            "x": 2,
+            "y": 5.333346,
+            "width": 12,
+            "height": 6
+          },
+          "nativePath": "M 12 6 C 11.999999999999995 4.408701101938884 11.367858409881592 2.882577419281006 10.242640177408854 1.757359186808268 C 9.117421944936115 0.6321409543355305 7.591298898061116 1.7763568394002505e-15 6 0 C 4.523414770762126 0.0015036365948617458 3.099235455195109 0.5474391778310139 2 1.5333334604899087 L 0 3.333333333333333",
+          "fillCount": 0,
+          "stroke": {
+            "weight": 1,
+            "align": "CENTER",
+            "cap": "ROUND",
+            "join": "ROUND"
+          },
+          "strokeVariableId": "VariableID:6:216"
+        }
+      ],
+      "foregroundVariable": {
+        "id": "VariableID:6:216",
+        "name": "color/text",
+        "collection": "Theme",
+        "collectionId": "VariableCollectionId:6:97",
+        "resolvedType": "COLOR",
+        "modes": [
+          "Dark",
+          "Light"
+        ],
+        "darkAlias": "VariableID:6:109",
+        "lightAlias": "VariableID:6:100",
+        "sourceRelationship": "Figma catalog foreground binding; React inherits currentColor from its caller and has no direct Figma variable binding."
+      },
+      "ownedDocumentation": {
+        "id": "170:7572",
+        "name": "Glyph documentation · Icon/Undo",
+        "actualAncestry": [
+          "170:7572 FRAME Glyph documentation · Icon/Undo",
+          "47:2 FRAME Icons",
+          "46:79 PAGE Icons"
+        ],
+        "bounds": "1216×246",
+        "layout": "VERTICAL, FILL width / HUG height.",
+        "nodeCount": 22,
+        "recursiveInspectionErrors": [],
+        "gridFrames": [],
+        "specimen": {
+          "id": "170:7599",
+          "mainComponentId": "17:192",
+          "caption": "Icon/Undo · 16×16 · 1px optical stroke"
+        },
+        "sourceStatus": {
+          "instanceId": "170:7575",
+          "mainComponentId": "56:13",
+          "status": "Design ahead",
+          "editableSourceText": "lucide-react@1.43.0 · node_modules/lucide-react/dist/esm/icons/undo.mjs"
+        },
+        "copy": {
+          "sourceNote": "The two open source paths, 24×24 viewBox, 2-unit currentColor stroke, 16×16/1px catalog master, Theme/color/text binding, and no current CMS Undo caller are stated accurately.",
+          "Undo2Distinction": "The current RichTextEditor Undo2 JSX is called out as a separate export with different paths; the documentation does not claim it renders Icon/Undo.",
+          "codeExample": "import { Undo } from \"lucide-react\";\n\n// Standalone API example; no CMS source callsite currently uses Undo.\n<Undo aria-hidden=\"true\" />",
+          "codeExampleInstance": "170:7589 / main component 38:56 / editable text I170:7589;38:57.",
+          "truthfulUsage": "The public API example is explicitly labelled standalone, not a current CMS callsite or a product composition."
+        },
+        "layoutAudit": "All reachable FRAME/INSTANCE nodes in the 22-node owned section have recorded sizing. Root and content rows are FILL/HUG, columns HUG in height, and the CodeExample is FILL/HUG. No GRID found in this section.",
+        "boardPlacement": "Section is the last child of board 47:2. Previous sibling 170:7429 ends at y=6952; this section starts at y=6976 (24px gap), ends at y=7222, and the board ends at y=7254 (32px remaining)."
+      },
+      "evidenceFiles": {
+        "nativeAuditResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/native-success-audit-response.json",
+        "nativeAuditParsed": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/native-success-audit.native.json",
+        "variableAndInstanceResponse": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/native-details-final-response.json",
+        "sectionRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/section-render.png",
+        "catalogCellRender": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/catalog-cell-render.png",
+        "iconsBoardOverview": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/icons-board-overview.png"
+      }
+    },
+    "renderReview": {
+      "sectionImage": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/section-render.png",
+      "sectionDimensions": "1568×318",
+      "result": "Reviewed the designer's fresh native export at readable scale. Title, Design ahead state, editable source path, source/design reconciliation, linked glyph specimen, Undo2 distinction, and standalone sample are visible. Text fits and there is no visible clipping or overlap.",
+      "catalogCellImage": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/catalog-cell-render.png",
+      "catalogCellResult": "The existing curved Undo glyph and label render together in the 16px catalog cell.",
+      "boardOverviewResult": "The low-scale board overview places the Undo section at the end of the stacked Icons documentation boards; text legibility was judged from the dedicated section export instead."
+    }
+  },
+  "checks": {
+    "sourceExportAndGeometryContract": "PASS — module paths and React defaults match the code contract; current source hashes match except the subsequently regenerated figma-state aggregate noted below.",
+    "nativeIdentityAndAncestorPage": "PASS — target 17:192 and owned documentation 170:7572 resolve to the registered Icons page 46:79.",
+    "vectorGeometryAndPrimitiveCount": "PASS — exactly two existing VECTOR nodes correspond to the two source paths at uniform 16/24 scale.",
+    "strokePaintAndTokenAlias": "PASS — both paths have no fill, centered 1px stroke, ROUND caps/joins, and live Theme/color/text alias VariableID:6:216.",
+    "componentPropertiesAndInteraction": "PASS — no component properties and no prototype reactions.",
+    "sizingAndNoGridInOwnedScope": "PASS — the master is HUG×HUG; only its intrinsic 16×16 viewport/vectors are fixed. The complete owned docs subtree is FILL/HUG and contains no GRID.",
+    "linkedSpecimenAndEditableMetadata": "PASS — specimen resolves to 17:192; status/source and API text are editable component properties/text.",
+    "UndoVersusUndo2SourceTruth": "PASS — the section distinguishes unused catalog Undo from the source's distinct Undo2 export and does not present a fictitious caller.",
+    "nativeRenderAndBoardPlacement": "PASS — fresh section render is readable without clipping or overlap; its native sibling spacing is valid.",
+    "crossScopeRichTextInstances": "FOLLOW_UP — four non-owned Figma Icon/Undo instances remain in RichTextEditor compositions even though the current CMS source uses Undo2. These are exact live linked instances, not Undo source callers; see findings.",
+    "pageWideNoGridSweep": "LIMITED — no GRID was found in reachable board nodes, but a legacy Image instance child could not be traversed; see limitations."
+  },
+  "findings": [
+    {
+      "id": "non_owned_rich_text_toolbar_icon_mismatch",
+      "classification": "cross_scope_follow_up",
+      "status": "FOLLOW_UP",
+      "summary": "Four current non-owned Figma Icon/Undo instances appear inside RichTextEditor toolbar compositions. Current source rich-text-editor.tsx imports and renders Undo2 at 15px, a distinct export with different path geometry. The owned glyph section correctly documents this distinction; those other frames were not changed by this task.",
+      "instances": [
+        {
+          "id": "I152:6731;62:789;99:1545",
+          "page": "Icons",
+          "ancestor": "Glyph documentation · Icon/Code > RichTextEditor · actual composed Code toolbar context"
+        },
+        {
+          "id": "I14:1067;62:789;99:1545",
+          "page": "Screens",
+          "ancestor": "CMS / Article editor / Dark > RichTextEditor"
+        },
+        {
+          "id": "I62:789;99:1545",
+          "page": "Masters",
+          "ancestor": "RichTextEditor / Master"
+        },
+        {
+          "id": "I67:1276;62:789;99:1545",
+          "page": "Components — Fields",
+          "ancestor": "RichTextEditor"
+        }
+      ],
+      "source": "apps/cms/src/components/rich-text/rich-text-editor.tsx lines 10, 121–128, 462–465; current exact JSX is <Undo2 aria-hidden=\"true\" size={15} />.",
+      "suggestedOwner": "Route to the RichTextEditor family owner for source-aligned icon reconciliation; the glyph_undo designer has no scope over those masters/screens."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "unreadable_legacy_image_instance_sublayer",
+      "status": "LIMITED",
+      "summary": "The recursive sweep of existing Icons board 47:2 stopped at unrelated stale nested instance layer I152:6536;17:83 with native error `get_children: node does not exist`. After the error, the live target and owned section were re-read successfully. The corresponding main Icon/Image wrapper 17:83 is a fixed 16×16 NONE frame whose children are only three vectors, so no GRID descendants were observed there; its invalid instance child prevents an unconditional page-wide absence claim.",
+      "evidence": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/native-resilient-inspect-failure-response.json and native-details-final.native.json"
+    },
+    {
+      "id": "figma_state_source_hash_rebuilt_after_code_handoff",
+      "status": "LIMITED",
+      "summary": "The code contract's recorded hash for docs/design-system/figma-state.json no longer matches the current generated file. It was regenerated after code revision 1; the relevant current Icon/Undo→17:192 and Icons→46:79 mappings still match. All other listed source hashes match and the design handoff's code.json SHA is exact.",
+      "evidence": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence/source-hash-audit.json"
+    }
+  ],
+  "evidenceDirectory": "/Users/Craig/Developer/Projects/three-acts/output/figma/.triad-runtime/glyph_undo/evidence",
+  "verifierMutations": "None — all verifier Figma calls were read-only; the screenshot was reviewed as supplied and not recaptured.",
+  "openIssues": [
+    "non_owned_rich_text_toolbar_icon_mismatch",
+    "unreadable_legacy_image_instance_sublayer",
+    "figma_state_source_hash_rebuilt_after_code_handoff"
+  ]
+}

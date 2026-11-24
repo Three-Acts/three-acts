@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "artifactRevision": 1,
+  "task": "image_card",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only, source-backed contract for ImageCard and its real AssetTile assembly/callers. Captured native specimen geometry is listed separately from product-source sizing rules.",
+  "sourceIntegrity": {
+    "primarySource": {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "sha256": "824cc9f373a549df70f9ca936dd3a8b87d809b66f7526d1e87e6c79055a9ec2e",
+      "lines": "1-162"
+    },
+    "supportingSourceSha256": {
+      "apps/cms/src/components/atoms/asset-tile.tsx": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+      "apps/cms/src/components/atoms/image-controls.tsx": "704ccb0333624e76ea4a911713553731062c00ba9d25f7510adb45109902bad4",
+      "apps/cms/src/components/atoms/input.tsx": "b43c7b11aec4048e9e9517b1ab244df659d74990fe9e10b046eec1d9b1448cf5",
+      "apps/cms/src/components/atoms/styles.ts": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "apps/cms/src/components/atoms/file-utils.ts": "10e2bc7dfc05e18f09e3dd60cd140fe478ceac0f23165afcef7dfd8512ac1b99",
+      "packages/cms-schema/src/images.ts": "ac1867857d29fcbc43a824aec8de32446429f553316000315382715b52654d87",
+      "apps/cms/src/theme.css": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "apps/cms/src/components/atoms/button.tsx": "33a1f294644cdea906c86a568d3f44ec7616609312d3830a32d3620df868dbaf"
+    },
+    "hashMethod": "SHA-256 via shasum -a 256 on current workspace files, 2026-11-08."
+  },
+  "manifest": {
+    "path": "output/figma/.triad-runtime/manifest.json",
+    "taskId": "image_card",
+    "kind": "composition",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/image-card.tsx"
+    ],
+    "figmaNodes": {
+      "ImageCard": "10:418",
+      "ImageCard/Narrow": "21:249",
+      "ImageCard/NoAlt": "36:413"
+    },
+    "registeredRoles": [
+      "code",
+      "design",
+      "verify"
+    ]
+  },
+  "component": {
+    "publicName": "ImageCard",
+    "kind": "single named React export; internal assembly uses AssetTile compound members",
+    "source": {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "implementationLines": "10-162",
+      "exportLine": 48,
+      "export": "export function ImageCard(props: ImageCardProps)",
+      "callers": [
+        "apps/cms/src/components/atoms/image-controls.tsx:102-125 (ImageControl)",
+        "apps/cms/src/components/atoms/image-controls.tsx:268-295 (ImageGalleryControl)"
+      ],
+      "publicBoundary": "ImageCardProps and implementation anatomy are module-private. ImageCard has no children prop, named slot prop, className/style/ref escape hatch, width prop, size prop, or variant prop. Its AssetTile child assembly is not exported as ImageCard subcomponents."
+    }
+  },
+  "api": {
+    "propsType": "ImageCardProps, private type at image-card.tsx:10-41.",
+    "required": {
+      "image": "ImageValue, imported from ../../cms/types and re-exported from @three-acts/cms-schema. Shape from packages/cms-schema/src/images.ts:10-18: src:string required; fileName?:string, size?:number, width?:number, height?:number, alt?:string."
+    },
+    "optional": {
+      "accept": "string; forwarded to AssetTile.Replace and its accept filter.",
+      "readOnly": "boolean; alt caption becomes display-only; Replace/Delete actions are suppressed.",
+      "isUploading": "boolean; forwarded to Replace, whose native file input is disabled and label dimmed while true.",
+      "onAltChange": "(alt:string)=>void; optional callback for editable Alt Input changes.",
+      "showAltText": "boolean; defaults true; false omits AssetTile.Caption, including the alt Input/display paragraph.",
+      "onReplace": "(file:File)=>void; Replace appears only if this and replaceInputId are truthy and readOnly is false.",
+      "onDelete": "()=>void; Delete appears only if this is truthy and readOnly is false.",
+      "onRejected": "()=>void; called when selected Replace file fails the accept check.",
+      "replaceInputId": "string; required with onReplace for a Replace action; becomes native file input id.",
+      "draggable": "boolean; forwarded to Root's native draggable attribute and controls tabIndex=0.",
+      "isDragging": "boolean; forwarded; true applies opacity-50 to Root.",
+      "isDropTarget": "boolean; forwarded; true changes Root border to cms-accent.",
+      "onDragStart": "(event:DragEvent<HTMLElement>)=>void; forwarded to article onDragStart.",
+      "onDragOver": "(event:DragEvent<HTMLElement>)=>void; forwarded to article onDragOver.",
+      "onDrop": "(event:DragEvent<HTMLElement>)=>void; forwarded to article onDrop.",
+      "onDragEnd": "()=>void; forwarded to article onDragEnd.",
+      "onMoveKeyDown": "(event:KeyboardEvent<HTMLElement>)=>void; forwarded to article onKeyDown; no key mapping/reordering is implemented by ImageCard or AssetTile.Root.",
+      "positionLabel": "string; when truthy prefixes the accessible Root label as `${positionLabel}: ${fileName}`.",
+      "object": "string; defaults to `image`; supplies action object naming (for example, `cover image` or `image 2 of 5`).",
+      "rejectedNoteId": "string; forwarded as Replace input aria-describedby while the external rejection note is active."
+    },
+    "defaults": {
+      "showAltText": true,
+      "object": "image",
+      "allOtherOptionalProps": "undefined"
+    },
+    "notSupported": "No ImageCard variant enum, slot prop, child API, width, height, min/max size, styling override, or additional DOM prop spread exists."
+  },
+  "composition": {
+    "sourceAssemblyOrder": [
+      "AssetTile.Root, always passed stackOnNarrow and accessible label",
+      "AssetTile.Preview with computed image aspectRatio",
+      "AssetTile.Details",
+      "Details child: min-w-0 px-0.5 wrapper with AssetTile.Title and conditional AssetTile.Meta",
+      "Details child: conditional AssetTile.Caption with read-only paragraph or Base UI Field.Root / Field.Label / shared Input",
+      "Details child: conditional AssetTile.Actions with conditional AssetTile.Replace and AssetTile.Delete"
+    ],
+    "slotContract": "ImageCard exposes no slots. It supplies ordinary React children internally to the real AssetTile compound members. These internals are not new public ImageCard exports. AssetTile.Caption is a Fragment pass-through, not a wrapper box. AssetTile.RejectedNote is owned by ImageControl/ImageGalleryControl and appears outside ImageCard/Root as a sibling.",
+    "assetTileMembersUsed": {
+      "Root": "label={positionLabel ? `${positionLabel}: ${fileName}` : fileName}; stackOnNarrow; forwards drag state/events.",
+      "Preview": "aspectRatio={aspectRatio}; contains img or AssetTile.Icon fallback.",
+      "Icon": "Only used after img error; caller provides the ImageIcon child.",
+      "Details": "Contains title/meta grouping, optional caption, and optional actions.",
+      "Title": "Displays filename; the part itself applies truncation and typography.",
+      "Meta": "Rendered only if resolution or file size is available.",
+      "Caption": "Contains read-only alt paragraph or editable field; omitted when showAltText=false.",
+      "Actions": "Rendered only when Replace or Delete can render; wrapping flex row.",
+      "Replace": "Only when canReplace; owns label and hidden file input.",
+      "Delete": "Receives onClick only if canDelete; its implementation returns null without onClick."
+    }
+  },
+  "sourceBehavior": {
+    "ratio": {
+      "calculation": "const intrinsicWidth=image.width ?? naturalSize?.width; const intrinsicHeight=image.height ?? naturalSize?.height; const aspectRatio=intrinsicWidth && intrinsicHeight ? intrinsicWidth/intrinsicHeight : 1.",
+      "sourceSequence": "Stored image dimensions are preferred; if not both truthy, a loaded img records naturalWidth/naturalHeight; before natural dimensions are known, preview is square. A media error swaps the img for fallback icon while retaining ratio state.",
+      "wideBranch": "AssetTile.Preview with a truthy ratio uses aspect-ratio CSS, height 100% of the Details-led row, automatic width, stretch alignment, overflow clipping and cms-bg fill. The child img is absolute inset 0, full height/width, object-contain.",
+      "responsiveBranch": "ImageCard always passes stackOnNarrow. AssetTile.Root switches to one column at max-width 520px. Ratio Preview uses auto height and width min(10rem, calc(10rem * ratio)), centered horizontal margin and start alignment. This caps the preview long edge at 160px. Narrow is responsive behavior, not a prop/enum.",
+      "fallbackIcon": "When image load errors, AssetTile.Icon centers ImageIcon size 22 in Preview."
+    },
+    "alt": {
+      "img": "The live img always receives alt={image.alt ?? ''}, also when showAltText=false.",
+      "edit": "When showAltText=true and not readOnly: a nested Base UI Field has visible label `Alt text`, a visually hidden suffix ` for ${fileName}`, and shared Input with data-asset-alt-text, placeholder `Describe the image for screen readers`, controlled value image.alt ?? '', and optional onAltChange?.",
+      "readOnly": "When showAltText=true and readOnly: renders `Alt: ${image.alt}` as a truncated paragraph only when image.alt is truthy; empty/missing alt renders no visible caption content.",
+      "hidden": "showAltText=false omits Caption in edit/read-only modes. It does not rewrite or remove the img alt attribute."
+    },
+    "actions": {
+      "replace": "canReplace = Boolean(onReplace && replaceInputId) && !readOnly. The label exposes visible `Replace`; hidden input receives accept, describedBy, id, optional aria-label `Replace ${object}`, disabled={isUploading}. On change, only first selected file is considered; matchesAccept selects onFile or optional onRejected; input value resets.",
+      "delete": "canDelete = Boolean(onDelete) && !readOnly. Delete is passed onClick only when canDelete; absent callback yields no Delete DOM. object defaults to `image` and names action accessibly.",
+      "actionsContainer": "AssetTile.Actions uses flex-wrap with 6px gap; the parent Details flow uses 6px gaps."
+    },
+    "metadata": {
+      "filename": "fileNameFromImage prefers nonblank image.fileName; otherwise it decodes the URL's last path segment (without query/hash), falling back to URL/path when necessary.",
+      "resolution": "Shows `${image.width} × ${image.height}` only when both are truthy; otherwise uses natural dimensions after onLoad; absent before load.",
+      "size": "If image.size is not undefined, formatFileSize(bytes) is shown. Resolution and size are joined with ` • `; Meta is omitted when both are absent."
+    },
+    "drag": "Drag props/state forward to the whole article. AssetTile.Root adds tabIndex=0 only when draggable, dims when isDragging, and accents the border when isDropTarget. It does not implement keyboard key semantics, ordering, drag handle, or announcements."
+  },
+  "layoutAndTokens": {
+    "rootSourceStyle": "AssetTile.Root source class is grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-2 rounded-cms border border-cms-track bg-cms-surface p-2 transition-opacity; stackOnNarrow adds max-[520px]:grid-cols-1. This source CSS Grid must translate to horizontal Auto Layout with nested H/V flows in Figma, no GRID layout.",
+    "outerSourceSizing": "ImageCard/Root declares no explicit width, height, min-height or max-height; card width follows parent and height follows content. Use HUG height; FILL width only within bounded examples. Source has no outer width contract.",
+    "previewSourceStyle": "Truthy ratio branch: relative aspect-[var(--asset-ratio)] h-full min-h-0 w-auto self-stretch overflow-hidden rounded-cms bg-cms-bg; narrow overrides at max-width 520px. Falsy ratio branch, unused by ImageCard because it always supplies ratio, is 96px square compact frame.",
+    "detailsAndText": {
+      "Details": "grid min-w-0 content-start gap-1.5 (6px); one column, content height.",
+      "Title": "truncate text-ui font-medium text-cms-text; 11.5px/16px.",
+      "Meta": "truncate text-ui text-cms-subtle; 11.5px/16px.",
+      "titleMetaGroup": "min-w-0 px-0.5 (2px horizontal inset).",
+      "captionLabel": "text-ui text-cms-muted with px-0.5; Field.Root gap-1 (4px).",
+      "readonlyAlt": "text-ui text-cms-subtle and truncate."
+    },
+    "controls": {
+      "Input": "Shared Input uses min-h-7 (28px), w-full, rounded-cms, 1px border, px-2/py-1, text-field 11.5px/18px.",
+      "Replace": "AssetTile.Replace uses Button's normal/sm source variant (h-6=24px, px-2, text-ui) and RefreshCw size=13.",
+      "Delete": "AssetTile.Delete uses Button's danger/sm source variant (h-6=24px, px-2, text-ui) and Trash2 size=13."
+    },
+    "tokens": {
+      "font": "Inter, Avenir Next, ui-sans-serif/system fallback.",
+      "spacing": "Root gap/padding 8px; Details/action gap 6px; field label gap 4px; title/meta inset 2px.",
+      "radius": "rounded-cms = 4px.",
+      "colors": {
+        "cms-bg": "#1A1A19",
+        "cms-surface": "#232323",
+        "cms-track": "#525252",
+        "cms-text": "#EFEFEE",
+        "cms-muted": "#A8A8A7",
+        "cms-subtle": "#9A9A98",
+        "cms-accent": "#2064EC",
+        "cms-danger-fill": "#C92E39"
+      },
+      "typeScale": {
+        "text-ui": "11.5px / 16px",
+        "text-field": "11.5px / 18px"
+      }
+    }
+  },
+  "iconSourceAndCatalogKeys": [
+    {
+      "usage": "Image load-error fallback in ImageCard",
+      "sourceImport": "Image as ImageIcon from lucide-react",
+      "callsite": "image-card.tsx:4, 98-101",
+      "sourceProps": "aria-hidden=true, className=text-cms-muted, size=22; Lucide 24x24 viewBox with default 2-unit stroke unless overridden.",
+      "catalogKey": "Icon/Image",
+      "catalogNodeId": "17:82",
+      "catalogDesignNote": "Shared catalog target is 16x16 / 1px optical stroke; this is a design/catalog size, not this 22px caller rendering."
+    },
+    {
+      "usage": "Visible Replace button glyph inside AssetTile.Replace",
+      "sourceImport": "RefreshCw from lucide-react",
+      "callsite": "asset-tile.tsx:3, 108-114",
+      "sourceProps": "aria-hidden=true, size=13; Lucide default 24x24 viewBox and 2-unit stroke.",
+      "catalogKey": "Icon/RefreshCw",
+      "catalogNodeId": "17:96",
+      "catalogDesignNote": "Shared catalog target is 16x16 / 1px optical stroke; actual caller is 13px and should remain an explicit size difference."
+    },
+    {
+      "usage": "Visible Delete button glyph inside AssetTile.Delete",
+      "sourceImport": "Trash2 from lucide-react",
+      "callsite": "asset-tile.tsx:3, 139-147",
+      "sourceProps": "aria-hidden=true, size=13; Lucide import alias has 24x24 viewBox and 2-unit stroke.",
+      "catalogKey": "Icon/Trash2",
+      "catalogNodeId": "17:104",
+      "catalogDesignNote": "Shared catalog target is 16x16 / 1px optical stroke; actual caller is 13px and should remain an explicit size difference."
+    }
+  ],
+  "examples": {
+    "defaultEditable": {
+      "meaning": "A normal editable example with stored 1600x1000 dimensions, computed 1.6 ratio, alt input, and both optional actions.",
+      "jsx": "<ImageCard\n  accept=\"image/*\"\n  image={{ src: \"/media/harbour.jpg\", fileName: \"harbour.jpg\", size: 284_000, width: 1600, height: 1000, alt: \"Harbour at sunset\" }}\n  isUploading={false}\n  object=\"cover image\"\n  onAltChange={setAlt}\n  onDelete={clearImage}\n  onReplace={replaceImage}\n  replaceInputId=\"cover-image\"\n/>"
+    },
+    "noAlt": {
+      "meaning": "Decorative image hides only the visible Caption; img alt remains sourced from image.alt ?? ''. Provide an empty stored alt if the image is decorative.",
+      "jsx": "<ImageCard image={{ src: \"/favicon.svg\", fileName: \"favicon.svg\", width: 64, height: 64, alt: \"\" }} showAltText={false} />"
+    },
+    "narrow": {
+      "meaning": "Render the true default component at viewport width <=520px. The component itself always passes stackOnNarrow. There is no variant=\"Narrow\" or width prop.",
+      "jsx": "<ImageCard image={{ src: \"/media/harbour.jpg\", fileName: \"harbour.jpg\", width: 1600, height: 1000, alt: \"Harbour at sunset\" }} onAltChange={setAlt} />"
+    },
+    "realSingleImageControlCaller": {
+      "source": "apps/cms/src/components/atoms/image-controls.tsx:100-125",
+      "facts": "Actual ImageControl wraps ImageCard in a div className=grid gap-1.5, passes field accept/showAltText, image, uploading/object/alt/delete/rejected/replace/readOnly/id props, and renders RejectedNote next to the card.",
+      "jsx": "return (\n  <div className=\"grid gap-1.5\" ref={setRootRef}>\n    <ImageCard\n      accept={field.accept}\n      image={image}\n      showAltText={field.altText !== false}\n      isUploading={isUploading}\n      object={assetObjectName(field.label, \"image\")}\n      onAltChange={onAltChange}\n      onDelete={() => { rememberFocus(\"browse\"); onClear(); }}\n      onRejected={() => setHasRejectedFile(true)}\n      onReplace={(file) => { setHasRejectedFile(false); rememberFocus(\"alt\"); onFile(file); }}\n      readOnly={readOnly}\n      rejectedNoteId={hasRejectedFile ? rejectedNoteId(inputId) : undefined}\n      replaceInputId={inputId}\n    />\n    <AssetTile.RejectedNote id={rejectedNoteId(inputId)} visible={hasRejectedFile} />\n  </div>\n);"
+    },
+    "realGalleryCaller": {
+      "source": "apps/cms/src/components/atoms/image-controls.tsx:260-300",
+      "facts": "Gallery puts each card in role=listitem, names it Image N of M, sets object image N of M, and wires native drag/keyboard reorder callbacks. It omits per-item replace/delete callbacks when upload conditions disallow them. Dropzone and RejectedNote are external to cards."
+    }
+  },
+  "capturedNativeGeometry": {
+    "provenance": "Values supplied by the orchestrator from the latest native audit for this task; they are Figma measurements, not dimensions declared by ImageCard source. Do not invent a CSS/API width or fixed height from them.",
+    "mappedMasters": {
+      "ImageCard": {
+        "nodeId": "10:418",
+        "boundsPx": [
+          1000,
+          134
+        ],
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG"
+      },
+      "ImageCard/Narrow": {
+        "nodeId": "21:249",
+        "boundsPx": [
+          1000,
+          242
+        ],
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG"
+      },
+      "ImageCard/NoAlt": {
+        "nodeId": "36:413",
+        "boundsPx": [
+          1000,
+          80
+        ],
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG"
+      }
+    },
+    "separateBoundedNarrowSample": {
+      "nodeId": "67:993",
+      "boundsPx": [
+        242,
+        242
+      ],
+      "horizontalSizing": "FIXED",
+      "verticalSizing": "HUG",
+      "meaning": "Documentation instance bounded to 242px width to demonstrate the <=520px stack. This sample width is not an ImageCard prop or master width."
+    },
+    "sourceSizingRule": "All source component/card and content heights are content-driven; ImageCard and AssetTile.Root declare no outer fixed dimensions. The native HUG height snapshots above do not become fixed min/max sizing rules."
+  },
+  "designAcceptance": [
+    "Preserve one public ImageCard export and its declared props; do not invent ImageCard children, named slots, dimensions, variants or subcomponent exports.",
+    "Use the real internal AssetTile assembly and visible hierarchy, with conditional Caption and Actions; RejectedNote remains a caller sibling.",
+    "Keep ImageCard's stackOnNarrow internal caller prop and demonstrate the source max-width 520px behavior in a bounded sample; preserve computed image ratio and narrow preview long-edge cap 160px.",
+    "Keep card/content vertical sizing HUG. Use mapped 1000px master widths as captured Figma layout only; use the distinct 242px-wide bounded narrow documentation instance for the responsive example.",
+    "Show NoAlt by showAltText={false}; image alt still comes from image.alt ?? ''. ReadOnly empty alt shows no visible Alt paragraph.",
+    "Map source icons honestly: fallback Image 22px, Replace RefreshCw 13px, Delete Trash2 13px; canonical catalog targets use 16px / 1px optical strokes and are design-ahead of these caller sizes.",
+    "Translate source grid-like patterns into nested horizontal/vertical Auto Layout, never Figma GRID. Keep code sample true to public JSX API and source responsive behavior."
+  ],
+  "evidence": [
+    {
+      "path": "apps/cms/src/components/atoms/image-card.tsx",
+      "lines": "10-162",
+      "sha256": "824cc9f373a549df70f9ca936dd3a8b87d809b66f7526d1e87e6c79055a9ec2e",
+      "supports": "Props/defaults, ratio/natural image state, AssetTile child composition, alt behavior, action conditionals and drag forwarding."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/asset-tile.tsx",
+      "lines": "9-201",
+      "sha256": "898f0fa73980d48517f5ab0f70d2de965abc0f149a3c4c220310eb449d55538b",
+      "supports": "Root responsive stack, Preview sizing, Details/content/actions flow, Replace/Delete and exact icon callsites."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/image-controls.tsx",
+      "lines": "100-125, 260-300",
+      "sha256": "704ccb0333624e76ea4a911713553731062c00ba9d25f7510adb45109902bad4",
+      "supports": "Actual single ImageControl and gallery caller compositions, list naming and external RejectedNote boundary."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/input.tsx",
+      "lines": "6-14",
+      "sha256": "b43c7b11aec4048e9e9517b1ab244df659d74990fe9e10b046eec1d9b1448cf5",
+      "supports": "Shared Input wrapper used for Alt text."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/styles.ts",
+      "lines": "98-119, 133-155",
+      "sha256": "10f42238b018b7e5ea5a7212c8e177922ab9115cb6ae457758751a03b1808782",
+      "supports": "Shared Button and Input dimensions/typography."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/file-utils.ts",
+      "lines": "42-76",
+      "sha256": "10e2bc7dfc05e18f09e3dd60cd140fe478ceac0f23165afcef7dfd8512ac1b99",
+      "supports": "Filename fallback and file size formatting."
+    },
+    {
+      "path": "packages/cms-schema/src/images.ts",
+      "lines": "10-18",
+      "sha256": "ac1867857d29fcbc43a824aec8de32446429f553316000315382715b52654d87",
+      "supports": "ImageValue data contract."
+    },
+    {
+      "path": "apps/cms/src/theme.css",
+      "lines": "9-25, 58-79",
+      "sha256": "ceda49af6d5f46563cc5f84f16656cac364e7d6a6207452eca2d003b1ba32acf",
+      "supports": "Font family, source color values, type scale and radius tokens."
+    },
+    {
+      "path": "output/figma/.triad-runtime/manifest.json",
+      "task": "image_card",
+      "sha256": "4080348be45fd248598a6f2d2c360fa1a25588bcde6e18d11edb39b5c5e8d651",
+      "supports": "Current manifest IDs and component target scope."
+    },
+    {
+      "path": "output/figma/.triad-runtime/manifest.json",
+      "tasks": "glyph_image, glyph_refresh_cw, glyph_trash2",
+      "supports": "Icon keys and native component IDs for the three source glyphs."
+    }
+  ],
+  "verification": "Re-read current image-card.tsx and its AssetTile implementation, current ImageControl/ImageGalleryControl callsites, schema/types, Input/Button styles, file utilities, theme, current manifest and relevant glyph source contracts. Primary source hash matches the current workspace file. No Figma call, product-code edit, test or build was performed."
+}

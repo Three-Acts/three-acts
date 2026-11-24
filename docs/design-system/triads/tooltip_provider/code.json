@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "task": "tooltip_provider",
+  "role": "code",
+  "status": "complete",
+  "authority": "Read-only source contract. Product code, tests/builds, Figma, and Git were not changed or run.",
+  "sourceRevision": "current workspace source inspected 2026-11-07",
+  "manifest": {
+    "path": "/tmp/three-acts-figma-triads/manifest.json",
+    "entry": "tooltip_provider",
+    "kind": "component",
+    "sourcePaths": [
+      "apps/cms/src/components/atoms/tooltip.tsx"
+    ],
+    "figmaKeys": [],
+    "dependsOn": []
+  },
+  "implementationFinding": {
+    "summary": "TooltipProvider is a headless delay-group context boundary. The CMS wrapper supplies required children and fixes Base UI open delay at 400ms; it renders no DOM element, style, or visual surface.",
+    "evidence": [
+      {
+        "path": "apps/cms/src/components/atoms/tooltip.tsx",
+        "lines": "1-4,13-16",
+        "fact": "The source imports ReactNode and Base UI Tooltip; TooltipProvider returns only <BaseTooltip.Provider delay={400}>{children}</BaseTooltip.Provider>. cn and popupClass are also imported in this file but are used only by the separate Tooltip export."
+      },
+      {
+        "path": "apps/cms/src/components/atoms/index.ts",
+        "lines": "24-24",
+        "fact": "The atoms barrel exports Tooltip and TooltipProvider together; this task describes only the provider export."
+      },
+      {
+        "path": "node_modules/@base-ui/react/tooltip/provider/TooltipProvider.d.ts",
+        "lines": "10-25",
+        "fact": "Installed Base UI provider props include children, optional delay and closeDelay, and timeout with documented default 400ms. The CMS wrapper exposes none of these as configurable props and passes only delay={400}."
+      },
+      {
+        "path": "node_modules/@base-ui/react/tooltip/provider/TooltipProvider.js",
+        "lines": "18-35",
+        "fact": "Base UI stores provider delay in its context and creates a FloatingDelayGroup. The provider has no rendered HTML wrapper."
+      },
+      {
+        "path": "node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.js",
+        "lines": "11-18",
+        "fact": "Base UI provider context contains delay; closeDelay is handled by its delay group. This is a Base UI context, not a CMS context API."
+      }
+    ],
+    "designDirection": "Document the headless wrapper and the real app-level setup only. No standalone visual master, variants, dimensions, tokens, or fake child surface belong to TooltipProvider. Keep Tooltip popup appearance and trigger behavior out of this provider contract; Tooltip is a separate manifest task."
+  },
+  "publicApi": {
+    "sourceExport": {
+      "name": "TooltipProvider",
+      "kind": "component",
+      "signature": "TooltipProvider({ children }: { children: ReactNode })",
+      "source": "apps/cms/src/components/atoms/tooltip.tsx:14-16",
+      "barrel": "apps/cms/src/components/atoms/index.ts:24",
+      "props": {
+        "children": "Required ReactNode, passed unchanged into BaseTooltip.Provider.",
+        "delay": "Not a CMS wrapper prop. The implementation hard-codes Base UI delay={400}.",
+        "otherProps": "No closeDelay, timeout, className, ref, render prop, state, variant, or separately exported props type."
+      },
+      "exactImplementation": "export function TooltipProvider({ children }: { children: ReactNode }) {\n  return <BaseTooltip.Provider delay={400}>{children}</BaseTooltip.Provider>;\n}",
+      "boundary": "The wrapper creates no CMS context, DOM node, styles, local state, hooks, event handlers, or effects. The context and grouped-delay implementation belong to @base-ui/react."
+    },
+    "imports": [
+      {
+        "source": "apps/cms/src/components/atoms/tooltip.tsx:1-4",
+        "imports": "ReactElement and ReactNode types; Tooltip as BaseTooltip from @base-ui/react/tooltip; cn from @three-acts/utils; popupClass from ./styles.",
+        "relevance": "ReactNode and BaseTooltip.Provider are used by TooltipProvider. ReactElement, cn, and popupClass belong to the separate Tooltip export; do not attribute the popup styles to the provider."
+      },
+      {
+        "source": "apps/cms/package.json:14",
+        "imports": "@base-ui/react declared as ^1.9.0."
+      },
+      {
+        "source": "node_modules/@base-ui/react/package.json:1-4",
+        "imports": "Installed package is @base-ui/react 1.9.0."
+      }
+    ]
+  },
+  "providerContract": {
+    "effectiveSetup": {
+      "openDelay": "400ms, explicitly supplied by the CMS wrapper as BaseTooltip.Provider delay={400}.",
+      "closeDelay": "The CMS wrapper does not supply closeDelay.",
+      "groupingTimeout": "CMS wrapper does not supply timeout. In installed Base UI 1.9.0, provider timeout defaults to 400ms; adjacent tooltips can open instantly during the active delay group.",
+      "context": "Base UI TooltipProvider provides its delay value through a private context and a FloatingDelayGroup. It does not expose a CMS hook or a visual element."
+    },
+    "exactBaseUiEvidence": [
+      {
+        "path": "node_modules/@base-ui/react/tooltip/provider/TooltipProvider.d.ts",
+        "lines": "12-25",
+        "fact": "delay and closeDelay are optional milliseconds; timeout is optional and documented with @default 400."
+      },
+      {
+        "path": "node_modules/@base-ui/react/tooltip/provider/TooltipProvider.js",
+        "lines": "18-35",
+        "fact": "Base UI defaults timeout to 400, provides delay via TooltipProviderContext, and wraps children in FloatingDelayGroup."
+      },
+      {
+        "path": "node_modules/@base-ui/react/tooltip/provider/TooltipProviderContext.js",
+        "lines": "11-18",
+        "fact": "The private context stores delay; the module comment says closeDelay is handled by the delay group."
+      }
+    ],
+    "sourceCommentCaveat": "The CMS source comment at tooltip.tsx:13 says “Shares the open/close delay”; the implementation explicitly passes only delay={400}. Do not depict a separate close-delay setting as a CMS prop or claim that this wrapper sets one."
+  },
+  "callerCompositions": [
+    {
+      "path": "apps/cms/src/app.tsx:6-24",
+      "fact": "The production App nests TooltipProvider inside ToastProvider and wraps the loading, authenticated workspace, and login branches. main.tsx renders App under StrictMode, AuthProvider, and CmsBackendProvider.",
+      "exactAssembly": "<ToastProvider>\n  <TooltipProvider>\n    {status === \"initializing\" ? (\n      <div className=\"grid min-h-screen place-items-center bg-cms-bg text-cms-muted\" role=\"status\">\n        Loading…\n      </div>\n    ) : user ? (\n      <CmsWorkspace onSignOut={signOut} user={user} />\n    ) : (\n      <LoginScreen error={error} isLoading={isLoading} onSignIn={signIn} />\n    )}\n  </TooltipProvider>\n</ToastProvider>"
+    },
+    {
+      "path": "apps/cms/src/main.tsx:11-19; apps/cms/src/screens/field-controls-page.tsx:5,115-188",
+      "fact": "In development only, /field-controls dynamically renders FieldControlsPage instead of App. That page independently wraps its own page root in TooltipProvider, so this alternate entry point has the provider it needs."
+    },
+    {
+      "path": "apps/cms/src/components/atoms/status.tsx:65-89",
+      "fact": "StatusBadge descendants use the separate Tooltip export around the live-marker glyph in compact and regular cases; this is a real consumer under the app provider, not part of the provider API."
+    },
+    {
+      "path": "apps/cms/src/components/workspace/record-table.tsx:297-317",
+      "fact": "ReferenceCell wraps its missing-reference message in the separate Tooltip export; it is rendered within the production CMS workspace."
+    },
+    {
+      "path": "apps/cms/src/components/settings/page-settings/page-list.tsx:81-84",
+      "fact": "Page rows are wrapped in the separate Tooltip export when status is shown; the surrounding settings page is in the production App subtree."
+    }
+  ],
+  "accurateAssembly": {
+    "providerOnly": "<TooltipProvider>{children}</TooltipProvider>",
+    "consumerBoundaryNote": "The provider establishes a subtree-level Base UI delay group; visual descendants remain owned by their actual components. Do not substitute ellipses or invented parts for the separate Tooltip or child component APIs in a code specimen."
+  },
+  "designAcceptanceCriteria": [
+    "Treat TooltipProvider as headless: show its context boundary in documentation only; do not create a visual component master, variants, fake placeholder, card, trigger, or rendered wrapper.",
+    "Manifest figmaKeys is empty. Do not claim a mapped native TooltipProvider component, specimen geometry, state, or variant.",
+    "Use only the real required children API and fixed 400ms delay. Do not expose delay, closeDelay, timeout, className, ref, or invented slots on the CMS wrapper.",
+    "If showing a real assembly, preserve TooltipProvider inside ToastProvider at App level, or show the separate dev-only FieldControlsPage root. Do not imply that the dev-only route renders through App.",
+    "Describe Base UI grouping timeout as its installed library default of 400ms; state that this wrapper does not set closeDelay. Do not turn the source comment into an invented prop or close-delay value.",
+    "Do not apply CMS spacing, typography, color, border, surface, sizing, or tokens to TooltipProvider; it creates no DOM or visible styling.",
+    "Keep Tooltip trigger/popup layout and visual behavior in the independently assigned Tooltip task; references to actual Tooltip call sites are consumer evidence only."
+  ],
+  "limitations": [
+    "Source-only inspection; no Figma calls, product source edits, builds/tests, or Git operations were performed.",
+    "The installed Base UI dependency contract is recorded only to clarify the wrapper context. No Tooltip popup visual or trigger behavior is specified by this provider artifact."
+  ]
+}

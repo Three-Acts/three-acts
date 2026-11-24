@@ -1,0 +1,183 @@
+{
+  "artifact": "code",
+  "task": "glyph_ellipsis",
+  "revision": 1,
+  "inspectedAt": "2026-11-07",
+  "component": {
+    "title": "Icon/Ellipsis",
+    "kind": "single decorative SVG glyph",
+    "figmaTarget": {
+      "id": "17:144",
+      "catalogKey": "Icon/Ellipsis",
+      "source": "/tmp/three-acts-figma-triads/manifest.json task glyph_ellipsis",
+      "ownership": "preserve the existing master/component ID; this source role did not inspect or mutate Figma"
+    }
+  },
+  "sources": [
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "evidence": "lines 1-5, 26-29, 59-60; lucide-react 1.43.0, ESM/type entrypoints, ISC license and React peer support"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/ellipsis.mjs",
+      "evidence": "lines 10-23; 24-unit icon data, exact three circle records, source name ellipsis and more-horizontal alias"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "evidence": "line 85; Ellipsis and MoreHorizontal are named exports of the same default implementation from icons/ellipsis.mjs"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "evidence": "lines 16-65; default size 24, strokeWidth 2, currentColor, width/height/size override behavior, SVG prop forwarding and default decorative aria-hidden behavior"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "evidence": "lines 14-50; derives the icon viewBox and defaults, adds alias CSS classes, scales size, and sets aria-hidden=true when no accessibility prop is present"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "evidence": "lines 13-26; generated component is a React forwardRef and passes SVG props to the shared Icon renderer"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/lucide-react.d.ts",
+      "evidence": "lines 33-42 and 7806-7816; LucideProps, LucideIcon forwardRef type, and public Ellipsis declaration"
+    },
+    {
+      "path": "scripts/figma/icons.json",
+      "evidence": "Ellipsis donor object; matching raw 24x24 SVG with three circles, round caps/joins and serialized stroke #000000; supplementary vector donor, not React runtime source"
+    },
+    {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "evidence": "lines 3, 698-753, and 534-537; MoreHorizontal is used at size 15 in PublishActions; separate EllipsisVertical usage is explicitly the record-actions menu"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/code.json",
+      "evidence": "shared icon catalog contract: 16x16 canonical design masters with 1px optical stroke, while Lucide source remains 24x24 / 2 units by default"
+    },
+    {
+      "path": "/tmp/three-acts-figma-triads/icons/design.json",
+      "evidence": "revision 3: existing icon master set uses 16x16 geometry and shared Theme/color/text variable VariableID:6:216; the glyph role did not inspect or alter this Figma state"
+    }
+  ],
+  "publicApi": {
+    "package": "lucide-react@1.43.0",
+    "catalogKey": "Icon/Ellipsis",
+    "canonicalImport": "import { Ellipsis } from \"lucide-react\";",
+    "canonicalPublicExport": "Ellipsis",
+    "implementationExport": "Ellipsis",
+    "canonicalExportIsAlias": false,
+    "sourceVectorName": "ellipsis",
+    "publicAlias": {
+      "name": "MoreHorizontal",
+      "import": "import { MoreHorizontal } from \"lucide-react\";",
+      "implementation": "same Ellipsis implementation re-exported from icons/ellipsis.mjs",
+      "isImplementationAlias": true,
+      "usedByCurrentCmsCaller": true
+    },
+    "type": "LucideIcon: React ForwardRefExoticComponent<Omit<LucideProps, \"ref\"> & RefAttributes<SVGSVGElement>>; ref targets SVGSVGElement.",
+    "props": "LucideProps extends SVGProps<SVGSVGElement> and adds size?: string | number, deprecated absoluteStrokeWidth?: boolean, and nonScalingStroke?: boolean. Standard SVG attributes include className, width, height, color, stroke, strokeWidth, strokeLinecap, strokeLinejoin, aria-label, aria-hidden, role, title and children.",
+    "defaultAccessibility": "Lucide marks the SVG aria-hidden when no accessible naming prop, role, title or children is supplied. The current caller explicitly sets aria-hidden=true; the parent menu trigger owns its accessible name.",
+    "slotContract": "No curated child slot, component variants, state or interaction API. SVG children are generic SVG prop passthrough, not a composition contract."
+  },
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "defaultWidthPx": 24,
+    "defaultHeightPx": 24,
+    "fill": "none",
+    "stroke": "currentColor in React; scripts/figma/icons.json serializes #000000",
+    "defaultStrokeWidthUserUnits": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "primitives": [
+      {
+        "element": "circle",
+        "cx": 12,
+        "cy": 12,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 19,
+        "cy": 12,
+        "r": 1
+      },
+      {
+        "element": "circle",
+        "cx": 5,
+        "cy": 12,
+        "r": 1
+      }
+    ],
+    "sourceVectorProof": "node_modules/lucide-react/dist/esm/icons/ellipsis.mjs declares these exact three circle primitives. The Ellipsis object in scripts/figma/icons.json has matching geometry and 24x24 viewBox."
+  },
+  "sizing": {
+    "packageDefault": "24x24 CSS px over a 24x24 viewBox; strokeWidth=2 SVG units.",
+    "sizeProp": "size sets width and height; explicit width and height can override independently. strokeWidth is in source viewBox units unless absoluteStrokeWidth is enabled.",
+    "currentCallSites": [
+      {
+        "path": "apps/cms/src/components/editor/record-editor.tsx",
+        "lines": "3, 747-753",
+        "jsx": "<MoreHorizontal aria-hidden=\"true\" size={15} />",
+        "sizePx": 15,
+        "nominalRenderedStrokePx": 1.25,
+        "context": "PublishActions renders it in a Menu.Trigger named \"More publish options\" when there are secondary actions and no primary action."
+      }
+    ],
+    "noDirectCanonicalCallSite": "The CMS imports MoreHorizontal rather than Ellipsis. Lucide's ESM exports both names from the identical icons/ellipsis.mjs implementation, and that source records the legacy more-horizontal alias.",
+    "distinctVerticalGlyph": {
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "534-537",
+      "jsx": "<EllipsisVertical aria-hidden=\"true\" size={15} />",
+      "context": "Separate MoreActions menu for record actions; do not substitute this vertical-dot glyph for Icon/Ellipsis."
+    },
+    "designMaster": {
+      "widthPx": 16,
+      "heightPx": 16,
+      "opticalStrokePx": 1,
+      "sharedStrokeColorVariableId": "VariableID:6:216",
+      "sharedStrokeColorVariableName": "Theme/color/text"
+    },
+    "status": "Design ahead: the canonical icon catalog uses a 16x16 master with 1px optical stroke, while Lucide source defaults to 24x24 / strokeWidth 2 and the current real caller requests size=15 (nominal 1.25px stroke)."
+  },
+  "colorAndTokens": {
+    "sourceColor": "No CMS Ellipsis wrapper or icon-specific token. The Lucide SVG stroke defaults to currentColor and inherits its host's text color; this caller does not set an SVG color or className.",
+    "designVariableFromSharedIconsContract": {
+      "id": "VariableID:6:216",
+      "name": "Theme/color/text",
+      "role": "shared foreground variable used by existing icon catalog masters",
+      "sourceEquivalence": "Figma uses an explicit shared foreground binding; React source inherits currentColor from its host and varies with caller styling."
+    }
+  },
+  "callerComposition": {
+    "primary": {
+      "export": "PublishActions",
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "703-769",
+      "props": "No declared props; reads editor source/UI context and editor selectors.",
+      "behavior": "Returns nothing when publishing is unavailable, the record is not editable, or status is absent. If a primary publish action exists, it renders that action instead. Otherwise, when secondary options exist, it exposes a Base UI menu with an aria-labeled trigger and the decorative horizontal ellipsis."
+    },
+    "menuTrigger": {
+      "jsx": "<Menu.Trigger aria-label=\"More publish options\" className={cn(buttonVariants({ variant: \"normal\" }), \"px-1.5\")} disabled={disabled}>\n  <MoreHorizontal aria-hidden=\"true\" size={15} />\n</Menu.Trigger>",
+      "ownership": "Menu.Trigger owns action semantics, disabled behavior and the accessible name. The SVG itself is decorative and has no interactive state."
+    },
+    "distinctSibling": {
+      "export": "MoreActions",
+      "path": "apps/cms/src/components/editor/record-editor.tsx",
+      "lines": "514-548",
+      "jsx": "<Menu.Trigger aria-label=\"More actions\" className={cn(buttonVariants({ variant: \"normal\" }), \"px-1.5\")} disabled={busy}>\n  <EllipsisVertical aria-hidden=\"true\" size={15} />\n</Menu.Trigger>",
+      "meaning": "Separate vertical dots for record actions; the source comment explicitly distinguishes them from horizontal More publish options."
+    }
+  },
+  "truthfulExample": {
+    "source": "apps/cms/src/components/editor/record-editor.tsx:3, 749-753",
+    "jsx": "import { MoreHorizontal } from \"lucide-react\";\nimport { Menu } from \"@base-ui/react/menu\";\n\n<Menu.Root>\n  <Menu.Trigger aria-label=\"More publish options\" className={cn(buttonVariants({ variant: \"normal\" }), \"px-1.5\")} disabled={disabled}>\n    <MoreHorizontal aria-hidden=\"true\" size={15} />\n  </Menu.Trigger>\n  <Menu.Portal>\n    <Menu.Positioner align=\"end\" className=\"z-60 outline-none\" sideOffset={4}>\n      <Menu.Popup className={cn(popupClass, \"min-w-46 p-1 text-ui\")}>\n        {options.map((option) => (\n          <Menu.Item className=\"flex cursor-default items-center rounded-cms-sm px-2 py-1.5 outline-none data-highlighted:bg-cms-raised\" key={option.label} onClick={option.onSelect}>\n            {option.label}\n          </Menu.Item>\n        ))}\n      </Menu.Popup>\n    </Menu.Positioner>\n  </Menu.Portal>\n</Menu.Root>",
+    "contract": "This is the source JSX extracted from PublishActions at lines 750-769; its local cn, buttonVariants, disabled, popupClass and options values are owned by the parent. The snippet preserves the real MoreHorizontal import, trigger name and icon props. The Ellipsis canonical import renders this same implementation."
+  },
+  "acceptanceChecksForDesignAndVerify": [
+    "Preserve Icon/Ellipsis master ID 17:144. Confirm it contains the same three circle primitives as the installed source: cx=12/cy=12/r=1, cx=19/cy=12/r=1 and cx=5/cy=12/r=1; do not add internal parts or redraw the geometry.",
+    "Keep the glyph decorative, single-color and without component state, variants, button semantics or a composed slot. Parent controls own accessible names and interactions.",
+    "Verify the shared catalog target honestly: 16x16 master, 1px optical stroke and Theme/color/text variable VariableID:6:216. Report Design ahead because the current Lucide source is 24x24/2 units and its MoreHorizontal caller requests 15px (nominal 1.25px stroke).",
+    "Use the actual horizontal source caller MoreHorizontal at size={15} as composition evidence. Keep it distinct from the separate EllipsisVertical MoreActions trigger at size={15}.",
+    "Do not infer the icon size from the enclosing menu trigger/button box. The glyph source role inspected source only and did not change product code or Figma."
+  ]
+}
