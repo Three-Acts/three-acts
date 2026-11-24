@@ -158,6 +158,29 @@ export const inputVariants = cv({
   defaultVariants: { tone: "editable" }
 });
 
+/**
+ * The field's frame when the text sits beside adornments inside one border:
+ * a search glyph, the link control's type menu and new-tab toggle. The frame
+ * takes the input's focus ring (keyed off the inner `<input>`, so a button
+ * inside keeps its own ring) and its invalid border; the inner input is bare.
+ */
+export const inputFrameClass = cn(
+  "relative flex min-h-7 w-full min-w-0 items-center gap-1.5 rounded-cms border border-cms-line-strong bg-cms-surface px-2 text-field text-cms-text",
+  `${wellShadow} transition-colors`,
+  // The ring follows the text input or a bare picker trigger (`data-frame-focus`), never an adornment button.
+  "outline-cms-accent/20 outline-hidden has-[:is(input,[data-frame-focus]):focus-visible]:border-cms-accent has-[:is(input,[data-frame-focus]):focus-visible]:outline-3 has-[:is(input,[data-frame-focus]):focus-visible]:outline-solid has-[:is(input,[data-frame-focus]):focus-visible]:outline-offset-0",
+  "data-invalid:border-cms-danger data-invalid:outline-cms-danger/25 has-[input[data-invalid]]:border-cms-danger has-[input[aria-invalid=true]]:border-cms-danger"
+);
+
+/** The bare `<input>` inside `inputFrameClass`: no border, fill, or ring of its own. */
+export const frameInputClass = "min-h-6.5 min-w-0 flex-1 self-stretch bg-transparent py-1 text-field text-cms-text outline-none placeholder:text-cms-subtle data-disabled:cursor-not-allowed data-disabled:opacity-50";
+
+/** Square adornment button inside `inputFrameClass` (link type, new tab): flush with the frame, inset ring. */
+export const frameButtonClass = cn(
+  "flex shrink-0 items-center justify-center gap-0.5 self-stretch text-cms-muted transition-colors hover:bg-cms-raised hover:text-cms-text data-popup-open:bg-cms-raised data-popup-open:text-cms-text disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-w-10",
+  insetFocusRing
+);
+
 /** Publish-status colour, shared by `StatusBadge`, `StatusGlyph` and the page list. */
 export const statusTextVariants = cv({
   base: ["inline-flex min-w-0 max-w-full items-center gap-1.5 text-ui"],

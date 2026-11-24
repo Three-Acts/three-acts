@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Form } from "@base-ui/react/form";
 import type { SignInCredentials } from "@three-acts/auth";
-import { Button, FormField, Input, Logo } from "../components/atoms";
+import { Button, Input, Logo } from "../components/atoms";
 
 export function LoginScreen({
   error,
@@ -43,28 +43,24 @@ export function LoginScreen({
               under its field (not the browser bubble) and focuses the first
               invalid control; `onFormSubmit` only runs once all are valid. */}
           <Form className="grid" onFormSubmit={() => void onSignIn({ email, password })}>
-            <FormField
+            <Input
+              autoComplete="email"
               label="Email"
               messages={{ valueMissing: "Enter your email address.", typeMismatch: "Enter a full email address, like name@studio.com." }}
+              onChange={(event) => setEmail(event.target.value)}
               required
-            >
-              <Input
-                autoComplete="email"
-                onChange={(event) => setEmail(event.target.value)}
-                required
-                type="email"
-                value={email}
-              />
-            </FormField>
-            <FormField label="Password" messages={{ valueMissing: "Enter your password." }} required>
-              <Input
-                autoComplete="current-password"
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                type="password"
-                value={password}
-              />
-            </FormField>
+              type="email"
+              value={email}
+            />
+            <Input
+              autoComplete="current-password"
+              label="Password"
+              messages={{ valueMissing: "Enter your password." }}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+              type="password"
+              value={password}
+            />
             <Button className="mt-2 w-full" disabled={isLoading} size="md" type="submit" variant="primary">
               {isLoading ? "Signing in…" : "Log in"}
             </Button>

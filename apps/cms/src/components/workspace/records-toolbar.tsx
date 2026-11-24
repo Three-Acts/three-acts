@@ -1,7 +1,7 @@
 import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from "react";
 import { CheckSquare, Download, Plus, Trash2, Upload, X } from "lucide-react";
 import { cn } from "@three-acts/utils";
-import { Button, focusRing, MenuButton, PanelHeader, SearchInput } from "../atoms";
+import { Button, focusRing, Input, MenuButton, PanelHeader } from "../atoms";
 
 /**
  * The records toolbar as composable parts. The screen decides which parts to
@@ -65,18 +65,20 @@ export function Actions({ className, ...props }: ComponentPropsWithRef<"div">) {
 type SearchProps = Omit<ComponentPropsWithRef<"input">, "onChange" | "value" | "type"> & { onChange: (value: string) => void; value: string };
 
 /**
- * The collection search. `className` sizes the field; other DOM props and the
- * ref reach the `<input>` itself (e.g. to focus it), composed through
- * SearchInput's `inputRender`.
+ * The collection search: the shared `Input` as `type="search"`. `className`
+ * sizes the field; other DOM props and the ref reach the `<input>` itself
+ * (e.g. to focus it).
  */
 export function Search({ className, onChange, value, ...inputProps }: SearchProps) {
   const title = useContext(TitleContext);
   return (
-    <SearchInput
-      className={cn("w-55 max-w-full", className)}
-      inputRender={<input {...inputProps} />}
-      onChange={onChange}
+    <Input
+      aria-label={inputProps["aria-label"] ?? "Search records"}
+      frameClassName={cn("w-55 max-w-full", className)}
+      onValueChange={(next) => onChange(next)}
       placeholder={inputProps.placeholder ?? `Search ${title.toLowerCase()}…`}
+      render={<input {...inputProps} />}
+      type="search"
       value={value}
     />
   );

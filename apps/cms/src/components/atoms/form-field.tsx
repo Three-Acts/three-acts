@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Field } from "@base-ui/react/field";
 import { cn } from "@three-acts/utils";
 
-type FormFieldProps = {
+export type FormFieldProps = {
   children: ReactNode;
   className?: string;
   /** Help text, wired to the control with `aria-describedby`. */
@@ -30,7 +30,7 @@ type FormFieldProps = {
   messages?: Partial<Record<ValidityKey, string>>;
 };
 
-type ValidityKey = "valueMissing" | "typeMismatch" | "patternMismatch" | "tooShort" | "tooLong";
+export type ValidityKey = "valueMissing" | "typeMismatch" | "patternMismatch" | "tooShort" | "tooLong";
 
 /**
  * Base UI Field wrapper for one labelled editor control. Base UI Input, Select,

@@ -13,10 +13,9 @@ export { Modal } from "./modal";
 export { PanelHeader } from "./panel-header";
 export { ScrollArea } from "./scroll-area";
 export { SplitButton, MenuButton, type SplitButtonOption, type MenuButtonOption } from "./split-button";
-export { Input } from "./input";
+export { FrameInput, Input, InputFrame } from "./input";
 export { Textarea } from "./textarea";
 export { Select, type SelectOption } from "./select";
-export { SearchInput } from "./search-input";
 export { StatusBadge, StatusGlyph, StatusPill } from "./status";
 export { LIVE_MARKER_HINT, showsLiveMarker, statusDescriptions, statusGlyphs, statusLabels, statusShortLabels, statusSummary, toneGlyphs } from "./status-meta";
 export { Logo } from "./logo";
@@ -34,6 +33,9 @@ export {
   forcedCurrentClass,
   iconButtonVariants,
   insetFocusRing,
+  frameButtonClass,
+  frameInputClass,
+  inputFrameClass,
   inputVariants,
   panelHeaderClass,
   popupClass,

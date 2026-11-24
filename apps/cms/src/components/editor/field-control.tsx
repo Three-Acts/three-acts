@@ -461,15 +461,16 @@ export function FieldControl(props: FieldControlProps) {
   }
 
   return (
-    <FormField error={error} description={field.helpText} label={field.label} required={field.required}>
-      <Input
-        onChange={(event) =>
-          onUpdateValue(field.key, field.type === "datetime" ? fromDateTimeLocal(event.target.value) : event.target.value)
-        }
-        required={field.required}
-        type={field.type === "datetime" ? "datetime-local" : "text"}
-        value={field.type === "datetime" ? toDateTimeLocal(String(value ?? "")) : String(value)}
-      />
-    </FormField>
+    <Input
+      description={field.helpText}
+      error={error}
+      label={field.label}
+      onChange={(event) =>
+        onUpdateValue(field.key, field.type === "datetime" ? fromDateTimeLocal(event.target.value) : event.target.value)
+      }
+      required={field.required}
+      type={field.type === "datetime" ? "datetime-local" : "text"}
+      value={field.type === "datetime" ? toDateTimeLocal(String(value ?? "")) : String(value)}
+    />
   );
 }
