@@ -142,7 +142,7 @@ export function ExportSelected(props: ActionProps) {
 
 export function DeleteSelected(props: ActionProps) {
   return (
-    <Button variant="danger" {...props}>
+    <Button variant="danger-subtle" {...props}>
       <Trash2 size={13} />
       Delete
     </Button>

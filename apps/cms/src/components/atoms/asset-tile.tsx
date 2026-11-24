@@ -142,7 +142,7 @@ function Delete({ onClick, label = "Delete", object }: { onClick?: () => void; l
     return null;
   }
   return (
-    <Button aria-label={object ? `${label} ${object}` : undefined} onClick={onClick} variant="danger">
+    <Button aria-label={object ? `${label} ${object}` : undefined} onClick={onClick} variant="danger-subtle">
       <Trash2 aria-hidden="true" size={13} />
       {label}
     </Button>

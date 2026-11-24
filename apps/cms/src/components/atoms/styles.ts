@@ -80,7 +80,7 @@ export const columnHeaderClass = cn("h-8 items-center border-b border-cms-line-s
 /** Selectable row: sidebar collections, table rows, record list entries. 32px on the 4px grid. */
 export const rowClass = "h-8 w-full items-center border-b border-cms-line text-left text-ui text-cms-text transition-colors hover:bg-cms-raised";
 
-export type ButtonVariant = "normal" | "primary" | "danger" | "ghost";
+export type ButtonVariant = "normal" | "primary" | "danger" | "danger-subtle" | "ghost";
 export type ButtonSize = "sm" | "md";
 
 /**
@@ -109,6 +109,9 @@ export const buttonVariants = cv({
       primary: [`bg-cms-accent text-cms-accent-ink hover:bg-cms-accent-hover active:bg-cms-accent-press ${controlShadow}`, ...filledDisabled],
       // A deeper red than the coral `text-cms-danger`, so white text clears AA (see theme.css).
       danger: [`bg-cms-danger-fill text-cms-accent-ink hover:bg-cms-danger-fill-hover active:bg-cms-danger-fill-press ${controlShadow}`, ...filledDisabled],
+      // Quiet destructive action: looks like a normal button until hovered or pressed, then turns
+      // red. For deletes that already confirm, where a resting red button would pull focus.
+      "danger-subtle": [`bg-cms-raised text-cms-text hover:bg-cms-danger-fill hover:text-cms-accent-ink active:bg-cms-danger-fill-press active:text-cms-accent-ink ${controlShadow}`, ...filledDisabled],
       ghost: ["bg-transparent text-cms-muted hover:bg-cms-raised hover:text-cms-text disabled:bg-transparent disabled:text-cms-subtle data-disabled:bg-transparent data-disabled:text-cms-subtle"]
     },
     size: {

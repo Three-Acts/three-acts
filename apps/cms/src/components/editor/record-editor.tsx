@@ -1044,7 +1044,7 @@ export function Discard() {
 export function Delete() {
   const { confirm } = useEditorUi();
   const busy = useEditor(selectBusy);
-  return <Button className="ml-auto" variant="danger" disabled={busy} onClick={() => confirm("delete")}><Trash2 aria-hidden="true" size={13} />Delete</Button>;
+  return <Button className="ml-auto" variant="danger-subtle" disabled={busy} onClick={() => confirm("delete")}><Trash2 aria-hidden="true" size={13} />Delete</Button>;
 }
 
 const selectLoadError = (view: RecordSessionView) => view.loadError;
