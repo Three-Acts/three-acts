@@ -92,20 +92,33 @@ function normalizeHeaders(rawHeaders: string[]): string[] {
   });
 }
 
-export function parseCsv(text: string): CsvTable {
+/** A CSV's records before any of them is taken as the header row. */
+export type CsvRecords = { records: string[][]; errors: string[] };
+
+export function readCsvRecords(text: string): CsvRecords {
   const withoutBom = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
   const { rows: records, errors } = parseRows(withoutBom);
+  return { records, errors };
+}
 
+/**
+ * Builds the import table. With `header` (the default) the first record names
+ * the columns; without it every record is data and the columns are called
+ * “Column 1”, “Column 2”, … Row numbers always count CSV records from 1.
+ */
+export function tableFromRecords({ records, errors }: CsvRecords, { header = true }: { header?: boolean } = {}): CsvTable {
   if (records.length === 0) {
     return { headers: [], rows: [], warnings: [], rowNumbers: [], errors };
   }
 
-  const headers = normalizeHeaders(records[0]);
+  const width = Math.max(...records.map((cells) => cells.length));
+  const headers = header ? normalizeHeaders(records[0]) : normalizeHeaders(Array.from({ length: width }, () => ""));
+  const firstDataRecord = header ? 1 : 0;
   const warnings: string[] = [];
   const rowNumbers: number[] = [];
   const rows = records
-    .slice(1)
-    .map((cells, index) => ({ cells, number: index + 2 }))
+    .slice(firstDataRecord)
+    .map((cells, index) => ({ cells, number: index + firstDataRecord + 1 }))
     .filter(({ cells }) => cells.some((cell) => cell.trim() !== ""))
     .map(({ cells, number }) => {
       rowNumbers.push(number);
@@ -114,13 +127,17 @@ export function parseCsv(text: string): CsvTable {
       }
 
       const row: Record<string, string> = {};
-      headers.forEach((header, headerIndex) => {
-        row[header] = cells[headerIndex] ?? "";
+      headers.forEach((name, headerIndex) => {
+        row[name] = cells[headerIndex] ?? "";
       });
       return row;
     });
 
   return { headers, rows, warnings, rowNumbers, errors };
+}
+
+export function parseCsv(text: string): CsvTable {
+  return tableFromRecords(readCsvRecords(text));
 }
 
 const RISKY_PREFIX = /^[=+\-@\t\r]/;

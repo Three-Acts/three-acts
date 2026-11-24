@@ -156,3 +156,51 @@ it("imports multiple boolean and reference values as arrays without scalar conve
   assert.equal(result.rows[0].flags, "[true,false]");
   assert.equal(result.rows[0].clients, '["client-cedar"]');
 });
+
+describe("CSV header row and column mapping", () => {
+  it("reads a CSV with or without a header row", async () => {
+    const { readCsvRecords, tableFromRecords } = await import("../src/lib/csv.ts");
+    const records = readCsvRecords("Title,Slug\nFirst,first\nSecond,second\n");
+    const withHeader = tableFromRecords(records);
+    assert.deepEqual(withHeader.headers, ["Title", "Slug"]);
+    assert.deepEqual(withHeader.rowNumbers, [2, 3]);
+    const withoutHeader = tableFromRecords(records, { header: false });
+    assert.deepEqual(withoutHeader.headers, ["Column 1", "Column 2"]);
+    assert.deepEqual(withoutHeader.rows.map((row) => row["Column 1"]), ["Title", "First", "Second"]);
+    assert.deepEqual(withoutHeader.rowNumbers, [1, 2, 3]);
+  });
+
+  it("guesses the header row from field names or from data-like values below", async () => {
+    const { guessHeaderRow } = await import("../src/lib/import-preview.ts");
+    assert.deepEqual(guessHeaderRow([["Title", "Slug", "Notes"], ["A", "a", "x"]], collection), { isHeader: true, matches: 2 });
+    assert.equal(guessHeaderRow([["Headline", "Price"], ["Kettle", "12.50"]], collection).isHeader, true);
+    assert.equal(guessHeaderRow([["Kettle", "12.50"], ["Mug", "4"]], collection).isHeader, false);
+    assert.equal(guessHeaderRow([["Same", "Same"], ["a", "1"]], collection).isHeader, false);
+    assert.equal(guessHeaderRow([], collection).isHeader, false);
+  });
+
+  it("maps columns to fields one-to-one", async () => {
+    const { clearMapping, fieldForColumn, mapColumn } = await import("../src/lib/import-preview.ts");
+    let mapping = clearMapping(collection);
+    mapping = mapColumn(mapping, 0, "title");
+    assert.equal(fieldForColumn(mapping, 0), "title");
+    // Giving the title to another column releases the first.
+    mapping = mapColumn(mapping, 1, "title");
+    assert.equal(fieldForColumn(mapping, 0), null);
+    assert.equal(fieldForColumn(mapping, 1), "title");
+    // Pointing a column elsewhere stops the field it fed.
+    mapping = mapColumn(mapping, 1, "slug");
+    assert.equal(mapping.title, "-1");
+    assert.equal(fieldForColumn(mapping, 1), "slug");
+    mapping = mapColumn(mapping, 1, null);
+    assert.equal(fieldForColumn(mapping, 1), null);
+  });
+
+  it("drops skipped rows with their row numbers", async () => {
+    const { withoutSkippedRows } = await import("../src/lib/import-preview.ts");
+    const table = parseCsv("title,slug\nA,a\nB,b\nC,c\n");
+    const kept = withoutSkippedRows(table, new Set([1]));
+    assert.deepEqual(kept.rows.map((row) => row.title), ["A", "C"]);
+    assert.deepEqual(kept.rowNumbers, [2, 4]);
+  });
+});

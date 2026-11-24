@@ -51,6 +51,77 @@ export function autoMapColumns(headers: string[], collection: CmsCollection): Im
   return mapping;
 }
 
+/** The field a column feeds, or null when the column isn't imported. */
+export function fieldForColumn(mapping: ImportMapping, column: number): string | null {
+  return Object.entries(mapping).find(([, index]) => index === String(column))?.[0] ?? null;
+}
+
+/**
+ * Points one column at a field, or at nothing (`null`). A field takes one
+ * column: the column it had before is released, and any field the column fed
+ * stops being imported.
+ */
+export function mapColumn(mapping: ImportMapping, column: number, fieldKey: string | null): ImportMapping {
+  const next: ImportMapping = { ...mapping };
+  for (const [key, index] of Object.entries(next)) {
+    if (index === String(column)) next[key] = IGNORE_COLUMN;
+  }
+  if (fieldKey) next[fieldKey] = String(column);
+  return next;
+}
+
+/** Every importable field left unmapped. */
+export function clearMapping(collection: CmsCollection): ImportMapping {
+  return Object.fromEntries(importableFields(collection).map((field) => [field.key, IGNORE_COLUMN]));
+}
+
+const DATA_LIKE = [
+  /^[-+]?[\d.,\s]+%?$/, // numbers, amounts
+  /^\d{4}-\d{2}-\d{2}/, // ISO dates
+  /^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}/, // other dates
+  /^https?:\/\//i, // links
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/, // email addresses
+  /^(true|false|yes|no)$/i // booleans
+];
+
+function looksLikeData(cell: string): boolean {
+  const value = cell.trim();
+  return value.length > 60 || DATA_LIKE.some((pattern) => pattern.test(value));
+}
+
+export type HeaderGuess = {
+  isHeader: boolean;
+  /** First-row cells that name an importable field (by key, label or alias). */
+  matches: number;
+};
+
+/**
+ * Whether a CSV's first record reads as its header row: it names collection
+ * fields, or it is a row of short, distinct labels sitting over values that
+ * look like data (numbers, dates, links, emails, yes/no).
+ */
+export function guessHeaderRow(records: string[][], collection: CmsCollection): HeaderGuess {
+  const [first, ...rest] = records;
+  if (!first?.length) return { isHeader: false, matches: 0 };
+  const names = new Set(importableFields(collection).flatMap((field) => aliasesFor(field, collection)));
+  const matches = first.filter((cell) => names.has(normalizeHeader(cell))).length;
+  if (matches > 0) return { isHeader: true, matches };
+  const cells = first.map((cell) => cell.trim());
+  const labels = cells.every(Boolean) && new Set(cells).size === cells.length && !cells.some(looksLikeData);
+  const dataBelow = rest.slice(0, 5).some((row) => row.some(looksLikeData));
+  return { isHeader: labels && (dataBelow || rest.length === 0), matches };
+}
+
+/** The table without the rows an editor chose to skip (`skipped` holds row indexes). */
+export function withoutSkippedRows(table: CsvTable, skipped: ReadonlySet<number>): CsvTable {
+  if (skipped.size === 0) return table;
+  return {
+    ...table,
+    rows: table.rows.filter((_, index) => !skipped.has(index)),
+    rowNumbers: table.rowNumbers.filter((_, index) => !skipped.has(index))
+  };
+}
+
 /** The collection's title field when it is importable but not mapped to a column. */
 export function unmappedTitleField(collection: CmsCollection, mapping: ImportMapping, columnCount: number): CmsField | null {
   const field = importableFields(collection).find((candidate) => candidate.key === collection.titleField);
