@@ -8,13 +8,15 @@ type BareIconButtonProps = ComponentPropsWithRef<"button"> & {
   render?: ReactElement<Record<string, unknown>>;
   /** Set false when `render` is not a real <button> (e.g. an anchor) so Base UI adds the button semantics itself. */
   nativeButton?: boolean;
+  /** `sm` (24px) by default; `md` (28px) beside text fields. */
+  size?: "sm" | "md";
 };
 
-/** Flat icon-only action for chrome headers (24px, no fill until hover). */
-export function BareIconButton({ className, nativeButton = true, type = "button", ...props }: BareIconButtonProps) {
+/** Flat icon-only action for chrome headers (no fill until hover). */
+export function BareIconButton({ className, nativeButton = true, size = "sm", type = "button", ...props }: BareIconButtonProps) {
   return (
     <BaseButton
-      className={cn(iconButtonVariants({ tone: "bare" }), className)}
+      className={cn(iconButtonVariants({ tone: "bare", size }), className)}
       nativeButton={nativeButton}
       type={nativeButton ? type : undefined}
       {...props}

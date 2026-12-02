@@ -123,16 +123,24 @@ export const buttonVariants = cv({
   defaultVariants: { variant: "normal", size: "sm" }
 });
 
-/** Square icon-only buttons. `bare` sits flat in chrome; `raised` matches input height. */
+/**
+ * Square icon-only buttons. `bare` sits flat in chrome; `raised` is bevelled
+ * like a button. `sm` (24px) sits beside small buttons and selects, `md`
+ * (28px) beside text fields.
+ */
 export const iconButtonVariants = cv({
-  base: ["grid shrink-0 place-items-center rounded-cms transition-colors disabled:cursor-not-allowed disabled:opacity-50", focusRing],
+  base: ["grid shrink-0 place-items-center rounded-cms transition-colors pointer-coarse:size-10 disabled:cursor-not-allowed disabled:opacity-50", focusRing],
   variants: {
     tone: {
-      bare: ["size-control-sm pointer-coarse:size-10 text-cms-muted hover:bg-cms-raised hover:text-cms-text"],
-      raised: [`size-control pointer-coarse:size-10 bg-cms-raised text-cms-text hover:bg-cms-elevated ${controlShadow}`]
+      bare: ["text-cms-muted hover:bg-cms-raised hover:text-cms-text"],
+      raised: [`bg-cms-raised text-cms-text hover:bg-cms-elevated ${controlShadow}`]
+    },
+    size: {
+      sm: ["size-control-sm"],
+      md: ["size-control"]
     }
   },
-  defaultVariants: { tone: "bare" }
+  defaultVariants: { tone: "bare", size: "sm" }
 });
 
 /**

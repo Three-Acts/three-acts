@@ -32,6 +32,10 @@ type SelectProps = {
   options: SelectOption[];
   /** Optional contextual header inside the popup, above the options. */
   popupHeader?: ReactNode;
+  /** What the trigger shows for the chosen option, when it differs from the list (e.g. "Show Item 2 of 40"). */
+  renderValue?: (option: SelectOption) => ReactNode;
+  /** `md` (28px) matches a text field; `sm` (24px) sits in a header beside small buttons. */
+  size?: "sm" | "md";
   value: string;
 };
 
@@ -52,7 +56,7 @@ function groupRuns(options: SelectOption[]) {
 }
 
 // Base UI Select associates itself with a surrounding Field label automatically.
-export function Select({ ariaLabel, bare, className, disabled, onValueChange, options, popupHeader, value }: SelectProps) {
+export function Select({ ariaLabel, bare, className, disabled, onValueChange, options, popupHeader, renderValue, size = "md", value }: SelectProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const actionsRef = useRef<BaseSelect.Root.Actions>(null);
   const described = options.some((option) => option.description);
@@ -87,7 +91,8 @@ export function Select({ ariaLabel, bare, className, disabled, onValueChange, op
         aria-label={ariaLabel}
         className={cn(
           inputVariants(),
-          "flex h-control items-center justify-between gap-2 text-left",
+          "flex items-center justify-between gap-2 text-left",
+          size === "sm" ? "h-control-sm min-h-control-sm py-0" : "h-control",
           bare && "h-auto min-h-6.5 w-auto min-w-0 flex-1 self-stretch rounded-none border-0 bg-transparent shadow-none focus-visible:outline-none",
           className
         )}
@@ -98,6 +103,7 @@ export function Select({ ariaLabel, bare, className, disabled, onValueChange, op
           {(selected: string) => {
             const match = options.find((option) => option.value === selected);
 
+            if (match && renderValue) return <span className="block min-w-0 truncate">{renderValue(match)}</span>;
             if (match) {
               return <span className="flex min-w-0 items-center gap-1.5">{match.icon}<span className="min-w-0 flex-1 truncate">{match.label}</span>{match.trailing}</span>;
             }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Ban, ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { ArrowRight, Ban, ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import type { CmsCollectionSummary, CmsField, CmsRecord, CmsRecordValue } from "../../cms/types";
 import { useCmsBackend } from "../../cms/backend-context";
 import { readCsvRecords, tableFromRecords, type CsvRecords } from "../../lib/csv";
@@ -20,7 +20,7 @@ import {
 import { buildReferenceLabelIndex } from "../../lib/reference-labels";
 import { hasPublishWorkflow } from "../../lib/records";
 import { cn } from "@three-acts/utils";
-import { BareIconButton, Button, buttonVariants, fileLabelFocusRing, inputVariants, PanelHeader, panelHeaderClass, ScrollArea, Select, useToast, type ToastOptions } from "../atoms";
+import { Button, buttonVariants, fileLabelFocusRing, IconButton, inputVariants, PanelHeader, panelHeaderClass, ScrollArea, Select, useToast, type SelectOption, type ToastOptions } from "../atoms";
 import { FileDropZone, Toggle } from "../atoms/editor";
 
 type ImportScreenProps = {
@@ -116,7 +116,6 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
   const id = useId();
   const [step, setStep] = useState<Step>("choose");
   const [records, setRecords] = useState<CsvRecords | null>(null);
-  const [fileName, setFileName] = useState("");
   const [headerChoice, setHeaderChoice] = useState<HeaderChoice>("yes");
   const [mapping, setMapping] = useState<ImportMapping>({});
   const [skipped, setSkipped] = useState<ReadonlySet<number>>(new Set());
@@ -253,7 +252,6 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
       }
       toasts.clear("file", "problems", "failed", "untitled", "extra-cells");
       setRecords(parsed);
-      setFileName(file.name);
       // Start from the likelier answer; the editor confirms it on the next step.
       setHeaderChoice(guessHeaderRow(parsed.records, collection).isHeader ? "yes" : "no");
       setMapping({});
@@ -328,18 +326,8 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
 
   const header = (actions: ReactNode, middle?: ReactNode) => (
     <PanelHeader className="gap-2">
-      <BareIconButton aria-label={`Back to ${collection.label}`} disabled={isImporting} onClick={close}>
-        <ArrowLeft size={14} />
-      </BareIconButton>
-      <h2 className="m-0 shrink-0 text-title font-semibold text-cms-text">Import into {collection.label}</h2>
-      {records && table ? (
-        <span className="flex min-w-0 items-center gap-1.5 text-ui text-cms-subtle">
-          <FileText aria-hidden="true" className="shrink-0" size={13} />
-          <span className="truncate font-medium text-cms-muted">{fileName}</span>
-          <span className="shrink-0 tabular-nums">{plural(rowCount, "row")} · {plural(table.headers.length, "column")}</span>
-        </span>
-      ) : null}
-      <span className="ml-auto flex shrink-0 items-center gap-1.5">
+      <h2 className="m-0 min-w-0 truncate text-title font-semibold text-cms-text">Import into {collection.label}</h2>
+      <span className="ml-auto flex shrink-0 items-center gap-2">
         {middle}
         {actions}
       </span>
@@ -447,15 +435,39 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
     return next;
   });
 
+  // Every row can be picked directly; the list marks rows with problems and skipped rows.
+  const problemSet = new Set(problemRows);
+  const rowOptions: SelectOption[] = table.rows.map((_, index) => ({
+    label: `Item ${index + 1}`,
+    value: String(index),
+    trailing: skipped.has(index) ? (
+      <span className="shrink-0 text-ui text-cms-subtle">Skipped</span>
+    ) : problemSet.has(index) ? (
+      <span className="flex shrink-0 items-center gap-1 text-ui text-cms-danger">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-cms-danger" />
+        Problem
+      </span>
+    ) : undefined
+  }));
+
   const pager = (
-    <span className="mr-1.5 flex items-center gap-0.5 border-r border-cms-line pr-2">
-      <span aria-live="polite" className="mr-1 text-ui tabular-nums text-cms-muted">Row {current + 1} of {rowCount}</span>
-      <BareIconButton aria-label="Previous row" disabled={current === 0} onClick={() => setRowIndex(current - 1)}>
+    <span className="flex items-center gap-0.5 border-r border-cms-line pr-2">
+      <span aria-live="polite" className="sr-only">Item {current + 1} of {rowCount}</span>
+      <Select
+        ariaLabel="Item to preview"
+        className="w-42"
+        onValueChange={(next) => setRowIndex(Number(next))}
+        options={rowOptions}
+        renderValue={(option) => `Show ${option.label} of ${rowCount}`}
+        size="sm"
+        value={String(current)}
+      />
+      <IconButton aria-label="Previous item" disabled={current === 0} onClick={() => setRowIndex(current - 1)} size="sm">
         <ChevronLeft size={14} />
-      </BareIconButton>
-      <BareIconButton aria-label="Next row" disabled={current >= rowCount - 1} onClick={() => setRowIndex(current + 1)}>
+      </IconButton>
+      <IconButton aria-label="Next item" disabled={current >= rowCount - 1} onClick={() => setRowIndex(current + 1)} size="sm">
         <ChevronRight size={14} />
-      </BareIconButton>
+      </IconButton>
       {problemRows.length && nextProblem !== undefined ? (
         <Button aria-label={`Show the next row with problems (${plural(problemRows.length, "row")})`} onClick={() => setRowIndex(nextProblem)} variant="ghost">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-cms-danger" />
@@ -469,10 +481,6 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
     <section aria-label={`Import into ${collection.label}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
       {header(
         <>
-          <Button disabled={isImporting} onClick={() => setStep("header")} variant="ghost">
-            <ArrowLeft aria-hidden="true" size={13} />
-            Back
-          </Button>
           <Button disabled={isImporting} onClick={close}>Cancel</Button>
           <Button disabled={isImporting || mappedCount === 0 || importCount === 0} onClick={() => void handleImport()} variant="primary">
             {isImporting ? "Importing…" : `Import ${plural(importCount, "row")}`}
@@ -483,13 +491,8 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
       <div className="grid min-h-0 flex-1 grid-rows-2 text-ui md:grid-cols-2 md:grid-rows-1">
         <section aria-labelledby={`${id}-mapping`} className="flex min-h-0 flex-col border-b border-cms-line md:border-b-0 md:border-r">
           <header className={cn(panelHeaderClass, "gap-2")}>
-            <h3 className="m-0 text-ui font-semibold" id={`${id}-mapping`}>Field mapping</h3>
-            <span className="tabular-nums text-cms-subtle">{mappedCount} of {plural(table.headers.length, "column")} imported</span>
-            <span className="ml-auto flex items-center gap-1">
-              {hasHeader ? <Button disabled={isImporting} onClick={() => setMapping(autoMapColumns(table.headers, collection))} variant="ghost">Match by name</Button> : null}
-              {replaceFile}
-              <Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} variant="ghost">Clear all</Button>
-            </span>
+            <h3 className="m-0 mr-auto text-ui font-semibold" id={`${id}-mapping`}>Field mapping</h3>
+            <Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} variant="ghost">Clear all</Button>
           </header>
           <ScrollArea className="flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1">
             <ul aria-label="Columns" className="m-0 list-none p-0">

@@ -6,9 +6,11 @@ import { iconButtonVariants } from "./styles";
 type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /** Compose the button with a Base UI part, e.g. `<Toolbar.Button />`. */
   render?: ReactElement<Record<string, unknown>>;
+  /** `md` (28px) matches a text field; `sm` (24px) sits beside small buttons and selects. */
+  size?: "sm" | "md";
 };
 
-/** Icon-only action that matches input height (28px) and sits raised off the panel. */
-export function IconButton({ className, type = "button", ...props }: IconButtonProps) {
-  return <BaseButton className={cn(iconButtonVariants({ tone: "raised" }), className)} type={type} {...props} />;
+/** Icon-only action that sits raised off the panel, at input height by default. */
+export function IconButton({ className, size = "md", type = "button", ...props }: IconButtonProps) {
+  return <BaseButton className={cn(iconButtonVariants({ tone: "raised", size }), className)} type={type} {...props} />;
 }
