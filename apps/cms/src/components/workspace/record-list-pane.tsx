@@ -17,7 +17,7 @@ type RecordListPaneProps = {
 // The narrow list pane a record's editor opens beside: the table "collapses"
 // to its title column, so the header (40px) and column-header (32px) bands
 // land at the same heights as the full table view — see PanelHeader and
-// columnHeaderClass. Titles wrap to two lines instead of truncating, and
+// columnHeaderClass. Titles stay on one line, cut off with an ellipsis, and
 // publish-workflow collections show each record's status the way the page
 // list does: the compact StatusBadge (shape + colour, plus the Live marker)
 // at the row's end, the full status in a tooltip on hover or focus, and an
@@ -62,7 +62,7 @@ export function RecordListPane({ collection, onCreate, onSelectRecord, records, 
                 onClick={() => onSelectRecord(record.id)}
                 type="button"
               >
-                <span className="line-clamp-2 min-w-0 flex-1 break-words">{getRecordTitle(collection, record)}</span>
+                <span className="min-w-0 flex-1 truncate">{getRecordTitle(collection, record)}</span>
                 {publishable ? (
                   // One line-height tall, so the glyph centres on the title's first line.
                   <span className="flex h-[1.375em] shrink-0 items-center">

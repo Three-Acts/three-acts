@@ -195,8 +195,7 @@ export function RecordTable({
               {columns.map((column) => (
                 <span
                   className={cn(
-                    "min-w-0 px-3",
-                    column.key === collection.titleField ? "line-clamp-2 whitespace-normal break-words" : "truncate",
+                    "min-w-0 truncate px-3",
                     isNumericColumn(column) && "text-right",
                     (isNumericColumn(column) || column.valueType === "datetime") && "tabular-nums",
                     // The badge is a flex row (glyph, label, marker); centre it on the row like plain text.
