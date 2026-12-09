@@ -73,7 +73,15 @@ Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM` (an address on a dom
 
 ### Mock mode
 
-`VITE_CMS_BACKEND=mock` runs the dashboard against a sample agency in memory. Sign in with any password as a sample person: `cameron@studio.example` (owner), `ama@studio.example` (admin), `sofia@studio.example` (agency editor), `hannah@cedarhouse.example` (Cedar House admin) or `daniel@cedarhouse.example` (Cedar House editor). Changes last for the browser tab. Every site opens the same mock content.
+`VITE_CMS_BACKEND=mock` runs the dashboard against a sample agency in memory. Sign in with any password as a sample person: `cameron@studio.example` (owner), `ama@studio.example` (admin), `sofia@studio.example` or `tom@studio.example` (agency editors), `hannah@cedarhouse.example` (Cedar House admin), or `daniel@cedarhouse.example` or `lena@cedarhouse.example` (Cedar House editors). Changes last for the browser tab. Every site opens the same mock content.
+
+To see how a failure looks, set `three-acts:mock-fail` in the tab's session storage to a comma-separated list of agency client methods. Each listed method fails like a dropped connection until you remove it:
+
+```js
+sessionStorage.setItem("three-acts:mock-fail", "workspaces,createWorkspace");
+```
+
+Remove `three-acts:mock-agency` from session storage to start again from the sample.
 
 ## Configure Cloudflare media delivery
 

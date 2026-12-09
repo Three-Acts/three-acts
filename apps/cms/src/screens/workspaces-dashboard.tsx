@@ -1,0 +1,402 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, Copy, Globe, PencilLine, Plus, Settings2, Trash2 } from "lucide-react";
+import type { AuthUser } from "@three-acts/auth";
+import type { MeView, WorkspaceCapabilities } from "@three-acts/agency";
+import type { AgencyClient } from "../cms/agency-client";
+import { copyText } from "../lib/copy-text";
+import { websiteHost } from "../lib/format";
+import type { ClientSite, ClientWorkspace } from "../cms/resolve-backend";
+import { WORKSPACES_PATH, sitePath, workspacePath } from "../cms/workspace-paths";
+import { Button, ConfirmDialog, useToast } from "../components/atoms";
+import {
+  CardMenu,
+  DashboardAccountMenu,
+  DashboardTopBar,
+  DirectoryCard,
+  DirectoryCardSkeleton,
+  DirectoryHeader,
+  EmptyState,
+  NewSiteDialog,
+  NewWorkspaceDialog,
+  NotificationsPopover,
+  RenameWorkspaceDialog,
+  linkClick,
+  type DirectoryView,
+  type Navigate
+} from "../components/dashboard";
+
+/** A workspace as the dashboard shows it. Without the agency store only `open` is ever allowed. */
+export type DirectoryWorkspace = ClientWorkspace & { logoUrl?: string; memberCount?: number; capabilities: WorkspaceCapabilities };
+
+export type WorkspaceDirectory =
+  /** `me` is set when the agency store is on: roles, notifications and management. A retry keeps it while the list reloads. */
+  | { status: "loading"; me?: MeView }
+  | { status: "error"; me?: MeView }
+  | { status: "ready"; me?: MeView; workspaces: DirectoryWorkspace[] };
+
+/** Why the dashboard was opened instead of the address that was asked for. */
+export type DashboardNotice = "workspace-unavailable" | "site-unavailable";
+
+type DashboardProps = {
+  agency: AgencyClient;
+  directory: WorkspaceDirectory;
+  /** Set inside a client workspace. */
+  workspaceSlug?: string;
+  navigate: Navigate;
+  notice?: DashboardNotice;
+  onNoticeShown: () => void;
+  onRetry: () => void;
+  onSignOut: () => Promise<void>;
+  /** Applies a change the API confirmed to the loaded directory. */
+  updateWorkspaces: (change: (workspaces: DirectoryWorkspace[]) => DirectoryWorkspace[]) => void;
+  user: AuthUser;
+};
+
+const VIEW_KEY = "three-acts:directory-view";
+const byName = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+const RETRY_COPY = "Check your connection and try again.";
+const KEPT_COPY = "Check your connection and try again. What you entered is kept.";
+
+/**
+ * A dialog's open state and what it's about. The subject stays while the
+ * dialog animates closed, so its title doesn't blank, and each opening gets a
+ * new key so the dialog starts with fresh fields.
+ */
+function useDialog<T = undefined>() {
+  const [state, setState] = useState<{ key: number; open: boolean; subject?: T }>({ key: 0, open: false });
+  const hide = useCallback(() => setState((current) => ({ ...current, open: false })), []);
+  return { ...state, hide, show: (subject?: T) => setState(({ key }) => ({ key: key + 1, open: true, subject })) };
+}
+
+function storedView(): DirectoryView {
+  try {
+    return localStorage.getItem(VIEW_KEY) === "list" ? "list" : "grid";
+  } catch {
+    return "grid";
+  }
+}
+
+function matches(query: string, ...terms: (string | undefined)[]): boolean {
+  const needle = query.trim().toLowerCase();
+  return !needle || terms.some((term) => term?.toLowerCase().includes(needle));
+}
+
+/** The workspaces dashboard and, inside a client workspace, its sites. */
+export function WorkspacesDashboard({ agency, directory, navigate, notice, onNoticeShown, onRetry, onSignOut, updateWorkspaces, user, workspaceSlug }: DashboardProps) {
+  const toast = useToast();
+  const me = directory.me;
+  const [unread, setUnread] = useState(me?.unreadNotifications ?? 0);
+  const [query, setQuery] = useState("");
+  const [view, setView] = useState<DirectoryView>(storedView);
+  const newWorkspace = useDialog();
+  const newSite = useDialog();
+  const renameDialog = useDialog<DirectoryWorkspace>();
+  const deleteDialog = useDialog<DirectoryWorkspace>();
+  const removeDialog = useDialog<ClientSite>();
+  const renaming = renameDialog.subject;
+  const deleting = deleteDialog.subject;
+  const removing = removeDialog.subject;
+
+  // Fresh data from the server resets the unread count; opening another workspace clears the search.
+  const [unreadFrom, setUnreadFrom] = useState(me);
+  if (unreadFrom !== me) {
+    setUnreadFrom(me);
+    setUnread(me?.unreadNotifications ?? 0);
+  }
+  const [queryFor, setQueryFor] = useState(workspaceSlug);
+  if (queryFor !== workspaceSlug) {
+    setQueryFor(workspaceSlug);
+    setQuery("");
+  }
+  useEffect(() => {
+    if (!notice) return;
+    toast.push(notice === "workspace-unavailable"
+      ? { tone: "warning", emphasis: "tinted", title: "That workspace isn’t available", description: "It may have been deleted, or you no longer have access. Ask your agency admin if you need it." }
+      : { tone: "warning", emphasis: "tinted", title: "That site isn’t available", description: "It may have been removed, or you no longer have access. Ask your agency admin if you need it." });
+    onNoticeShown();
+  }, [notice, onNoticeShown, toast]);
+
+  function chooseView(next: DirectoryView) {
+    setView(next);
+    try {
+      localStorage.setItem(VIEW_KEY, next);
+    } catch {
+      // Private mode: the choice lasts for this visit.
+    }
+  }
+
+  const workspaces = useMemo(
+    () => directory.status === "ready" ? [...directory.workspaces].sort((a, b) => byName.compare(a.name, b.name)) : [],
+    [directory]
+  );
+  const workspace = workspaceSlug ? workspaces.find(({ slug }) => slug === workspaceSlug) : undefined;
+  const loading = directory.status === "loading";
+  const failed = directory.status === "error";
+  const canCreateWorkspace = Boolean(me?.capabilities.manageWorkspaces);
+
+  // One failure toast per action: failing again replaces it, and succeeding clears it.
+  const failures = useRef(new Map<string, string>());
+  const settled = (title: string) => {
+    const id = failures.current.get(title);
+    if (id) toast.dismiss(id);
+    failures.current.delete(title);
+  };
+  /** A failure stays up until it's retried, closed or the action succeeds. */
+  const failure = (title: string, retry: () => void, description = RETRY_COPY) => {
+    settled(title);
+    const id = toast.push({
+      tone: "error",
+      emphasis: "tinted",
+      title,
+      description,
+      actions: [{ label: "Try again", onClick: () => {
+        settled(title);
+        retry();
+      } }],
+      onClose: () => failures.current.delete(title)
+    });
+    failures.current.set(title, id);
+  };
+  const replace = (next: DirectoryWorkspace) => updateWorkspaces((current) => current.map((item) => item.key === next.key ? { ...item, ...next } : item));
+
+  async function deleteWorkspace(target: DirectoryWorkspace) {
+    try {
+      await agency.deleteWorkspace(target.key);
+      settled(`${target.name} couldn’t be deleted`);
+      updateWorkspaces((current) => current.filter(({ key }) => key !== target.key));
+      if (workspaceSlug === target.slug) navigate(WORKSPACES_PATH);
+      toast.push({ tone: "success", title: `${target.name} deleted`, duration: 5000 });
+    } catch {
+      failure(`${target.name} couldn’t be deleted`, () => void deleteWorkspace(target));
+    }
+  }
+
+  async function removeSite(target: DirectoryWorkspace, site: ClientSite) {
+    try {
+      replace(await agency.removeSite(target.key, site.slug));
+      settled(`${site.name} couldn’t be removed`);
+      toast.push({ tone: "success", title: `${site.name} removed`, duration: 5000 });
+    } catch {
+      failure(`${site.name} couldn’t be removed`, () => void removeSite(target, site));
+    }
+  }
+
+  async function copyAddress(siteUrl: string) {
+    if (await copyText(siteUrl)) {
+      settled("The address couldn’t be copied");
+      toast.push({ tone: "success", title: "Website address copied", description: siteUrl, duration: 4000 });
+    } else failure("The address couldn’t be copied", () => void copyAddress(siteUrl), `Try again, or select and copy it: ${siteUrl}`);
+  }
+
+  const name = me?.person.name ?? user.name;
+  const topBar = (
+    <DashboardTopBar
+      activeTab={workspaceSlug ? "overview" : "dashboard"}
+      end={(
+        <>
+          {me ? <NotificationsPopover agency={agency} navigate={navigate} onUnreadChange={setUnread} unread={unread} /> : null}
+          <DashboardAccountMenu email={me?.person.email ?? user.email} name={name} onSignOut={onSignOut} />
+        </>
+      )}
+      homeHref={WORKSPACES_PATH}
+      navigate={navigate}
+      tabs={workspaceSlug
+        ? [{ id: "overview", label: "Overview", href: workspacePath(workspaceSlug) }]
+        : [{ id: "dashboard", label: "Dashboard", href: WORKSPACES_PATH }]}
+    />
+  );
+
+  const skeletons = (
+    <ul aria-busy="true" aria-label={workspaceSlug ? "Loading sites" : "Loading workspaces"} className={listClass(view)}>
+      {Array.from({ length: 6 }, (_, index) => <DirectoryCardSkeleton key={index} view={view} />)}
+    </ul>
+  );
+
+  let content: ReactNode;
+  if (workspaceSlug) {
+    const sites = workspace ? [...workspace.sites].sort((a, b) => byName.compare(a.name, b.name)).filter((site) => matches(query, site.name, site.slug, site.siteUrl)) : [];
+    const canAddSite = Boolean(workspace?.capabilities.manageSites);
+    const hasSites = Boolean(workspace?.sites.length);
+    content = (
+      <>
+        <DirectoryHeader
+          actions={canAddSite || loading ? (
+            <Button disabled={loading} onClick={() => newSite.show()} className="px-2" size="md" variant="primary"><Plus aria-hidden="true" size={13} />New site</Button>
+          ) : null}
+          heading={{ kind: "workspace", name: workspace?.name, logoUrl: workspace?.logoUrl, sites: workspace?.sites.length, members: workspace?.memberCount }}
+          loading={loading}
+          search={(loading || hasSites) ? { label: "Find a site", placeholder: "Find a site", query, onQuery: setQuery, view, onView: chooseView } : undefined}
+        />
+        {loading ? skeletons : failed ? (
+          <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Sites couldn’t load" />
+        ) : workspace && !hasSites ? (
+          canAddSite
+            ? <EmptyState action={<Button onClick={() => newSite.show()} variant="primary"><Plus aria-hidden="true" size={13} />New site</Button>} description="Each site keeps its own content, media and publishing. Add one, then invite the people who’ll edit it." icon="monitor" title="Add the first site" />
+            : <EmptyState description={`Sites added to ${workspace.name} appear here. Ask your agency admin if you’re expecting one.`} icon="monitor" title="No sites yet" />
+        ) : workspace && !sites.length ? (
+          <EmptyState action={<Button onClick={() => setQuery("")}>Clear search</Button>} description={<>Nothing matches “{query.trim()}”. Check the spelling, or search by a website address.</>} icon="magnifying-glass" title="No matching sites" />
+        ) : workspace ? (
+          <ul aria-label={`Sites in ${workspace.name}`} className={listClass(view)}>
+            {sites.map((site) => {
+              const href = sitePath(workspace.slug, site.slug);
+              return (
+                <DirectoryCard
+                  detail={site.siteUrl ? websiteHost(site.siteUrl) : "CMS only"}
+                  href={href}
+                  key={site.slug}
+                  kind="site"
+                  menu={(
+                    <CardMenu
+                      items={[
+                        { label: "Open CMS", icon: <ArrowRight size={13} />, onSelect: () => window.location.assign(href) },
+                        { label: "Visit website", icon: <Globe size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && window.open(site.siteUrl, "_blank", "noopener") },
+                        { label: "Copy website address", icon: <Copy size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && void copyAddress(site.siteUrl) },
+                        { label: "Site settings", icon: <Settings2 size={13} />, onSelect: () => window.location.assign(`${href}#site-settings`) },
+                        ...(workspace.capabilities.manageSites ? [{ label: "Remove site…", icon: <Trash2 size={13} />, danger: true, onSelect: () => removeDialog.show(site) }] : [])
+                      ]}
+                      label={`${site.name} actions`}
+                    />
+                  )}
+                  name={site.name}
+                  previewImageUrl={site.previewImageUrl}
+                  siteUrl={site.siteUrl}
+                  view={view}
+                />
+              );
+            })}
+          </ul>
+        ) : null}
+      </>
+    );
+  } else {
+    const shown = workspaces.filter((item) => matches(query, item.name, item.slug, ...item.sites.flatMap((site) => [site.name, site.siteUrl])));
+    const empty = directory.status === "ready" && !workspaces.length;
+    content = (
+      <>
+        <DirectoryHeader
+          actions={canCreateWorkspace || (loading && !me) ? (
+            <Button disabled={loading} onClick={() => newWorkspace.show()} className="px-2" size="md" variant="primary"><Plus aria-hidden="true" size={13} />New workspace</Button>
+          ) : null}
+          heading={{ kind: "title", title: "Workspaces" }}
+          loading={loading}
+          search={!failed && !empty ? { label: "Find a workspace", placeholder: "Find a workspace", query, onQuery: setQuery, view, onView: chooseView } : undefined}
+        />
+        {loading ? skeletons : failed ? (
+          <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Workspaces couldn’t load" />
+        ) : empty ? (
+          canCreateWorkspace
+            ? <EmptyState action={<Button onClick={() => newWorkspace.show()} variant="primary"><Plus aria-hidden="true" size={13} />New workspace</Button>} description="A workspace groups one client’s websites and the people who edit them." icon="folder-simple-plus" title="Create your first client workspace" />
+            : <EmptyState description="Ask your agency admin to add you. Workspaces you’re added to appear here." icon="lock" title="You’re not in a client workspace yet" />
+        ) : !shown.length ? (
+          <EmptyState action={<Button onClick={() => setQuery("")}>Clear search</Button>} description={<>Nothing matches “{query.trim()}”. Check the spelling, or search by a site name or website address.</>} icon="magnifying-glass" title="No matching workspaces" />
+        ) : (
+          <ul aria-label="Workspaces" className={listClass(view)}>
+            {shown.map((item) => {
+              const href = workspacePath(item.slug);
+              const manage = [
+                ...(item.capabilities.editSettings ? [{ label: "Rename", icon: <PencilLine size={13} />, onSelect: () => renameDialog.show(item) }] : []),
+                ...(item.capabilities.delete ? [{ label: "Delete workspace…", icon: <Trash2 size={13} />, danger: true, onSelect: () => deleteDialog.show(item) }] : [])
+              ];
+              return (
+                <DirectoryCard
+                  detail={plural(item.sites.length, "site", "sites")}
+                  href={href}
+                  key={item.key}
+                  kind="workspace"
+                  logoUrl={item.logoUrl}
+                  menu={manage.length ? (
+                    <CardMenu items={[{ label: "Open workspace", icon: <ArrowRight size={13} />, onSelect: () => navigate(href) }, ...manage]} label={`${item.name} actions`} />
+                  ) : null}
+                  name={item.name}
+                  onOpen={linkClick(href, navigate)}
+                  tiles={item.sites.map((site) => site.previewImageUrl)}
+                  view={view}
+                />
+              );
+            })}
+          </ul>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <div className="flex h-dvh flex-col bg-cms-bg text-cms-text">
+      {topBar}
+      <main className="min-h-0 flex-1 overflow-y-auto">
+        {/* Content-box sizing: the 1030px cap excludes the padding, and auto width keeps it inside narrow screens. */}
+        <div className="mx-auto flex max-w-directory flex-col gap-6 px-6 py-12 box-content">{content}</div>
+      </main>
+
+      <NewWorkspaceDialog
+        create={async (input) => {
+          const created = await agency.createWorkspace(input);
+          settled(`${input.name} couldn’t be created`);
+          updateWorkspaces((current) => [...current, created]);
+          navigate(workspacePath(created.slug));
+          toast.push({ tone: "success", title: `${created.name} is ready`, description: "Add its first site to start editing.", duration: 6000 });
+        }}
+        key={`new-workspace-${newWorkspace.key}`}
+        onClose={newWorkspace.hide}
+        onFailure={(entered, retry) => failure(`${entered} couldn’t be created`, retry, KEPT_COPY)}
+        open={newWorkspace.open}
+      />
+      {workspace ? (
+        <NewSiteDialog
+          create={async (input) => {
+            replace(await agency.createSite(workspace.key, input));
+            settled(`${input.name} couldn’t be created`);
+            toast.push({ tone: "success", title: `${input.name} added`, description: "Open it to start adding content.", duration: 6000 });
+          }}
+          key={`new-site-${newSite.key}`}
+          onClose={newSite.hide}
+          onFailure={(entered, retry) => failure(`${entered} couldn’t be created`, retry, KEPT_COPY)}
+          open={newSite.open}
+          workspace={workspace}
+        />
+      ) : null}
+      <RenameWorkspaceDialog
+        current={renaming?.name ?? ""}
+        key={`rename-${renameDialog.key}`}
+        onClose={renameDialog.hide}
+        onFailure={(retry) => renaming && failure(`${renaming.name} couldn’t be renamed`, retry, KEPT_COPY)}
+        open={renameDialog.open}
+        rename={async (next) => {
+          if (!renaming) return;
+          replace(await agency.updateWorkspace(renaming.key, { name: next }));
+          settled(`${renaming.name} couldn’t be renamed`);
+        }}
+      />
+      <ConfirmDialog
+        confirmLabel="Delete workspace"
+        description={deleting ? deleteWorkspaceCopy(deleting) : ""}
+        onConfirm={() => deleting && void deleteWorkspace(deleting)}
+        onOpenChange={(open) => !open && deleteDialog.hide()}
+        open={deleteDialog.open}
+        title={`Delete ${deleting?.name ?? "workspace"}?`}
+      />
+      <ConfirmDialog
+        confirmLabel="Remove site"
+        description={removing && workspace ? `${removing.name} leaves ${workspace.name} and the CMS. Its website stops receiving content, forms and orders from the CMS; its database and media stay with your hosting.` : ""}
+        onConfirm={() => removing && workspace && void removeSite(workspace, removing)}
+        onOpenChange={(open) => !open && removeDialog.hide()}
+        open={removeDialog.open}
+        title={`Remove ${removing?.name ?? "site"}?`}
+      />
+    </div>
+  );
+}
+
+function listClass(view: DirectoryView): string {
+  return view === "grid" ? "m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3" : "m-0 flex list-none flex-col gap-2 p-0";
+}
+
+function deleteWorkspaceCopy(workspace: DirectoryWorkspace): string {
+  const sites = workspace.sites.length;
+  const what = sites ? `${workspace.name} and its ${plural(sites, "site", "sites")} leave the CMS, and everyone in it loses access.` : `${workspace.name} leaves the CMS, and everyone in it loses access.`;
+  return sites
+    ? `${what} The websites stop receiving content, forms and orders from the CMS; their databases and media stay with your hosting.`
+    : what;
+}
+
