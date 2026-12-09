@@ -2,8 +2,20 @@ import type { VercelRequest } from "@vercel/node";
 import { timingSafeEqual } from "node:crypto";
 import type { AuthUser, Session } from "@three-acts/auth";
 import { signSessionToken, verifySessionToken } from "@three-acts/auth/server";
+import { canSignIn, findPerson, workspaceCapabilities, workspaceRole, type AgencyDocument, type Person } from "@three-acts/agency";
 import { ApiError } from "../http";
-import { MAIN_SITE_SLUG, currentSite, currentWorkspace, editorWorkspaces, isHosted, requireWorkspace, siteKey, workspacesEnabled } from "../workspaces";
+import {
+  MAIN_SITE_SLUG,
+  agencyEnabled,
+  currentAgency,
+  currentSite,
+  currentWorkspace,
+  editorWorkspaces,
+  isHosted,
+  requireWorkspace,
+  siteKey,
+  workspacesEnabled
+} from "../workspaces";
 import { getAuthSecret, getTokenTtlSeconds } from "./config";
 
 /** Signs a `Session` for `user`, using the configured secret and TTL (see `config.ts`). */
@@ -12,7 +24,7 @@ export function issueSession(user: AuthUser): Session {
   const ttlSeconds = getTokenTtlSeconds();
 
   if (user.scope === "shop" && workspacesEnabled()) {
-    user = { ...user, workspace: requireWorkspace().slug, site: currentSite()?.slug ?? MAIN_SITE_SLUG };
+    user = { ...user, workspace: requireWorkspace().key, site: currentSite()?.slug ?? MAIN_SITE_SLUG };
   }
 
   const signed = signSessionToken(
@@ -69,6 +81,39 @@ export function authenticate(request: VercelRequest): AuthUser | null {
   }
 }
 
+/**
+ * The person behind a CMS session, checked against the agency document: the
+ * token's subject is the person's id, its email must still match, and the
+ * person must still be able to sign in. Tokens from before the agency store
+ * (subject `cms:<email>`) never match a person id, so they sign out.
+ */
+export function cmsPerson(doc: AgencyDocument, user: AuthUser | null): Person | null {
+  if (!user || user.scope !== "cms") return null;
+  const person = findPerson(doc, user.id);
+  if (!person || person.email !== user.email.trim().toLowerCase() || !canSignIn(doc, person.id)) return null;
+  return person;
+}
+
+/**
+ * Site routes with the agency store on: a signed-in person who can open the
+ * selected workspace right now. The role in the token is never trusted, and
+ * the publish token and the local dev stand-in never pass.
+ */
+function requireAgencySiteAuth(request: VercelRequest): AuthUser {
+  const user = authenticate(request);
+  if (user?.scope !== "cms") throw new ApiError(401, "unauthorized", "Sign in required.");
+  const doc = currentAgency();
+  const scope = currentWorkspace();
+  if (!doc || !scope) throw new ApiError(400, "workspace_required", "Select a client workspace.");
+  const person = cmsPerson(doc, user);
+  if (!person) throw new ApiError(401, "unauthorized", "Sign in again to continue.");
+  const workspace = doc.workspaces.find(({ key }) => key === scope.key);
+  if (!workspace || !workspaceCapabilities(doc, person.id, workspace).open) {
+    throw new ApiError(403, "forbidden", "You do not have access to this workspace.");
+  }
+  return { ...user, name: person.name, role: workspaceRole(doc, person.id, workspace) ?? "editor" };
+}
+
 /** Requires a valid `scope: "shop"` session. Throws 401 `unauthorized` otherwise. */
 export function requireShopAuth(request: VercelRequest): AuthUser {
   const user = authenticate(request);
@@ -111,6 +156,7 @@ const DEV_STOPGAP_USER: AuthUser = {
  * configured `PUBLISH_TOKEN` requires the bearer to match it.
  */
 export function requireCmsAuth(request: VercelRequest): AuthUser {
+  if (agencyEnabled()) return requireAgencySiteAuth(request);
   if (workspacesEnabled()) {
     const user = authenticate(request);
     if (user?.scope !== "cms") throw new ApiError(401, "unauthorized", "Sign in required.");

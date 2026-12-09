@@ -38,6 +38,6 @@ export function useCmsBackend(): CmsBackend {
 /** undefined keeps the legacy preview host, and an empty string renders a relative preview. */
 export function useClientSiteOrigin(): string | undefined {
   const connection = useContext(CmsBackendContext);
-  const usesLegacyPreview = connection?.workspace?.slug === "default" && connection.site?.slug === "main";
+  const usesLegacyPreview = connection?.workspace?.key === "default" && connection.site?.slug === "main";
   return connection?.site?.siteUrl ?? (connection?.site && !usesLegacyPreview ? "" : undefined);
 }

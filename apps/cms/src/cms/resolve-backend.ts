@@ -3,7 +3,9 @@ import type { ApiFetch, AuthClient } from "@three-acts/auth";
 import { apiFetch, createSiteApiFetch } from "../lib/api-client";
 import { mockAuthClient } from "../auth/mock-auth-client";
 import { sessionStore } from "../auth/session-store";
+import { createRestAgencyClient, type AgencyClient } from "./agency-client";
 import { lazyMockCmsBackend } from "./lazy-mock-backend";
+import { createMockAgencyClient } from "./mock-agency";
 import { createRestCmsBackend } from "./rest-backend";
 import type { CmsBackend } from "./types";
 
@@ -15,12 +17,16 @@ export type ClientSite = {
 };
 
 export type ClientWorkspace = {
+  /** Immutable identity: the API's `X-Workspace` header, storage and environment names. */
+  key: string;
+  /** The workspace's address in CMS links. Agency admins can change it. */
   slug: string;
   name: string;
   sites: ClientSite[];
 };
 
-type WorkspaceSummary = Omit<ClientWorkspace, "sites"> & {
+type WorkspaceSummary = Omit<ClientWorkspace, "sites" | "key"> & {
+  key?: string;
   sites?: ClientSite[];
   siteUrl?: string;
   previewImageUrl?: string;
@@ -31,18 +37,26 @@ type WorkspaceConnection = {
   apiFetch: ApiFetch;
 };
 
-export type RestCms = {
-  mode: "rest";
+/**
+ * Everything the CMS talks to. Both modes open the workspace dashboard:
+ * `rest` against the API, `mock` against the sample agency in memory, where
+ * every site shares the one mock dataset.
+ */
+export type ResolvedCmsBackend = {
+  mode: "rest" | "mock";
   authClient: AuthClient;
+  agency: AgencyClient;
   listWorkspaces: (signal: AbortSignal) => Promise<ClientWorkspace[]>;
   openSite: (workspace: ClientWorkspace, site: ClientSite, editorId: string) => WorkspaceConnection;
 };
 
-export type ResolvedCmsBackend = RestCms | {
-  mode: "mock";
-  authClient: AuthClient;
-  backend: CmsBackend;
-};
+const toClientWorkspace = ({ key, slug, name, sites, siteUrl, previewImageUrl }: WorkspaceSummary): ClientWorkspace => ({
+  key: key ?? slug,
+  slug,
+  name,
+  // Older APIs expose the main site directly on each workspace.
+  sites: sites ?? [{ slug: "main", name: "Main website", siteUrl, previewImageUrl }]
+});
 
 /** Auth and workspace discovery share an unscoped client. Editing uses a new client for each site. */
 export function resolveCmsBackend(): ResolvedCmsBackend {
@@ -52,17 +66,13 @@ export function resolveCmsBackend(): ResolvedCmsBackend {
     return {
       mode: "rest",
       authClient: createAuthClient({ apiFetch, store: sessionStore, scope: "cms" }),
+      agency: createRestAgencyClient(apiFetch),
       async listWorkspaces(signal) {
         const summaries = await apiFetch<WorkspaceSummary[]>("/cms/workspaces", { signal });
-        // Older APIs expose the main site directly on each workspace.
-        return summaries.map(({ slug, name, sites, siteUrl, previewImageUrl }) => ({
-          slug,
-          name,
-          sites: sites ?? [{ slug: "main", name: "Main website", siteUrl, previewImageUrl }]
-        }));
+        return summaries.map(toClientWorkspace);
       },
       openSite: (workspace, site, editorId) => {
-        const siteFetch = createSiteApiFetch(workspace.slug, site.slug, editorId);
+        const siteFetch = createSiteApiFetch(workspace.key, site.slug, editorId);
         return { apiFetch: siteFetch, backend: createRestCmsBackend({ apiFetch: siteFetch }) };
       }
     };
@@ -72,5 +82,12 @@ export function resolveCmsBackend(): ResolvedCmsBackend {
     console.warn(`Unknown VITE_CMS_BACKEND "${value}" — falling back to the mock backend.`);
   }
 
-  return { mode: "mock", backend: lazyMockCmsBackend, authClient: mockAuthClient };
+  const agency = createMockAgencyClient(() => mockAuthClient.getUser()?.id ?? null);
+  return {
+    mode: "mock",
+    authClient: mockAuthClient,
+    agency,
+    listWorkspaces: async () => (await agency.workspaces()).map(toClientWorkspace),
+    openSite: () => ({ apiFetch, backend: lazyMockCmsBackend })
+  };
 }

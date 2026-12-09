@@ -6,7 +6,9 @@ import { toCustomer, type Customer } from "@three-acts/ecommerce";
 import { createSystemRecord, findRecords, getRecord, updateSystemRecord } from "../cms/service";
 import { getAuthSecret, getCmsAuthMode, getCmsEditors, shopOpenPasswords } from "./config";
 import { getIdentityStore } from "./identity-store";
-import { editorWorkspaces, isHosted, requireWorkspace, workspacesEnabled } from "../workspaces";
+import { canSignIn, findPersonByEmail } from "@three-acts/agency";
+import { agencyEnabled, editorWorkspaces, isHosted, requireWorkspace, workspacesEnabled } from "../workspaces";
+import { agencyStoreKind, loadAgency, touchPerson } from "../agency/service";
 import { issueSession } from "./sessions";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -90,7 +92,27 @@ function timingSafeStringEqual(expectedValue: string, actualValue: string): bool
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
+/**
+ * Agency store sign-in: the person must exist and still have access
+ * somewhere. A password is always checked when the person has one; people
+ * without one (imported without `CMS_EDITORS`) sign in with any password
+ * only on a local file or memory store in open mode.
+ */
+async function signInAgency(email: string, password: string): Promise<Session> {
+  const { doc } = await loadAgency();
+  const person = findPersonByEmail(doc, email);
+  if (!person || !canSignIn(doc, person.id)) throw unauthorized();
+  if (person.passwordHash) {
+    if (!(await verifyPassword(password, person.passwordHash))) throw unauthorized();
+  } else if (isHosted() || agencyStoreKind() === "supabase" || getCmsAuthMode() !== "open") {
+    throw unauthorized();
+  }
+  await touchPerson(doc, person.id);
+  return issueSession({ id: person.id, email: person.email, name: person.name, scope: "cms" });
+}
+
 async function signInCms(email: string, password: string): Promise<Session> {
+  if (agencyEnabled()) return signInAgency(email, password);
   if (workspacesEnabled() && editorWorkspaces(email).length === 0) throw unauthorized();
   const mode = workspacesEnabled() && isHosted() ? "env" : getCmsAuthMode();
 

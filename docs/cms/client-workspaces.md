@@ -22,10 +22,56 @@ Create each website with **Use this template** on the standalone [Three Acts Web
    ```
 
    For a deployment dashboard, paste the JSON without its shell quotes. The main site uses `WORKSPACE_<WORKSPACE>_` or the original unprefixed variables for the reserved `default` workspace. Additional sites use `WORKSPACE_<WORKSPACE>__SITE_<SITE>_` with two underscores before `SITE`. Uppercase both slugs and replace hyphens with underscores. The deploy hook and project ID must identify the selected site. Optional `VERCEL_TEAM_ID` and `VERCEL_API_BASE` follow the same prefixes.
-3. Set `AUTH_SECRET` and `CMS_EDITORS` in the API environment. `CMS_EDITORS` holds comma-separated `email:password` credentials. List each email only in the client workspaces that person should access. The same membership check protects the directory, CMS editing, uploads, and publishing. Access is provisioned in server configuration today.
+3. Set `AUTH_SECRET` and `CMS_EDITORS` in the API environment. `CMS_EDITORS` holds comma-separated `email:password` credentials. List each email only in the client workspaces that person should access. The same membership check protects the directory, CMS editing, uploads, and publishing. To manage people from the CMS instead, turn on the agency store (below).
 4. Set `VITE_CMS_BACKEND=rest` and `API_ORIGIN` on the CMS. Open a client workspace from the dashboard, then select a site. Direct links such as `/workspaces/example-client/launch` require membership in that workspace.
 
 For local editing, the API can store records as files without Supabase. The main site keeps its original workspace data directory. An additional site starts empty under that workspace's `sites/<site-slug>` subdirectory. The main site in the reserved `default` workspace retains the local seed. Workspace-mode uploads need R2 credentials.
+
+## People, roles and the agency store
+
+With the agency store on, the CMS manages people and workspaces itself. Agency owners and admins create workspaces and sites, invite people and change roles from the dashboard. `CMS_WORKSPACES` and `CMS_EDITORS` become the import source for the first start and are ignored afterwards.
+
+### Roles
+
+| Who | Can |
+| --- | --- |
+| Agency **Owner** (one) | Everything an admin can, plus transfer ownership to an admin. |
+| Agency **Admin** | Create, rename and delete workspaces. Invite teammates, change their roles and workspace access, remove them. Edit agency settings. Acts as an admin in every workspace. |
+| Agency **Editor** | Opens only the workspaces ticked for them on Team. Sees Team and Settings read-only. |
+| Workspace **Admin** | Adds and removes sites, edits the workspace name, address and logo, changes members' roles and removes members. Invites people when they're on the team, or when **Clients can invite people** is on. |
+| Workspace **Editor** | Edits and publishes the workspace's sites. Sees its members. |
+
+There is no viewer role. Every workspace that has admin members keeps at least one; nobody can remove or demote the last one. Only agency owners and admins delete workspaces. The API checks every rule against the stored document, never the role in a session token.
+
+### Turn it on
+
+- **Hosted:** create a Supabase project for the agency (not a client site's database), run `apps/api/schema/agency/agency-documents.sql`, and set `AGENCY_SUPABASE_URL` and `AGENCY_SUPABASE_SERVICE_ROLE_KEY`. Hosted deployments refuse the file and memory stores.
+- **Local:** `AGENCY_STORE=file` keeps the agency at `<CMS_DATA_DIR>/_agency/agency.json`. `AGENCY_STORE=memory` forgets it on restart.
+
+On the first start with an empty store, the API imports:
+
+- `CMS_WORKSPACES` as workspaces, sites and members (members become workspace editors), or, when it's unset, the single existing site as workspace `default` with every `CMS_EDITORS` email as an editor.
+- `CMS_EDITORS` passwords, hashed.
+- `CMS_OWNER_EMAIL` as the owner. Hosted, the owner also needs a `CMS_EDITORS` password, or the API answers `503 agency_unconfigured`. Locally it falls back to the first editor.
+- `CMS_AGENCY_NAME`, optional, as the agency's name.
+
+Remove the plaintext `CMS_EDITORS` passwords once the import has run. Sessions signed before the agency store sign out once; people sign in again with the same password.
+
+### Workspace keys and addresses
+
+A workspace's **key** is fixed when it's created: environment prefixes (`WORKSPACE_<KEY>_…`), R2 prefixes, local data directories, the `X-Workspace` header, shop sessions and the website's `PUBLIC_WORKSPACE` all use it. Its **address** (`/workspaces/<address>` in the CMS) starts equal to the key and admins can change it without touching any of those. A key or address in use, or the key of a deleted workspace, can't be taken again, and `default` is reserved.
+
+Deleting a workspace removes it from the CMS and from everyone's access. Its websites stop receiving content, form submissions and orders through this API. Their databases, media and deployments stay with the hosting provider. Removing a site works the same way for one site.
+
+### Invitations
+
+Invitations last 14 days and work once. The link is `<CMS_ORIGIN>/invitations#<token>`; resending replaces it. Someone new chooses a name and password. Someone who already has a password enters it instead, so the person who sent an invitation can't take over an existing account with its link. Team invitations must match **Team email domains** when that setting has domains.
+
+Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM` (an address on a domain verified with Resend) and `CMS_ORIGIN` to email invitations. Replies go to the agency's reply-to address. Without a provider, the CMS shows the link to copy, and local development also logs it. A failed send withdraws the new invitation so nobody waits for an email that never left.
+
+### Mock mode
+
+`VITE_CMS_BACKEND=mock` runs the dashboard against a sample agency in memory. Sign in with any password as a sample person: `cameron@studio.example` (owner), `ama@studio.example` (admin), `sofia@studio.example` (agency editor), `hannah@cedarhouse.example` (Cedar House admin) or `daniel@cedarhouse.example` (Cedar House editor). Changes last for the browser tab. Every site opens the same mock content.
 
 ## Configure Cloudflare media delivery
 
@@ -43,7 +89,7 @@ For local editing, the API can store records as files without Supabase. The main
    ]
    ```
 
-The API checks workspace membership and signs a PUT URL for the selected site. The URL expires after 10 minutes. The CMS sends the file directly to R2, up to 100 MiB per upload. Main site assets use `<workspace-slug>/`. Additional sites use `<workspace-slug>/sites/<site-slug>/`. The website renders URLs for its own site. The API keeps the bucket credentials.
+The API checks workspace membership and signs a PUT URL for the selected site. The URL expires after 10 minutes. The CMS sends the file directly to R2, up to 100 MiB per upload. Main site assets use `<workspace-key>/`. Additional sites use `<workspace-key>/sites/<site-slug>/`. The website renders URLs for its own site. The API keeps the bucket credentials.
 
 ## Connect the website
 
@@ -52,7 +98,7 @@ For the main site created from the template, set these variables alongside its p
 ```dotenv
 CONTENT_SOURCE=api
 API_ORIGIN=https://api.example.com
-PUBLIC_WORKSPACE=example-client
+PUBLIC_WORKSPACE=example-client  # the workspace key
 PUBLIC_MEDIA_ORIGIN=https://media.example.com
 ```
 

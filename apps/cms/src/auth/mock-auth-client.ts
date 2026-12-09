@@ -1,61 +1,55 @@
 import type { AuthClient, AuthUser, Session, SignInCredentials, SignUpInput } from "@three-acts/auth";
+import { canSignIn, findPerson } from "@three-acts/agency";
+import { mockAgencyDocument, mockSignIn } from "../cms/mock-agency";
 
-// "craig.c" -> "Craig C": each dot/dash/underscore-separated chunk of the
-// local part becomes a capitalized word, standing in for a real display name.
-function nameFromEmail(email: string): string {
-  const localPart = email.split("@")[0] ?? email;
+const STORAGE_KEY = "three-acts:mock-session";
 
-  return localPart
-    .split(/[._-]+/)
-    .filter(Boolean)
-    .map((part) => part[0]?.toUpperCase() + part.slice(1))
-    .join(" ");
+function storage(): Storage | undefined {
+  try {
+    return typeof window === "undefined" ? undefined : window.sessionStorage;
+  } catch {
+    return undefined;
+  }
 }
 
-// Far enough out that the shared `SessionStore.isExpired` logic (mirrored
-// here only conceptually — this client never persists to that store) would
-// never trip during a dev session.
-const FAR_FUTURE_EXPIRY = "2999-01-01T00:00:00.000Z";
-
-function buildSession(email: string): Session {
-  const trimmedEmail = email.trim();
-  const user: AuthUser = {
-    id: "local-editor",
-    email: trimmedEmail,
-    name: nameFromEmail(trimmedEmail),
-    scope: "cms",
-    role: "editor"
-  };
-
-  return { token: "mock-cms-session", user, expiresAt: FAR_FUTURE_EXPIRY };
+/** The stored session, while its sample person can still sign in. */
+function storedSession(): Session | null {
+  try {
+    const session = JSON.parse(storage()?.getItem(STORAGE_KEY) ?? "null") as Session | null;
+    const doc = mockAgencyDocument();
+    const person = session?.user && findPerson(doc, session.user.id);
+    return person && canSignIn(doc, person.id) ? { ...session, user: { ...session.user, name: person.name } } : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
- * Zero-backend `AuthClient` for `VITE_CMS_BACKEND=mock`: accepts any
- * non-empty email/password, never touches the network, and — like the
- * bespoke client this replaces — never persists across a reload. Signing in
- * is a fresh in-memory session for the life of the tab; `restore()` always
- * starts the workspace signed out.
+ * Zero-backend `AuthClient` for `VITE_CMS_BACKEND=mock`. Sign in as one of
+ * the sample agency's people (cameron@studio.example is the owner,
+ * hannah@cedarhouse.example a client admin, daniel@cedarhouse.example a
+ * client editor) with any password. The session lasts for this tab, so
+ * moving between the dashboard and a site keeps you signed in.
  */
 export function createMockAuthClient(): AuthClient {
   let session: Session | null = null;
   const listeners = new Set<() => void>();
 
-  function notify() {
+  function set(next: Session | null) {
+    session = next;
+    try {
+      if (next) storage()?.setItem(STORAGE_KEY, JSON.stringify(next));
+      else storage()?.removeItem(STORAGE_KEY);
+    } catch {
+      // Blocked storage: the session still lasts until the next reload.
+    }
     for (const listener of listeners) listener();
   }
 
   async function signIn({ email, password }: SignInCredentials): Promise<AuthUser> {
-    const trimmedEmail = email.trim();
-    const trimmedPassword = password.trim();
-
-    if (!trimmedEmail || !trimmedPassword) {
-      throw new Error("Enter your email and password.");
-    }
-
-    session = buildSession(trimmedEmail);
-    notify();
-    return session.user;
+    if (!email.trim() || !password.trim()) throw new Error("Enter your email and password.");
+    set(mockSignIn(email));
+    return (session as Session).user;
   }
 
   async function signUp(input: SignUpInput): Promise<AuthUser> {
@@ -63,34 +57,29 @@ export function createMockAuthClient(): AuthClient {
   }
 
   async function signOut(): Promise<void> {
-    session = null;
-    notify();
+    set(null);
   }
 
   async function restore(): Promise<AuthUser | null> {
+    session = storedSession();
     return session?.user ?? null;
   }
 
-  function getAccessToken(): string | null {
-    return session?.token ?? null;
-  }
-
-  function getUser(): AuthUser | null {
-    return session?.user ?? null;
-  }
-
-  function getSession(): Session | null {
-    return session;
-  }
-
-  function subscribe(listener: () => void): () => void {
-    listeners.add(listener);
-    return () => {
-      listeners.delete(listener);
-    };
-  }
-
-  return { signIn, signUp, signOut, restore, getAccessToken, getUser, getSession, subscribe };
+  return {
+    signIn,
+    signUp,
+    signOut,
+    restore,
+    getAccessToken: () => session?.token ?? null,
+    getUser: () => session?.user ?? null,
+    getSession: () => session,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    }
+  };
 }
 
 export const mockAuthClient: AuthClient = createMockAuthClient();

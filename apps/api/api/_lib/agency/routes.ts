@@ -1,0 +1,254 @@
+import type { VercelRequest, VercelResponse } from "@vercel/node";
+import {
+  agencySettingsView,
+  changeMemberRole,
+  changeTeamRole,
+  createSite,
+  createWorkspace,
+  deleteWorkspace,
+  directoryView,
+  inviteMember,
+  inviteTeammate,
+  isAgencyError,
+  markNotificationsRead,
+  meView,
+  membersView,
+  notificationsView,
+  readInvitation,
+  removeMember,
+  removeSite,
+  removeTeammate,
+  resendInvitation,
+  revokeInvitation,
+  setWorkspaceAccess,
+  teamView,
+  transferOwnership,
+  updateSettings,
+  updateWorkspace,
+  workspaceDetailView,
+  type AgencyDocument,
+  type Command,
+  type Invitation,
+  type InvitationSent,
+  type Person
+} from "@three-acts/agency";
+import { ApiError, ok, readJsonBody } from "../http";
+import { agencyEnabled } from "../workspaces";
+import { EmailDeliveryError, sendInvitationEmail } from "./mailer";
+import { invitationUrl, mutateAgency, requireAgencyPerson, touchPerson } from "./service";
+
+type Body = Record<string, unknown>;
+type Context = { doc: AgencyDocument; person: Person; params: Record<string, string>; body: Body; now: string };
+type Handler = (context: Context) => Promise<unknown>;
+type Route = { method: string; pattern: string[]; handler: Handler };
+
+
+/** Runs a command as the signed-in person and returns the stored document. */
+async function run<TInput, TResult>(context: Context, command: Command<TInput, TResult>, input: TInput) {
+  return mutateAgency(command, context.person.id, input);
+}
+
+/** A view that the actor may no longer be allowed to see after their own change (leaving a workspace). */
+function viewOrNull<T>(view: () => T): T | null {
+  try {
+    return view();
+  } catch (error) {
+    if (isAgencyError(error) && error.status === 404) return null;
+    throw error;
+  }
+}
+
+function joiningLabel(doc: AgencyDocument, invitation: Invitation): string {
+  if (invitation.target.kind === "team") return `the ${doc.settings.name} team`;
+  const key = invitation.target.workspaceKey;
+  return doc.workspaces.find((workspace) => workspace.key === key)?.name ?? "a workspace";
+}
+
+/** Emails the invitation when a provider is configured; otherwise hands back the link to copy. */
+async function deliver(doc: AgencyDocument, inviter: Person, invitation: Invitation): Promise<InvitationSent> {
+  const url = invitationUrl(invitation);
+  const delivery = await sendInvitationEmail({
+    to: invitation.email,
+    agencyName: doc.settings.name,
+    inviterName: inviter.name,
+    joining: joiningLabel(doc, invitation),
+    url,
+    expiresAt: invitation.expiresAt,
+    replyTo: doc.settings.replyTo
+  });
+  return delivery === "link" ? { invitationId: invitation.id, delivery, link: url } : { invitationId: invitation.id, delivery };
+}
+
+/** A new invitation that couldn't be emailed is withdrawn, so nobody holds one that never arrived. */
+async function sendNewInvitation(context: Context, doc: AgencyDocument, invitation: Invitation): Promise<InvitationSent> {
+  try {
+    return await deliver(doc, context.person, invitation);
+  } catch (error) {
+    if (!(error instanceof EmailDeliveryError)) throw error;
+    console.error("[agency] invitation email failed", error);
+    await run(context, revokeInvitation, { invitationId: invitation.id }).catch(() => undefined);
+    throw new ApiError(502, "email_failed", "The invitation email couldn't be sent. Try again.");
+  }
+}
+
+const routes: Route[] = [];
+const route = (method: string, path: string, handler: Handler) => routes.push({ method, pattern: path.split("/").filter(Boolean), handler });
+
+// Signed-in person ----------------------------------------------------------
+route("GET", "me", async ({ doc, person }) => {
+  await touchPerson(doc, person.id);
+  return meView(doc, person.id);
+});
+
+// Agency settings -----------------------------------------------------------
+route("GET", "settings", async ({ doc, person }) => agencySettingsView(doc, person.id));
+route("PATCH", "settings", async (context) => {
+  const { doc } = await run(context, updateSettings, context.body);
+  return agencySettingsView(doc, context.person.id);
+});
+route("POST", "settings/transfer", async (context) => {
+  const { doc } = await run(context, transferOwnership, { personId: context.body.personId });
+  return agencySettingsView(doc, context.person.id);
+});
+
+// Team ----------------------------------------------------------------------
+route("GET", "team", async ({ doc, person, now }) => teamView(doc, person.id, now));
+route("POST", "team/invitations", async (context) => {
+  const { doc, result } = await run(context, inviteTeammate, {
+    email: context.body.email,
+    role: context.body.role,
+    workspaceKeys: context.body.workspaceKeys
+  });
+  return sendNewInvitation(context, doc, result);
+});
+route("PATCH", "team/people/:personId", async (context) => {
+  const personId = context.params.personId;
+  let doc = context.doc;
+  if (context.body.role !== undefined) ({ doc } = await run(context, changeTeamRole, { personId, role: context.body.role }));
+  if (context.body.workspaceKeys !== undefined) {
+    ({ doc } = await run(context, setWorkspaceAccess, { personId, workspaceKeys: context.body.workspaceKeys }));
+  }
+  return teamView(doc, context.person.id, context.now);
+});
+route("DELETE", "team/people/:personId", async (context) => {
+  const { doc } = await run(context, removeTeammate, { personId: context.params.personId });
+  return teamView(doc, context.person.id, context.now);
+});
+
+// Invitations ---------------------------------------------------------------
+route("POST", "invitations/:invitationId/resend", async (context) => {
+  const { doc, result } = await run(context, resendInvitation, { invitationId: context.params.invitationId });
+  try {
+    return await deliver(doc, context.person, result);
+  } catch (error) {
+    if (!(error instanceof EmailDeliveryError)) throw error;
+    console.error("[agency] invitation email failed", error);
+    throw new ApiError(502, "email_failed", "The invitation email couldn't be sent. Try again, or copy the link instead.");
+  }
+});
+route("GET", "invitations/:invitationId/link", async (context) => {
+  const { result } = await run(context, readInvitation, { invitationId: context.params.invitationId });
+  return { link: invitationUrl(result) };
+});
+route("DELETE", "invitations/:invitationId", async (context) => {
+  await run(context, revokeInvitation, { invitationId: context.params.invitationId });
+  return { revoked: context.params.invitationId };
+});
+
+// Workspaces and sites ------------------------------------------------------
+route("GET", "workspaces", async ({ doc, person }) => directoryView(doc, person.id));
+route("POST", "workspaces", async (context) => {
+  const { doc, result } = await run(context, createWorkspace, { name: context.body.name, slug: context.body.slug });
+  return workspaceDetailView(doc, context.person.id, result.key);
+});
+route("GET", "workspaces/:key", async ({ doc, person, params }) => workspaceDetailView(doc, person.id, params.key));
+route("PATCH", "workspaces/:key", async (context) => {
+  const { doc } = await run(context, updateWorkspace, {
+    key: context.params.key,
+    ...("name" in context.body ? { name: context.body.name } : {}),
+    ...("slug" in context.body ? { slug: context.body.slug } : {}),
+    ...("logoUrl" in context.body ? { logoUrl: context.body.logoUrl } : {})
+  });
+  return workspaceDetailView(doc, context.person.id, context.params.key);
+});
+route("DELETE", "workspaces/:key", async (context) => {
+  const { result } = await run(context, deleteWorkspace, { key: context.params.key });
+  return { deleted: result.key, name: result.name };
+});
+route("POST", "workspaces/:key/sites", async (context) => {
+  const { doc } = await run(context, createSite, {
+    key: context.params.key,
+    name: context.body.name,
+    slug: context.body.slug,
+    siteUrl: context.body.siteUrl
+  });
+  return workspaceDetailView(doc, context.person.id, context.params.key);
+});
+route("DELETE", "workspaces/:key/sites/:siteSlug", async (context) => {
+  const { doc } = await run(context, removeSite, { key: context.params.key, siteSlug: context.params.siteSlug });
+  return workspaceDetailView(doc, context.person.id, context.params.key);
+});
+
+// Workspace members ---------------------------------------------------------
+route("GET", "workspaces/:key/members", async ({ doc, person, params, now }) => membersView(doc, person.id, params.key, now));
+route("POST", "workspaces/:key/invitations", async (context) => {
+  const { doc, result } = await run(context, inviteMember, { key: context.params.key, email: context.body.email, role: context.body.role });
+  return sendNewInvitation(context, doc, result);
+});
+route("PATCH", "workspaces/:key/members/:personId", async (context) => {
+  const { key, personId } = context.params;
+  const { doc } = await run(context, changeMemberRole, { key, personId, role: context.body.role });
+  return viewOrNull(() => membersView(doc, context.person.id, key, context.now));
+});
+route("DELETE", "workspaces/:key/members/:personId", async (context) => {
+  const { key, personId } = context.params;
+  const { doc } = await run(context, removeMember, { key, personId });
+  return viewOrNull(() => membersView(doc, context.person.id, key, context.now));
+});
+
+// Notifications -------------------------------------------------------------
+route("GET", "notifications", async ({ doc, person }) => notificationsView(doc, person.id));
+route("POST", "notifications/read", async (context) => {
+  await run(context, markNotificationsRead, undefined);
+  return { read: true };
+});
+
+function match(method: string, segments: string[]): { route: Route; params: Record<string, string> } | "method" | undefined {
+  let pathMatched = false;
+  for (const candidate of routes) {
+    if (candidate.pattern.length !== segments.length) continue;
+    const params: Record<string, string> = {};
+    const matches = candidate.pattern.every((part, index) => {
+      if (part.startsWith(":")) {
+        params[part.slice(1)] = segments[index];
+        return true;
+      }
+      return part === segments[index];
+    });
+    if (!matches) continue;
+    pathMatched = true;
+    if (candidate.method === method) return { route: candidate, params };
+  }
+  return pathMatched ? "method" : undefined;
+}
+
+export const AGENCY_METHODS = ["GET", "POST", "PATCH", "DELETE"];
+
+/**
+ * `/api/cms/agency/*`: people, roles, workspaces and settings. Every route
+ * acts on the key in its path and ignores `X-Workspace`. The commands check
+ * the caller's role on the stored document, so the client's view of its own
+ * permissions is only ever a hint.
+ */
+export async function handleAgencyRequest(request: VercelRequest, response: VercelResponse, segments: string[]): Promise<void> {
+  response.setHeader("Cache-Control", "no-store");
+  if (!agencyEnabled()) throw new ApiError(404, "agency_unavailable", "Turn on the agency store to manage people and workspaces.");
+  const found = match(request.method ?? "GET", segments);
+  if (found === undefined) throw new ApiError(404, "not_found", "Not found.");
+  if (found === "method") throw new ApiError(405, "method_not_allowed", "Method not allowed.");
+  const { doc, person } = await requireAgencyPerson(request);
+  const body = request.method === "GET" || request.method === "DELETE" ? {} : readJsonBody<Body>(request);
+  if (!body || typeof body !== "object" || Array.isArray(body)) throw new ApiError(400, "invalid_json", "Send a JSON object.");
+  const data = await found.route.handler({ doc, person, params: found.params, body, now: new Date().toISOString() });
+  ok(response, data);
+}

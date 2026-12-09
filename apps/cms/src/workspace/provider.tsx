@@ -14,7 +14,7 @@ import { createWorkspaceController, WorkspaceContext, type WorkspaceController }
  */
 export function WorkspaceProvider({ children, controller: injected }: { children: ReactNode; controller?: WorkspaceController }) {
   const { backend, site, workspace } = useCmsConnection();
-  const draftScope = workspace && site && site.slug !== "main" ? `${workspace.slug}:${site.slug}` : workspace?.slug;
+  const draftScope = workspace && site && site.slug !== "main" ? `${workspace.key}:${site.slug}` : workspace?.key;
   const controller = useMemo(() => injected ?? createWorkspaceController(backend, draftScope), [backend, injected, draftScope]);
   const { store, actions } = controller;
 

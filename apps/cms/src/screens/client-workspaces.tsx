@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "@three-acts/auth";
 import { CmsBackendProvider } from "../cms/backend-context";
 import { describeCmsError } from "../cms/errors";
-import type { RestCms } from "../cms/resolve-backend";
+import type { ResolvedCmsBackend } from "../cms/resolve-backend";
 import { sitePath, workspacePath, workspaceRoute } from "../cms/workspace-paths";
 import { CmsWorkspace } from "./cms-workspace";
 import { WorkspaceDashboard, type WorkspaceDirectory } from "./workspace-dashboard";
 
-export function ClientWorkspaces({ cms, onSignOut, user }: { cms: RestCms; onSignOut: () => Promise<void>; user: AuthUser }) {
+export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBackend; onSignOut: () => Promise<void>; user: AuthUser }) {
   const [directory, setDirectory] = useState<WorkspaceDirectory>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [route, setRoute] = useState(() => workspaceRoute(window.location.pathname));
