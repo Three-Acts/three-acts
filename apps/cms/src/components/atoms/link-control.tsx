@@ -9,7 +9,8 @@ import { acceptsMediaFile, contentTypeForFileName, fileNameFromUrl, type MediaFi
 import { formatFileSize, matchesAccept } from "./file-utils";
 import { FrameInput, InputFrame } from "./input";
 import { Select } from "./select";
-import { frameButtonClass, inputVariants, popupClass } from "./styles";
+import { MenuItem, menuItemClass, menuLabelClass, MenuPopup, MenuSeparator } from "./menu";
+import { frameButtonClass, inputVariants } from "./styles";
 import { Tooltip } from "./tooltip";
 
 const LINK_TYPES: Record<LinkType, { label: string; Icon: LucideIcon }> = {
@@ -21,10 +22,6 @@ const LINK_TYPES: Record<LinkType, { label: string; Icon: LucideIcon }> = {
   phone: { label: "Phone", Icon: Phone },
   file: { label: "File", Icon: FileIcon }
 };
-
-const menuItemClass =
-  "flex cursor-default items-center gap-2 rounded-cms-sm px-2 py-1.5 outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-cms-raised";
-const menuLabelClass = "px-2 pb-1 pt-1.5 text-micro font-medium uppercase tracking-label text-cms-subtle";
 
 type LinkControlProps = {
   field: LinkField;
@@ -301,29 +298,25 @@ function LinkTypeMenu({ choices, disabled, finalFocus, onChange, value }: {
           <ChevronDown aria-hidden="true" className="text-cms-subtle" size={10} />
         </Menu.Trigger>
       </Tooltip>
-      <Menu.Portal>
-        <Menu.Positioner align="start" className="z-60 outline-none" sideOffset={4}>
-          <Menu.Popup className={cn(popupClass, "min-w-44 p-1 text-ui")} finalFocus={finalFocus}>
-            <Menu.Group>
-              <Menu.GroupLabel className={menuLabelClass}>Link to</Menu.GroupLabel>
-              <Menu.RadioGroup onValueChange={(next) => onChange(next as LinkType)} value={value}>
-                {choices.map((type) => {
-                  const option = LINK_TYPES[type];
-                  return (
-                    <Menu.RadioItem className={menuItemClass} closeOnClick key={type} value={type}>
-                      <option.Icon aria-hidden="true" className="shrink-0 text-cms-muted" size={13} />
-                      <span className="flex-1">{option.label}</span>
-                      <Menu.RadioItemIndicator className="shrink-0 text-cms-accent">
-                        <Check size={13} />
-                      </Menu.RadioItemIndicator>
-                    </Menu.RadioItem>
-                  );
-                })}
-              </Menu.RadioGroup>
-            </Menu.Group>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
+      <MenuPopup align="start" className="min-w-44" finalFocus={finalFocus}>
+        <Menu.Group>
+          <Menu.GroupLabel className={menuLabelClass}>Link to</Menu.GroupLabel>
+          <Menu.RadioGroup onValueChange={(next) => onChange(next as LinkType)} value={value}>
+            {choices.map((type) => {
+              const option = LINK_TYPES[type];
+              return (
+                <Menu.RadioItem className={menuItemClass} closeOnClick key={type} value={type}>
+                  <option.Icon aria-hidden="true" className="shrink-0 text-cms-muted" size={13} />
+                  <span className="flex-1">{option.label}</span>
+                  <Menu.RadioItemIndicator className="shrink-0 text-cms-accent">
+                    <Check size={13} />
+                  </Menu.RadioItemIndicator>
+                </Menu.RadioItem>
+              );
+            })}
+          </Menu.RadioGroup>
+        </Menu.Group>
+      </MenuPopup>
     </Menu.Root>
   );
 }
@@ -413,70 +406,63 @@ function FilePicker({ accept, current, describedBy, isUploading, loadFiles, onPi
         )}
         <ChevronsUpDown aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} />
       </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner align="start" className="z-60 outline-none" collisionPadding={8} sideOffset={4}>
-          <Menu.Popup className={cn(popupClass, "w-(--anchor-width) min-w-64 max-w-[min(26rem,calc(100vw-1rem))] p-1 text-ui")}>
-            <Menu.Group>
-              <Menu.GroupLabel className={menuLabelClass}>Uploaded files</Menu.GroupLabel>
-              <div className="max-h-60 overflow-y-auto">
-                {state.status === "loading" && listed.length === 0 ? (
-                  <p className="m-0 flex items-center gap-1.5 px-2 py-1.5 text-cms-subtle">
-                    <Loader2 aria-hidden="true" className="animate-spin" size={12} />
-                    Loading files…
-                  </p>
-                ) : null}
-                {state.status === "ready" && listed.length === 0 ? (
-                  <p className="m-0 px-2 py-1.5 text-cms-subtle">{state.files.length ? "No uploaded files of an accepted type." : "No uploaded files yet."}</p>
-                ) : null}
-                <Menu.RadioGroup
-                  onValueChange={(href) => {
-                    const file = listed.find((item) => item.href === href);
-                    if (file) onPick(file);
-                  }}
-                  value={current?.href ?? ""}
-                >
-                  {listed.map((file) => (
-                    <Menu.RadioItem className={cn(menuItemClass, "items-start")} closeOnClick key={file.href} value={file.href}>
-                      <FileText aria-hidden="true" className="mt-0.5 shrink-0 text-cms-muted" size={13} />
-                      <span className="grid min-w-0 flex-1 gap-0.5">
-                        <span className="truncate text-cms-text">{file.label}</span>
-                        {fileMeta(file) ? <span className="truncate text-micro text-cms-subtle">{fileMeta(file)}</span> : null}
-                      </span>
-                      <Menu.RadioItemIndicator className="mt-0.5 shrink-0 text-cms-accent">
-                        <Check size={13} />
-                      </Menu.RadioItemIndicator>
-                    </Menu.RadioItem>
-                  ))}
-                </Menu.RadioGroup>
-              </div>
-              {state.status === "error" ? (
-                <Menu.Item className={menuItemClass} closeOnClick={false} onClick={load}>
-                  <RotateCcw aria-hidden="true" className="shrink-0 text-cms-danger" size={13} />
-                  <span className="text-cms-danger">Couldn't load files. Try again</span>
-                </Menu.Item>
-              ) : null}
-            </Menu.Group>
-            <Menu.Separator className="-mx-1 my-1 h-px bg-cms-line" />
-            {onUpload ? (
-              <Menu.Item className={menuItemClass} onClick={onUpload}>
-                <Upload aria-hidden="true" className="shrink-0 text-cms-muted" size={13} />
-                Upload file…
-              </Menu.Item>
-            ) : (
-              <Menu.Item className={menuItemClass} onClick={onUseUrl}>
-                <Link2 aria-hidden="true" className="shrink-0 text-cms-muted" size={13} />
-                Link to a URL instead
-              </Menu.Item>
-            )}
-            {current ? (
-              <Menu.Item className={menuItemClass} onClick={onRemove}>
-                <X aria-hidden="true" className="shrink-0 text-cms-muted" size={13} />
-                Remove file
-              </Menu.Item>
+      <MenuPopup align="start" className="w-(--anchor-width) min-w-64 max-w-[min(26rem,calc(100vw-1rem))]" collisionPadding={8}>
+        <Menu.Group>
+          <Menu.GroupLabel className={menuLabelClass}>Uploaded files</Menu.GroupLabel>
+          <div className="max-h-60 overflow-y-auto">
+            {state.status === "loading" && listed.length === 0 ? (
+              <p className="m-0 flex items-center gap-1.5 px-2 py-1.5 text-cms-subtle">
+                <Loader2 aria-hidden="true" className="animate-spin" size={12} />
+                Loading files…
+              </p>
             ) : null}
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
+            {state.status === "ready" && listed.length === 0 ? (
+              <p className="m-0 px-2 py-1.5 text-cms-subtle">{state.files.length ? "No uploaded files of an accepted type." : "No uploaded files yet."}</p>
+            ) : null}
+            <Menu.RadioGroup
+              onValueChange={(href) => {
+                const file = listed.find((item) => item.href === href);
+                if (file) onPick(file);
+              }}
+              value={current?.href ?? ""}
+            >
+              {listed.map((file) => (
+                <Menu.RadioItem className={cn(menuItemClass, "items-start")} closeOnClick key={file.href} value={file.href}>
+                  <FileText aria-hidden="true" className="mt-0.5 shrink-0 text-cms-muted" size={13} />
+                  <span className="grid min-w-0 flex-1 gap-0.5">
+                    <span className="truncate text-cms-text">{file.label}</span>
+                    {fileMeta(file) ? <span className="truncate text-micro text-cms-subtle">{fileMeta(file)}</span> : null}
+                  </span>
+                  <Menu.RadioItemIndicator className="mt-0.5 shrink-0 text-cms-accent">
+                    <Check size={13} />
+                  </Menu.RadioItemIndicator>
+                </Menu.RadioItem>
+              ))}
+            </Menu.RadioGroup>
+          </div>
+          {state.status === "error" ? (
+            <Menu.Item className={menuItemClass} closeOnClick={false} onClick={load}>
+              <RotateCcw aria-hidden="true" className="shrink-0 text-cms-danger" size={13} />
+              <span className="text-cms-danger">Couldn't load files. Try again</span>
+            </Menu.Item>
+          ) : null}
+        </Menu.Group>
+        <MenuSeparator className="-mx-1" />
+        {onUpload ? (
+          <MenuItem icon={<Upload size={13} />} onClick={onUpload}>
+            Upload file…
+          </MenuItem>
+        ) : (
+          <MenuItem icon={<Link2 size={13} />} onClick={onUseUrl}>
+            Link to a URL instead
+          </MenuItem>
+        )}
+        {current ? (
+          <MenuItem icon={<X size={13} />} onClick={onRemove}>
+            Remove file
+          </MenuItem>
+        ) : null}
+      </MenuPopup>
     </Menu.Root>
   );
 }

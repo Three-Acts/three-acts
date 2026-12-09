@@ -14,7 +14,7 @@ import {
   MemberRowSkeleton,
   MemberTable,
   RoleMenu,
-  TabHeader,
+  PageHeader,
   WorkspaceAccessDialog,
   accessSavedTitle,
   invitationSentCopy,
@@ -191,9 +191,10 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
 
   return (
     <>
-      <TabHeader
+      <PageHeader
         actions={manage && team.status !== "error" ? inviteButton("header") : null}
         description={teamSummary(view?.agencyName ?? me.agency.name, view)}
+        kind="tab"
         search={team.status === "error" || justYou ? undefined : { label: "Find a person", placeholder: "Find a person", query, onQuery: setQuery, disabled: team.status === "loading" }}
         title="Team"
       />

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@three-acts/utils";
-import { Bar, focusRing, forcedCurrentClass, Logo } from "../atoms";
+import { Bar, focusRing, Logo, Tab } from "../atoms";
 import { linkClick, type Navigate } from "./navigation";
 
 export type DashboardTabLink = { id: string; label: string; href: string };
@@ -32,24 +32,11 @@ export function DashboardTopBar({ activeTab, end, homeHref, navigate, tabs }: Da
       render={<header />}
       start={
         <nav aria-label="Dashboard" className="flex h-full items-center gap-1">
-          {tabs.map((tab) => {
-            const active = tab.id === activeTab;
-            return (
-              <a
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex h-full items-center border-b-2 px-1.5 pt-0.5 text-ui font-medium transition-colors",
-                  active ? cn("border-cms-text text-cms-text", forcedCurrentClass) : "border-transparent text-cms-muted hover:text-cms-text",
-                  focusRing
-                )}
-                href={tab.href}
-                key={tab.id}
-                onClick={linkClick(tab.href, navigate)}
-              >
-                {tab.label}
-              </a>
-            );
-          })}
+          {tabs.map((tab) => (
+            <Tab active={tab.id === activeTab} href={tab.href} key={tab.id} onClick={linkClick(tab.href, navigate)}>
+              {tab.label}
+            </Tab>
+          ))}
         </nav>
       }
     />

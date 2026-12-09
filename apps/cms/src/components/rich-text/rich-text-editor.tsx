@@ -10,7 +10,7 @@ import { Toolbar } from "@base-ui/react/toolbar";
 import { Bold, Code, Heading2, Heading3, Italic, Link2, List, ListOrdered, Pilcrow, Quote, Redo2, TriangleAlert, Undo2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { isSafeHref } from "@three-acts/content";
-import { Button, Tooltip, focusRing, inputVariants, popupClass } from "../atoms";
+import { Button, Tooltip, focusRing, inputVariants, PopoverPopup } from "../atoms";
 import { bodyToDoc, canonicalBody, docToBody } from "./convert";
 import { LINK_SHORTCUT_EVENT, bodyExtensions } from "./extensions";
 import "./prose.css";
@@ -338,23 +338,20 @@ function LinkPopover({ editor, open, onOpenChange, active, disabled }: LinkPopov
           <Link2 aria-hidden="true" size={15} />
         </Toolbar.Button>
       </ToolbarTooltip>
-      <Popover.Portal>
-        {/* Below the selection; flips above it when there is no room, and keeps
-            clear of the viewport edges, so it never sits on the text being linked. */}
-        <Popover.Positioner
-          align="start"
-          anchor={selectionAnchor}
-          className="z-60"
-          collisionAvoidance={{ side: "flip", align: "shift" }}
-          collisionPadding={12}
-          side="bottom"
-          sideOffset={8}
-        >
-          <Popover.Popup aria-label={active ? "Edit link" : "Add link"} className={cn(popupClass, "w-[min(22rem,calc(100vw-2rem))] p-3")} finalFocus={false}>
-            <LinkForm editor={editor} onDone={close} />
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
+      {/* Below the selection; flips above it when there is no room, and keeps
+          clear of the viewport edges, so it never sits on the text being linked. */}
+      <PopoverPopup
+        align="start"
+        anchor={selectionAnchor}
+        aria-label={active ? "Edit link" : "Add link"}
+        className="w-[min(22rem,calc(100vw-2rem))] p-3"
+        collisionAvoidance={{ side: "flip", align: "shift" }}
+        collisionPadding={12}
+        finalFocus={false}
+        sideOffset={8}
+      >
+        <LinkForm editor={editor} onDone={close} />
+      </PopoverPopup>
     </Popover.Root>
   );
 }

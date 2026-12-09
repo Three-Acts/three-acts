@@ -1,3 +1,4 @@
+import { NavItem } from "../atoms";
 import type { CmsCollectionSummary } from "../../cms/types";
 import * as SitePanel from "../site/site-panel";
 
@@ -23,9 +24,9 @@ export function CollectionSidebar({ activeCollectionId, groups, isLoading, onSel
       {groups.map((group) => (
         <SitePanel.Group key={group.group} title={group.group}>
           {group.collections.map((collection) => (
-            <SitePanel.Item active={collection.id === activeCollectionId} count={collection.count} key={collection.id} onSelect={() => onSelectCollection(collection.id)}>
+            <NavItem active={collection.id === activeCollectionId} count={collection.count} key={collection.id} onSelect={() => onSelectCollection(collection.id)}>
               {collection.label}
-            </SitePanel.Item>
+            </NavItem>
           ))}
         </SitePanel.Group>
       ))}

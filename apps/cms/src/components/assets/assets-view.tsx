@@ -6,7 +6,7 @@ import { describeCmsError } from "../../cms/errors";
 import { isCmsError } from "../../cms/types";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
 import { getImageDimensions } from "../../lib/image-dimensions";
-import { Bar, Button, Checkbox, ConfirmDialog, eyebrowClass, focusRing, FormField, IconButton, Input, ScrollArea, Select, Tooltip, useToast } from "../atoms";
+import { Bar, Button, Checkbox, ConfirmDialog, eyebrowClass, focusRing, FormField, IconButton, Input, NavItem, ScrollArea, Select, Tooltip, useToast } from "../atoms";
 import { Toggle } from "../atoms/editor";
 import * as SitePanel from "../site/site-panel";
 import * as Toolbar from "../workspace/toolbar";
@@ -355,9 +355,9 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
       <SitePanel.Root title="Assets">
         <SitePanel.List>
           {KINDS.map((entry) => (
-            <SitePanel.Item active={kind === entry.id} count={records ? counts[entry.id] : undefined} key={entry.id} onSelect={() => setKind(entry.id)}>
+            <NavItem active={kind === entry.id} count={records ? counts[entry.id] : undefined} key={entry.id} onSelect={() => setKind(entry.id)}>
               {entry.label}
-            </SitePanel.Item>
+            </NavItem>
           ))}
         </SitePanel.List>
       </SitePanel.Root>

@@ -4,7 +4,7 @@ import { Menu } from "@base-ui/react/menu";
 import { Popover } from "@base-ui/react/popover";
 import type { AuthUser } from "@three-acts/auth";
 import { cn } from "@three-acts/utils";
-import { Bar, Button, focusRing, IconButton, Logo, popupClass, SegmentedControl, SegmentedControlItem, segmentActiveClass, segmentItemClass, Tooltip } from "../atoms";
+import { Bar, Button, focusRing, IconButton, Logo, menuItemClass, MenuPopup, SegmentedControl, SegmentedControlItem, segmentActiveClass, segmentItemClass, Tooltip } from "../atoms";
 import { useCmsConnection } from "../../cms/backend-context";
 import { useSitePublishing } from "../../hooks/use-site-publishing";
 import { DashboardIcon } from "../dashboard/dashboard-icon";
@@ -141,20 +141,16 @@ function DeviceWidths({ onChange, value }: { onChange: (width: PreviewWidth) => 
               <MoreHorizontal aria-hidden="true" size={14} />
             </Menu.Trigger>
           </Tooltip>
-          <Menu.Portal>
-            <Menu.Positioner align="start" className="z-60 outline-none" sideOffset={6}>
-              <Menu.Popup className={cn(popupClass, "min-w-36 p-1 text-ui")}>
-                <Menu.RadioGroup onValueChange={(width: number) => onChange({ id: "other", width })} value={value.width}>
-                  {OTHER_PREVIEW_WIDTHS.map((width) => (
-                    <Menu.RadioItem className="flex h-7 cursor-default items-center justify-between gap-3 rounded-cms-sm px-2 outline-none select-none data-highlighted:bg-cms-raised" closeOnClick key={width} value={width}>
-                      {width} px
-                      <Menu.RadioItemIndicator className="text-cms-accent"><Check aria-hidden="true" size={13} /></Menu.RadioItemIndicator>
-                    </Menu.RadioItem>
-                  ))}
-                </Menu.RadioGroup>
-              </Menu.Popup>
-            </Menu.Positioner>
-          </Menu.Portal>
+          <MenuPopup align="start" className="min-w-36" sideOffset={6}>
+            <Menu.RadioGroup onValueChange={(width: number) => onChange({ id: "other", width })} value={value.width}>
+              {OTHER_PREVIEW_WIDTHS.map((width) => (
+                <Menu.RadioItem className={cn(menuItemClass, "justify-between gap-3")} closeOnClick key={width} value={width}>
+                  {width} px
+                  <Menu.RadioItemIndicator className="text-cms-accent"><Check aria-hidden="true" size={13} /></Menu.RadioItemIndicator>
+                </Menu.RadioItem>
+              ))}
+            </Menu.RadioGroup>
+          </MenuPopup>
         </Menu.Root>
       </SegmentedControl>
       <span className="tabular-nums text-cms-subtle">{value.width} px</span>

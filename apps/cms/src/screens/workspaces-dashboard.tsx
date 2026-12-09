@@ -14,7 +14,8 @@ import {
   DashboardTopBar,
   DirectoryCard,
   DirectoryCardSkeleton,
-  DirectoryHeader,
+  PageHeader,
+  WorkspaceCounts,
   EmptyState,
   InviteMemberDialog,
   KEPT_COPY,
@@ -25,7 +26,6 @@ import {
   NotificationsPopover,
   RenameWorkspaceDialog,
   SettingsSkeleton,
-  TabHeader,
   linkClick,
   useActionToasts,
   useDialog,
@@ -240,17 +240,17 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
     content = me && tab === "team" ? (
       <TeamTab agency={agency} me={me} workspaces={workspaces.map(({ key, logoUrl, name, sites }) => ({ key, logoUrl, name, siteCount: sites.length }))} />
     ) : me ? (
-      <Suspense fallback={<><TabHeader description={me.agency.name} title={title} /><SettingsSkeleton /></>}>
+      <Suspense fallback={<><PageHeader description={me.agency.name} kind="tab" title={title} /><SettingsSkeleton /></>}>
         <AgencySettingsTab agency={agency} me={me} onLeaveGuard={onLeaveGuard} />
       </Suspense>
     ) : failed ? (
       <>
-        <TabHeader title={title} />
+        <PageHeader kind="tab" title={title} />
         <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title={tab === "team" ? "The team couldn’t load" : "Settings couldn’t load"} />
       </>
     ) : (
       <>
-        <TabHeader title={title} />
+        <PageHeader kind="tab" title={title} />
         {tab === "team"
           ? <MemberTable detailLabel="Workspaces" label="Team">{Array.from({ length: 5 }, (_, index) => <MemberRowSkeleton key={index} />)}</MemberTable>
           : <SettingsSkeleton />}
@@ -267,7 +267,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       />
     ) : (
       <>
-        <TabHeader logo={failed ? undefined : {}} title="Members" />
+        <PageHeader kind="tab" mark={failed ? undefined : {}} title="Members" />
         {failed ? (
           <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Members couldn’t load" />
         ) : (
@@ -295,16 +295,19 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
     const hasSites = Boolean(workspace?.sites.length);
     content = (
       <>
-        <DirectoryHeader
+        <PageHeader
           actions={canAddSite || loading || workspace?.capabilities.invite ? (
             <>
               {workspace?.capabilities.invite ? <Button className="px-2" onClick={() => inviteDialog.show()}><User aria-hidden="true" size={13} />Invite</Button> : null}
               {canAddSite || loading ? <Button disabled={loading} onClick={() => newSite.show()} className="px-2" variant="primary"><Plus aria-hidden="true" size={13} />New site</Button> : null}
             </>
           ) : null}
-          heading={{ kind: "workspace", name: workspace?.name, logoUrl: workspace?.logoUrl, sites: workspace?.sites.length, members: workspace?.memberCount }}
+          description={workspace ? <WorkspaceCounts members={workspace.memberCount} sites={workspace.sites.length} /> : undefined}
+          kind="directory"
           loading={loading}
+          mark={{ name: workspace?.name, src: workspace?.logoUrl }}
           search={(loading || hasSites) ? { label: "Find a site", placeholder: "Find a site", query, onQuery: setQuery, view, onView: chooseView } : undefined}
+          title={workspace?.name}
         />
         {loading ? skeletons : failed ? (
           <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Sites couldn’t load" />
@@ -352,13 +355,14 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
     const empty = directory.status === "ready" && !workspaces.length;
     content = (
       <>
-        <DirectoryHeader
+        <PageHeader
           actions={canCreateWorkspace || (loading && !me) ? (
             <Button disabled={loading} onClick={() => newWorkspace.show()} className="px-2" variant="primary"><Plus aria-hidden="true" size={13} />New workspace</Button>
           ) : null}
-          heading={{ kind: "title", title: "Workspaces" }}
+          kind="directory"
           loading={loading}
           search={!failed && !empty ? { label: "Find a workspace", placeholder: "Find a workspace", query, onQuery: setQuery, view, onView: chooseView } : undefined}
+          title="Workspaces"
         />
         {loading ? skeletons : failed ? (
           <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Workspaces couldn’t load" />

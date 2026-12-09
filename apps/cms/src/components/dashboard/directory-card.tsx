@@ -4,7 +4,7 @@ import { cn } from "@three-acts/utils";
 import { websiteHost } from "../../lib/format";
 import { Avatar, iconButtonVariants, Skeleton, Tooltip } from "../atoms";
 import { DashboardIcon } from "./dashboard-icon";
-import type { DirectoryView } from "./directory-header";
+import type { DirectoryView } from "./page-header";
 
 type DirectoryCardProps = {
   /** The ⋯ menu. */

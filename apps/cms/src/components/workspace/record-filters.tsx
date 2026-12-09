@@ -5,7 +5,7 @@ import { ArrowUpDown, Check, Filter } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import type { PublishStatus } from "../../cms/types";
 import type { RecordSort, RecordStatusFilter } from "../../lib/record-query";
-import { Button, focusRing, popupClass, StatusGlyph, statusDescriptions, statusLabels } from "../atoms";
+import { Button, focusRing, PopoverHeader, PopoverPopup, StatusGlyph, statusDescriptions, statusLabels } from "../atoms";
 import { compactLabelClass } from "./toolbar";
 
 const filterStatuses: PublishStatus[] = ["published", "draft", "queued_to_publish", "not_published"];
@@ -104,46 +104,39 @@ export function ViewOptions<TFilter extends string, TSort extends string>({ filt
       <Popover.Trigger
         aria-label={applied ? `${label}, ${applied} applied` : label}
         data-toolbar-action="view-options"
-        render={<Button />}
+        render={<Button count={applied} />}
       >
         {filter ? <Filter aria-hidden="true" size={13} /> : <ArrowUpDown aria-hidden="true" size={13} />}
         <span className={compactLabelClass}>{label}</span>
-        {applied ? (
-          <span aria-hidden="true" className="grid h-4 min-w-4 place-items-center rounded-full bg-cms-accent px-1 text-micro font-medium tabular-nums text-cms-accent-ink">
-            {applied}
-          </span>
-        ) : null}
       </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner align="end" className="z-60 outline-none" collisionPadding={8} side="bottom" sideOffset={4}>
-          <Popover.Popup className={cn(popupClass, "w-80 max-w-[calc(100vw-1rem)] overflow-hidden text-ui")}>
-            <Popover.Title className="sr-only">{label}</Popover.Title>
-            {filter ? (
-              <Tabs.Root onValueChange={(value) => setTab(value as ViewTab)} value={activeTab}>
-                <div className="flex items-center gap-2 border-b border-cms-line p-2">
-                  <Tabs.List aria-label="Filter or sort" className="grid flex-1 grid-cols-2 gap-0.5 rounded-cms border border-cms-line-strong bg-cms-bg p-0.5">
-                    <Tabs.Tab className={segmentTabClass} value="filter">Filter</Tabs.Tab>
-                    <Tabs.Tab className={segmentTabClass} value="sort">Sort</Tabs.Tab>
-                  </Tabs.List>
-                  <Button disabled={!applied} onClick={reset} title="Reset filter and sort" variant="ghost">Reset</Button>
-                </div>
-                <Tabs.Panel className="outline-none" value="filter">
-                  <OptionList<TFilter> label={filter.label} name={`${id}-filter`} onChange={filter.onChange} options={filter.options} value={filter.value} />
-                </Tabs.Panel>
-                <Tabs.Panel className="outline-none" value="sort">{sortList}</Tabs.Panel>
-              </Tabs.Root>
-            ) : (
-              <>
-                <div className="flex items-center gap-2 border-b border-cms-line p-2">
-                  <span className="flex-1 px-1 font-medium text-cms-text">Sort by</span>
-                  <Button disabled={!applied} onClick={reset} title="Reset sort" variant="ghost">Reset</Button>
-                </div>
-                {sortList}
-              </>
-            )}
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
+      <PopoverPopup collisionPadding={8}>
+        <Popover.Title className="sr-only">{label}</Popover.Title>
+        {filter ? (
+          <Tabs.Root onValueChange={(value) => setTab(value as ViewTab)} value={activeTab}>
+            <PopoverHeader
+              end={<Button disabled={!applied} onClick={reset} title="Reset filter and sort" variant="ghost">Reset</Button>}
+              start={
+                <Tabs.List aria-label="Filter or sort" className="grid flex-1 grid-cols-2 gap-0.5 rounded-cms border border-cms-line-strong bg-cms-bg p-0.5">
+                  <Tabs.Tab className={segmentTabClass} value="filter">Filter</Tabs.Tab>
+                  <Tabs.Tab className={segmentTabClass} value="sort">Sort</Tabs.Tab>
+                </Tabs.List>
+              }
+            />
+            <Tabs.Panel className="outline-none" value="filter">
+              <OptionList<TFilter> label={filter.label} name={`${id}-filter`} onChange={filter.onChange} options={filter.options} value={filter.value} />
+            </Tabs.Panel>
+            <Tabs.Panel className="outline-none" value="sort">{sortList}</Tabs.Panel>
+          </Tabs.Root>
+        ) : (
+          <>
+            <PopoverHeader
+              end={<Button disabled={!applied} onClick={reset} title="Reset sort" variant="ghost">Reset</Button>}
+              start={<span className="font-medium text-cms-text">Sort by</span>}
+            />
+            {sortList}
+          </>
+        )}
+      </PopoverPopup>
     </Popover.Root>
   );
 }
