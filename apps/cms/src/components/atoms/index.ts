@@ -30,6 +30,7 @@ export { ListField, ListFieldCell, ListFieldEmpty, ListFieldFooter, ListFieldRow
 export { Logo } from "./logo";
 export { ToastProvider, useToast, type ToastEmphasis, type ToastOptions, type ToastTone } from "./toast";
 export { Tooltip, TooltipProvider } from "./tooltip";
+export { ReadOnlyHint } from "./read-only-hint";
 export { SegmentedControl, SegmentedControlItem } from "./segmented-control";
 export { MIN_VIEWPORT_WIDTH, useBelowMinimumViewport, ViewportBarrier } from "./viewport-barrier";
 export {

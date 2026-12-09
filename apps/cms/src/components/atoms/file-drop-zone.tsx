@@ -4,6 +4,7 @@ import { Loader2, Upload } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { Button } from "./button";
 import { matchesAccept } from "./file-utils";
+import { controlFrameClass } from "./styles";
 
 type FileDropZoneProps = {
   accept?: string;
@@ -96,9 +97,11 @@ export function FileDropZone({
   return (
     <div
       className={cn(
+        // A frame FormField marks invalid: a required empty file turns the dashed edge red (FileDropZone State=Invalid).
+        controlFrameClass,
         "flex min-h-28 flex-col items-center justify-center gap-2 rounded-cms border border-dashed border-cms-line-strong bg-cms-surface p-4 text-center transition-colors [overflow-anchor:none]",
         disabled || isUploading ? "opacity-60" : null,
-        isDragging && "border-cms-accent bg-cms-raised",
+        isDragging && "border-cms-accent! bg-cms-raised",
         className
       )}
       onDragLeave={handleDragLeave}

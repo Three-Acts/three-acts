@@ -81,7 +81,7 @@ export function ImageControl({ field, value, inputId, isUploading, onFile, onCle
         <FileDropZone
           accept={field.accept}
           describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
-          icon={<ImageIcon aria-hidden="true" className="text-cms-muted" size={20} />}
+          icon={<ImageIcon aria-hidden="true" className="text-cms-muted" size={16} />}
           inputId={inputId}
           browseButtonRef={setBrowseRef}
           isUploading={isUploading}
@@ -311,7 +311,7 @@ export function ImageGalleryControl({
         <FileDropZone
           accept={field.accept}
           describedBy={hasRejectedFile ? rejectedId : undefined}
-          icon={<ImageIcon aria-hidden="true" className="text-cms-muted" size={20} />}
+          icon={<ImageIcon aria-hidden="true" className="text-cms-muted" size={16} />}
           inputId={addInputId}
           isUploading={isUploading}
           multiple

@@ -3,7 +3,7 @@ import { FileText, Film, Image as ImageIcon } from "lucide-react";
 import { getAssetMeta } from "./asset-meta";
 import { AssetTile, rejectedNoteId } from "./asset-tile";
 import { FileDropZone } from "./file-drop-zone";
-import { assetObjectName, fileNameFromMedia, formatFileSize } from "./file-utils";
+import { assetObjectName, fileNameFromMedia, mediaMetaLine } from "./file-utils";
 
 type AssetKind = "image" | "video" | "file";
 
@@ -113,7 +113,7 @@ export function AssetControl({ accept, inputId, isUploading, label, onClear, onF
       <div className="grid gap-1.5">
         <FileDropZone
           accept={accept}
-          icon={renderKindIcon(kind, 20)}
+          icon={renderKindIcon(kind, 16)}
           describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           inputId={inputId}
           isUploading={isUploading}
@@ -136,8 +136,7 @@ export function AssetControl({ accept, inputId, isUploading, label, onClear, onF
   const meta = getAssetMeta(value);
   const fileName = fileNameFromMedia({ src: value, fileName: meta?.fileName });
   const dimensionLabel = kind === "image" && naturalSize ? `${naturalSize.width} × ${naturalSize.height}` : null;
-  const sizeLabel = meta ? formatFileSize(meta.size) : null;
-  const detailLabel = [dimensionLabel, sizeLabel].filter(Boolean).join(" • ");
+  const detailLabel = mediaMetaLine(fileName, meta?.size, undefined, dimensionLabel);
 
   return (
     <div className="grid gap-1.5">
@@ -146,7 +145,8 @@ export function AssetControl({ accept, inputId, isUploading, label, onClear, onF
           {kind === "image" && !mediaFailed ? (
             <img
               alt=""
-              className="size-full object-cover"
+              // Logos and icons are often square or transparent: show all of it in the wide tile.
+              className="size-full object-contain"
               onError={() => setMediaFailed(true)}
               onLoad={(event) => {
                 const target = event.currentTarget;
@@ -172,7 +172,7 @@ export function AssetControl({ accept, inputId, isUploading, label, onClear, onF
             <AssetTile.Title>{fileName}</AssetTile.Title>
             {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}
           </div>
-          <AssetTile.OpenLink href={value} label={`Open ${fileName} in new tab`}>Open</AssetTile.OpenLink>
+          <AssetTile.OpenLink asButton={readOnly} href={value} label={`Open ${fileName} in new tab`}>Open</AssetTile.OpenLink>
           {readOnly ? null : (
             <AssetTile.Actions>
               <AssetTile.Replace

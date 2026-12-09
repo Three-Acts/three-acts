@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link2 } from "lucide-react";
+import { cn } from "@three-acts/utils";
 import type { PrimitiveField, ReferenceField } from "../../cms/types";
-import { Button, FormField, Select } from "../atoms";
+import { Button, FormField, inputVariants, ReadOnlyHint, Select, type SelectOption } from "../atoms";
 import { ReferenceStatus } from "./reference-status";
 import { useReferenceChoices } from "./use-reference-choices";
 
@@ -31,8 +32,9 @@ export function ReferenceControl({ error, field, onChange, value, readOnly }: Re
   };
 
   const missing = Boolean(state && !state.error && value && !state.options.some((option) => option.value === value));
-  const options = [
-    { label: loading ? "Loading choices…" : field.required ? `Select ${field.label.toLowerCase()}…` : "None", value: "" },
+  const options: SelectOption[] = [
+    // A link icon on the empty choice too: purple says this picks from another collection.
+    { label: loading ? "Loading choices…" : field.required ? `Select ${field.label.toLowerCase()}…` : "None", placeholder: true, value: "", icon: <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} /> },
     ...(state?.options ?? [])
   ];
 
@@ -53,6 +55,22 @@ export function ReferenceControl({ error, field, onChange, value, readOnly }: Re
     }
   }
 
+  if (readOnly) {
+    // ReferenceSelect State=Read-only: the linked record in purple, full
+    // strength, with its status and a lock instead of the chevron.
+    const selected = state?.options.find((option) => option.value === value);
+    const label = !value ? "None" : selected?.label ?? (state && !state.error ? `${value} (unavailable)` : value);
+    return (
+      <FormField description={field.helpText} error={error} label={field.label}>
+        <div className={cn(inputVariants({ tone: "display" }), "min-h-control gap-1.5", value && "border-cms-connection-line bg-cms-connection-surface text-cms-text")}>
+          {value ? <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} /> : null}
+          <span className="min-w-0 flex-1 truncate">{label}</span>
+          {selected && "trailing" in selected ? selected.trailing : null}
+          <ReadOnlyHint />
+        </div>
+      </FormField>
+    );
+  }
 
   return (
     <FormField description={field.helpText} error={error} label={field.label} required={!readOnly && field.required}>

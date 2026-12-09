@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { ReactNode } from "react";
-import { RefreshCw, Trash2 } from "lucide-react";
+import { ExternalLink, Play, RefreshCw, Trash2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { Button } from "./button";
 import { matchesAccept } from "./file-utils";
@@ -36,8 +36,10 @@ function Preview({ children, aspectRatio }: { children: ReactNode; aspectRatio?:
     return <div className="relative aspect-[var(--asset-ratio)] h-full min-h-0 w-auto self-stretch overflow-hidden rounded-cms bg-cms-bg max-[520px]:mx-auto max-[520px]:h-auto max-[520px]:w-[min(10rem,calc(10rem*var(--asset-ratio)))] max-[520px]:self-start" style={{ "--asset-ratio": aspectRatio } as React.CSSProperties}>{children}</div>;
   }
 
-  // File and video icon tiles keep their compact square frame.
-  return <div className="aspect-square h-24 w-auto overflow-hidden rounded-cms bg-cms-bg">{children}</div>;
+  // File and video tiles (Figma FileCard / Preview) are 156 × 88 beside the
+  // full details and scale with them, e.g. to 117 × 66 when read-only.
+  // Children fill it absolutely, so an image or video's own size never sets the row height.
+  return <div className="relative aspect-[39/22] h-full min-h-0 w-auto self-stretch overflow-hidden rounded-cms bg-cms-bg [&>img,&>video]:absolute [&>img,&>video]:inset-0">{children}</div>;
 }
 
 function Icon({ children }: { children: ReactNode }) {
@@ -120,10 +122,31 @@ function Delete({ onClick, label = "Delete", object }: { onClick?: () => void; l
   );
 }
 
-function OpenLink({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+type OpenLinkProps = {
+  href: string;
+  /** Spelled out for screen readers, e.g. "Play launch.mp4 in new tab". */
+  label: string;
+  children: ReactNode;
+  /** Videos play; everything else opens. */
+  play?: boolean;
+  /** Read-only cards have no actions, so the link is the card's button. */
+  asButton?: boolean;
+};
+
+/** Opens the file in a new tab (Figma FileCard / Open link): an icon and a muted label, or a button when read-only. */
+function OpenLink({ asButton, href, label, children, play }: OpenLinkProps) {
+  if (asButton) {
+    return (
+      <a aria-label={label} className={cn(buttonVariants({ variant: "normal" }), "w-fit", focusRing)} href={href} rel="noreferrer" target="_blank">
+        {play ? <Play aria-hidden="true" className="fill-current" size={11} /> : <ExternalLink aria-hidden="true" size={13} />}
+        {children}
+      </a>
+    );
+  }
   return (
-    <a className={cn("w-fit max-w-full truncate rounded-cms px-0.5 text-ui text-cms-muted underline underline-offset-2 hover:text-cms-text", focusRing)} href={href} rel="noreferrer" target="_blank" aria-label={label}>
-      {children}
+    <a aria-label={label} className={cn("flex w-fit max-w-full items-center gap-1 rounded-cms text-ui font-medium text-cms-muted hover:text-cms-text", focusRing)} href={href} rel="noreferrer" target="_blank">
+      <ExternalLink aria-hidden="true" className="shrink-0" size={12} />
+      <span className="truncate">{children}</span>
     </a>
   );
 }

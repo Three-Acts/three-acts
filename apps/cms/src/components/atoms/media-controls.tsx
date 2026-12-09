@@ -4,12 +4,7 @@ import { parseFileValue, parseVideoValue } from "../../cms/types";
 import type { FileField, VideoField } from "../../cms/types";
 import { AssetTile, rejectedNoteId } from "./asset-tile";
 import { FileDropZone } from "./file-drop-zone";
-import { assetObjectName, fileNameFromMedia, formatFileSize } from "./file-utils";
-
-function metaLabel(size: number | undefined, contentType: string | undefined): string | null {
-  const parts = [size !== undefined ? formatFileSize(size) : null, contentType ?? null].filter(Boolean);
-  return parts.length > 0 ? parts.join(" • ") : null;
-}
+import { assetObjectName, fileNameFromMedia, mediaMetaLine } from "./file-utils";
 
 type VideoControlProps = {
   field: VideoField;
@@ -36,7 +31,7 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
       <div className="grid gap-1.5">
         <FileDropZone
           accept={field.accept}
-          icon={<Film aria-hidden="true" className="text-cms-muted" size={20} />}
+          icon={<Film aria-hidden="true" className="text-cms-muted" size={16} />}
           describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           inputId={inputId}
           isUploading={isUploading}
@@ -57,7 +52,7 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
   }
 
   const fileName = fileNameFromMedia(video);
-  const detailLabel = metaLabel(video.size, video.contentType);
+  const detailLabel = mediaMetaLine(fileName, video.size, video.contentType);
   const canReplace = !readOnly;
   const canDelete = !readOnly;
 
@@ -75,7 +70,7 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
             <AssetTile.Title>{fileName}</AssetTile.Title>
             {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}
           </div>
-          <AssetTile.OpenLink href={video.src} label={`Play ${fileName} in new tab`}>
+          <AssetTile.OpenLink asButton={readOnly} href={video.src} label={`Play ${fileName} in new tab`} play>
             Play
           </AssetTile.OpenLink>
           {canReplace || canDelete ? (
@@ -129,7 +124,7 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
       <div className="grid gap-1.5">
         <FileDropZone
           accept={field.accept}
-          icon={<FileText aria-hidden="true" className="text-cms-muted" size={20} />}
+          icon={<FileText aria-hidden="true" className="text-cms-muted" size={16} />}
           describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           inputId={inputId}
           isUploading={isUploading}
@@ -150,7 +145,7 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
   }
 
   const fileName = fileNameFromMedia(file);
-  const detailLabel = metaLabel(file.size, file.contentType);
+  const detailLabel = mediaMetaLine(fileName, file.size, file.contentType);
   const canReplace = !readOnly;
   const canDelete = !readOnly;
 
@@ -168,7 +163,7 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
             <AssetTile.Title>{fileName}</AssetTile.Title>
             {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}
           </div>
-          <AssetTile.OpenLink href={file.src} label={`Open ${fileName} in new tab`}>
+          <AssetTile.OpenLink asButton={readOnly} href={file.src} label={`Open ${fileName} in new tab`}>
             Open
           </AssetTile.OpenLink>
           {canReplace || canDelete ? (

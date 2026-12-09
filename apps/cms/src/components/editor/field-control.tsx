@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, type ComponentProps } from "react";
-import { Calculator, ExternalLink, Lock, TriangleAlert } from "lucide-react";
+import { Calculator, Clock, ExternalLink, Lock, TriangleAlert } from "lucide-react";
 import type { ReferenceUse } from "@three-acts/cms-schema";
 import { cn } from "@three-acts/utils";
 import type {
@@ -15,7 +15,8 @@ import type {
   VideoField
 } from "../../cms/types";
 import { isComputedField, isReadOnlyField, moveImageItem, parseImageGallery, parseImageValue, serializeImageGallery, serializeImageValue } from "../../cms/types";
-import { FormField, Input, inputVariants, Select, Textarea, Tooltip } from "../atoms";
+import { FormField, Input, inputVariants, ReadOnlyHint, Select, Textarea } from "../atoms";
+import { choosePrompt } from "../atoms/file-utils";
 import { AssetControl, FileControl, ImageControl, ImageGalleryControl, NumberInput, TagInput, Toggle, VideoControl } from "../atoms/editor";
 import { formatDateTime, fromDateTimeLocal, toDateTimeLocal } from "../../lib/format";
 import { LinkControl } from "../atoms/link-control";
@@ -27,6 +28,27 @@ import { StructuredControl } from "./structured-control";
 import { MultiReferenceControl } from "./multi-reference-control";
 
 const READ_ONLY_FIELD_HINT = "Set by the site";
+
+/** The site URL a slug is published under, e.g. "threeacts.dev/examples/". */
+function slugUrlPrefix(field: SlugField, siteOrigin: string | undefined) {
+  return field.urlPrefix && siteOrigin !== undefined
+    ? `${siteOrigin}${field.urlPrefix.replace(/^(?:https?:\/\/)?[^/]+/i, "") || "/"}`
+    : field.urlPrefix;
+}
+
+/** The page URL under a slug (Figma SlugPreview), editable or read-only. */
+function SlugPreview({ prefix, slug }: { prefix: string; slug: string }) {
+  return (
+    <div className="flex min-h-6 items-center gap-1.5 overflow-hidden rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle">
+      <ExternalLink size={12} aria-hidden="true" />
+      {/* Prefix and slug are one URL, so they must not be split by a gap. */}
+      <span className="truncate">
+        {prefix}
+        <span className="text-cms-muted">{slug}</span>
+      </span>
+    </div>
+  );
+}
 const CodeEditor = lazy(() => import("../atoms/code-editor").then((module) => ({ default: module.CodeEditor })));
 // TipTap is its own chunk: only records with a rich-text field load it.
 const RichTextEditor = lazy(() => import("../rich-text/rich-text-editor"));
@@ -291,7 +313,7 @@ export function FieldControl(props: FieldControlProps) {
         labelId={labelId}
         required={fieldReadOnly ? undefined : field.required}
       >
-        <Suspense fallback={<div className="grid min-h-45 place-items-center rounded-cms border border-cms-line-strong text-ui text-cms-muted" role="status">Loading code editor…</div>}>
+        <Suspense fallback={<div className="grid min-h-24.5 place-items-center rounded-cms border border-cms-line-strong text-ui text-cms-muted" role="status">Loading code editor…</div>}>
           <CodeEditor
             describedBy={field.helpText ? descriptionId : undefined}
             id={uploadId}
@@ -338,6 +360,11 @@ export function FieldControl(props: FieldControlProps) {
     );
   }
 
+  // A text field holding a record's slug is a reference too: purple, read-only or not.
+  if (field.type === "text" && field.reference) {
+    return <ReferenceControl error={error} field={{ ...field, reference: field.reference }} onChange={(next) => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} value={String(value)} />;
+  }
+
   if (fieldReadOnly) {
     // A required marker is meaningless when nothing can be edited.
     // Only an identifier-shaped `readonly`-type field (key contains "id")
@@ -346,7 +373,9 @@ export function FieldControl(props: FieldControlProps) {
     const isIdField = field.type === "readonly" && /id/i.test(field.key);
     const shown = value || (isIdField ? recordId : "");
     const hint = readOnlyHint(field, fields);
-    const HintIcon = isComputedField(field) ? Calculator : Lock;
+    const computed = isComputedField(field);
+    const HintIcon = computed ? Calculator : Lock;
+    const slugPrefix = field.type === "slug" && shown ? slugUrlPrefix(field as SlugField, siteOrigin) : undefined;
 
     return (
       <FormField error={error} description={field.helpText} label={field.label}>
@@ -354,9 +383,12 @@ export function FieldControl(props: FieldControlProps) {
           <div
             className={cn(
               inputVariants({ tone: "display" }),
-              // Room for the trailing hint icon inside the control.
-              "min-h-control min-w-0 whitespace-pre-wrap pr-8",
-              field.type === "textarea" && "min-h-13 items-start py-1.5",
+              // Room for the trailing hint icon inside the control. Read-only
+              // values are 28 like an input (Input State=Read-only); a
+              // calculated one is 32 (ComputedNumber); text is a 76 textarea.
+              "min-w-0 whitespace-pre-wrap pr-8",
+              computed ? "min-h-control" : "min-h-control-sm",
+              field.type === "textarea" && "min-h-19 items-start py-1.5",
               // Mono is for identifiers, not for every read-only value — a
               // `readonly` field can just as easily hold a person's name.
               shown === recordId && "font-mono tabular-nums"
@@ -364,27 +396,19 @@ export function FieldControl(props: FieldControlProps) {
           >
             {readOnlyDisplay(field, shown)}
           </div>
-          <Tooltip align="end" content={hint} side="bottom">
-            {/* Inset in the control's trailing slot, centred on its first line. */}
-            <span className={cn("absolute right-2.5 inline-flex items-center text-cms-subtle", field.type === "textarea" ? "top-2.5" : "top-1/2 -translate-y-1/2")}>
-              <HintIcon aria-hidden="true" size={12} />
-              <span className="sr-only">{hint}</span>
-            </span>
-          </Tooltip>
+          {/* Inset in the control's trailing slot, centred on its first line. */}
+          <ReadOnlyHint className={cn("absolute right-2.5", field.type === "textarea" ? "top-2.5" : "top-1/2 -translate-y-1/2")} hint={hint} icon={HintIcon} />
         </div>
+        {slugPrefix ? <SlugPreview prefix={slugPrefix} slug={String(shown)} /> : null}
       </FormField>
     );
-  }
-
-  if (field.type === "text" && field.reference) {
-    return <ReferenceControl error={error} field={{ ...field, reference: field.reference }} onChange={(next) => onUpdateValue(field.key, next)} value={String(value)} />;
   }
 
   if (field.type === "textarea") {
     return (
       <FormField error={error} description={field.helpText} label={field.label} required={field.required}>
         <Textarea
-          className={cn("resize-y", fieldSize(field) === "long" ? "min-h-72" : "min-h-22")}
+          className={cn("resize-y", fieldSize(field) === "long" ? "min-h-72" : "min-h-19")}
           onChange={(event) => onUpdateValue(field.key, event.target.value)}
           required={field.required}
           value={String(value)}
@@ -416,7 +440,7 @@ export function FieldControl(props: FieldControlProps) {
       <FormField error={error} description={field.helpText} label={field.label} required={field.required}>
         <Select
           onValueChange={(next) => onUpdateValue(field.key, next)}
-          options={[{ label: "Select…", value: "" }, ...selectField.options]}
+          options={[{ label: choosePrompt(field.label), placeholder: true, value: "" }, ...selectField.options]}
           value={String(value)}
         />
       </FormField>
@@ -425,9 +449,7 @@ export function FieldControl(props: FieldControlProps) {
 
   if (field.type === "slug") {
     const slugField = field as SlugField;
-    const urlPrefix = slugField.urlPrefix && siteOrigin !== undefined
-      ? `${siteOrigin}${slugField.urlPrefix.replace(/^(?:https?:\/\/)?[^/]+/i, "") || "/"}`
-      : slugField.urlPrefix;
+    const urlPrefix = slugUrlPrefix(slugField, siteOrigin);
     const liveSlug = liveValue;
     const liveSlugChanged = typeof liveSlug === "string" && liveSlug !== "" && liveSlug !== String(value);
     const lockedByReferences = Boolean(references?.length);
@@ -455,32 +477,35 @@ export function FieldControl(props: FieldControlProps) {
             </p>
           </div>
         ) : null}
-        {urlPrefix ? (
-          <div className="flex min-h-6 items-center gap-1.5 overflow-hidden rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle">
-            <ExternalLink size={12} aria-hidden="true" />
-            {/* Prefix and slug are one URL, so they must not be split by a gap. */}
-            <span className="truncate">
-              {urlPrefix}
-              <span className="text-cms-muted">{String(value)}</span>
-            </span>
-          </div>
-        ) : null}
+        {urlPrefix ? <SlugPreview prefix={urlPrefix} slug={String(value)} /> : null}
+      </FormField>
+    );
+  }
+
+  if (field.type === "datetime") {
+    return (
+      <FormField description={field.helpText} error={error} label={field.label} required={field.required}>
+        {/* A picker (32, DateTimeInput in the frames) with its clock. The browser's
+            own picker button stays where the clock is, invisible, so a click there
+            still opens it. */}
+        <div className="relative">
+          <Input
+            className={cn("h-control pr-2 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0", !value && "text-cms-subtle")}
+            onChange={(event) => onUpdateValue(field.key, fromDateTimeLocal(event.target.value))}
+            required={field.required}
+            type="datetime-local"
+            value={toDateTimeLocal(String(value ?? ""))}
+          />
+          {/* Firefox keeps its own calendar button, so it shows that instead. */}
+          <Clock aria-hidden="true" className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-cms-text supports-[-moz-appearance:none]:hidden" size={13} />
+        </div>
       </FormField>
     );
   }
 
   return (
     <FormField description={field.helpText} error={error} label={field.label} required={field.required}>
-      <Input
-        onChange={(event) =>
-          onUpdateValue(field.key, field.type === "datetime" ? fromDateTimeLocal(event.target.value) : event.target.value)
-        }
-        required={field.required}
-        // A date is a picker (32, like DateTimeInput in the frames); text is an input (28).
-        className={field.type === "datetime" ? "h-control" : undefined}
-        type={field.type === "datetime" ? "datetime-local" : "text"}
-        value={field.type === "datetime" ? toDateTimeLocal(String(value ?? "")) : String(value)}
-      />
+      <Input onChange={(event) => onUpdateValue(field.key, event.target.value)} required={field.required} type="text" value={String(value)} />
     </FormField>
   );
 }

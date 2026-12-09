@@ -5,6 +5,7 @@ import type { ImageValue } from "../../cms/types";
 import { AssetTile } from "./asset-tile";
 import { fileNameFromImage, formatFileSize } from "./file-utils";
 import { Input } from "./input";
+import { ReadOnlyHint } from "./read-only-hint";
 
 type ImageCardProps = {
   image: ImageValue;
@@ -56,7 +57,7 @@ export function ImageCard({
   const intrinsicHeight = image.height ?? naturalSize?.height;
   const aspectRatio = intrinsicWidth && intrinsicHeight ? intrinsicWidth / intrinsicHeight : 1;
   const sizeLabel = image.size !== undefined ? formatFileSize(image.size) : null;
-  const detailLabel = [resolution, sizeLabel].filter(Boolean).join(" • ");
+  const detailLabel = [resolution, sizeLabel].filter(Boolean).join(" · ");
   const canReplace = Boolean(onReplace && replaceInputId) && !readOnly;
   const canDelete = Boolean(onDelete) && !readOnly;
 
@@ -91,9 +92,13 @@ export function ImageCard({
         {showAltText ? (
           <AssetTile.Caption>
             {readOnly ? (
-              image.alt ? (
-                <p className="m-0 truncate px-0.5 text-ui text-cms-subtle">Alt: {image.alt}</p>
-              ) : null
+              // ImageCard Layout=Read-only: the alt text as a locked input.
+              <Field.Root className="grid gap-1">
+                <Field.Label className="px-0.5 text-ui text-cms-muted">
+                  Alt text<span className="sr-only"> for {fileName}</span>
+                </Field.Label>
+                <Input className="text-cms-muted" placeholder="No alt text" readOnly trailing={<ReadOnlyHint />} value={image.alt ?? ""} />
+              </Field.Root>
             ) : (
               // Its own Field: inside the image field's Field the input would be
               // labelled by "Cover image" (aria-labelledby beats aria-label).
