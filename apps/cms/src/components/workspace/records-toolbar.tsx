@@ -30,11 +30,15 @@ import { Button, focusRing, Input, MenuButton, PanelHeader } from "../atoms";
  */
 const TitleContext = createContext<string>("");
 
-/** The header row. Ordinary DOM props, `render` and the ref reach the `<header>`. */
+/**
+ * The header row: always one 40px row. At the minimum width (1024px) the
+ * search field gives up width before anything wraps. Ordinary DOM props,
+ * `render` and the ref reach the `<header>`.
+ */
 export function Root({ children, className, title, ...props }: ComponentPropsWithRef<typeof PanelHeader> & { children: ReactNode; title: string }) {
   return (
     <TitleContext.Provider value={title}>
-      <PanelHeader className={cn("h-auto min-h-header flex-wrap gap-2 py-1", className)} {...props}>
+      <PanelHeader className={cn("gap-2", className)} {...props}>
         {children}
       </PanelHeader>
     </TitleContext.Provider>
@@ -44,14 +48,14 @@ export function Root({ children, className, title, ...props }: ComponentPropsWit
 /** The collection heading (normal mode). */
 export function Title({ className, children, ...props }: ComponentPropsWithRef<"h1">) {
   const title = useContext(TitleContext);
-  return <h1 {...props} className={cn("m-0 shrink-0 truncate text-title font-semibold text-cms-text", className)}>{children ?? title}</h1>;
+  return <h1 {...props} className={cn("m-0 min-w-0 truncate text-title font-semibold text-cms-text", className)}>{children ?? title}</h1>;
 }
 
 /** Selection mode keeps the page heading and adds a live "N selected" count. */
 export function SelectionTitle({ count, className, ...props }: ComponentPropsWithRef<"div"> & { count: number }) {
   const title = useContext(TitleContext);
   return (
-    <div {...props} className={cn("mr-1 flex min-w-0 shrink-0 items-baseline gap-2", className)}>
+    <div {...props} className={cn("flex min-w-0 items-baseline gap-2", className)}>
       <h1 className="m-0 truncate text-title font-semibold text-cms-text">{title}</h1>
       <span className="text-ui text-cms-muted" role="status">
         {count > 0 ? `${count} selected` : "Select items"}
@@ -63,7 +67,7 @@ export function SelectionTitle({ count, className, ...props }: ComponentPropsWit
 /** The right-aligned group of controls; each one is its own Tab stop. */
 export function Actions({ className, ...props }: ComponentPropsWithRef<"div">) {
   const title = useContext(TitleContext);
-  return <div aria-label={`${title} actions`} className={cn("ml-auto flex max-w-full flex-wrap items-center gap-1.5", className)} role="group" {...props} />;
+  return <div aria-label={`${title} actions`} className={cn("flex min-w-0 flex-1 items-center justify-end gap-1.5", className)} role="group" {...props} />;
 }
 
 type SearchProps = Omit<ComponentPropsWithRef<"input">, "onChange" | "value" | "type"> & { onChange: (value: string) => void; value: string };
@@ -78,7 +82,7 @@ export function Search({ className, onChange, value, ...inputProps }: SearchProp
   return (
     <Input
       aria-label={inputProps["aria-label"] ?? "Search records"}
-      frameClassName={cn("w-55 max-w-full", className)}
+      frameClassName={cn("w-55 min-w-36 shrink", className)}
       onValueChange={(next) => onChange(next)}
       placeholder={inputProps.placeholder ?? `Search ${title.toLowerCase()}…`}
       render={<input {...inputProps} />}
@@ -160,9 +164,9 @@ export function UpdateItems(props: Omit<ComponentPropsWithRef<typeof MenuButton>
   return <MenuButton data-toolbar-action="update-items" label="Update items" size="md" {...props} />;
 }
 
-/** A divider before Cancel; hidden on narrow screens, where the row wraps and it would dangle. */
+/** A divider before Cancel. */
 export function Separator({ className, ...props }: ComponentPropsWithRef<"span">) {
-  return <span aria-hidden="true" {...props} className={cn("mx-0.5 hidden h-4 w-px shrink-0 bg-cms-line-strong sm:block", className)} />;
+  return <span aria-hidden="true" {...props} className={cn("h-4 w-px shrink-0 bg-cms-line-strong", className)} />;
 }
 
 /**
