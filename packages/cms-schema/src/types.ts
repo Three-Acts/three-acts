@@ -35,7 +35,6 @@ export type RecordSource = "editors" | "site";
 export type FieldType =
   | "object"
   | "reference"
-  | "markdown"
   | "text"
   | "slug"
   | "textarea"

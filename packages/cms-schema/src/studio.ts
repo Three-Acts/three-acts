@@ -13,7 +13,7 @@ export const studioCollections: CmsCollection[] = [
   { id: "case-studies", label: "Case studies", tableName: "case_studies", group: "Studio", titleField: "title", fields: [
     { key: "title", label: "Project title", type: "text", required: true },
     { key: "slug", label: "URL slug", type: "slug", required: true },
-    { key: "story", label: "Project story", type: "markdown", required: true, helpText: "Explain the challenge, approach, and outcome. Markdown is previewed below the source." },
+    { key: "story", label: "Project story", type: "textarea", format: "rich-text", size: "long", required: true, helpText: "Explain the challenge, approach, and outcome." },
     { key: "client", label: "Client", type: "reference", collectionId: "clients", required: true },
     { key: "services", label: "Services delivered", type: "reference", collectionId: "services", cardinality: "multiple", required: true, minItems: 1 },
     { key: "cover", label: "Project cover", type: "image", bucket: "cms-assets", accept: "image/*" },
@@ -28,7 +28,7 @@ export const studioCollections: CmsCollection[] = [
       { key: "name", label: "Name", type: "text", required: true },
       { key: "role", label: "Role", type: "text" },
       { key: "portrait", label: "Portrait", type: "image", bucket: "cms-assets", accept: "image/*" },
-      { key: "quote", label: "Quote", type: "markdown", required: true },
+      { key: "quote", label: "Quote", type: "textarea", required: true },
       { key: "company", label: "Company website", type: "link" },
       { key: "featured", label: "Featured quote", type: "boolean" }
     ] },

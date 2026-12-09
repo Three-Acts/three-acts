@@ -78,10 +78,10 @@ test("publication validates every selected field before mutation, and draft save
   assert.equal((await publishQueued(collection.id)).published, 0);
 });
 
-test("required Markdown fields block queueing while drafts can remain empty", async (t) => {
-  const collection: CmsCollection = { id: "required-markdown", label: "Notes", tableName: "required_markdown", fields: [
+test("required rich-text fields block queueing while drafts can remain empty", async (t) => {
+  const collection: CmsCollection = { id: "required-rich-text", label: "Notes", tableName: "required_rich_text", fields: [
     { key: "title", label: "Title", type: "text" },
-    { key: "story", label: "Story", type: "markdown", required: true }
+    { key: "story", label: "Story", type: "textarea", format: "rich-text", required: true }
   ], listColumns: [{ key: "title", label: "Title" }] };
   collectionRegistry.push(collection);
   setDataStoreForTests(new MemoryDataStore());

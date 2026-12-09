@@ -134,3 +134,24 @@ describe("rich text converter", () => {
     assert.deepEqual(blocksToDoc([]), { type: "doc", content: [{ type: "paragraph" }] });
   });
 });
+
+describe("Markdown saved before the markdown field type was removed", () => {
+  // Case studies' story used to be a Markdown field. Its stored text is now read
+  // as rich text: constructs outside the rich-text subset (an h1, a table, a
+  // task list) show as plain paragraphs, so every word stays visible and editable.
+  const legacy = "# A welcome before arrival\n\n| Room | Access |\n| --- | --- |\n| Garden | Step-free |\n\n- [x] Booking link\n\n~~old~~ **new** copy.";
+
+  it("keeps every word of the stored text in the editor document", () => {
+    const doc = throughSchema(bodyToDoc(legacy));
+    const text = JSON.stringify(doc);
+    for (const word of ["# A welcome before arrival", "Room", "Step-free", "[x] Booking link", "~~old~~", "new", "copy."]) {
+      assert.ok(text.includes(word), `${word} is in the document`);
+    }
+  });
+
+  it("round-trips the text without dropping anything when an editor saves", () => {
+    const saved = docToBody(throughSchema(bodyToDoc(legacy)));
+    const words = (value: string) => value.replace(/[\\*#|~[\]-]/g, " ").split(/\s+/).filter(Boolean);
+    assert.deepEqual(words(saved), words(legacy));
+  });
+});

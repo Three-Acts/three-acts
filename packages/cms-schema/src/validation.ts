@@ -134,7 +134,6 @@ export function validateFieldValue(field: CmsField, raw: CmsRecordValue, enforce
   }
   switch (field.type) {
     case "text":
-    case "markdown":
     case "textarea":
     case "slug":
     case "asset": {

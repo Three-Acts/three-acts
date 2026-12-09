@@ -45,30 +45,19 @@ create dangling IDs between validation and a write because the provider-neutral
 store contract has no cross-collection transaction; the missing-target state is
 intentional. Database-specific foreign-key policy can strengthen this later.
 
-## Markdown
-
-`type: "markdown"` stores the exact source text. The CMS exposes source plus a
-rendered preview with headings, paragraphs, emphasis, links, lists, block quotes,
-fenced code and GitHub-flavored Markdown. Rendering uses `react-markdown` and
-`remark-gfm`: raw HTML is skipped, text is escaped and the default URL transform
-rejects executable schemes. HTML is never passed to `dangerouslySetInnerHTML`.
-Unsafe source may be retained as text but cannot execute in the preview. A public
-site rendering this source must use the same safe policy; storing Markdown does
-not make arbitrary HTML safe for a different renderer.
-
 ## Realistic fixture
 
 The Studio group adds Clients, Services, Case studies and a dedicated Composer
 examples collection. Cedar House Guest Lodge
 and Open Table Community Kitchen demonstrate client/service relationships,
-Markdown project stories, typed cover media, ordered films and press downloads,
+rich-text project stories, typed cover media, ordered films and press downloads,
 launch dates, duration, featured switches, sectors, links, a composed testimonial
 and repeated measurable results. This fictional portfolio is loaded by both the
 mock backend and local API stores. External footage is MDN's CC0 flower sample;
 placeholder images and project links are demo assets, not client deliverables.
 
 Automated coverage uses this same seed through memory and fresh file-store
-instances, along with mock persistence, nested validation, Markdown rendering,
+instances, along with mock persistence, nested validation, rich-text conversion,
 relationship errors, list operations and schema migration checks.
 
 ### Try the examples in the CMS
@@ -91,7 +80,7 @@ This collection is a discoverable generic-editor example. It does not claim to
 provide a heterogeneous block builder or add a public page route.
 
 The larger fictional portfolio remains under **Studio → Case studies**. It
-demonstrates client/service relationships, Markdown project stories, typed cover
+demonstrates client/service relationships, rich-text project stories, typed cover
 media, ordered films and press downloads, launch dates, duration, featured
 switches, sectors, links, a composed testimonial and repeated measurable
 results. Both records are included in the local seed.
@@ -99,12 +88,12 @@ results. Both records are included in the local seed.
 ### Case-study workflow
 
 1. Open **A calmer booking journey for Cedar House**. Edit **Project story**
-   and inspect its Markdown preview. **Client** points to Cedar House Guest
+   in the rich-text editor. **Client** points to Cedar House Guest
    Lodge; **Services delivered** contains three ordered relationships.
 2. Use **Add Services delivered** to add an available service after removing
    one, then use the item's **Move up** / **Move down** controls to change its
    order. Already selected services are omitted from other choices.
-3. Under **Client testimonial**, edit Nandi's name, role and Markdown quote,
+3. Under **Client testimonial**, edit Nandi's name, role and quote,
    or upload a **Portrait**. These are child fields of one composed object.
 4. Under **Project results**, add a result, enter its label and percentage,
    and move it above an existing result. Save, leave the record and reopen it
@@ -119,9 +108,8 @@ results. Both records are included in the local seed.
 These are CMS examples. This change does not add public portfolio or case-study
 routes to the website. Cover photographs, MDN film footage, placeholder project
 links and illustrative results remain demonstration content; the text download
-labels them accordingly. The article rich-text editor keeps its existing safe
-Markdown subset; the case-study `markdown` fields have their separate source
-and preview contract described above.
+labels them accordingly. Project stories use the same rich-text editor as
+articles, stored as its safe Markdown subset.
 
 ## Schema boundaries
 

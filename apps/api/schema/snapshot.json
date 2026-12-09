@@ -581,7 +581,7 @@
         "story": {
           "type": "text",
           "kind": "field",
-          "fieldType": "markdown",
+          "fieldType": "textarea",
           "fieldKey": "story"
         },
         "client": {

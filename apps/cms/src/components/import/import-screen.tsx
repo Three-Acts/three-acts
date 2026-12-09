@@ -72,7 +72,6 @@ type HeaderChoice = "yes" | "no" | "unsure";
 const typeLabels: Record<CmsField["type"], string> = {
   object: "Group",
   reference: "Reference",
-  markdown: "Rich text",
   text: "Plain text",
   slug: "Slug",
   textarea: "Long text",
