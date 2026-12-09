@@ -22,7 +22,7 @@ import { countByForm, formFilter, formOptions, noSubmissionsDescription, recordC
 // Not needed for the first paint: settings screens and the CSV import dialog load on demand.
 const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
 const PageSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.PageSettingsView })));
-const ImportScreen = lazy(() => import("../components/import").then((module) => ({ default: module.ImportScreen })));
+const CollectionImport = lazy(() => import("../components/import/collection-import").then((module) => ({ default: module.CollectionImport })));
 const EditorPane = lazy(() => import("./editor-pane"));
 const AssetsView = lazy(() => import("../components/assets/assets-view").then((module) => ({ default: module.AssetsView })));
 const SubmissionPane = lazy(() => import("../components/forms/submission-pane").then((module) => ({ default: module.SubmissionPane })));
@@ -647,7 +647,8 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
               // Importing creates new records, so it follows the same permission as New ….
               create={canCreate(collection) ? { label: singularize(collection.label), onClick: () => guard(() => void session.create()) } : null}
               onExport={() => list.exportRecords(filteredRecords)}
-              onImport={canCreate(collection) ? () => list.setImportOpen(true) : null}
+              // A form's submissions can be restored from a backup, into that form.
+              onImport={canCreate(collection) || (collection.importable && fieldFilter) ? () => list.setImportOpen(true) : null}
               onSearch={list.setSearch}
               onSelect={() => {
                 pendingFocus.current = "rows";
@@ -723,10 +724,13 @@ const selectImportOpen = (view: RecordListView) => view.isImportOpen;
 function CollectionView({ collection }: { collection: CmsCollectionSummary }) {
   const { list } = useWorkspaceActions();
   const importing = useRecordList(selectImportOpen);
+  const fieldFilter = useRecordList(selectFieldFilter);
   if (!importing) return <RecordsView collection={collection} />;
+  // Forms imports into the open form.
+  const form = collection.id === FORM_SUBMISSIONS_ID && fieldFilter ? { value: fieldFilter.value, label: submissionsTitle(collection, fieldFilter) } : null;
   return (
     <Suspense fallback={<div className="flex-1" />}>
-      <ImportScreen collection={collection} key={collection.id} onClose={() => list.setImportOpen(false)} onImport={list.importRecords} />
+      <CollectionImport collection={collection} form={form} importRecords={list.importRecords} key={collection.id} onClose={() => list.setImportOpen(false)} />
     </Suspense>
   );
 }

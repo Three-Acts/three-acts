@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, Ban, CircleCheck, KeyRound, Mail, Send, Trash2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { useCmsBackend } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
-import type { CmsPeopleAdapter, SitePerson, SitePersonAction } from "../../cms/types";
+import type { CmsPeopleAdapter, CmsRecordValue, SitePerson, SitePersonAction, SitePersonImport } from "../../cms/types";
 import { exportRecords } from "../../lib/export-records";
 import { formatDateTime } from "../../lib/format";
 import { BareIconButton, Button, ConfirmDialog, ScrollArea, StatusBadge, Tooltip, useToast } from "../atoms";
@@ -12,6 +12,7 @@ import { EditorSection } from "../editor/editor-section";
 import * as Layout from "../editor/record-editor-layout";
 import { SettingsHeader, type SettingsHeaderMoreItem } from "../editor/settings-header";
 import * as SitePanel from "../site/site-panel";
+import { peopleImport, peopleImportCollection } from "../import/area-imports";
 import { RecordListPane } from "../workspace/record-list-pane";
 import { RecordTable } from "../workspace/record-table";
 import * as RecordsToolbar from "../workspace/records-toolbar";
@@ -31,6 +32,8 @@ import {
   type PeopleFilter,
   type PeopleSort
 } from "./people";
+
+const ImportScreen = lazy(() => import("../import/import-screen").then((module) => ({ default: module.ImportScreen })));
 
 const sortOptions: Array<ViewOption<PeopleSort>> = [
   { value: "signed-in-desc", label: "Last signed in" },
@@ -60,6 +63,7 @@ export function PeopleView() {
 function People({ adapter }: { adapter: CmsPeopleAdapter }) {
   const toast = useToast();
   const [people, setPeople] = useState<SitePerson[] | null>(null);
+  const importExisting = useMemo(() => peopleImport.existingFrom(people ?? []), [people]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [filter, setFilter] = useState<PeopleFilter>("all");
   const [query, setQuery] = useState("");
@@ -69,6 +73,7 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
   const [deleting, setDeleting] = useState<SitePerson[] | null>(null);
   const [focusId, setFocusId] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
 
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -122,6 +127,43 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
       else toast.push(failed);
     } finally {
       setBusy(false);
+    }
+  }
+
+  /** Adds the CSV's people as Invited; the toast offers to email them their invites. */
+  async function importPeople(rows: Array<Record<string, CmsRecordValue>>) {
+    const cell = (value: CmsRecordValue | undefined) => (typeof value === "string" ? value.trim() : "");
+    const result = await adapter.importPeople(rows.map((row): SitePersonImport => ({
+      name: cell(row.name),
+      email: cell(row.email),
+      ...(cell(row.phone) ? { phone: cell(row.phone) } : {}),
+      ...(cell(row.joinedAt) ? { joinedAt: cell(row.joinedAt) } : {})
+    })));
+    setPeople((current) => [...result.people, ...(current ?? [])]);
+    setIsImportOpen(false);
+    const ids = result.people.map(({ id }) => id);
+    const notice = peopleImport.notice(ids.length, result.skipped);
+    const toastId = toast.push({
+      tone: "success",
+      ...notice,
+      actions: ids.length ? [{ label: "Send invites", onClick: () => void sendInvites(toastId, ids) }] : undefined
+    });
+  }
+
+  async function sendInvites(toastId: string, ids: string[]) {
+    toast.update(toastId, { tone: "loading", title: ids.length === 1 ? "Sending an invite…" : `Sending ${ids.length} invites…` });
+    try {
+      const { sent, delivery } = await adapter.invitePeople(ids);
+      toast.update(toastId, delivery === "none"
+        ? { tone: "warning", title: "Email isn’t set up for this site", description: "No invites were sent. Ask whoever runs the site to connect an email provider." }
+        : { tone: "success", title: sent === 1 ? "Sent 1 invite" : `Sent ${sent} invites`, description: "Each person gets a link to set up their account.", duration: 6000 });
+    } catch (error) {
+      toast.update(toastId, {
+        tone: "error",
+        title: "Couldn’t send the invites",
+        description: describeCmsError(error),
+        actions: [{ label: "Try again", onClick: () => void sendInvites(toastId, ids) }]
+      });
     }
   }
 
@@ -223,6 +265,7 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
                 setFilter(entry.id);
                 setOpenId(null);
                 setSelected(null);
+                setIsImportOpen(false);
               }}
             >
               {entry.label}
@@ -231,6 +274,24 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
         </SitePanel.List>
       </SitePanel.Root>
 
+      {isImportOpen ? (
+        <Suspense fallback={<div className="flex-1" />}>
+          <ImportScreen
+            checkExisting={peopleImport.checkExisting}
+            checkRow={peopleImport.checkRow}
+            collection={peopleImportCollection}
+            existing={importExisting}
+            fieldCopy={peopleImport.fieldCopy}
+            fixedFields={peopleImport.fixedFields}
+            intro={peopleImport.intro}
+            noun={peopleImport.noun}
+            onClose={() => setIsImportOpen(false)}
+            onImport={importPeople}
+            title={peopleImport.title}
+            transforms={peopleImport.transforms}
+          />
+        </Suspense>
+      ) : (
       <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
         <section
           aria-label={title}
@@ -259,6 +320,10 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
                     <RecordsToolbar.Title>{title}</RecordsToolbar.Title>
                     <RecordsToolbar.BrowseActions
                       onExport={() => exportView(shown)}
+                      onImport={() => {
+                        setOpenId(null);
+                        setIsImportOpen(true);
+                      }}
                       onSearch={setQuery}
                       onSelect={people && people.length > 0 ? () => setSelected(new Set()) : undefined}
                       search={query}
@@ -292,6 +357,7 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
           />
         ) : null}
       </div>
+      )}
 
       {deleting ? (
         <ConfirmDialog

@@ -1,7 +1,7 @@
 import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 import type { SeedCollections } from "@three-acts/cms-schema/seed";
 import { cloneRecord, RecordCollectionEngine } from "./collection-engine";
-import type { CmsBlobStore, CmsDataStore, UpdateRecordOptions } from "./store";
+import type { CmsBlobStore, CmsDataStore, NewRecordRow, UpdateRecordOptions } from "./store";
 
 /**
  * In-process `CmsDataStore`/`CmsBlobStore` for local dev without Supabase.
@@ -82,7 +82,7 @@ export class MemoryDataStore implements CmsDataStore {
 
   async insertRecords(
     collection: CmsCollection,
-    rows: Array<{ publishStatus: PublishStatus; values: Record<string, CmsRecordValue> }>
+    rows: NewRecordRow[]
   ): Promise<CmsRecord[]> {
     await this.init();
     return this.engineFor(collection).insert(rows);

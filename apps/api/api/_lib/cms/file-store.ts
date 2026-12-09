@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 import type { SeedCollections } from "@three-acts/cms-schema/seed";
 import { cloneRecord, RecordCollectionEngine } from "./collection-engine";
-import type { CmsBlobStore, CmsDataStore, UpdateRecordOptions } from "./store";
+import type { CmsBlobStore, CmsDataStore, NewRecordRow, UpdateRecordOptions } from "./store";
 
 /** Directory holding `apps/api/package.json`, resolved from this module's own location (not `process.cwd()`). */
 function resolvePackageDir(): string {
@@ -171,7 +171,7 @@ export class FileDataStore implements CmsDataStore {
 
   async insertRecords(
     collection: CmsCollection,
-    rows: Array<{ publishStatus: PublishStatus; values: Record<string, CmsRecordValue> }>
+    rows: NewRecordRow[]
   ): Promise<CmsRecord[]> {
     return this.mutate(collection, (engine) => engine.insert(rows));
   }

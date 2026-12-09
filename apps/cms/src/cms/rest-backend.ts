@@ -8,7 +8,13 @@ import type {
   CmsRecord,
   CmsRecordValue,
   CreateRecordBody,
+  ImportPeopleBody,
+  ImportPeopleResult,
   ImportRecordsBody,
+  ImportRecordsOptions,
+  ImportUpdateResult,
+  InvitePeopleBody,
+  InvitePeopleResult,
   ListRecordsOptions,
   ListRecordsResult,
   PrepareAssetUploadBody,
@@ -25,6 +31,7 @@ import type {
   SitePerson,
   SitePersonAction,
   SitePersonActionResult,
+  SitePersonImport,
   SitePublishing,
   UploadAssetBody
 } from "./types";
@@ -144,9 +151,14 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
         await cmsRequest<{ deleted: true }>(cmsApiPaths.record(collectionId, recordId), { method: "DELETE" });
       },
 
-      importRecords(collectionId: string, rows: Array<Record<string, CmsRecordValue>>) {
-        const body: ImportRecordsBody = { rows };
+      importRecords(collectionId: string, rows: Array<Record<string, CmsRecordValue>>, options?: ImportRecordsOptions) {
+        const body: ImportRecordsBody = { rows, ...(options?.onExisting ? { onExisting: options.onExisting } : {}), ...(options?.downloadImages ? { downloadImages: true } : {}) };
         return cmsRequest<CmsRecord[]>(cmsApiPaths.import(collectionId), jsonInit(body));
+      },
+
+      importUpdates(collectionId: string, matchField: string, rows: Array<Record<string, CmsRecordValue>>) {
+        const body: ImportRecordsBody = { rows, match: matchField };
+        return cmsRequest<ImportUpdateResult>(cmsApiPaths.import(collectionId), jsonInit(body));
       },
 
       publishQueued(collectionId?: string) {
@@ -193,6 +205,14 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
       },
       personAction(personId: string, action: SitePersonAction) {
         return cmsRequest<SitePersonActionResult>(cmsApiPaths.personAction(personId, action), { method: "POST" });
+      },
+      importPeople(people: SitePersonImport[]) {
+        const body: ImportPeopleBody = { people };
+        return cmsRequest<ImportPeopleResult>(cmsApiPaths.importPeople(), jsonInit(body));
+      },
+      invitePeople(ids: string[]) {
+        const body: InvitePeopleBody = { ids };
+        return cmsRequest<InvitePeopleResult>(cmsApiPaths.invitePeople(), jsonInit(body));
       }
     },
 

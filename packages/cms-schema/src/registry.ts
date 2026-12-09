@@ -485,6 +485,8 @@ export const collectionRegistry: CmsCollection[] = [
     // Submissions are created by the site, not editors — view, export, delete only.
     sourceDescription: "Submissions arrive from the site's forms.",
     mode: "readonly",
+    // …but a backup can be imported into a form (Forms › Import).
+    importable: true,
     group: "Site",
     titleField: "submittedBy",
     description: "Inbound contact, newsletter and inquiry form submissions from the site, with lead score, consent and attachments.",

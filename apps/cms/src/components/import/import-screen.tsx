@@ -15,13 +15,27 @@ import {
   unmappedTitleField,
   withoutSkippedRows,
   type ImportMapping,
+  type ImportPreviewOptions,
   type ImportReferenceIndexes
 } from "../../lib/import-preview";
+import { isUniqueField, matchImportRows } from "@three-acts/cms-schema";
 import { buildReferenceLabelIndex } from "../../lib/reference-labels";
 import { hasPublishWorkflow } from "../../lib/records";
 import { cn } from "@three-acts/utils";
 import { Button, buttonVariants, fileLabelFocusRing, IconButton, inputVariants, PanelHeader, panelHeaderClass, ScrollArea, Select, useToast, type SelectOption, type ToastOptions } from "../atoms";
 import { FileDropZone, Toggle } from "../atoms/editor";
+
+/** How one field reads in this import, where it differs from the collection ("Source path" → "From"). */
+export type ImportFieldCopy = {
+  label?: string;
+  help?: string;
+  type?: string;
+  /** How the row preview shows a value (a date, an amount, an image's file name). */
+  display?: (value: string) => string;
+};
+
+/** A value every row gets that isn't mapped from the file, shown read-only in the row preview (People's Status). */
+export type ImportFixedField = { label: string; type: string; help?: string; value: string };
 
 type ImportScreenProps = {
   collection: CmsCollectionSummary;
@@ -29,7 +43,28 @@ type ImportScreenProps = {
   onImport: (rows: Array<Record<string, CmsRecordValue>>) => Promise<void>;
   /** Leaves the import (Cancel, the back arrow) for the collection. */
   onClose: () => void;
-};
+  /** Defaults to "Import into <collection>". */
+  title?: string;
+  /** The choose-file step's explanation. */
+  intro?: string;
+  /** What a row is ("person", "people"): names the row picker and the Import button. Defaults to Item / row. */
+  noun?: { one: string; many: string };
+  /** "Update" for an import that changes existing records. */
+  verb?: "Import" | "Update";
+  /** The fields a column can feed, in order. Defaults to every editable field. */
+  fieldKeys?: readonly string[];
+  fieldCopy?: Readonly<Record<string, ImportFieldCopy>>;
+  fixedFields?: readonly ImportFixedField[];
+  /** The records already there, when the caller has them (or `[]` to check none); otherwise they're loaded. */
+  existing?: CmsRecord[];
+  /** `false`: a unique value already in use isn't a problem (the server skips those rows). */
+  checkExisting?: boolean;
+  /**
+   * Update mode: each row updates the record whose `field` matches (pages by
+   * URL). Rows matching none are left out of the count; the server skips them.
+   */
+  match?: { field: string; normalize: (value: CmsRecordValue | undefined) => string };
+} & ImportPreviewOptions;
 
 type Step = "choose" | "header" | "map";
 type HeaderChoice = "yes" | "no" | "unsure";
@@ -55,6 +90,7 @@ const typeLabels: Record<CmsField["type"], string> = {
 };
 
 function typeLabel(field: CmsField) {
+  if (field.type === "text" && field.reference) return "Reference";
   const label = typeLabels[field.type] ?? field.type;
   return field.cardinality === "multiple" ? `Multi-${label.toLowerCase()}` : label;
 }
@@ -112,7 +148,41 @@ function useScreenToasts() {
  * pushes the layout around: every failure is a toast that stays until it is
  * dismissed or no longer applies, and a bad value is marked on its own field.
  */
-export function ImportScreen({ collection, onImport, onClose }: ImportScreenProps) {
+/** The collection as this import sees it: only the fields it offers, named as it names them. */
+function importTarget(collection: CmsCollectionSummary, fieldKeys: readonly string[] | undefined, fieldCopy: ImportScreenProps["fieldCopy"]): CmsCollectionSummary {
+  if (!fieldKeys && !fieldCopy) return collection;
+  const chosen = fieldKeys ? fieldKeys.flatMap((key) => collection.fields.filter((field) => field.key === key)) : collection.fields;
+  return {
+    ...collection,
+    fields: chosen.map((field) => {
+      const copy = fieldCopy?.[field.key];
+      return copy ? ({ ...field, ...(copy.label ? { label: copy.label } : {}), ...(copy.help !== undefined ? { helpText: copy.help } : {}) } as CmsField) : field;
+    })
+  };
+}
+
+export function ImportScreen({
+  collection: source,
+  onImport,
+  onClose,
+  title: titleProp,
+  intro,
+  noun,
+  verb = "Import",
+  fieldKeys,
+  fieldCopy,
+  fixedFields,
+  existing: givenExisting,
+  checkExisting = true,
+  match,
+  transforms,
+  createReferences,
+  checkRow,
+  imageLinks
+}: ImportScreenProps) {
+  const collection = useMemo(() => importTarget(source, fieldKeys, fieldCopy), [source, fieldKeys, fieldCopy]);
+  const title = titleProp ?? `Import into ${source.label}`;
+  const options = useMemo<ImportPreviewOptions>(() => ({ transforms, createReferences, checkRow, imageLinks }), [checkRow, createReferences, imageLinks, transforms]);
   const id = useId();
   const [step, setStep] = useState<Step>("choose");
   const [records, setRecords] = useState<CsvRecords | null>(null);
@@ -130,7 +200,10 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
   const { clearAll } = toasts;
   // Current records, so the preview can flag unique values (slugs) already in
   // use. Best effort: if they can't be loaded the server still refuses them.
-  const [existing, setExisting] = useState<CmsRecord[] | undefined>(undefined);
+  const [loadedExisting, setExisting] = useState<CmsRecord[] | undefined>(undefined);
+  const existing = givenExisting ?? loadedExisting;
+  // Update mode matches rows to these records, so their values aren't "already used".
+  const uniqueAgainst = match || !checkExisting ? undefined : existing;
   // Reference targets (authors, categories, …), so the preview flags a value
   // that matches no record. Also best effort: targets that fail to load are skipped.
   const [referenceIndexes, setReferenceIndexes] = useState<ImportReferenceIndexes | undefined>(undefined);
@@ -140,17 +213,23 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
   const table = useMemo(() => (records ? tableFromRecords(records, { header: hasHeader }) : null), [records, hasHeader]);
   // Every row as it would import (for the row preview), and the rows that will
   // import (skips removed: their values, the issues that block, the count).
-  const shown = useMemo(() => (table ? previewImport(table, collection, mapping, existing, referenceIndexes) : null), [table, collection, mapping, existing, referenceIndexes]);
+  const shown = useMemo(() => (table ? previewImport(table, collection, mapping, uniqueAgainst, referenceIndexes, options) : null), [table, collection, mapping, uniqueAgainst, referenceIndexes, options]);
   const preview = useMemo(
-    () => (table ? previewImport(withoutSkippedRows(table, skipped), collection, mapping, existing, referenceIndexes) : null),
-    [table, skipped, collection, mapping, existing, referenceIndexes]
+    () => (table ? previewImport(withoutSkippedRows(table, skipped), collection, mapping, uniqueAgainst, referenceIndexes, options) : null),
+    [table, skipped, collection, mapping, uniqueAgainst, referenceIndexes, options]
+  );
+  // Update mode: the record each shown row updates (null: no match, so it's skipped).
+  const matchedRecords = useMemo(
+    () => (match && shown ? matchImportRows(existing ?? [], match.field, shown.rows, match.normalize) : null),
+    [existing, match, shown]
   );
 
   useEffect(() => {
+    if (givenExisting) return;
     let current = true;
     data.listRecords(collection.id).then(({ records: loaded }) => { if (current) setExisting(loaded); }).catch(() => undefined);
     return () => { current = false; };
-  }, [collection.id, data]);
+  }, [collection.id, data, givenExisting]);
 
   useEffect(() => {
     const referenceFields = fields.flatMap((field) => field.type === "reference" ? [{ key: field.key, collectionId: field.collectionId, valueField: "$id" }] : field.type === "text" && field.reference ? [{ key: field.key, ...field.reference }] : []);
@@ -176,7 +255,20 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
   useEffect(() => () => clearAll(), [clearAll]);
 
   const rowCount = table?.rows.length ?? 0;
-  const importCount = preview?.rows.length ?? 0;
+  // checkExisting false: rows whose unique value is already used (a redirect's From path) are left
+  // out by the import, so they're left out of the count and say so in the preview.
+  const takenRows = useMemo(() => {
+    if (checkExisting || !existing || !shown) return null;
+    const unique = collection.fields.filter(isUniqueField);
+    if (unique.length === 0) return null;
+    const used = new Map(unique.map((field) => [field.key, new Set(existing.map((record) => record.values[field.key]).filter((value) => value !== "" && value !== null && value !== undefined))]));
+    return shown.rows.map((row) => unique.find((field) => used.get(field.key)?.has(row[field.key]))?.key ?? null);
+  }, [checkExisting, collection.fields, existing, shown]);
+  const takenCount = takenRows ? takenRows.filter((key, index) => key && !skipped.has(index)).length : 0;
+  // Update mode counts pages, not rows: two URLs for the same page update it once.
+  const importCount = matchedRecords
+    ? new Set(matchedRecords.flatMap((record, index) => (record && !skipped.has(index) ? [record.id] : []))).size
+    : Math.max(0, (preview?.rows.length ?? 0) - takenCount);
   const mappedCount = preview?.mappedFields.length ?? 0;
   const formatErrors = table?.errors ?? [];
   // Row indexes with problems (skipped rows never block), in file order.
@@ -326,7 +418,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
 
   const header = (actions: ReactNode, middle?: ReactNode) => (
     <PanelHeader className="gap-2">
-      <h2 className="m-0 min-w-0 truncate text-ui-lg font-semibold text-cms-text">Import into {collection.label}</h2>
+      <h2 className="m-0 min-w-0 truncate text-ui-lg font-semibold text-cms-text">{title}</h2>
       <span className="ml-auto flex shrink-0 items-center gap-2">
         {middle}
         {actions}
@@ -336,11 +428,11 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
 
   if (step === "choose" || !records || !table) {
     return (
-      <section aria-label={`Import into ${collection.label}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col">
         {header(<Button onClick={close}>Cancel</Button>)}
         <div className="grid flex-1 place-items-center overflow-auto p-6">
           <div className="grid w-full max-w-xl gap-4 text-center">
-            <p className="m-0 text-ui text-cms-muted">Choose a CSV, confirm its header row, map its columns to fields, and review the rows before creating new {publishable ? "unpublished " : ""}records. Existing records are never updated.</p>
+            <p className="m-0 text-ui text-cms-muted">{intro ?? `Choose a CSV, confirm its header row, map its columns to fields, and review the rows before creating new ${publishable ? "unpublished " : ""}records. Existing records are never updated.`}</p>
             <FileDropZone
               accept=".csv,text/csv"
               icon={<FileText aria-hidden="true" className="text-cms-muted" size={16} />}
@@ -360,7 +452,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
     const width = Math.max(...records.records.slice(0, 6).map((cells) => cells.length));
     const columns = Array.from({ length: width }, (_, index) => index);
     return (
-      <section aria-label={`Import into ${collection.label}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col">
         {header(
           <>
             {replaceFile}
@@ -380,7 +472,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
               <p className="m-0 text-cms-muted">A header row names the columns, so they can be matched to fields for you.</p>
               <div aria-label="First row" className="grid gap-0.5" role="radiogroup">
                 <RadioOption checked={headerChoice === "yes"} label="Yes, it names the columns" name={`${id}-header`} onSelect={() => setHeaderChoice("yes")} />
-                <RadioOption checked={headerChoice === "no"} label="No, it’s the first item" name={`${id}-header`} onSelect={() => setHeaderChoice("no")} />
+                <RadioOption checked={headerChoice === "no"} label={`No, it’s the first ${noun?.one ?? "item"}`} name={`${id}-header`} onSelect={() => setHeaderChoice("no")} />
                 <RadioOption checked={headerChoice === "unsure"} label="I’m not sure" name={`${id}-header`} onSelect={() => setHeaderChoice("unsure")} />
               </div>
               {headerChoice === "unsure" && guess ? (
@@ -441,8 +533,9 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
 
   // Every row can be picked directly; the list marks rows with problems and skipped rows.
   const problemSet = new Set(problemRows);
+  const one = noun?.one ?? "item";
   const rowOptions: SelectOption[] = table.rows.map((_, index) => ({
-    label: `Item ${index + 1}`,
+    label: `${one.charAt(0).toUpperCase()}${one.slice(1)} ${index + 1}`,
     value: String(index),
     trailing: skipped.has(index) ? (
       <span className="shrink-0 text-ui text-cms-subtle">Skipped</span>
@@ -456,20 +549,20 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
 
   const pager = (
     <span className="flex items-center gap-0.5 border-r border-cms-line pr-2">
-      <span aria-live="polite" className="sr-only">Item {current + 1} of {rowCount}</span>
+      <span aria-live="polite" className="sr-only">{`${one.charAt(0).toUpperCase()}${one.slice(1)} ${current + 1} of ${rowCount}`}</span>
       <Select
-        ariaLabel="Item to preview"
+        ariaLabel={`${one.charAt(0).toUpperCase()}${one.slice(1)} to preview`}
         className="w-42"
         onValueChange={(next) => setRowIndex(Number(next))}
         options={rowOptions}
-        renderValue={(option) => `Show ${option.label} of ${rowCount}`}
+        renderValue={(option) => `Show ${option.label.charAt(0).toLowerCase()}${option.label.slice(1)} of ${rowCount}`}
         size="sm"
         value={String(current)}
       />
-      <IconButton aria-label="Previous item" disabled={current === 0} onClick={() => setRowIndex(current - 1)} size="sm">
+      <IconButton aria-label={`Previous ${one}`} disabled={current === 0} onClick={() => setRowIndex(current - 1)} size="sm">
         <ChevronLeft size={14} />
       </IconButton>
-      <IconButton aria-label="Next item" disabled={current >= rowCount - 1} onClick={() => setRowIndex(current + 1)} size="sm">
+      <IconButton aria-label={`Next ${one}`} disabled={current >= rowCount - 1} onClick={() => setRowIndex(current + 1)} size="sm">
         <ChevronRight size={14} />
       </IconButton>
       {problemRows.length && nextProblem !== undefined ? (
@@ -482,12 +575,12 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
   );
 
   return (
-    <section aria-label={`Import into ${collection.label}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
+    <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col">
       {header(
         <>
           <Button disabled={isImporting} onClick={close}>Cancel</Button>
           <Button disabled={isImporting || mappedCount === 0 || importCount === 0} onClick={() => void handleImport()} variant="primary">
-            {isImporting ? "Importing…" : `Import ${plural(importCount, "row")}`}
+            {isImporting ? (verb === "Update" ? "Updating…" : "Importing…") : `${verb} ${noun ? plural(importCount, noun.one, noun.many) : plural(importCount, "row")}`}
           </Button>
         </>,
         pager
@@ -551,23 +644,47 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
             <dl className={cn("m-0", isSkipped && "opacity-50")}>
               {fields.map((field) => {
                 const mapped = mappedKeys.has(field.key);
-                const value = displayValue(shownRow?.[field.key]);
+                const raw = displayValue(shownRow?.[field.key]);
+                const display = fieldCopy?.[field.key]?.display;
+                const value = display && raw ? display(raw) : raw;
                 const issue = rowIssues.find((item) => item.field === field.label);
+                const isMatchField = match?.field === field.key;
+                const matchedRecord = isMatchField ? matchedRecords?.[current] : undefined;
+                // A value a create-references field will add as a new target ("New category").
+                const isNewReference = Boolean(mapped && raw && createReferences?.includes(field.key) && referenceIndexes?.get(field.key) && !referenceIndexes.get(field.key)?.has(raw));
+                const typeText = isMatchField && mapped
+                  ? matchedRecord ? `Matches ${match.normalize(matchedRecord.values[field.key])}` : "Matches nothing"
+                  : `${fieldCopy?.[field.key]?.type ?? typeLabel(field)}${mapped ? ` · from ${columnOf(field.key)}` : ""}`;
                 return (
                   <div className="grid gap-1 p-3" key={field.key}>
                     <dt className="flex flex-wrap items-baseline gap-x-1.5">
                       <span className="font-medium text-cms-text">{field.label}</span>
                       {field.required ? <span className="text-cms-danger" title={publishable ? "Required to publish" : "Required"}>*</span> : null}
-                      <span className="text-cms-subtle">{typeLabel(field)}{mapped ? ` · from ${columnOf(field.key)}` : ""}</span>
+                      <span className="text-cms-subtle">{typeText}</span>
                     </dt>
                     {field.helpText ? <dd className="m-0 text-cms-subtle">{field.helpText}</dd> : null}
                     <dd className={cn(inputVariants({ tone: "display" }), "m-0 h-control min-w-0", issue && "border-cms-danger")} title={mapped && value ? value : undefined}>
                       <RowValue mapped={mapped} value={value} />
                     </dd>
                     {issue ? <dd className="m-0 text-cms-danger">{issue.message}</dd> : null}
+                    {isMatchField && mapped && !matchedRecord && !issue ? <dd className="m-0 text-cms-subtle">No {noun?.one ?? "record"} has this URL, so this row is skipped.</dd> : null}
+                    {takenRows?.[current] === field.key && !issue ? <dd className="m-0 text-cms-subtle">Already used by {noun ? `a ${noun.one}` : "a record"}, so this row is skipped.</dd> : null}
+                    {isNewReference && !issue ? <dd className="m-0 text-cms-subtle">New — created by the import.</dd> : null}
                   </div>
                 );
               })}
+              {fixedFields?.map((fixed) => (
+                <div className="grid gap-1 p-3" key={fixed.label}>
+                  <dt className="flex flex-wrap items-baseline gap-x-1.5">
+                    <span className="font-medium text-cms-text">{fixed.label}</span>
+                    <span className="text-cms-subtle">{fixed.type}</span>
+                  </dt>
+                  {fixed.help ? <dd className="m-0 text-cms-subtle">{fixed.help}</dd> : null}
+                  <dd className={cn(inputVariants({ tone: "display" }), "m-0 h-control min-w-0")}>
+                    <span className="truncate text-cms-text">{fixed.value}</span>
+                  </dd>
+                </div>
+              ))}
             </dl>
           </ScrollArea>
         </section>

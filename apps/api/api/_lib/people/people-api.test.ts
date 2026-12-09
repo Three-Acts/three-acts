@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, { type TestContext } from "node:test";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import type { SitePerson, SitePersonActionResult } from "@three-acts/cms-schema";
+import type { ImportPeopleResult, InvitePeopleResult, SitePerson, SitePersonActionResult } from "@three-acts/cms-schema";
 import { cloneSeedCollections } from "@three-acts/cms-schema/seed";
 import people from "../../cms/people";
 import person from "../../cms/people/[...path]";
@@ -192,4 +192,54 @@ test("account emails say what the link does and when it stops working", () => {
   assert.equal(invite.subject, "Set up your Cedar & Co account");
   assert.match(invite.html, /Cedar &amp; Co/);
   assert.match(invite.text, /expires in 7 days/);
+});
+
+test("an import adds new people as Invited with no password, keeps their joined date and skips emails already on the site", async (t) => {
+  const { editor } = await setup(t);
+  await signUp({ name: "Nia Roast", email: "nia@example.com", password: PASSWORD });
+
+  const result = data<ImportPeopleResult>(await call(person, {
+    method: "POST",
+    path: "import",
+    token: editor,
+    body: {
+      people: [
+        { name: "Sam Dube", email: "Sam@Example.com", phone: "+27 21 555 0101", joinedAt: "2024-05-01T08:00:00.000Z" },
+        { name: "Nia again", email: "nia@example.com" },
+        { name: "Sam twice", email: "sam@example.com" }
+      ]
+    }
+  }));
+  assert.equal(result.skipped, 2, "an existing account and a repeat in the file");
+  assert.equal(result.people.length, 1);
+  const [sam] = result.people;
+  assert.equal(sam.email, "sam@example.com");
+  assert.equal(sam.name, "Sam Dube");
+  assert.equal(sam.status, "invited");
+  assert.equal(sam.source, "imported");
+  assert.equal(sam.createdAt, "2024-05-01T08:00:00.000Z");
+  const identity = await getIdentityStore().findByEmail("sam@example.com");
+  assert.equal(identity?.passwordHash, null, "passwords are never imported");
+  const [customer] = await findRecords("customers", (record) => record.id === identity?.customerId);
+  assert.equal(customer.values.phone, "+27 21 555 0101");
+
+  refused(await call(person, { method: "POST", path: "import", token: editor, body: { people: [{ name: "Bad", email: "not-an-email" }] } }), 400, "validation");
+  refused(await call(person, { method: "POST", path: "import", token: editor, body: { people: [{ name: "Odd", email: 42 }] } }), 400, "validation");
+  refused(await call(person, { method: "POST", path: "import", token: editor, body: { people: [{ name: "Later", email: "later@example.com", joinedAt: "2999-01-01" }] } }), 400, "validation");
+  refused(await call(person, { method: "POST", path: "import", token: editor, body: { people: [{ name: "Old", email: "old@example.com", joinedAt: "0000-01-01" }] } }), 400, "validation");
+
+  // A customer without an account (a guest checkout, or an import that stopped part-way) gets one.
+  const guestsBefore = (await findRecords("customers", () => true)).length;
+  const identities = await getIdentityStore().list();
+  const [guest] = await findRecords("customers", (record) => !identities.some((identity) => identity.email.toLowerCase() === String(record.values.email).toLowerCase()));
+  const guestEmail = String(guest.values.email).toLowerCase();
+  const linked = data<ImportPeopleResult>(await call(person, { method: "POST", path: "import", token: editor, body: { people: [{ name: "Guest", email: guestEmail.toUpperCase() }] } }));
+  assert.equal(linked.people.length, 1);
+  assert.equal(linked.skipped, 0);
+  assert.equal((await getIdentityStore().findByEmail(guestEmail))?.customerId, guest.id);
+  assert.equal((await findRecords("customers", () => true)).length, guestsBefore, "no second customer record");
+
+  // Without an email provider nothing is sent, and that's said.
+  const invites = data<InvitePeopleResult>(await call(person, { method: "POST", path: "invite", token: editor, body: { ids: [sam.id] } }));
+  assert.deepEqual(invites, { sent: 0, delivery: "none" });
 });

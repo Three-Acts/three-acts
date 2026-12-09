@@ -302,6 +302,11 @@ export type CmsCollection = {
   /** Defaults to "editors"; `readonly` mode always behaves as "site". See `RecordSource`. */
   recordSource?: RecordSource;
   /**
+   * Editors may import records even though the site creates them (form
+   * submissions restored from a backup). New and edit stay closed.
+   */
+  importable?: boolean;
+  /**
    * Site-sourced collections: one sentence on where records come from, for
    * the CMS empty state and toolbar. Omitted: a generic sentence from the label.
    */
@@ -372,6 +377,16 @@ export type SaveRecordOptions = {
 };
 
 /**
+ * `onExisting: "skip"`: rows whose unique values are already used are left
+ * out instead of refusing the import. `downloadImages`: a plain http(s) URL in
+ * an image field is downloaded into the media library (Assets) and the record
+ * points at the stored copy.
+ */
+export type ImportRecordsOptions = { onExisting?: "skip"; downloadImages?: boolean };
+/** What an update import changed: the records updated, and how many rows matched none. */
+export type ImportUpdateResult = { records: CmsRecord[]; unmatched: number };
+
+/**
  * Record access. Datetime values are ISO 8601 UTC strings ("...Z") or "".
  * Implementations throw `CmsError` (see ./errors) for expected failures so the
  * UI can distinguish not-found, validation, conflict and permission problems.
@@ -384,7 +399,9 @@ export type CmsDataAdapter = {
   createRecord: (collectionId: string, values?: Partial<Record<string, CmsRecordValue>>) => Promise<CmsRecord>;
   saveRecord: (collectionId: string, record: CmsRecord, options?: SaveRecordOptions) => Promise<CmsRecord>;
   deleteRecord: (collectionId: string, recordId: string) => Promise<void>;
-  importRecords: (collectionId: string, rows: Array<Record<string, CmsRecordValue>>) => Promise<CmsRecord[]>;
+  importRecords: (collectionId: string, rows: Array<Record<string, CmsRecordValue>>, options?: ImportRecordsOptions) => Promise<CmsRecord[]>;
+  /** Updates the records the rows match by `matchField` (page settings by URL); rows matching none are skipped. */
+  importUpdates: (collectionId: string, matchField: string, rows: Array<Record<string, CmsRecordValue>>) => Promise<ImportUpdateResult>;
   /**
    * Publish step 1: flip every `queued_to_publish` record (optionally in one
    * collection) to `published`. The deploy/rebuild is step 2 and lives outside
@@ -440,6 +457,12 @@ export type SitePersonDelivery = "email" | "none";
 
 export type SitePersonActionResult = { person: SitePerson; delivery?: SitePersonDelivery };
 
+/** One person to import: no password, ever. `joinedAt` keeps the date from the old system. */
+export type SitePersonImport = { name: string; email: string; phone?: string; joinedAt?: string };
+/** `skipped`: rows whose email already has an account on the site. */
+export type ImportPeopleResult = { people: SitePerson[]; skipped: number };
+export type InvitePeopleResult = { sent: number; delivery: SitePersonDelivery };
+
 /** The site's people (accounts), outside the collection registry. */
 export type CmsPeopleAdapter = {
   listPeople: () => Promise<SitePerson[]>;
@@ -448,6 +471,10 @@ export type CmsPeopleAdapter = {
   deletePerson: (personId: string) => Promise<void>;
   /** `disable`/`enable` change who can sign in; `password-reset` (active people) and `invite` (invited people) send an email. */
   personAction: (personId: string, action: SitePersonAction) => Promise<SitePersonActionResult>;
+  /** Pre-creates Invited accounts; nothing is emailed. Emails already on the site are skipped. */
+  importPeople: (people: SitePersonImport[]) => Promise<ImportPeopleResult>;
+  /** Emails each invited person a link to claim their account. */
+  invitePeople: (ids: string[]) => Promise<InvitePeopleResult>;
 };
 
 /** A Vercel deployment's state, as the deploy routes report it. */

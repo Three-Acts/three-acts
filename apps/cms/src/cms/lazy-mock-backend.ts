@@ -31,12 +31,13 @@ export const lazyMockCmsBackend: CmsBackend = {
     saveRecord: true,
     deleteRecord: true,
     importRecords: true,
+    importUpdates: true,
     publishQueued: true,
     setPublishStatus: true
   }),
   storage: forward<CmsStorageAdapter>((backend) => backend.storage, { uploadAsset: true }),
   // The mock always has people; `!` keeps the forwarder's shape.
-  people: forward<CmsPeopleAdapter>((backend) => backend.people!, { listPeople: true, getPerson: true, deletePerson: true, personAction: true }),
+  people: forward<CmsPeopleAdapter>((backend) => backend.people!, { listPeople: true, getPerson: true, deletePerson: true, personAction: true, importPeople: true, invitePeople: true }),
   publishing: forward<CmsPublishingAdapter>((backend) => backend.publishing!, {
     get: true,
     addDomain: true,

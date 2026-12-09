@@ -1,7 +1,7 @@
-import { SITE_PERSON_ACTIONS, type SitePersonAction } from "@three-acts/cms-schema";
-import { ApiError, ok, withApi } from "../../_lib/http";
+import { SITE_PERSON_ACTIONS, type ImportPeopleBody, type InvitePeopleBody, type SitePersonAction } from "@three-acts/cms-schema";
+import { ApiError, ok, readJsonBody, withApi } from "../../_lib/http";
 import { requireAuth } from "../../_lib/auth";
-import { deletePerson, getPerson, personAction } from "../../_lib/people/service";
+import { deletePerson, getPerson, importPeople, invitePeople, personAction } from "../../_lib/people/service";
 
 /** Vercel gives a catch-all segment as an array; accept a bare string too. */
 function segmentsFrom(raw: unknown): string[] {
@@ -15,11 +15,23 @@ const isAction = (value: string): value is SitePersonAction => (SITE_PERSON_ACTI
  * GET    /api/cms/people/:personId          -> SitePerson
  * DELETE /api/cms/people/:personId          -> { deleted: true }
  * POST   /api/cms/people/:personId/:action  -> SitePersonActionResult (disable | enable | password-reset | invite)
+ * POST   /api/cms/people/import             body ImportPeopleBody -> ImportPeopleResult
+ * POST   /api/cms/people/invite             body InvitePeopleBody -> InvitePeopleResult
+ * (Person ids are UUIDs, so "import" and "invite" never name a person.)
  */
 export default withApi(["GET", "DELETE", "POST"], async (request, response) => {
   requireAuth(request);
   const [personId, action, ...rest] = segmentsFrom(request.query.path);
   if (!personId || rest.length > 0) throw new ApiError(404, "not_found", "No such people route.");
+
+  if (action === undefined && request.method === "POST" && (personId === "import" || personId === "invite")) {
+    if (personId === "import") {
+      ok(response, await importPeople(readJsonBody<ImportPeopleBody>(request).people));
+    } else {
+      ok(response, await invitePeople(readJsonBody<InvitePeopleBody>(request).ids));
+    }
+    return;
+  }
 
   if (action === undefined) {
     if (request.method === "GET") {
