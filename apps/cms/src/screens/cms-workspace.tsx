@@ -136,7 +136,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   };
 
   return (
-    <div className="cms-workspace flex h-dvh flex-col bg-cms-bg text-ui text-cms-text">
+    <div className="cms-workspace relative flex h-dvh flex-col overflow-clip bg-cms-bg text-ui text-cms-text">
       {selectedRecordId && hasRecord && activeTab === "cms" ? (
         <a
           className={skipLinkClass}
@@ -517,23 +517,20 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
         ) : (
           <>
             <RecordsToolbar.Title />
-            <RecordsToolbar.Actions>
-              <RecordsToolbar.Search onChange={list.setSearch} value={search} />
+            <RecordsToolbar.BrowseActions
+              // Importing creates new records, so it follows the same permission as New ….
+              create={canCreate(collection) ? { label: singularize(collection.label), onClick: () => guard(() => void session.create()) } : null}
+              onExport={() => list.exportRecords(filteredRecords)}
+              onImport={canCreate(collection) ? () => list.setImportOpen(true) : null}
+              onSearch={list.setSearch}
+              onSelect={() => {
+                pendingFocus.current = "rows";
+                list.toggleSelectionMode();
+              }}
+              search={search}
+            >
               <RecordViewOptions onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} />
-              <RecordsToolbar.StartSelection
-                onClick={() => {
-                  pendingFocus.current = "rows";
-                  list.toggleSelectionMode();
-                }}
-              />
-              <RecordsToolbar.ExportView onClick={() => list.exportRecords(filteredRecords)} />
-              {canCreate(collection) ? (
-                <>
-                  <RecordsToolbar.Import onClick={() => list.setImportOpen(true)} />
-                  <RecordsToolbar.Create label={singularize(collection.label)} onClick={() => guard(() => void session.create())} />
-                </>
-              ) : null}
-            </RecordsToolbar.Actions>
+            </RecordsToolbar.BrowseActions>
           </>
         )}
       </RecordsToolbar.Root>

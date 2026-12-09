@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, lazy, memo, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode, type RefObject } from "react";
-import { ArrowLeft, Check, Copy, Eye, Lock, MoreHorizontal, PenLine, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowLeft, Check, CircleAlert, CircleDot, Copy, Eye, Loader2, Lock, MoreHorizontal, PenLine, RotateCcw, Trash2 } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
 import { Tabs } from "@base-ui/react/tabs";
 import { cn } from "@three-acts/utils";
@@ -528,11 +528,7 @@ export function SaveState() {
   return (
     <>
       <p aria-live="polite" className="m-0 flex items-center gap-1.5" role="status">
-        {state.kind === "saved" ? (
-          <Check aria-hidden="true" size={12} className="text-cms-success" />
-        ) : (
-          <span aria-hidden="true" className={cn("size-1.5 rounded-full", state.kind === "failed" || state.kind === "invalid" || state.kind === "conflict" ? "bg-cms-danger" : "bg-cms-pending")} />
-        )}
+        <SaveStateIcon kind={state.kind} />
         <span className={cn(settles && "transition-[opacity,translate] duration-150 ease-out starting:translate-y-0.5 starting:opacity-0")} key={state.kind}>
           {state.label}
         </span>
@@ -544,6 +540,14 @@ export function SaveState() {
       ) : null}
     </>
   );
+}
+
+/** One 12px glyph per save state, in its status hue (Figma SettingsHeader › Save state). */
+function SaveStateIcon({ kind }: { kind: ReturnType<typeof selectSaveState>["kind"] }) {
+  if (kind === "saved") return <Check aria-hidden="true" className="shrink-0 text-cms-success" size={12} />;
+  if (kind === "saving" || kind === "uploading") return <Loader2 aria-hidden="true" className="shrink-0 text-cms-pending motion-safe:animate-spin" size={12} />;
+  if (kind === "unsaved") return <CircleDot aria-hidden="true" className="shrink-0 text-cms-draft" size={12} />;
+  return <CircleAlert aria-hidden="true" className={cn("shrink-0", kind === "missing" ? "text-cms-draft" : "text-cms-danger")} size={12} />;
 }
 
 const selectLiveState = (view: RecordSessionView) => {

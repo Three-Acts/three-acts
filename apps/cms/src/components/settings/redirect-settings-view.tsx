@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import type { AssetField, CmsCollectionSummary, CmsRecord, CmsRecordValue, FileField, ImageField, LinkField, VideoField } from "../../cms/types";
 import { isCmsError, isReadOnlyField, parseLinkValue, serializeFileValue, serializeImageValue, serializeLinkValue, serializeVideoValue } from "../../cms/types";
 import { useCmsBackend } from "../../cms/backend-context";
@@ -6,7 +6,7 @@ import { describeCmsError } from "../../cms/errors";
 import { canCreate as canCreateRecords } from "../../lib/records";
 import { recordsToCsv } from "../../lib/export-records";
 import { getImageDimensions } from "../../lib/image-dimensions";
-import { Button, ConfirmDialog, rememberAssetMeta } from "../atoms";
+import { ConfirmDialog, rememberAssetMeta, useToast, type ToastOptions } from "../atoms";
 import { RecordEditor } from "../editor";
 import { fieldsOfError } from "../../workspace/record-session";
 import { ImportScreen } from "../import";
@@ -36,11 +36,46 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Array<{ field: string; message: string }>>([]);
   const [hasConflict, setHasConflict] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
   const [pendingDeleteIds, setPendingDeleteIds] = useState<string[] | null>(null);
   const [focusRecordId, setFocusRecordId] = useState<string | null>(null);
   const savingRef = useRef(false);
+  const toast = useToast();
+  // List-level failures (load, create, delete): one persistent toast at a time, never a strip above the table.
+  const listErrorToast = useRef<string | null>(null);
+
+  // Base UI's toast manager flushes synchronously; every call is deferred out of React's update.
+  function showListError(title: string, description: string, retry?: { label: string; run: () => void }) {
+    const options: ToastOptions = {
+      tone: "error",
+      emphasis: "tinted",
+      title,
+      description,
+      actions: retry ? [{ label: retry.label, onClick: retry.run }] : undefined,
+      onClose: () => { listErrorToast.current = null; }
+    };
+    window.setTimeout(() => {
+      if (listErrorToast.current) toast.update(listErrorToast.current, options);
+      else listErrorToast.current = toast.push(options);
+    }, 0);
+  }
+  function clearListError() {
+    const id = listErrorToast.current;
+    if (!id) return;
+    listErrorToast.current = null;
+    window.setTimeout(() => toast.dismiss(id), 0);
+  }
+  useEffect(
+    () => () => {
+      // Leaving the screen closes its list error: it would describe a list that's no longer shown.
+      const id = listErrorToast.current;
+      if (id) window.setTimeout(() => toast.dismiss(id), 0);
+    },
+    [toast]
+  );
+  function notify(title: string) {
+    window.setTimeout(() => toast.push({ tone: "success", title, duration: 4000 }), 0);
+  }
 
   const isDirty = Boolean(draft && saved && JSON.stringify(draft.values) !== JSON.stringify(saved.values));
   const filteredRecords = useMemo(() => {
@@ -50,11 +85,14 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
   }, [records, search]);
   const selectedRecords = filteredRecords.filter((record) => selectedIds.has(record.id));
 
+  const onLoadFailed = useEffectEvent((cause: unknown) => {
+    showListError(`Couldn't load ${title.toLowerCase()}`, describeCmsError(cause), { label: "Try again", run: () => void refresh() });
+  });
   useEffect(() => {
     let mounted = true;
     data.listRecords(collection.id)
       .then(({ records: next }) => mounted && setRecords(next))
-      .catch((cause) => mounted && setError(describeCmsError(cause)))
+      .catch((cause) => { if (mounted) onLoadFailed(cause); })
       .finally(() => mounted && setIsLoading(false));
     return () => { mounted = false; };
   }, [collection.id, data]);
@@ -86,14 +124,12 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
     setError(describeCmsError(cause));
     setHasConflict(isCmsError(cause) && cause.code === "conflict");
     setFieldErrors(fieldsOfError(collection, cause));
-    setNotice(null);
   }
 
   function resetFeedback() {
     setError(null);
     setHasConflict(false);
     setFieldErrors([]);
-    setNotice(null);
   }
 
   function guardAction(action: () => void) {
@@ -114,11 +150,13 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
 
   async function refresh() {
     setIsLoading(true);
-    setError(null);
+    clearListError();
     try {
       const { records: next } = await data.listRecords(collection.id);
       setRecords(next);
-    } catch (cause) { reportError(cause); }
+    } catch (cause) {
+      showListError(`Couldn't load ${title.toLowerCase()}`, describeCmsError(cause), { label: "Try again", run: () => void refresh() });
+    }
     finally { setIsLoading(false); }
   }
 
@@ -130,7 +168,9 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
       setDraft(record);
       setSaved(record);
       onSaved();
-    } catch (cause) { reportError(cause); }
+    } catch (cause) {
+      showListError(`Couldn't create a ${newLabel}`, describeCmsError(cause), { label: "Try again", run: () => void createRecord() });
+    }
   }
 
   async function saveRecord() {
@@ -151,7 +191,6 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
         return { ...next, values };
       });
       setSaved(next);
-      setNotice("Changes saved.");
       onSaved();
     } catch (cause) { reportError(cause); }
     finally { savingRef.current = false; setIsSaving(false); }
@@ -190,7 +229,7 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
       setDraft(copy);
       setSaved(copy);
       resetFeedback();
-      setNotice("Copy created.");
+      notify("Copy created");
       onSaved();
     } catch (cause) { reportError(cause); }
   }
@@ -207,11 +246,16 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
     if (draft && deleted.has(draft.id)) { setDraft(null); setSaved(null); }
     if (deleted.size > 0) {
       setFocusRecordId(neighbour?.id ?? null);
-      setNotice(`Deleted ${deleted.size} ${deleted.size === 1 ? newLabel : collection.label.toLowerCase()}.`);
+      notify(`Deleted ${deleted.size} ${deleted.size === 1 ? newLabel : collection.label.toLowerCase()}`);
       onSaved();
     }
-    if (failed) setError(`Could not delete ${failed} ${failed === 1 ? "record" : "records"}. They remain selected; try again.`);
-    else { setError(null); setSelectionMode(false); }
+    if (failed) {
+      const remaining = ids.filter((id) => !deleted.has(id));
+      showListError(`Couldn't delete ${failed} ${failed === 1 ? newLabel : collection.label.toLowerCase()}`, "They’re still selected.", { label: "Try again", run: () => void deleteRecords(remaining) });
+    } else {
+      clearListError();
+      setSelectionMode(false);
+    }
   }
 
   async function uploadAsset(field: AssetField | ImageField | VideoField | FileField | LinkField, file: File) {
@@ -243,7 +287,7 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
       const imported = await data.importRecords(collection.id, rows);
       setRecords((current) => [...imported, ...current]);
       setIsImportOpen(false);
-      setNotice(`Imported ${imported.length} ${imported.length === 1 ? "record" : "records"}.`);
+      notify(`Imported ${imported.length} ${imported.length === 1 ? newLabel : collection.label.toLowerCase()}`);
       onSaved();
     } catch (cause) {
       // The import screen shows the refusal as a toast.
@@ -276,7 +320,6 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
     {
       back: () => guardAction(() => { setFocusRecordId(draft?.id ?? null); setDraft(null); setSaved(null); resetFeedback(); }),
       updateValue: (key, value) => {
-        setNotice(null);
         setFieldErrors((current) => current.filter((issue) => issue.field !== key));
         setDraft((current) => current ? { ...current, values: { ...current.values, [key]: value } } : current);
       },
@@ -343,22 +386,17 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
             ) : (
               <>
                 <RecordsToolbar.Title />
-                <RecordsToolbar.Actions>
-                  <RecordsToolbar.Search onChange={(value) => { setSearch(value); setSelectedIds(new Set()); }} value={search} />
-                  <RecordsToolbar.StartSelection onClick={toggleSelectionMode} />
-                  <RecordsToolbar.ExportView onClick={() => exportCsv(filteredRecords)} />
-                  {canCreateRecords(collection) ? (
-                    <>
-                      <RecordsToolbar.Import onClick={() => setIsImportOpen(true)} />
-                      <RecordsToolbar.Create label={newLabel} onClick={() => void createRecord()} />
-                    </>
-                  ) : null}
-                </RecordsToolbar.Actions>
+                <RecordsToolbar.BrowseActions
+                  create={canCreateRecords(collection) ? { label: newLabel, onClick: () => void createRecord() } : null}
+                  onExport={() => exportCsv(filteredRecords)}
+                  onImport={canCreateRecords(collection) ? () => setIsImportOpen(true) : null}
+                  onSearch={(value) => { setSearch(value); setSelectedIds(new Set()); }}
+                  onSelect={toggleSelectionMode}
+                  search={search}
+                />
               </>
             )}
           </RecordsToolbar.Root>
-          {error ? <div className="flex flex-wrap items-center gap-2 border-b border-cms-danger-line bg-cms-danger-surface px-3 py-2 text-cms-danger" role="alert"><span>{error}</span><Button onClick={() => void refresh()}>Retry loading</Button></div> : null}
-          {notice ? <p className="m-0 border-b border-cms-line px-3 py-2 text-cms-success" role="status">{notice}</p> : null}
           <RecordTable
             collection={collection}
             hasSearch={Boolean(search.trim())}

@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ExternalLink, FileText } from "lucide-react";
 import { useClientSiteOrigin } from "../../cms/backend-context";
 import type { CmsField, ImageField, PublishStatus } from "../../cms/types";
 import { applyTitleTemplate, parseSchemaMarkup } from "../../cms/types";
 import { hasPublishWorkflow, isEditable } from "../../lib/records";
 import { cn } from "@three-acts/utils";
-import { Button, ConfirmDialog, focusRing, PanelHeader, ScrollArea, useToast } from "../atoms";
+import { ConfirmDialog, focusRing, ScrollArea, useToast } from "../atoms";
 import { EditorSection, FieldControl } from "../editor";
-import { SettingsPublishActions } from "../editor/settings-actions";
+import { SettingsHeader } from "../editor/settings-header";
 import { SchemaMarkupField, SeoTextField } from "./page-settings/fields";
 import { PageList } from "./page-settings/page-list";
 import { SearchResultPreview, SocialCardPreview } from "./page-settings/previews";
@@ -80,14 +80,44 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
     schemaResult.ok ? null : "schema markup"
   ].filter((item): item is string => item !== null);
 
+  // The "check this page" toast: one at a time, closed once the page is valid or another page opens.
+  const formRef = useRef<HTMLDivElement>(null);
+  const blockedToast = useRef<string | null>(null);
+  const isBlocked = blockingErrors.length > 0;
+  useEffect(() => {
+    if (isBlocked && draft) return;
+    const id = blockedToast.current;
+    if (!id) return;
+    blockedToast.current = null;
+    window.setTimeout(() => toast.dismiss(id), 0);
+  }, [draft, isBlocked, toast]);
+
+  function showInvalidField() {
+    const field = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    field?.scrollIntoView({ block: "center" });
+    field?.focus({ preventScroll: true });
+  }
+
   async function handleSave(nextStatus?: Exclude<PublishStatus, "published">) {
-    // Draft-only saves (and unpublishing) may carry an unfinished page; a
-    // page queued for the live site must be complete and valid.
+    // Unpublishing may carry an unfinished page; a page that's saved or queued must be complete and valid.
     if (blockingErrors.length > 0 && nextStatus !== "not_published") {
       setShowRequired(true);
-      const description = `Fix the ${blockingErrors.join(", ")} before saving.`;
-      // Base UI's toast `add` flushes synchronously; defer it out of React's update.
-      window.setTimeout(() => toast.push({ tone: "error", title: "Check this page’s settings", description, duration: 6000 }), 0);
+      const options = {
+        tone: "error" as const,
+        emphasis: "tinted" as const,
+        title: "Check this page’s settings",
+        description: `Fix the ${blockingErrors.join(", ")} before saving.`,
+        actions: [{ label: "Show field", onClick: showInvalidField }],
+        onClose: () => {
+          blockedToast.current = null;
+        }
+      };
+      // Base UI's toast manager flushes synchronously; defer it out of React's update.
+      window.setTimeout(() => {
+        if (blockedToast.current) toast.update(blockedToast.current, options);
+        else blockedToast.current = toast.push(options);
+        showInvalidField();
+      }, 0);
       return;
     }
 
@@ -119,41 +149,15 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
             }
           }}
         >
-          <PanelHeader className="h-auto min-h-header flex-wrap justify-between gap-y-2 py-1">
-            {/* Same header as a record: the page's name and save state, then the publish actions —
-                Save keeps a draft; Queue to publish / Move to draft / Unpublish / Revert to live are explicit. */}
-            <SettingsPublishActions
-              collection={collection}
-              onSave={handleSave}
-              settings={settings}
-              title={
-                // The page's name, then its route as a chip: a bare "Home /" read like a broken breadcrumb.
-                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                  <h2 className="m-0 min-w-0 truncate text-sm font-semibold text-cms-text">{pageName || "Untitled page"}</h2>
-                  {pagePath ? (
-                    <span className="inline-flex h-5 max-w-full items-center rounded-cms-sm border border-cms-line-strong bg-cms-surface px-1.5 font-mono text-ui text-cms-muted">
-                      <span className="sr-only">Path </span>
-                      <span className="truncate">{pagePath}</span>
-                    </span>
-                  ) : null}
-                </div>
-              }
-            />
-          </PanelHeader>
+          {/* Same header as a record: the page's name and save state, then the publish actions —
+              Save keeps a draft; Queue to publish / Move to draft / Unpublish / Revert to live are explicit.
+              The URL is a read-only field in the form, not a chip here. */}
+          <SettingsHeader editor={{ collection, onSave: handleSave, settings }} title={pageName || "Untitled page"} />
 
           <div className="flex min-h-0 flex-1">
             <ScrollArea className="min-h-0 min-w-0 flex-1" viewportClassName="[overflow-anchor:none]">
               {/* Same readable column as the record editor (RecordEditorLayout.Body). */}
-              <div className="w-full">
-                {settings.hasConflict ? (
-                  <div
-                    className="mx-3 mt-3 flex flex-wrap items-center justify-between gap-3 rounded-cms border border-cms-danger-line bg-cms-danger-surface px-3 py-2 text-ui text-cms-text"
-                    role="alert"
-                  >
-                    <span className="min-w-0">This page was changed elsewhere. Reload it to get the latest version, then reapply your edits.</span>
-                    <Button onClick={() => void settings.discard()}>Reload latest</Button>
-                  </div>
-                ) : null}
+              <div className="w-full" ref={formRef}>
 
                 <PageSettingsForm
                   canonicalError={canonicalError}

@@ -7,7 +7,7 @@ import type { CmsField } from "../../cms/types";
 import { parseSchemaMarkup } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { useSettingsRecord } from "../../hooks/use-settings-record";
-import { SettingsPublishActions } from "../editor/settings-actions";
+import { SettingsHeader } from "../editor/settings-header";
 import { Button, ConfirmDialog, focusRing, forcedCurrentClass, FormField, PanelHeader, ScrollArea, StatusBadge, Textarea } from "../atoms";
 import { DetailRow, EditorSection, FieldControl } from "../editor";
 import type { SettingsViewProps } from "./index";
@@ -212,7 +212,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   const saveBlock = schemaResult.ok
     ? null
     : {
-        reason: "Fix the structured data first",
+        reason: "Fix the structured data before saving: it must be valid JSON-LD.",
         show: () => {
           const textarea = schemaFieldRef.current?.querySelector("textarea");
           textarea?.scrollIntoView({ block: "center" });
@@ -226,12 +226,9 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
       // Save stores a draft; publishing is the explicit Queue to publish action (never a side effect of Save).
       // ⌘S / Ctrl+S is handled by the header actions, from anywhere on the screen.
       header={
-        <SettingsPublishActions
-          blocked={saveBlock}
-          collection={collection}
-          onSave={(status) => save(status)}
-          settings={settingsRecord}
-          title={<SettingsTitle>{collection.label}</SettingsTitle>}
+        <SettingsHeader
+          editor={{ blocked: saveBlock, collection, onSave: (status) => save(status), settings: settingsRecord }}
+          title={collection.label}
         />
       }
       title={collection.label}
@@ -375,14 +372,8 @@ function SiteSettingsLayout({
 function SettingsShell({ children, header, title }: { children: ReactNode; header?: ReactNode; title: string }) {
   return (
     <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
-      <PanelHeader className="h-auto min-h-header flex-wrap justify-between gap-y-2 py-1">
-        {header ?? <SettingsTitle>{title}</SettingsTitle>}
-      </PanelHeader>
+      {header ?? <SettingsHeader title={title} />}
       {children}
     </section>
   );
-}
-
-function SettingsTitle({ children }: { children: ReactNode }) {
-  return <h1 className="m-0 min-w-0 truncate text-title font-semibold text-cms-text">{children}</h1>;
 }
