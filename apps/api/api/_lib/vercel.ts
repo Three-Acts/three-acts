@@ -296,13 +296,14 @@ export async function getLiveDeploymentCreatedAt(): Promise<string | undefined> 
       const response = await fetch(buildUrl(path, params), { headers: authHeaders() });
       return response.ok ? ((await response.json()) as T) : undefined;
     };
-    const listed = await get<{ domains?: Array<{ name?: string; redirect?: string | null; gitBranch?: string | null; customEnvironmentId?: string | null }> }>(
+    const listed = await get<{ domains?: Array<{ name?: string; redirect?: string | null; gitBranch?: string | null; customEnvironmentId?: string | null; verified?: boolean }> }>(
       `/v9/projects/${encodeURIComponent(projectId)}/domains`,
       { limit: "100" }
     );
-    // Production domains: not a redirect, not tied to a branch or a custom environment.
+    // Production domains visitors can reach: verified, not a wildcard or a
+    // redirect, not tied to a branch or a custom environment.
     const hosts = (listed?.domains ?? [])
-      .filter(({ name, redirect, gitBranch, customEnvironmentId }) => name && !redirect && !gitBranch && !customEnvironmentId)
+      .filter(({ name, redirect, gitBranch, customEnvironmentId, verified }) => name && !name.startsWith("*.") && verified !== false && !redirect && !gitBranch && !customEnvironmentId)
       .map(({ name }) => name as string);
     if (!hosts.length || hosts.length > MAX_LIVE_DOMAINS) return undefined;
 

@@ -316,7 +316,6 @@ const backend = {
     },
 
     async publishQueued(collectionId?: string) {
-      const startedAt = Date.now();
       const targets = collectionId ? [getCollection(collectionId)] : collectionRegistry;
       const normalizedByCollection = new Map<string, Map<string, Record<string, CmsRecordValue>>>();
       // Validate every queued record before promoting any of them, so a bad
@@ -362,8 +361,9 @@ const backend = {
       }
 
       // Without a site to rebuild the new snapshot is live now; otherwise the READY deployment collects.
-      markFileDeletionsPublished(startedAt);
-      if (!mockDeployConfigured()) collectDeletedFiles(startedAt);
+      const publishedAt = Date.now();
+      markFileDeletionsPublished(publishedAt);
+      if (!mockDeployConfigured()) collectDeletedFiles(publishedAt);
       return delay({ published }, 200);
     },
 

@@ -1059,7 +1059,6 @@ export async function countPublishedContent(): Promise<{ records: number; pages:
 }
 
 export async function publishQueued(collectionId?: string): Promise<{ published: number }> {
-  const startedAt = new Date().toISOString();
   const collections = collectionId ? [getCollectionOrThrow(collectionId)] : collectionRegistry;
   const store = getDataStore();
 
@@ -1077,8 +1076,11 @@ export async function publishQueued(collectionId?: string): Promise<{ published:
     published += await store.publishQueued(collection);
   }
 
-  // Files deleted before this publish are due once its content is live.
-  await getDataStore().markFileDeletionsPublished(startedAt).catch((error: unknown) => console.error("[cms] couldn’t mark deleted asset files as published; the next publish will", error));
+  // Files deleted before this publish are due once content read after it is
+  // live. Stamped once the records are promoted, so a deployment that started
+  // reading during the promotions doesn't count.
+  const publishedAt = new Date().toISOString();
+  await getDataStore().markFileDeletionsPublished(publishedAt).catch((error: unknown) => console.error("[cms] couldn’t mark deleted asset files as published; the next publish will", error));
   // With no site to rebuild, the content API serves the new snapshot now. In
   // workspaces its answers aren't cached, so this publish's deletes can go.
   // Elsewhere a CDN may serve an answer read up to s-maxage + stale-while-
@@ -1086,7 +1088,7 @@ export async function publishQueued(collectionId?: string): Promise<{ published:
   // site, /api/deploy-status collects them once the rebuild is live.
   if (!deployHookConfigured()) {
     const cacheWindow = workspacesEnabled() ? 0 : CONTENT_CACHE_WINDOW_MS;
-    await collectDeletedFilesQuietly(new Date(Date.parse(startedAt) - cacheWindow).toISOString());
+    await collectDeletedFilesQuietly(new Date(Date.parse(publishedAt) - cacheWindow).toISOString());
   }
 
   return { published };

@@ -212,7 +212,14 @@ function stubVercel(t: TestContext, state: VercelState) {
     const url = new URL(String(input));
     const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
     if (url.pathname === "/v9/projects/prj_site/domains") {
-      return json({ domains: [{ name: "www.site.example", redirect: "site.example" }, { name: "site.example" }, { name: "site-preview.vercel.app", gitBranch: "preview" }, { name: "site.vercel.app" }] });
+      return json({ domains: [
+        { name: "www.site.example", redirect: "site.example" },
+        { name: "site.example", verified: true },
+        { name: "site-preview.vercel.app", gitBranch: "preview" },
+        { name: "*.site.example", verified: true },
+        { name: "new.site.example", verified: false },
+        { name: "site.vercel.app", verified: true }
+      ] });
     }
     if (url.pathname.startsWith("/v4/aliases/")) {
       const host = decodeURIComponent(url.pathname.slice("/v4/aliases/".length));
@@ -407,7 +414,7 @@ test("the deletion queue moves a re-queued URL to its new time, marks publishes,
   const many = Array.from({ length: 41 }, (_, index) => ({ url: `https://cdn.example/${index}.jpg`, requestedAt: `2026-12-01T00:00:${String(index % 60).padStart(2, "0")}.000Z` }));
   const before = requests.length;
   await supabase.dropFileDeletions(many);
-  assert.equal(requests.length - before, 2, "40 entries per request");
+  assert.equal(requests.length - before, 3, "20 entries per request");
   const drop = requests[before];
   assert.equal(drop.method, "DELETE");
   assert.match(drop.url.searchParams.get("or") ?? "", /^\(and\(url\.eq\."https:\/\/cdn\.example\/0\.jpg",requested_at\.eq\."2026-12-01T00:00:00\.000Z"\),and\(/);

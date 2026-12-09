@@ -29,7 +29,8 @@ function requireClient(): SupabaseClient {
 
 /** Stored files waiting for the next live publish (`CmsDataStore.queueFileDeletions`). */
 const FILE_DELETIONS_TABLE = "cms_file_deletions";
-const DROP_BATCH = 40;
+// About 5 KB of query string with Supabase storage URLs, well inside common URL limits.
+const DROP_BATCH = 20;
 
 /** A PostgREST filter value in double quotes, so its commas, dots and colons don't end it. */
 function postgrestQuoted(value: string): string {
@@ -337,7 +338,7 @@ export class SupabaseDataStore implements CmsDataStore {
     }));
   }
 
-  // One request per few dozen entries, each matched by its URL and request time.
+  // One request per 20 entries, each matched by its URL and request time.
   async dropFileDeletions(entries: QueuedFileDeletion[]): Promise<void> {
     for (let start = 0; start < entries.length; start += DROP_BATCH) {
       const match = entries.slice(start, start + DROP_BATCH).map(({ url, requestedAt }) => `and(url.eq.${postgrestQuoted(url)},requested_at.eq.${postgrestQuoted(requestedAt)})`);
