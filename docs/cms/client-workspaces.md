@@ -45,8 +45,8 @@ There is no viewer role. Every workspace that has admin members keeps at least o
 
 ### Turn it on
 
-- **Hosted:** create a Supabase project for the agency (not a client site's database), run `apps/api/schema/agency/agency-documents.sql` (it also creates the public `workspace-logos` bucket), and set `AGENCY_SUPABASE_URL` and `AGENCY_SUPABASE_SERVICE_ROLE_KEY`. Hosted deployments refuse the file and memory stores.
-- **Local:** `AGENCY_STORE=file` keeps the agency at `<CMS_DATA_DIR>/_agency/agency.json`. `AGENCY_STORE=memory` forgets it on restart. Either way, workspace logos go to `<CMS_DATA_DIR>/uploads/workspace-logos/`.
+- **Hosted:** create a Supabase project for the agency (not a client site's database), run `apps/api/schema/agency/agency-documents.sql`, and set `AGENCY_SUPABASE_URL` and `AGENCY_SUPABASE_SERVICE_ROLE_KEY`. Hosted deployments refuse the file and memory stores.
+- **Local:** `AGENCY_STORE=file` keeps the agency at `<CMS_DATA_DIR>/_agency/agency.json`. `AGENCY_STORE=memory` forgets it on restart.
 
 On the first start with an empty store, the API imports:
 
@@ -77,7 +77,7 @@ A workspace's Members and Settings pages sit beside its sites, so no site can us
 
 A workspace's **key** is fixed when it's created: environment prefixes (`WORKSPACE_<KEY>_…`), R2 prefixes, local data directories, the `X-Workspace` header, shop sessions and the website's `PUBLIC_WORKSPACE` all use it. Its **address** (`/workspaces/<address>` in the CMS) starts equal to the key and admins can change it without touching any of those. A key or address in use, or the key of a deleted workspace, can't be taken again, and `default` is reserved.
 
-A logo uploads as soon as it's chosen, apart from **Save**: `POST /api/cms/agency/workspaces/<key>/logo` with `{ contentType, data }` (base64). It must be a square PNG or SVG at least 128 px wide and under 1 MB; SVGs with scripts, event handlers or `foreignObject` are refused (`logo_rejected`). Logos live with the agency, never in a client site's storage: in the agency Supabase project's public `workspace-logos` bucket as `<key>-<random>.<ext>`, or under `<CMS_DATA_DIR>/uploads/workspace-logos/` (served at `/api/uploads/workspace-logos/…`) when the agency store is local. Replaced logo files stay in the bucket, so a saved link to one keeps working. Mock mode keeps the logo in the tab.
+A logo uploads as soon as it's chosen, apart from **Save**: `POST /api/cms/agency/workspaces/<key>/logo` with `{ contentType, data }` (base64). It must be a square PNG or SVG at least 128 px wide and under 1 MB; SVGs with scripts, event handlers or `foreignObject` are refused (`logo_rejected`). Logos are stored outside any site, at `_agency/logos/<key>-<random>.<ext>` in R2 or local file storage; Supabase storage can't hold them yet (`logo_storage_unavailable`). Replaced logo files stay in storage. Mock mode keeps the logo in the tab.
 
 Deleting a workspace removes it from the CMS and from everyone's access. Its websites stop receiving content, form submissions and orders through this API. Their databases, media and deployments stay with the hosting provider. Removing a site works the same way for one site.
 
