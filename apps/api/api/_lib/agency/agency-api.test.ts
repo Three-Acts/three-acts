@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { type TestContext } from "node:test";
@@ -16,10 +16,10 @@ import session from "../../auth/session";
 import signIn from "../../auth/sign-in";
 import type { ApiHandler, ApiResponse } from "../http";
 import { importAgencyFromEnvironment } from "./import";
+import { FileLogoStore, LOGO_BUCKET, SupabaseLogoStore, logoStore, setLogoStoreForTests } from "./logo-store";
 import { invitationMessage } from "./mailer";
 import { loadAgency, setAgencyStoreForTests } from "./service";
 import { MemoryAgencyStore } from "./store";
-import { setBlobStoreForTests } from "../cms/resolve-store";
 
 const SECRET = "fixture-auth-secret";
 const PASSWORD = "fixture-password";
@@ -366,24 +366,16 @@ test("agency writes are all-or-nothing, bounded, and reads don't write", async (
   assert.equal((await loadAgency({ fresh: true })).version, before);
 });
 
-test("workspace logos: admins upload a checked file, stored outside any site", async (t) => {
+test("workspace logos: admins upload a checked file to the logo store", async (t) => {
   await useAgency(t);
-  const stored: { bucket: string; path: string; contentType: string; scope?: string; size: number }[] = [];
-  setBlobStoreForTests({
-    name: "memory",
-    async upload(input) {
-      stored.push({ bucket: input.bucket, path: input.path, contentType: input.contentType, scope: input.scope, size: input.data.length });
-      return { path: input.path, url: `/api/uploads/${input.bucket}/${input.path}` };
+  const stored: { path: string; contentType: string; size: number }[] = [];
+  setLogoStoreForTests({
+    async put(path, contentType, data) {
+      stored.push({ path, contentType, size: data.length });
+      return `https://agency.supabase.example/storage/v1/object/public/${LOGO_BUCKET}/${path}`;
     }
   });
-  t.after(() => setBlobStoreForTests(undefined));
-  const png = (size: number) => {
-    const bytes = Buffer.alloc(33);
-    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]).copy(bytes);
-    bytes.writeUInt32BE(size, 16);
-    bytes.writeUInt32BE(size, 20);
-    return bytes.toString("base64");
-  };
+  t.after(() => setLogoStoreForTests(undefined));
 
   refused(await api("POST", "workspaces/cedar-house/logo", daniel, { contentType: "image/png", data: png(256) }), 403, "forbidden");
   refused(await api("POST", "workspaces/cedar-house/logo", hannah, { contentType: "image/png", data: png(64) }), 422, "logo_rejected");
@@ -392,12 +384,44 @@ test("workspace logos: admins upload a checked file, stored outside any site", a
 
   const view = data<WorkspaceView>(await api("POST", "workspaces/cedar-house/logo", hannah, { contentType: "image/png", data: png(256) }));
   assert.equal(stored.length, 1);
-  assert.equal(stored[0].bucket, "_agency");
-  assert.equal(stored[0].scope, "agency");
-  assert.match(stored[0].path, /^logos\/cedar-house-[a-f0-9]{12}\.png$/);
-  assert.equal(view.logoUrl, `/api/uploads/_agency/${stored[0].path}`);
+  assert.match(stored[0].path, /^cedar-house-[a-f0-9]{12}\.png$/);
+  assert.equal(stored[0].contentType, "image/png");
+  assert.equal(view.logoUrl, `https://agency.supabase.example/storage/v1/object/public/workspace-logos/${stored[0].path}`);
   assert.equal(data<WorkspaceView>(await api("PATCH", "workspaces/cedar-house", hannah, { logoUrl: null })).logoUrl, undefined);
 });
+
+test("workspace logos: the agency's public bucket, or local uploads in development", async (t) => {
+  // Without Supabase, the agency and its logos stay on this machine.
+  await useAgency(t);
+  assert.ok(logoStore() instanceof FileLogoStore);
+
+  const dir = await mkdtemp(join(tmpdir(), "three-acts-logos-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const bytes = Buffer.from(png(256), "base64");
+  assert.equal(await new FileLogoStore({ dir }).put("cedar-house-abc.png", "image/png", bytes), "/api/uploads/workspace-logos/cedar-house-abc.png");
+  assert.deepEqual(await readFile(join(dir, "uploads", "workspace-logos", "cedar-house-abc.png")), bytes);
+
+  const requests: { method: string; url: string; contentType: string | null }[] = [];
+  const fakeFetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    const headers = new Headers(init?.headers);
+    requests.push({ method: init?.method ?? "GET", url: String(input), contentType: headers.get("content-type") });
+    return new Response(JSON.stringify({ Key: "workspace-logos/cedar-house-abc.png" }), { status: 200, headers: { "content-type": "application/json" } });
+  }) as typeof fetch;
+  const url = await new SupabaseLogoStore("https://agency.supabase.example", "service-role-key", { fetch: fakeFetch }).put("cedar-house-abc.png", "image/png", bytes);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].method, "POST");
+  assert.equal(requests[0].url, "https://agency.supabase.example/storage/v1/object/workspace-logos/cedar-house-abc.png");
+  assert.equal(url, "https://agency.supabase.example/storage/v1/object/public/workspace-logos/cedar-house-abc.png");
+});
+
+/** A PNG header for a square image of `size` px, as base64. */
+function png(size: number): string {
+  const bytes = Buffer.alloc(33);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]).copy(bytes);
+  bytes.writeUInt32BE(size, 16);
+  bytes.writeUInt32BE(size, 20);
+  return bytes.toString("base64");
+}
 
 test("invitation emails escape what the inviter typed", () => {
   const message = invitationMessage({

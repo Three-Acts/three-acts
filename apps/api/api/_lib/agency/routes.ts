@@ -34,8 +34,8 @@ import {
   type Person
 } from "@three-acts/agency";
 import { ApiError, ok, readJsonBody } from "../http";
-import { getBlobStore } from "../cms/resolve-store";
 import { agencyEnabled } from "../workspaces";
+import { logoStore } from "./logo-store";
 import { EmailDeliveryError, sendInvitationEmail } from "./mailer";
 import { cmsOrigin, invitationUrl, mutateAgency, queryAgency, requireAgencyPerson, touchPerson } from "./service";
 
@@ -179,9 +179,9 @@ route("PATCH", "workspaces/:key", async (context) => {
 });
 /**
  * A new workspace logo, as base64 JSON (`{ contentType, data }`). The file is
- * checked before it's stored under `_agency/logos/`, and only then does the
- * workspace point at it. An old logo file stays where it was: a link to it
- * someone kept never breaks.
+ * checked before it's stored in the agency's `workspace-logos` bucket (local
+ * files in development), and only then does the workspace point at it. An old
+ * logo file stays where it was: a link to it someone kept never breaks.
  */
 route("POST", "workspaces/:key/logo", async (context) => {
   // The same permission check as saving settings, before anything is stored.
@@ -190,17 +190,9 @@ route("POST", "workspaces/:key/logo", async (context) => {
   if (typeof contentType !== "string" || typeof data !== "string") {
     throw new ApiError(400, "invalid_json", "Send the logo as { contentType, data } with base64 data.");
   }
-  const type = checkLogo(contentType, Buffer.from(data, "base64"));
-  const store = getBlobStore();
-  if (store.name === "supabase") throw new ApiError(503, "logo_storage_unavailable", "Logo uploads need R2 or local file storage.");
-  const extension = type === "image/png" ? "png" : "svg";
-  const { url } = await store.upload({
-    bucket: "_agency",
-    path: `logos/${workspace.key}-${randomBytes(6).toString("hex")}.${extension}`,
-    contentType: type,
-    data: Buffer.from(data, "base64"),
-    scope: "agency"
-  });
+  const bytes = Buffer.from(data, "base64");
+  const type = checkLogo(contentType, bytes);
+  const url = await logoStore().put(`${workspace.key}-${randomBytes(6).toString("hex")}.${type === "image/png" ? "png" : "svg"}`, type, bytes);
   const { doc } = await run(context, updateWorkspace, { key: workspace.key, logoUrl: url });
   return workspaceDetailView(doc, context.person.id, workspace.key);
 });

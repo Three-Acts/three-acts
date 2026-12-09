@@ -75,13 +75,7 @@ export interface CmsDataStore {
   setPublishStatus(collection: CmsCollection, recordIds: string[], status: PublishStatus): Promise<CmsRecord[]>;
 }
 
-type BlobLocation = {
-  bucket: string;
-  path: string;
-  contentType: string;
-  /** `agency`: belongs to the agency rather than one site, e.g. a workspace logo, so it isn't filed under a workspace or site. */
-  scope?: "agency";
-};
+type BlobLocation = { bucket: string; path: string; contentType: string };
 type BlobReference = { path: string; url: string };
 type BlobUploadTarget = BlobReference & { uploadUrl: string; headers: Record<string, string> };
 
