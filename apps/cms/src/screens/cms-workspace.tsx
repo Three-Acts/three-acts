@@ -8,9 +8,13 @@ import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
 import { useCmsBackend } from "../cms/backend-context";
 import { ConfirmDialog, focusRing, ToastProvider, useToast, ViewportBarrier } from "../components/atoms";
-import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable, TopBar } from "../components/workspace";
-import type { WorkspaceTab } from "../components/workspace";
-import type { SiteSwitcher } from "../components/workspace/top-bar";
+import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable } from "../components/workspace";
+import { SiteRail } from "../components/site/site-rail";
+import { SiteTopBar } from "../components/site/site-top-bar";
+import { SitePreview } from "../components/site/site-preview";
+import type { SiteSwitcherProps } from "../components/site/site-switcher";
+import type { PreviewWidth } from "../components/site/preview-widths";
+import { areaFromHash, areaGroups, collectionArea, isCollectionArea, landingCollection, SITE_AREAS, type CollectionArea, type SiteArea } from "../components/site/site-areas";
 import { RecordResultCount, RecordViewOptions } from "../components/workspace/record-filters";
 // Not needed for the first paint: settings screens and the CSV import dialog load on demand.
 const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
@@ -27,20 +31,25 @@ import { useCollections, useRecordList, useRecordSession, useWorkspace, useWorks
 import type { BulkIssue, CollectionsView, RecordListView, RecordSessionView } from "../workspace";
 import { NavigationGuardProvider, useNavigationGuard } from "../workspace/navigation";
 
-// Tabs come from the static registry so they don't pop in once the
+// Areas come from the static registry so rail items don't pop in once the
 // collection summaries finish loading.
-const availableTabs: WorkspaceTab[] = [
-  "cms",
-  ...(collectionRegistry.some((collection) => collection.settingsView === "site") ? (["site-settings"] as const) : []),
-  ...(collectionRegistry.some((collection) => collection.settingsView === "pages") ? (["page-settings"] as const) : [])
-];
+const availableAreas = SITE_AREAS.filter(({ id }) => {
+  if (id === "pages") return collectionRegistry.some((collection) => collection.settingsView === "pages");
+  if (id === "settings") return collectionRegistry.some((collection) => collection.settingsView === "site");
+  if (id === "ecommerce") return collectionRegistry.some((collection) => !collection.settingsView && collectionArea(collection.id) === "ecommerce");
+  return true;
+});
 
-/** The tab a link asked for (`#site-settings`), once; the hash is cleared so a reload opens the records. */
-function openingTab(): WorkspaceTab {
-  const requested = window.location.hash.slice(1);
-  if (!requested) return "cms";
-  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
-  return availableTabs.find((tab) => tab === requested) ?? "cms";
+/** The area in the address (`#pages`), or the CMS. */
+function openingArea(): SiteArea {
+  const requested = areaFromHash(window.location.hash);
+  return availableAreas.find(({ id }) => id === requested)?.id ?? "cms";
+}
+
+/** Keeps the area in the address without adding history entries, so a reload reopens it. */
+function showArea(area: SiteArea) {
+  const hash = area === "cms" ? "" : `#${area}`;
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash);
 }
 
 const settingsFallback = (
@@ -54,6 +63,8 @@ const settingsFallback = (
  * list, record session) and navigation safety in `NavigationGuardProvider`;
  * this screen only composes the regions that read them.
  */
+export type SiteSwitcher = Omit<SiteSwitcherProps, "site" | "workspaceName" | "disabled">;
+
 type CmsWorkspaceProps = {
   onSignOut: () => Promise<void>;
   onOpenWorkspace?: () => void;
@@ -92,14 +103,29 @@ function skipTo(event: { preventDefault: () => void }, selector: string) {
 }
 
 function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: CmsWorkspaceProps) {
-  const { actions } = useWorkspace();
+  const { actions, store, views } = useWorkspace();
   const { guard, isSettingsDirty, setSettingsDirty } = useNavigationGuard();
   const activeCollection = useCollections(selectActive);
   const settingsCollections = useCollections(selectSettingsCollections);
   const selectedRecordId = useRecordSession(selectSelectedId);
   const hasRecord = useRecordSession(selectHasRecord);
   // The dashboard's "Site settings" opens a site with `#site-settings`.
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>(() => openingTab());
+  const [area, setArea] = useState<SiteArea>(() => openingArea());
+  const [preview, setPreview] = useState<PreviewWidth | null>(null);
+  const activeId = useCollections(selectActiveId);
+  // The collection last open in each collection area, so the rail reopens it.
+  const [lastOpen, setLastOpen] = useState<Partial<Record<CollectionArea, string>>>({});
+  // The rail follows the open collection: a reference into another area's
+  // collection (an article's product) moves to that area. Collections no
+  // panel lists (customers, reviews) open where you are. The first id is the
+  // store's default, which the opening area may not own; the effect below lands it.
+  const [followedId, setFollowedId] = useState(activeId);
+  if (activeId !== followedId) {
+    setFollowedId(activeId);
+    const owner = collectionArea(activeId);
+    if (owner) setLastOpen((current) => (current[owner] === activeId ? current : { ...current, [owner]: activeId }));
+    if (followedId !== "" && owner && isCollectionArea(area) && owner !== area) setArea(owner);
+  }
   // Bumping the revision remounts a clean settings screen so it re-reads
   // records the publish pipeline just changed.
   const [settingsRevision, setSettingsRevision] = useState(0);
@@ -107,7 +133,8 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   const redirectRulesCollection = settingsCollections.find((collection) => collection.settingsView === "redirects");
   const mediaCollection = settingsCollections.find((collection) => collection.settingsView === "media");
   const pageSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "pages");
-  const settingsCollection = activeTab === "site-settings" ? siteSettingsCollection : activeTab === "page-settings" ? pageSettingsCollection : undefined;
+  const settingsCollection = area === "settings" ? siteSettingsCollection : area === "pages" ? pageSettingsCollection : undefined;
+  const collectionView = isCollectionArea(area);
 
   // The publish pipeline flips queued records to published server-side, so
   // both the record list and the collection summaries (queued counts, the
@@ -120,9 +147,27 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
     if (!isSettingsDirty) setSettingsRevision((revision) => revision + 1);
   }, [actions, isSettingsDirty]);
 
-  function handleTabChange(tab: WorkspaceTab) {
-    if (tab === activeTab) return;
-    guard(() => setActiveTab(tab));
+  // A link to an area (`#ecommerce`) lands on one of its collections once they load.
+  useEffect(() => {
+    const owner = collectionArea(activeId);
+    if (!isCollectionArea(area) || owner === null || owner === area) return;
+    const target = landingCollection(area, views.collections(store.get()).groups, lastOpen[area]);
+    if (target) actions.collections.select(target);
+  }, [actions, activeId, area, lastOpen, store, views]);
+
+  useEffect(() => showArea(area), [area]);
+
+  function handleAreaChange(next: SiteArea) {
+    if (next === area) return;
+    guard(() => {
+      // Opening a collection area lands on the collection last open there, or its first.
+      const current = views.collections(store.get()).activeId;
+      if (isCollectionArea(next) && collectionArea(current) !== next) {
+        const target = landingCollection(next, views.collections(store.get()).groups, lastOpen[next]);
+        if (target) actions.collections.select(target);
+      }
+      setArea(next);
+    });
   }
 
   function handleSignOutRequest(): Promise<void> {
@@ -132,12 +177,14 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
 
   const guardedSwitcher = siteSwitcher && {
     ...siteSwitcher,
-    onChange: (slug: string) => guard(() => siteSwitcher.onChange(slug))
+    onChange: (slug: string) => guard(() => siteSwitcher.onChange(slug)),
+    onNewSite: siteSwitcher.onNewSite && (() => guard(() => siteSwitcher.onNewSite?.())),
+    onAllWorkspaces: siteSwitcher.onAllWorkspaces && (() => guard(() => siteSwitcher.onAllWorkspaces?.()))
   };
 
   return (
     <div className="cms-workspace relative flex h-dvh flex-col overflow-clip bg-cms-bg text-ui text-cms-text">
-      {selectedRecordId && hasRecord && activeTab === "cms" ? (
+      {selectedRecordId && hasRecord && collectionView && !preview ? (
         <a
           className={skipLinkClass}
           href="#record-editor"
@@ -149,7 +196,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
           Skip to editor
         </a>
       ) : null}
-      {!selectedRecordId && activeTab === "cms" && activeCollection ? (
+      {!selectedRecordId && collectionView && !preview && activeCollection ? (
         // The table view: past the top bar and the collection list, to the records and to New.
         <nav aria-label="Skip links" className="contents">
           <a className={skipLinkClass} href="#records" onClick={(event) => skipTo(event, '[role="grid"] [role="row"][tabindex="0"]')}>
@@ -165,20 +212,31 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
       <ErrorToasts />
       <NoticeToasts />
       <BulkIssueToast />
-      <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} siteSwitcher={guardedSwitcher} user={user} />
-      <div className="flex min-h-0 flex-1">
-        {activeTab === "cms" ? <Sidebar /> : null}
+      <SiteTopBar
+        onBeforePublish={handleBeforePublish}
+        onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined}
+        onPreviewChange={setPreview}
+        onPublished={handlePublished}
+        onSignOut={handleSignOutRequest}
+        preview={preview}
+        switcher={guardedSwitcher}
+        user={user}
+      />
+      {preview ? <SitePreview width={preview} /> : null}
+      {/* Hidden rather than unmounted in preview, so unsaved edits survive a look at the site. */}
+      <div className="flex min-h-0 flex-1" hidden={preview !== null}>
+        <SiteRail active={area} items={availableAreas} onSelect={handleAreaChange} />
+        {collectionView ? <Sidebar area={area} /> : null}
 
-        {activeTab !== "cms" && !settingsCollection ? (
+        {!collectionView && !settingsCollection ? (
           <main className="grid flex-1 place-items-center p-8 text-center" role="status">
             <p className="m-0 text-ui text-cms-subtle">Loading settings…</p>
           </main>
         ) : settingsCollection ? (
-          // Settings tabs take the whole workspace below the top bar; the
-          // collections sidebar belongs to the CMS tab only.
+          // Pages and Settings bring their own panel (the page list, the settings sections).
           <main className="relative flex min-h-0 min-w-0 flex-1">
             <Suspense fallback={settingsFallback}>
-            {activeTab === "page-settings" ? (
+            {area === "pages" ? (
               <PageSettingsView
                 collection={settingsCollection}
                 key={`${settingsCollection.id}-${settingsRevision}`}
@@ -197,6 +255,9 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
             )}
             </Suspense>
           </main>
+        ) : activeCollection && isCollectionArea(area) && collectionArea(activeCollection.id) !== area && collectionArea(activeCollection.id) !== null ? (
+          // A moment while a link to an area lands on one of its own collections.
+          <main className="flex-1" />
         ) : activeCollection ? (
           // Clipped so the editor's enter motion (a few px of translate) never widens the page.
           <main className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
@@ -366,10 +427,11 @@ const selectGroups = (view: CollectionsView) => view.groups;
 const selectActiveId = (view: CollectionsView) => view.activeId;
 const selectCollectionsLoading = (view: CollectionsView) => view.isLoading;
 
-function Sidebar() {
+/** A collection area's panel: its collections by group. */
+function Sidebar({ area }: { area: CollectionArea }) {
   const { guard } = useNavigationGuard();
   const { collections } = useWorkspaceActions();
-  const groups = useCollections(selectGroups);
+  const groups = areaGroups(area, useCollections(selectGroups));
   const activeId = useCollections(selectActiveId);
   const isLoading = useCollections(selectCollectionsLoading);
   return (
@@ -380,6 +442,7 @@ function Sidebar() {
       onSelectCollection={(collectionId) => {
         if (collectionId !== activeId) guard(() => collections.select(collectionId));
       }}
+      title={area === "ecommerce" ? "Ecommerce" : "Collections"}
     />
   );
 }

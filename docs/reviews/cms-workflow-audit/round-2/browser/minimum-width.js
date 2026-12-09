@@ -50,7 +50,7 @@ async page => {
     check(toolbar.scrollWidth === 1024, `1024px: no horizontal scroll (${toolbar.scrollWidth})`);
     check(toolbar.toolbar === 40, `1024px: the records toolbar is one 40px row (${toolbar.toolbar})`);
 
-    await p.getByRole('button', { name: 'Site', exact: true }).click();
+    await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
     const heading = p.getByRole('heading', { level: 1, name: 'Site settings', exact: true }).last();
     await heading.waitFor();
     const header = await heading.evaluate(el => Math.round(el.closest('header').getBoundingClientRect().height));

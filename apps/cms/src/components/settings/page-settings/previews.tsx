@@ -10,7 +10,7 @@ import { breadcrumbUrl, clip, DESCRIPTION_LIMIT, hostOf, TITLE_LIMIT } from "./s
 
 function PreviewFrame({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <figure className="m-0 grid w-full gap-2">
+    <figure className="m-0 grid w-full max-w-140 gap-2">
       <figcaption className={eyebrowClass}>{label}</figcaption>
       {children}
     </figure>
@@ -28,7 +28,7 @@ type SearchResultPreviewProps = {
 export function SearchResultPreview({ description, faviconSrc, siteName, title, url }: SearchResultPreviewProps) {
   const [failedFavicon, setFailedFavicon] = useState<string | null>(null);
   return (
-    <PreviewFrame label="Search result">
+    <PreviewFrame label="Search result preview">
       <div className="grid gap-1.5 rounded-cms-lg border border-cms-line-strong bg-cms-surface p-3">
         <div className="flex min-w-0 items-center gap-2">
           <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-cms-raised">
@@ -62,7 +62,7 @@ export function SocialCardPreview({ description, imageSrc, title, url }: SocialC
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const hasImage = Boolean(imageSrc && failedSrc !== imageSrc);
   return (
-    <PreviewFrame label="Social share">
+    <PreviewFrame label="Share preview">
       <div className="overflow-hidden rounded-cms-lg border border-cms-line-strong bg-cms-surface">
         {hasImage ? (
           <div className="grid aspect-[1200/630] place-items-center overflow-hidden border-b border-cms-line bg-cms-raised">

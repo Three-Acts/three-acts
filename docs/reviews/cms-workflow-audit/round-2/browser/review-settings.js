@@ -34,7 +34,7 @@ async page => {
 
     // 1. Site settings: edit, Save, persist across remount; JSON-LD validation; guard.
     await step('site', async () => {
-      await p.getByRole('button', { name: 'Site', exact: true }).click();
+      await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
       const handle = p.getByRole('textbox', { name: 'Twitter handle', exact: true });
       await handle.waitFor();
       const save = p.getByRole('region', { name: 'Site settings' }).getByRole('button', { name: 'Save', exact: true });
@@ -80,7 +80,7 @@ async page => {
       check(/Save/.test(pill) && !/Queue|Publish/.test(pill), 'site Save button label says Save (no mention that it queues for publishing)');
       await p.getByRole('button', { name: 'CMS', exact: true }).click();
       await p.getByRole('grid').first().waitFor();
-      await p.getByRole('button', { name: 'Site', exact: true }).click();
+      await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
       await handle.waitFor();
       check(await handle.inputValue() === '@qa_review', 'site setting persists across workspace remount');
       await p.screenshot({ path: `${out}/${env.tag}-settings-site.png` });

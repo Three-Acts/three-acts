@@ -1,6 +1,5 @@
-import { cn } from "@three-acts/utils";
 import type { CmsCollectionSummary } from "../../cms/types";
-import { eyebrowClass, focusRing, forcedCurrentClass, PanelHeader, ScrollArea } from "../atoms";
+import * as SitePanel from "../site/site-panel";
 
 export type CollectionGroup = {
   group: string;
@@ -12,47 +11,24 @@ type CollectionSidebarProps = {
   groups: CollectionGroup[];
   isLoading: boolean;
   onSelectCollection: (collectionId: string) => void;
+  /** The panel's header: "Collections" in the CMS, "Ecommerce" for the shop. */
+  title?: string;
 };
 
-export function CollectionSidebar({ activeCollectionId, groups, isLoading, onSelectCollection }: CollectionSidebarProps) {
+/** A collection area's panel: the collections by group, with their counts. */
+export function CollectionSidebar({ activeCollectionId, groups, isLoading, onSelectCollection, title = "Collections" }: CollectionSidebarProps) {
   return (
-    <aside className="flex w-pane shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg" aria-label="CMS collections">
-      <PanelHeader>
-        <span className="text-ui-lg font-semibold text-cms-text">Collections</span>
-      </PanelHeader>
-      <ScrollArea className="min-h-0 flex-1" viewportClassName="px-2 pb-2">
-        {isLoading ? <p className="px-2 py-3 text-ui text-cms-subtle">Loading collections…</p> : null}
-
-        {groups.map((group) => (
-          // Each category after the first is separated by a hairline so the
-          // groups read as distinct sections rather than one long list.
-          <div className="mt-3 border-t border-cms-line pt-3 space-y-0.5 first:mt-0 first:border-t-0" key={group.group}>
-            <div className={cn(eyebrowClass, "px-2 pb-1.5")}>{group.group}</div>
-            {group.collections.map((collection) => {
-              const active = collection.id === activeCollectionId;
-
-              return (
-                <button
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "grid h-7 pointer-coarse:min-h-10 w-full grid-cols-fill-auto items-center gap-2 rounded-cms px-2 text-left text-ui transition-colors",
-                    // The accent is reserved for actions, so location is carried by
-                    // fill and weight instead.
-                    active ? cn("bg-cms-raised font-medium text-cms-text", forcedCurrentClass) : "text-cms-muted hover:bg-cms-surface hover:text-cms-text",
-                    focusRing
-                  )}
-                  key={collection.id}
-                  onClick={() => onSelectCollection(collection.id)}
-                  type="button"
-                >
-                  <span className="truncate">{collection.label}</span>
-                  <span className={cn("tabular-nums text-cms-subtle", active && "forced-colors:text-[HighlightText]")}>{collection.count}</span>
-                </button>
-              );
-            })}
-          </div>
-        ))}
-      </ScrollArea>
-    </aside>
+    <SitePanel.Root label={`${title}: collections`} title={title}>
+      {isLoading ? <SitePanel.Message>Loading collections…</SitePanel.Message> : null}
+      {groups.map((group) => (
+        <SitePanel.Group key={group.group} title={group.group}>
+          {group.collections.map((collection) => (
+            <SitePanel.Item active={collection.id === activeCollectionId} count={collection.count} key={collection.id} onSelect={() => onSelectCollection(collection.id)}>
+              {collection.label}
+            </SitePanel.Item>
+          ))}
+        </SitePanel.Group>
+      ))}
+    </SitePanel.Root>
   );
 }

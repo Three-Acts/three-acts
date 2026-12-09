@@ -52,7 +52,7 @@ async page => {
 
     // 1. Site settings: Save keeps the status; ⌘S anywhere; JSON-LD @type; Queue / Move to draft / Revert; guard.
     await step('site', async () => {
-      await p.getByRole('button', { name: 'Site', exact: true }).click();
+      await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
       const region = p.getByRole('region', { name: 'Site settings' });
       const handle = p.getByRole('textbox', { name: 'Twitter handle', exact: true });
       await handle.waitFor();
@@ -226,7 +226,7 @@ async page => {
 
     // 3. Redirects: create, edit, duplicate source refused, delete.
     await step('redirects', async () => {
-      await p.getByRole('button', { name: 'Site', exact: true }).click();
+      await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
       await p.getByRole('navigation', { name: 'Site settings sections' }).getByRole('button', { name: 'Redirects', exact: true }).click();
       await p.getByRole('region', { name: 'Redirects' }).waitFor();
       const [resp] = await Promise.all([p.waitForResponse(r => r.url().endsWith('/collections/redirect-rules/records') && r.request().method() === 'POST'), p.getByRole('button', { name: /^New redirect$/ }).click()]);

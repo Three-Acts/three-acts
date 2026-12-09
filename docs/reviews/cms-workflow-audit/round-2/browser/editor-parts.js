@@ -40,7 +40,7 @@ async page => {
     const redirectsBase = `${env.api}/api/cms/collections/redirect-rules/records`;
 
     // Redirects: compound toolbar + editor parts through a local source.
-    await page.getByRole('button', { name: 'Site', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
     await page.getByRole('button', { name: 'Redirects', exact: true }).click();
     const toolbar = page.locator('header').filter({ has: page.getByRole('group', { name: 'Redirects actions', exact: true }) });
     await toolbar.waitFor();
