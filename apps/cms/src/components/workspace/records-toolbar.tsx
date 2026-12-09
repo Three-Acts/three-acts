@@ -11,14 +11,18 @@ import { Button, focusRing, Input, MenuButton, PanelHeader } from "../atoms";
  *
  *   <RecordsToolbar.Root title="Articles">
  *     <RecordsToolbar.Title />
- *     <RecordsToolbar.Actions>
- *       <RecordsToolbar.Search value={…} onChange={…} />
- *       <RecordsToolbar.StartSelection onClick={…} />
- *       <RecordsToolbar.ExportView onClick={…} />
- *       <RecordsToolbar.Import onClick={…} />
- *       <RecordsToolbar.Create label="Article" onClick={…} />
- *     </RecordsToolbar.Actions>
+ *     <RecordsToolbar.BrowseActions
+ *       search={…} onSearch={…} onSelect={…} onExport={…}
+ *       onImport={…}                      // omitted: no Import
+ *       create={{ label: "Article", onClick: … }}
+ *     >
+ *       <RecordViewOptions … />          // Filter & sort, after Search
+ *     </RecordsToolbar.BrowseActions>
  *   </RecordsToolbar.Root>
+ *
+ * Browse mode always uses `BrowseActions`, so every list has the same order
+ * (Search, Filter & sort, Select, Import, Export view, New …). Selection
+ * mode composes `SelectionTitle` and the bulk parts inside `Actions`.
  *
  * Every control is an ordinary Tab stop, Search first: a text field inside a
  * roving toolbar fights the caret keys, and the primary "New …" action must
@@ -40,7 +44,7 @@ export function Root({ children, className, title, ...props }: ComponentPropsWit
 /** The collection heading (normal mode). */
 export function Title({ className, children, ...props }: ComponentPropsWithRef<"h1">) {
   const title = useContext(TitleContext);
-  return <h1 {...props} className={cn("mr-1 shrink-0 truncate text-title font-semibold text-cms-text", className)}>{children ?? title}</h1>;
+  return <h1 {...props} className={cn("m-0 shrink-0 truncate text-title font-semibold text-cms-text", className)}>{children ?? title}</h1>;
 }
 
 /** Selection mode keeps the page heading and adds a live "N selected" count. */
@@ -159,6 +163,41 @@ export function UpdateItems(props: Omit<ComponentPropsWithRef<typeof MenuButton>
 /** A divider before Cancel; hidden on narrow screens, where the row wraps and it would dangle. */
 export function Separator({ className, ...props }: ComponentPropsWithRef<"span">) {
   return <span aria-hidden="true" {...props} className={cn("mx-0.5 hidden h-4 w-px shrink-0 bg-cms-line-strong sm:block", className)} />;
+}
+
+/**
+ * Browse mode's controls in their one order: Search, then `children` (Filter
+ * & sort), Select, Import, Export view and New …. Import and New appear only
+ * when their handlers are given, each on its own: an area can import without
+ * creating (page settings) or create without importing.
+ */
+export function BrowseActions({
+  children,
+  create,
+  onExport,
+  onImport,
+  onSearch,
+  onSelect,
+  search
+}: {
+  children?: ReactNode;
+  create?: { label: string; onClick: () => void } | null;
+  onExport?: () => void;
+  onImport?: (() => void) | null;
+  onSearch: (value: string) => void;
+  onSelect?: () => void;
+  search: string;
+}) {
+  return (
+    <Actions>
+      <Search onChange={onSearch} value={search} />
+      {children}
+      {onSelect ? <StartSelection onClick={onSelect} /> : null}
+      {onImport ? <Import onClick={onImport} /> : null}
+      {onExport ? <ExportView onClick={onExport} /> : null}
+      {create ? <Create label={create.label} onClick={create.onClick} /> : null}
+    </Actions>
+  );
 }
 
 export function Import(props: ActionProps) {
