@@ -14,7 +14,7 @@ import {
   type PublishStatus
 } from "@three-acts/cms-schema";
 import { getServiceClient } from "../supabase";
-import type { CmsBlobStore, CmsDataStore, NewRecordRow, UpdateRecordOptions } from "./store";
+import { cmsBuckets, type CmsBlobStore, type CmsDataStore, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
 
 /** Field types whose backing column is free text and safe to `ilike` search over. */
 const SEARCHABLE_FIELD_TYPES = new Set<CmsField["type"]>(["text", "textarea", "slug"]);
@@ -26,6 +26,9 @@ function requireClient(): SupabaseClient {
   }
   return client;
 }
+
+/** Stored files waiting for the next live publish (`CmsDataStore.queueFileDeletions`). */
+const FILE_DELETIONS_TABLE = "cms_file_deletions";
 
 function resolveSortColumn(collection: CmsCollection, key: string): string {
   const sys = systemColumnsFor(collection);
@@ -301,6 +304,27 @@ export class SupabaseDataStore implements CmsDataStore {
     const byId = new Map(records.map((record) => [record.id, record]));
     return recordIds.map((id) => byId.get(id)).filter((record): record is CmsRecord => Boolean(record));
   }
+
+  // The deletion queue lives in its own table (migration 20261209200000_file-deletions.sql), not the registry.
+  async queueFileDeletions(urls: string[], requestedAt: string): Promise<void> {
+    if (!urls.length) return;
+    const { error } = await this.getClient()
+      .from(FILE_DELETIONS_TABLE)
+      .upsert([...new Set(urls)].map((url) => ({ url, requested_at: requestedAt })), { onConflict: "url", ignoreDuplicates: true });
+    if (error) throw error;
+  }
+
+  async listFileDeletions(): Promise<QueuedFileDeletion[]> {
+    const { data, error } = await this.getClient().from(FILE_DELETIONS_TABLE).select("url, requested_at").order("requested_at").limit(1000);
+    if (error) throw error;
+    return (data ?? []).map((row: { url: string; requested_at: string }) => ({ url: row.url, requestedAt: new Date(row.requested_at).toISOString() }));
+  }
+
+  async dropFileDeletions(urls: string[]): Promise<void> {
+    if (!urls.length) return;
+    const { error } = await this.getClient().from(FILE_DELETIONS_TABLE).delete().in("url", urls);
+    if (error) throw error;
+  }
 }
 
 /** `CmsBlobStore` backed by Supabase Storage. */
@@ -320,5 +344,27 @@ export class SupabaseBlobStore implements CmsBlobStore {
 
     const { data } = client.storage.from(input.bucket).getPublicUrl(input.path);
     return { path: input.path, url: data.publicUrl };
+  }
+
+  locate(url: string): StoredBlob | null {
+    const client = getServiceClient();
+    if (!client) return null;
+    for (const bucket of cmsBuckets()) {
+      // The same public URL `upload` returns, minus the file: supabase-js owns its shape and encoding.
+      const prefix = client.storage.from(bucket).getPublicUrl("_").data.publicUrl.slice(0, -1);
+      if (!url.startsWith(prefix) || url.length === prefix.length) continue;
+      try {
+        return { bucket, path: decodeURI(url.slice(prefix.length)) };
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  async delete(blob: StoredBlob): Promise<void> {
+    // Removing a path that isn't there isn't an error in Supabase Storage.
+    const { error } = await requireClient().storage.from(blob.bucket).remove([blob.path]);
+    if (error) throw error;
   }
 }

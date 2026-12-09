@@ -42,7 +42,17 @@ function daysAgo(days: number): string {
   return new Date(Date.now() - days * 86_400_000).toISOString();
 }
 
-export function createMockPublishing(countPublished: () => { records: number; pages: number }): CmsPublishingAdapter {
+/** Whether the mock has a site to rebuild (Settings → Publishing's deploy scenario). */
+export function mockDeployConfigured(): boolean {
+  return mockSetting(MOCK_DEPLOY_KEY) !== "unconfigured";
+}
+
+/**
+ * `onLive` runs when a production deployment reports READY (any lookup but
+ * by id), with the time it was made: the API collects deleted assets' files
+ * then (apps/api/api/deploy-status.ts).
+ */
+export function createMockPublishing(countPublished: () => { records: number; pages: number }, onLive: (createdAt: number) => void = () => {}): CmsPublishingAdapter {
   const domains: MockDomain[] = [
     { name: "threeacts.dev", apexName: "threeacts.dev", redirect: null, verified: true, configured: true, addedAt: daysAgo(240) },
     { name: "www.threeacts.dev", apexName: "threeacts.dev", redirect: "threeacts.dev", verified: true, configured: true, addedAt: daysAgo(239) }
@@ -83,7 +93,7 @@ export function createMockPublishing(countPublished: () => { records: number; pa
     const readyAt = liveBuild ? (liveBuild.deployment.readyAt ?? liveBuild.deployment.createdAt + BUILD_MS) : null;
     return {
       connected: true,
-      rebuild: mockSetting(MOCK_DEPLOY_KEY) !== "unconfigured",
+      rebuild: mockDeployConfigured(),
       stagingUrl: STAGING_URL,
       status: stagingStatus(states.map(({ state }) => ({ state }))),
       lastPublish: readyAt ? { at: new Date(readyAt).toISOString(), ...countPublished() } : null,
@@ -146,7 +156,7 @@ export function createMockPublishing(countPublished: () => { records: number; pa
     async deploy() {
       const triggeredAt = new Date().toISOString();
       const scenario = mockSetting(MOCK_DEPLOY_KEY);
-      if (scenario === "unconfigured") {
+      if (!mockDeployConfigured()) {
         return delay({ triggered: false, state: "unconfigured" as const, triggeredAt, message: "Set VERCEL_DEPLOY_HOOK_URL to enable publishing." });
       }
       const baselineDeploymentId = deployments[0]?.id;
@@ -163,7 +173,9 @@ export function createMockPublishing(countPublished: () => { records: number; pa
         ? deployments.find(({ id }) => id === query.id)
         : deployments.find(({ createdAt, id }) => id !== query.after && (!query.since || createdAt >= Date.parse(query.since)));
       if (!deployment) return delay<SiteDeployStatus>(query.id ? { state: "unknown", message: "No such deployment." } : { state: "pending", message: "Waiting for the new deployment to register." }, 200);
-      return delay(statusOf(deployment), 200);
+      const status = statusOf(deployment);
+      if (!query.id && status.state === "READY") onLive(deployment.createdAt);
+      return delay(status, 200);
     }
   };
 }

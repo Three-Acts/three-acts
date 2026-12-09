@@ -1,6 +1,7 @@
 import { ApiError, ok, withApi } from "./_lib/http";
 import { requireAuth } from "./_lib/auth";
 import { getDeploymentStatus } from "./_lib/vercel";
+import { collectDeletedFilesQuietly } from "./_lib/cms/service";
 
 const DEPLOYMENT_ID_PATTERN = /^dpl_[A-Za-z0-9]+$/;
 
@@ -16,6 +17,10 @@ const readStringParam = (value: unknown): string | undefined =>
  * GET /api/deploy-status — the project's latest production deployment.
  *
  * Requires publish auth (see `requireAuth`).
+ *
+ * When a production deployment (any lookup but `id`, which may be a preview)
+ * is READY, the live site was rebuilt after it was created: stored files of
+ * assets deleted before then are deleted (`collectDeletedFiles`).
  */
 export default withApi(["GET"], async (request, response) => {
   requireAuth(request);
@@ -32,5 +37,7 @@ export default withApi(["GET"], async (request, response) => {
     throw new ApiError(400, "invalid_query", "since must be a valid date.");
   }
 
-  ok(response, await getDeploymentStatus({ id, after, since }));
+  const status = await getDeploymentStatus({ id, after, since });
+  if (id === undefined && status.state === "READY" && status.createdAt) await collectDeletedFilesQuietly(status.createdAt);
+  ok(response, status);
 }, "required");

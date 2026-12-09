@@ -1,8 +1,8 @@
-import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { CmsError } from "@three-acts/cms-schema";
 import { MAIN_SITE_SLUG, currentSite, currentWorkspace } from "../workspaces";
-import type { CmsBlobStore } from "./store";
+import { cmsBuckets, type CmsBlobStore, type StoredBlob } from "./store";
 
 const CACHE_CONTROL = "public, max-age=31536000, immutable";
 const UPLOAD_EXPIRES_SECONDS = 600;
@@ -46,11 +46,16 @@ export class R2BlobStore implements CmsBlobStore {
     });
   }
 
-  private object(input: { bucket: string; path: string; scope?: "agency" }) {
+  /** The current site's key prefix. Main keeps existing public URLs; other sites get their own namespace. */
+  private sitePrefix(): string {
     const workspace = currentWorkspace()?.key ?? "default";
     const site = currentSite()?.slug ?? MAIN_SITE_SLUG;
-    // Main keeps existing public URLs. Other sites get their own namespace; the agency's own files sit beside them.
-    const prefix = input.scope === "agency" ? "" : site === MAIN_SITE_SLUG ? `${workspace}/` : `${workspace}/sites/${site}/`;
+    return site === MAIN_SITE_SLUG ? `${workspace}/` : `${workspace}/sites/${site}/`;
+  }
+
+  private object(input: { bucket: string; path: string; scope?: "agency" }) {
+    // The agency's own files sit beside the workspaces.
+    const prefix = input.scope === "agency" ? "" : this.sitePrefix();
     const path = `${prefix}${input.bucket}/${input.path}`;
     const url = `${this.origin}/${path.split("/").map(encodeURIComponent).join("/")}`;
     return { path, url };
@@ -80,6 +85,30 @@ export class R2BlobStore implements CmsBlobStore {
       signableHeaders: new Set([...Object.keys(headers).map((name) => name.toLowerCase()), "content-length"])
     });
     return { ...object, uploadUrl, headers };
+  }
+
+  /**
+   * Only this site's files in a CMS bucket: the key must be the site prefix,
+   * then a CMS bucket. Another site's files (`<workspace>/sites/...` under
+   * main) and agency files fail that, so they're never located.
+   */
+  locate(url: string): StoredBlob | null {
+    if (!url.startsWith(`${this.origin}/`)) return null;
+    let key: string;
+    try {
+      key = url.slice(this.origin.length + 1).split("/").map(decodeURIComponent).join("/");
+    } catch {
+      return null;
+    }
+    const prefix = this.sitePrefix();
+    if (!key.startsWith(prefix) || key.split("/").includes("..")) return null;
+    const [bucket, ...rest] = key.slice(prefix.length).split("/");
+    return cmsBuckets().has(bucket) && rest.length && rest.every(Boolean) ? { bucket: this.bucket, path: key } : null;
+  }
+
+  async delete(blob: StoredBlob): Promise<void> {
+    // S3 and R2 answer a delete of a missing key with success.
+    await this.client.send(new DeleteObjectCommand({ Bucket: blob.bucket, Key: blob.path }));
   }
 
   async upload(input: Parameters<CmsBlobStore["upload"]>[0]) {

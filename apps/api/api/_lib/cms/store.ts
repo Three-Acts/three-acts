@@ -1,4 +1,4 @@
-import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
+import { collectionRegistry, type CmsCollection, type CmsRecord, type CmsRecordValue, type ListRecordsOptions, type ListRecordsResult, type PublishStatus } from "@three-acts/cms-schema";
 
 /**
  * Server-side storage contracts for the CMS API, deliberately provider-agnostic.
@@ -19,6 +19,9 @@ import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, List
  * snapshots ignore it.
  */
 export type UpdateRecordOptions = { liveValuesPatch?: Record<string, CmsRecordValue> };
+
+/** A stored file waiting to be deleted once a publish made after `requestedAt` is live. */
+export type QueuedFileDeletion = { url: string; requestedAt: string };
 
 /** A row to insert. `createdAt` defaults to now. */
 export type NewRecordRow = { publishStatus: PublishStatus; values: Record<string, CmsRecordValue>; createdAt?: string };
@@ -73,6 +76,16 @@ export interface CmsDataStore {
    * in the same order as `recordIds`, silently skipping unknown ids.
    */
   setPublishStatus(collection: CmsCollection, recordIds: string[], status: PublishStatus): Promise<CmsRecord[]>;
+
+  /**
+   * The site's queue of stored files to delete (`collectDeletedFiles` in
+   * service.ts): an asset deleted from the library keeps its file until a
+   * publish made after the delete is live. Queuing a URL that's already
+   * queued keeps its earlier time.
+   */
+  queueFileDeletions(urls: string[], requestedAt: string): Promise<void>;
+  listFileDeletions(): Promise<QueuedFileDeletion[]>;
+  dropFileDeletions(urls: string[]): Promise<void>;
 }
 
 type BlobLocation = {
@@ -85,9 +98,25 @@ type BlobLocation = {
 type BlobReference = { path: string; url: string };
 type BlobUploadTarget = BlobReference & { uploadUrl: string; headers: Record<string, string> };
 
+/** Where a stored file lives, in the blob store's own terms. */
+export type StoredBlob = { bucket: string; path: string };
+
 export interface CmsBlobStore {
   readonly name: string;
 
   upload(input: BlobLocation & { data: Buffer }): Promise<BlobReference>;
   prepareUpload?(input: BlobLocation & { size: number }): Promise<BlobUploadTarget>;
+  /**
+   * The stored file a public URL points at, when it's this store's file in
+   * one of the CMS buckets for the current site; `null` for anything else (an
+   * outside link, another site's file), which is never deleted.
+   */
+  locate(url: string): StoredBlob | null;
+  /** Deletes a stored file. A file that's already gone counts as deleted. */
+  delete(blob: StoredBlob): Promise<void>;
+}
+
+/** The buckets CMS fields upload into: the only ones a CMS delete may touch. */
+export function cmsBuckets(): Set<string> {
+  return new Set(collectionRegistry.flatMap((collection) => collection.fields.flatMap((field) => ("bucket" in field && typeof field.bucket === "string" ? [field.bucket] : []))));
 }
