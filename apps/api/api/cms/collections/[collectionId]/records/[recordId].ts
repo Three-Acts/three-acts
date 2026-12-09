@@ -36,4 +36,4 @@ export default withApi(["GET", "PUT", "DELETE"], async (request, response) => {
   }
 
   ok(response, await saveRecord(collectionId, recordId, body.record, body.expectedModifiedAt));
-});
+}, "required");

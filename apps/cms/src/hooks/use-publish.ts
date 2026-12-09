@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from "react";
-import { useCmsBackend } from "../cms/backend-context";
+import { useCmsConnection } from "../cms/backend-context";
 import { describeCmsError } from "../cms/errors";
-import { apiFetch } from "../lib/api-client";
 
 type DeployTrigger = {
   triggered: boolean;
@@ -42,7 +41,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * failed rebuild remains recoverable even when the publish queue is empty.
  */
 export function usePublish({ beforePublish, onPublished }: { beforePublish?: () => Promise<unknown>; onPublished?: () => void } = {}) {
-  const backend = useCmsBackend();
+  const { backend, apiFetch } = useCmsConnection();
   const [isPublishing, setIsPublishing] = useState(false);
   const [progress, setProgress] = useState<PublishProgress | null>(null);
   const isPublishingRef = useRef(false);
@@ -127,7 +126,7 @@ export function usePublish({ beforePublish, onPublished }: { beforePublish?: () 
       isPublishingRef.current = false;
       setIsPublishing(false);
     }
-  }, [backend, beforePublish, onPublished]);
+  }, [apiFetch, backend, beforePublish, onPublished]);
 
   const publish = useCallback(() => run(true), [run]);
   const retryDeployment = useCallback(() => run(false), [run]);

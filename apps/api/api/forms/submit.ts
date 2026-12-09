@@ -1,29 +1,30 @@
 import { isHoneypotTripped, leadScore, validateSubmission, type FormSubmission } from "@three-acts/forms";
 import { ApiError, json, ok, readJsonBody, withApi } from "../_lib/http";
 import { createSystemRecord, updateSystemRecord } from "../_lib/cms/service";
+import { currentWorkspace } from "../_lib/workspaces";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_PER_WINDOW = 5;
 
-// In-memory per-process rate limit: lowercased email -> submission
+// In-memory per-process rate limit: workspace and lowercased email -> submission
 // timestamps still inside the current window. Resets on restart and isn't
 // shared across serverless instances — fine as a light deterrent, not a
 // hard guarantee. Module-level so it survives across requests handled by
 // the same warm process/dev server.
-const submissionTimestampsByEmail = new Map<string, number[]>();
+const submissionTimestamps = new Map<string, number[]>();
 
 function isRateLimited(email: string): boolean {
-  const key = email.toLowerCase();
+  const key = `${currentWorkspace()?.slug ?? "default"}:${email.toLowerCase()}`;
   const now = Date.now();
-  const recent = (submissionTimestampsByEmail.get(key) ?? []).filter((timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS);
+  const recent = (submissionTimestamps.get(key) ?? []).filter((timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS);
 
   if (recent.length >= RATE_LIMIT_MAX_PER_WINDOW) {
-    submissionTimestampsByEmail.set(key, recent);
+    submissionTimestamps.set(key, recent);
     return true;
   }
 
   recent.push(now);
-  submissionTimestampsByEmail.set(key, recent);
+  submissionTimestamps.set(key, recent);
   return false;
 }
 
@@ -90,4 +91,4 @@ export default withApi(["POST"], async (request, response) => {
   await updateSystemRecord("form-submissions", created.id, { submissionId });
 
   json(response, 201, { ok: true, data: { received: true, submissionId } });
-});
+}, "required");

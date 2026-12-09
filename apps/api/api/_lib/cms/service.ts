@@ -1,6 +1,8 @@
+import { randomUUID } from "node:crypto";
 import {
   CmsError,
   MAX_ASSET_UPLOAD_BYTES,
+  MAX_DIRECT_ASSET_UPLOAD_BYTES,
   applyComputedFields,
   assertReferencesKept,
   canCreateRecords,
@@ -23,6 +25,8 @@ import {
   type CmsRecordValue,
   type ListRecordsOptions,
   type ListRecordsResult,
+  type PrepareAssetUploadBody,
+  type PreparedAssetUpload,
   type PublishStatus,
   type UploadAssetBody
 } from "@three-acts/cms-schema";
@@ -413,7 +417,12 @@ export async function importRecords(collectionId: string, rows: Array<Record<str
   return getDataStore().insertRecords(collection, prepared);
 }
 
-export async function uploadAsset(collectionId: string, fieldKey: string, body: UploadAssetBody): Promise<AssetUploadResult> {
+function assetLocation(
+  collectionId: string,
+  fieldKey: string,
+  body: UploadAssetBody | PrepareAssetUploadBody,
+  byteLimit: number
+) {
   const collection = assertCanCreate(assertWritable(getCollectionOrThrow(collectionId)));
   const field = resolveFieldPath(collection.fields, fieldKey);
 
@@ -426,30 +435,52 @@ export async function uploadAsset(collectionId: string, fieldKey: string, body: 
   }
   const bucket = (field as { bucket: string }).bucket;
 
-  if (!body || typeof body.fileName !== "string" || !body.fileName.trim()) {
+  if (!body || typeof body.fileName !== "string" || !body.fileName.trim() || body.fileName.length > 255) {
     throw new CmsError("validation", "fileName is required.");
   }
-  if (typeof body.size !== "number" || !Number.isFinite(body.size) || body.size <= 0) {
-    throw new CmsError("validation", "size must be a positive number.");
+  if (!Number.isSafeInteger(body.size) || body.size <= 0) {
+    throw new CmsError("validation", "size must be a positive whole number.");
+  }
+  const contentType = typeof body.contentType === "string" && body.contentType
+    ? body.contentType.trim().toLowerCase()
+    : "application/octet-stream";
+  if (!/^[\w!#$&^.+-]+\/[\w!#$&^.+-]+$/.test(contentType)) {
+    throw new CmsError("validation", "contentType must be a media type.");
   }
   if (
     (field.type === "image" || field.type === "image-gallery") &&
-    (typeof body.contentType !== "string" || !body.contentType.startsWith("image/"))
+    !contentType.startsWith("image/")
   ) {
     throw new CmsError("validation", `${field.label} only accepts images.`);
   }
-  if (field.type === "video" && (typeof body.contentType !== "string" || !body.contentType.startsWith("video/"))) {
+  if (field.type === "video" && !contentType.startsWith("video/")) {
     throw new CmsError("validation", `${field.label} only accepts videos.`);
   }
-  if (
-    (field.type === "video" || field.type === "file" || field.type === "link") &&
-    !matchesAcceptMetadata(body.fileName, typeof body.contentType === "string" ? body.contentType : "", field.accept)
-  ) {
+  if (!matchesAcceptMetadata(body.fileName, contentType, field.accept)) {
     throw new CmsError("validation", `${field.label} does not accept this file type.`);
   }
-  if (body.size > MAX_ASSET_UPLOAD_BYTES) {
-    throw new CmsError("validation", `File exceeds the ${MAX_ASSET_UPLOAD_BYTES} byte upload limit.`);
+  if (body.size > byteLimit) {
+    throw new CmsError("validation", `File exceeds the ${byteLimit / (1024 * 1024)} MiB upload limit.`);
   }
+
+  const safeName = sanitizeFileName(body.fileName);
+  const safeField = fieldKey.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const path = `${collection.tableName}/${safeField}/${randomUUID()}-${safeName}`;
+  return { bucket, path, contentType };
+}
+
+export async function prepareAssetUpload(collectionId: string, fieldKey: string, body: PrepareAssetUploadBody): Promise<PreparedAssetUpload> {
+  const store = getBlobStore();
+  const byteLimit = store.prepareUpload ? MAX_DIRECT_ASSET_UPLOAD_BYTES : MAX_ASSET_UPLOAD_BYTES;
+  const location = assetLocation(collectionId, fieldKey, body, byteLimit);
+  if (!store.prepareUpload) return { mode: "bridge" };
+
+  const { path, url, uploadUrl, headers } = await store.prepareUpload({ ...location, size: body.size });
+  return { mode: "direct", uploadUrl, headers, asset: { path, url, fileName: body.fileName, size: body.size } };
+}
+
+export async function uploadAsset(collectionId: string, fieldKey: string, body: UploadAssetBody): Promise<AssetUploadResult> {
+  const location = assetLocation(collectionId, fieldKey, body, MAX_ASSET_UPLOAD_BYTES);
   if (typeof body.data !== "string" || !body.data) {
     throw new CmsError("validation", "data is required.");
   }
@@ -461,15 +492,11 @@ export async function uploadAsset(collectionId: string, fieldKey: string, body: 
     throw new CmsError("validation", "data must be base64-encoded.");
   }
 
-  if (buffer.length === 0 || buffer.length > MAX_ASSET_UPLOAD_BYTES) {
-    throw new CmsError("validation", `File exceeds the ${MAX_ASSET_UPLOAD_BYTES} byte upload limit.`);
+  if (buffer.length !== body.size) {
+    throw new CmsError("validation", "File data does not match the declared size.");
   }
 
-  const safeName = sanitizeFileName(body.fileName);
-  const path = `${collection.tableName}/${fieldKey.replace(/[^a-zA-Z0-9._-]/g, "_")}/${Date.now()}-${safeName}`;
-  const contentType = typeof body.contentType === "string" && body.contentType ? body.contentType : "application/octet-stream";
-
-  const uploaded = await getBlobStore().upload({ bucket, path, contentType, data: buffer });
+  const uploaded = await getBlobStore().upload({ ...location, data: buffer });
 
   return { path: uploaded.path, url: uploaded.url, fileName: body.fileName, size: buffer.length };
 }

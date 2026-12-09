@@ -1,6 +1,7 @@
 import type { ListRecordsOptions } from "@three-acts/cms-schema";
 import { ApiError, ok, withApi } from "../../../_lib/http";
 import { listPublishedRecords } from "../../../_lib/cms/service";
+import { workspacesEnabled } from "../../../_lib/workspaces";
 
 const MAX_LIMIT = 500;
 
@@ -49,6 +50,6 @@ export default withApi(["GET"], async (request, response) => {
     offset
   };
 
-  response.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
+  if (!workspacesEnabled()) response.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
   ok(response, await listPublishedRecords(collectionId, options));
-});
+}, "required");

@@ -6,4 +6,4 @@ import { listCollections } from "../_lib/cms/service";
 export default withApi(["GET"], async (request, response) => {
   requireAuth(request);
   ok(response, await listCollections());
-});
+}, "required");

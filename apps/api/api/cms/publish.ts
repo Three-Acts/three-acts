@@ -14,4 +14,4 @@ export default withApi(["POST"], async (request, response) => {
   requireAuth(request);
   const body = readJsonBody<PublishBody>(request);
   ok(response, await publishQueued(body.collectionId));
-});
+}, "required");

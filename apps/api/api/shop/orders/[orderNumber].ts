@@ -25,4 +25,4 @@ export default withApi(["GET"], async (request, response) => {
   }
 
   ok(response, { order });
-});
+}, "required");

@@ -56,4 +56,4 @@ export default withApi(["POST"], async (request, response) => {
   });
 
   ok<ValidateDiscountResponse>(response, { valid: true, discount: lookup.discount, breakdown });
-});
+}, "required");

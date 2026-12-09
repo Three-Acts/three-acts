@@ -1,5 +1,5 @@
 import { ApiRequestError } from "@three-acts/utils";
-import { CmsError, cmsApiPaths, listRecordsQuery, MAX_ASSET_UPLOAD_BYTES } from "./types";
+import { CmsError, cmsApiPaths, listRecordsQuery, MAX_DIRECT_ASSET_UPLOAD_BYTES } from "./types";
 import type {
   AssetUploadResult,
   CmsBackend,
@@ -11,6 +11,8 @@ import type {
   ImportRecordsBody,
   ListRecordsOptions,
   ListRecordsResult,
+  PrepareAssetUploadBody,
+  PreparedAssetUpload,
   PublishBody,
   PublishStatus,
   SaveRecordBody,
@@ -88,6 +90,26 @@ function readFileAsBase64(file: File): Promise<string> {
   });
 }
 
+async function putAsset(target: Extract<PreparedAssetUpload, { mode: "direct" }>, file: File): Promise<AssetUploadResult> {
+  let response: Response;
+  try {
+    response = await fetch(target.uploadUrl, {
+      method: "PUT",
+      headers: target.headers,
+      body: file,
+      credentials: "omit",
+      redirect: "error",
+      signal: AbortSignal.timeout(10 * 60 * 1000)
+    });
+  } catch {
+    throw new CmsError("unavailable", "Could not upload to Cloudflare. Check your connection and try again.");
+  }
+  if (!response.ok) {
+    throw new CmsError("unavailable", `Cloudflare did not accept the upload (HTTP ${response.status}). Try again.`);
+  }
+  return target.asset;
+}
+
 /**
  * Backend that talks to `apps/api/api/cms/*` (see `cmsApiPaths` in
  * `@three-acts/cms-schema`) through the injected `apiFetch`, which already
@@ -153,21 +175,22 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
 
     storage: {
       async uploadAsset(collectionId: string, fieldKey: string, file: File): Promise<AssetUploadResult> {
-        if (file.size > MAX_ASSET_UPLOAD_BYTES) {
-          const limitMb = (MAX_ASSET_UPLOAD_BYTES / (1024 * 1024)).toFixed(0);
-          const fileMb = (file.size / (1024 * 1024)).toFixed(1);
-          throw new CmsError("validation", `${file.name} is ${fileMb}MB, which is over the ${limitMb}MB upload limit.`);
+        if (file.size > MAX_DIRECT_ASSET_UPLOAD_BYTES) {
+          throw new CmsError("validation", `${file.name} exceeds the 100 MiB upload limit.`);
         }
 
-        const data = await readFileAsBase64(file);
-        const body: UploadAssetBody = {
+        const path = cmsApiPaths.asset(collectionId, fieldKey);
+        const metadata = {
           fileName: file.name,
           contentType: file.type || "application/octet-stream",
-          size: file.size,
-          data
+          size: file.size
         };
+        const prepare: PrepareAssetUploadBody = { ...metadata, mode: "prepare" };
+        const target = await cmsRequest<PreparedAssetUpload>(path, jsonInit(prepare));
+        if (target.mode === "direct") return putAsset(target, file);
 
-        return cmsRequest<AssetUploadResult>(cmsApiPaths.asset(collectionId, fieldKey), jsonInit(body));
+        const body: UploadAssetBody = { ...metadata, data: await readFileAsBase64(file) };
+        return cmsRequest<AssetUploadResult>(path, jsonInit(body));
       }
     }
   };

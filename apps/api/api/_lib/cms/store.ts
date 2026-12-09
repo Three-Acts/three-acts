@@ -75,8 +75,13 @@ export interface CmsDataStore {
   setPublishStatus(collection: CmsCollection, recordIds: string[], status: PublishStatus): Promise<CmsRecord[]>;
 }
 
+type BlobLocation = { bucket: string; path: string; contentType: string };
+type BlobReference = { path: string; url: string };
+type BlobUploadTarget = BlobReference & { uploadUrl: string; headers: Record<string, string> };
+
 export interface CmsBlobStore {
   readonly name: string;
 
-  upload(input: { bucket: string; path: string; contentType: string; data: Buffer }): Promise<{ path: string; url: string }>;
+  upload(input: BlobLocation & { data: Buffer }): Promise<BlobReference>;
+  prepareUpload?(input: BlobLocation & { size: number }): Promise<BlobUploadTarget>;
 }

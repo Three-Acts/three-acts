@@ -1,6 +1,7 @@
 import { isPermanentRedirectCode } from "@three-acts/cms-schema";
 import { ok, withApi } from "../_lib/http";
 import { findRecords } from "../_lib/cms/service";
+import { workspacesEnabled } from "../_lib/workspaces";
 
 type RedirectStatusCode = 301 | 302 | 307 | 308;
 
@@ -38,6 +39,6 @@ export default withApi(["GET"], async (_request, response) => {
     };
   });
 
-  response.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
+  if (!workspacesEnabled()) response.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
   ok(response, { redirects });
-});
+}, "required");

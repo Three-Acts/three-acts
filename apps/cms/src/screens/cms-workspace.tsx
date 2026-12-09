@@ -8,9 +8,10 @@ import { singularize } from "../lib/format";
 import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
 import { useCmsBackend } from "../cms/backend-context";
-import { ConfirmDialog, focusRing, Select, useToast } from "../components/atoms";
+import { ConfirmDialog, focusRing, Select, ToastProvider, useToast } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable, TopBar } from "../components/workspace";
 import type { WorkspaceTab } from "../components/workspace";
+import type { WorkspaceSwitcher } from "../components/workspace/top-bar";
 import { RecordResultCount, RecordViewOptions } from "../components/workspace/record-filters";
 // Not needed for the first paint: settings screens and the CSV import dialog load on demand.
 const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
@@ -57,13 +58,21 @@ const settingsFallback = (
  * list, record session) and navigation safety in `NavigationGuardProvider`;
  * this screen only composes the regions that read them.
  */
-export function CmsWorkspace({ onSignOut, user }: { onSignOut: () => Promise<void>; user: AuthUser }) {
+type CmsWorkspaceProps = {
+  onSignOut: () => Promise<void>;
+  user: AuthUser;
+  workspaceSwitcher?: WorkspaceSwitcher;
+};
+
+export function CmsWorkspace(props: CmsWorkspaceProps) {
   return (
-    <WorkspaceProvider>
-      <NavigationGuardProvider>
-        <WorkspaceScreen onSignOut={onSignOut} user={user} />
-      </NavigationGuardProvider>
-    </WorkspaceProvider>
+    <ToastProvider>
+      <WorkspaceProvider>
+        <NavigationGuardProvider>
+          <WorkspaceScreen {...props} />
+        </NavigationGuardProvider>
+      </WorkspaceProvider>
+    </ToastProvider>
   );
 }
 
@@ -83,7 +92,7 @@ function skipTo(event: { preventDefault: () => void }, selector: string) {
   document.querySelector<HTMLElement>(selector)?.focus();
 }
 
-function WorkspaceScreen({ onSignOut, user }: { onSignOut: () => Promise<void>; user: AuthUser }) {
+function WorkspaceScreen({ onSignOut, user, workspaceSwitcher }: CmsWorkspaceProps) {
   const { actions } = useWorkspace();
   const { guard, isSettingsDirty, setSettingsDirty } = useNavigationGuard();
   const activeCollection = useCollections(selectActive);
@@ -124,6 +133,11 @@ function WorkspaceScreen({ onSignOut, user }: { onSignOut: () => Promise<void>; 
     return Promise.resolve();
   }
 
+  const guardedSwitcher = workspaceSwitcher && {
+    ...workspaceSwitcher,
+    onChange: (slug: string) => guard(() => workspaceSwitcher.onChange(slug))
+  };
+
   return (
     // scroll-pt: caret and focus scrolling keep content clear of the pinned one-line record header.
     <div className={cn("cms-workspace flex h-dvh flex-col bg-cms-bg text-ui text-cms-text", scrollAway && "scroll-pt-16 overflow-y-auto")}>
@@ -155,7 +169,7 @@ function WorkspaceScreen({ onSignOut, user }: { onSignOut: () => Promise<void>; 
       <ErrorToasts />
       <NoticeToasts />
       <BulkIssueToast />
-      <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} user={user} />
+      <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} user={user} workspaceSwitcher={guardedSwitcher} />
       {activeTab === "cms" ? <MobileCollectionPicker /> : null}
       <div className={cn("flex min-h-0", scrollAway ? "flex-none" : "flex-1")}>
         {activeTab === "cms" ? <Sidebar /> : null}

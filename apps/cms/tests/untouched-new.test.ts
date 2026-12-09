@@ -72,13 +72,13 @@ function backend() {
   return { data, rows, deleted };
 }
 
-async function startWithAbandonedNew() {
+async function startWithAbandonedNew(workspaceSlug?: string) {
   const locks = fakeLocks();
   Object.defineProperty(globalThis, "navigator", { configurable: true, value: { locks } });
   const storage = memoryStorage();
   setTabStorage(storage);
   const { data, rows, deleted } = backend();
-  const first = createWorkspaceController({ data, storage: {} as CmsStorageAdapter });
+  const first = createWorkspaceController({ data, storage: {} as CmsStorageAdapter }, workspaceSlug);
   first.actions.collections.load();
   await tick();
   await first.actions.session.create(); // then the tab reloads: no Back, no switch, no shutdown
@@ -178,4 +178,23 @@ test("an editor that opened the New row in another tab keeps it when the creator
   assert.deepEqual(deleted, [], "cleanup must defer while another tab holds the editor claim");
   assert.equal(rows.length, 1);
   await second.actions.session.shutdown();
+});
+
+
+test("an abandoned draft marker only applies to its original workspace", async (t) => {
+  t.after(() => { Reflect.deleteProperty(globalThis, "sessionStorage"); Reflect.deleteProperty(globalThis, "navigator"); });
+  const alpha = await startWithAbandonedNew("alpha");
+  alpha.locks.releaseAll();
+
+  const beta = backend();
+  await beta.data.createRecord("faqs", {});
+  const betaController = createWorkspaceController({ data: beta.data, storage: {} as CmsStorageAdapter }, "beta");
+  await betaController.actions.session.discardAbandonedNew();
+  assert.equal(beta.rows[0]?.id, "new1");
+  assert.deepEqual(beta.deleted, []);
+
+  const alphaController = createWorkspaceController({ data: alpha.data, storage: {} as CmsStorageAdapter }, "alpha");
+  await alphaController.actions.session.discardAbandonedNew();
+  assert.deepEqual(alpha.deleted, ["new1"]);
+  assert.equal(alpha.storage.items.size, 0);
 });

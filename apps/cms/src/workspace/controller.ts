@@ -103,7 +103,7 @@ export type WorkspaceController = {
 
 export const WorkspaceContext = createContext<WorkspaceController | null>(null);
 
-export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "storage">): WorkspaceController {
+export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "storage">, workspaceSlug?: string): WorkspaceController {
   const store = createStore(createInitialState());
   // Search matches references by the names the table shows (cached labels for this backend).
   const selectors = createSelectors((field, value) =>
@@ -115,7 +115,7 @@ export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "st
   const deps = { store, data: backend.data, storage: backend.storage, selectors, setError, setNotice, refreshCollections };
 
   const writer = createRecordListWriter(deps);
-  const session = createRecordSession(deps, writer);
+  const session = createRecordSession(deps, writer, workspaceSlug);
   const list = createRecordList(deps, session, writer);
   const collections = createCollections({ store, data: backend.data, setError, refresh: refreshCollections }, session);
 

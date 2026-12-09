@@ -168,26 +168,26 @@ const UNTOUCHED_NEW_KEY = "three-acts:cms-untouched-new:v1";
 type RememberedNew = { collectionId: string; recordId: string; modifiedAt: string };
 
 /** Browser session storage survives a reload but is not shared with sibling tabs. */
-function rememberUntouchedNew(next: { collectionId: string; recordId: string; modifiedAt?: string } | null) {
+function rememberUntouchedNew(key: string, next: { collectionId: string; recordId: string; modifiedAt?: string } | null) {
   try {
-    if (next?.modifiedAt) globalThis.sessionStorage?.setItem(UNTOUCHED_NEW_KEY, JSON.stringify(next));
-    else if (!next) globalThis.sessionStorage?.removeItem(UNTOUCHED_NEW_KEY);
+    if (next?.modifiedAt) globalThis.sessionStorage?.setItem(key, JSON.stringify(next));
+    else if (!next) globalThis.sessionStorage?.removeItem(key);
   } catch {
     // ignore
   }
 }
 
-function forgetUntouchedNew(recordId: string) {
+function forgetUntouchedNew(key: string, recordId: string) {
   try {
-    if (readUntouchedNew()?.recordId === recordId) globalThis.sessionStorage?.removeItem(UNTOUCHED_NEW_KEY);
+    if (readUntouchedNew(key)?.recordId === recordId) globalThis.sessionStorage?.removeItem(key);
   } catch {
     // ignore
   }
 }
 
-function readUntouchedNew(): RememberedNew | null {
+function readUntouchedNew(key: string): RememberedNew | null {
   try {
-    const raw = globalThis.sessionStorage?.getItem(UNTOUCHED_NEW_KEY);
+    const raw = globalThis.sessionStorage?.getItem(key);
     const parsed = raw ? (JSON.parse(raw) as Partial<RememberedNew>) : null;
     return parsed && typeof parsed.collectionId === "string" && typeof parsed.recordId === "string" && typeof parsed.modifiedAt === "string"
       ? { collectionId: parsed.collectionId, recordId: parsed.recordId, modifiedAt: parsed.modifiedAt }
@@ -206,7 +206,7 @@ const hasBrowserLocks = () => typeof navigator !== "undefined" && Boolean(naviga
  * is duplicated; the lock prevents cleanup from deleting a record still open
  * in another tab. Browsers without Web Locks skip startup deletion safely.
  */
-async function claimRecord(recordId: string, mode: "shared" | "exclusive", ifAvailable: boolean): Promise<NewRecordClaim> {
+async function claimRecord(lockName: string, mode: "shared" | "exclusive", ifAvailable: boolean): Promise<NewRecordClaim> {
   const locks = typeof navigator !== "undefined" ? navigator.locks : undefined;
   if (!locks) return { acquired: false, release: () => undefined, done: Promise.resolve() };
 
@@ -214,7 +214,7 @@ async function claimRecord(recordId: string, mode: "shared" | "exclusive", ifAva
   let resolveClaim!: (claim: Omit<NewRecordClaim, "done">) => void;
   const held = new Promise<void>((resolve) => { resolveHeld = resolve; });
   const claim = new Promise<Omit<NewRecordClaim, "done">>((resolve) => { resolveClaim = resolve; });
-  const done = locks.request(`three-acts:cms:record:${recordId}`, { mode, ifAvailable }, async (lock) => {
+  const done = locks.request(lockName, { mode, ifAvailable }, async (lock) => {
     if (!lock) {
       resolveClaim({ acquired: false, release: () => undefined });
       return;
@@ -250,8 +250,15 @@ function outcomeOf(error: unknown): SaveOutcome {
   return "failed";
 }
 
-export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: (collectionId: string, record: CmsRecord) => void; setRecords: (collectionId: string, records: CmsRecord[]) => void }): RecordSession {
+export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: (collectionId: string, record: CmsRecord) => void; setRecords: (collectionId: string, records: CmsRecord[]) => void }, workspaceSlug?: string): RecordSession {
   const { store, data, storage, selectors, setError, refreshCollections } = deps;
+  // Draft markers survive reloads and Web Locks can outlive one editor. Always tag both with the workspace.
+  const namespace = workspaceSlug && workspaceSlug !== "default" ? `:${workspaceSlug}` : "";
+  const untouchedNewKey = `${UNTOUCHED_NEW_KEY}${namespace}`;
+  function claimWorkspaceRecord(recordId: string, mode: "shared" | "exclusive", ifAvailable: boolean) {
+    return claimRecord(`three-acts:cms:record${namespace}:${recordId}`, mode, ifAvailable);
+  }
+
   let viewGeneration = 0;
   let createInFlight = false;
   let savesInFlight = 0;
@@ -275,10 +282,10 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     const had = untouchedNew !== null;
     if (!next) {
       untouchedNew = null;
-      if (had) rememberUntouchedNew(null);
+      if (had) rememberUntouchedNew(untouchedNewKey, null);
       return;
     }
-    return claimRecord(next.recordId, "shared", true).then((claim) => {
+    return claimWorkspaceRecord(next.recordId, "shared", true).then((claim) => {
       if (claim.acquired) {
         releaseRecordClaim?.();
         releaseRecordClaim = claim.release;
@@ -288,7 +295,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
       untouchedNew = { collectionId: next.collectionId, recordId: next.recordId, modifiedAt: next.modifiedAt ?? "" };
       // Keep same-tab Back cleanup even in browsers without Web Locks. Startup
       // cleanup still refuses to delete without an exclusive ownership claim.
-      rememberUntouchedNew(next);
+      rememberUntouchedNew(untouchedNewKey, next);
     });
   }
   /** Focus to place when the opened record's editor mounts. */
@@ -415,9 +422,9 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
         claimedRecordId = null;
         await released;
       }
-      const claim = await claimRecord(target.recordId, "exclusive", true);
+      const claim = await claimWorkspaceRecord(target.recordId, "exclusive", true);
       if (!claim.acquired) {
-        forgetUntouchedNew(target.recordId);
+        forgetUntouchedNew(untouchedNewKey, target.recordId);
         if (untouchedNew?.recordId === target.recordId) untouchedNew = null;
         return;
       }
@@ -425,13 +432,13 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     }
     try {
       const current = await data.getRecord(target.collectionId, target.recordId);
-      const expectedModifiedAt = target.modifiedAt || readUntouchedNew()?.modifiedAt;
+      const expectedModifiedAt = target.modifiedAt || readUntouchedNew(untouchedNewKey)?.modifiedAt;
       if (!expectedModifiedAt || current.modifiedAt !== expectedModifiedAt || current.liveValues) {
-        forgetUntouchedNew(target.recordId);
+        forgetUntouchedNew(untouchedNewKey, target.recordId);
         return;
       }
       await data.deleteRecord(target.collectionId, target.recordId);
-      forgetUntouchedNew(target.recordId);
+      forgetUntouchedNew(untouchedNewKey, target.recordId);
       invalidateReferenceLabels(target.collectionId);
       invalidateReferenceUses(target.collectionId);
       if (meta.isCurrentCollection(target.collectionId)) {
@@ -443,7 +450,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
       // Best effort: an untouched empty record left behind is harmless.
     } finally {
       if (untouchedNew?.recordId === target.recordId) untouchedNew = null;
-      if (readUntouchedNew()?.recordId === target.recordId) forgetUntouchedNew(target.recordId);
+      if (readUntouchedNew(untouchedNewKey)?.recordId === target.recordId) forgetUntouchedNew(untouchedNewKey, target.recordId);
       claimRelease?.();
       if (claimedRecordId === target.recordId) {
         releaseRecordClaim?.();
@@ -646,9 +653,9 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
 
   const actions: RecordSessionActions = {
     async discardAbandonedNew() {
-      const left = readUntouchedNew();
+      const left = readUntouchedNew(untouchedNewKey);
       if (!left) return;
-      const claim = await claimRecord(left.recordId, "exclusive", true);
+      const claim = await claimWorkspaceRecord(left.recordId, "exclusive", true);
       // An active editor still owns this untouched record, including when the
       // browser cloned its sessionStorage into a duplicated tab.
       if (!claim.acquired) return;
@@ -656,7 +663,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
         const record = await data.getRecord(left.collectionId, left.recordId);
         // Edited (even elsewhere) or live since: it is somebody's work now.
         if (record.modifiedAt !== left.modifiedAt || record.liveValues) {
-          forgetUntouchedNew(left.recordId);
+          forgetUntouchedNew(untouchedNewKey, left.recordId);
           return;
         }
         await discardUntouched(left, claim.release);
@@ -690,7 +697,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
       const key = recordKey({ collectionId, recordId });
       const read = async () => {
         if (claimedRecordId !== recordId) {
-          const claim = await claimRecord(recordId, "shared", false);
+          const claim = await claimWorkspaceRecord(recordId, "shared", false);
           if (!active || !meta.isCurrentRecord(collectionId, recordId)) {
             claim.release();
             return null;

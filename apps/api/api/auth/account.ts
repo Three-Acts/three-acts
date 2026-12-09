@@ -17,4 +17,4 @@ export default withApi(["GET", "PUT"], async (request, response) => {
 
   const body = readJsonBody<UpdateAccountRequest>(request);
   ok(response, await updateAccount(user, body));
-});
+}, "required");

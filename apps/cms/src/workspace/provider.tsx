@@ -1,5 +1,5 @@
 import { useEffect, useMemo, type ReactNode } from "react";
-import { useCmsBackend } from "../cms/backend-context";
+import { useCmsConnection } from "../cms/backend-context";
 import { selectIsDirty } from "./state";
 import { useStoreSelector } from "./store";
 import { createWorkspaceController, WorkspaceContext, type WorkspaceController } from "./controller";
@@ -13,8 +13,9 @@ import { createWorkspaceController, WorkspaceContext, type WorkspaceController }
  * shape); by default one is created from the injected CMS backend.
  */
 export function WorkspaceProvider({ children, controller: injected }: { children: ReactNode; controller?: WorkspaceController }) {
-  const backend = useCmsBackend();
-  const controller = useMemo(() => injected ?? createWorkspaceController(backend), [backend, injected]);
+  const { backend, workspace } = useCmsConnection();
+  const workspaceSlug = workspace?.slug;
+  const controller = useMemo(() => injected ?? createWorkspaceController(backend, workspaceSlug), [backend, injected, workspaceSlug]);
   const { store, actions } = controller;
 
   useEffect(() => controller.connect(), [controller]);

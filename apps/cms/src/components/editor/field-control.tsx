@@ -19,7 +19,7 @@ import { FormField, Input, inputVariants, Select, Textarea, Tooltip } from "../a
 import { AssetControl, FileControl, ImageControl, ImageGalleryControl, NumberInput, TagInput, Toggle, VideoControl } from "../atoms/editor";
 import { formatDateTime, fromDateTimeLocal, toDateTimeLocal } from "../../lib/format";
 import { LinkControl } from "../atoms/link-control";
-import { useCmsBackend } from "../../cms/backend-context";
+import { useClientSiteOrigin, useCmsBackend } from "../../cms/backend-context";
 import { listMediaFiles } from "../../lib/media-files";
 import { RichTextSkeleton } from "../rich-text/rich-text-skeleton";
 import { ReferenceControl } from "./reference-control";
@@ -148,6 +148,7 @@ function toNumberValue(value: CmsRecordValue): number | null {
 export function FieldControl(props: FieldControlProps) {
   const { error, field, fields, liveValue, onAssetUpload, onGalleryUpload, onGalleryItemUpload, onUpdateValue, readOnly, recordId, references, slugFromTitle, uploadingField, value: storedValue } = props;
   const value = storedValue ?? "";
+  const siteOrigin = useClientSiteOrigin();
   // Non-Base UI controls (uploads and CodeMirror) need explicit associations.
   const uploadId = `${recordId}-${field.key}`;
   // A field can be read-only either because the whole collection is
@@ -428,6 +429,9 @@ export function FieldControl(props: FieldControlProps) {
 
   if (field.type === "slug") {
     const slugField = field as SlugField;
+    const urlPrefix = slugField.urlPrefix && siteOrigin !== undefined
+      ? `${siteOrigin}${slugField.urlPrefix.replace(/^(?:https?:\/\/)?[^/]+/i, "") || "/"}`
+      : slugField.urlPrefix;
     const liveSlug = liveValue;
     const liveSlugChanged = typeof liveSlug === "string" && liveSlug !== "" && liveSlug !== String(value);
     const lockedByReferences = Boolean(references?.length);
@@ -451,16 +455,16 @@ export function FieldControl(props: FieldControlProps) {
           <div className="flex items-start gap-2 rounded-cms border border-cms-line-strong bg-cms-raised px-2.5 py-2 text-ui text-cms-text" role="status">
             <TriangleAlert aria-hidden="true" className="mt-0.5 shrink-0 text-cms-draft" size={13} />
             <p className="m-0 min-w-0">
-              This is live at <span className="break-all font-mono text-cms-muted">{slugField.urlPrefix ?? ""}{liveSlug}</span>. Publishing a new slug changes the live URL, and existing links to the old one will break. After publishing, add a redirect from the old path under Site → Redirects.
+              This is live at <span className="break-all font-mono text-cms-muted">{urlPrefix ?? ""}{liveSlug}</span>. Publishing a new slug changes the live URL, and existing links to the old one will break. After publishing, add a redirect from the old path under Site → Redirects.
             </p>
           </div>
         ) : null}
-        {slugField.urlPrefix ? (
+        {urlPrefix ? (
           <div className="flex min-h-6 items-center gap-1.5 overflow-hidden rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle">
             <ExternalLink size={12} aria-hidden="true" />
             {/* Prefix and slug are one URL, so they must not be split by a gap. */}
             <span className="truncate">
-              {slugField.urlPrefix}
+              {urlPrefix}
               <span className="text-cms-muted">{String(value)}</span>
             </span>
           </div>

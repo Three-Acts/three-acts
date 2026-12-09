@@ -1,5 +1,6 @@
 import { DEFAULT_TOKEN_TTL_SECONDS } from "@three-acts/auth/server";
 import { ApiError } from "../http";
+import { isHosted, workspacesEnabled } from "../workspaces";
 
 const DEV_SECRET = "three-acts-dev-secret";
 let warnedDevSecret = false;
@@ -22,7 +23,7 @@ export function getAuthSecret(): string {
     return configured.trim();
   }
 
-  if (isProduction()) {
+  if (isProduction() || (workspacesEnabled() && isHosted())) {
     throw new ApiError(503, "auth_unconfigured", "Set AUTH_SECRET to enable authentication.");
   }
 
@@ -90,6 +91,7 @@ export function getCmsEditors(): CmsEditor[] {
  * production — this is a dev convenience, not something to leave open live.
  */
 export function shopOpenPasswords(): boolean {
+  if (workspacesEnabled() && isHosted()) return false;
   const raw = process.env.SHOP_OPEN_PASSWORDS;
   if (raw !== undefined && raw.trim()) {
     const normalized = raw.trim().toLowerCase();

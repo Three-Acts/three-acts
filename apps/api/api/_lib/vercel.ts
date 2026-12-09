@@ -15,6 +15,7 @@
  */
 
 import { ApiError } from "./http";
+import { workspaceEnv, workspacesEnabled } from "./workspaces";
 
 export type DeploymentState =
   | "QUEUED"
@@ -54,7 +55,7 @@ export type DeploymentStatus = {
 const DEPLOYMENT_ID_PATTERN = /^dpl_[A-Za-z0-9]+$/;
 
 // Override for self-hosted proxies or local testing; defaults to Vercel.
-const apiBase = () => (process.env.VERCEL_API_BASE ?? "https://api.vercel.com").replace(/\/+$/, "");
+const apiBase = () => (workspaceEnv("VERCEL_API_BASE") ?? "https://api.vercel.com").replace(/\/+$/, "");
 
 /** Build a Vercel API URL, encoding every query value and appending the team id when configured. */
 function buildUrl(path: string, params: Record<string, string | undefined>) {
@@ -66,7 +67,7 @@ function buildUrl(path: string, params: Record<string, string | undefined>) {
     }
   }
 
-  const teamId = process.env.VERCEL_TEAM_ID;
+  const teamId = workspaceEnv("VERCEL_TEAM_ID");
   if (teamId) {
     query.set("teamId", teamId);
   }
@@ -76,7 +77,7 @@ function buildUrl(path: string, params: Record<string, string | undefined>) {
 }
 
 function authHeaders() {
-  return { Authorization: `Bearer ${process.env.VERCEL_TOKEN}` };
+  return { Authorization: `Bearer ${workspaceEnv("VERCEL_TOKEN")}` };
 }
 
 /** Normalize the several state field names Vercel uses across endpoints. */
@@ -132,7 +133,7 @@ async function fetchLatestProductionDeploymentId(projectId: string): Promise<str
 }
 
 export async function triggerDeploy(): Promise<DeployTriggerResult> {
-  const hookUrl = process.env.VERCEL_DEPLOY_HOOK_URL;
+  const hookUrl = workspaceEnv("VERCEL_DEPLOY_HOOK_URL");
   const triggeredAt = new Date().toISOString();
 
   if (!hookUrl) {
@@ -144,8 +145,8 @@ export async function triggerDeploy(): Promise<DeployTriggerResult> {
     };
   }
 
-  const token = process.env.VERCEL_TOKEN;
-  const projectId = process.env.VERCEL_PROJECT_ID;
+  const token = workspaceEnv("VERCEL_TOKEN");
+  const projectId = workspaceEnv("VERCEL_PROJECT_ID");
   const baselineDeploymentId =
     token && projectId ? await fetchLatestProductionDeploymentId(projectId) : undefined;
 
@@ -165,7 +166,7 @@ export async function triggerDeploy(): Promise<DeployTriggerResult> {
   };
 }
 
-async function fetchDeploymentById(id: string): Promise<DeploymentStatus> {
+async function fetchDeploymentById(id: string, projectId: string | undefined): Promise<DeploymentStatus> {
   const url = buildUrl(`/v13/deployments/${encodeURIComponent(id)}`, {});
   const response = await fetch(url, { headers: authHeaders() });
   if (!response.ok) {
@@ -173,12 +174,17 @@ async function fetchDeploymentById(id: string): Promise<DeploymentStatus> {
   }
 
   const deployment = (await response.json()) as {
+    projectId?: string;
     readyState?: string;
     status?: string;
     url?: string;
     ready?: number;
     createdAt?: number;
   };
+
+  if (workspacesEnabled() && deployment.projectId !== projectId) {
+    throw new ApiError(404, "not_found", "Deployment not found in this workspace.");
+  }
 
   return {
     state: normalizeState(deployment.readyState ?? deployment.status),
@@ -247,10 +253,10 @@ export async function getDeploymentStatus(
     throw new ApiError(400, "invalid_deployment_id", "id must look like a Vercel deployment id (dpl_...).");
   }
 
-  const token = process.env.VERCEL_TOKEN;
-  const projectId = process.env.VERCEL_PROJECT_ID;
+  const token = workspaceEnv("VERCEL_TOKEN");
+  const projectId = workspaceEnv("VERCEL_PROJECT_ID");
 
-  if (!token || (id === undefined && !projectId)) {
+  if (!token || ((id === undefined || workspacesEnabled()) && !projectId)) {
     return {
       state: "unconfigured",
       message: "Set VERCEL_TOKEN and VERCEL_PROJECT_ID to track deployment status."
@@ -258,7 +264,7 @@ export async function getDeploymentStatus(
   }
 
   if (id !== undefined) {
-    return fetchDeploymentById(id);
+    return fetchDeploymentById(id, projectId);
   }
 
   // Guard rather than assert: keeps `projectId` a plain `string` below

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ExternalLink, FileText } from "lucide-react";
+import { useClientSiteOrigin } from "../../cms/backend-context";
 import type { CmsField, ImageField, PublishStatus } from "../../cms/types";
 import { applyTitleTemplate, parseSchemaMarkup } from "../../cms/types";
 import { hasPublishWorkflow, isEditable } from "../../lib/records";
@@ -222,6 +223,7 @@ function PageSettingsForm({
   site,
   uploadingField
 }: PageSettingsFormProps) {
+  const siteUrl = useClientSiteOrigin();
   const values = record.values;
   const pageName = text(values, "pageName");
   const pagePath = text(values, "pagePath");
@@ -230,7 +232,7 @@ function PageSettingsForm({
   const titleFallback = metaTitle || pageName;
   const descriptionFallback = metaDescription || site.defaultMetaDescription;
   const renderedTitle = applyTitleTemplate(site.titleTemplate, titleFallback);
-  const pageUrl = absoluteUrl(text(values, "canonicalUrl") || pagePath || "/");
+  const pageUrl = absoluteUrl(text(values, "canonicalUrl") || pagePath || "/", siteUrl);
   const searchTitle = text(values, "searchTitle") || renderedTitle;
   const searchDescription = text(values, "searchDescription") || descriptionFallback;
   const socialTitle = text(values, "ogTitle") || titleFallback;
@@ -285,18 +287,18 @@ function PageSettingsForm({
           placeholder="/about"
           required
         />
-        {pagePath && !pathError ? (
+        {pagePath && !pathError && siteUrl !== "" ? (
           <a
             className={cn(
               "-mt-2 mb-4 flex min-h-6 items-center gap-1.5 overflow-hidden rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle transition-colors hover:bg-cms-raised hover:text-cms-text last:mb-0",
               focusRing
             )}
-            href={canonicalFor(pagePath)}
+            href={canonicalFor(pagePath, siteUrl)}
             rel="noreferrer"
             target="_blank"
           >
             <ExternalLink aria-hidden="true" size={12} />
-            <span className="truncate">{canonicalFor(pagePath)}</span>
+            <span className="truncate">{canonicalFor(pagePath, siteUrl)}</span>
           </a>
         ) : null}
       </EditorSection>
@@ -325,7 +327,7 @@ function PageSettingsForm({
           hint="Leave empty to use this page’s own URL. Set it only when another URL is the primary copy."
           label={label("canonicalUrl", "Canonical URL")}
           mono
-          placeholder={pagePath ? canonicalFor(pagePath) : undefined}
+          placeholder={pagePath ? canonicalFor(pagePath, siteUrl) : undefined}
         />
       </EditorSection>
 

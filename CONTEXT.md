@@ -1,48 +1,48 @@
 # Three Acts project context
 
-Three Acts is a reusable client-website foundation, not a single finished site. The core is a static Astro public app. A project can add the private CMS, Vercel API, persistent data, asset storage, authentication, payments, webhooks, and integrations only when its requirements justify them.
+Three Acts provides a shared editorial CMS and API for client workspaces. Each client website starts from the standalone Astro template and owns its source and deployment. See the [client workspace guide](docs/cms/client-workspaces.md).
 
 ## Current architecture
 
-- **Public Web App** (`apps/web`): Astro with static output and React islands. It owns public routes, presentation, SEO/AEO, image optimization, and build-time content reads. Client routes (cart, checkout, sign-in/up, account) render a static shell and hydrate to call the API at runtime.
-- **Editorial App** (`apps/cms`): a private, desktop-first React/Vite workspace. It owns editing UX but no provider credentials or server-side storage implementations.
-- **API App** (`apps/api`): Vercel functions and a matching local development server. It owns privileged operations, secrets, CMS/data routes, public published-content routes, deploy orchestration, and the storefront/auth bridge: sign-up, sign-in, session, account, checkout, orders, product reviews, discount validation, and form submissions. Every browser write and every auth call goes through it — the Public Web App and the Editorial App never hold provider credentials, a payment provider, or an identity store directly. Local development persists through a File Data Store (one JSON file per collection, gitignored) and a separate Identity Store (login credentials, never a CMS Collection); Supabase remains an included persistent alternative for both.
+- **Public Web App** ([standalone website template](https://github.com/Three-Acts/three-acts-web)) uses Astro static output and React islands. It owns public routes, presentation, SEO/AEO, and build-time content reads. It renders public Cloudflare URLs for media. Client routes (cart, checkout, sign-in/up, account) render a static shell and hydrate to call the API at runtime.
+- **Editorial App** (`apps/cms`) is a private, desktop-first React/Vite app. Editors switch among the client workspaces assigned to their account.
+- **API App** (`apps/api`): Vercel functions and a matching local development server. It owns privileged operations, secrets, CMS/data routes, public published-content routes, deploy orchestration, and the storefront/auth bridge: sign-up, sign-in, session, account, checkout, orders, product reviews, discount validation, and form submissions. It checks workspace membership for CMS operations and issues signed R2 upload URLs. Client workspaces use separate Supabase projects for CMS records and shopper identities in deployed environments and file storage for local development.
 - **Collection Schema Package** (`packages/cms-schema`): the provider-neutral collection registry, field model, errors, REST contract, and column mapping shared by the CMS and API. The web app also consumes its field keys when mapping API content.
 - **Content Package** (`packages/content`): typed read models and a fetch client for editorial collections (articles, authors, categories, FAQs, testimonials, site/page settings, redirects), consumed through the Public Content Route. Ships a seed-backed fetch implementation so a zero-config build runs the same client code with no server.
 - **Ecommerce Package** (`packages/ecommerce`): product, order, and customer models, pricing (VAT, shipping, discounts), a storage-agnostic Cart store, and the shop API contract. `src/config.ts`'s `shopConfig` is the one file a client fork edits to retarget currency, VAT, shipping, and order numbering.
 - **Auth Package** (`packages/auth`): session and user models, a storage-agnostic session store, a client for sign-up/sign-in/sign-out, and server-only session token signing/verification and password hashing, shared by the API and the CMS.
 - **Forms Package** (`packages/forms`): the contact/newsletter/inquiry Form Submission contract, validation, lead scoring, and a submission hook.
-- **Shared Package** (`packages/utils`): provider-neutral utilities used across apps. Theme tokens are not shared: each app owns its own `src/theme.css` (the paper-and-ink public site in `apps/web`, the dark editorial workspace in `apps/cms`).
+- **Shared Package** (`packages/utils`): provider-neutral utilities used across apps. The standalone site and the CMS each own their theme tokens in `src/theme.css`.
 
 Content, Ecommerce, Auth, and Forms are **Domain Packages**: reusable, framework-agnostic logic that a client fork configures rather than rewrites. See [ADR 0005](docs/adr/0005-domain-packages-and-api-bridge.md).
 
 ## Supported project shapes
 
-**Lightweight website:** run `apps/web` with mock or file-backed content. Static pages need no CMS, API, database, auth, or third-party provider. Add Astro islands only where interaction is required.
+**Lightweight website:** run the standalone template with mock content. Static pages need no CMS, API, database, auth, or third-party provider. Add Astro islands only where interaction is required.
 
-**Application-backed website:** run `apps/web`, `apps/cms`, and `apps/api`. The CMS reaches provider-neutral Data Store and Blob Store interfaces through the REST Bridge; the public site reads published content at build time and reaches the storefront/auth bridge in `apps/api` at runtime for Cart, Checkout, sign-up/sign-in, account, and Form Submissions. Payments, webhooks, and other integrations belong behind the API boundary.
+**Application-backed website:** run the standalone website with `apps/cms` and `apps/api`. The CMS reads and writes data through the REST Bridge and uploads media using API-signed R2 URLs. The public site reads published content at build time and uses the same workspace at runtime for Cart, Checkout, sign-up and sign-in, account, and Form Submissions. Payments, webhooks, and other integrations belong behind the API boundary.
 
 The paths are incremental: begin lightweight and add application capabilities without moving public rendering or provider credentials into the browser.
 
 ## Architectural rules
 
-- Keep `apps/web` static-first. Do not hydrate a whole page when a small island is sufficient.
+- Keep the standalone website static-first. Do not hydrate a whole page when a small island is sufficient.
 - Keep secrets and provider SDKs that require privileged credentials in `apps/api`.
-- Every browser write and every auth call goes through `apps/api`. Neither `apps/web` nor `apps/cms` talks to a Data Store, a Blob Store, an Identity Store, or a payment provider directly.
-- Treat Supabase as an included Data Store/Blob Store implementation, not as the definition of the CMS or the only supported provider.
+- Use `apps/api` for data writes, auth, and media upload authorization. Send CMS upload bytes directly to R2 using the signed URL. Keep persistent media outside the website repository.
+- Use a distinct Supabase project per deployed client workspace and workspace-prefixed R2 object keys for public media.
 - Change CMS fields in the Collection Registry first, then generate and review schema changes. Do not derive the editor from live database introspection.
 - Keep browser API calls same-origin through `/api/*` by default. Direct cross-origin URLs are an explicit deployment choice.
 - The mock web content, mock CMS backend, and Memory stores are zero-configuration development paths. They are not production persistence.
 - Site-generated collections (`orders`, `customers`, `form-submissions`) are never created in the CMS. Editors view, edit the fields that are theirs, and delete; only the site's System Write Path creates one.
-- A client project should replace example content and configure only the collections and capabilities it needs. Fork-time knobs live in the Collection Registry, the seed, `packages/ecommerce/src/config.ts` (`shopConfig`), `apps/web/src/site.ts`, and each app's theme — not scattered across route handlers.
+- A client project should replace example content and configure only the collections and capabilities it needs. Fork-time knobs live in the Collection Registry, the seed, `packages/ecommerce/src/config.ts` (`shopConfig`), and the standalone site’s `src/site.ts` and theme.
 
 ## Repository terminology
 
 **Public Web App**:
-The static Astro site in `apps/web`. It may include isolated React islands and application-like client routes, but static HTML remains the default output.
+The static Astro site generated from the standalone web template. It may include isolated React islands and application-like client routes, but static HTML remains the default output.
 
 **Editorial App**:
-The private CMS workspace in `apps/cms`.
+The private editor in `apps/cms` with access to the client workspaces assigned to the signed-in user.
 
 **API App**:
 The server-side boundary in `apps/api`. It hosts Vercel functions in production and an equivalent local server for development.
@@ -55,7 +55,7 @@ The Public Web App plus whichever server-side capabilities a client needs, typic
 
 ## CMS language
 
-The private editorial context manages website content and related assets through pluggable Data Store and Blob Store implementations.
+A **Client Workspace** holds the records, editor memberships, and deployments for one client. The site sends its workspace slug as `X-Workspace` for build and browser API requests. Public reads expose live snapshots. CMS requests require membership in the selected workspace.
 
 ## Language
 
@@ -247,7 +247,7 @@ _Avoid_: App-local types, duplicated fetch logic
 > **Dev:** "Can I use plain Postgres?"
 > **Domain expert:** "Yes. Implement the **Data Store** interface for Postgres and register it in the **REST Bridge**. Nothing in the CMS or the **Collection Schema Package** changes."
 > **Dev:** "Where do uploads go if I use Cloudflare?"
-> **Domain expert:** "Wherever the **Blob Store** implementation puts them. Implement the interface for R2 and register it the same way. The **Asset Field** doesn't change."
+> **Domain expert:** "The API grants the editor a signed URL for a workspace-specific object key. The browser uploads to R2, then the **Asset Field** saves the public delivery URL."
 > **Dev:** "Does **Publish Status** mean we need a complete draft/version release system?"
 > **Domain expert:** "No — it is a lightweight status shown in the editor contract for now."
 > **Dev:** "If an editor clicks Publish, is the site live right away?"
@@ -267,7 +267,7 @@ _Avoid_: App-local types, duplicated fetch logic
 > **Dev:** "How do I swap to Neon?"
 > **Domain expert:** "Implement the **Data Store** interface for Postgres and register it in the **REST Bridge**, then point `CMS_DATA_BACKEND` at it. The **File Data Store** and Supabase are both just implementations of that same interface — nothing in the CMS or the **Collection Schema Package** changes."
 > **Dev:** "What does a client fork change?"
-> **Domain expert:** "The **Collection Registry**, the seed, `shopConfig` in the Ecommerce Package, and `apps/web/src/site.ts` plus its theme — configuration and content, never the **Domain Packages** or the API routes underneath them."
+> **Domain expert:** "The **Collection Registry**, the seed, `shopConfig` in the Ecommerce Package, and the standalone site’s `src/site.ts` and theme — configuration and content, never the **Domain Packages** or the API routes underneath them."
 > **Dev:** "Why isn't the shopper's password on the `customers` record?"
 > **Domain expert:** "Credentials live in the **Identity Store**, not a **CMS Collection** — an editor browsing customer records should never be able to see or export a password hash."
 > **Dev:** "If I add a field to `orders`, does the site's checkout code need to know about it?"

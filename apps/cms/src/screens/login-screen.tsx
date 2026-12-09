@@ -29,15 +29,13 @@ export function LoginScreen({
           {/* The display face gets room here and nowhere else in the workspace. */}
           <h1 className="m-0 font-serif text-display font-semibold tracking-tight">Back of house.</h1>
           <p className="mb-2 mt-3 text-field leading-6 text-cms-muted">
-            Sign in to edit the site&rsquo;s collections. This workspace is private and never indexed.
+            Sign in to manage content for your client workspaces.
           </p>
-          <p className="m-0 text-ui text-cms-subtle">Every collection, asset, and draft lives behind this one login.</p>
         </section>
         <section className="mx-auto w-full max-w-95 lg:ml-auto lg:mr-0 lg:pt-1">
           <h2 className="m-0 text-ui-lg font-semibold">Welcome back</h2>
           <p className="mb-6 mt-1.5 text-ui text-cms-muted">
             Sign in with your editor account.
-            {import.meta.env.DEV ? " In local development the API accepts any email and password." : null}
           </p>
           {/* Base UI Form validates every field on submit, shows each message
               under its field (not the browser bubble) and focuses the first

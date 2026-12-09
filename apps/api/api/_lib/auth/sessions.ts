@@ -3,12 +3,17 @@ import { timingSafeEqual } from "node:crypto";
 import type { AuthUser, Session } from "@three-acts/auth";
 import { signSessionToken, verifySessionToken } from "@three-acts/auth/server";
 import { ApiError } from "../http";
+import { currentWorkspace, editorWorkspaces, isHosted, requireWorkspace, workspacesEnabled } from "../workspaces";
 import { getAuthSecret, getTokenTtlSeconds } from "./config";
 
 /** Signs a `Session` for `user`, using the configured secret and TTL (see `config.ts`). */
 export function issueSession(user: AuthUser): Session {
   const secret = getAuthSecret();
   const ttlSeconds = getTokenTtlSeconds();
+
+  if (user.scope === "shop" && workspacesEnabled()) {
+    user = { ...user, workspace: requireWorkspace().slug };
+  }
 
   const signed = signSessionToken(
     {
@@ -18,6 +23,7 @@ export function issueSession(user: AuthUser): Session {
       scope: user.scope,
       customerId: user.customerId,
       role: user.role,
+      workspace: user.workspace,
       ttlSeconds
     },
     secret
@@ -49,7 +55,12 @@ export function authenticate(request: VercelRequest): AuthUser | null {
     return null;
   }
   try {
-    return verifySessionToken(token, getAuthSecret());
+    const user = verifySessionToken(token, getAuthSecret());
+    if (user?.scope === "shop") {
+      const slug = workspacesEnabled() ? currentWorkspace()?.slug : "default";
+      if (!slug || (user.workspace ?? "default") !== slug) return null;
+    }
+    return user;
   } catch {
     return null;
   }
@@ -97,6 +108,16 @@ const DEV_STOPGAP_USER: AuthUser = {
  * configured `PUBLISH_TOKEN` requires the bearer to match it.
  */
 export function requireCmsAuth(request: VercelRequest): AuthUser {
+  if (workspacesEnabled()) {
+    const user = authenticate(request);
+    if (user?.scope !== "cms") throw new ApiError(401, "unauthorized", "Sign in required.");
+    const { slug } = requireWorkspace();
+    if (!editorWorkspaces(user.email).some((workspace) => workspace.slug === slug)) {
+      throw new ApiError(403, "forbidden", "You do not have access to this workspace.");
+    }
+    return user;
+  }
+
   const bearer = readBearer(request);
 
   if (bearer) {
@@ -118,7 +139,7 @@ export function requireCmsAuth(request: VercelRequest): AuthUser {
   const publishToken = process.env.PUBLISH_TOKEN;
 
   if (!publishToken) {
-    if (process.env.VERCEL_ENV !== "production") {
+    if (!isHosted()) {
       return DEV_STOPGAP_USER;
     }
     throw new ApiError(503, "publishing_unconfigured", "Set PUBLISH_TOKEN to enable publishing.");

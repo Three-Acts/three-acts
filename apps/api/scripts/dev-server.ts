@@ -1,7 +1,14 @@
 import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { URL } from "node:url";
+import { URL, fileURLToPath } from "node:url";
+import { loadEnvFile } from "node:process";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+
+try {
+  loadEnvFile(fileURLToPath(new URL("../.env", import.meta.url)));
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+}
 
 const port = Number(process.env.PORT ?? 5175);
 const host = process.env.HOST ?? "0.0.0.0";
@@ -23,6 +30,7 @@ const routes = {
   "/api/auth/sign-out": () => import("../api/auth/sign-out"),
   "/api/auth/session": () => import("../api/auth/session"),
   "/api/auth/account": () => import("../api/auth/account"),
+  "/api/cms/workspaces": () => import("../api/cms/workspaces"),
   "/api/cms/collections": () => import("../api/cms/collections"),
   "/api/cms/collections/[collectionId]/records": () => import("../api/cms/collections/[collectionId]/records"),
   "/api/cms/collections/[collectionId]/records/[recordId]": () =>

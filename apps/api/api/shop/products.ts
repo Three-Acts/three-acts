@@ -1,5 +1,6 @@
 import { ok, withApi } from "../_lib/http";
 import { listLiveProducts } from "../_lib/shop/catalogue";
+import { workspacesEnabled } from "../_lib/workspaces";
 
 /**
  * GET /api/shop/products -> { products: Product[] }
@@ -8,6 +9,6 @@ import { listLiveProducts } from "../_lib/shop/catalogue";
  * Cacheable like the other public content routes.
  */
 export default withApi(["GET"], async (_request, response) => {
-  response.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
+  if (!workspacesEnabled()) response.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
   ok(response, { products: await listLiveProducts() });
-});
+}, "required");

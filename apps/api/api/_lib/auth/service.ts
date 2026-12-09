@@ -4,8 +4,9 @@ import type { AuthScope, AuthUser, Session, SignInRequest, SignUpInput, UpdateAc
 import { hashPassword, verifyPassword } from "@three-acts/auth/server";
 import { toCustomer, type Customer } from "@three-acts/ecommerce";
 import { createSystemRecord, findRecords, getRecord, updateSystemRecord } from "../cms/service";
-import { getCmsAuthMode, getCmsEditors, shopOpenPasswords } from "./config";
+import { getAuthSecret, getCmsAuthMode, getCmsEditors, shopOpenPasswords } from "./config";
 import { getIdentityStore } from "./identity-store";
+import { editorWorkspaces, isHosted, requireWorkspace, workspacesEnabled } from "../workspaces";
 import { issueSession } from "./sessions";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,23 +41,25 @@ function validateSignUpInput(input: SignUpInput): ValidatedSignUp {
 }
 
 /**
- * Creates a shop account: an `IdentityStore` credential plus (usually) a new
- * `customers` record, written through the system path so `readOnly`
- * fields like `email` are settable. If a `customers` record with this email
- * already exists (typically seeded data, or one the CMS created before this
- * shopper ever signed up) and has no identity yet, this attaches the new
- * identity to it instead of creating a duplicate customer.
- *
- * 409 `conflict` when an identity for this email already exists — that's
- * the actual "already signed up" case, regardless of whether a customer
- * record for the email exists (an identity's email and its customer's email
- * are kept in lockstep by this function, so checking the identity alone is
- * sufficient).
+ * Supabase workspaces create the customer and credential in one transaction.
+ * Local demo and legacy stores also support attaching a credential to an existing
+ * guest customer record.
  */
 export async function signUp(input: SignUpInput): Promise<Session> {
   const { name, email, password, marketingOptIn } = validateSignUpInput(input);
 
+  if (workspacesEnabled()) {
+    requireWorkspace();
+    // Validate that the API can issue a session before writing the account.
+    getAuthSecret();
+  }
   const identityStore = getIdentityStore();
+  if (identityStore.registerCustomer) {
+    const passwordHash = await hashPassword(password);
+    const customerId = await identityStore.registerCustomer({ name, email, passwordHash, marketingOptIn });
+    return issueSession({ id: `customer:${customerId}`, email, name, scope: "shop", customerId });
+  }
+
   const existingIdentity = await identityStore.findByEmail(email);
   if (existingIdentity) {
     throw new CmsError("conflict", "An account with this email already exists.");
@@ -64,7 +67,6 @@ export async function signUp(input: SignUpInput): Promise<Session> {
 
   const matchingCustomers = await findRecords("customers", (record) => normalizeEmail(record.values.email) === email);
   const existingCustomer = matchingCustomers[0];
-
   const passwordHash = await hashPassword(password);
 
   let customerId: string;
@@ -89,7 +91,8 @@ function timingSafeStringEqual(expectedValue: string, actualValue: string): bool
 }
 
 async function signInCms(email: string, password: string): Promise<Session> {
-  const mode = getCmsAuthMode();
+  if (workspacesEnabled() && editorWorkspaces(email).length === 0) throw unauthorized();
+  const mode = workspacesEnabled() && isHosted() ? "env" : getCmsAuthMode();
 
   if (mode === "open") {
     const user: AuthUser = { id: `cms:${email}`, email, name: email, scope: "cms", role: "editor" };
@@ -108,6 +111,7 @@ async function signInCms(email: string, password: string): Promise<Session> {
 }
 
 async function signInShop(email: string, password: string): Promise<Session> {
+  if (workspacesEnabled()) requireWorkspace();
   const identityStore = getIdentityStore();
   let identity = await identityStore.findByEmail(email);
 

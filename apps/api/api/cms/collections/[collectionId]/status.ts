@@ -16,4 +16,4 @@ export default withApi(["POST"], async (request, response) => {
 
   const body = readJsonBody<SetPublishStatusBody>(request);
   ok(response, await setPublishStatus(collectionId, body.recordIds, body.publishStatus));
-});
+}, "required");
