@@ -15,6 +15,8 @@ import type {
 } from "./types";
 import { normalizeDateTime } from "../lib/format";
 import { createMockPeople } from "./mock-people";
+import { createMockPublishing } from "./mock-publishing";
+import { withMockFailures } from "./mock-faults";
 
 function matchesAccept(file: File, accept?: string): boolean {
   const patterns = (accept ?? "")
@@ -45,7 +47,7 @@ function delay<T>(value: T, ms = 180): Promise<T> {
   });
 }
 
-export const mockCmsBackend: CmsBackend = {
+const backend = {
   name: "mock",
 
   data: {
@@ -300,6 +302,8 @@ export const mockCmsBackend: CmsBackend = {
 
   people: createMockPeople(() => records.customers ?? []),
 
+  publishing: createMockPublishing(countPublished),
+
   storage: {
     async uploadAsset(collectionId: string, fieldKey: string, file: File) {
       const collection = assertWritable(getCollection(collectionId));
@@ -335,6 +339,31 @@ export const mockCmsBackend: CmsBackend = {
     }
   }
 };
+
+/**
+ * The mock backend. Every method can be made to fail like a dropped
+ * connection from sessionStorage (`three-acts:mock-fail`, see mock-faults).
+ */
+export const mockCmsBackend: CmsBackend = {
+  ...backend,
+  data: withMockFailures(backend.data),
+  people: withMockFailures(backend.people, "people."),
+  publishing: withMockFailures(backend.publishing, "publishing.")
+};
+
+/** What the live site holds, as the publishing settings count it: published pages and every other published record. */
+function countPublished(): { records: number; pages: number } {
+  let published = 0;
+  let pages = 0;
+  for (const collection of collectionRegistry) {
+    if (!hasPublishWorkflow(collection) || collection.settingsView === "site") continue;
+    // Live: published, or re-queued / drafted with the published snapshot still serving.
+    const count = (records[collection.id] ?? []).filter((record) => record.publishStatus === "published" || record.liveValues).length;
+    if (collection.settingsView === "pages") pages += count;
+    else published += count;
+  }
+  return { records: published, pages };
+}
 
 function cloneRecord(record: CmsRecord): CmsRecord {
   return { ...record, values: { ...record.values }, liveValues: record.liveValues ? { ...record.liveValues } : (record.liveValues ?? null) };

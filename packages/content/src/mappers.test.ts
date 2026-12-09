@@ -201,6 +201,18 @@ describe("toSiteSettings", () => {
     assert.match(settings.defaultOgImage!.src, /^https?:\/\//);
   });
 
+  it("reads analytics only with a known provider and an ID", () => {
+    const record = live(seed["site-settings"][0]!);
+    assert.deepEqual(toSiteSettings(record).analytics, { provider: "ga4", id: "G-7Q2K4M1XPL", waitForConsent: true });
+    assert.equal(toSiteSettings({ ...record, values: { ...record.values, analyticsProvider: "none" } }).analytics, null);
+    assert.equal(toSiteSettings({ ...record, values: { ...record.values, analyticsId: " " } }).analytics, null);
+    assert.equal(toSiteSettings({ ...record, values: { ...record.values, analyticsId: "UA-12345-1" } }).analytics, null);
+    assert.deepEqual(
+      toSiteSettings({ ...record, values: { ...record.values, analyticsProvider: "plausible", analyticsId: "https://Example.com/" } }).analytics,
+      { provider: "plausible", id: "example.com", waitForConsent: true }
+    );
+  });
+
   it("returns an empty schemaMarkup array on blank or invalid JSON", () => {
     const record = live(seed["site-settings"][0]!);
     assert.deepEqual(toSiteSettings(withValues(record, { schemaMarkup: "" })).schemaMarkup, []);

@@ -1,12 +1,12 @@
-import { useEffect, useId, useState } from "react";
-import { AlertCircle, Check, CheckCircle2, ChevronDown, Loader2, MoreHorizontal } from "lucide-react";
+import { useId } from "react";
+import { Check, ChevronDown, Loader2, MoreHorizontal } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
 import { Popover } from "@base-ui/react/popover";
 import type { AuthUser } from "@three-acts/auth";
 import { cn } from "@three-acts/utils";
 import { Button, focusRing, IconButton, Logo, popupClass, SegmentedControl, SegmentedControlItem, segmentActiveClass, segmentItemClass, Tooltip } from "../atoms";
 import { useCmsConnection } from "../../cms/backend-context";
-import { usePublish } from "../../hooks/use-publish";
+import { useSitePublishing } from "../../hooks/use-site-publishing";
 import { DashboardIcon } from "../dashboard/dashboard-icon";
 import { DashboardAccountMenu } from "../dashboard/dashboard-account-menu";
 import { PublishReview, type PublishDestination } from "../workspace/publish-review";
@@ -14,9 +14,6 @@ import { SiteSwitcher, type SiteSwitcherProps } from "./site-switcher";
 import { PREVIEW_DEVICES, OTHER_PREVIEW_WIDTHS, type PreviewWidth } from "./preview-widths";
 
 type SiteTopBarProps = {
-  /** Runs before the queue is published (e.g. save the open record's pending edits). */
-  onBeforePublish?: () => Promise<unknown>;
-  onPublished?: () => void;
   onSignOut: () => Promise<void>;
   /** The brand mark goes back to the workspace's sites. */
   onOpenWorkspace?: () => void;
@@ -33,43 +30,42 @@ const currentDestination: PublishDestination = {
   description: "Publish to the current website."
 };
 
+/** "Staging and example.com" once the site has a primary domain; staging alone before. */
+function publishDestination(info: ReturnType<typeof useSitePublishing>["info"], fallback: PublishDestination): PublishDestination {
+  if (!info?.connected) return fallback;
+  const primary = info.domains.find((domain) => domain.primary)?.name;
+  return primary
+    ? { id: `${fallback.id}/production`, label: `Staging and ${primary}`, description: "Updates the staging address and every custom domain." }
+    : { id: `${fallback.id}/staging`, label: "Staging", description: "Updates the staging address. Add a domain in Settings › Publishing to go live at your own address." };
+}
+
 /**
  * The top bar of a site. Edit: the workspace / site switcher on the left.
  * Preview: the device widths instead. Right: Preview, Publish and the account.
  */
-export function SiteTopBar({ onBeforePublish, onOpenWorkspace, onPreviewChange, onPublished, onSignOut, preview, switcher, user }: SiteTopBarProps) {
+export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, preview, switcher, user }: SiteTopBarProps) {
   const { site, workspace } = useCmsConnection();
-  const destination = workspace && site
-    ? { id: `${workspace.key}/${site.slug}`, label: site.name, description: workspace.name, url: site.siteUrl }
-    : currentDestination;
+  const { closeReview, info, openReview, publish, rebuild, review, running } = useSitePublishing();
+  const destination = publishDestination(
+    info,
+    workspace && site ? { id: `${workspace.key}/${site.slug}`, label: site.name, description: workspace.name, url: site.siteUrl } : currentDestination
+  );
   const publishTriggerId = useId();
-  const retryTriggerId = useId();
-  const { publish, retryDeployment, isPublishing, progress } = usePublish({ beforePublish: onBeforePublish, onPublished });
-
-  useEffect(() => {
-    if (!isPublishing) return;
-    function protectPublication(event: BeforeUnloadEvent) {
-      event.preventDefault();
-      event.returnValue = "";
-    }
-    window.addEventListener("beforeunload", protectPublication);
-    return () => window.removeEventListener("beforeunload", protectPublication);
-  }, [isPublishing]);
-  // The anchored panel stays mounted through its exit motion.
-  const [publishReview, setPublishReview] = useState<{ mode: "publish" | "deployment"; open: boolean }>({ mode: "publish", open: false });
+  const isPublishing = running === "publish";
 
   const brand = <Logo alt="" />;
 
   return (
+    // A retry opened from a toast anchors to the Publish button too.
     <Popover.Root
-      open={publishReview.open}
-      onOpenChange={(open) => setPublishReview((current) => ({ ...current, open }))}
-      triggerId={publishReview.mode === "deployment" ? retryTriggerId : publishTriggerId}
+      open={review.open}
+      onOpenChange={(open) => (open ? openReview("publish") : closeReview())}
+      triggerId={publishTriggerId}
     >
       <header className="flex h-header shrink-0 items-center border-b border-cms-line-strong bg-cms-bg">
         {onOpenWorkspace && workspace ? (
           <Tooltip content={`${workspace.name} sites`}>
-            <button aria-label={`Back to ${workspace.name} sites`} className={cn("grid h-full w-9.25 shrink-0 place-items-center rounded-cms", focusRing)} disabled={isPublishing} onClick={onOpenWorkspace} type="button">
+            <button aria-label={`Back to ${workspace.name} sites`} className={cn("grid h-full w-9.25 shrink-0 place-items-center rounded-cms", focusRing)} disabled={running !== null} onClick={onOpenWorkspace} type="button">
               {brand}
             </button>
           </Tooltip>
@@ -81,7 +77,7 @@ export function SiteTopBar({ onBeforePublish, onOpenWorkspace, onPreviewChange, 
             {preview ? (
               <DeviceWidths onChange={onPreviewChange} value={preview} />
             ) : site && workspace && switcher ? (
-              <SiteSwitcher {...switcher} disabled={isPublishing} site={site} workspaceName={workspace.name} />
+              <SiteSwitcher {...switcher} disabled={running !== null} site={site} workspaceName={workspace.name} />
             ) : site ? (
               <span className="truncate px-2 font-medium text-cms-text">{site.name}</span>
             ) : null}
@@ -101,8 +97,7 @@ export function SiteTopBar({ onBeforePublish, onOpenWorkspace, onPreviewChange, 
               aria-label={isPublishing ? "Publishing site" : "Publish site"}
               className="group"
               size="md"
-              disabled={isPublishing}
-              onClick={() => setPublishReview((current) => ({ ...current, mode: "publish" }))}
+              disabled={running !== null}
               render={<Popover.Trigger id={publishTriggerId} />}
             >
               {isPublishing ? <Loader2 aria-hidden="true" className="animate-spin" size={12} /> : null}
@@ -113,34 +108,16 @@ export function SiteTopBar({ onBeforePublish, onOpenWorkspace, onPreviewChange, 
           </div>
         </div>
       </header>
-      {progress ? (
-        <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-cms-line-strong bg-cms-surface px-3 py-2 text-ui" role="status" aria-live="polite">
-          <span className="flex shrink-0 items-center gap-1.5 font-medium text-cms-text">
-            {isPublishing ? <Loader2 aria-hidden="true" className="animate-spin text-cms-pending" size={13} /> : progress.phase === "ready" ? <CheckCircle2 aria-hidden="true" className="text-cms-success" size={13} /> : <AlertCircle aria-hidden="true" className="text-cms-draft" size={13} />}
-            {progress.title}
-          </span>
-          <span className="min-w-0 flex-1 basis-60 leading-relaxed text-cms-muted">{progress.description}</span>
-          {progress.canRetryDeployment ? (
-            <Button
-              disabled={isPublishing}
-              onClick={() => setPublishReview((current) => ({ ...current, mode: "deployment" }))}
-              render={<Popover.Trigger id={retryTriggerId} />}
-            >
-              Retry site rebuild
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
       <PublishReview
         destination={destination}
-        mode={publishReview.mode}
-        onClose={() => setPublishReview((current) => ({ ...current, open: false }))}
-        onConfirm={() => {
-          const action = publishReview.mode === "deployment" ? retryDeployment : publish;
-          setPublishReview((current) => ({ ...current, open: false }));
-          void action();
+        mode={review.mode}
+        onClose={closeReview}
+        onConfirm={(count) => {
+          closeReview();
+          if (review.mode === "deployment") rebuild();
+          else publish(count);
         }}
-        open={publishReview.open}
+        open={review.open}
       />
     </Popover.Root>
   );

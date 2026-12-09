@@ -60,12 +60,36 @@ export function areaGroups(area: CollectionArea, groups: CollectionGroup[]): Col
     .filter(({ collections }) => collections.length > 0);
 }
 
-/** The area a link asked for: `#pages`, `#settings`, and the dashboard's older `#site-settings` / `#page-settings`. */
+/** The area a link asked for: `#pages`, `#settings/publishing`, and the dashboard's older `#site-settings` / `#page-settings`. */
 export function areaFromHash(hash: string): SiteArea | null {
-  const requested = hash.replace(/^#/, "");
+  const [requested] = hash.replace(/^#/, "").split("/");
   if (requested === "site-settings") return "settings";
   if (requested === "page-settings") return "pages";
   return SITE_AREAS.find(({ id }) => id === requested)?.id ?? null;
+}
+
+/** The sections of Settings, in the panel's order. */
+export type SettingsSection = "general" | "publishing" | "analytics" | "redirects";
+
+export const SETTINGS_SECTIONS: Array<{ id: SettingsSection; label: string }> = [
+  { id: "general", label: "General" },
+  { id: "publishing", label: "Publishing" },
+  { id: "analytics", label: "Analytics & SEO" },
+  { id: "redirects", label: "Redirects" }
+];
+
+/** The section in `#settings/<section>`; General otherwise. */
+export function settingsSectionFromHash(hash: string): SettingsSection {
+  const [area, section] = hash.replace(/^#/, "").split("/");
+  if (area !== "settings") return "general";
+  return SETTINGS_SECTIONS.find(({ id }) => id === section)?.id ?? "general";
+}
+
+/** The address for an area, keeping the part after the area (`/publishing`) when the area is already the one shown. */
+export function areaHash(area: SiteArea, currentHash: string): string {
+  if (area === "cms") return "";
+  const [current, ...rest] = currentHash.replace(/^#/, "").split("/");
+  return current === area && rest.length > 0 ? `#${area}/${rest.join("/")}` : `#${area}`;
 }
 
 /** The collection a collection area opens on: the one last open there while it's still listed, else its first. */

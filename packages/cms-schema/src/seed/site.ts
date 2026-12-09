@@ -103,7 +103,10 @@ const siteSettingsValues: Record<string, CmsRecordValue> = {
   twitterHandle: "@threeacts",
   locale: "en_US",
   allowIndexing: true,
-  schemaMarkup: jsonLd([organizationLd, websiteLd, softwareLd])
+  schemaMarkup: jsonLd([organizationLd, websiteLd, softwareLd]),
+  analyticsProvider: "ga4",
+  analyticsId: "G-7Q2K4M1XPL",
+  analyticsConsent: true
 };
 
 const siteSettings: CmsRecord[] = [

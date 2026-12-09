@@ -15,7 +15,7 @@ import { SiteTopBar } from "../components/site/site-top-bar";
 import { SitePreview } from "../components/site/site-preview";
 import type { SiteSwitcherProps } from "../components/site/site-switcher";
 import type { PreviewWidth } from "../components/site/preview-widths";
-import { areaFromHash, areaGroups, collectionArea, FORM_SUBMISSIONS_ID, isCollectionArea, landingCollection, SITE_AREAS, type CollectionArea, type SiteArea } from "../components/site/site-areas";
+import { areaFromHash, areaGroups, areaHash, collectionArea, FORM_SUBMISSIONS_ID, isCollectionArea, landingCollection, SITE_AREAS, type CollectionArea, type SiteArea } from "../components/site/site-areas";
 import * as SitePanel from "../components/site/site-panel";
 import { RecordResultCount, RecordViewOptions } from "../components/workspace/record-filters";
 import { countByForm, formFilter, formOptions, noSubmissionsDescription, recordCountLabel, submissionsTitle } from "../components/forms/submissions";
@@ -36,6 +36,7 @@ const editorFallback = (
 import { useCollections, useRecordList, useRecordSession, useWorkspace, useWorkspaceActions, useWorkspaceState, WorkspaceProvider } from "../workspace";
 import type { BulkIssue, CollectionsView, RecordListView, RecordSessionView } from "../workspace";
 import { NavigationGuardProvider, useNavigationGuard } from "../workspace/navigation";
+import { SitePublishingProvider } from "../hooks/use-site-publishing";
 import type { WorkspaceNotice } from "../workspace/state";
 
 // Areas come from the static registry so rail items don't pop in once the
@@ -57,7 +58,7 @@ function openingArea(): SiteArea {
 
 /** Keeps the area in the address without adding history entries, so a reload reopens it. */
 function showArea(area: SiteArea) {
-  const hash = area === "cms" ? "" : `#${area}`;
+  const hash = areaHash(area, window.location.hash);
   window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash);
 }
 
@@ -192,6 +193,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   };
 
   return (
+    <SitePublishingProvider beforePublish={handleBeforePublish} onPublished={handlePublished}>
     <div className="cms-workspace relative flex h-dvh flex-col overflow-clip bg-cms-bg text-ui text-cms-text">
       {selectedRecordId && hasRecord && collectionView && !preview ? (
         <a
@@ -222,10 +224,8 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
       <NoticeToasts />
       <BulkIssueToast />
       <SiteTopBar
-        onBeforePublish={handleBeforePublish}
         onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined}
         onPreviewChange={setPreview}
-        onPublished={handlePublished}
         onSignOut={handleSignOutRequest}
         preview={preview}
         switcher={guardedSwitcher}
@@ -303,6 +303,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
       </div>
 
     </div>
+    </SitePublishingProvider>
   );
 }
 

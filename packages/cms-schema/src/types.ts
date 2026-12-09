@@ -450,6 +450,75 @@ export type CmsPeopleAdapter = {
   personAction: (personId: string, action: SitePersonAction) => Promise<SitePersonActionResult>;
 };
 
+/** A Vercel deployment's state, as the deploy routes report it. */
+export type SiteDeployState = "QUEUED" | "INITIALIZING" | "BUILDING" | "READY" | "ERROR" | "CANCELED" | "pending" | "unconfigured" | "unknown";
+
+/** `POST /api/deploy`: the rebuild that was requested, and what to poll for. */
+export type SiteDeployTrigger = {
+  triggered: boolean;
+  state: SiteDeployState;
+  jobId?: string;
+  /** The production deployment live before the hook fired. */
+  baselineDeploymentId?: string;
+  triggeredAt: string;
+  message?: string;
+};
+
+export type SiteDeployStatus = { state: SiteDeployState; id?: string; url?: string; readyAt?: string; createdAt?: string; message?: string };
+
+/** Poll one deployment by `id`, or the first one `after` a baseline and `since` a time. */
+export type SiteDeployStatusQuery = { id?: string; after?: string; since?: string };
+
+/** `valid`: serving the site. `pending`: added recently, DNS may still be updating. `invalid`: DNS still doesn't point to Vercel. */
+export type SiteDomainStatus = "valid" | "pending" | "invalid";
+
+/** A record to add at the domain provider. `name` is relative to the domain's apex (`@` for the apex itself). */
+export type SiteDnsRecord = { type: "A" | "CNAME" | "TXT"; name: string; value: string };
+
+export type SiteDomain = {
+  name: string;
+  /** The address the site goes by: every publish names it, and redirects point at it. */
+  primary: boolean;
+  /** Visitors are sent on to this domain instead of being served here. */
+  redirectTo: string | null;
+  status: SiteDomainStatus;
+  /** What to add at the domain provider; empty once the domain is valid. */
+  records: SiteDnsRecord[];
+  addedAt: string;
+};
+
+/** The staging address's latest production build. */
+export type SiteStagingStatus = "live" | "building" | "failed" | "none";
+
+/** Where the site is published: the Vercel project behind it. */
+export type SitePublishing = {
+  /** False until a Vercel project is connected (token and project id). Domains need it. */
+  connected: boolean;
+  /** False when no deploy hook is set: publishing saves content but can't rebuild the site. */
+  rebuild: boolean;
+  /** The address Vercel gives the project (`https://<project>.vercel.app`). */
+  stagingUrl: string | null;
+  status: SiteStagingStatus;
+  /** When the live build finished, and how many records and pages are published. */
+  lastPublish: { at: string; records: number; pages: number } | null;
+  domains: SiteDomain[];
+};
+
+export type SiteDomainAction = "primary" | "verify";
+
+/** The site's publishing setup, outside the collection registry. */
+export type CmsPublishingAdapter = {
+  get: () => Promise<SitePublishing>;
+  /** Adds a custom domain to the project; it starts out pending until its DNS points to Vercel. */
+  addDomain: (name: string) => Promise<SitePublishing>;
+  /** `primary` makes it the site's address (other domains redirect to it); `verify` checks its DNS again. */
+  domainAction: (name: string, action: SiteDomainAction) => Promise<SitePublishing>;
+  removeDomain: (name: string) => Promise<SitePublishing>;
+  /** Starts a rebuild of the site with the content already published. */
+  deploy: () => Promise<SiteDeployTrigger>;
+  deployStatus: (query: SiteDeployStatusQuery) => Promise<SiteDeployStatus>;
+};
+
 /** Everything the CMS needs from a backend, injected via `CmsBackendProvider`. */
 export type CmsBackend = {
   name: string;
@@ -457,4 +526,6 @@ export type CmsBackend = {
   storage: CmsStorageAdapter;
   /** Absent on backends without accounts; the People area is hidden then. */
   people?: CmsPeopleAdapter;
+  /** Absent on backends that can't publish; publishing then only promotes the queue. */
+  publishing?: CmsPublishingAdapter;
 };

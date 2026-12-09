@@ -1,4 +1,4 @@
-import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus, SitePersonAction } from "./types";
+import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus, SiteDomainAction, SitePersonAction } from "./types";
 
 /**
  * Wire contract for the CMS REST bridge (`apps/api/api/cms/*`), consumed by
@@ -20,6 +20,12 @@ import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, 
  *   GET    /api/cms/people/:personId                              -> SitePerson
  *   DELETE /api/cms/people/:personId                              -> { deleted: true }
  *   POST   /api/cms/people/:personId/(disable|enable|password-reset|invite) -> SitePersonActionResult
+ *   GET    /api/cms/publishing                                    -> SitePublishing
+ *   POST   /api/cms/publishing/domains                            body AddDomainBody      -> SitePublishing
+ *   POST   /api/cms/publishing/domains/:name/(primary|verify)     -> SitePublishing
+ *   DELETE /api/cms/publishing/domains/:name                      -> SitePublishing
+ *   POST   /api/deploy                                            -> SiteDeployTrigger
+ *   GET    /api/deploy-status?id|after&since                      -> SiteDeployStatus
  *
  * All routes require the same bearer auth as /api/deploy.
  */
@@ -35,8 +41,17 @@ export const cmsApiPaths = {
   publish: () => "/cms/publish" as const,
   people: () => "/cms/people" as const,
   person: (personId: string) => `/cms/people/${encodeURIComponent(personId)}` as const,
-  personAction: (personId: string, action: SitePersonAction) => `/cms/people/${encodeURIComponent(personId)}/${action}` as const
+  personAction: (personId: string, action: SitePersonAction) => `/cms/people/${encodeURIComponent(personId)}/${action}` as const,
+  publishing: () => "/cms/publishing" as const,
+  domains: () => "/cms/publishing/domains" as const,
+  domain: (name: string) => `/cms/publishing/domains/${encodeURIComponent(name)}` as const,
+  domainAction: (name: string, action: SiteDomainAction) => `/cms/publishing/domains/${encodeURIComponent(name)}/${action}` as const,
+  deploy: () => "/deploy" as const,
+  deployStatus: () => "/deploy-status" as const
 };
+
+export const SITE_DOMAIN_ACTIONS: readonly SiteDomainAction[] = ["primary", "verify"];
+export type AddDomainBody = { name: string };
 
 export const SITE_PERSON_ACTIONS: readonly SitePersonAction[] = ["disable", "enable", "password-reset", "invite"];
 

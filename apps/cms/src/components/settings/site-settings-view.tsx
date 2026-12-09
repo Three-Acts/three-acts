@@ -1,30 +1,61 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AlertTriangle, Settings2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { useCmsBackend } from "../../cms/backend-context";
-import type { CmsField } from "../../cms/types";
+import type { CmsField, ImageField } from "../../cms/types";
 import { parseSchemaMarkup } from "../../cms/types";
+import { checkAnalyticsId, isAnalyticsProvider } from "@three-acts/cms-schema";
 import { formatDateTime } from "../../lib/format";
 import { useSettingsRecord } from "../../hooks/use-settings-record";
 import { SettingsHeader } from "../editor/settings-header";
-import { Button, ConfirmDialog, focusRing, forcedCurrentClass, FormField, PanelHeader, ScrollArea, StatusBadge, Textarea } from "../atoms";
-import { DetailRow, EditorSection, FieldControl } from "../editor";
+import { Button, ConfirmDialog, FormField, ScrollArea, StatusBadge, Textarea } from "../atoms";
+import { EditorSection, FieldControl } from "../editor";
+import { Fact, FactList } from "./fact-list";
+import * as SitePanel from "../site/site-panel";
+import { SETTINGS_SECTIONS, settingsSectionFromHash, type SettingsSection } from "../site/site-areas";
+import { FaviconPicker } from "./favicon-picker";
 import type { SettingsViewProps } from "./index";
+import { PublishingSettings } from "./publishing-settings";
 import { RedirectSettingsView } from "./redirect-settings-view";
 
-/** Field keys per section, in display order. Unknown keys are skipped; unlisted fields land in "Other". */
-const SECTIONS: Array<{ title: string; keys: string[] }> = [
-  { title: "General", keys: ["siteName", "locale"] },
-  { title: "Search engines", keys: ["defaultMetaDescription", "allowIndexing"] },
-  { title: "Social", keys: ["defaultOgImage", "twitterHandle"] },
-  { title: "Brand", keys: ["favicon"] }
-];
+type FieldGroup = { title: string; keys: string[] };
+
+/**
+ * The site-settings record, split over two pages that share one draft and one
+ * Save. Unknown keys are skipped; fields no group lists land in General's "Other".
+ */
+const RECORD_PAGES: Record<"general" | "analytics", FieldGroup[]> = {
+  general: [
+    { title: "General", keys: ["siteName", "locale"] },
+    { title: "Brand", keys: ["favicon"] }
+  ],
+  analytics: [
+    { title: "Analytics", keys: ["analyticsProvider", "analyticsId", "analyticsConsent"] },
+    { title: "Search engines", keys: ["defaultMetaDescription", "allowIndexing"] },
+    { title: "Social", keys: ["defaultOgImage", "twitterHandle"] }
+  ]
+};
 
 const SCHEMA_KEY = "schemaMarkup";
 const HIDDEN_KEYS = new Set(["titleTemplate"]);
-type SiteSection = "general" | "redirects";
+const ANALYTICS_KEYS = { provider: "analyticsProvider", id: "analyticsId", consent: "analyticsConsent" } as const;
 const ignoreDirtyChange = () => {};
+
+/** The ID field's words follow the provider: each names it differently. */
+const ANALYTICS_ID_COPY: Record<string, { label: string; helpText: string; noun: string }> = {
+  ga4: { label: "Measurement ID", helpText: "From the GA4 data stream, e.g. G-XXXXXXXXXX.", noun: "Measurement ID" },
+  plausible: { label: "Site domain", helpText: "The domain the site is added under in Plausible, e.g. example.com.", noun: "site domain" },
+  fathom: { label: "Site ID", helpText: "From the site’s settings in Fathom, e.g. ABCDEFGH.", noun: "site ID" }
+};
+
+const isRecordPage = (section: SettingsSection): section is "general" | "analytics" => section === "general" || section === "analytics";
+
+/** Keeps the section in the address (`#settings/publishing`) without adding history entries. */
+function showSection(section: SettingsSection) {
+  const hash = section === "general" ? "#settings" : `#settings/${section}`;
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash);
+}
 
 export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectCollection }: SettingsViewProps) {
   const { data } = useCmsBackend();
@@ -32,11 +63,14 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   const { draft, isDirty, lastSaved, load, reportError, save, updateValue, uploadAsset, uploadGallery, uploadGalleryItem, uploadingField } = settingsRecord;
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
-  const [activeSection, setActiveSection] = useState<SiteSection>("general");
+  const [activeSection, setActiveSection] = useState<SettingsSection>(() => {
+    const requested = settingsSectionFromHash(window.location.hash);
+    return requested === "redirects" && !redirectCollection ? "general" : requested;
+  });
   const [nestedDirty, setNestedDirty] = useState(false);
-  const [pendingSection, setPendingSection] = useState<SiteSection | null>(null);
-  // The structured-data field, shown (scrolled to and focused) when it blocks a save.
-  const schemaFieldRef = useRef<HTMLDivElement>(null);
+  const [pendingSection, setPendingSection] = useState<SettingsSection | null>(null);
+  // Each provider's ID while the provider is switched, so a GA4 ID never ends up under Plausible.
+  const idByProvider = useRef<Record<string, string>>({});
 
   // General's hook remains mounted while another section is visible. Aggregate
   // its draft with the nested editor instead of letting two hooks overwrite the
@@ -44,9 +78,14 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   useEffect(() => onDirtyChange(isDirty || nestedDirty), [isDirty, nestedDirty, onDirtyChange]);
   useEffect(() => () => onDirtyChange(false), [onDirtyChange]);
 
-  function handleSectionChange(section: SiteSection) {
+  useEffect(() => showSection(activeSection), [activeSection]);
+
+  function handleSectionChange(section: SettingsSection) {
     if (section === activeSection) return;
-    if (isDirty || nestedDirty) {
+    // General and Analytics & SEO edit one draft, so moving between them keeps it;
+    // leaving that draft (or the redirect editor) for another page asks first.
+    const keepsDraft = isRecordPage(activeSection) && isRecordPage(section);
+    if ((isDirty && !keepsDraft) || nestedDirty) {
       setPendingSection(section);
     } else {
       setActiveSection(section);
@@ -110,6 +149,16 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
     );
   }
 
+  if (activeSection === "publishing") {
+    return (
+      <SiteSettingsLayout {...layoutProps}>
+        <PublishingSettings />
+      </SiteSettingsLayout>
+    );
+  }
+
+  const pageTitle = SETTINGS_SECTIONS.find(({ id }) => id === activeSection)?.label ?? collection.label;
+
   async function handleCreate() {
     setIsCreating(true);
 
@@ -126,7 +175,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   if (isLoading) {
     return (
       <SiteSettingsLayout {...layoutProps}>
-        <SettingsShell title={collection.label}>
+        <SettingsShell title={pageTitle}>
         <div aria-busy="true" className="grid flex-1 place-items-center p-8 text-center">
           <p className="m-0 text-ui text-cms-subtle">Loading site settings…</p>
         </div>
@@ -138,7 +187,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   if (!draft) {
     return (
       <SiteSettingsLayout {...layoutProps}>
-        <SettingsShell title={collection.label}>
+        <SettingsShell title={pageTitle}>
         <div className="grid flex-1 place-items-center p-8">
           <div className="grid max-w-sm justify-items-center gap-3 text-center">
             <span className="grid size-9 place-items-center rounded-cms-lg bg-cms-surface text-cms-muted shadow-cms-control">
@@ -161,11 +210,35 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   }
 
   const fieldsByKey = new Map(collection.fields.map((field) => [field.key, field] as const));
-  const sectionedKeys = new Set([...SECTIONS.flatMap((section) => section.keys), SCHEMA_KEY, ...HIDDEN_KEYS]);
-  const otherFields = collection.fields.filter((field) => !sectionedKeys.has(field.key));
-  const schemaField = fieldsByKey.get(SCHEMA_KEY);
+  const page = isRecordPage(activeSection) ? activeSection : "general";
+  const groupedKeys = new Set([...Object.values(RECORD_PAGES).flat().flatMap((group) => group.keys), SCHEMA_KEY, ...HIDDEN_KEYS]);
+  const otherFields = page === "general" ? collection.fields.filter((field) => !groupedKeys.has(field.key)) : [];
+  const schemaField = page === "analytics" ? fieldsByKey.get(SCHEMA_KEY) : undefined;
   const schemaText = String(draft.values[SCHEMA_KEY] ?? "");
   const schemaResult = parseSchemaMarkup(schemaText);
+  const provider = String(draft.values[ANALYTICS_KEYS.provider] ?? "none") || "none";
+  const analyticsIdCopy = ANALYTICS_ID_COPY[provider];
+  const analyticsId =
+    analyticsIdCopy && isAnalyticsProvider(provider) && fieldsByKey.has(ANALYTICS_KEYS.id)
+      ? checkAnalyticsId(provider, String(draft.values[ANALYTICS_KEYS.id] ?? ""))
+      : null;
+
+  /** The field as this page shows it: the analytics ID renamed for its provider, and hidden (with consent) when there's no provider. */
+  function presentedField(field: CmsField): CmsField | null {
+    if (field.key === ANALYTICS_KEYS.id || field.key === ANALYTICS_KEYS.consent) {
+      if (!analyticsIdCopy) return null;
+      if (field.key === ANALYTICS_KEYS.id) return { ...field, label: analyticsIdCopy.label, helpText: analyticsIdCopy.helpText, required: true };
+    }
+    return field;
+  }
+
+  function updateField(key: string, value: Parameters<typeof updateValue>[1]) {
+    if (key === ANALYTICS_KEYS.provider && draft && value !== provider) {
+      idByProvider.current[provider] = String(draft.values[ANALYTICS_KEYS.id] ?? "");
+      updateValue(ANALYTICS_KEYS.id, idByProvider.current[String(value)] ?? "");
+    }
+    updateValue(key, value);
+  }
 
   function renderField(field: CmsField) {
     // `draft` is non-null past the early returns above; re-narrow for the closure.
@@ -173,20 +246,33 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
       return null;
     }
 
+    if (field.type === "image" && field.key === "favicon") {
+      return (
+        <FaviconPicker
+          field={field}
+          key={field.key}
+          onUpload={(file) => void uploadAsset(field as ImageField, file)}
+          uploading={uploadingField === field.key}
+          value={draft.values[field.key]}
+        />
+      );
+    }
+
     return (
-      <Fragment key={field.key}>
+      // The wrapper lets a blocked save find the field; it takes over the field's spacing (the field is its last child).
+      <div className="mb-4 last:mb-0" data-settings-field={field.key} key={field.key}>
         <FieldControl
           field={field}
           onAssetUpload={uploadAsset}
           onGalleryItemUpload={uploadGalleryItem}
           onGalleryUpload={uploadGallery}
-          onUpdateValue={updateValue}
+          onUpdateValue={updateField}
           liveValue={draft.liveValues ? draft.liveValues[field.key] : undefined}
           recordId={draft.id}
           uploadingField={uploadingField}
           value={draft.values[field.key]}
         />
-      </Fragment>
+      </div>
     );
   }
 
@@ -198,17 +284,29 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   }
 
   // The API rejects invalid JSON-LD on every save, so block it here: the
-  // header names the reason, and Save / Queue / ⌘S take the editor to the field.
-  const saveBlock = schemaResult.ok
-    ? null
-    : {
+  // header names the reason, and Save / Queue / ⌘S take the editor to the field
+  // (on Analytics & SEO, where it lives). A provider with no ID is blocked the same way.
+  const showOnAnalytics = (key: string, control: string) => () => {
+    setActiveSection("analytics");
+    // After the switch renders the field.
+    window.setTimeout(() => {
+      const target = document.querySelector<HTMLElement>(`[data-settings-field="${key}"] ${control}`);
+      target?.scrollIntoView({ block: "center" });
+      target?.focus({ preventScroll: true });
+    }, 0);
+  };
+  const saveBlock = !schemaResult.ok
+    ? {
         reason: "Fix the structured data before saving: it must be valid JSON-LD.",
-        show: () => {
-          const textarea = schemaFieldRef.current?.querySelector("textarea");
-          textarea?.scrollIntoView({ block: "center" });
-          textarea?.focus({ preventScroll: true });
+        show: showOnAnalytics(SCHEMA_KEY, "textarea")
+      }
+    : analyticsId && analyticsIdCopy && !analyticsId.id
+      ? {
+          title: analyticsId.problem ? `Check the ${analyticsIdCopy.noun}` : `Add the ${analyticsIdCopy.noun}`,
+          reason: analyticsId.problem ?? `Analytics needs the ${analyticsIdCopy.noun} to send page views. Add it, or set Provider to None.`,
+          show: showOnAnalytics(ANALYTICS_KEYS.id, "input")
         }
-      };
+      : null;
 
   return (
     <SiteSettingsLayout {...layoutProps}>
@@ -218,18 +316,19 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
       header={
         <SettingsHeader
           editor={{ blocked: saveBlock, collection, onSave: (status) => save(status), settings: settingsRecord }}
-          title={collection.label}
+          title={pageTitle}
         />
       }
-      title={collection.label}
+      title={pageTitle}
     >
       <ScrollArea className="min-h-0 flex-1" viewportClassName="[overflow-anchor:none]">
         {/* Same readable column as the record editor (RecordEditorLayout.Body). */}
         <div className="w-full">
-          {SECTIONS.map((section) => {
+          {RECORD_PAGES[page].map((section) => {
             const fields = section.keys.flatMap((key) => {
               const field = fieldsByKey.get(key);
-              return field ? [field] : [];
+              const shown = field ? presentedField(field) : null;
+              return shown ? [shown] : [];
             });
 
             return fields.length > 0 ? (
@@ -241,7 +340,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
 
           {schemaField ? (
             <EditorSection title="Structured data">
-              <div ref={schemaFieldRef}>
+              <div data-settings-field={SCHEMA_KEY}>
               <FormField description={schemaField.helpText} label={schemaField.label} required={schemaField.required}>
                 <Textarea
                   aria-invalid={!schemaResult.ok || undefined}
@@ -284,14 +383,14 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
           {otherFields.length > 0 ? <EditorSection title="Other">{otherFields.map(renderField)}</EditorSection> : null}
 
           <EditorSection title="Item details">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-4">
-              <DetailRow label="Publish status">
+            <FactList>
+              <Fact label="Publish status">
                 <StatusBadge live={Boolean(draft.liveValues)} status={draft.publishStatus} />
-              </DetailRow>
-              <DetailRow label="Modified">
+              </Fact>
+              <Fact label="Modified">
                 <span className="tabular-nums">{formatDateTime(draft.modifiedAt)}</span>
-              </DetailRow>
-            </div>
+              </Fact>
+            </FactList>
           </EditorSection>
         </div>
       </ScrollArea>
@@ -307,39 +406,23 @@ function SiteSettingsLayout({
   onSectionChange,
   showRedirects
 }: {
-  activeSection: SiteSection;
+  activeSection: SettingsSection;
   children: ReactNode;
   navigationGuard: ReactNode;
-  onSectionChange: (section: SiteSection) => void;
+  onSectionChange: (section: SettingsSection) => void;
   showRedirects: boolean;
 }) {
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
-      <aside aria-label="Site settings sections" className="flex w-pane shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg">
-        <PanelHeader>
-          <span className="text-ui-lg font-semibold text-cms-text">Site settings</span>
-        </PanelHeader>
-        <nav className="grid gap-0.5 p-2" aria-label="Site settings sections">
-          <button
-            aria-current={activeSection === "general" ? "page" : undefined}
-            className={cn("min-h-7 pointer-coarse:min-h-10 rounded-cms px-2 py-1 text-left text-ui", focusRing, activeSection === "general" ? cn("bg-cms-raised font-medium text-cms-text", forcedCurrentClass) : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
-            onClick={() => onSectionChange("general")}
-            type="button"
-          >
-            General
-          </button>
-          {showRedirects ? (
-            <button
-              aria-current={activeSection === "redirects" ? "page" : undefined}
-              className={cn("min-h-7 pointer-coarse:min-h-10 rounded-cms px-2 py-1 text-left text-ui", focusRing, activeSection === "redirects" ? cn("bg-cms-raised font-medium text-cms-text", forcedCurrentClass) : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
-              onClick={() => onSectionChange("redirects")}
-              type="button"
-            >
-              Redirects
-            </button>
-          ) : null}
-        </nav>
-      </aside>
+      <SitePanel.Root label="Settings sections" title="Settings">
+        <SitePanel.List>
+          {SETTINGS_SECTIONS.filter(({ id }) => id !== "redirects" || showRedirects).map((section) => (
+            <SitePanel.Item active={activeSection === section.id} key={section.id} onSelect={() => onSectionChange(section.id)}>
+              {section.label}
+            </SitePanel.Item>
+          ))}
+        </SitePanel.List>
+      </SitePanel.Root>
       {children}
       {navigationGuard}
     </div>

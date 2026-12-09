@@ -632,7 +632,29 @@ export const collectionRegistry: CmsCollection[] = [
         altText: false,
         helpText: "Shared-link preview used when a page has no open graph image of its own."
       },
-      { key: "favicon", label: "Favicon", type: "image", bucket: "cms-assets", accept: "image/png,image/svg+xml,image/x-icon", altText: false },
+      {
+        key: "favicon",
+        label: "Favicon",
+        type: "image",
+        bucket: "cms-assets",
+        accept: "image/png,image/svg+xml,image/x-icon",
+        altText: false,
+        helpText: "Shown in browser tabs and bookmarks. Click it to replace; a square image of 512 × 512 px or more works best."
+      },
+      {
+        key: "analyticsProvider",
+        label: "Provider",
+        type: "select",
+        options: [
+          { label: "None", value: "none" },
+          { label: "Plausible", value: "plausible" },
+          { label: "Google Analytics 4", value: "ga4" },
+          { label: "Fathom", value: "fathom" }
+        ],
+        helpText: "Where page views are sent. None turns tracking off."
+      },
+      { key: "analyticsId", label: "Site ID", type: "text", helpText: "The ID the provider gives this site." },
+      { key: "analyticsConsent", label: "Wait for cookie consent", type: "boolean", helpText: "Analytics loads only after a visitor accepts cookies." },
       { key: "twitterHandle", label: "Twitter handle", type: "text", helpText: "e.g. @threeacts" },
       { key: "locale", label: "Locale", type: "text", helpText: "e.g. en_US" },
       {

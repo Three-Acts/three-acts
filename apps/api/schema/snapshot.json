@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T14:42:38.762Z",
+  "generatedAt": "2026-12-09T15:54:29.255Z",
   "tables": {
     "articles": {
       "collectionId": "articles",
@@ -1827,6 +1827,30 @@
           "kind": "field",
           "fieldType": "image",
           "fieldKey": "favicon"
+        },
+        "analytics_provider": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "select",
+          "fieldKey": "analyticsProvider",
+          "selectOptions": [
+            "none",
+            "plausible",
+            "ga4",
+            "fathom"
+          ]
+        },
+        "analytics_id": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "text",
+          "fieldKey": "analyticsId"
+        },
+        "analytics_consent": {
+          "type": "boolean",
+          "kind": "field",
+          "fieldType": "boolean",
+          "fieldKey": "analyticsConsent"
         },
         "twitter_handle": {
           "type": "text",
