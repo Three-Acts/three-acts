@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { isCmsError } from "@three-acts/cms-schema";
 import { applyCors, handleOptions } from "./cors";
+import { withWorkspace } from "./workspaces";
 
 export type ApiSuccess<TData> = {
   ok: true;
@@ -85,7 +86,8 @@ export const toApiError = (caughtError: unknown): unknown => {
 
 export const withApi = (
   methods: string[],
-  handler: ApiHandler
+  handler: ApiHandler,
+  workspace?: "required" | "optional"
 ): ApiHandler => {
   return async (request, response) => {
     if (handleOptions(request, response)) {
@@ -101,7 +103,12 @@ export const withApi = (
     }
 
     try {
-      await handler(request, response);
+      if (workspace) {
+        response.setHeader("Cache-Control", "no-store");
+        await withWorkspace(request, workspace === "required", () => handler(request, response));
+      } else {
+        await handler(request, response);
+      }
     } catch (caughtError) {
       if (response.headersSent) {
         console.error(caughtError);

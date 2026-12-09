@@ -17,4 +17,4 @@ export default withApi(["POST"], async (request, response) => {
 
   const result = await checkout(checkoutRequest, user);
   json(response, 201, { ok: true, data: result });
-});
+}, "required");

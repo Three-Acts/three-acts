@@ -12,4 +12,4 @@ import { authenticate } from "../_lib/auth/sessions";
 export default withApi(["GET"], async (request, response) => {
   const body: SessionResponse = { user: authenticate(request) };
   ok(response, body);
-});
+}, "optional");

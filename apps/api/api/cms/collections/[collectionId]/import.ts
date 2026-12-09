@@ -16,4 +16,4 @@ export default withApi(["POST"], async (request, response) => {
 
   const body = readJsonBody<ImportRecordsBody>(request);
   ok(response, await importRecords(collectionId, body.rows ?? []));
-});
+}, "required");

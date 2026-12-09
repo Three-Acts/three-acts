@@ -9,12 +9,10 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently -c cyan,magenta,yellow npm:dev:web npm:dev:cms npm:dev:api",
-    "dev:web": "npm run dev -w @three-acts/web",
+    "dev": "concurrently -c magenta,yellow npm:dev:cms npm:dev:api",
     "dev:cms": "npm run dev -w @three-acts/cms",
     "dev:api": "npm run dev -w @three-acts/api",
     "build": "npm run build -w ./apps --if-present",
-    "build:web": "npm run build -w @three-acts/web",
     "build:cms": "npm run build -w @three-acts/cms",
     "build:api": "npm run build -w @three-acts/api",
     "lint": "npm run lint -w ./apps --if-present",

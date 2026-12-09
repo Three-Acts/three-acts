@@ -6,4 +6,4 @@ import { listOrdersForEmail } from "../_lib/shop/orders";
 export default withApi(["GET"], async (request, response) => {
   const user = requireShopAuth(request);
   ok(response, { orders: await listOrdersForEmail(user.email) });
-});
+}, "required");

@@ -1,0 +1,96 @@
+import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { CmsError } from "@three-acts/cms-schema";
+import { currentWorkspace } from "../workspaces";
+import type { CmsBlobStore } from "./store";
+
+const CACHE_CONTROL = "public, max-age=31536000, immutable";
+const UPLOAD_EXPIRES_SECONDS = 600;
+
+function publicOrigin(value: string | undefined): string {
+  try {
+    const url = new URL(value ?? "");
+    if (url.protocol === "https:" && url.origin === value?.replace(/\/$/, "")) return url.origin;
+  } catch {
+    // Handled with the other invalid configuration below.
+  }
+  throw new CmsError("unavailable", "Set R2_PUBLIC_ORIGIN to the HTTPS origin used to deliver media.");
+}
+
+/** Only passive media is served inline. SVG and documents remain downloadable. */
+function disposition(contentType: string): "inline" | "attachment" {
+  const passiveImage = contentType.startsWith("image/") && contentType !== "image/svg+xml";
+  return passiveImage || contentType.startsWith("video/") || contentType.startsWith("audio/") ? "inline" : "attachment";
+}
+
+export class R2BlobStore implements CmsBlobStore {
+  readonly name = "r2";
+  private readonly client: S3Client;
+  private readonly bucket: string;
+  private readonly origin: string;
+
+  constructor() {
+    const { R2_ACCOUNT_ID: accountId, R2_ACCESS_KEY_ID: accessKeyId, R2_SECRET_ACCESS_KEY: secretAccessKey, R2_BUCKET: bucket } = process.env;
+    if (!accountId || !/^[a-f0-9]{32}$/.test(accountId) || !accessKeyId || !secretAccessKey || !bucket) {
+      throw new CmsError("unavailable", "Cloudflare R2 is not configured. Set the account ID, bucket, and R2 credentials.");
+    }
+    this.bucket = bucket;
+    this.origin = publicOrigin(process.env.R2_PUBLIC_ORIGIN);
+    this.client = new S3Client({
+      region: "auto",
+      endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+      forcePathStyle: true,
+      credentials: { accessKeyId, secretAccessKey },
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED"
+    });
+  }
+
+  private object(input: { bucket: string; path: string }) {
+    const slug = currentWorkspace()?.slug ?? "default";
+    const path = `${slug}/${input.bucket}/${input.path}`;
+    const url = `${this.origin}/${path.split("/").map(encodeURIComponent).join("/")}`;
+    return { path, url };
+  }
+
+  async prepareUpload(input: Parameters<NonNullable<CmsBlobStore["prepareUpload"]>>[0]) {
+    const object = this.object(input);
+    const contentDisposition = disposition(input.contentType);
+    const headers = {
+      "Cache-Control": CACHE_CONTROL,
+      "Content-Disposition": contentDisposition,
+      "Content-Type": input.contentType,
+      "If-None-Match": "*"
+    };
+    const command = new PutObjectCommand({
+      Bucket: this.bucket,
+      Key: object.path,
+      CacheControl: CACHE_CONTROL,
+      ContentDisposition: contentDisposition,
+      ContentLength: input.size,
+      ContentType: input.contentType,
+      IfNoneMatch: "*"
+    });
+    const uploadUrl = await getSignedUrl(this.client, command, {
+      expiresIn: UPLOAD_EXPIRES_SECONDS,
+      // The browser supplies Content-Length from the File body.
+      signableHeaders: new Set([...Object.keys(headers).map((name) => name.toLowerCase()), "content-length"])
+    });
+    return { ...object, uploadUrl, headers };
+  }
+
+  async upload(input: Parameters<CmsBlobStore["upload"]>[0]) {
+    const object = this.object(input);
+    await this.client.send(new PutObjectCommand({
+      Bucket: this.bucket,
+      Key: object.path,
+      Body: input.data,
+      ContentLength: input.data.length,
+      ContentType: input.contentType,
+      ContentDisposition: disposition(input.contentType),
+      CacheControl: CACHE_CONTROL,
+      IfNoneMatch: "*"
+    }));
+    return object;
+  }
+}

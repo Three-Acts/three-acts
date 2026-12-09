@@ -25,6 +25,7 @@ import {
   quoteIdent,
   renderCreateTableSql,
   selectCheckConstraintSql,
+  serviceTableAccessSql,
   sqlColumnType,
   systemColumnLine,
   systemColumnOrder,
@@ -161,7 +162,7 @@ function fullCreateSqlForTable(tableName: string, table: SnapshotTable): string 
   const constraints = constraintSqlForSnapshotTable(tableName, table);
   const modifiedAtColumn = findColumn(table, "modifiedAt") ?? "updated_at";
   const trigger = triggerSqlForTable(tableName, modifiedAtColumn);
-  return [create, constraints, trigger, snapshotSupportForTable(tableName, table)].filter(Boolean).join("\n\n");
+  return [create, constraints, trigger, snapshotSupportForTable(tableName, table), serviceTableAccessSql(tableName)].filter(Boolean).join("\n\n");
 }
 
 function snapshotSupportForTable(tableName: string, table: SnapshotTable): string {

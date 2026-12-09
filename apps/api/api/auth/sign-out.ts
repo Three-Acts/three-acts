@@ -11,4 +11,4 @@ import { ok, withApi } from "../_lib/http";
  */
 export default withApi(["POST"], async (_request, response) => {
   ok(response, { ok: true });
-});
+}, "optional");

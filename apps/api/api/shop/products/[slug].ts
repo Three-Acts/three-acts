@@ -1,5 +1,6 @@
 import { ApiError, ok, withApi } from "../../_lib/http";
 import { getLiveProduct } from "../../_lib/shop/catalogue";
+import { workspacesEnabled } from "../../_lib/workspaces";
 
 const readStringParam = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
 
@@ -20,6 +21,6 @@ export default withApi(["GET"], async (request, response) => {
     throw new ApiError(404, "not_found", `No product found for slug "${slug}".`);
   }
 
-  response.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
+  if (!workspacesEnabled()) response.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
   ok(response, { product });
-});
+}, "required");

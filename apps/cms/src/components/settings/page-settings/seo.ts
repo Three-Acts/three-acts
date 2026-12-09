@@ -76,12 +76,12 @@ export function readSiteDefaults(record: CmsRecord | null): SiteDefaults {
 }
 
 /** A canonical value may be a path; previews always show it as a full URL. */
-export function absoluteUrl(urlOrPath: string): string {
-  return urlOrPath.startsWith("/") ? canonicalFor(urlOrPath) : urlOrPath;
+export function absoluteUrl(urlOrPath: string, siteUrl?: string): string {
+  return urlOrPath.startsWith("/") ? canonicalFor(urlOrPath, siteUrl) : urlOrPath;
 }
 
-export function canonicalFor(path: string): string {
-  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+export function canonicalFor(path: string, siteUrl = SITE_URL): string {
+  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 /** `https://example.com/blog/post` → `example.com › blog › post`, like a search result. */

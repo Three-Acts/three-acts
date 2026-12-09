@@ -1,11 +1,11 @@
-import type { UploadAssetBody } from "@three-acts/cms-schema";
+import type { PrepareAssetUploadBody, UploadAssetBody } from "@three-acts/cms-schema";
 import { ApiError, ok, readJsonBody, withApi } from "../../../../_lib/http";
 import { requireAuth } from "../../../../_lib/auth";
-import { uploadAsset } from "../../../../_lib/cms/service";
+import { prepareAssetUpload, uploadAsset } from "../../../../_lib/cms/service";
 
 const readStringParam = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
 
-/** POST /api/cms/collections/:collectionId/assets/:fieldKey  body UploadAssetBody -> AssetUploadResult */
+/** POST /api/cms/collections/:collectionId/assets/:fieldKey reserves a direct upload or accepts legacy base64. */
 export default withApi(["POST"], async (request, response) => {
   requireAuth(request);
 
@@ -15,6 +15,14 @@ export default withApi(["POST"], async (request, response) => {
     throw new ApiError(400, "invalid_query", "collectionId and fieldKey are required.");
   }
 
-  const body = readJsonBody<UploadAssetBody>(request);
+  const body = readJsonBody<UploadAssetBody | PrepareAssetUploadBody>(request);
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    throw new ApiError(400, "invalid_json", "Provide an asset upload object.");
+  }
+  if ("mode" in body) {
+    if (body.mode !== "prepare") throw new ApiError(400, "invalid_json", "Unknown asset upload mode.");
+    ok(response, await prepareAssetUpload(collectionId, fieldKey, body));
+    return;
+  }
   ok(response, await uploadAsset(collectionId, fieldKey, body));
-});
+}, "required");

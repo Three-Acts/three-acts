@@ -1,4 +1,4 @@
-import type { CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus } from "./types";
+import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus } from "./types";
 
 /**
  * Wire contract for the CMS REST bridge (`apps/api/api/cms/*`), consumed by
@@ -13,6 +13,7 @@ import type { CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus } fro
  *   DELETE /api/cms/collections/:collectionId/records/:recordId   -> { deleted: true }
  *   POST   /api/cms/collections/:collectionId/import              body ImportRecordsBody  -> CmsRecord[]
  *   POST   /api/cms/collections/:collectionId/assets/:fieldKey    body UploadAssetBody    -> AssetUploadResult
+ *   POST   /api/cms/collections/:collectionId/assets/:fieldKey    body PrepareAssetUploadBody -> PreparedAssetUpload
  *   POST   /api/cms/collections/:collectionId/status              body SetPublishStatusBody -> CmsRecord[]
  *   POST   /api/cms/publish                                       body PublishBody        -> { published: number }
  *
@@ -35,10 +36,15 @@ export type SaveRecordBody = { record: CmsRecord; expectedModifiedAt?: string };
 export type ImportRecordsBody = { rows: Array<Record<string, CmsRecordValue>> };
 export type PublishBody = { collectionId?: string };
 export type SetPublishStatusBody = { recordIds: string[]; publishStatus: Exclude<PublishStatus, "published"> };
-/** Base64 payload keeps the bridge dependency-free; keep files under 4 MB (Vercel body limit). */
-export type UploadAssetBody = { fileName: string; contentType: string; size: number; data: string };
+type AssetUploadMetadata = { fileName: string; contentType: string; size: number };
+export type UploadAssetBody = AssetUploadMetadata & { data: string };
+export type PrepareAssetUploadBody = AssetUploadMetadata & { mode: "prepare" };
+export type PreparedAssetUpload =
+  | { mode: "bridge" }
+  | { mode: "direct"; uploadUrl: string; headers: Record<string, string>; asset: AssetUploadResult };
 
 export const MAX_ASSET_UPLOAD_BYTES = 4 * 1024 * 1024;
+export const MAX_DIRECT_ASSET_UPLOAD_BYTES = 100 * 1024 * 1024;
 
 export function listRecordsQuery(options?: ListRecordsOptions): string {
   const params = new URLSearchParams();
@@ -55,7 +61,7 @@ export function listRecordsQuery(options?: ListRecordsOptions): string {
 
 /**
  * Public, unauthenticated read contract for published content, consumed by
- * the static site build (`apps/web`). Only collections with a publish
+ * the standalone website build. Only collections with a publish
  * workflow are served, and only their `published` records.
  *
  *   GET /api/content/collections/:collectionId/records?sortKey&sortDirection&limit&offset -> ListRecordsResult

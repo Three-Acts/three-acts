@@ -6,4 +6,4 @@ import { signUp } from "../_lib/auth/service";
 export default withApi(["POST"], async (request, response) => {
   const body = readJsonBody<SignUpRequest>(request);
   ok(response, await signUp(body));
-});
+}, "required");

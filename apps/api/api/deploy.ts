@@ -12,4 +12,4 @@ import { triggerDeploy } from "./_lib/vercel";
 export default withApi(["POST"], async (request, response) => {
   requireAuth(request);
   ok(response, await triggerDeploy());
-});
+}, "required");

@@ -21,6 +21,7 @@ export type SelectOption = {
 type SelectProps = {
   /** Accessible name when no surrounding `FormField` label names the trigger. */
   ariaLabel?: string;
+  autoFocus?: boolean;
   /**
    * Borderless trigger for use inside `inputFrameClass` beside adornments
    * (the link control): the frame draws the border, fill and focus ring.
@@ -56,7 +57,7 @@ function groupRuns(options: SelectOption[]) {
 }
 
 // Base UI Select associates itself with a surrounding Field label automatically.
-export function Select({ ariaLabel, bare, className, disabled, onValueChange, options, popupHeader, renderValue, size = "md", value }: SelectProps) {
+export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValueChange, options, popupHeader, renderValue, size = "md", value }: SelectProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const actionsRef = useRef<BaseSelect.Root.Actions>(null);
   const described = options.some((option) => option.description);
@@ -89,6 +90,7 @@ export function Select({ ariaLabel, bare, className, disabled, onValueChange, op
     >
       <BaseSelect.Trigger
         aria-label={ariaLabel}
+        autoFocus={autoFocus}
         className={cn(
           inputVariants(),
           "flex items-center justify-between gap-2 text-left",

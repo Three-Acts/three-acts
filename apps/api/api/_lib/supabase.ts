@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { currentWorkspace, requireWorkspace, workspaceEnv, workspacesEnabled } from "./workspaces";
 
 /**
  * Server-only Supabase client foundation.
@@ -6,28 +7,29 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * Uses the SERVICE ROLE key, which bypasses row-level security and must never
  * reach the browser. Use this for privileged, server-side work that is unsafe
  * on the client: CMS writes, moderation, webhook processing, payment callbacks,
- * and validated mutations. Read-only public content is fetched with the anon
- * key directly in `apps/web`.
+ * and validated mutations. The public API returns published snapshots.
  *
  * Returns `null` when unconfigured so callers can respond cleanly instead of
  * throwing at import time.
  */
-let cached: SupabaseClient | null = null;
+const clients = new Map<string, SupabaseClient>();
 
 export function getServiceClient(): SupabaseClient | null {
-  if (cached) {
-    return cached;
-  }
+  if (workspacesEnabled()) requireWorkspace();
+  const slug = currentWorkspace()?.slug ?? "default";
+  const cached = clients.get(slug);
+  if (cached) return cached;
 
-  const url = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = workspaceEnv("SUPABASE_URL");
+  const serviceRoleKey = workspaceEnv("SUPABASE_SERVICE_ROLE_KEY");
 
   if (!url || !serviceRoleKey) {
     return null;
   }
 
-  cached = createClient(url, serviceRoleKey, {
+  const client = createClient(url, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false }
   });
-  return cached;
+  clients.set(slug, client);
+  return client;
 }

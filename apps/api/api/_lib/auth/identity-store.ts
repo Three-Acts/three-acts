@@ -1,7 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { CmsError } from "@three-acts/cms-schema";
 import { resolveDataDir } from "../cms/file-store";
+import { resolveWorkspaceDataDir } from "../cms/resolve-store";
+import { getServiceClient } from "../supabase";
+import { isHosted, requireWorkspace, workspacesEnabled } from "../workspaces";
 
 /**
  * A shop credential, linking a login email to a password hash and the
@@ -27,6 +32,8 @@ export type NewIdentity = {
 };
 
 export interface IdentityStore {
+  /** Creates a new customer and credential together when the store can transact both writes. */
+  registerCustomer?(input: { name: string; email: string; passwordHash: string; marketingOptIn: boolean }): Promise<string>;
   findByEmail(email: string): Promise<Identity | null>;
   create(identity: NewIdentity): Promise<Identity>;
   setPassword(email: string, passwordHash: string): Promise<void>;
@@ -79,16 +86,19 @@ export class FileIdentityStore implements IdentityStore {
     }
   }
 
-  private persist(identities: Identity[]): Promise<void> {
-    const next = this.writeQueue.catch(() => {}).then(async () => {
+  private mutate<T>(action: (identities: Identity[]) => { next: Identity[]; result: T }): Promise<T> {
+    const operation = this.writeQueue.then(async () => {
+      const { next, result } = action(await this.load());
       await mkdir(path.dirname(this.filePath), { recursive: true });
       const tmpPath = `${this.filePath}.tmp`;
-      const payload: StoredFile = { identities };
+      const payload: StoredFile = { identities: next };
       await writeFile(tmpPath, JSON.stringify(payload, null, 2), "utf8");
       await rename(tmpPath, this.filePath);
+      this.state = Promise.resolve(next);
+      return result;
     });
-    this.writeQueue = next;
-    return next;
+    this.writeQueue = operation.then(() => {}, () => {});
+    return operation;
   }
 
   async findByEmail(email: string): Promise<Identity | null> {
@@ -97,43 +107,37 @@ export class FileIdentityStore implements IdentityStore {
     return identities.find((identity) => identity.email === normalized) ?? null;
   }
 
-  async create(identity: NewIdentity): Promise<Identity> {
-    const identities = await this.load();
+  create(identity: NewIdentity): Promise<Identity> {
     const normalized = normalizeEmail(identity.email);
 
-    // Defense in depth: callers (auth/service.ts) already check
-    // `findByEmail` before creating, but a stale in-flight duplicate should
-    // never silently overwrite an existing identity.
-    if (identities.some((existing) => existing.email === normalized)) {
-      throw new Error(`An identity for "${normalized}" already exists.`);
-    }
+    return this.mutate((identities) => {
+      if (identities.some((existing) => existing.email === normalized)) {
+        throw new CmsError("conflict", "An account with this email already exists.");
+      }
 
-    const created: Identity = {
-      id: randomUUID(),
-      email: normalized,
-      passwordHash: identity.passwordHash,
-      customerId: identity.customerId,
-      createdAt: new Date().toISOString()
-    };
+      const created: Identity = {
+        id: randomUUID(),
+        email: normalized,
+        passwordHash: identity.passwordHash,
+        customerId: identity.customerId,
+        createdAt: new Date().toISOString()
+      };
 
-    const next = [created, ...identities];
-    this.state = Promise.resolve(next);
-    await this.persist(next);
-    return { ...created };
+      return { next: [created, ...identities], result: { ...created } };
+    });
   }
 
-  async setPassword(email: string, passwordHash: string): Promise<void> {
-    const identities = await this.load();
+  setPassword(email: string, passwordHash: string): Promise<void> {
     const normalized = normalizeEmail(email);
-    const index = identities.findIndex((identity) => identity.email === normalized);
-    if (index < 0) {
-      throw new Error(`No identity for "${normalized}".`);
-    }
 
-    const next = [...identities];
-    next[index] = { ...next[index], passwordHash };
-    this.state = Promise.resolve(next);
-    await this.persist(next);
+    return this.mutate((identities) => {
+      const index = identities.findIndex((identity) => identity.email === normalized);
+      if (index < 0) throw new CmsError("not_found", "Account not found.");
+
+      const next = [...identities];
+      next[index] = { ...next[index], passwordHash };
+      return { next, result: undefined };
+    });
   }
 }
 
@@ -173,31 +177,108 @@ export class MemoryIdentityStore implements IdentityStore {
   }
 }
 
-function isVercelEnvironment(): boolean {
-  return Boolean(process.env.VERCEL) || Boolean(process.env.VERCEL_ENV);
+type IdentityRow = {
+  id: string;
+  email: string;
+  password_hash: string | null;
+  customer_id: string;
+  created_at: string;
+};
+
+function toIdentity(row: IdentityRow): Identity {
+  return {
+    id: row.id,
+    email: row.email,
+    passwordHash: row.password_hash,
+    customerId: row.customer_id,
+    createdAt: row.created_at
+  };
 }
 
-function isProduction(): boolean {
-  return process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production";
-}
+/** Durable credentials in the same database as the workspace's customer records. */
+export class SupabaseIdentityStore implements IdentityStore {
+  constructor(private readonly client: SupabaseClient) {}
 
-let cachedIdentityStore: IdentityStore | undefined;
-
-/**
- * Picks the `IdentityStore` implementation the same way `resolve-store.ts`
- * picks the file/memory CMS data store: `FileIdentityStore` outside
- * Vercel/production (persists `identities.json` across local dev restarts),
- * `MemoryIdentityStore` on Vercel or in production (the file store's
- * directory isn't durable there).
- */
-export function getIdentityStore(): IdentityStore {
-  if (!cachedIdentityStore) {
-    cachedIdentityStore = isVercelEnvironment() || isProduction() ? new MemoryIdentityStore() : new FileIdentityStore();
+  async registerCustomer(input: { name: string; email: string; passwordHash: string; marketingOptIn: boolean }): Promise<string> {
+    const { data, error } = await this.client.rpc("register_shop_customer", {
+      customer_name: input.name,
+      account_email: normalizeEmail(input.email),
+      account_password_hash: input.passwordHash,
+      customer_marketing_opt_in: input.marketingOptIn
+    });
+    if (error?.code === "23505") {
+      throw new CmsError("conflict", "This email already has an account or customer activity.");
+    }
+    if (error) throw new Error(`Customer registration failed (${error.code}).`);
+    if (typeof data !== "string") throw new Error("The registration function did not return a customer ID.");
+    return data;
   }
-  return cachedIdentityStore;
+
+  async findByEmail(email: string): Promise<Identity | null> {
+    const { data, error } = await this.client.from("shop_identities")
+      .select("id,email,password_hash,customer_id,created_at")
+      .eq("email", normalizeEmail(email))
+      .maybeSingle()
+      .overrideTypes<IdentityRow, { merge: false }>();
+    if (error) throw new Error(`Identity lookup failed (${error.code}).`);
+    return data ? toIdentity(data) : null;
+  }
+
+  async create(identity: NewIdentity): Promise<Identity> {
+    const { data, error } = await this.client.from("shop_identities")
+      .insert({
+        email: normalizeEmail(identity.email),
+        password_hash: identity.passwordHash,
+        customer_id: identity.customerId
+      })
+      .select("id,email,password_hash,customer_id,created_at")
+      .single()
+      .overrideTypes<IdentityRow, { merge: false }>();
+    if (error?.code === "23505") throw new CmsError("conflict", "An account with this email already exists.");
+    if (error) throw new Error(`Identity creation failed (${error.code}).`);
+    return toIdentity(data);
+  }
+
+  async setPassword(email: string, passwordHash: string): Promise<void> {
+    const { data, error } = await this.client.from("shop_identities")
+      .update({ password_hash: passwordHash })
+      .eq("email", normalizeEmail(email))
+      .select("id")
+      .maybeSingle();
+    if (error) throw new Error(`Identity password update failed (${error.code}).`);
+    if (!data) throw new CmsError("not_found", "Account not found.");
+  }
+}
+
+const fileStores = new Map<string, FileIdentityStore>();
+let legacyStore: IdentityStore | undefined;
+let testStore: IdentityStore | undefined;
+
+/** Workspace mode always uses a durable store scoped to the current workspace. */
+export function getIdentityStore(): IdentityStore {
+  if (testStore) return testStore;
+  if (!workspacesEnabled()) {
+    legacyStore ??= isHosted() ? new MemoryIdentityStore() : new FileIdentityStore();
+    return legacyStore;
+  }
+
+  requireWorkspace();
+  const client = getServiceClient();
+  if (client) return new SupabaseIdentityStore(client);
+  if (isHosted()) throw new CmsError("unavailable", "Workspace database is not configured.");
+
+  const dir = resolveWorkspaceDataDir();
+  let store = fileStores.get(dir);
+  if (!store) {
+    store = new FileIdentityStore({ dir });
+    fileStores.set(dir, store);
+  }
+  return store;
 }
 
 /** Test seam: pins the store `getIdentityStore()` returns. Pass `undefined` to clear the override. */
 export function setIdentityStoreForTests(store: IdentityStore | undefined): void {
-  cachedIdentityStore = store;
+  testStore = store;
+  legacyStore = undefined;
+  fileStores.clear();
 }

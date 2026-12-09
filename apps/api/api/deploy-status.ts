@@ -33,4 +33,4 @@ export default withApi(["GET"], async (request, response) => {
   }
 
   ok(response, await getDeploymentStatus({ id, after, since }));
-});
+}, "required");

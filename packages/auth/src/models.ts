@@ -12,6 +12,8 @@ export type AuthUser = {
   scope: AuthScope;
   /** Set only for `scope: "shop"` users: the linked `customers` record id. */
   customerId?: string;
+  /** The client workspace that issued a storefront session. */
+  workspace?: string;
   /** Set only for `scope: "cms"` users. */
   role?: "admin" | "editor";
 };

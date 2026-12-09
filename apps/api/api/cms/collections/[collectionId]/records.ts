@@ -55,4 +55,4 @@ export default withApi(["GET", "POST"], async (request, response) => {
 
   const body = readJsonBody<CreateRecordBody>(request);
   ok(response, await createRecord(collectionId, body.values));
-});
+}, "required");

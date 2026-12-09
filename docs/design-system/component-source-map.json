@@ -950,7 +950,7 @@
       "figmaName": "Brand/Wordmark",
       "nodeId": "29:435",
       "componentName": "Wordmark",
-      "source": "apps/web/src/components/brand/wordmark.astro",
+      "source": "https://github.com/Three-Acts/three-acts-web/blob/main/src/components/brand/wordmark.astro",
       "note": "Exact supplied SVG wordmark."
     }
   ]

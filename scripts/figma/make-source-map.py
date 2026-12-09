@@ -11,7 +11,7 @@ for key,node in state['components'].items():
     if key.startswith('Icon/'):
         code=key.split('/')[1];source='lucide-react';note='Dependency SVG geometry.'
         if code=='Brand':code='Logo';source=exports[code];note='Exact supplied SVG mark.'
-    elif key=='Brand/Wordmark':code='Wordmark';source='apps/web/src/components/brand/wordmark.astro';note='Exact supplied SVG wordmark.'
+    elif key=='Brand/Wordmark':code='Wordmark';source='https://github.com/Three-Acts/three-acts-web/blob/main/src/components/brand/wordmark.astro';note='Exact supplied SVG wordmark.'
     else:
         source=exports.get(code)
         if key=='RecordsToolbar':source='apps/cms/src/components/workspace/records-toolbar.tsx';code='RecordsToolbar.Root'

@@ -23,4 +23,4 @@ export default withApi(["GET", "POST"], async (request, response) => {
   const body = readJsonBody<unknown>(request);
   const review = await submitReview(slug, body);
   json(response, 201, { ok: true, data: { review } });
-});
+}, "required");

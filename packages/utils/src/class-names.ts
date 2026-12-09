@@ -9,7 +9,7 @@ import { extendTailwindMerge } from "tailwind-merge";
  * their numeric siblings instead of both surviving in the class string.
  *
  * Keep in sync with the tokens in apps/cms/src/theme.css and
- * apps/web/src/theme.css.
+ * the website template’s src/theme.css.
  */
 const merge = extendTailwindMerge({
   extend: {

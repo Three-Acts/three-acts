@@ -31,14 +31,14 @@ export const applyCors = (
   // Always vary on Origin, even when we don't allow it: the response differs
   // by origin, so caches must not conflate an allowed origin's response with
   // a rejected one's.
-  response.setHeader("Vary", "Origin");
+  response.setHeader("Vary", "Origin, X-Workspace");
 
   if (isAllowedOrigin) {
     response.setHeader("Access-Control-Allow-Origin", origin);
   }
 
   response.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
-  response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Workspace");
 };
 
 export const handleOptions = (

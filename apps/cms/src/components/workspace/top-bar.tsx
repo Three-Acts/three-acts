@@ -4,11 +4,19 @@ import { Menu } from "@base-ui/react/menu";
 import { Popover } from "@base-ui/react/popover";
 import { cn } from "@three-acts/utils";
 import type { AuthUser } from "@three-acts/auth";
-import { Button, buttonVariants, Logo, PanelHeader, popupClass } from "../atoms";
+import { Button, buttonVariants, Logo, PanelHeader, popupClass, Select } from "../atoms";
+import { useCmsConnection } from "../../cms/backend-context";
+import type { ClientWorkspace } from "../../cms/resolve-backend";
 import { usePublish } from "../../hooks/use-publish";
 import { WorkspaceTabs } from "./workspace-tabs";
 import type { WorkspaceTab } from "./workspace-tabs";
 import { PublishReview, type PublishDestination } from "./publish-review";
+
+export type WorkspaceSwitcher = {
+  workspaces: ClientWorkspace[];
+  onChange: (slug: string) => void;
+  restoreFocus: boolean;
+};
 
 type TopBarProps = {
   activeTab: WorkspaceTab;
@@ -19,6 +27,7 @@ type TopBarProps = {
   onPublished?: () => void;
   onSignOut: () => Promise<void>;
   user: AuthUser;
+  workspaceSwitcher?: WorkspaceSwitcher;
 };
 
 const currentDestination: PublishDestination = {
@@ -27,7 +36,11 @@ const currentDestination: PublishDestination = {
   description: "Publish to the current website."
 };
 
-export function TopBar({ activeTab, availableTabs, onBeforePublish, onPublished, onSignOut, onTabChange, user }: TopBarProps) {
+export function TopBar({ activeTab, availableTabs, onBeforePublish, onPublished, onSignOut, onTabChange, user, workspaceSwitcher }: TopBarProps) {
+  const { workspace } = useCmsConnection();
+  const destination = workspace
+    ? { id: workspace.slug, label: workspace.name, description: "Publish to this workspace’s website.", url: workspace.siteUrl }
+    : currentDestination;
   const publishTriggerId = useId();
   const retryTriggerId = useId();
   const { publish, retryDeployment, isPublishing, progress } = usePublish({ beforePublish: onBeforePublish, onPublished });
@@ -46,6 +59,20 @@ export function TopBar({ activeTab, availableTabs, onBeforePublish, onPublished,
           <WorkspaceTabs activeTab={activeTab} available={availableTabs} onChange={onTabChange} />
         </div>
         <div className="ml-auto flex min-w-0 items-center gap-1.5">
+          {workspace && workspaceSwitcher && (workspaceSwitcher.workspaces.length > 1 ? (
+            <Select
+              ariaLabel="Client workspace"
+              autoFocus={workspaceSwitcher.restoreFocus}
+              className="min-w-0 max-w-40 pointer-coarse:min-h-10"
+              disabled={isPublishing}
+              onValueChange={(slug) => {
+                if (slug !== workspace.slug) workspaceSwitcher.onChange(slug);
+              }}
+              options={workspaceSwitcher.workspaces.map(({ slug, name }) => ({ value: slug, label: name }))}
+              size="sm"
+              value={workspace.slug}
+            />
+          ) : <span className="max-w-40 truncate px-2 text-cms-muted" title={workspace.name}>{workspace.name}</span>)}
           {/* Account menu: who is signed in, and Sign out as a deliberate second step. */}
           <Menu.Root>
             <Menu.Trigger aria-label={`Account: ${user.name}`} className={cn(buttonVariants({ variant: "ghost" }), "max-w-50 gap-1.5")}>
@@ -102,7 +129,7 @@ export function TopBar({ activeTab, availableTabs, onBeforePublish, onPublished,
         </div>
       ) : null}
       <PublishReview
-        destination={currentDestination}
+        destination={destination}
         mode={publishReview.mode}
         onClose={() => setPublishReview((current) => ({ ...current, open: false }))}
         onConfirm={() => {

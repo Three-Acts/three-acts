@@ -1,6 +1,9 @@
+import path from "node:path";
+import { currentWorkspace, requireWorkspace, workspaceEnv, workspacesEnabled } from "../workspaces";
 import { FileBlobStore, FileDataStore, resolveDataDir } from "./file-store";
 import { MemoryBlobStore, MemoryDataStore } from "./memory-store";
 import { SupabaseBlobStore, SupabaseDataStore } from "./supabase-store";
+import { R2BlobStore } from "./r2-blob-store";
 import type { CmsBlobStore, CmsDataStore } from "./store";
 
 type BackendName = "supabase" | "memory" | "file";
@@ -52,34 +55,58 @@ async function loadDevSeed() {
   return cloneSeedCollections();
 }
 
-let cachedDataStore: CmsDataStore | undefined;
+const dataStores = new Map<string, CmsDataStore>();
+let testDataStore: CmsDataStore | undefined;
 let cachedBlobStore: CmsBlobStore | undefined;
 
-export function getDataStore(): CmsDataStore {
-  if (!cachedDataStore) {
-    const backend = resolveBackendName(process.env.CMS_DATA_BACKEND);
+export function resolveWorkspaceDataDir(): string {
+  const slug = currentWorkspace()?.slug ?? "default";
+  const root = resolveDataDir();
+  return slug === "default" ? root : path.join(root, "client-workspaces", slug);
+}
 
-    if (backend === "supabase") {
-      cachedDataStore = new SupabaseDataStore();
-      console.info(`[cms] data backend: ${cachedDataStore.name}`);
-    } else if (backend === "file") {
-      const dir = resolveDataDir();
-      cachedDataStore = new FileDataStore({ dir, loadSeed: isProduction() ? undefined : loadDevSeed });
-      console.info(`[cms] data backend: file (dir: ${dir})`);
+export function getDataStore(): CmsDataStore {
+  if (workspacesEnabled()) requireWorkspace();
+  if (testDataStore) return testDataStore;
+
+  const workspace = currentWorkspace();
+  const slug = workspace?.slug ?? "default";
+  const cached = dataStores.get(slug);
+  if (cached) return cached;
+
+  let store: CmsDataStore;
+  if (workspacesEnabled()) {
+    if (workspaceEnv("SUPABASE_URL") && workspaceEnv("SUPABASE_SERVICE_ROLE_KEY")) {
+      store = new SupabaseDataStore();
     } else {
-      cachedDataStore = new MemoryDataStore(isProduction() ? undefined : loadDevSeed);
-      console.info(`[cms] data backend: ${cachedDataStore.name}`);
+      store = new FileDataStore({ dir: resolveWorkspaceDataDir(), loadSeed: slug === "default" ? loadDevSeed : undefined });
+    }
+  } else {
+    const backend = resolveBackendName(process.env.CMS_DATA_BACKEND);
+    const loadSeed = isProduction() ? undefined : loadDevSeed;
+    if (backend === "supabase") {
+      store = new SupabaseDataStore();
+    } else if (backend === "file") {
+      store = new FileDataStore({ dir: resolveDataDir(), loadSeed });
+    } else {
+      store = new MemoryDataStore(loadSeed);
     }
   }
 
-  return cachedDataStore;
+  dataStores.set(slug, store);
+  console.info(`[cms] data backend for ${slug}: ${store.name}`);
+  return store;
 }
 
 export function getBlobStore(): CmsBlobStore {
   if (!cachedBlobStore) {
-    const backend = resolveBackendName(process.env.CMS_STORAGE_BACKEND);
+    const backend = workspacesEnabled() || process.env.CMS_STORAGE_BACKEND === "r2" || process.env.R2_ACCOUNT_ID
+      ? "r2"
+      : resolveBackendName(process.env.CMS_STORAGE_BACKEND);
 
-    if (backend === "supabase") {
+    if (backend === "r2") {
+      cachedBlobStore = new R2BlobStore();
+    } else if (backend === "supabase") {
       cachedBlobStore = new SupabaseBlobStore();
       console.info(`[cms] storage backend: ${cachedBlobStore.name}`);
     } else if (backend === "file") {
@@ -101,7 +128,8 @@ export function getBlobStore(): CmsBlobStore {
  * next `getDataStore()` call to re-resolve from env.
  */
 export function setDataStoreForTests(store: CmsDataStore | undefined): void {
-  cachedDataStore = store;
+  testDataStore = store;
+  dataStores.clear();
 }
 
 /** Test seam: same as `setDataStoreForTests`, for the blob store. */

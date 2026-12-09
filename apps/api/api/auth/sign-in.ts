@@ -6,4 +6,4 @@ import { signIn } from "../_lib/auth/service";
 export default withApi(["POST"], async (request, response) => {
   const body = readJsonBody<SignInRequest>(request);
   ok(response, await signIn(body));
-});
+}, "optional");
