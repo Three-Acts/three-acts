@@ -39,7 +39,13 @@ const SECRET = "fixture-publish-token";
 const CONTENT = { collectionId: "article-categories" };
 const CATEGORY = "fixture-workspace-category";
 const WORKSPACES = [
-  { slug: ALPHA, name: "Test Alpha", members: [ALPHA_EDITOR, BOTH_EDITOR], siteUrl: "https://alpha.example.com" },
+  {
+    slug: ALPHA,
+    name: "Test Alpha",
+    members: [ALPHA_EDITOR, BOTH_EDITOR],
+    siteUrl: "https://alpha.example.com",
+    previewImageUrl: "https://media.example.com/test-alpha/dashboard.jpg"
+  },
   { slug: BETA, name: "Test Beta", members: [BOTH_EDITOR], siteUrl: "https://beta.example.com" }
 ];
 
@@ -140,8 +146,8 @@ test("client workspaces isolate the CMS, published content and storefront API", 
 
   await t.test("the workspace directory and all write paths check the signed-in editor's membership", async () => {
     const visible = successful(await request(workspaces, { token: alphaEditor }));
-    const { slug, name, siteUrl } = WORKSPACES[0];
-    assert.deepEqual(visible, [{ slug, name, siteUrl }]);
+    const { slug, name, siteUrl, previewImageUrl } = WORKSPACES[0];
+    assert.deepEqual(visible, [{ slug, name, siteUrl, previewImageUrl }]);
     assert.equal(successful(await request<unknown[]>(workspaces, { token: bothEditor })).length, 2);
     denied(await request(signIn, signInBody("unassigned@example.com")), 401, "unauthorized");
     denied(await request(signIn, signInBody(ALPHA_EDITOR, "wrong-password")), 401, "unauthorized");
@@ -153,6 +159,47 @@ test("client workspaces isolate the CMS, published content and storefront API", 
     denied(await request(collections, { slug: BETA, token: alphaEditor }), 403, "forbidden");
     denied(await request(publish, { method: "POST", slug: BETA, token: alphaEditor }), 403, "forbidden");
     denied(await request(deploy, { method: "POST", slug: BETA, token: alphaEditor }), 403, "forbidden");
+  });
+
+  await t.test("workspace cards use public HTTPS URLs, with HTTP loopback allowed during local development", async (child) => {
+    const workspace = WORKSPACES[0];
+    const localSite = "http://localhost:4321";
+    const localPreview = "http://127.0.0.1:5187/test-alpha.jpg";
+    const configure = (overrides: { siteUrl?: string; previewImageUrl?: string }) => {
+      process.env.CMS_WORKSPACES = JSON.stringify([{ ...workspace, ...overrides }]);
+    };
+    const directory = () => request(workspaces, { token: alphaEditor });
+
+    setEnv(child, {
+      CMS_WORKSPACES: process.env.CMS_WORKSPACES,
+      VERCEL_ENV: undefined,
+      WORKSPACE_TEST_ALPHA_SUPABASE_URL: "https://alpha-db.example.com",
+      WORKSPACE_TEST_ALPHA_SUPABASE_SERVICE_ROLE_KEY: "fixture-alpha-key"
+    });
+
+    configure({ siteUrl: localSite, previewImageUrl: localPreview });
+    assert.deepEqual(successful(await directory()), [
+      { slug: ALPHA, name: workspace.name, siteUrl: localSite, previewImageUrl: localPreview }
+    ]);
+
+    for (const invalid of [
+      { siteUrl: `${localSite}/about` },
+      { previewImageUrl: "/preview.png" },
+      { previewImageUrl: "http://media.example.com/preview.png" },
+      { previewImageUrl: "https://editor:password@media.example.com/preview.png" }
+    ]) {
+      configure(invalid);
+      denied(await directory(), 503, "workspaces_unconfigured");
+    }
+
+    configure({ previewImageUrl: localPreview });
+    successful(await directory());
+    process.env.VERCEL_ENV = "preview";
+    denied(await directory(), 503, "workspaces_unconfigured");
+    configure({ siteUrl: localSite });
+    denied(await directory(), 503, "workspaces_unconfigured");
+    configure({});
+    successful(await directory());
   });
 
   await t.test("parallel edits and publication are scoped, including when both records share a slug", async () => {

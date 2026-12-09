@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ConfirmDialog } from "../components/atoms";
 import { useWorkspace } from "./hooks";
 
@@ -24,6 +24,18 @@ export function NavigationGuardProvider({ children }: { children: ReactNode }) {
   const { actions, store, views } = useWorkspace();
   const [pending, setPending] = useState<PendingNavigation | null>(null);
   const [isSettingsDirty, setSettingsDirty] = useState(false);
+
+  // Browser Back leaves the editor document. Protect settings drafts there
+  // as well as when the user takes one of the editor's guarded actions.
+  useEffect(() => {
+    if (!isSettingsDirty) return;
+    function protectDraft(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+    window.addEventListener("beforeunload", protectDraft);
+    return () => window.removeEventListener("beforeunload", protectDraft);
+  }, [isSettingsDirty]);
   // Only the latest navigation request may run after an awaited flush.
   const latestRequest = useRef(0);
 

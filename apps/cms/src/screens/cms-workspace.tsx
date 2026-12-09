@@ -60,6 +60,7 @@ const settingsFallback = (
  */
 type CmsWorkspaceProps = {
   onSignOut: () => Promise<void>;
+  onOpenDashboard?: () => void;
   user: AuthUser;
   workspaceSwitcher?: WorkspaceSwitcher;
 };
@@ -92,7 +93,7 @@ function skipTo(event: { preventDefault: () => void }, selector: string) {
   document.querySelector<HTMLElement>(selector)?.focus();
 }
 
-function WorkspaceScreen({ onSignOut, user, workspaceSwitcher }: CmsWorkspaceProps) {
+function WorkspaceScreen({ onOpenDashboard, onSignOut, user, workspaceSwitcher }: CmsWorkspaceProps) {
   const { actions } = useWorkspace();
   const { guard, isSettingsDirty, setSettingsDirty } = useNavigationGuard();
   const activeCollection = useCollections(selectActive);
@@ -169,7 +170,7 @@ function WorkspaceScreen({ onSignOut, user, workspaceSwitcher }: CmsWorkspacePro
       <ErrorToasts />
       <NoticeToasts />
       <BulkIssueToast />
-      <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} user={user} workspaceSwitcher={guardedSwitcher} />
+      <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onOpenDashboard={onOpenDashboard ? () => guard(onOpenDashboard) : undefined} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} user={user} workspaceSwitcher={guardedSwitcher} />
       {activeTab === "cms" ? <MobileCollectionPicker /> : null}
       <div className={cn("flex min-h-0", scrollAway ? "flex-none" : "flex-1")}>
         {activeTab === "cms" ? <Sidebar /> : null}

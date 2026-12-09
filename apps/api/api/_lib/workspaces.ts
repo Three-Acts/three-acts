@@ -2,12 +2,12 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { VercelRequest } from "@vercel/node";
 import { ApiError } from "./http";
 
-type Workspace = { slug: string; name: string; members: string[]; siteUrl?: string };
+type Workspace = { slug: string; name: string; members: string[]; siteUrl?: string; previewImageUrl?: string };
 
 const slugFormat = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const context = new AsyncLocalStorage<Workspace | undefined>();
 const legacy: Workspace = { slug: "default", name: "Workspace", members: [] };
-let cached: { raw: string; workspaces: Workspace[] } | undefined;
+let cached: { raw: string; hosted: boolean; workspaces: Workspace[] } | undefined;
 
 export function workspacesEnabled(): boolean {
   return Boolean(process.env.CMS_WORKSPACES);
@@ -17,10 +17,21 @@ export function isHosted(): boolean {
   return Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.env.NODE_ENV === "production");
 }
 
+function workspaceWebUrl(value: unknown, hosted: boolean): URL {
+  if (typeof value !== "string") throw new Error("invalid workspace URL");
+
+  const url = new URL(value);
+  const loopback = url.hostname === "localhost" || url.hostname === "[::1]" || /^127(?:\.\d{1,3}){3}$/.test(url.hostname);
+  const localHttp = !hosted && url.protocol === "http:" && loopback;
+  if ((url.protocol !== "https:" && !localHttp) || url.username || url.password) throw new Error("invalid workspace URL");
+  return url;
+}
+
 function registry(): Workspace[] {
   const raw = process.env.CMS_WORKSPACES;
   if (!raw) return [legacy];
-  if (cached?.raw === raw) return cached.workspaces;
+  const hosted = isHosted();
+  if (cached?.raw === raw && cached.hosted === hosted) return cached.workspaces;
 
   try {
     const workspaces = JSON.parse(raw) as Workspace[];
@@ -28,7 +39,6 @@ function registry(): Workspace[] {
     const slugs = new Set<string>();
     const databases = new Set<string>();
     const serviceKeys = new Set<string>();
-    const hosted = isHosted();
     for (const workspace of workspaces) {
       if (
         typeof workspace.slug !== "string" || workspace.slug.length > 48 || !slugFormat.test(workspace.slug) ||
@@ -39,10 +49,11 @@ function registry(): Workspace[] {
         throw new Error("invalid workspace");
       }
 
-      if (workspace.siteUrl !== undefined) {
-        if (typeof workspace.siteUrl !== "string") throw new Error("invalid site origin");
-        const url = new URL(workspace.siteUrl);
-        if (url.protocol !== "https:" || url.origin !== workspace.siteUrl) throw new Error("invalid site origin");
+      if (workspace.siteUrl !== undefined && workspaceWebUrl(workspace.siteUrl, hosted).origin !== workspace.siteUrl) {
+        throw new Error("invalid site origin");
+      }
+      if (workspace.previewImageUrl !== undefined) {
+        workspace.previewImageUrl = workspaceWebUrl(workspace.previewImageUrl, hosted).href;
       }
 
       const url = workspaceEnv("SUPABASE_URL", workspace);
@@ -62,7 +73,7 @@ function registry(): Workspace[] {
       slugs.add(workspace.slug);
       workspace.members = workspace.members.map((email) => email.trim().toLowerCase());
     }
-    cached = { raw, workspaces };
+    cached = { raw, hosted, workspaces };
     return workspaces;
   } catch {
     throw new ApiError(503, "workspaces_unconfigured", "Check the server's workspace, database, and site configuration.");
@@ -83,7 +94,7 @@ export function workspaceEnv(name: string, workspace = currentWorkspace()): stri
 export function editorWorkspaces(email: string) {
   return registry()
     .filter((workspace) => !workspacesEnabled() || workspace.members.includes(email.toLowerCase()))
-    .map(({ slug, name, siteUrl }) => ({ slug, name, siteUrl }));
+    .map(({ slug, name, siteUrl, previewImageUrl }) => ({ slug, name, siteUrl, previewImageUrl }));
 }
 
 export function requireWorkspace(): Workspace {

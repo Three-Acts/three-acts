@@ -5,10 +5,10 @@ Create each client website with **Use this template** on the standalone [Three A
 ## Configure the API and CMS
 
 1. Create a Supabase project for each client in the target environment. Review and apply the SQL files in `apps/api/schema/migrations` in filename order, including the shopper identities and CMS access migrations. The API uses the service-role credential for records and, where the site uses the shop, shopper identities. Keep this credential in the API deployment's environment. See the [schema setup](../../apps/api/schema/README.md).
-2. Set `CMS_WORKSPACES` in the API environment to a JSON array. Use unique lowercase slugs of up to 48 characters with letters, digits, and single hyphens as separators. The optional `siteUrl` is the website's HTTPS origin and is used in CMS previews. List each editor's email in every workspace they can access.
+2. Set `CMS_WORKSPACES` in the API environment to a JSON array. Use unique lowercase slugs of up to 48 characters with letters, digits, and single hyphens as separators. Set `siteUrl` to the website's HTTPS origin to link to the site from the CMS. Set `previewImageUrl` to a public HTTPS screenshot URL, such as an image on your Cloudflare media hostname, to show it on the workspace card. Both are optional and accept loopback HTTP URLs during local development. List each editor's email in every workspace they can access.
 
    ```dotenv
-   CMS_WORKSPACES='[{"slug":"example-client","name":"Example Client","members":["editor@example.com"],"siteUrl":"https://www.example.com"}]'
+   CMS_WORKSPACES='[{"slug":"example-client","name":"Example Client","members":["editor@example.com"],"siteUrl":"https://www.example.com","previewImageUrl":"https://media.example.com/example-client/site-preview.jpg"}]'
    WORKSPACE_EXAMPLE_CLIENT_SUPABASE_URL=https://project-ref.supabase.co
    WORKSPACE_EXAMPLE_CLIENT_SUPABASE_SERVICE_ROLE_KEY=
    WORKSPACE_EXAMPLE_CLIENT_VERCEL_DEPLOY_HOOK_URL=
@@ -19,7 +19,7 @@ Create each client website with **Use this template** on the standalone [Three A
 
    For a deployment dashboard, paste the JSON value without the surrounding shell quotes. Prefix server variables with `WORKSPACE_` followed by the slug in uppercase with hyphens replaced by underscores. Each workspace's deploy hook points to its own website project. Set the project ID and token to show deploy progress. The team ID and `VERCEL_API_BASE` override are optional and use the same prefix. Use the reserved `default` slug to bring an existing site into the CMS with its original unprefixed API configuration and local data path.
 3. Set `AUTH_SECRET` and `CMS_EDITORS` in the API environment. `CMS_EDITORS` holds comma-separated `email:password` entries. `CMS_WORKSPACES` controls which clients an authenticated editor can open. With workspace mode enabled, deployed environments require credentials and a distinct Supabase project for each configured workspace.
-4. Configure `VITE_CMS_BACKEND=rest` and `API_ORIGIN` for the CMS. Editors sign in once and select from the workspaces assigned to their account. In workspace mode, CMS actions require an editor session with membership in the selected workspace.
+4. Configure `VITE_CMS_BACKEND=rest` and `API_ORIGIN` for the CMS. After signing in, editors open their assigned workspaces from the Client Workspaces dashboard. Select **Workspaces** in the editor to return. Direct editor links such as `/workspaces/example-client` require membership in that workspace.
 
 For local record editing, `npm run dev:api` and `npm run dev:cms` can use the example `.env` files without a Supabase project. Set `CMS_WORKSPACES` and list your test email in two workspaces, then sign in using that email and a nonempty password with the default local auth mode. Named workspaces start empty and persist under `CMS_DATA_DIR/client-workspaces/<slug>`. The `default` workspace uses the original data directory and its development seed. Media uploads in workspace mode need R2 configuration even when records are stored locally.
 

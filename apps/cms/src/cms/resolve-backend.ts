@@ -11,6 +11,7 @@ export type ClientWorkspace = {
   slug: string;
   name: string;
   siteUrl?: string;
+  previewImageUrl?: string;
 };
 
 type WorkspaceConnection = {
