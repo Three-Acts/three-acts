@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useCmsBackend } from "../cms/backend-context";
 import type { CmsBackend, CmsRecordValue } from "../cms/types";
-import { buildReferenceLabelIndex, referenceColumns, type ReferenceLabelIndex } from "../lib/reference-labels";
+import { buildReferenceLabelIndex, referenceColumns, resolveReferenceLabel, type ReferenceLabelIndex, type ResolvedReference } from "../lib/reference-labels";
 
 type Entry = {
   index: ReferenceLabelIndex | null;
@@ -143,4 +143,25 @@ export function useReferenceLabels(collection: Parameters<typeof referenceColumn
     }
     return { indexes, loading, columns: new Set(targets.keys()) };
   }, [backend, targets, version]);
+}
+
+/**
+ * One reference value's title, from the same shared cache as the tables, for
+ * a cell that shows a single reference. `raw` while loading or after a failed
+ * load (show the stored value), `missing` once loaded without a match.
+ */
+export function useReferenceLabel(collectionId: string | undefined, valueField: string, value: unknown): ResolvedReference {
+  const backend = useCmsBackend();
+  const [, setVersion] = useState(0);
+
+  useEffect(() => {
+    if (!collectionId) return;
+    const listener = () => setVersion((current) => current + 1);
+    listeners.add(listener);
+    loadReferenceLabels(backend, collectionId, valueField);
+    return () => { listeners.delete(listener); };
+  }, [backend, collectionId, valueField]);
+
+  const index = collectionId ? caches.get(backend)?.get(`${collectionId}:${valueField}`)?.index ?? undefined : undefined;
+  return resolveReferenceLabel(index, value);
 }

@@ -41,7 +41,6 @@ function LinkFieldControl(props: Omit<ComponentProps<typeof LinkControl>, "loadF
 export type FieldControlProps = {
   collectionId?: string;
   schemaPath?: string;
-  referenceExcludedIds?: string[];
   field: CmsField;
   /** The collection's fields, used to name the source of a computed field. Optional. */
   fields?: readonly CmsField[];
@@ -157,7 +156,7 @@ export function FieldControl(props: FieldControlProps) {
 
   if (field.type === "reference" && field.cardinality === "multiple") return <MultiReferenceControl error={error} field={field} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} value={String(value)} />;
   if (field.cardinality === "multiple" || field.type === "object") return <StructuredControl {...props} readOnly={fieldReadOnly} />;
-  if (field.type === "reference") return <ReferenceControl error={error} excludedIds={props.referenceExcludedIds} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} />;
+  if (field.type === "reference") return <ReferenceControl error={error} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} />;
 
   if (field.type === "link") {
     return <LinkFieldControl error={error} field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />;

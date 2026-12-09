@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { GripVertical, Plus, X } from "lucide-react";
+import { useEffect, useMemo, useRef } from "react";
+import { Menu } from "@base-ui/react/menu";
+import { Link2, Plus } from "lucide-react";
 import { moveValue, parseMultipleValue, type CmsRecordValue, type ReferenceField } from "../../cms/types";
-import { BareIconButton, Button, FormField } from "../atoms";
-import { ReferenceControl } from "./reference-control";
-import { SortableList } from "../atoms/sortable-list";
+import { singularize } from "../../lib/format";
+import { Button, FormField, ListField, ListFieldCell, ListFieldEmpty, ListFieldFooter, ListFieldRow, MenuItem, MenuPopup, menuLabelClass, useToast } from "../atoms";
+import { useSortable } from "../atoms/use-sortable";
+import { ReferenceStatus } from "./reference-status";
+import { useReferenceChoices } from "./use-reference-choices";
 
 type MultiReferenceControlProps = {
   field: ReferenceField;
@@ -25,114 +28,150 @@ function parseIds(value: CmsRecordValue): { ids: string[]; error: string } {
   }
 }
 
-/** Ordered references are stored as a JSON array of collection record IDs. */
+/** "Add service" for a list of Services: the linked collection's name, else the field's, else "Add item". */
+function addLabel(...labels: Array<string | undefined>): string {
+  for (const label of labels) {
+    if (!label) continue;
+    const singular = singularize(label);
+    if (singular !== label) return `Add ${singular.toLowerCase()}`;
+  }
+  return "Add item";
+}
+
+type PendingFocus = { kind: "remove"; index: number } | { kind: "add" };
+
+/**
+ * Ordered references (Figma ReferenceList): a purple list of linked records,
+ * each with a handle to reorder, its title and publish status, and remove.
+ * Add opens a menu of the records not yet linked. Stored as a JSON array of
+ * record IDs.
+ */
 export function MultiReferenceControl({ error, field, onChange, readOnly, value }: MultiReferenceControlProps) {
   const parsed = useMemo(() => parseIds(value), [value]);
-  const [adding, setAdding] = useState(false);
-  const removeRefs = useRef(new Map<string, HTMLButtonElement | null>());
-  const addRef = useRef<HTMLButtonElement>(null);
-  const pendingFocus = useRef<{ kind: "row"; id: string } | { kind: "add" } | null>(null);
+  const { choices, collectionLabel, error: loadError, loading, retry } = useReferenceChoices(field.collectionId);
   const ids = parsed.ids;
-  const parseError = parsed.error;
-  const maximumReached = field.maxItems !== undefined && ids.length >= field.maxItems;
+  const editable = !readOnly && !parsed.error;
+  const byId = new Map(choices.map((choice) => [choice.value, choice]));
+  // Until titles load, rows are named by position rather than by a raw ID.
+  const titleOf = (index: number) => byId.get(ids[index])?.label ?? (loading || loadError ? `${field.label} item ${index + 1}` : ids[index]);
+  const available = choices.filter((choice) => !ids.includes(choice.value));
+  const full = field.maxItems !== undefined && ids.length >= field.maxItems;
+  const addRef = useRef<HTMLButtonElement>(null);
+  const pendingFocus = useRef<PendingFocus | null>(null);
+  const toast = useToast();
 
   const update = (next: string[]) => onChange(JSON.stringify(next));
-  const multiPickerField: ReferenceField = { ...field, cardinality: "single", required: field.itemRequired };
+  const sortable = useSortable({ items: ids, onMove: (from, to) => update(moveValue(ids, from, to)), disabled: !editable || ids.length < 2, rowLabel: titleOf });
+  /** Focus `target` once the new list renders; dropped if the change doesn't land. */
+  const updateAndFocus = (next: string[], target: PendingFocus) => {
+    pendingFocus.current = target;
+    update(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (pendingFocus.current === target) pendingFocus.current = null;
+    }));
+  };
+
+  // A failed load is a toast, with the retry the Add menu also offers (it is off at the maximum).
+  useEffect(() => {
+    if (!loadError) return;
+    toast.push({ tone: "error", title: `Couldn’t load ${field.label.toLowerCase()}.`, description: loadError, actions: [{ label: "Try again", onClick: retry }] });
+    // One toast per failure; `retry` and `toast` change identity each render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loadError]);
 
   useEffect(() => {
     const target = pendingFocus.current;
     if (target === null) return;
     pendingFocus.current = null;
     const frame = requestAnimationFrame(() => {
-      if (target.kind === "add") addRef.current?.focus({ preventScroll: true });
-      else if (target.kind === "row") removeRefs.current.get(target.id)?.focus({ preventScroll: true });
-      else addRef.current?.focus({ preventScroll: true });
+      const row = target.kind === "remove" ? sortable.rootRef.current?.querySelectorAll<HTMLElement>(":scope > [data-sort-row]")[target.index] : undefined;
+      const remove = row?.querySelector<HTMLElement>("[role=cell]:last-child button");
+      const add = addRef.current && !addRef.current.disabled ? addRef.current : null;
+      (remove ?? add ?? sortable.rootRef.current?.querySelector<HTMLElement>(":scope > [data-sort-row]:last-child [role=cell]:last-child button"))?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [ids, adding]);
+  }, [ids, sortable.rootRef]);
+
+  if (parsed.error) {
+    return (
+      <FormField description={field.helpText} error={error} label={field.label} required={!readOnly && field.required}>
+        <p className="m-0 text-ui text-cms-danger" role="alert">{parsed.error} The saved value was kept.</p>
+      </FormField>
+    );
+  }
+
+  const addMenu = (
+    <Menu.Root>
+      <Menu.Trigger disabled={full} ref={addRef} render={<Button variant="ghost" />}>
+        <Plus aria-hidden="true" size={13} /> {addLabel(loading || loadError ? undefined : collectionLabel, field.label)}
+      </Menu.Trigger>
+      <MenuPopup align="start" className="max-h-72 w-72 overflow-y-auto">
+        <Menu.Group>
+          <Menu.GroupLabel className={menuLabelClass}>{collectionLabel}</Menu.GroupLabel>
+          {loading ? <MenuItem disabled>Loading choices…</MenuItem>
+            : loadError ? <MenuItem closeOnClick={false} onClick={retry}>Couldn’t load choices. Try again</MenuItem>
+            : available.length === 0 ? <MenuItem disabled>{choices.length ? "Everything is already added" : "Nothing to add yet"}</MenuItem>
+            : available.map((choice) => (
+              <MenuItem
+                icon={<Link2 className="text-cms-connection" size={13} />}
+                key={choice.value}
+                onClick={() => {
+                  const next = [...ids, choice.value];
+                  // At the maximum Add is off; focus the new row instead.
+                  updateAndFocus(next, field.maxItems !== undefined && next.length >= field.maxItems ? { kind: "remove", index: next.length - 1 } : { kind: "add" });
+                }}
+              >
+                <span className="min-w-0 flex-1 truncate">{choice.label}</span>
+                {choice.status ? <ReferenceStatus live={choice.live} status={choice.status} /> : null}
+              </MenuItem>
+            ))}
+        </Menu.Group>
+      </MenuPopup>
+    </Menu.Root>
+  );
 
   return (
     <FormField description={field.helpText} error={error} label={field.label} required={!readOnly && field.required}>
-      {parseError ? <p className="m-0 text-ui text-cms-danger" role="alert">{parseError} The saved value was kept.</p> : null}
-      {!parseError ? (
-        <>
-          <div aria-label={field.label} role="group">
-            <SortableList
-              disabled={Boolean(readOnly || ids.length < 2)}
-              getKey={(id) => id}
-              items={ids}
-              onMove={(from, to) => update(moveValue(ids, from, to))}
-              renderItem={(id, index, handleProps) => (
-              <div className="flex min-w-0 items-center gap-1 rounded-cms border border-cms-connection-line bg-cms-connection-surface p-1">
-                <BareIconButton {...handleProps} aria-label={`Reorder ${field.label} item ${index + 1}`} className="touch-none text-cms-connection" disabled={Boolean(readOnly || ids.length < 2)}>
-                  <GripVertical aria-hidden="true" size={13} />
-                </BareIconButton>
-                <div className="min-w-0 flex-1">
-                  <ReferenceControl
-                    excludedIds={ids.filter((_, itemIndex) => itemIndex !== index)}
-                    field={multiPickerField}
-                    hideLabel
-                    onChange={(next) => {
-                      if (!next) {
-                        const updated = ids.filter((_, itemIndex) => itemIndex !== index);
-                        const focusIndex = index < updated.length ? index : updated.length - 1;
-                        pendingFocus.current = focusIndex >= 0 ? { kind: "row", id: updated[focusIndex] } : { kind: "add" };
-                        update(updated);
-                        return;
-                      }
-                      pendingFocus.current = { kind: "row", id: next };
-                      update(ids.map((current, itemIndex) => itemIndex === index ? next : current));
-                    }}
-                    readOnly={readOnly}
-                    value={id}
-                  />
-                </div>
-                  {!readOnly ? (
-                  <BareIconButton aria-label={`Remove ${field.label} item ${index + 1}`} className="text-cms-muted hover:text-cms-danger" onClick={() => {
-                    const next = ids.filter((_, itemIndex) => itemIndex !== index);
-                    const focusIndex = index < next.length ? index : next.length - 1;
-                    pendingFocus.current = focusIndex >= 0 ? { kind: "row", id: next[focusIndex] } : { kind: "add" };
-                    update(next);
-                  }} ref={(node) => { removeRefs.current.set(id, node); }}>
-                    <X aria-hidden="true" size={13} />
-                  </BareIconButton>
-                ) : null}
-              </div>
-              )}
-            />
-          </div>
-
-          {!readOnly && !maximumReached ? (
-            adding ? (
-              <div className="flex min-w-0 items-center gap-1">
-                <div className="min-w-0 flex-1">
-                  <ReferenceControl
-                    excludedIds={ids}
-                    field={multiPickerField}
-                    hideLabel
-                    autoFocus
-                    onChange={(next) => {
-                      if (next) {
-                        const updated = [...ids, next];
-                        const atLimit = field.maxItems !== undefined && updated.length >= field.maxItems;
-                        pendingFocus.current = atLimit ? { kind: "row", id: next } : { kind: "add" };
-                        update(updated);
-                      } else pendingFocus.current = { kind: "add" };
-                      setAdding(false);
-                    }}
-                    value=""
-                  />
-                </div>
-                <Button onClick={() => { pendingFocus.current = { kind: "add" }; setAdding(false); }} type="button" variant="normal">Cancel</Button>
-              </div>
-            ) : (
-              <Button className="justify-self-start" onClick={() => setAdding(true)} ref={addRef} type="button" variant="normal">
-                <Plus aria-hidden="true" size={13} /> Add {field.label.toLowerCase()}
-              </Button>
-            )
-          ) : null}
-        </>
-      ) : null}
+      <span aria-live="polite" className="sr-only" role="status">{sortable.announcement}</span>
+      <ListField
+        actions={editable}
+        columns={[{ key: "record", label: field.label, width: "fill" }]}
+        footer={editable ? <ListFieldFooter add={addMenu} count={ids.length} maxItems={field.maxItems} /> : undefined}
+        header={false}
+        label={field.label}
+        rowsRef={sortable.rootRef}
+        tone="connection"
+      >
+        {ids.length === 0 ? <ListFieldEmpty tone="connection" /> : ids.map((id, index) => {
+          const choice = byId.get(id);
+          const drag = sortable.drag;
+          // Imported data can link one record twice: keep both rows apart.
+          const occurrence = ids.slice(0, index).filter((other) => other === id).length;
+          return (
+            <ListFieldRow
+              dragging={drag?.from === index}
+              dropTarget={drag && drag.to === index && drag.from !== index ? (drag.to < drag.from ? "before" : "after") : undefined}
+              handleProps={editable ? sortable.handleProps(index) : undefined}
+              key={`${id}#${occurrence}`}
+              onRemove={editable ? () => {
+                const next = ids.filter((_, itemIndex) => itemIndex !== index);
+                updateAndFocus(next, next.length ? { kind: "remove", index: Math.min(index, next.length - 1) } : { kind: "add" });
+              } : undefined}
+              removeLabel={`Remove ${titleOf(index)}`}
+              tone="connection"
+            >
+              <ListFieldCell>
+                <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} />
+                {loading ? <span className="min-w-0 flex-1 truncate text-cms-subtle">Loading…</span>
+                  : <span className="min-w-0 flex-1 truncate">{byId.get(id)?.label ?? id}</span>}
+                {choice?.status ? <ReferenceStatus live={choice.live} status={choice.status} />
+                  : !loading && !loadError && !choice ? <span className="shrink-0 text-ui text-cms-draft" title="This linked record is unavailable. Its ID has been kept; remove it when ready.">Unavailable</span>
+                  : null}
+              </ListFieldCell>
+            </ListFieldRow>
+          );
+        })}
+      </ListField>
     </FormField>
   );
 }

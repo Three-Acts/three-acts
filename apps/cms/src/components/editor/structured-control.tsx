@@ -266,11 +266,6 @@ export function StructuredControl(props: FieldControlProps) {
                   schemaPath: path,
                   references: undefined,
                   slugFromTitle: undefined,
-                  referenceExcludedIds: field.type === "reference" && multiple ? items.flatMap((item, itemIndex) => {
-                    if (itemIndex === index) return [];
-                    const siblingValue = object ? parseObjectValue(item)?.values[child.key] : item;
-                    return siblingValue ? [String(siblingValue)] : [];
-                  }) : undefined,
                   field: child,
                   fields: object && field.type === "object" ? field.fields : props.fields,
                   liveValue: childLive,
