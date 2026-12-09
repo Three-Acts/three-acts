@@ -73,7 +73,8 @@ export async function loadAgency(options: { fresh?: boolean } = {}): Promise<Sto
   const target = agencyStore();
   let stored = await target.read();
   if (!stored) {
-    const doc = await importAgencyFromEnvironment(new Date().toISOString());
+    // A shared Supabase store may be reached from a laptop too, so it never guesses the owner.
+    const doc = await importAgencyFromEnvironment(new Date().toISOString(), { requireOwnerEmail: target.kind === "supabase" });
     const version = await target.write(doc, null);
     stored = version === null ? await target.read() : { doc, version };
     if (!stored) throw new Error("The agency store didn't keep its first document.");
@@ -91,6 +92,11 @@ function commandContext(actorId: string): CommandContext {
     newNonce: () => randomBytes(18).toString("base64url"),
     allowLocalHttp: !isHosted()
   };
+}
+
+/** Runs a read-only command (one that only checks access) against a loaded document, without writing. */
+export function queryAgency<TInput, TResult>(doc: AgencyDocument, command: Command<TInput, TResult>, actorId: string, input: TInput): TResult {
+  return applyCommand(doc, command, commandContext(actorId), input).result;
 }
 
 /**

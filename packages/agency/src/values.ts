@@ -92,3 +92,13 @@ export function requireWebsiteOrigin(field: string, value: unknown, allowLocalHt
   }
   return url.origin;
 }
+
+export const LOGO_URL_MAX = 2048;
+
+/** A logo the CMS uploaded: an https address or a path on the API. Never `javascript:` or `data:`. */
+export function requireLogoUrl(value: unknown): string {
+  if (typeof value !== "string" || value.length > LOGO_URL_MAX || !(/^https:\/\/[^\s]+$/.test(value) || /^\/(?!\/)[^\s]*$/.test(value))) {
+    throw invalid("logoUrl", "Upload a PNG or SVG logo.");
+  }
+  return value;
+}

@@ -306,6 +306,65 @@ test("invitation emails go through Resend, and a failed send withdraws the invit
   assert.equal(doc.invitations.some(({ email }) => email === "oskar@cedarhouse.example"), false);
 });
 
+test("invitations stop working when their sender can no longer invite", async (t) => {
+  await useAgency(t);
+
+  await t.test("a client admin's link dies when clients can no longer invite", async () => {
+    const sent = data<{ invitationId: string; link?: string }>(await api("POST", "workspaces/cedar-house/invitations", hannah, { email: "kept@cedarhouse.example", role: "admin" }));
+    const token = tokenFromLink(sent.link);
+    data(await api("PATCH", "settings", cameron, { clientsCanInvite: false }));
+    refused(await call(invitation, { method: "POST", body: { token, action: "preview" } }), 410, "invitation_withdrawn");
+    refused(await call(invitation, { method: "POST", body: { token, action: "accept", name: "Kept", password: "kept-password" } }), 410, "invitation_withdrawn");
+    // Someone who may still invite can stand behind it again by resending.
+    const resent = tokenFromLink(data<{ link?: string }>(await api("POST", `invitations/${sent.invitationId}/resend`, cameron)).link);
+    data(await call(invitation, { method: "POST", body: { token: resent, action: "preview" } }));
+    data(await api("PATCH", "settings", cameron, { clientsCanInvite: true }));
+  });
+
+  await t.test("an admin's team invitation dies when they stop being an admin", async () => {
+    const sent = data<{ link?: string }>(await api("POST", "team/invitations", ama, { email: "spare@studio.example", role: "admin" }));
+    data(await api("PATCH", `team/people/${P.ama.id}`, cameron, { role: "editor" }));
+    refused(await call(invitation, { method: "POST", body: { token: tokenFromLink(sent.link), action: "accept", name: "Spare", password: "spare-password" } }), 410, "invitation_withdrawn");
+  });
+
+  await t.test("clients can't invite agency addresses into their workspace", async () => {
+    refused(await api("POST", "workspaces/cedar-house/invitations", hannah, { email: "boss@studio.example", role: "admin" }), 422, "domain_reserved");
+    data(await api("POST", "workspaces/cedar-house/invitations", cameron, { email: "boss@studio.example", role: "editor" }));
+  });
+});
+
+test("an invitation that couldn't be sent for any reason is withdrawn", async (t) => {
+  await useAgency(t);
+  setEnv(t, { EMAIL_PROVIDER: "resend", RESEND_API_KEY: undefined, EMAIL_FROM: undefined });
+  refused(await api("POST", "workspaces/cedar-house/invitations", hannah, { email: "ines@cedarhouse.example", role: "editor" }), 503, "email_unconfigured");
+  const { doc } = await loadAgency({ fresh: true });
+  assert.equal(doc.invitations.some(({ email }) => email === "ines@cedarhouse.example"), false);
+  setEnv(t, { EMAIL_PROVIDER: undefined });
+  assert.equal(data<{ delivery: string }>(await api("POST", "workspaces/cedar-house/invitations", hannah, { email: "ines@cedarhouse.example", role: "editor" })).delivery, "link");
+});
+
+test("agency writes are all-or-nothing, bounded, and reads don't write", async (t) => {
+  const doc = await fixtureAgency();
+  for (let index = 0; index < 100; index += 1) {
+    doc.invitations.push({ ...doc.invitations[0], id: `inv-bulk-${index}`, email: `bulk-${index}@studio.example`, nonce: `bulk-${index}` });
+  }
+  await useAgency(t, doc);
+
+  // A refused part of a change leaves the rest unapplied.
+  refused(await api("PATCH", `team/people/${P.sofia.id}`, cameron, { role: "admin", workspaceKeys: ["cedar-house"] }), 422);
+  assert.equal(data<TeamView>(await api("GET", "team", cameron)).people.find(({ id }) => id === P.sofia.id)?.role, "editor");
+
+  refused(await api("POST", "team/invitations", cameron, { email: "one-more@studio.example", role: "editor" }), 422, "too_many_invitations");
+
+  refused(await api("PATCH", "workspaces/cedar-house", hannah, { logoUrl: "javascript:alert(1)" }), 422);
+  refused(await api("PATCH", "workspaces/cedar-house", hannah, { logoUrl: `https://cdn.example/${"a".repeat(2100)}.png` }), 422);
+  assert.equal(data<WorkspaceView>(await api("PATCH", "workspaces/cedar-house", hannah, { logoUrl: "https://cdn.example/cedar.png" })).logoUrl, "https://cdn.example/cedar.png");
+
+  const before = (await loadAgency({ fresh: true })).version;
+  data(await api("GET", "invitations/inv-priya/link", cameron));
+  assert.equal((await loadAgency({ fresh: true })).version, before);
+});
+
 test("invitation emails escape what the inviter typed", () => {
   const message = invitationMessage({
     to: "a@b.example",
@@ -383,4 +442,9 @@ test("a hosted import needs the owner's email and password", async (t) => {
   await assert.rejects(importAgencyFromEnvironment(new Date().toISOString()), { code: "agency_unconfigured" });
   process.env.CMS_OWNER_EMAIL = "owner@studio.example";
   await assert.rejects(importAgencyFromEnvironment(new Date().toISOString()), { code: "agency_unconfigured" });
+});
+
+test("a shared Supabase store never guesses the owner", async (t) => {
+  setEnv(t, { VERCEL: undefined, VERCEL_ENV: undefined, NODE_ENV: "test", CMS_OWNER_EMAIL: undefined, CMS_EDITORS: "client@client.example:pw", CMS_WORKSPACES: undefined });
+  await assert.rejects(importAgencyFromEnvironment(new Date().toISOString(), { requireOwnerEmail: true }), { code: "agency_unconfigured" });
 });

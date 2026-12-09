@@ -27,6 +27,7 @@ import {
   normalizeDomains,
   requireEmail,
   requireName,
+  requireLogoUrl,
   requireSlug,
   requireWebsiteOrigin,
   RESERVED_WORKSPACE_KEYS
@@ -181,6 +182,7 @@ export const inviteTeammate: Command<InviteTeammateInput, Invitation> = (doc, co
   if (doc.invitations.some((invitation) => invitation.email === email && invitation.target.kind === "team")) {
     throw conflict("already_invited", "This person already has an invitation. Resend it from the table.", "email");
   }
+  assertRoomForInvitation(doc.invitations.filter(({ target }) => target.kind === "team").length);
   const workspaceKeys = role === "editor" ? uniqueWorkspaceKeys(doc, input.workspaceKeys) : [];
   const invitation: Invitation = {
     id: context.newId("inv"),
@@ -239,6 +241,14 @@ export const setWorkspaceAccess: Command<{ personId: unknown; workspaceKeys: unk
   }
 };
 
+export type UpdateTeammateInput = { personId: unknown; role?: unknown; workspaceKeys?: unknown };
+
+/** Role and workspace access as one change, so a refusal leaves neither applied. */
+export const updateTeammate: Command<UpdateTeammateInput, void> = (doc, context, input) => {
+  if (input.role !== undefined) changeTeamRole(doc, context, { personId: input.personId, role: input.role });
+  if (input.workspaceKeys !== undefined) setWorkspaceAccess(doc, context, { personId: input.personId, workspaceKeys: input.workspaceKeys });
+};
+
 export const removeTeammate: Command<{ personId: unknown }, void> = (doc, context, input) => {
   const member = teammate(doc, context, input.personId);
   for (const workspace of doc.workspaces) {
@@ -252,6 +262,41 @@ export const removeTeammate: Command<{ personId: unknown }, void> = (doc, contex
 
 // ---------------------------------------------------------------------------
 // Invitations (team and workspace)
+
+/** Pending invitations per team or per workspace. Every request reads the agency document, so it stays small. */
+export const MAX_PENDING_INVITATIONS = 100;
+
+function assertRoomForInvitation(pending: number): void {
+  if (pending >= MAX_PENDING_INVITATIONS) {
+    throw invalid("email", `There are already ${MAX_PENDING_INVITATIONS} invitations waiting. Revoke some before sending more.`, "too_many_invitations");
+  }
+}
+
+/** Whether the person who sent an invitation may still invite people to where it leads. */
+function inviterStillAllowed(doc: AgencyDocument, invitation: Invitation): boolean {
+  const target = invitation.target;
+  if (target.kind === "team") return agencyCapabilities(doc, invitation.invitedBy).manageTeam;
+  const workspace = doc.workspaces.find(({ key }) => key === target.workspaceKey);
+  return Boolean(workspace && workspaceCapabilities(doc, invitation.invitedBy, workspace).invite);
+}
+
+/**
+ * Whether an invitation can still be opened and accepted: not expired, and
+ * still backed by someone allowed to send it. Someone who was removed or lost
+ * the right to invite can't use a link they kept to let anyone in.
+ */
+export function assertInvitationUsable(doc: AgencyDocument, invitation: Invitation, now: string): void {
+  if (Date.parse(invitation.expiresAt) <= Date.parse(now)) {
+    throw new AgencyError(410, "invitation_expired", "This invitation has expired. Ask for a new one.");
+  }
+  if (!inviterStillAllowed(doc, invitation)) {
+    throw new AgencyError(410, "invitation_withdrawn", "The person who sent this invitation can no longer invite people. Ask for a new one.");
+  }
+  const domains = doc.settings.teamDomains;
+  if (invitation.target.kind === "team" && domains.length && !domains.includes(emailDomain(invitation.email))) {
+    throw forbidden(`Only addresses at ${domains.join(", ")} can join the team.`);
+  }
+}
 
 function invitationFor(doc: AgencyDocument, context: CommandContext, invitationId: unknown): Invitation {
   actor(doc, context);
@@ -270,6 +315,8 @@ function invitationFor(doc: AgencyDocument, context: CommandContext, invitationI
 export const resendInvitation: Command<{ invitationId: unknown }, Invitation> = (doc, context, input) => {
   const invitation = invitationFor(doc, context, input.invitationId);
   invitation.nonce = context.newNonce();
+  // Whoever resends it now stands behind it (see `assertInvitationUsable`).
+  invitation.invitedBy = context.actorId;
   invitation.sentAt = context.now;
   invitation.expiresAt = invitationExpiry(context.now);
   return invitation;
@@ -310,13 +357,7 @@ export function invitationAccount(doc: AgencyDocument, invitation: Invitation): 
 export const acceptInvitation: Command<AcceptInvitationInput, Person> = (doc, context, input) => {
   const invitation = doc.invitations.find(({ id }) => id === input.invitationId);
   if (!invitation) throw notFound("This invitation was revoked or already used.");
-  if (Date.parse(invitation.expiresAt) <= Date.parse(context.now)) {
-    throw new AgencyError(410, "invitation_expired", "This invitation has expired. Ask for a new one.");
-  }
-  const domains = doc.settings.teamDomains;
-  if (invitation.target.kind === "team" && domains.length && !domains.includes(emailDomain(invitation.email))) {
-    throw forbidden(`Only addresses at ${domains.join(", ")} can join the team.`);
-  }
+  assertInvitationUsable(doc, invitation, context.now);
   let person = findPersonByEmail(doc, invitation.email);
   if (person?.passwordHash) {
     if (!input.passwordVerified) throw new AgencyError(401, "password_required", "Enter the password for this email.", "password");
@@ -396,8 +437,7 @@ export const updateWorkspace: Command<UpdateWorkspaceInput, Workspace> = (doc, c
   }
   if (input.logoUrl !== undefined) {
     if (input.logoUrl === null || input.logoUrl === "") delete workspace.logoUrl;
-    else if (typeof input.logoUrl === "string") workspace.logoUrl = input.logoUrl;
-    else throw invalid("logoUrl", "Upload a PNG or SVG logo.");
+    else workspace.logoUrl = requireLogoUrl(input.logoUrl);
   }
   return workspace;
 };
@@ -456,9 +496,15 @@ export const inviteMember: Command<{ key: unknown; email: unknown; role: unknown
   if (existing && workspaceRole(doc, existing.id, workspace)) {
     throw conflict("already_member", `This person is already in ${workspace.name}.`, "email");
   }
+  // Agency addresses join through the team, so a client can't open an account in the agency's name.
+  const domains = doc.settings.teamDomains;
+  if (!teamRole(doc, context.actorId) && domains.includes(emailDomain(email))) {
+    throw invalid("email", `Addresses at ${emailDomain(email)} join through the agency team. Ask your agency to add them.`, "domain_reserved");
+  }
   const pending = doc.invitations.some((invitation) =>
     invitation.email === email && invitation.target.kind === "workspace" && invitation.target.workspaceKey === workspace.key);
   if (pending) throw conflict("already_invited", "This person already has an invitation. Resend it from the Members tab.", "email");
+  assertRoomForInvitation(doc.invitations.filter(({ target }) => target.kind === "workspace" && target.workspaceKey === workspace.key).length);
   const invitation: Invitation = {
     id: context.newId("inv"),
     email,

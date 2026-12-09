@@ -2,10 +2,10 @@ import type { AuthUser, Session } from "@three-acts/auth";
 import {
   acceptInvitation,
   agencySettingsView,
+  assertInvitationUsable,
   applyCommand,
   canSignIn,
   changeMemberRole,
-  changeTeamRole,
   createSite,
   createWorkspace,
   deleteWorkspace,
@@ -25,10 +25,10 @@ import {
   removeTeammate,
   resendInvitation,
   revokeInvitation,
-  setWorkspaceAccess,
   teamView,
   transferOwnership,
   updateSettings,
+  updateTeammate,
   updateWorkspace,
   workspaceDetailView,
   type AgencyDocument,
@@ -183,8 +183,7 @@ export function createMockAgencyClient(currentPersonId: () => string | null): Ag
     team: () => settle(() => teamView(doc, actor(), now())),
     inviteTeammate: (input) => settle(() => sent(run(inviteTeammate, input))),
     updateTeammate: (personId, patch) => settle(() => {
-      if (patch.role !== undefined) run(changeTeamRole, { personId, role: patch.role });
-      if (patch.workspaceKeys !== undefined) run(setWorkspaceAccess, { personId, workspaceKeys: patch.workspaceKeys });
+      run(updateTeammate, { personId, ...patch });
       return teamView(doc, actor(), now());
     }),
     removeTeammate: (personId) => settle(() => {
@@ -228,7 +227,11 @@ export function createMockAgencyClient(currentPersonId: () => string | null): Ag
     markNotificationsRead: () => settle(() => {
       run(markNotificationsRead, undefined);
     }),
-    previewInvitation: (token) => settle(() => invitationPreviewView(doc, invitationFromToken(token))),
+    previewInvitation: (token) => settle(() => {
+      const invitation = invitationFromToken(token);
+      assertInvitationUsable(doc, invitation, now());
+      return invitationPreviewView(doc, invitation);
+    }),
     acceptInvitation: (token, input) => settle(() => {
       const invitation = invitationFromToken(token);
       if (input.password.length < 8) {

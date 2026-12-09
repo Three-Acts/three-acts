@@ -21,12 +21,14 @@ function nameFromEmail(email: string): string {
  * Imported members become workspace editors. Imported workspaces have no
  * admin members: agency owners and admins act as their admins.
  */
-export async function importAgencyFromEnvironment(now: string): Promise<AgencyDocument> {
+export async function importAgencyFromEnvironment(now: string, options: { requireOwnerEmail?: boolean } = {}): Promise<AgencyDocument> {
   const hosted = isHosted();
   const editors = getCmsEditors();
   const workspaces = configuredWorkspaces();
   const legacy = !process.env.CMS_WORKSPACES;
-  const ownerEmail = normalizeEmail(process.env.CMS_OWNER_EMAIL ?? "") || (hosted ? "" : editors[0]?.email ?? workspaces[0]?.members[0] ?? "");
+  // Locally the first editor stands in, but never for a hosted or shared store, where it could be a client.
+  const guessOwner = !hosted && !options.requireOwnerEmail;
+  const ownerEmail = normalizeEmail(process.env.CMS_OWNER_EMAIL ?? "") || (guessOwner ? editors[0]?.email ?? workspaces[0]?.members[0] ?? "" : "");
 
   if (!ownerEmail) {
     throw new ApiError(503, "agency_unconfigured", "Set CMS_OWNER_EMAIL to the agency owner's email before the first sign-in.");

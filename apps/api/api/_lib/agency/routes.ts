@@ -2,7 +2,6 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import {
   agencySettingsView,
   changeMemberRole,
-  changeTeamRole,
   createSite,
   createWorkspace,
   deleteWorkspace,
@@ -20,10 +19,10 @@ import {
   removeTeammate,
   resendInvitation,
   revokeInvitation,
-  setWorkspaceAccess,
   teamView,
   transferOwnership,
   updateSettings,
+  updateTeammate,
   updateWorkspace,
   workspaceDetailView,
   type AgencyDocument,
@@ -35,7 +34,7 @@ import {
 import { ApiError, ok, readJsonBody } from "../http";
 import { agencyEnabled } from "../workspaces";
 import { EmailDeliveryError, sendInvitationEmail } from "./mailer";
-import { invitationUrl, mutateAgency, requireAgencyPerson, touchPerson } from "./service";
+import { cmsOrigin, invitationUrl, mutateAgency, queryAgency, requireAgencyPerson, touchPerson } from "./service";
 
 type Body = Record<string, unknown>;
 type Context = { doc: AgencyDocument; person: Person; params: Record<string, string>; body: Body; now: string };
@@ -79,15 +78,19 @@ async function deliver(doc: AgencyDocument, inviter: Person, invitation: Invitat
   return delivery === "link" ? { invitationId: invitation.id, delivery, link: url } : { invitationId: invitation.id, delivery };
 }
 
-/** A new invitation that couldn't be emailed is withdrawn, so nobody holds one that never arrived. */
+/**
+ * A new invitation that couldn't be sent, for any reason (the email failed, or
+ * email or the CMS address isn't set up), is withdrawn, so nobody holds one
+ * that never arrived and trying again isn't refused as "already invited".
+ */
 async function sendNewInvitation(context: Context, doc: AgencyDocument, invitation: Invitation): Promise<InvitationSent> {
   try {
     return await deliver(doc, context.person, invitation);
   } catch (error) {
-    if (!(error instanceof EmailDeliveryError)) throw error;
-    console.error("[agency] invitation email failed", error);
+    console.error("[agency] invitation couldn't be sent", error);
     await run(context, revokeInvitation, { invitationId: invitation.id }).catch(() => undefined);
-    throw new ApiError(502, "email_failed", "The invitation email couldn't be sent. Try again.");
+    if (error instanceof EmailDeliveryError) throw new ApiError(502, "email_failed", "The invitation email couldn't be sent. Try again.");
+    throw error;
   }
 }
 
@@ -114,6 +117,7 @@ route("POST", "settings/transfer", async (context) => {
 // Team ----------------------------------------------------------------------
 route("GET", "team", async ({ doc, person, now }) => teamView(doc, person.id, now));
 route("POST", "team/invitations", async (context) => {
+  cmsOrigin(); // Refuse before storing anything when links can't be made.
   const { doc, result } = await run(context, inviteTeammate, {
     email: context.body.email,
     role: context.body.role,
@@ -122,12 +126,11 @@ route("POST", "team/invitations", async (context) => {
   return sendNewInvitation(context, doc, result);
 });
 route("PATCH", "team/people/:personId", async (context) => {
-  const personId = context.params.personId;
-  let doc = context.doc;
-  if (context.body.role !== undefined) ({ doc } = await run(context, changeTeamRole, { personId, role: context.body.role }));
-  if (context.body.workspaceKeys !== undefined) {
-    ({ doc } = await run(context, setWorkspaceAccess, { personId, workspaceKeys: context.body.workspaceKeys }));
-  }
+  const { doc } = await run(context, updateTeammate, {
+    personId: context.params.personId,
+    role: context.body.role,
+    workspaceKeys: context.body.workspaceKeys
+  });
   return teamView(doc, context.person.id, context.now);
 });
 route("DELETE", "team/people/:personId", async (context) => {
@@ -147,8 +150,8 @@ route("POST", "invitations/:invitationId/resend", async (context) => {
   }
 });
 route("GET", "invitations/:invitationId/link", async (context) => {
-  const { result } = await run(context, readInvitation, { invitationId: context.params.invitationId });
-  return { link: invitationUrl(result) };
+  const invitation = queryAgency(context.doc, readInvitation, context.person.id, { invitationId: context.params.invitationId });
+  return { link: invitationUrl(invitation) };
 });
 route("DELETE", "invitations/:invitationId", async (context) => {
   await run(context, revokeInvitation, { invitationId: context.params.invitationId });
@@ -192,6 +195,7 @@ route("DELETE", "workspaces/:key/sites/:siteSlug", async (context) => {
 // Workspace members ---------------------------------------------------------
 route("GET", "workspaces/:key/members", async ({ doc, person, params, now }) => membersView(doc, person.id, params.key, now));
 route("POST", "workspaces/:key/invitations", async (context) => {
+  cmsOrigin();
   const { doc, result } = await run(context, inviteMember, { key: context.params.key, email: context.body.email, role: context.body.role });
   return sendNewInvitation(context, doc, result);
 });

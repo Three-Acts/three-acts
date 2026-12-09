@@ -1,4 +1,13 @@
-import { acceptInvitation, findPersonByEmail, invitationPreviewView, notFound, type AgencyDocument, type Command, type Invitation } from "@three-acts/agency";
+import {
+  acceptInvitation,
+  assertInvitationUsable,
+  findPersonByEmail,
+  invitationPreviewView,
+  notFound,
+  type AgencyDocument,
+  type Command,
+  type Invitation
+} from "@three-acts/agency";
 import type { Session } from "@three-acts/auth";
 import { hashPassword, verifyPassword } from "@three-acts/auth/server";
 import { issueSession } from "../_lib/auth/sessions";
@@ -13,7 +22,8 @@ const MIN_PASSWORD = 8;
 function verifiedInvitation(doc: AgencyDocument, token: unknown): Invitation {
   const invitation = findInvitationByToken(doc, token);
   if (!invitation) throw new ApiError(404, "invitation_not_found", "This invitation was revoked, replaced by a newer email, or already used.");
-  if (Date.parse(invitation.expiresAt) <= Date.now()) throw new ApiError(410, "invitation_expired", "This invitation has expired. Ask for a new one.");
+  // Expired, or the person who sent it can no longer invite: the same refusal accepting would give.
+  assertInvitationUsable(doc, invitation, new Date().toISOString());
   return invitation;
 }
 

@@ -52,7 +52,7 @@ On the first start with an empty store, the API imports:
 
 - `CMS_WORKSPACES` as workspaces, sites and members (members become workspace editors), or, when it's unset, the single existing site as workspace `default` with every `CMS_EDITORS` email as an editor.
 - `CMS_EDITORS` passwords, hashed.
-- `CMS_OWNER_EMAIL` as the owner. Hosted, the owner also needs a `CMS_EDITORS` password, or the API answers `503 agency_unconfigured`. Locally it falls back to the first editor.
+- `CMS_OWNER_EMAIL` as the owner. Hosted, the owner also needs a `CMS_EDITORS` password, or the API answers `503 agency_unconfigured`. A local file or memory store falls back to the first editor; a Supabase store always needs `CMS_OWNER_EMAIL`, even from a laptop.
 - `CMS_AGENCY_NAME`, optional, as the agency's name.
 
 Remove the plaintext `CMS_EDITORS` passwords once the import has run. Sessions signed before the agency store sign out once; people sign in again with the same password.
@@ -65,9 +65,11 @@ Deleting a workspace removes it from the CMS and from everyone's access. Its web
 
 ### Invitations
 
-Invitations last 14 days and work once. The link is `<CMS_ORIGIN>/invitations#<token>`; resending replaces it. Someone new chooses a name and password. Someone who already has a password enters it instead, so the person who sent an invitation can't take over an existing account with its link. Team invitations must match **Team email domains** when that setting has domains.
+Invitations last 14 days and work once. The link is `<CMS_ORIGIN>/invitations#<token>`; resending replaces it. Someone new chooses a name and password. Someone who already has a password enters it instead, so the person who sent an invitation can't take over an existing account with its link. Team invitations must match **Team email domains** when that setting has domains. Clients can't invite addresses at those domains into their workspace; agency people join through the team.
 
-Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM` (an address on a domain verified with Resend) and `CMS_ORIGIN` to email invitations. Replies go to the agency's reply-to address. Without a provider, the CMS shows the link to copy, and local development also logs it. A failed send withdraws the new invitation so nobody waits for an email that never left.
+An invitation only works while the person who sent it may still invite people there. If they're removed, demoted, or clients lose **Clients can invite people**, their pending links stop working; another admin can resend one to stand behind it. Each team and each workspace holds at most 100 pending invitations.
+
+Set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM` (an address on a domain verified with Resend) and `CMS_ORIGIN` to email invitations. Replies go to the agency's reply-to address. Without a provider, the CMS shows the link to copy, and local development also logs it. A new invitation that can't be sent, because the email failed or email or `CMS_ORIGIN` isn't set up, is withdrawn, so nobody waits for an email that never left and trying again works.
 
 ### Mock mode
 
