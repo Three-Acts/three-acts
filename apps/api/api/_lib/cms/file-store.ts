@@ -1,10 +1,10 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
+import type { CmsCollection, CmsRecord, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 import type { SeedCollections } from "@three-acts/cms-schema/seed";
 import { cloneRecord, RecordCollectionEngine } from "./collection-engine";
-import { cmsBuckets, type CmsBlobStore, type CmsDataStore, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
+import { byRequestedAt, cmsBuckets, type CmsBlobStore, type CmsDataStore, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
 
 /** Directory holding `apps/api/package.json`, resolved from this module's own location (not `process.cwd()`). */
 function resolvePackageDir(): string {
@@ -233,19 +233,19 @@ export class FileDataStore implements CmsDataStore {
 
   queueFileDeletions(urls: string[], requestedAt: string): Promise<void> {
     return this.changeFileDeletions((entries) => {
-      const queued = new Set(entries.map(({ url }) => url));
-      return [...entries, ...[...new Set(urls)].filter((url) => !queued.has(url)).map((url) => ({ url, requestedAt }))];
+      const queued = new Set(urls);
+      return [...entries.filter(({ url }) => !queued.has(url)), ...[...queued].map((url) => ({ url, requestedAt }))];
     });
   }
 
   async listFileDeletions(): Promise<QueuedFileDeletion[]> {
     await this.fileDeletionsWrite.catch(() => {});
-    return this.readFileDeletions();
+    return (await this.readFileDeletions()).sort(byRequestedAt);
   }
 
-  dropFileDeletions(urls: string[]): Promise<void> {
-    const dropped = new Set(urls);
-    return this.changeFileDeletions((entries) => entries.filter(({ url }) => !dropped.has(url)));
+  dropFileDeletions(dropped: QueuedFileDeletion[]): Promise<void> {
+    const times = new Map(dropped.map(({ url, requestedAt }) => [url, requestedAt]));
+    return this.changeFileDeletions((entries) => entries.filter(({ url, requestedAt }) => times.get(url) !== requestedAt));
   }
 }
 

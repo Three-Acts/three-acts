@@ -56,9 +56,10 @@ function libraryUses(url: string): boolean {
   return (records["media-library"] ?? []).some(({ values }) => values.file === url);
 }
 
+/** A file queued again moves to the new time: it was in use until then. */
 function queueAssetFile(asset: CmsRecord | undefined) {
   const url = asset?.values.file;
-  if (typeof url !== "string" || !url.startsWith(MOCK_STORAGE) || libraryUses(url) || fileDeletions.has(url)) return;
+  if (typeof url !== "string" || !url.startsWith(MOCK_STORAGE) || libraryUses(url)) return;
   fileDeletions.set(url, Date.now());
 }
 

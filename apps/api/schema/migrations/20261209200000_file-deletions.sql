@@ -14,4 +14,15 @@ create index if not exists cms_file_deletions_requested_at_idx on public.cms_fil
 alter table public.cms_file_deletions enable row level security;
 revoke all on public.cms_file_deletions from public;
 
+-- Supabase's browser roles get nothing either (they exist only on Supabase).
+do $$
+declare
+  browser_role text;
+begin
+  for browser_role in select rolname from pg_roles where rolname in ('anon', 'authenticated') loop
+    execute format('revoke all on public.cms_file_deletions from %I', browser_role);
+  end loop;
+end
+$$;
+
 commit;

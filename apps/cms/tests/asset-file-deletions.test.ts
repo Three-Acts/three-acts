@@ -28,10 +28,13 @@ it("keeps a deleted asset's file until the next publish is live, then deletes it
   t.mock.timers.tick(1000);
   const { baselineDeploymentId, triggeredAt } = await publishing.deploy();
   assert.ok(mockFileStored(first.url), "the old build is live until the rebuild is ready");
-  assert.equal((await publishing.deployStatus({ after: baselineDeploymentId, since: triggeredAt })).state, "QUEUED");
+  // The way the CMS polls (use-site-publishing.tsx): by baseline until it has the id, then by id.
+  const building = await publishing.deployStatus({ after: baselineDeploymentId, since: triggeredAt });
+  assert.equal(building.state, "QUEUED");
+  assert.ok(building.id);
   assert.ok(mockFileStored(first.url));
   t.mock.timers.tick(5000);
-  assert.equal((await publishing.deployStatus({ after: baselineDeploymentId, since: triggeredAt })).state, "READY");
+  assert.equal((await publishing.deployStatus({ id: building.id })).state, "READY");
   assert.equal(mockFileStored(first.url), false);
   assert.deepEqual(mockFileDeletions(), []);
 

@@ -23,6 +23,11 @@ export type UpdateRecordOptions = { liveValuesPatch?: Record<string, CmsRecordVa
 /** A stored file waiting to be deleted once a publish made after `requestedAt` is live. */
 export type QueuedFileDeletion = { url: string; requestedAt: string };
 
+/** Oldest request first. */
+export function byRequestedAt(a: QueuedFileDeletion, b: QueuedFileDeletion): number {
+  return Date.parse(a.requestedAt) - Date.parse(b.requestedAt);
+}
+
 /** A row to insert. `createdAt` defaults to now. */
 export type NewRecordRow = { publishStatus: PublishStatus; values: Record<string, CmsRecordValue>; createdAt?: string };
 
@@ -81,11 +86,13 @@ export interface CmsDataStore {
    * The site's queue of stored files to delete (`collectDeletedFiles` in
    * service.ts): an asset deleted from the library keeps its file until a
    * publish made after the delete is live. Queuing a URL that's already
-   * queued keeps its earlier time.
+   * queued moves it to the new time: the file was in use again until then.
+   * The list is oldest first. Dropping removes an entry only while its time
+   * is the one given, so a URL queued again meanwhile stays queued.
    */
   queueFileDeletions(urls: string[], requestedAt: string): Promise<void>;
   listFileDeletions(): Promise<QueuedFileDeletion[]>;
-  dropFileDeletions(urls: string[]): Promise<void>;
+  dropFileDeletions(entries: QueuedFileDeletion[]): Promise<void>;
 }
 
 type BlobLocation = {

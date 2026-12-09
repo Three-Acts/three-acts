@@ -19,7 +19,7 @@ import type { StoredBlob } from "./store";
 const library = collectionRegistry.find(({ id }) => id === "media-library")!;
 const later = () => new Date(Date.now() + 60_000).toISOString();
 
-function useEnv(t: TestContext, env: Record<string, string | undefined>) {
+function setEnv(t: TestContext, env: Record<string, string | undefined>) {
   for (const [key, value] of Object.entries(env)) {
     const original = process.env[key];
     if (value === undefined) delete process.env[key];
@@ -32,7 +32,7 @@ function useEnv(t: TestContext, env: Record<string, string | undefined>) {
 }
 
 function setup(t: TestContext, blobs = new MemoryBlobStore()) {
-  useEnv(t, { AUTH_SECRET: "file-deletions-test-secret", CMS_AUTH_MODE: "open", VERCEL_DEPLOY_HOOK_URL: undefined, VERCEL_TOKEN: undefined, VERCEL_PROJECT_ID: undefined });
+  setEnv(t, { AUTH_SECRET: "file-deletions-test-secret", CMS_AUTH_MODE: "open", VERCEL_DEPLOY_HOOK_URL: undefined, VERCEL_TOKEN: undefined, VERCEL_PROJECT_ID: undefined });
   setDataStoreForTests(new MemoryDataStore(() => cloneSeedCollections()));
   setBlobStoreForTests(blobs);
   t.after(() => {
@@ -105,47 +105,139 @@ test("a file that can't be deleted stays queued for the next publish", async (t)
   await deleteRecord("media-library", asset.id);
   t.mock.method(console, "error", () => {});
 
+  const [{ requestedAt: deletedAt }] = await getDataStore().listFileDeletions();
+  await new Promise((resolve) => setTimeout(resolve, 5));
   assert.deepEqual(await collectDeletedFiles(later()), { deleted: 0, kept: 0, failed: 1 });
   assert.deepEqual(await queued(), [asset.url]);
   refuse = false;
+  // Back in the queue at the time of the failure, so it waits for a publish made after it.
+  const [{ requestedAt: failedAt }] = await getDataStore().listFileDeletions();
+  assert.ok(failedAt > deletedAt);
+  assert.deepEqual(await collectDeletedFiles(new Date(Date.parse(failedAt) - 1).toISOString()), { deleted: 0, kept: 0, failed: 0 });
   assert.deepEqual(await collectDeletedFiles(later()), { deleted: 1, kept: 0, failed: 0 });
   assert.equal(blobs.has(asset.url), false);
 });
 
-test("without a deploy hook a publish collects at once; with one, a READY production deployment does", async (t) => {
+test("a file deleted again after coming back waits for a publish made after the latest delete", async (t) => {
   const blobs = setup(t);
-  const first = await addAsset(blobs, "first.jpg");
+  const first = await addAsset(blobs, "back.jpg");
   await deleteRecord("media-library", first.id);
-  await publishQueued("redirect-rules");
-  assert.equal(blobs.has(first.url), false, "the content API serves the new snapshot as soon as the publish ends");
+  const [{ requestedAt: firstDelete }] = await getDataStore().listFileDeletions();
 
-  useEnv(t, { VERCEL_DEPLOY_HOOK_URL: "https://hooks.example/deploy", VERCEL_TOKEN: "token", VERCEL_PROJECT_ID: "prj_site", VERCEL_API_BASE: "https://vercel.invalid" });
-  const second = await addAsset(blobs, "second.jpg");
-  await deleteRecord("media-library", second.id);
-  await publishQueued("redirect-rules");
-  assert.ok(blobs.has(second.url), "the old build is live until the rebuild is ready");
+  // Imported back, then a publish starts, then it's deleted again.
+  const again = await addAsset(blobs, "back again.jpg", first.url);
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  const deploymentMade = new Date().toISOString();
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  await deleteRecord("media-library", again.id);
+  const [{ requestedAt: secondDelete }] = await getDataStore().listFileDeletions();
+  assert.ok(secondDelete > firstDelete, "queuing again moves it to the new time");
 
-  let deployment = { uid: "dpl_new", readyState: "BUILDING", createdAt: Date.now() + 1000, url: "site.example" };
+  assert.deepEqual(await collectDeletedFiles(deploymentMade), { deleted: 0, kept: 0, failed: 0 });
+  assert.ok(blobs.has(first.url), "that deployment was made while the file was still in the library");
+  assert.deepEqual(await collectDeletedFiles(later()), { deleted: 1, kept: 0, failed: 0 });
+});
+
+test("two spellings of one stored file count as the same file", async (t) => {
+  const blobs = setup(t);
+  const plain = await addAsset(blobs, "spelled.jpg");
+  await addAsset(blobs, "spelled again.jpg", `${plain.url}?v=2`);
+  await deleteRecord("media-library", plain.id);
+  assert.deepEqual(await queued(), [], "the other asset still uses the file");
+});
+
+test("a run deletes at most 120 files, oldest first; the rest wait for the next run", async (t) => {
+  const blobs = setup(t);
+  const urls: string[] = [];
+  for (let index = 0; index < 130; index += 1) {
+    urls.push((await blobs.upload({ bucket: "cms-assets", path: `media-library/file/bulk-${index}.jpg`, contentType: "image/jpeg", data: Buffer.from([1]) })).url);
+  }
+  for (const [index, url] of urls.entries()) await getDataStore().queueFileDeletions([url], new Date(Date.UTC(2026, 11, 1, 0, 0, index)).toISOString());
+  assert.deepEqual(await collectDeletedFiles(later()), { deleted: 120, kept: 0, failed: 0 });
+  assert.deepEqual(await queued(), urls.slice(120));
+  assert.deepEqual(await collectDeletedFiles(later()), { deleted: 10, kept: 0, failed: 0 });
+});
+
+test("without a deploy hook a publish collects deletes older than the content API's cache", async (t) => {
+  const blobs = setup(t);
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  const early = await addAsset(blobs, "early.jpg");
+  await deleteRecord("media-library", early.id);
+  t.mock.timers.tick(7 * 60_000);
+  const recent = await addAsset(blobs, "recent.jpg");
+  await deleteRecord("media-library", recent.id);
+  await publishQueued("redirect-rules");
+  assert.equal(blobs.has(early.url), false, "no cached answer can be that old");
+  assert.ok(blobs.has(recent.url), "a cached answer from before the publish may still use it");
+  t.mock.timers.tick(7 * 60_000);
+  await publishQueued("redirect-rules");
+  assert.equal(blobs.has(recent.url), false, "the next publish once the cache has turned over");
+});
+
+/** Answers the Vercel API: the deployments, which one the production domain serves, and the project's domains. */
+function stubVercel(t: TestContext, state: { deployments: Array<{ uid: string; readyState: string; createdAt: number }>; live: string }) {
+  const requests: string[] = [];
   t.mock.method(globalThis, "fetch", async (input: string | URL) => {
     const url = new URL(String(input));
-    const body = url.pathname.startsWith("/v13/") ? { ...deployment, projectId: "prj_site" } : { deployments: [deployment] };
-    return new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
+    requests.push(url.pathname);
+    const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
+    if (url.pathname === "/v9/projects/prj_site/domains") {
+      return json({ domains: [{ name: "www.site.example", redirect: "site.example" }, { name: "site.example" }, { name: "site-preview.vercel.app", gitBranch: "preview" }, { name: "site.vercel.app" }] });
+    }
+    if (url.pathname === "/v4/aliases/site.vercel.app") return json({ deploymentId: state.live, projectId: "prj_site" });
+    if (url.pathname.startsWith("/v13/deployments/")) {
+      const deployment = state.deployments.find(({ uid }) => uid === decodeURIComponent(url.pathname.slice("/v13/deployments/".length)));
+      return deployment ? json({ ...deployment, projectId: "prj_site", url: "site.example" }) : new Response("{}", { status: 404 });
+    }
+    return json({ deployments: [...state.deployments].reverse() });
   });
-  const poll = async (query: Record<string, string>) => {
-    let status = 0;
-    const response = { setHeader() { return this; }, status(code: number) { status = code; return this; }, json() { return this; }, end() { return this; } };
-    await deployStatus({ method: "GET", headers: {}, query } as unknown as VercelRequest, response as unknown as VercelResponse);
-    assert.equal(status, 200);
-  };
+  return requests;
+}
 
-  await poll({ after: "dpl_old" });
-  assert.ok(blobs.has(second.url), "still building");
-  deployment = { ...deployment, readyState: "READY" };
-  await poll({ id: "dpl_new" });
-  assert.ok(blobs.has(second.url), "a lookup by id may be a preview, so it never collects");
-  await poll({ after: "dpl_old" });
-  assert.equal(blobs.has(second.url), false);
+async function poll(query: Record<string, string>) {
+  let status = 0;
+  let body: { data?: { state?: string; id?: string } } = {};
+  const response = { setHeader() { return this; }, status(code: number) { status = code; return this; }, json(value: typeof body) { body = value; return this; }, end() { return this; } };
+  await deployStatus({ method: "GET", headers: {}, query } as unknown as VercelRequest, response as unknown as VercelResponse);
+  assert.equal(status, 200);
+  return body.data ?? {};
+}
+
+test("with a deploy hook, files go once the publish's rebuild is live, polled the way the CMS polls", async (t) => {
+  const blobs = setup(t);
+  setEnv(t, { VERCEL_DEPLOY_HOOK_URL: "https://hooks.example/deploy", VERCEL_TOKEN: "token", VERCEL_PROJECT_ID: "prj_site", VERCEL_API_BASE: "https://vercel.invalid" });
+  const asset = await addAsset(blobs, "hooked.jpg");
+  await deleteRecord("media-library", asset.id);
+  await publishQueued("redirect-rules");
+  assert.ok(blobs.has(asset.url), "the old build is live until the rebuild is ready");
+
+  const old = { uid: "dpl_old", readyState: "READY", createdAt: Date.now() - 60_000 };
+  const rebuild = { uid: "dpl_new", readyState: "BUILDING", createdAt: Date.now() + 1000 };
+  const vercel = { deployments: [old, rebuild], live: "dpl_old" };
+  stubVercel(t, vercel);
+
+  // The CMS asks by baseline until it learns the id, then by id (use-site-publishing.tsx).
+  const first = await poll({ after: "dpl_old", since: new Date().toISOString() });
+  assert.equal(first.id, "dpl_new");
+  assert.ok(blobs.has(asset.url), "still building");
+  rebuild.readyState = "READY";
+  vercel.live = "dpl_new";
+  assert.equal((await poll({ id: "dpl_new" })).state, "READY");
+  assert.equal(blobs.has(asset.url), false);
   assert.deepEqual(await queued(), []);
+});
+
+test("a READY build the domains don't serve yet (after an Instant Rollback) keeps the files", async (t) => {
+  const blobs = setup(t);
+  setEnv(t, { VERCEL_DEPLOY_HOOK_URL: "https://hooks.example/deploy", VERCEL_TOKEN: "token", VERCEL_PROJECT_ID: "prj_site", VERCEL_API_BASE: "https://vercel.invalid" });
+  const asset = await addAsset(blobs, "rolled-back.jpg");
+  const rolledBackTo = { uid: "dpl_older", readyState: "READY", createdAt: Date.now() - 3_600_000 };
+  await deleteRecord("media-library", asset.id);
+  const rebuild = { uid: "dpl_new", readyState: "READY", createdAt: Date.now() + 1000 };
+  stubVercel(t, { deployments: [rolledBackTo, rebuild], live: "dpl_older" });
+  assert.equal((await poll({ id: "dpl_new" })).state, "READY");
+  assert.ok(blobs.has(asset.url), "the live site is the older deployment, which may still use it");
+  assert.deepEqual(await queued(), [asset.url]);
 });
 
 test("blob stores locate only their own files in a CMS bucket", async (t) => {
@@ -165,7 +257,7 @@ test("blob stores locate only their own files in a CMS bucket", async (t) => {
   await files.delete(blob!);
   await assert.rejects(files.delete({ bucket: "cms-assets", path: "../../outside.txt" }), /outside its bucket/);
 
-  useEnv(t, {
+  setEnv(t, {
     R2_ACCOUNT_ID: "0123456789abcdef0123456789abcdef", R2_ACCESS_KEY_ID: "key", R2_SECRET_ACCESS_KEY: "secret",
     R2_PUBLIC_ORIGIN: "https://media.example.test", R2_BUCKET: "site-media"
   });
@@ -173,7 +265,7 @@ test("blob stores locate only their own files in a CMS bucket", async (t) => {
   assert.deepEqual(r2.locate("https://media.example.test/default/cms-assets/products/a%20b.jpg"), { bucket: "site-media", path: "default/cms-assets/products/a b.jpg" });
   for (const other of [
     "https://media.example.test/default/sites/launch/cms-assets/a.jpg", // another site of the workspace
-    "https://media.example.test/cms-assets/logo.png", // the agency's own files
+    "https://media.example.test/_agency/logos/logo.png", // the agency's own files
     "https://media.example.test/other/cms-assets/a.jpg", // another workspace
     "https://media.example.test/default/cms-assets/%2e%2e/x.jpg",
     "https://elsewhere.example/default/cms-assets/a.jpg"
@@ -187,7 +279,7 @@ test("blob stores locate only their own files in a CMS bucket", async (t) => {
   assert.deepEqual(sent, [{ Bucket: "site-media", Key: "default/cms-assets/products/a b.jpg" }]);
 
   const requests: Array<{ url: string; method: string; body: unknown }> = [];
-  useEnv(t, { SUPABASE_URL: "https://project.supabase.invalid", SUPABASE_SERVICE_ROLE_KEY: "service-key" });
+  setEnv(t, { SUPABASE_URL: "https://project.supabase.invalid", SUPABASE_SERVICE_ROLE_KEY: "service-key" });
   t.mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
     requests.push({ url: String(input instanceof Request ? input.url : input), method: init?.method ?? "GET", body: init?.body ? JSON.parse(String(init.body)) : undefined });
     return new Response("[]", { headers: { "content-type": "application/json" } });
@@ -202,7 +294,7 @@ test("blob stores locate only their own files in a CMS bucket", async (t) => {
   assert.deepEqual(requests.at(-1)?.body, { prefixes: ["media/a b.jpg"] });
 });
 
-test("the deletion queue keeps the first request time, survives a restart (file store) and writes its own table (Supabase)", async (t) => {
+test("the deletion queue moves a re-queued URL to its new time, survives a restart (file store) and writes its own table (Supabase)", async (t) => {
   const dir = await mkdtemp(join(tmpdir(), "cms-file-deletions-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const first = new FileDataStore({ dir, seedIfMissing: false });
@@ -210,11 +302,13 @@ test("the deletion queue keeps the first request time, survives a restart (file 
   await first.queueFileDeletions(["/api/uploads/cms-assets/a.jpg"], "2026-12-05T00:00:00.000Z");
   const second = new FileDataStore({ dir, seedIfMissing: false });
   assert.deepEqual(await second.listFileDeletions(), [
-    { url: "/api/uploads/cms-assets/a.jpg", requestedAt: "2026-12-01T00:00:00.000Z" },
-    { url: "/api/uploads/cms-assets/b.jpg", requestedAt: "2026-12-01T00:00:00.000Z" }
+    { url: "/api/uploads/cms-assets/b.jpg", requestedAt: "2026-12-01T00:00:00.000Z" },
+    { url: "/api/uploads/cms-assets/a.jpg", requestedAt: "2026-12-05T00:00:00.000Z" }
   ]);
-  await second.dropFileDeletions(["/api/uploads/cms-assets/a.jpg"]);
-  assert.deepEqual((await first.listFileDeletions()).map(({ url }) => url), ["/api/uploads/cms-assets/b.jpg"]);
+  // Dropping with a stale time leaves the newer request queued.
+  await second.dropFileDeletions([{ url: "/api/uploads/cms-assets/a.jpg", requestedAt: "2026-12-01T00:00:00.000Z" }]);
+  await second.dropFileDeletions([{ url: "/api/uploads/cms-assets/b.jpg", requestedAt: "2026-12-01T00:00:00.000Z" }]);
+  assert.deepEqual((await first.listFileDeletions()).map(({ url }) => url), ["/api/uploads/cms-assets/a.jpg"]);
   assert.ok(JSON.parse(await readFile(join(dir, ".file-deletions.json"), "utf8")).deletions);
 
   const requests: Array<{ url: URL; method: string; body: unknown; prefer: string | null }> = [];
@@ -230,10 +324,11 @@ test("the deletion queue keeps the first request time, survives a restart (file 
   await supabase.queueFileDeletions(["https://cdn.example/a.jpg", "https://cdn.example/a.jpg"], "2026-12-01T00:00:00.000Z");
   assert.equal(requests[0].url.pathname, "/rest/v1/cms_file_deletions");
   assert.equal(requests[0].url.searchParams.get("on_conflict"), "url");
-  assert.match(requests[0].prefer ?? "", /resolution=ignore-duplicates/);
+  assert.match(requests[0].prefer ?? "", /resolution=merge-duplicates/, "a URL queued again takes the new time");
   assert.deepEqual(requests[0].body, [{ url: "https://cdn.example/a.jpg", requested_at: "2026-12-01T00:00:00.000Z" }]);
   assert.deepEqual(await supabase.listFileDeletions(), [{ url: "https://cdn.example/a.jpg", requestedAt: "2026-12-01T00:00:00.000Z" }]);
-  await supabase.dropFileDeletions(["https://cdn.example/a.jpg"]);
+  await supabase.dropFileDeletions([{ url: "https://cdn.example/a.jpg", requestedAt: "2026-12-01T00:00:00.000Z" }]);
   assert.equal(requests.at(-1)?.method, "DELETE");
   assert.equal(requests.at(-1)?.url.searchParams.get("url"), "in.(https://cdn.example/a.jpg)");
+  assert.equal(requests.at(-1)?.url.searchParams.get("requested_at"), "eq.2026-12-01T00:00:00.000Z", "only while it still has the time that was listed");
 });

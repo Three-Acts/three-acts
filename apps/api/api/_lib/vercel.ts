@@ -276,6 +276,41 @@ async function fetchLatestDeployment(projectId: string): Promise<DeploymentStatu
   return toDeploymentStatus(latest);
 }
 
+/**
+ * When the deployment the site's production domains serve now was created,
+ * or undefined when that can't be told (no token or project, no domain, a
+ * failed lookup). It's read from the alias, not the newest READY deployment:
+ * after an Instant Rollback, or with automatic domain assignment off, a newer
+ * build can be READY while an older one is live. Never throws.
+ */
+export async function getLiveDeploymentCreatedAt(): Promise<string | undefined> {
+  const token = workspaceEnv("VERCEL_TOKEN");
+  const projectId = workspaceEnv("VERCEL_PROJECT_ID");
+  if (!token || !projectId) return undefined;
+  try {
+    const get = async <T>(path: string, params: Record<string, string | undefined> = {}): Promise<T | undefined> => {
+      const response = await fetch(buildUrl(path, params), { headers: authHeaders() });
+      return response.ok ? ((await response.json()) as T) : undefined;
+    };
+    const domains = await get<{ domains?: Array<{ name?: string; redirect?: string | null; gitBranch?: string | null; customEnvironmentId?: string | null }> }>(
+      `/v9/projects/${encodeURIComponent(projectId)}/domains`,
+      { limit: "100" }
+    );
+    // Production domains: not a redirect, not tied to a branch or a custom environment. The *.vercel.app one first.
+    const production = (domains?.domains ?? []).filter(({ name, redirect, gitBranch, customEnvironmentId }) => name && !redirect && !gitBranch && !customEnvironmentId);
+    const host = (production.find(({ name }) => name?.endsWith(".vercel.app")) ?? production[0])?.name;
+    if (!host) return undefined;
+    const alias = await get<{ deploymentId?: string | null; projectId?: string | null }>(`/v4/aliases/${encodeURIComponent(host)}`, { projectId });
+    if (!alias?.deploymentId || (alias.projectId && alias.projectId !== projectId)) return undefined;
+    const deployment = await get<{ projectId?: string; readyState?: string; status?: string; createdAt?: number }>(`/v13/deployments/${encodeURIComponent(alias.deploymentId)}`);
+    if (!deployment?.createdAt || deployment.projectId !== projectId) return undefined;
+    if (normalizeState(deployment.readyState ?? deployment.status) !== "READY") return undefined;
+    return new Date(deployment.createdAt).toISOString();
+  } catch {
+    return undefined;
+  }
+}
+
 export async function getDeploymentStatus(
   options: DeploymentStatusOptions = {}
 ): Promise<DeploymentStatus> {

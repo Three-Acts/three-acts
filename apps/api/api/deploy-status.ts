@@ -1,6 +1,6 @@
 import { ApiError, ok, withApi } from "./_lib/http";
 import { requireAuth } from "./_lib/auth";
-import { getDeploymentStatus } from "./_lib/vercel";
+import { getDeploymentStatus, getLiveDeploymentCreatedAt } from "./_lib/vercel";
 import { collectDeletedFilesQuietly } from "./_lib/cms/service";
 
 const DEPLOYMENT_ID_PATTERN = /^dpl_[A-Za-z0-9]+$/;
@@ -18,9 +18,9 @@ const readStringParam = (value: unknown): string | undefined =>
  *
  * Requires publish auth (see `requireAuth`).
  *
- * When a production deployment (any lookup but `id`, which may be a preview)
- * is READY, the live site was rebuilt after it was created: stored files of
- * assets deleted before then are deleted (`collectDeletedFiles`).
+ * Once a lookup reports READY (the end of a publish or rebuild, whichever
+ * way it's asked), stored files of assets deleted before the deployment the
+ * production domains serve now was made are deleted (`collectDeletedFiles`).
  */
 export default withApi(["GET"], async (request, response) => {
   requireAuth(request);
@@ -38,6 +38,9 @@ export default withApi(["GET"], async (request, response) => {
   }
 
   const status = await getDeploymentStatus({ id, after, since });
-  if (id === undefined && status.state === "READY" && status.createdAt) await collectDeletedFilesQuietly(status.createdAt);
+  if (status.state === "READY") {
+    const liveSince = await getLiveDeploymentCreatedAt();
+    if (liveSince) await collectDeletedFilesQuietly(liveSince);
+  }
   ok(response, status);
 }, "required");

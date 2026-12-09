@@ -48,9 +48,9 @@ export function mockDeployConfigured(): boolean {
 }
 
 /**
- * `onLive` runs when a production deployment reports READY (any lookup but
- * by id), with the time it was made: the API collects deleted assets' files
- * then (apps/api/api/deploy-status.ts).
+ * `onLive` runs whenever a lookup reports READY, with the time the live
+ * deployment (the newest READY one, which the domains serve) was made: the
+ * API collects deleted assets' files then (apps/api/api/deploy-status.ts).
  */
 export function createMockPublishing(countPublished: () => { records: number; pages: number }, onLive: (createdAt: number) => void = () => {}): CmsPublishingAdapter {
   const domains: MockDomain[] = [
@@ -174,7 +174,8 @@ export function createMockPublishing(countPublished: () => { records: number; pa
         : deployments.find(({ createdAt, id }) => id !== query.after && (!query.since || createdAt >= Date.parse(query.since)));
       if (!deployment) return delay<SiteDeployStatus>(query.id ? { state: "unknown", message: "No such deployment." } : { state: "pending", message: "Waiting for the new deployment to register." }, 200);
       const status = statusOf(deployment);
-      if (!query.id && status.state === "READY") onLive(deployment.createdAt);
+      const live = deployments.find((candidate) => stateOf(candidate) === "READY");
+      if (status.state === "READY" && live) onLive(live.createdAt);
       return delay(status, 200);
     }
   };

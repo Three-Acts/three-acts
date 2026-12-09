@@ -218,6 +218,24 @@ test("a product import that fails after its images arrived takes their Assets en
   assert.deepEqual(blobs.urls(), [], "the downloaded file is deleted too");
 });
 
+test("a failed import keeps the file of an Assets entry it couldn't remove", async (t) => {
+  setup(t);
+  const { blobs } = stubImages(t, { "https://cdn.example/kept.jpg": {} });
+  const store = getDataStore();
+  const insert = store.insertRecords.bind(store);
+  t.mock.method(store, "insertRecords", async (collection: { id: string }, rows: never) => {
+    if (collection.id === "products") throw new Error("database went away");
+    return insert(collection as never, rows);
+  });
+  t.mock.method(store, "deleteRecord", async () => {
+    throw new Error("database went away");
+  });
+  await assert.rejects(importRecords("products", [{ title: "Bowl", sku: "IMP-BOWL-2", images: "https://cdn.example/kept.jpg" }], { downloadImages: true }), /database went away/);
+  const [entry] = await findRecords("media-library", ({ values }) => typeof values.file === "string" && blobs.urls().includes(values.file));
+  assert.ok(entry, "the Assets entry is still there");
+  assert.equal(blobs.urls().length, 1, "so its file stays with it");
+});
+
 test("private hosts and addresses are recognised", () => {
   for (const host of ["localhost", "localhost.", "api.localhost", "printer.local", "metadata.google.internal.", "10.0.0.4", "172.20.1.1", "192.168.1.9", "169.254.169.254", "100.64.0.1", "[::1]", "fd12:3456::1", "intranet"]) {
     assert.equal(isPrivateImageHost(host), true, host);

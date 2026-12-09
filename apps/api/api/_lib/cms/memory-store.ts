@@ -1,7 +1,7 @@
-import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
+import type { CmsCollection, CmsRecord, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 import type { SeedCollections } from "@three-acts/cms-schema/seed";
 import { cloneRecord, RecordCollectionEngine } from "./collection-engine";
-import { cmsBuckets, type CmsBlobStore, type CmsDataStore, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
+import { byRequestedAt, cmsBuckets, type CmsBlobStore, type CmsDataStore, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
 
 /**
  * In-process `CmsDataStore`/`CmsBlobStore` for local dev without Supabase.
@@ -116,15 +116,15 @@ export class MemoryDataStore implements CmsDataStore {
   private readonly fileDeletions = new Map<string, string>();
 
   async queueFileDeletions(urls: string[], requestedAt: string): Promise<void> {
-    for (const url of urls) if (!this.fileDeletions.has(url)) this.fileDeletions.set(url, requestedAt);
+    for (const url of urls) this.fileDeletions.set(url, requestedAt);
   }
 
   async listFileDeletions(): Promise<QueuedFileDeletion[]> {
-    return [...this.fileDeletions].map(([url, requestedAt]) => ({ url, requestedAt }));
+    return [...this.fileDeletions].map(([url, requestedAt]) => ({ url, requestedAt })).sort(byRequestedAt);
   }
 
-  async dropFileDeletions(urls: string[]): Promise<void> {
-    for (const url of urls) this.fileDeletions.delete(url);
+  async dropFileDeletions(entries: QueuedFileDeletion[]): Promise<void> {
+    for (const { url, requestedAt } of entries) if (this.fileDeletions.get(url) === requestedAt) this.fileDeletions.delete(url);
   }
 }
 

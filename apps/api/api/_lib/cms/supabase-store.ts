@@ -29,6 +29,7 @@ function requireClient(): SupabaseClient {
 
 /** Stored files waiting for the next live publish (`CmsDataStore.queueFileDeletions`). */
 const FILE_DELETIONS_TABLE = "cms_file_deletions";
+const DROP_BATCH = 40;
 
 function resolveSortColumn(collection: CmsCollection, key: string): string {
   const sys = systemColumnsFor(collection);
@@ -310,7 +311,7 @@ export class SupabaseDataStore implements CmsDataStore {
     if (!urls.length) return;
     const { error } = await this.getClient()
       .from(FILE_DELETIONS_TABLE)
-      .upsert([...new Set(urls)].map((url) => ({ url, requested_at: requestedAt })), { onConflict: "url", ignoreDuplicates: true });
+      .upsert([...new Set(urls)].map((url) => ({ url, requested_at: requestedAt })), { onConflict: "url" });
     if (error) throw error;
   }
 
@@ -320,10 +321,16 @@ export class SupabaseDataStore implements CmsDataStore {
     return (data ?? []).map((row: { url: string; requested_at: string }) => ({ url: row.url, requestedAt: new Date(row.requested_at).toISOString() }));
   }
 
-  async dropFileDeletions(urls: string[]): Promise<void> {
-    if (!urls.length) return;
-    const { error } = await this.getClient().from(FILE_DELETIONS_TABLE).delete().in("url", urls);
-    if (error) throw error;
+  // One request per request time and a few dozen URLs, keeping each query string short.
+  async dropFileDeletions(entries: QueuedFileDeletion[]): Promise<void> {
+    const byTime = new Map<string, string[]>();
+    for (const { url, requestedAt } of entries) byTime.set(requestedAt, [...(byTime.get(requestedAt) ?? []), url]);
+    for (const [requestedAt, urls] of byTime) {
+      for (let start = 0; start < urls.length; start += DROP_BATCH) {
+        const { error } = await this.getClient().from(FILE_DELETIONS_TABLE).delete().eq("requested_at", requestedAt).in("url", urls.slice(start, start + DROP_BATCH));
+        if (error) throw error;
+      }
+    }
   }
 }
 
