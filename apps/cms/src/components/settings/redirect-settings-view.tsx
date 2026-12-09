@@ -11,7 +11,7 @@ import { RecordEditor } from "../editor";
 import { fieldsOfError } from "../../workspace/record-session";
 import { ImportScreen } from "../import";
 import { redirectImport } from "../import/area-imports";
-import * as RecordsToolbar from "../workspace/records-toolbar";
+import * as Toolbar from "../workspace/toolbar";
 import { RecordTable } from "../workspace/record-table";
 import type { SettingsViewProps } from "./index";
 
@@ -382,25 +382,25 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
         />
       ) : (
         <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
-          <RecordsToolbar.Root title={title}>
+          <Toolbar.Root title={title}>
             {selectionMode ? (
               <>
-                <RecordsToolbar.SelectionTitle count={selectedRecords.length} />
-                <RecordsToolbar.Actions>
+                <Toolbar.SelectionTitle count={selectedRecords.length} />
+                <Toolbar.Actions>
                   {selectedRecords.length > 0 ? (
                     <>
-                      <RecordsToolbar.ExportSelected onClick={() => exportCsv(selectedRecords)} />
-                      <RecordsToolbar.DeleteSelected onClick={() => setPendingDeleteIds(selectedRecords.map((record) => record.id))} />
-                      <RecordsToolbar.Separator />
+                      <Toolbar.ExportSelected onClick={() => exportCsv(selectedRecords)} />
+                      <Toolbar.DeleteSelected onClick={() => setPendingDeleteIds(selectedRecords.map((record) => record.id))} />
+                      <Toolbar.Separator />
                     </>
                   ) : null}
-                  <RecordsToolbar.CancelSelection onClick={toggleSelectionMode} />
-                </RecordsToolbar.Actions>
+                  <Toolbar.CancelSelection onClick={toggleSelectionMode} />
+                </Toolbar.Actions>
               </>
             ) : (
               <>
-                <RecordsToolbar.Title />
-                <RecordsToolbar.BrowseActions
+                <Toolbar.Title />
+                <Toolbar.BrowseActions
                   create={canCreateRecords(collection) ? { label: newLabel, onClick: () => void createRecord() } : null}
                   onExport={() => exportCsv(filteredRecords)}
                   onImport={canCreateRecords(collection) ? () => setIsImportOpen(true) : null}
@@ -410,7 +410,7 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
                 />
               </>
             )}
-          </RecordsToolbar.Root>
+          </Toolbar.Root>
           <RecordTable
             collection={collection}
             hasSearch={Boolean(search.trim())}

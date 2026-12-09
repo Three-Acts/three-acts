@@ -6,7 +6,7 @@ import { cn } from "@three-acts/utils";
 import type { PublishStatus } from "../../cms/types";
 import type { RecordSort, RecordStatusFilter } from "../../lib/record-query";
 import { Button, focusRing, popupClass, StatusGlyph, statusDescriptions, statusLabels } from "../atoms";
-import { compactLabelClass } from "./records-toolbar";
+import { compactLabelClass } from "./toolbar";
 
 const filterStatuses: PublishStatus[] = ["published", "draft", "queued_to_publish", "not_published"];
 

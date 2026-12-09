@@ -6,10 +6,10 @@ import { describeCmsError } from "../../cms/errors";
 import { isCmsError } from "../../cms/types";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
 import { getImageDimensions } from "../../lib/image-dimensions";
-import { Button, Checkbox, ConfirmDialog, eyebrowClass, focusRing, FormField, IconButton, Input, PanelHeader, ScrollArea, Select, Tooltip, useToast } from "../atoms";
+import { Bar, Button, Checkbox, ConfirmDialog, eyebrowClass, focusRing, FormField, IconButton, Input, ScrollArea, Select, Tooltip, useToast } from "../atoms";
 import { Toggle } from "../atoms/editor";
 import * as SitePanel from "../site/site-panel";
-import * as RecordsToolbar from "../workspace/records-toolbar";
+import * as Toolbar from "../workspace/toolbar";
 import { RecordResultCount, ViewOptions, type ViewOption } from "../workspace/record-filters";
 import {
   ACCEPTED_ASSET_SUMMARY,
@@ -363,37 +363,37 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
       </SitePanel.Root>
 
       <section aria-label={title} className="relative flex min-h-0 min-w-0 flex-1 flex-col" {...dropHandlers}>
-        <RecordsToolbar.Root className="@container/toolbar" title={title}>
+        <Toolbar.Root kind="assets" title={title}>
           {selected ? (
             <>
-              <RecordsToolbar.SelectionTitle count={selected.size} />
-              <RecordsToolbar.Actions>
+              <Toolbar.SelectionTitle count={selected.size} />
+              <Toolbar.Actions>
                 <Button disabled={selectedAssets.length === 0} onClick={() => selectedAssets.forEach(download)}>
                   <Download aria-hidden="true" size={13} />
                   Download
                 </Button>
-                <RecordsToolbar.DeleteSelected disabled={selectedAssets.length === 0} onClick={() => setDeleting(selectedAssets)} />
-                <RecordsToolbar.CancelSelection onClick={() => setSelected(null)} />
-              </RecordsToolbar.Actions>
+                <Toolbar.DeleteSelected disabled={selectedAssets.length === 0} onClick={() => setDeleting(selectedAssets)} />
+                <Toolbar.CancelSelection onClick={() => setSelected(null)} />
+              </Toolbar.Actions>
             </>
           ) : (
             <>
-              <RecordsToolbar.Title>{title}</RecordsToolbar.Title>
-              <RecordsToolbar.Actions>
-                <RecordsToolbar.Search aria-label="Search assets" onChange={setQuery} placeholder="Search assets…" value={query} />
+              <Toolbar.Title>{title}</Toolbar.Title>
+              <Toolbar.Actions>
+                <Toolbar.Search aria-label="Search assets" onChange={setQuery} placeholder="Search assets…" value={query} />
                 <ViewOptions<AssetFilter, AssetSort>
                   filter={{ label: "Show", options: filterOptions, value: filter, defaultValue: "all", onChange: setFilter }}
                   sort={{ label: "Sort by", options: sortOptions, value: sort, defaultValue: "uploaded-desc", onChange: setSort }}
                 />
-                <RecordsToolbar.StartSelection disabled={assets.length === 0} onClick={() => setSelected(new Set())} />
+                <Toolbar.StartSelection disabled={assets.length === 0} onClick={() => setSelected(new Set())} />
                 <Button onClick={chooseFiles} variant="primary">
                   <Upload aria-hidden="true" size={13} />
                   Upload
                 </Button>
-              </RecordsToolbar.Actions>
+              </Toolbar.Actions>
             </>
           )}
-        </RecordsToolbar.Root>
+        </Toolbar.Root>
         <input
           accept={ACCEPTED_ASSET_TYPES}
           className="sr-only"
@@ -559,9 +559,9 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
 
   return (
     <aside aria-label={`${asset.name} details`} className="flex w-80 shrink-0 flex-col border-l border-cms-line-strong bg-cms-bg">
-      <PanelHeader className="justify-between">
-        <h2 className="m-0 text-ui font-medium text-cms-text">Asset</h2>
-        <div className="flex items-center gap-0.5">
+      <Bar
+        end={
+          <div className="flex items-center gap-0.5">
           <Tooltip content="Copy link">
             <IconButton
               aria-label="Copy link"
@@ -584,8 +584,11 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
               <X aria-hidden="true" size={13} />
             </IconButton>
           </Tooltip>
-        </div>
-      </PanelHeader>
+          </div>
+        }
+        render={<header />}
+        start={<h2 className="m-0 text-ui font-medium text-cms-text">Asset</h2>}
+      />
       <ScrollArea className="min-h-0 flex-1" viewportClassName="p-3">
         <Thumbnail asset={asset} className="aspect-4/3 rounded-cms-lg" key={asset.url} />
         <div className="mb-4 mt-3 grid gap-0.5">
@@ -635,7 +638,12 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
           </ul>
         ) : uses === null ? <p className="m-0 text-ui text-cms-subtle">Checking pages and records…</p> : null}
       </ScrollArea>
-      <div className="flex shrink-0 items-center gap-1.5 border-t border-cms-line p-2">
+      <Bar
+        edge="top"
+        end={<Toolbar.DeleteSelected onClick={onDelete} />}
+        render={<footer />}
+        start={
+          <div className="flex items-center gap-1.5">
         <Button onClick={() => replaceInput.current?.click()}>
           <RefreshCw aria-hidden="true" size={13} />
           Replace
@@ -656,9 +664,9 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
           <Download aria-hidden="true" size={13} />
           Download
         </Button>
-        <span className="flex-1" />
-        <RecordsToolbar.DeleteSelected onClick={onDelete} />
-      </div>
+          </div>
+        }
+      />
     </aside>
   );
 }

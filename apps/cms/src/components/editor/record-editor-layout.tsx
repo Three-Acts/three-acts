@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, type ComponentPropsWithRef } from "react";
+import { useEffect, useLayoutEffect, useRef, type ComponentPropsWithRef, type Ref } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "@three-acts/utils";
-import { ScrollArea } from "../atoms";
+import { Bar, ScrollArea, type BarProps } from "../atoms";
 
 /**
  * The editor's frame is independent of its record state. Screens compose only
@@ -21,11 +21,14 @@ export function Root({ className, ref, ...props }: RootProps) {
 }
 
 /**
- * The record header. Publishes its height to the frame as
- * `--cms-editor-header-h`, so parts that stick beneath it when the whole page
- * scrolls (the formatting toolbar on compact layouts) sit just under it.
+ * The editor header (Figma "EditorHeader"), shared by the record editor and
+ * every settings-style screen (`SettingsHeader`): a Bar with the heading on
+ * the left and the save state, status and actions on the right. Publishes its
+ * height to the frame as `--cms-editor-header-h`, so parts that stick beneath
+ * it when the whole page scrolls (the formatting toolbar on compact layouts)
+ * sit just under it.
  */
-export function Header({ className, ref, ...props }: ComponentPropsWithRef<"header">) {
+export function Header({ className, ref, ...props }: Omit<BarProps, "ref"> & { ref?: Ref<HTMLElement> }) {
   const local = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     const header = local.current;
@@ -41,11 +44,7 @@ export function Header({ className, ref, ...props }: ComponentPropsWithRef<"head
       frame.style.removeProperty("--cms-editor-header-h");
     };
   }, []);
-  return useRender({
-    defaultTagName: "header",
-    ref: ref ? [ref, local] : local,
-    props: { ...props, className: cn("flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-cms-line px-3 py-2", className) }
-  });
+  return <Bar {...props} className={cn("justify-between", className)} ref={ref ? [ref, local] : local} render={<header />} />;
 }
 
 /**
@@ -91,7 +90,8 @@ export function Body({ children, className, contentClassName, viewportClassName,
   );
 }
 
-export function Footer({ className, ...props }: ComponentPropsWithRef<"footer">) {
-  return <footer className={cn("flex shrink-0 flex-wrap items-center gap-2 border-t border-cms-line px-3 py-2", className)} {...props} />;
+/** The editor footer: a Bar with its line on top. Parts go in `children`, or in `start` and `end`. */
+export function Footer(props: BarProps) {
+  return <Bar edge="top" render={<footer />} {...props} />;
 }
 

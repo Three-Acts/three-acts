@@ -9,7 +9,7 @@ import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
 import { useCmsBackend } from "../cms/backend-context";
 import { ConfirmDialog, focusRing, ToastProvider, useToast, ViewportBarrier } from "../components/atoms";
-import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable } from "../components/workspace";
+import { CollectionSidebar, RecordListPane, Toolbar, RecordTable } from "../components/workspace";
 import { SiteRail } from "../components/site/site-rail";
 import { SiteTopBar } from "../components/site/site-top-bar";
 import { SitePreview } from "../components/site/site-preview";
@@ -585,16 +585,16 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col transition-opacity duration-150 ease-out starting:opacity-0" ref={viewRef}>
-      <RecordsToolbar.Root ref={toolbarRef} title={listTitle(collection, fieldFilter)}>
+      <Toolbar.Root ref={toolbarRef} title={listTitle(collection, fieldFilter)}>
         {selectionMode ? (
           <>
-            <RecordsToolbar.SelectionTitle count={selectedRecords.length} />
-            <RecordsToolbar.SearchChip onClear={() => list.setSearch("")} query={search} />
-            <RecordsToolbar.Actions>
+            <Toolbar.SelectionTitle count={selectedRecords.length} />
+            <Toolbar.SearchChip onClear={() => list.setSearch("")} query={search} />
+            <Toolbar.Actions>
               {selectedRecords.length > 0 ? (
                 <>
-                  <RecordsToolbar.ExportSelected onClick={() => list.exportRecords(selectedRecords)} />
-                  <RecordsToolbar.DeleteSelected
+                  <Toolbar.ExportSelected onClick={() => list.exportRecords(selectedRecords)} />
+                  <Toolbar.DeleteSelected
                     onClick={() => {
                       const uses = selectedRecords.flatMap((record) => recordReferenceUses(data, collection.id, record) ?? []);
                       // A record using two of the selected items is one record that loses references.
@@ -607,7 +607,7 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
                     }}
                   />
                   {publishable ? (
-                    <RecordsToolbar.UpdateItems
+                    <Toolbar.UpdateItems
                       options={[
                         { disabled: !selectedRecords.some((record) => record.publishStatus !== "queued_to_publish"), label: "Queue to publish", onSelect: () => void list.updateStatus("queued_to_publish") },
                         { label: "Move to draft", onSelect: () => void list.updateStatus("draft") },
@@ -629,21 +629,21 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
                       ]}
                     />
                   ) : null}
-                  <RecordsToolbar.Separator />
+                  <Toolbar.Separator />
                 </>
               ) : null}
-              <RecordsToolbar.CancelSelection
+              <Toolbar.CancelSelection
                 onClick={() => {
                   pendingFocus.current = "select";
                   list.toggleSelectionMode();
                 }}
               />
-            </RecordsToolbar.Actions>
+            </Toolbar.Actions>
           </>
         ) : (
           <>
-            <RecordsToolbar.Title />
-            <RecordsToolbar.BrowseActions
+            <Toolbar.Title />
+            <Toolbar.BrowseActions
               // Importing creates new records, so it follows the same permission as New ….
               create={canCreate(collection) ? { label: singularize(collection.label), onClick: () => guard(() => void session.create()) } : null}
               onExport={() => list.exportRecords(filteredRecords)}
@@ -658,10 +658,10 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
               searchPlaceholder={isForms ? "Search submissions…" : undefined}
             >
               <RecordViewOptions onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} />
-            </RecordsToolbar.BrowseActions>
+            </Toolbar.BrowseActions>
           </>
         )}
-      </RecordsToolbar.Root>
+      </Toolbar.Root>
       {/* The footer shows the count; this keeps search and filter results announced without repeating it on screen. */}
       <RecordResultCount className="sr-only" count={filteredRecords.length} noun={isForms ? "submission" : undefined} total={scopedTotal} />
       <RecordTable

@@ -137,13 +137,16 @@ export function SubmissionPane() {
         </EditorSection>
       </ScrollArea>
 
-      <Layout.Footer className="h-11 flex-nowrap justify-between gap-3 py-0">
-        <p className="m-0 min-w-0 truncate text-ui text-cms-subtle">{submissionSourceNote(formName)}</p>
-        <Button className="shrink-0" onClick={() => setConfirmingDelete(true)} variant="danger-subtle">
-          <Trash2 aria-hidden="true" size={13} />
-          Delete
-        </Button>
-      </Layout.Footer>
+      <Layout.Footer
+        className="gap-3"
+        end={
+          <Button onClick={() => setConfirmingDelete(true)} variant="danger-subtle">
+            <Trash2 aria-hidden="true" size={13} />
+            Delete
+          </Button>
+        }
+        start={<p className="m-0 min-w-0 truncate text-ui text-cms-subtle">{submissionSourceNote(formName)}</p>}
+      />
 
       <ConfirmDialog
         confirmLabel="Delete submission"

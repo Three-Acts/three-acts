@@ -91,7 +91,7 @@
 
   /* Layout dimensions. Everything else on the page uses the numeric spacing
    * scale (4px grid); these are the few widths that name a region. */
-  --spacing-header: 2.5rem; /* chrome header: top bar, panel headers, record and settings headers (40px) */
+  --spacing-bar: 2.5rem; /* Bar: top bars, toolbars, pane headers, tab rows and footers (40px) */
   /* Controls have exact heights, so controls in one row line up. As the
    * Figma frames draw them: every button, icon button and text input is
    * control-sm (28), and so are compact selects (a pager) and the view toggle.

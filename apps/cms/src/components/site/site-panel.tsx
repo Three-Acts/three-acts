@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@three-acts/utils";
-import { eyebrowClass, focusRing, forcedCurrentClass, PanelHeader, ScrollArea } from "../atoms";
+import { Bar, eyebrowClass, focusRing, forcedCurrentClass, ScrollArea } from "../atoms";
 
 /**
  * The second column of a site, next to the rail: one per area (CMS
@@ -16,9 +16,7 @@ import { eyebrowClass, focusRing, forcedCurrentClass, PanelHeader, ScrollArea } 
 export function Root({ children, label, title }: { children: ReactNode; label?: string; title: string }) {
   return (
     <aside aria-label={label ?? title} className="flex w-pane shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg">
-      <PanelHeader>
-        <h2 className="m-0 truncate text-ui-lg font-semibold text-cms-text">{title}</h2>
-      </PanelHeader>
+      <Bar render={<header />} start={<h2 className="m-0 truncate text-ui-lg font-semibold text-cms-text">{title}</h2>} />
       <ScrollArea className="min-h-0 flex-1" viewportClassName="px-2 pb-2">
         <nav aria-label={label ?? title}>{children}</nav>
       </ScrollArea>

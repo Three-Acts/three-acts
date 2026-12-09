@@ -1,24 +1,25 @@
 import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from "react";
 import { CheckSquare, Download, Plus, Trash2, Upload, X } from "lucide-react";
 import { cn } from "@three-acts/utils";
-import { Button, focusRing, Input, MenuButton, PanelHeader } from "../atoms";
+import { Bar, Button, focusRing, Input, MenuButton } from "../atoms";
 
 /**
- * The records toolbar as composable parts. The screen decides which parts to
+ * The toolbar over a list (Figma "Toolbar"), as composable parts on a Bar.
+ * The screen decides which parts to
  * render (selection mode, whether records can be created, whether bulk status
  * updates apply) instead of passing flags; each part takes only its own
  * value and handler.
  *
- *   <RecordsToolbar.Root title="Articles">
- *     <RecordsToolbar.Title />
- *     <RecordsToolbar.BrowseActions
+ *   <Toolbar.Root title="Articles">
+ *     <Toolbar.Title />
+ *     <Toolbar.BrowseActions
  *       search={…} onSearch={…} onSelect={…} onExport={…}
  *       onImport={…}                      // omitted: no Import
  *       create={{ label: "Article", onClick: … }}
  *     >
  *       <RecordViewOptions … />          // Filter & sort, after Search
- *     </RecordsToolbar.BrowseActions>
- *   </RecordsToolbar.Root>
+ *     </Toolbar.BrowseActions>
+ *   </Toolbar.Root>
  *
  * Browse mode always uses `BrowseActions`, so every list has the same order
  * (Search, Filter & sort, Select, Import, Export view, New …). Selection
@@ -31,23 +32,30 @@ import { Button, focusRing, Input, MenuButton, PanelHeader } from "../atoms";
 const TitleContext = createContext<string>("");
 
 /**
- * A toolbar that opts in with `@container/toolbar` on its Root (Assets, which
- * shares its row with the details pane) shows Select and Filter & sort as
- * icons when the row is narrower than 36rem; their accessible names stay.
+ * In a toolbar of kind "assets" (a list that shares its row with a details
+ * pane: Assets, People), Select and Filter & sort show as icons when the row
+ * is narrower than 36rem; their accessible names stay.
  */
 export const compactLabelClass = "@max-xl/toolbar:sr-only";
 
+type RootProps = ComponentPropsWithRef<typeof Bar> & {
+  children: ReactNode;
+  /** "records" spans the page; "assets" shares its row with a details pane and compacts when narrow. */
+  kind?: "records" | "assets";
+  title: string;
+};
+
 /**
- * The header row: always one 40px row. At the minimum width (1024px) the
+ * The header row: always one 40px bar. At the minimum width (1024px) the
  * search field gives up width before anything wraps. Ordinary DOM props,
  * `render` and the ref reach the `<header>`.
  */
-export function Root({ children, className, title, ...props }: ComponentPropsWithRef<typeof PanelHeader> & { children: ReactNode; title: string }) {
+export function Root({ children, className, kind = "records", title, ...props }: RootProps) {
   return (
     <TitleContext.Provider value={title}>
-      <PanelHeader className={cn("gap-2", className)} {...props}>
+      <Bar className={cn(kind === "assets" && "@container/toolbar", className)} render={<header />} {...props}>
         {children}
-      </PanelHeader>
+      </Bar>
     </TitleContext.Provider>
   );
 }

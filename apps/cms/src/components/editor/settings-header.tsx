@@ -1,8 +1,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import type { CmsCollectionSummary, CmsRecord, PublishStatus } from "../../cms/types";
-import { PanelHeader, useToast } from "../atoms";
+import { useToast } from "../atoms";
 import { CardMenu, type CardMenuItem } from "../dashboard/card-menu";
 import * as RecordEditor from "./record-editor";
+import * as Layout from "./record-editor-layout";
 
 type SettingsRecordState = {
   draft: CmsRecord | null;
@@ -88,7 +89,7 @@ export function SettingsHeader({ action, editor, leading, meta, more, publishAct
     </>
   );
   return (
-    <PanelHeader className="justify-between gap-3 bg-cms-bg">
+    <Layout.Header className="bg-cms-bg">
       {editor ? (
         <EditorHeader editor={editor} heading={heading} publishAction={publishAction} saveButton={saveButton} statusBadge={statusBadge} trailing={trailing} />
       ) : (
@@ -97,7 +98,7 @@ export function SettingsHeader({ action, editor, leading, meta, more, publishAct
           <div className="flex shrink-0 items-center gap-2">{trailing}</div>
         </>
       )}
-    </PanelHeader>
+    </Layout.Header>
   );
 }
 
