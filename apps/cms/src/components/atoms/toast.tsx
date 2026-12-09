@@ -137,7 +137,7 @@ function ToastList() {
         </div>
         <Toast.Close
           aria-label="Dismiss notification"
-          className={cn("-mr-1 -mt-0.5 shrink-0 rounded-cms-sm p-0.5 text-cms-subtle transition-colors hover:bg-cms-raised hover:text-cms-text", focusRing)}
+          className={cn("shrink-0 rounded-cms-sm p-0.5 text-cms-subtle transition-colors hover:bg-cms-raised hover:text-cms-text", focusRing)}
         >
           <X size={13} />
         </Toast.Close>

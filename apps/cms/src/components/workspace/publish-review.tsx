@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AlertCircle, Check, Globe2, Loader2, Rocket, X } from "lucide-react";
+import { AlertCircle, Check, Globe2, Loader2, X } from "lucide-react";
 import { Popover } from "@base-ui/react/popover";
 import { cn } from "@three-acts/utils";
 import { useCmsBackend } from "../../cms/backend-context";
@@ -73,7 +73,7 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
           <header className="flex min-h-header shrink-0 items-center justify-between gap-3 border-b border-cms-line px-3 py-1">
             <Popover.Title className="m-0 text-ui-lg font-semibold">{mode === "deployment" ? "Retry site rebuild" : "Publish site"}</Popover.Title>
             <BareIconButton aria-label="Close publication options" onClick={onClose}>
-              <X aria-hidden="true" size={13} />
+              <X aria-hidden="true" size={14} />
             </BareIconButton>
           </header>
           <ScrollArea className="flex min-h-0 flex-1 flex-col overflow-hidden" viewportClassName="min-h-0 h-auto flex-1 p-3">
@@ -91,9 +91,12 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
                 </div>
               </section>
               {mode === "deployment" ? (
-                <Popover.Description className="m-0 leading-relaxed text-cms-muted">
-                  Retry the site rebuild using content already published. Newly queued items and saved drafts will stay as they are.
-                </Popover.Description>
+                <>
+                  <Popover.Description className="m-0 leading-5 text-cms-muted">
+                    Retry the site rebuild using content already published. Newly queued items and saved drafts will stay as they are.
+                  </Popover.Description>
+                  <p className="m-0 rounded-cms border border-cms-line-strong bg-cms-bg p-2.5 text-cms-muted">No items are queued. Rebuilding uses the current published content.</p>
+                </>
               ) : null}
               {mode === "publish" ? (
                 review.state === "loading" ? (
@@ -109,8 +112,7 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
                       <h3 className="m-0 text-ui font-semibold">Queued changes</h3>
                       <span className="text-cms-muted tabular-nums">{count} {count === 1 ? "item" : "items"}</span>
                     </div>
-                    <div className="grid gap-3">
-                      {groups.map(({ collection, records }) => (
+                    {groups.map(({ collection, records }) => (
                         <section aria-label={`${collection.label} queued items`} key={collection.id}>
                           <div className="flex items-center justify-between gap-3 text-cms-muted">
                             <h4 className="m-0 text-ui font-medium">{collection.label}</h4>
@@ -121,8 +123,7 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
                           </ul>
                         </section>
                       ))}
-                    </div>
-                    <p className="m-0 mt-1 leading-relaxed text-cms-subtle">The current saved queue is checked again when you publish.</p>
+                    <p className="m-0 leading-5 text-cms-subtle">The current saved queue is checked again when you publish.</p>
                   </section>
                 ) : (
                   <p className="m-0 rounded-cms border border-cms-line-strong bg-cms-bg p-2.5 text-cms-muted">No items are queued. Rebuilding uses the current published content.</p>
@@ -133,7 +134,6 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
           <footer className="flex shrink-0 items-center justify-end gap-1.5 border-t border-cms-line px-3 py-2">
             <Button onClick={onClose}>Cancel</Button>
             <Button disabled={!canConfirm} onClick={onConfirm} variant="primary">
-              <Rocket aria-hidden="true" size={13} />
               {confirmLabel}
             </Button>
           </footer>

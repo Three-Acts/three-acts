@@ -36,7 +36,7 @@ export function SplitButton({ disabled, label, onClick, options, primaryDisabled
           className={cn(buttonVariants({ variant: "primary" }), "w-8 pointer-coarse:w-10 rounded-l-none border-l border-cms-accent-press px-1 pointer-coarse:min-h-10")}
           disabled={disabled}
         >
-          <ChevronDown size={14} />
+          <ChevronDown size={12} />
         </Menu.Trigger>
         <Menu.Portal>
           <Menu.Positioner align="end" className="z-60 outline-none" sideOffset={4}>

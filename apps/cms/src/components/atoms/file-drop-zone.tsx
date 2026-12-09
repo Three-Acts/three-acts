@@ -96,7 +96,7 @@ export function FileDropZone({
   return (
     <div
       className={cn(
-        "flex min-h-28 flex-col items-center justify-center gap-1 rounded-cms border border-dashed border-cms-track bg-cms-surface px-4 py-4 text-center transition-colors [overflow-anchor:none]",
+        "flex min-h-28 flex-col items-center justify-center gap-2 rounded-cms border border-dashed border-cms-line-strong bg-cms-surface p-4 text-center transition-colors [overflow-anchor:none]",
         disabled || isUploading ? "opacity-60" : null,
         isDragging && "border-cms-accent bg-cms-raised",
         className
@@ -113,10 +113,12 @@ export function FileDropZone({
       ) : (
         <>
           {icon}
-          <span className="text-ui font-medium text-cms-text">{title}</span>
-          {subtitle ? <span className="text-ui text-cms-subtle">{subtitle}</span> : null}
-          <Button aria-describedby={describedBy} className="mt-1" disabled={disabled} onClick={() => inputRef.current?.click()} ref={browseButtonRef}>
-            <Upload aria-hidden="true" size={12} />
+          <span className="grid gap-0.5">
+            <span className="text-ui font-medium text-cms-text">{title}</span>
+            {subtitle ? <span className="text-ui text-cms-subtle">{subtitle}</span> : null}
+          </span>
+          <Button aria-describedby={describedBy} disabled={disabled} onClick={() => inputRef.current?.click()} ref={browseButtonRef} variant="ghost">
+            <Upload aria-hidden="true" size={13} />
             Browse files
           </Button>
         </>
