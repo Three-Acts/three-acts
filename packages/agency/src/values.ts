@@ -8,6 +8,8 @@ const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const domainFormat = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/;
 /** Reserved for the single-site legacy mode and never usable as a client workspace. */
 export const RESERVED_WORKSPACE_KEYS = new Set(["default"]);
+/** A workspace's own pages sit beside its sites (`/workspaces/:address/members`), so no site may take these addresses. */
+export const RESERVED_SITE_SLUGS = new Set(["members", "settings"]);
 
 export function isSlug(value: unknown): value is string {
   return typeof value === "string" && value.length <= SLUG_MAX && slugFormat.test(value);
@@ -101,4 +103,49 @@ export function requireLogoUrl(value: unknown): string {
     throw invalid("logoUrl", "Upload a PNG or SVG logo.");
   }
   return value;
+}
+
+export const LOGO_MAX_BYTES = 1024 * 1024;
+export const LOGO_MIN_SIZE = 128;
+export type LogoType = "image/png" | "image/svg+xml";
+const LOGO_RULE = "Use a square PNG or SVG at least 128 px wide.";
+
+function svgSize(text: string): { width: number; height: number } | undefined {
+  const tag = /<svg\b[^>]*>/i.exec(text)?.[0];
+  if (!tag) return undefined;
+  const attribute = (name: string) => new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`, "i").exec(tag)?.[1];
+  const viewBox = attribute("viewBox")?.trim().split(/[\s,]+/).map(Number);
+  if (viewBox?.length === 4 && viewBox.every(Number.isFinite)) return { width: viewBox[2], height: viewBox[3] };
+  const width = Number.parseFloat(attribute("width") ?? "");
+  const height = Number.parseFloat(attribute("height") ?? "");
+  return Number.isFinite(width) && Number.isFinite(height) ? { width, height } : undefined;
+}
+
+/**
+ * Checks an uploaded workspace logo: a square PNG at least 128 px wide, or a
+ * square SVG with no scripts. Throws a 422 on the `logo` field otherwise. The
+ * CMS runs the same check before uploading, so most files fail before they
+ * leave the browser.
+ */
+export function checkLogo(contentType: string, bytes: Uint8Array): LogoType {
+  const rejected = () => invalid("logo", LOGO_RULE, "logo_rejected");
+  if (!bytes.length || bytes.length > LOGO_MAX_BYTES) throw invalid("logo", "Use a logo file under 1 MB.", "logo_rejected");
+  if (contentType === "image/png") {
+    const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+    if (bytes.length < 24 || signature.some((byte, index) => bytes[index] !== byte)) throw rejected();
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const width = view.getUint32(16);
+    const height = view.getUint32(20);
+    if (width !== height || width < LOGO_MIN_SIZE) throw rejected();
+    return contentType;
+  }
+  if (contentType === "image/svg+xml") {
+    const text = new TextDecoder().decode(bytes);
+    // Logos only ever show in <img>, but the file is still served as-is: keep active content out.
+    if (/<script\b|<foreignObject\b|\son[a-z]+\s*=|javascript:/i.test(text)) throw rejected();
+    const size = svgSize(text);
+    if (!size || size.width <= 0 || Math.abs(size.width - size.height) > size.width * 0.01) throw rejected();
+    return contentType;
+  }
+  throw rejected();
 }

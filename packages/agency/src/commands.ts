@@ -30,7 +30,8 @@ import {
   requireLogoUrl,
   requireSlug,
   requireWebsiteOrigin,
-  RESERVED_WORKSPACE_KEYS
+  RESERVED_WORKSPACE_KEYS,
+  RESERVED_SITE_SLUGS
 } from "./values";
 
 /**
@@ -463,6 +464,9 @@ export const createSite: Command<CreateSiteInput, Site> = (doc, context, input) 
   if (!workspaceCapabilities(doc, context.actorId, workspace).manageSites) throw forbidden();
   const name = requireName("name", input.name, "name for the site");
   const slug = requireSlug("slug", input.slug);
+  if (RESERVED_SITE_SLUGS.has(slug)) {
+    throw conflict("address_reserved", `${slug} is the address of the workspace’s ${slug === "members" ? "Members" : "Settings"} page. Choose another.`, "slug");
+  }
   if (workspace.sites.some((site) => site.slug === slug) || workspace.retiredSiteSlugs.includes(slug)) {
     throw conflict("address_taken", "Another site in this workspace already uses this address.", "slug");
   }

@@ -20,6 +20,7 @@ import type {
   SetPublishStatusBody,
   UploadAssetBody
 } from "./types";
+import { readFileAsBase64 } from "../lib/read-file";
 
 export type RestCmsBackendOptions = {
   apiFetch: <TData>(path: `/${string}`, init?: RequestInit) => Promise<TData>;
@@ -66,28 +67,6 @@ function jsonInit(body: unknown, method: "POST" | "PUT" = "POST"): RequestInit {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body)
   };
-}
-
-/** Strips the `data:<mime>;base64,` prefix FileReader adds, leaving raw base64. */
-function readFileAsBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.onerror = () => reject(reader.error ?? new Error(`Unable to read ${file.name}.`));
-    reader.onload = () => {
-      const result = reader.result;
-
-      if (typeof result !== "string") {
-        reject(new Error(`Unable to read ${file.name}.`));
-        return;
-      }
-
-      const commaIndex = result.indexOf(",");
-      resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
-    };
-
-    reader.readAsDataURL(file);
-  });
 }
 
 async function putAsset(target: Extract<PreparedAssetUpload, { mode: "direct" }>, file: File): Promise<AssetUploadResult> {

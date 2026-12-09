@@ -62,15 +62,22 @@ Remove the plaintext `CMS_EDITORS` passwords once the import has run. Sessions s
 | Address | Who sees it | What it does |
 | --- | --- | --- |
 | `/workspaces` | Everyone signed in | The workspaces you can open, as a grid or list. |
+| `/workspaces/<address>` | The workspace's members and agency owners and admins | The workspace's sites. Admins add sites; people who can invite get an **Invite** button. |
+| `/workspaces/<address>/members` | The same people | Client members first, then agency people, with pending invitations. Workspace admins change roles, remove people, and resend, copy or revoke invitations; a workspace keeps at least one admin. Editors see the list without actions or invitations. |
+| `/workspaces/<address>/settings` | The same people | The workspace's name, address and logo, then **Delete workspace** for agency owners and admins. Workspace admins save changes; a new address asks first because saved links stop working. Editors see the settings read-only. Leaving with unsaved changes asks first. |
 | `/team` | Agency owners, admins and editors | Teammates and pending team invitations. Owners and admins invite people, change roles and workspace access, remove people, and resend, copy or revoke invitations. Editors see the list without actions or invitations. |
 | `/settings` | Agency owners, admins and editors | Agency name, reply-to email, team email domains, **Clients can invite people**, and the owner. Owners and admins save changes; the owner can transfer ownership to an admin. Editors see the settings read-only. Leaving with unsaved changes asks first. |
 | `/invitations#<token>` | Anyone with the link | Accepts an invitation, signed in or not, then opens `/workspaces` signed in as the invited person. |
 
 Client people who open `/team` or `/settings` land on `/workspaces` with a notice. The CMS's `vercel.ts` rewrites these addresses to the app.
 
+A workspace's Members and Settings pages sit beside its sites, so no site can use the address `members` or `settings` (`address_reserved`).
+
 ### Workspace keys and addresses
 
 A workspace's **key** is fixed when it's created: environment prefixes (`WORKSPACE_<KEY>_…`), R2 prefixes, local data directories, the `X-Workspace` header, shop sessions and the website's `PUBLIC_WORKSPACE` all use it. Its **address** (`/workspaces/<address>` in the CMS) starts equal to the key and admins can change it without touching any of those. A key or address in use, or the key of a deleted workspace, can't be taken again, and `default` is reserved.
+
+A logo uploads as soon as it's chosen, apart from **Save**: `POST /api/cms/agency/workspaces/<key>/logo` with `{ contentType, data }` (base64). It must be a square PNG or SVG at least 128 px wide and under 1 MB; SVGs with scripts, event handlers or `foreignObject` are refused (`logo_rejected`). Logos are stored outside any site, at `_agency/logos/<key>-<random>.<ext>` in R2 or local file storage; Supabase storage can't hold them yet (`logo_storage_unavailable`). Replaced logo files stay in storage. Mock mode keeps the logo in the tab.
 
 Deleting a workspace removes it from the CMS and from everyone's access. Its websites stop receiving content, form submissions and orders through this API. Their databases, media and deployments stay with the hosting provider. Removing a site works the same way for one site.
 
@@ -90,6 +97,7 @@ To see how a failure looks, set `three-acts:mock-fail` in the tab's session stor
 
 ```js
 sessionStorage.setItem("three-acts:mock-fail", "workspaces,createWorkspace");
+// Also: members, inviteMember, changeMemberRole, removeMember, updateWorkspace, uploadWorkspaceLogo
 ```
 
 Mock invitations report that they were emailed. Set `three-acts:mock-delivery` to `link` to see the copy-a-link flow instead. To accept an invitation, open one of the sample links: `/invitations#inv-priya.sample-priya` (a team invitation) or `/invitations#inv-marco.sample-marco` (a Cedar House invitation).

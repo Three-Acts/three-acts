@@ -19,6 +19,7 @@ import { importAgencyFromEnvironment } from "./import";
 import { invitationMessage } from "./mailer";
 import { loadAgency, setAgencyStoreForTests } from "./service";
 import { MemoryAgencyStore } from "./store";
+import { setBlobStoreForTests } from "../cms/resolve-store";
 
 const SECRET = "fixture-auth-secret";
 const PASSWORD = "fixture-password";
@@ -363,6 +364,39 @@ test("agency writes are all-or-nothing, bounded, and reads don't write", async (
   const before = (await loadAgency({ fresh: true })).version;
   data(await api("GET", "invitations/inv-priya/link", cameron));
   assert.equal((await loadAgency({ fresh: true })).version, before);
+});
+
+test("workspace logos: admins upload a checked file, stored outside any site", async (t) => {
+  await useAgency(t);
+  const stored: { bucket: string; path: string; contentType: string; scope?: string; size: number }[] = [];
+  setBlobStoreForTests({
+    name: "memory",
+    async upload(input) {
+      stored.push({ bucket: input.bucket, path: input.path, contentType: input.contentType, scope: input.scope, size: input.data.length });
+      return { path: input.path, url: `/api/uploads/${input.bucket}/${input.path}` };
+    }
+  });
+  t.after(() => setBlobStoreForTests(undefined));
+  const png = (size: number) => {
+    const bytes = Buffer.alloc(33);
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]).copy(bytes);
+    bytes.writeUInt32BE(size, 16);
+    bytes.writeUInt32BE(size, 20);
+    return bytes.toString("base64");
+  };
+
+  refused(await api("POST", "workspaces/cedar-house/logo", daniel, { contentType: "image/png", data: png(256) }), 403, "forbidden");
+  refused(await api("POST", "workspaces/cedar-house/logo", hannah, { contentType: "image/png", data: png(64) }), 422, "logo_rejected");
+  refused(await api("POST", "workspaces/cedar-house/logo", hannah, { contentType: "image/png" }), 400);
+  assert.equal(stored.length, 0, "nothing is stored before the checks pass");
+
+  const view = data<WorkspaceView>(await api("POST", "workspaces/cedar-house/logo", hannah, { contentType: "image/png", data: png(256) }));
+  assert.equal(stored.length, 1);
+  assert.equal(stored[0].bucket, "_agency");
+  assert.equal(stored[0].scope, "agency");
+  assert.match(stored[0].path, /^logos\/cedar-house-[a-f0-9]{12}\.png$/);
+  assert.equal(view.logoUrl, `/api/uploads/_agency/${stored[0].path}`);
+  assert.equal(data<WorkspaceView>(await api("PATCH", "workspaces/cedar-house", hannah, { logoUrl: null })).logoUrl, undefined);
 });
 
 test("invitation emails escape what the inviter typed", () => {

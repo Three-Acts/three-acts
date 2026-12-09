@@ -27,6 +27,7 @@ import {
   teammateWorkspaces,
   useActionToasts,
   useDialog,
+  useInvitationToasts,
   type AccessWorkspace,
   type RoleMenuAnchor
 } from "../components/dashboard";
@@ -60,6 +61,7 @@ function matches(query: string, ...terms: (string | undefined)[]) {
  */
 export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
   const { toast, settled, failed } = useActionToasts();
+  const invitationToasts = useInvitationToasts();
   const [team, setTeam] = useState<TeamState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
@@ -107,20 +109,6 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
     }
   }
 
-  function copyLinkToast(link: string, title: string, description: string) {
-    toast.push({
-      tone: "success",
-      title,
-      description,
-      actions: [{ label: "Copy link", onClick: () => void copyLink(link) }]
-    });
-  }
-
-  async function copyLink(link: string) {
-    if (await copyText(link)) toast.push({ tone: "success", title: "Invitation link copied", duration: 4000 });
-    else toast.push({ tone: "error", emphasis: "tinted", title: "The link couldn’t be copied", description: `Select and copy it: ${link}` });
-  }
-
   async function changeRole(person: TeammateView, role: "admin" | "editor") {
     const title = `${person.name}’s role couldn’t be changed`;
     try {
@@ -152,11 +140,7 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
     try {
       const sent = await agency.resendInvitation(invitation.id);
       settled(title);
-      if (sent.delivery === "link" && sent.link) {
-        copyLinkToast(sent.link, "Invitation link refreshed", `The old link stops working. Copy the new one and send it to ${invitation.email}.`);
-      } else {
-        toast.push({ tone: "success", title: `Invitation resent to ${invitation.email}`, duration: 5000 });
-      }
+      invitationToasts.resent(invitation.email, sent);
       void reload();
     } catch (error) {
       failed(title, error, () => void resend(invitation));
@@ -190,11 +174,7 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
   }
 
   function sentToast(email: string, role: "admin" | "editor", keys: string[], sent: InvitationSent) {
-    if (sent.delivery === "link" && sent.link) {
-      copyLinkToast(sent.link, `Invitation ready for ${email}`, "Email isn’t set up yet, so copy the link and send it to them yourself.");
-    } else {
-      toast.push({ tone: "success", title: `Invitation sent to ${email}`, description: invitationSentCopy(role, keys.flatMap((key) => workspaceNames.get(key) ?? [])), duration: 6000 });
-    }
+    invitationToasts.sent(email, sent, { title: `Invitation sent to ${email}`, description: invitationSentCopy(role, keys.flatMap((key) => workspaceNames.get(key) ?? [])) });
   }
 
   const people = view?.people.filter((person) => matches(query, person.name, person.email)) ?? [];

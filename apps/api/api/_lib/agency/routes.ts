@@ -1,7 +1,9 @@
+import { randomBytes } from "node:crypto";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import {
   agencySettingsView,
   changeMemberRole,
+  checkLogo,
   createSite,
   createWorkspace,
   deleteWorkspace,
@@ -32,6 +34,7 @@ import {
   type Person
 } from "@three-acts/agency";
 import { ApiError, ok, readJsonBody } from "../http";
+import { getBlobStore } from "../cms/resolve-store";
 import { agencyEnabled } from "../workspaces";
 import { EmailDeliveryError, sendInvitationEmail } from "./mailer";
 import { cmsOrigin, invitationUrl, mutateAgency, queryAgency, requireAgencyPerson, touchPerson } from "./service";
@@ -173,6 +176,33 @@ route("PATCH", "workspaces/:key", async (context) => {
     ...("logoUrl" in context.body ? { logoUrl: context.body.logoUrl } : {})
   });
   return workspaceDetailView(doc, context.person.id, context.params.key);
+});
+/**
+ * A new workspace logo, as base64 JSON (`{ contentType, data }`). The file is
+ * checked before it's stored under `_agency/logos/`, and only then does the
+ * workspace point at it. An old logo file stays where it was: a link to it
+ * someone kept never breaks.
+ */
+route("POST", "workspaces/:key/logo", async (context) => {
+  // The same permission check as saving settings, before anything is stored.
+  const workspace = queryAgency(context.doc, updateWorkspace, context.person.id, { key: context.params.key });
+  const { contentType, data } = context.body;
+  if (typeof contentType !== "string" || typeof data !== "string") {
+    throw new ApiError(400, "invalid_json", "Send the logo as { contentType, data } with base64 data.");
+  }
+  const type = checkLogo(contentType, Buffer.from(data, "base64"));
+  const store = getBlobStore();
+  if (store.name === "supabase") throw new ApiError(503, "logo_storage_unavailable", "Logo uploads need R2 or local file storage.");
+  const extension = type === "image/png" ? "png" : "svg";
+  const { url } = await store.upload({
+    bucket: "_agency",
+    path: `logos/${workspace.key}-${randomBytes(6).toString("hex")}.${extension}`,
+    contentType: type,
+    data: Buffer.from(data, "base64"),
+    scope: "agency"
+  });
+  const { doc } = await run(context, updateWorkspace, { key: workspace.key, logoUrl: url });
+  return workspaceDetailView(doc, context.person.id, workspace.key);
 });
 route("DELETE", "workspaces/:key", async (context) => {
   const { result } = await run(context, deleteWorkspace, { key: context.params.key });

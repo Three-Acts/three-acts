@@ -46,12 +46,12 @@ export class R2BlobStore implements CmsBlobStore {
     });
   }
 
-  private object(input: { bucket: string; path: string }) {
+  private object(input: { bucket: string; path: string; scope?: "agency" }) {
     const workspace = currentWorkspace()?.key ?? "default";
     const site = currentSite()?.slug ?? MAIN_SITE_SLUG;
-    // Main keeps existing public URLs. Other sites get their own namespace.
-    const prefix = site === MAIN_SITE_SLUG ? workspace : `${workspace}/sites/${site}`;
-    const path = `${prefix}/${input.bucket}/${input.path}`;
+    // Main keeps existing public URLs. Other sites get their own namespace; the agency's own files sit beside them.
+    const prefix = input.scope === "agency" ? "" : site === MAIN_SITE_SLUG ? `${workspace}/` : `${workspace}/sites/${site}/`;
+    const path = `${prefix}${input.bucket}/${input.path}`;
     const url = `${this.origin}/${path.split("/").map(encodeURIComponent).join("/")}`;
     return { path, url };
   }

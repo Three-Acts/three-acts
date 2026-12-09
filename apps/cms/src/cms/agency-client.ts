@@ -11,6 +11,7 @@ import type {
   WorkspaceRole,
   WorkspaceView
 } from "@three-acts/agency";
+import { readFileAsBase64 } from "../lib/read-file";
 
 export type SettingsPatch = Partial<{ name: string; replyTo: string; teamDomains: string[]; clientsCanInvite: boolean }>;
 export type TeammatePatch = { role?: TeamRole; workspaceKeys?: string[] };
@@ -43,6 +44,8 @@ export interface AgencyClient {
   workspace(key: string): Promise<WorkspaceView>;
   createWorkspace(input: { name: string; slug: string }): Promise<WorkspaceView>;
   updateWorkspace(key: string, patch: WorkspacePatch): Promise<WorkspaceView>;
+  /** Checks and stores a new logo (square PNG or SVG), then points the workspace at it. */
+  uploadWorkspaceLogo(key: string, file: File): Promise<WorkspaceView>;
   deleteWorkspace(key: string): Promise<void>;
   createSite(key: string, input: { name: string; slug: string; siteUrl?: string }): Promise<WorkspaceView>;
   removeSite(key: string, siteSlug: string): Promise<WorkspaceView>;
@@ -86,6 +89,7 @@ export function createRestAgencyClient(apiFetch: ApiFetch): AgencyClient {
     workspace: (key) => call("GET", `workspaces/${segment(key)}`),
     createWorkspace: (input) => call("POST", "workspaces", input),
     updateWorkspace: (key, patch) => call("PATCH", `workspaces/${segment(key)}`, patch),
+    uploadWorkspaceLogo: async (key, file) => call("POST", `workspaces/${segment(key)}/logo`, { contentType: file.type, data: await readFileAsBase64(file) }),
     deleteWorkspace: async (key) => {
       await call("DELETE", `workspaces/${segment(key)}`);
     },

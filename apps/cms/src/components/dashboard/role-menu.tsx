@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Menu } from "@base-ui/react/menu";
 import { Check } from "lucide-react";
 import { cn } from "@three-acts/utils";
@@ -31,16 +31,21 @@ type RoleMenuProps<T extends string> = {
  * ticked and what each role can do. Picking a role applies it straight away.
  */
 export function RoleMenu<T extends string>({ anchor, label, onClose, onSelect, open, options, value }: RoleMenuProps<T>) {
+  // Callers clear the row as the menu closes; keep its role and position until the close animation ends,
+  // so the tick doesn't vanish, the popup doesn't jump, and the radio group stays controlled.
+  const [last, setLast] = useState({ anchor, value });
+  if ((anchor && anchor !== last.anchor) || (value !== undefined && value !== last.value)) setLast({ anchor: anchor ?? last.anchor, value: value ?? last.value });
+  const shownValue = value ?? last.value;
   return (
     <Menu.Root onOpenChange={(next) => !next && onClose()} open={open}>
       <Menu.Portal>
-        <Menu.Positioner align="start" anchor={anchor} className="z-60 outline-none" sideOffset={4}>
+        <Menu.Positioner align="start" anchor={anchor ?? last.anchor} className="z-60 outline-none" sideOffset={4}>
           <Menu.Popup aria-label={label} className={cn(popupClass, "w-77.5 p-1")}>
             <Menu.RadioGroup
               onValueChange={(next: T) => {
-                if (next !== value) onSelect(next);
+                if (next !== shownValue) onSelect(next);
               }}
-              value={value}
+              value={shownValue ?? null}
             >
               {options.map((option) => (
                 <Menu.RadioItem

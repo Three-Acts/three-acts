@@ -1,6 +1,7 @@
 import type { MouseEvent } from "react";
 
-export type Navigate = (href: string) => void;
+/** Moves within the dashboard. `replace` swaps the current history entry, e.g. after the workspace's own address changed. */
+export type Navigate = (href: string, options?: { replace?: boolean }) => void;
 
 /**
  * An `<a>`'s click handler that keeps a plain click inside the dashboard

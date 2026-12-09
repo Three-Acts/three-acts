@@ -10,7 +10,7 @@ import { Avatar, eyebrowClass, Skeleton, StatusBadge } from "../atoms";
 const cell = "flex h-5 shrink-0 items-center overflow-hidden pl-3";
 const columns = { role: "w-35", detail: "w-45", status: "w-30", actions: "w-7" };
 
-export function MemberTable({ children, detailLabel, label }: { children: ReactNode; detailLabel: string; label: string }) {
+export function MemberTable({ children, detailLabel, footer, label }: { children: ReactNode; detailLabel: string; footer?: ReactNode; label: string }) {
   return (
     <div className="overflow-x-auto rounded-cms-lg border border-cms-line-strong bg-cms-surface">
       {/* ARIA roles rather than <table>: flex rows would cost the native table its semantics in some browsers. */}
@@ -26,6 +26,8 @@ export function MemberTable({ children, detailLabel, label }: { children: ReactN
         </div>
         <div role="rowgroup">{children}</div>
       </div>
+      {/* Outside the table: a note about the people in it, not a row. */}
+      {footer ? <div className="flex min-h-10 items-center gap-2 border-t border-cms-line-strong px-4 py-2.5 text-ui text-cms-muted">{footer}</div> : null}
     </div>
   );
 }
