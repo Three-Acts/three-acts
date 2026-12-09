@@ -9,6 +9,8 @@ export type FormFieldProps = {
   description?: string;
   /** Help that reads after the control, such as what the chosen option means. Above it otherwise. */
   descriptionBelow?: boolean;
+  /** Label and description on the left, a small control (a switch) on the right of the same row. */
+  inline?: boolean;
   /** Only needed for controls Base UI cannot discover itself (e.g. a raw file input). */
   htmlFor?: string;
   /** Explicit associations for controls outside Base UI, such as CodeMirror. */
@@ -39,11 +41,24 @@ export type ValidityKey = "valueMissing" | "typeMismatch" | "patternMismatch" | 
  * Switch, and NumberField parts associate themselves with the label and the
  * description automatically, so no id threading is needed for those.
  */
-export function FormField({ children, className, description, descriptionBelow, descriptionId, error, htmlFor, label, labelId, messages, required }: FormFieldProps) {
+export function FormField({ children, className, description, descriptionBelow, descriptionId, error, htmlFor, inline, label, labelId, messages, required }: FormFieldProps) {
+  const labelNode = (
+    <Field.Label className="flex items-center gap-1 text-ui font-medium text-cms-muted" htmlFor={htmlFor} id={labelId}>
+      {label}
+      {/* The accent is reserved for actions, so "you must fill this in" borrows the danger hue. */}
+      {required ? (
+        <span aria-hidden="true" className="text-cms-danger">
+          *
+        </span>
+      ) : null}
+    </Field.Label>
+  );
+  const descriptionNode = description ? <Field.Description className="m-0 text-ui text-cms-subtle" id={descriptionId}>{description}</Field.Description> : null;
   return (
     <Field.Root
       className={cn(
         "mb-4 grid gap-1.5 last:mb-0",
+        inline && "grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3",
         // Composite controls aren't Base UI controls, so the invalid border
         // reaches their frames from here: the tag input and code editor
         // (`controlFrameClass`) and the rich-text editor's `.cms-rich-text`.
@@ -53,18 +68,19 @@ export function FormField({ children, className, description, descriptionBelow, 
       invalid={error ? true : undefined}
       validationMode="onBlur"
     >
-      <Field.Label className="flex items-center gap-1 text-ui font-medium text-cms-muted" htmlFor={htmlFor} id={labelId}>
-        {label}
-        {/* The accent is reserved for actions, so "you must fill this in" borrows the danger hue. */}
-        {required ? (
-          <span aria-hidden="true" className="text-cms-danger">
-            *
-          </span>
-        ) : null}
-      </Field.Label>
-      {description && !descriptionBelow ? <Field.Description className="m-0 text-ui text-cms-subtle" id={descriptionId}>{description}</Field.Description> : null}
+      {inline ? (
+        <div className="grid min-w-0 gap-0.5">
+          {labelNode}
+          {descriptionNode}
+        </div>
+      ) : (
+        <>
+          {labelNode}
+          {descriptionBelow ? null : descriptionNode}
+        </>
+      )}
       {children}
-      {description && descriptionBelow ? <Field.Description className="m-0 text-ui text-cms-subtle" id={descriptionId}>{description}</Field.Description> : null}
+      {!inline && descriptionBelow ? descriptionNode : null}
       {error ? (
         <Field.Error className="m-0 text-ui text-cms-danger" data-field-error="" match>
           {error}

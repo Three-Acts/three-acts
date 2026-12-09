@@ -531,8 +531,8 @@ const mediaInputs: MediaInput[] = [
   { id: "media-logo-primary", name: "three-acts-logo.png", alt: "Three Acts logo", width: 1024, height: 1024 },
   { id: "media-logo-mono", name: "three-acts-logo-mono.png", alt: "Three Acts logo, single colour", width: 1024, height: 1024 },
   { id: "media-logo-wordmark", name: "three-acts-wordmark.png", alt: "Three Acts wordmark", width: 2400, height: 600 },
-  { id: "media-og-default", name: "og-default-template.jpg", alt: "The Three Acts public site and CMS editorial workspace side by side", width: 1200, height: 630 },
-  { id: "media-og-launch", name: "og-launch-2026.jpg", alt: "Three Acts launch banner", width: 1200, height: 630 },
+  { id: "media-og-default", name: "og-default-template.jpg", alt: "The Three Acts public site and CMS editorial workspace side by side", width: 1200, height: 630, file: photo("og-default-template", 1200, 630) },
+  { id: "media-og-launch", name: "og-launch-2026.jpg", alt: "Three Acts launch banner", width: 1200, height: 630, file: photo("og-launch-2026", 1200, 630) },
   { id: "media-partner-studio-cape-town", name: "partner-studio-cape-town.jpg", alt: "A partner agency's studio in Cape Town, working on a client build", license: "licensed" },
   { id: "media-partner-case-study-site", name: "partner-case-study-storefront.jpg", alt: "A client storefront built on Three Acts" },
   { id: "media-lifestyle-laptop-desk", name: "lifestyle-laptop-standing-desk.jpg", alt: "A laptop open to the CMS on a standing desk" },
@@ -572,6 +572,33 @@ const mediaInputs: MediaInput[] = [
   { id: "media-svg-brand-mark", name: "brand-mark.svg", alt: "", width: 48, height: 48, file: `${cdn}/brand/brand-mark.svg` }
 ];
 
+const SEED_FILE_TYPES: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+  svg: "image/svg+xml",
+  gif: "image/gif",
+  mp4: "video/mp4",
+  webm: "video/webm",
+  pdf: "application/pdf",
+  csv: "text/csv"
+};
+
+function seedFileType(name: string): string {
+  return SEED_FILE_TYPES[name.split(".").pop()?.toLowerCase() ?? ""] ?? "image/jpeg";
+}
+
+/** Plausible, stable sizes: tens of kB for icons, hundreds for photos and documents, tens of MB for video. */
+function seedFileSize(name: string, index: number): number {
+  const type = seedFileType(name);
+  if (type.startsWith("video/")) return 12_000_000 + (index % 7) * 4_100_000;
+  if (type === "image/svg+xml") return 1_200 + (index % 5) * 300;
+  if (type === "application/pdf") return 180_000 + (index % 9) * 210_000;
+  if (type === "text/csv") return 2_000 + (index % 4) * 900;
+  return 90_000 + ((index * 37) % 15) * 11_000;
+}
+
 const mediaLibrary: CmsRecord[] = mediaInputs.map((input, index) => {
   const width = input.width ?? 1600;
   const height = input.height ?? 1067;
@@ -587,6 +614,8 @@ const mediaLibrary: CmsRecord[] = mediaInputs.map((input, index) => {
       height,
       sensitive: input.sensitive ?? false,
       file: input.file ?? photo(input.id, width, height),
+      fileType: seedFileType(input.name),
+      fileSize: seedFileSize(input.name, index),
       uploadedAt,
       assetId: input.id
     },

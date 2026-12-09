@@ -3,11 +3,12 @@ import type { CollectionGroup } from "../workspace/collection-sidebar";
 import type { SiteRailItem } from "./site-rail";
 
 /** The areas of a site, one per rail item. */
-export type SiteArea = "cms" | "pages" | "ecommerce" | "settings";
+export type SiteArea = "cms" | "pages" | "assets" | "ecommerce" | "settings";
 
 export const SITE_AREAS: SiteRailItem<SiteArea>[] = [
   { id: "cms", label: "CMS", icon: "rail-database" },
   { id: "pages", label: "Pages", icon: "rail-file" },
+  { id: "assets", label: "Assets", icon: "rail-image" },
   { id: "ecommerce", label: "Ecommerce", icon: "rail-basket" },
   { id: "settings", label: "Settings", icon: "rail-gear-six" }
 ];

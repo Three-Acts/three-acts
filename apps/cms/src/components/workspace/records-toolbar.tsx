@@ -31,6 +31,13 @@ import { Button, focusRing, Input, MenuButton, PanelHeader } from "../atoms";
 const TitleContext = createContext<string>("");
 
 /**
+ * A toolbar that opts in with `@container/toolbar` on its Root (Assets, which
+ * shares its row with the details pane) shows Select and Filter & sort as
+ * icons when the row is narrower than 36rem; their accessible names stay.
+ */
+export const compactLabelClass = "@max-xl/toolbar:sr-only";
+
+/**
  * The header row: always one 40px row. At the minimum width (1024px) the
  * search field gives up width before anything wraps. Ordinary DOM props,
  * `render` and the ref reach the `<header>`.
@@ -98,8 +105,8 @@ type ActionProps = Omit<ComponentPropsWithRef<typeof Button>, "children">;
 export function StartSelection(props: ActionProps) {
   return (
     <Button data-toolbar-action="select" size="md" {...props}>
-      <CheckSquare size={13} />
-      Select
+      <CheckSquare aria-hidden="true" size={13} />
+      <span className={compactLabelClass}>Select</span>
     </Button>
   );
 }

@@ -547,7 +547,9 @@ export const collectionRegistry: CmsCollection[] = [
       { key: "width", label: "Width", type: "number" },
       { key: "height", label: "Height", type: "number" },
       { key: "sensitive", label: "Sensitive", type: "boolean" },
-      { key: "file", label: "File", type: "asset", bucket: "cms-assets", accept: "image/*,.pdf" },
+      { key: "file", label: "File", type: "asset", bucket: "cms-assets", accept: "image/*,video/*,application/pdf,text/csv,.pdf,.csv" },
+      { key: "fileType", label: "File type", type: "text", helpText: "The file's media type, set on upload (image/jpeg, video/mp4…)." },
+      { key: "fileSize", label: "File size", type: "number", helpText: "Bytes, set on upload." },
       { key: "uploadedAt", label: "Uploaded at", type: "datetime" },
       { key: "assetId", label: "Asset ID", type: "readonly" }
     ],

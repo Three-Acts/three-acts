@@ -422,7 +422,3 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
 export function RedirectSettingsView(props: Pick<Props, "collection" | "onDirtyChange" | "onSaved">) {
   return <CollectionSettingsView {...props} downloadName="redirect-rules.csv" newLabel="redirect" title="Redirects" />;
 }
-
-export function MediaSettingsView(props: Pick<Props, "collection" | "onDirtyChange" | "onSaved">) {
-  return <CollectionSettingsView {...props} downloadName="media-library.csv" newLabel="media asset" title="Media Library" />;
-}

@@ -6,13 +6,14 @@ import { cn } from "@three-acts/utils";
 import type { PublishStatus } from "../../cms/types";
 import type { RecordSort, RecordStatusFilter } from "../../lib/record-query";
 import { Button, focusRing, popupClass, StatusGlyph, statusDescriptions, statusLabels } from "../atoms";
+import { compactLabelClass } from "./records-toolbar";
 
 const filterStatuses: PublishStatus[] = ["published", "draft", "queued_to_publish", "not_published"];
 
 /** The view a collection opens with; anything else counts as an applied filter or sort. */
 export const DEFAULT_RECORD_SORT: RecordSort = "modified-desc";
 
-type ViewOption<T extends string> = { label: string; value: T; icon?: ReactNode; description?: string };
+export type ViewOption<T extends string> = { label: string; value: T; icon?: ReactNode; description?: string };
 
 // Each status says what it means for the live site, in the shared vocabulary
 // the table and editor use; the glyphs match the table's badges.
@@ -69,32 +70,34 @@ function OptionList<T extends string>({ label, name, onChange, options, value }:
   );
 }
 
-type RecordViewOptionsProps = {
-  publishable: boolean;
-  status: RecordStatusFilter;
-  sort: RecordSort;
-  onStatusChange: (status: RecordStatusFilter) => void;
-  onSortChange: (sort: RecordSort) => void;
+type Choice<T extends string> = {
+  /** Names the radio group ("Status", "Show"). */
+  label: string;
+  options: Array<ViewOption<T>>;
+  value: T;
+  /** The value the view opens with; anything else counts as applied. */
+  defaultValue: T;
+  onChange: (value: T) => void;
 };
 
 /**
  * Filter & sort in one toolbar button. The popover has a Filter / Sort switch
- * at the top (collections without a publish workflow have nothing to filter,
- * so they get Sort alone) and Reset beside it. The trigger counts what is
- * applied, so a filtered view is never mistaken for the whole collection.
+ * at the top (a view with nothing to filter gets Sort alone) and Reset beside
+ * it. The trigger counts what is applied, so a filtered view is never
+ * mistaken for the whole list.
  */
-export function RecordViewOptions({ publishable, status, sort, onStatusChange, onSortChange }: RecordViewOptionsProps) {
+export function ViewOptions<TFilter extends string, TSort extends string>({ filter, sort }: { filter?: Choice<TFilter>; sort: Choice<TSort> }) {
   const id = useId();
   const [tab, setTab] = useState<ViewTab>("filter");
-  const activeTab: ViewTab = publishable ? tab : "sort";
-  const applied = (publishable && status !== "all" ? 1 : 0) + (sort !== DEFAULT_RECORD_SORT ? 1 : 0);
-  const label = publishable ? "Filter & sort" : "Sort";
+  const activeTab: ViewTab = filter ? tab : "sort";
+  const applied = (filter && filter.value !== filter.defaultValue ? 1 : 0) + (sort.value !== sort.defaultValue ? 1 : 0);
+  const label = filter ? "Filter & sort" : "Sort";
   const reset = () => {
-    onStatusChange("all");
-    onSortChange(DEFAULT_RECORD_SORT);
+    filter?.onChange(filter.defaultValue);
+    sort.onChange(sort.defaultValue);
   };
 
-  const sortList = <OptionList<RecordSort> label="Sort by" name={`${id}-sort`} onChange={onSortChange} options={sortOptions} value={sort} />;
+  const sortList = <OptionList<TSort> label="Sort by" name={`${id}-sort`} onChange={sort.onChange} options={sort.options} value={sort.value} />;
 
   return (
     <Popover.Root>
@@ -103,8 +106,8 @@ export function RecordViewOptions({ publishable, status, sort, onStatusChange, o
         data-toolbar-action="view-options"
         render={<Button size="md" />}
       >
-        {publishable ? <Filter aria-hidden="true" size={13} /> : <ArrowUpDown aria-hidden="true" size={13} />}
-        {label}
+        {filter ? <Filter aria-hidden="true" size={13} /> : <ArrowUpDown aria-hidden="true" size={13} />}
+        <span className={compactLabelClass}>{label}</span>
         {applied ? (
           <span aria-hidden="true" className="grid h-4 min-w-4 place-items-center rounded-full bg-cms-accent px-1 text-micro font-medium tabular-nums text-cms-accent-ink">
             {applied}
@@ -115,7 +118,7 @@ export function RecordViewOptions({ publishable, status, sort, onStatusChange, o
         <Popover.Positioner align="end" className="z-60 outline-none" collisionPadding={8} side="bottom" sideOffset={4}>
           <Popover.Popup className={cn(popupClass, "w-80 max-w-[calc(100vw-1rem)] overflow-hidden text-ui")}>
             <Popover.Title className="sr-only">{label}</Popover.Title>
-            {publishable ? (
+            {filter ? (
               <Tabs.Root onValueChange={(value) => setTab(value as ViewTab)} value={activeTab}>
                 <div className="flex items-center gap-2 border-b border-cms-line p-2">
                   <Tabs.List aria-label="Filter or sort" className="grid flex-1 grid-cols-2 gap-0.5 rounded-cms border border-cms-line-strong bg-cms-bg p-0.5">
@@ -125,7 +128,7 @@ export function RecordViewOptions({ publishable, status, sort, onStatusChange, o
                   <Button disabled={!applied} onClick={reset} title="Reset filter and sort" variant="ghost">Reset</Button>
                 </div>
                 <Tabs.Panel className="outline-none" value="filter">
-                  <OptionList<RecordStatusFilter> label="Status" name={`${id}-status`} onChange={onStatusChange} options={statusOptions} value={status} />
+                  <OptionList<TFilter> label={filter.label} name={`${id}-filter`} onChange={filter.onChange} options={filter.options} value={filter.value} />
                 </Tabs.Panel>
                 <Tabs.Panel className="outline-none" value="sort">{sortList}</Tabs.Panel>
               </Tabs.Root>
@@ -145,11 +148,29 @@ export function RecordViewOptions({ publishable, status, sort, onStatusChange, o
   );
 }
 
-/** Announces how many records the current search and filter leave (the footer shows the same count). */
-export function RecordResultCount({ className, count, total }: { className?: string; count: number; total: number }) {
+type RecordViewOptionsProps = {
+  publishable: boolean;
+  status: RecordStatusFilter;
+  sort: RecordSort;
+  onStatusChange: (status: RecordStatusFilter) => void;
+  onSortChange: (sort: RecordSort) => void;
+};
+
+/** A collection's Filter & sort: status (when it publishes) and sort order. */
+export function RecordViewOptions({ publishable, status, sort, onStatusChange, onSortChange }: RecordViewOptionsProps) {
+  return (
+    <ViewOptions<RecordStatusFilter, RecordSort>
+      filter={publishable ? { label: "Status", options: statusOptions, value: status, defaultValue: "all", onChange: onStatusChange } : undefined}
+      sort={{ label: "Sort by", options: sortOptions, value: sort, defaultValue: DEFAULT_RECORD_SORT, onChange: onSortChange }}
+    />
+  );
+}
+
+/** Announces how many items the current search and filter leave (the footer shows the same count). */
+export function RecordResultCount({ className, count, noun = "record", total }: { className?: string; count: number; noun?: string; total: number }) {
   return (
     <span aria-atomic="true" aria-live="polite" className={cn("text-ui tabular-nums text-cms-muted", className)} role="status">
-      {count === total ? `${total} record${total === 1 ? "" : "s"}` : `${count} of ${total} records`}
+      {count === total ? `${total} ${noun}${total === 1 ? "" : "s"}` : `${count} of ${total} ${noun}s`}
     </span>
   );
 }
