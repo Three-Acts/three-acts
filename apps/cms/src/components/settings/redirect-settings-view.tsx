@@ -310,10 +310,9 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
                   <RecordEditor.SaveState />
                 </RecordEditor.StatusLine>
                 <RecordEditor.SaveButton />
-                <RecordEditor.MoreActions />
               </RecordEditor.Actions>
             </RecordEditor.Header>
-            <RecordEditor.Alerts />
+            <RecordEditor.IssueToasts />
             <RecordEditor.Content />
             <RecordEditor.Footer>
               <RecordEditor.Duplicate />

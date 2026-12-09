@@ -164,7 +164,7 @@ test("a refused plain save (duplicate slug) is a field error, not a retried fail
   assert.equal(saveStateOf(view).label, "Not saved");
   assert.equal(view.autosave.retryInMs, null, "no automatic retry");
   const copy = describeSaveIssue(view.saveIssueKind, view.saveIssue!, true);
-  assert.ok(!/retried/.test(copy) && copy.startsWith("Not saved: Slug must be unique"), copy);
+  assert.ok(!/retried/.test(copy) && copy.startsWith("Slug must be unique"), copy);
   // Put the saved slug back: nothing is dirty, so the failure is no longer true.
   session.updateValue("slug", "t");
   assert.deepEqual(controller.views.session(controller.store.get()).fieldErrors, [], "editing the field drops its inline error");
@@ -177,8 +177,8 @@ test("a refused plain save (duplicate slug) is a field error, not a retried fail
 });
 
 test("save-failure copy is punctuated: \"Couldn't save: {message}. …\" (UX-12)", () => {
-  assert.equal(describeSaveIssue("failed", "Simulated failure", true), "Couldn't save: Simulated failure. Your changes are kept here and will be retried.");
-  assert.equal(describeSaveIssue("failed", "The API is unavailable right now. Try again shortly.", true), "Couldn't save: The API is unavailable right now. Try again shortly. Your changes are kept here and will be retried.");
+  assert.equal(describeSaveIssue("failed", "Simulated failure", true), "Simulated failure. Your changes are kept here and will be retried.");
+  assert.equal(describeSaveIssue("failed", "The API is unavailable right now. Try again shortly.", true), "The API is unavailable right now. Try again shortly. Your changes are kept here and will be retried.");
 });
 
 test("a New record left untouched is removed; an edited one is kept (UX-21)", async () => {

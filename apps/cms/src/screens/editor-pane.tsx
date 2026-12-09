@@ -16,16 +16,13 @@ export default function EditorPane({ hasRecord }: { hasRecord: boolean }) {
         <RecordEditor.Actions>
           <RecordEditor.StatusLine>
             <RecordEditor.SaveState />
-            <RecordEditor.LiveState />
-            <RecordEditor.CompactIssueNavigation />
           </RecordEditor.StatusLine>
           <RecordEditor.Status />
           <RecordEditor.PublishActions />
           <RecordEditor.SaveButton />
-          <RecordEditor.MoreActions />
         </RecordEditor.Actions>
       </RecordEditor.Header>
-      <RecordEditor.Alerts />
+      <RecordEditor.IssueToasts />
       <RecordEditor.Content />
       <RecordEditor.Footer>
         <RecordEditor.Duplicate />

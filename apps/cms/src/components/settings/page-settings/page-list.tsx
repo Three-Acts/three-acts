@@ -1,7 +1,6 @@
 import { cn } from "@three-acts/utils";
-import { Field } from "@base-ui/react/field";
 import type { CmsRecord } from "../../../cms/types";
-import { columnHeaderClass, currentRowBarClass, insetFocusRing, PanelHeader, ScrollArea, Select, StatusBadge, StatusGlyph, statusSummary, Tooltip } from "../../atoms";
+import { columnHeaderClass, currentRowBarClass, insetFocusRing, PanelHeader, ScrollArea, StatusBadge, statusSummary, Tooltip } from "../../atoms";
 import { text } from "./seo";
 
 type PageListProps = {
@@ -15,32 +14,9 @@ type PageListProps = {
 
 /** Left pane: the predefined static pages, identified by name. */
 export function PageList({ isLoading, onSelect, pages, selectedId, showStatus, title }: PageListProps) {
-  const mobileOptions = pages.map((page) => ({
-    label: showStatus ? `${text(page.values, "pageName") || "Untitled page"} (${statusSummary(page.publishStatus, Boolean(page.liveValues))})` : text(page.values, "pageName") || "Untitled page",
-    value: page.id,
-    icon: showStatus ? <StatusGlyph status={page.publishStatus} /> : undefined
-  }));
-
-  if (!selectedId || pages.length === 0) {
-    mobileOptions.unshift({ label: isLoading ? "Loading pages…" : pages.length === 0 ? "No pages available" : "Select a page…", value: "", icon: undefined });
-  }
-
   return (
-    <section aria-label={title} className="flex min-h-0 w-full shrink-0 flex-col border-b border-cms-line-strong lg:w-pane lg:border-b-0 lg:border-r">
-      {/* Below lg the list collapses to this select, so the page heading moves here (visually hidden). */}
-      <h1 className="sr-only lg:hidden">{title}</h1>
-      <Field.Root className="grid gap-1.5 px-3 py-2 lg:hidden">
-        <Field.Label className="text-ui font-medium text-cms-muted">Page</Field.Label>
-        <Select
-          disabled={isLoading || pages.length === 0}
-          onValueChange={(pageId) => {
-            if (pageId) onSelect(pageId);
-          }}
-          options={mobileOptions}
-          value={selectedId ?? ""}
-        />
-      </Field.Root>
-      <div className="hidden min-h-0 flex-1 flex-col lg:flex">
+    <section aria-label={title} className="flex min-h-0 w-pane shrink-0 flex-col border-r border-cms-line-strong">
+      <div className="flex min-h-0 flex-1 flex-col">
       <PanelHeader className="justify-between">
         <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-cms-text">{title}</h1>
       </PanelHeader>

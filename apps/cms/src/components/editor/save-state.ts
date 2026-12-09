@@ -92,14 +92,14 @@ const statusActionTitles: Record<"queued_to_publish" | "draft" | "not_published"
 };
 
 /**
- * Banner copy for a refused status change: what did not happen, then why.
+ * A refused status change: what did not happen (the toast title), then why.
  * Several named fields are listed by label ("2 fields need attention: Cover
  * image, Published at"); one field gives its own message.
  */
-export function describeStatusIssue(
+export function statusIssueParts(
   issue: { action: keyof typeof statusActionTitles; message: string; fields?: Array<{ field: string; message: string }> },
   labelOf: (field: string) => string = (field) => field
-): string {
+): { title: string; reason: string } {
   const fields = issue.fields ?? [];
   const reason =
     fields.length > 1
@@ -107,15 +107,27 @@ export function describeStatusIssue(
       : fields.length === 1
         ? fields[0].message
         : issue.message;
-  return `${statusActionTitles[issue.action]} — ${reason}`;
+  return { title: statusActionTitles[issue.action], reason };
 }
 
-/** "Couldn't save: Slug must be unique. …" — the server text as a sentence, then the guidance. */
+/** The refused status change as one line: "Can't queue to publish yet — Published at is required." */
+export function describeStatusIssue(
+  issue: { action: keyof typeof statusActionTitles; message: string; fields?: Array<{ field: string; message: string }> },
+  labelOf: (field: string) => string = (field) => field
+): string {
+  const { title, reason } = statusIssueParts(issue, labelOf);
+  return `${title} — ${reason}`;
+}
+
+/**
+ * Why a save failed and what happens to the edits, under the save state's
+ * own label ("Couldn't save", "Not saved — changed elsewhere") as the toast title.
+ */
 export function describeSaveIssue(kind: "invalid" | "failed" | "conflict" | "missing" | null | undefined, message: string, autosaves: boolean): string {
   const sentence = message.trim().replace(/[.!?]+$/, "");
   if (!autosaves) return message;
   if (kind === "missing") return "This item was deleted elsewhere. Your edits are still here; save them as a new item.";
   if (kind === "conflict") return `${sentence}. Autosave is paused until you reload.`;
-  if (kind === "invalid") return `Not saved: ${sentence}. Your edit is kept here; change the highlighted field to save it.`;
-  return `Couldn't save: ${sentence}. Your changes are kept here and will be retried.`;
+  if (kind === "invalid") return `${sentence}. Your edit is kept here; change the highlighted field to save it.`;
+  return `${sentence}. Your changes are kept here and will be retried.`;
 }

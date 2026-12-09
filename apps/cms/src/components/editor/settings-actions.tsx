@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import type { CmsCollectionSummary, CmsRecord, PublishStatus } from "../../cms/types";
-import { hasPublishWorkflow } from "../../lib/records";
 import { focusRing } from "../atoms";
 import * as RecordEditor from "./record-editor";
 
@@ -98,8 +97,6 @@ export function SettingsPublishActions({
       delete: noop
     }
   );
-  const publishable = useMemo(() => hasPublishWorkflow(collection), [collection]);
-  const compact = RecordEditor.useCompactEditor();
   if (!settings.draft) return (title ?? null) as ReactNode;
   const statusLine = (
     <RecordEditor.StatusLine>
@@ -109,8 +106,6 @@ export function SettingsPublishActions({
           <AlertTriangle aria-hidden="true" size={12} />
           {blocked.reason}
         </button>
-      ) : publishable ? (
-        <RecordEditor.LiveState />
       ) : null}
     </RecordEditor.StatusLine>
   );
@@ -123,8 +118,7 @@ export function SettingsPublishActions({
   );
   return (
     <RecordEditor.Provider source={source}>
-      {/* Compact screens: a status glyph, the live line for screen readers, Revert in the publish menu — like the record editor. */}
-      <RecordEditor.Scope compact={compact} saveShortcut>
+      <RecordEditor.Scope saveShortcut>
         {title ? (
           // The record editor's header: the title on the left; save state, status and actions on the right.
           <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-2">
