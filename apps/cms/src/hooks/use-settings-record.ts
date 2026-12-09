@@ -14,7 +14,7 @@ import type {
   PublishStatus,
   VideoField
 } from "../cms/types";
-import { isCmsError, parseImageGallery, parseImageValue, parseLinkValue, serializeFileValue, serializeImageGallery, serializeImageValue, serializeLinkValue, serializeVideoValue } from "../cms/types";
+import { isCmsError, parseImageGallery, parseImageValue, parseLinkValue, replaceGalleryItem, serializeFileValue, serializeImageGallery, serializeImageValue, serializeLinkValue, serializeVideoValue } from "../cms/types";
 import { rememberAssetMeta, useToast } from "../components/atoms";
 import { getImageDimensions } from "../lib/image-dimensions";
 import { mergeRecordResponse } from "../lib/merge-record-response";
@@ -364,6 +364,11 @@ export function useSettingsRecord({ collection, onDirtyChange, onSaved }: UseSet
     }
 
     const recordId = draft.id;
+    // The gallery may change while the file uploads, so find the image again by its file.
+    const original = parseImageGallery(draft.values[field.key])[index];
+    if (!original) {
+      return;
+    }
     const request = beginUpload(field.key, recordId);
 
     try {
@@ -373,14 +378,8 @@ export function useSettingsRecord({ collection, onDirtyChange, onSaved }: UseSet
           return record;
         }
 
-        const items = parseImageGallery(record.values[field.key]);
-        if (!items[index]) {
-          return record;
-        }
-
-        const next = [...items];
-        next[index] = { ...image, alt: items[index].alt };
-        return { ...record, values: { ...record.values, [field.key]: serializeImageGallery(next) } };
+        const next = replaceGalleryItem(parseImageGallery(record.values[field.key]), { index, src: original.src }, image);
+        return next ? { ...record, values: { ...record.values, [field.key]: serializeImageGallery(next) } } : record;
       });
     } catch (error) {
       if (isCurrentUpload(request)) reportError(error, "Upload failed");

@@ -5,6 +5,7 @@ import {
   moveImageItem,
   parseImageGallery,
   parseImageValue,
+  replaceGalleryItem,
   serializeImageGallery,
   serializeImageValue,
   type ImageValue
@@ -122,5 +123,25 @@ describe("imageSrc", () => {
     assert.equal(imageSrc("https://cdn.test/a.png"), "https://cdn.test/a.png");
     assert.equal(imageSrc(""), "");
     assert.equal(imageSrc(null), "");
+  });
+});
+
+describe("replaceGalleryItem", () => {
+  const a = { src: "/a.jpg", alt: "A" };
+  const b = { src: "/b.jpg", alt: "B" };
+  const c = { src: "/c.jpg", alt: "C" };
+  const next = { src: "/new.jpg", fileName: "new.jpg" };
+
+  it("replaces the image it was started for, keeping its alt text, even after the gallery changed", () => {
+    // Replacing c (index 2), then a is deleted while it uploads: c is now at index 1.
+    assert.deepEqual(replaceGalleryItem([b, c], { index: 2, src: "/c.jpg" }, next), [b, { ...next, alt: "C" }]);
+  });
+
+  it("picks the copy nearest the old position when the file appears twice", () => {
+    assert.deepEqual(replaceGalleryItem([a, b, a], { index: 2, src: "/a.jpg" }, next), [a, b, { ...next, alt: "A" }]);
+  });
+
+  it("returns null when the image was removed meanwhile", () => {
+    assert.equal(replaceGalleryItem([a, b], { index: 2, src: "/c.jpg" }, next), null);
   });
 });

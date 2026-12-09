@@ -19,6 +19,7 @@ import {
   parseImageGallery,
   parseImageValue,
   parseLinkValue,
+  replaceGalleryItem,
   serializeFileValue,
   serializeImageGallery,
   serializeImageValue,
@@ -1123,27 +1124,27 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
       if (failure) setError(failure);
     },
 
-    /** Replaces one gallery item in place, preserving its position and alt text. */
+    /**
+     * Replaces one gallery item, keeping its alt text. The gallery may change
+     * while the file uploads, so the image is found again by its file.
+     */
     async uploadGalleryItem(field, index, file) {
       const collection = activeCollection();
-      if (!collection || !selectDraftRecord(store.get())) return;
+      const draft = selectDraftRecord(store.get());
+      const original = draft ? parseImageGallery(draft.values[field.key])[index] : undefined;
+      if (!collection || !original) return;
+      let removed = false;
       await runUpload(field.key, `"${file.name}"`, async () => {
         const [result, dimensions] = await Promise.all([storage.uploadAsset(collection.id, field.key, file), getImageDimensions(file)]);
         rememberAssetMeta(result.url, { fileName: result.fileName, size: result.size });
         return (current) => {
-          const items = parseImageGallery(current.values[field.key]);
-          if (index < 0 || index >= items.length) return null;
-          const nextItems = [...items];
-          nextItems[index] = {
-            src: result.url,
-            fileName: result.fileName,
-            size: result.size,
-            ...(dimensions ? { width: dimensions.width, height: dimensions.height } : {}),
-            alt: items[index].alt
-          };
-          return { ...current.values, [field.key]: serializeImageGallery(nextItems) };
+          const replacement = { src: result.url, fileName: result.fileName, size: result.size, ...(dimensions ? { width: dimensions.width, height: dimensions.height } : {}) };
+          const nextItems = replaceGalleryItem(parseImageGallery(current.values[field.key]), { index, src: original.src }, replacement);
+          removed = nextItems === null;
+          return nextItems ? { ...current.values, [field.key]: serializeImageGallery(nextItems) } : null;
         };
       });
+      if (removed) setError(`"${file.name}" finished uploading after the image it replaces was removed, so it was not added.`);
     },
 
     reset() {
