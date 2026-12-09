@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { collectionRegistry } from "@three-acts/cms-schema";
 import type { CmsCollectionSummary } from "../src/cms/types.ts";
-import { areaFromHash, areaGroups, collectionArea, landingCollection } from "../src/components/site/site-areas.ts";
+import { SITE_AREAS, areaFromHash, areaGroups, collectionArea, landingCollection } from "../src/components/site/site-areas.ts";
 import type { CollectionGroup } from "../src/components/workspace/collection-sidebar.tsx";
 
 // The registry's record collections, grouped as the workspace store groups them.
@@ -16,11 +16,24 @@ for (const collection of collectionRegistry.filter((entry) => !entry.settingsVie
 
 describe("site areas", () => {
   it("lists each record collection in at most one panel", () => {
-    const cms = areaGroups("cms", groups).flatMap(({ collections }) => collections.map(({ id }) => id));
-    const ecommerce = areaGroups("ecommerce", groups).flatMap(({ collections }) => collections.map(({ id }) => id));
-    assert.equal(cms.filter((id) => ecommerce.includes(id)).length, 0);
-    for (const id of [...cms, ...ecommerce]) assert.notEqual(collectionArea(id), null, id);
+    const ids = (area: "cms" | "ecommerce" | "forms") => areaGroups(area, groups).flatMap(({ collections }) => collections.map(({ id }) => id));
+    const [cms, ecommerce, forms] = [ids("cms"), ids("ecommerce"), ids("forms")];
+    const all = [...cms, ...ecommerce, ...forms];
+    assert.equal(new Set(all).size, all.length);
+    for (const id of all) assert.notEqual(collectionArea(id), null, id);
     assert.ok(cms.includes("articles"));
+  });
+
+  it("moves form submissions out of the CMS panel into Forms", () => {
+    assert.equal(collectionArea("form-submissions"), "forms");
+    assert.deepEqual(areaGroups("forms", groups).flatMap(({ collections }) => collections.map(({ id }) => id)), ["form-submissions"]);
+    assert.equal(landingCollection("forms", groups), "form-submissions");
+  });
+
+  it("orders the rail as the design does", () => {
+    assert.deepEqual(SITE_AREAS.map(({ id }) => id), ["cms", "pages", "assets", "forms", "ecommerce", "people", "settings"]);
+    assert.equal(areaFromHash("#forms"), "forms");
+    assert.equal(areaFromHash("#people"), "people");
   });
 
   it("shows the shop as Sales and Catalogue with short names, without customers or reviews", () => {

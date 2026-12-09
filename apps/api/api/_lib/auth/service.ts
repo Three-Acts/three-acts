@@ -137,6 +137,14 @@ async function signInShop(email: string, password: string): Promise<Session> {
   const identityStore = getIdentityStore();
   let identity = await identityStore.findByEmail(email);
 
+  if (identity?.disabledAt) {
+    // Say why only to someone who knows the password; everyone else gets the usual answer.
+    if (identity.passwordHash && (await verifyPassword(password, identity.passwordHash))) {
+      throw new CmsError("forbidden", "This account is disabled. Contact the site to have it turned back on.");
+    }
+    throw unauthorized();
+  }
+
   if (!identity) {
     const matchingCustomers = await findRecords("customers", (record) => normalizeEmail(record.values.email) === email);
     const customer = matchingCustomers[0];
@@ -166,6 +174,11 @@ async function signInShop(email: string, password: string): Promise<Session> {
 
   const customerRecord = await getRecord("customers", identity.customerId);
   const customer = toCustomer(customerRecord);
+
+  // Best effort: a failed stamp shouldn't stop someone signing in.
+  await identityStore.update(identity.id, { lastSignedInAt: new Date().toISOString() }).catch((error: unknown) => {
+    console.warn(`[auth] couldn't record the sign-in for ${identity?.id}: ${(error as Error).message}`);
+  });
 
   const user: AuthUser = { id: `customer:${identity.customerId}`, email, name: customer.name || email, scope: "shop", customerId: identity.customerId };
   return issueSession(user);

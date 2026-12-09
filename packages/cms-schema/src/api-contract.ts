@@ -1,4 +1,4 @@
-import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus } from "./types";
+import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus, SitePersonAction } from "./types";
 
 /**
  * Wire contract for the CMS REST bridge (`apps/api/api/cms/*`), consumed by
@@ -16,6 +16,10 @@ import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, 
  *   POST   /api/cms/collections/:collectionId/assets/:fieldKey    body PrepareAssetUploadBody -> PreparedAssetUpload
  *   POST   /api/cms/collections/:collectionId/status              body SetPublishStatusBody -> CmsRecord[]
  *   POST   /api/cms/publish                                       body PublishBody        -> { published: number }
+ *   GET    /api/cms/people                                        -> SitePerson[]
+ *   GET    /api/cms/people/:personId                              -> SitePerson
+ *   DELETE /api/cms/people/:personId                              -> { deleted: true }
+ *   POST   /api/cms/people/:personId/(disable|enable|password-reset|invite) -> SitePersonActionResult
  *
  * All routes require the same bearer auth as /api/deploy.
  */
@@ -28,8 +32,13 @@ export const cmsApiPaths = {
   asset: (collectionId: string, fieldKey: string) =>
     `/cms/collections/${encodeURIComponent(collectionId)}/assets/${encodeURIComponent(fieldKey)}` as const,
   status: (collectionId: string) => `/cms/collections/${encodeURIComponent(collectionId)}/status` as const,
-  publish: () => "/cms/publish" as const
+  publish: () => "/cms/publish" as const,
+  people: () => "/cms/people" as const,
+  person: (personId: string) => `/cms/people/${encodeURIComponent(personId)}` as const,
+  personAction: (personId: string, action: SitePersonAction) => `/cms/people/${encodeURIComponent(personId)}/${action}` as const
 };
+
+export const SITE_PERSON_ACTIONS: readonly SitePersonAction[] = ["disable", "enable", "password-reset", "invite"];
 
 export type CreateRecordBody = { values?: Partial<Record<string, CmsRecordValue>> };
 export type SaveRecordBody = { record: CmsRecord; expectedModifiedAt?: string };

@@ -14,6 +14,7 @@ import type {
   SelectField
 } from "./types";
 import { normalizeDateTime } from "../lib/format";
+import { createMockPeople } from "./mock-people";
 
 function matchesAccept(file: File, accept?: string): boolean {
   const patterns = (accept ?? "")
@@ -296,6 +297,8 @@ export const mockCmsBackend: CmsBackend = {
       return delay(updated, 200);
     }
   },
+
+  people: createMockPeople(() => records.customers ?? []),
 
   storage: {
     async uploadAsset(collectionId: string, fieldKey: string, file: File) {

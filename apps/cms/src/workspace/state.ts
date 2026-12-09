@@ -1,10 +1,13 @@
 import type { ReferenceUse } from "@three-acts/cms-schema";
 import type { CmsCollectionSummary, CmsRecord, CmsRecordValue } from "../cms/types";
-import { queryRecords, type ReferenceLabelResolver, type RecordSort, type RecordStatusFilter } from "../lib/record-query";
+import { queryRecords, type RecordFieldFilter, type ReferenceLabelResolver, type RecordSort, type RecordStatusFilter } from "../lib/record-query";
 import type { CollectionGroup } from "../components/workspace/collection-sidebar";
 import { memoizeOne } from "./store";
 import type { AutosaveSnapshot } from "./autosave-queue";
 import { idleAutosave } from "./autosave-queue";
+
+/** A confirmation toast: a title, or a title with a second line (e.g. where an export went). */
+export type WorkspaceNotice = string | { title: string; description: string };
 
 /** Collection registry summaries (counts, queued counts) and which one is open. */
 
@@ -29,6 +32,8 @@ export type RecordListState = {
   search: string;
   status: RecordStatusFilter;
   sort: RecordSort;
+  /** A panel's narrower view of the collection (Forms: one form's submissions). */
+  fieldFilter: RecordFieldFilter | null;
   selectionMode: boolean;
   selectedIds: Set<string>;
   isImportOpen: boolean;
@@ -104,7 +109,7 @@ export type WorkspaceState = {
   /** Last unexpected failure, surfaced once as a toast then cleared. */
   error: string | null;
   /** Last completed action worth confirming ("Deleted “…”", "Exported 2 articles"), surfaced once as a toast. */
-  notice: string | null;
+  notice: WorkspaceNotice | null;
 };
 
 export const initialSessionState: RecordSessionState = {
@@ -132,6 +137,7 @@ export function createInitialState(): WorkspaceState {
       isLoading: false,
       search: "",
       status: "all",
+      fieldFilter: null,
       sort: "modified-desc",
       selectionMode: false,
       selectedIds: new Set(),
@@ -189,9 +195,9 @@ export function createSelectors(resolveReference?: ReferenceLabelResolver) {
 
   const filteredRecords = memoizeOne(
     // `labelsVersion` is an input only so the result refreshes when reference labels arrive.
-    (collection: CmsCollectionSummary | undefined, records: CmsRecord[], search: string, status: RecordStatusFilter, sort: RecordSort, labelsVersion: number) => {
+    (collection: CmsCollectionSummary | undefined, records: CmsRecord[], search: string, status: RecordStatusFilter, sort: RecordSort, field: RecordFieldFilter | null, labelsVersion: number) => {
       void labelsVersion;
-      return collection ? queryRecords(collection, records, { search, status, sort }, resolveReference) : [];
+      return collection ? queryRecords(collection, records, { search, status, sort, field }, resolveReference) : [];
     }
   );
 
@@ -217,15 +223,15 @@ export function createSelectors(resolveReference?: ReferenceLabelResolver) {
     of: { activeCollection, groups, settingsCollections },
     activeCollection: (state: WorkspaceState) => activeCollection(state.collections.items, state.collections.activeId),
     filteredRecords: (state: WorkspaceState) => {
-      const { records, search, status, sort, labelsVersion } = state.list;
-      return filteredRecords(activeCollection(state.collections.items, state.collections.activeId), records, search, status, sort, labelsVersion);
+      const { records, search, status, sort, fieldFilter, labelsVersion } = state.list;
+      return filteredRecords(activeCollection(state.collections.items, state.collections.activeId), records, search, status, sort, fieldFilter, labelsVersion);
     },
     groups: (state: WorkspaceState) => groups(state.collections.items),
     settingsCollections: (state: WorkspaceState) => settingsCollections(state.collections.items),
     /** Ticked records that are still visible under the current query. */
     selectedRecords(this: void, state: WorkspaceState) {
-      const { records, search, status, sort, selectedIds, labelsVersion } = state.list;
-      const visible = filteredRecords(activeCollection(state.collections.items, state.collections.activeId), records, search, status, sort, labelsVersion);
+      const { records, search, status, sort, fieldFilter, selectedIds, labelsVersion } = state.list;
+      const visible = filteredRecords(activeCollection(state.collections.items, state.collections.activeId), records, search, status, sort, fieldFilter, labelsVersion);
       return selectedRecords(visible, selectedIds);
     },
     // Drives the top bar's "Publish site" count across the whole registry.

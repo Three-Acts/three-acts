@@ -1,9 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Mail } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import type { AuthUser } from "@three-acts/auth";
 import { collectionRegistry } from "../cms/registry";
 import type { CmsCollectionSummary } from "../cms/types";
-import { singularize } from "../lib/format";
+import { recordNoun, singularize } from "../lib/format";
 import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
 import { useCmsBackend } from "../cms/backend-context";
@@ -14,14 +15,18 @@ import { SiteTopBar } from "../components/site/site-top-bar";
 import { SitePreview } from "../components/site/site-preview";
 import type { SiteSwitcherProps } from "../components/site/site-switcher";
 import type { PreviewWidth } from "../components/site/preview-widths";
-import { areaFromHash, areaGroups, collectionArea, isCollectionArea, landingCollection, SITE_AREAS, type CollectionArea, type SiteArea } from "../components/site/site-areas";
+import { areaFromHash, areaGroups, collectionArea, FORM_SUBMISSIONS_ID, isCollectionArea, landingCollection, SITE_AREAS, type CollectionArea, type SiteArea } from "../components/site/site-areas";
+import * as SitePanel from "../components/site/site-panel";
 import { RecordResultCount, RecordViewOptions } from "../components/workspace/record-filters";
+import { countByForm, formFilter, formOptions, noSubmissionsDescription, recordCountLabel, submissionsTitle } from "../components/forms/submissions";
 // Not needed for the first paint: settings screens and the CSV import dialog load on demand.
 const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
 const PageSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.PageSettingsView })));
 const ImportScreen = lazy(() => import("../components/import").then((module) => ({ default: module.ImportScreen })));
 const EditorPane = lazy(() => import("./editor-pane"));
 const AssetsView = lazy(() => import("../components/assets/assets-view").then((module) => ({ default: module.AssetsView })));
+const SubmissionPane = lazy(() => import("../components/forms/submission-pane").then((module) => ({ default: module.SubmissionPane })));
+const PeopleView = lazy(() => import("../components/people/people-view").then((module) => ({ default: module.PeopleView })));
 
 const editorFallback = (
   <div aria-busy="true" className="grid min-w-0 flex-1 place-items-center bg-cms-bg p-8 text-center">
@@ -31,6 +36,7 @@ const editorFallback = (
 import { useCollections, useRecordList, useRecordSession, useWorkspace, useWorkspaceActions, useWorkspaceState, WorkspaceProvider } from "../workspace";
 import type { BulkIssue, CollectionsView, RecordListView, RecordSessionView } from "../workspace";
 import { NavigationGuardProvider, useNavigationGuard } from "../workspace/navigation";
+import type { WorkspaceNotice } from "../workspace/state";
 
 // Areas come from the static registry so rail items don't pop in once the
 // collection summaries finish loading.
@@ -39,6 +45,7 @@ const availableAreas = SITE_AREAS.filter(({ id }) => {
   if (id === "assets") return collectionRegistry.some((collection) => collection.settingsView === "media");
   if (id === "settings") return collectionRegistry.some((collection) => collection.settingsView === "site");
   if (id === "ecommerce") return collectionRegistry.some((collection) => !collection.settingsView && collectionArea(collection.id) === "ecommerce");
+  if (id === "forms") return collectionRegistry.some((collection) => collection.id === FORM_SUBMISSIONS_ID);
   return true;
 });
 
@@ -230,7 +237,13 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
         <SiteRail active={area} items={availableAreas} onSelect={handleAreaChange} />
         {collectionView ? <Sidebar area={area} /> : null}
 
-        {!collectionView && !settingsCollection ? (
+        {area === "people" ? (
+          <main className="relative flex min-h-0 min-w-0 flex-1">
+            <Suspense fallback={settingsFallback}>
+              <PeopleView />
+            </Suspense>
+          </main>
+        ) : !collectionView && !settingsCollection ? (
           <main className="grid flex-1 place-items-center p-8 text-center" role="status">
             <p className="m-0 text-ui text-cms-subtle">Loading settings…</p>
           </main>
@@ -278,7 +291,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
 
             {selectedRecordId ? (
               <Suspense fallback={editorFallback}>
-                <EditorPane hasRecord={hasRecord} />
+                {activeCollection.id === FORM_SUBMISSIONS_ID ? <SubmissionPane /> : <EditorPane hasRecord={hasRecord} />}
               </Suspense>
             ) : null}
           </main>
@@ -318,7 +331,7 @@ function ErrorToasts() {
 }
 
 const selectError = (state: { error: string | null }) => state.error;
-const selectNotice = (state: { notice: string | null }) => state.notice;
+const selectNotice = (state: { notice: WorkspaceNotice | null }) => state.notice;
 
 /** Confirms completed actions once ("Deleted “…”", "Exported 2 articles"), then clears. */
 function NoticeToasts() {
@@ -330,7 +343,7 @@ function NoticeToasts() {
     if (!notice) return;
     const message = notice;
     window.setTimeout(() => {
-      toast.push({ tone: "success", title: message, duration: 4000 });
+      toast.push({ tone: "success", ...(typeof message === "string" ? { title: message } : message), duration: 4000 });
     }, 0);
     clearNotice();
   }, [clearNotice, notice, toast]);
@@ -432,6 +445,11 @@ const selectCollectionsLoading = (view: CollectionsView) => view.isLoading;
 
 /** A collection area's panel: its collections by group. */
 function Sidebar({ area }: { area: CollectionArea }) {
+  if (area === "forms") return <FormsSidebar />;
+  return <CollectionsSidebar area={area} />;
+}
+
+function CollectionsSidebar({ area }: { area: Exclude<CollectionArea, "forms"> }) {
   const { guard } = useNavigationGuard();
   const { collections } = useWorkspaceActions();
   const groups = areaGroups(area, useCollections(selectGroups));
@@ -450,18 +468,58 @@ function Sidebar({ area }: { area: CollectionArea }) {
   );
 }
 
+const selectListView = (view: RecordListView) => view;
+
+/** Forms' panel: every submission, then one row per form, with counts. */
+function FormsSidebar() {
+  const { guard } = useNavigationGuard();
+  const { list, session } = useWorkspaceActions();
+  const { collection, fieldFilter, isLoading, records } = useRecordList(selectListView);
+  const ready = collection?.id === FORM_SUBMISSIONS_ID && !isLoading;
+  const counts = countByForm(records);
+  const open = (value: string | null) => {
+    if ((fieldFilter?.value ?? null) === value) return;
+    guard(() => {
+      session.select(null);
+      list.setFieldFilter(formFilter(value));
+    });
+  };
+  return (
+    <SitePanel.Root title="Form submissions">
+      <SitePanel.List>
+        <SitePanel.Item active={!fieldFilter} count={ready ? records.length : undefined} onSelect={() => open(null)}>
+          All submissions
+        </SitePanel.Item>
+        {formOptions(collection).map((form) => (
+          <SitePanel.Item active={fieldFilter?.value === form.value} count={ready ? (counts.get(form.value) ?? 0) : undefined} key={form.value} onSelect={() => open(form.value)}>
+            {form.label}
+          </SitePanel.Item>
+        ))}
+      </SitePanel.List>
+    </SitePanel.Root>
+  );
+}
+
+/** The table's title: the collection, or in Forms the form that's open. */
+function listTitle(collection: CmsCollectionSummary, filter: RecordListView["fieldFilter"]): string {
+  return collection.id === FORM_SUBMISSIONS_ID ? submissionsTitle(collection, filter) : collection.label;
+}
+
 const selectFiltered = (view: RecordListView) => view.filteredRecords;
+const selectFieldFilter = (view: RecordListView) => view.fieldFilter;
 
 /** The narrow title list beside an open record. */
 function ListPane({ collection }: { collection: CmsCollectionSummary }) {
   const { guard } = useNavigationGuard();
   const { session } = useWorkspaceActions();
   const records = useRecordList(selectFiltered);
+  const fieldFilter = useRecordList(selectFieldFilter);
   const selectedRecordId = useRecordSession(selectSelectedId);
   if (!selectedRecordId) return null;
   return (
     <RecordListPane
       collection={collection}
+      title={listTitle(collection, fieldFilter)}
       onCreate={() => guard(() => void session.create())}
       onSelectRecord={(recordId) => {
         if (recordId !== selectedRecordId) guard(() => session.select(recordId));
@@ -472,13 +530,14 @@ function ListPane({ collection }: { collection: CmsCollectionSummary }) {
   );
 }
 
-const selectListView = (view: RecordListView) => view;
-
 /** The full table: toolbar, filters, rows, count, and the bulk confirmations. */
 function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
   const { guard } = useNavigationGuard();
   const { list, session } = useWorkspaceActions();
-  const { bulkIssue, filteredRecords, isLoading, records, search, selectedIds, selectedRecords, selectionMode, sort, status } = useRecordList(selectListView);
+  const { bulkIssue, fieldFilter, filteredRecords, isLoading, records, search, selectedIds, selectedRecords, selectionMode, sort, status } = useRecordList(selectListView);
+  // In Forms the panel narrows the table to one form: counts are out of that form's submissions.
+  const scopedTotal = fieldFilter ? records.filter((record) => String(record.values[fieldFilter.key] ?? "") === fieldFilter.value).length : records.length;
+  const isForms = collection.id === FORM_SUBMISSIONS_ID;
   const [pendingUnpublish, setPendingUnpublish] = useState<{ ids: string[]; selected: number; impact: string | null } | null>(null);
   const [pendingDelete, setPendingDelete] = useState<{ ids: string[]; live: number; impact: string | null } | null>(null);
   const { data } = useCmsBackend();
@@ -525,7 +584,7 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col transition-opacity duration-150 ease-out starting:opacity-0" ref={viewRef}>
-      <RecordsToolbar.Root ref={toolbarRef} title={collection.label}>
+      <RecordsToolbar.Root ref={toolbarRef} title={listTitle(collection, fieldFilter)}>
         {selectionMode ? (
           <>
             <RecordsToolbar.SelectionTitle count={selectedRecords.length} />
@@ -594,6 +653,7 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
                 list.toggleSelectionMode();
               }}
               search={search}
+              searchPlaceholder={isForms ? "Search submissions…" : undefined}
             >
               <RecordViewOptions onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} />
             </RecordsToolbar.BrowseActions>
@@ -601,9 +661,14 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
         )}
       </RecordsToolbar.Root>
       {/* The footer shows the count; this keeps search and filter results announced without repeating it on screen. */}
-      <RecordResultCount className="sr-only" count={filteredRecords.length} total={records.length} />
+      <RecordResultCount className="sr-only" count={filteredRecords.length} noun={isForms ? "submission" : undefined} total={scopedTotal} />
       <RecordTable
         collection={collection}
+        empty={
+          isForms
+            ? { icon: <Mail aria-hidden="true" size={16} />, title: "No submissions yet", description: noSubmissionsDescription(collection) }
+            : undefined
+        }
         focusRecordId={focusRecordId}
         hasSearch={search.trim().length > 0 || status !== "all"}
         isLoading={isLoading}
@@ -616,7 +681,7 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
         selectionMode={selectionMode}
       />
       <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3 text-ui tabular-nums text-cms-subtle">
-        {filteredRecords.length === records.length ? `${records.length} records` : `${filteredRecords.length} of ${records.length} records`}
+        {recordCountLabel(collection, filteredRecords.length, scopedTotal)}
       </footer>
 
       <ConfirmDialog
@@ -645,7 +710,7 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
           if (!open) setPendingDelete(null);
         }}
         open={pendingDelete !== null}
-        title={`Delete ${deleteCount} ${deleteCount === 1 ? singularize(collection.label).toLowerCase() : collection.label.toLowerCase()}?`}
+        title={`Delete ${deleteCount} ${recordNoun(collection, deleteCount)}?`}
       />
     </div>
   );

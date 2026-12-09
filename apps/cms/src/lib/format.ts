@@ -1,6 +1,6 @@
 // All stored datetime values are ISO 8601 UTC strings (with a trailing "Z") or "".
 
-export function formatDateTime(value: string): string {
+export function formatDateTime(value: string, { dateOnly = false }: { dateOnly?: boolean } = {}): string {
   if (!value) {
     return "";
   }
@@ -17,8 +17,7 @@ export function formatDateTime(value: string): string {
     month: "short",
     day: "numeric",
     year: "numeric",
-    hour: "numeric",
-    minute: "2-digit"
+    ...(dateOnly ? {} : { hour: "numeric", minute: "2-digit" })
   }).format(date);
 }
 
@@ -72,7 +71,14 @@ export function normalizeDateTime(value: unknown): string {
   return Number.isNaN(parsed) ? text : new Date(parsed).toISOString();
 }
 
+/** What a collection's records are called in counts: "1 article", "12 submissions" (form submissions are just submissions). */
+export function recordNoun(collection: { id: string; label: string }, count: number): string {
+  const plural = (collection.id === "form-submissions" ? "Submissions" : collection.label).toLowerCase();
+  return count === 1 ? singularize(plural) : plural;
+}
+
 export function singularize(label: string) {
+  if (label.endsWith("ies")) return `${label.slice(0, -3)}y`;
   return label.endsWith("s") ? label.slice(0, -1) : label;
 }
 

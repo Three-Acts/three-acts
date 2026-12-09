@@ -4,10 +4,14 @@ import { getRecordTitle } from "./records";
 export type RecordStatusFilter = "all" | PublishStatus;
 export type RecordSort = "modified-desc" | "name-asc" | "name-desc" | "created-desc";
 
+/** Only records whose `key` field holds `value`, e.g. form submissions from one form. */
+export type RecordFieldFilter = { key: string; value: string };
+
 export type RecordQuery = {
   search: string;
   status: RecordStatusFilter;
   sort: RecordSort;
+  field?: RecordFieldFilter | null;
 };
 
 export const defaultRecordQuery: RecordQuery = {
@@ -52,8 +56,11 @@ function timestamp(value: string): number {
 /** A provider-independent view over records; never changes the input array. */
 export function queryRecords(collection: CmsCollectionSummary, records: readonly CmsRecord[], query: RecordQuery, resolveReference?: ReferenceLabelResolver): CmsRecord[] {
   const search = query.search.trim().toLowerCase();
+  const field = query.field;
   const matches = records.filter((record) =>
-    (query.status === "all" || record.publishStatus === query.status) && recordMatchesSearch(collection, record, search, resolveReference)
+    (query.status === "all" || record.publishStatus === query.status) &&
+    (!field || String(record.values[field.key] ?? "") === field.value) &&
+    recordMatchesSearch(collection, record, search, resolveReference)
   );
 
   // ECMAScript's stable sort retains the source order when values are equal.

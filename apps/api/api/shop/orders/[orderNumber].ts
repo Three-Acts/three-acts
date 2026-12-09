@@ -1,5 +1,5 @@
 import { ApiError, ok, withApi } from "../../_lib/http";
-import { requireShopAuth } from "../../_lib/auth/sessions";
+import { requireActiveShopAuth } from "../../_lib/auth/sessions";
 import { getOrderForEmail } from "../../_lib/shop/orders";
 
 const readStringParam = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
@@ -12,7 +12,7 @@ const readStringParam = (value: unknown): string | undefined => (typeof value ==
  * distinguish the two, so this route can't leak which order numbers exist.
  */
 export default withApi(["GET"], async (request, response) => {
-  const user = requireShopAuth(request);
+  const user = await requireActiveShopAuth(request);
 
   const orderNumber = readStringParam(request.query.orderNumber);
   if (!orderNumber) {

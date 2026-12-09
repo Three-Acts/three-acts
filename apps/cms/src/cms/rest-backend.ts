@@ -18,6 +18,9 @@ import type {
   SaveRecordBody,
   SaveRecordOptions,
   SetPublishStatusBody,
+  SitePerson,
+  SitePersonAction,
+  SitePersonActionResult,
   UploadAssetBody
 } from "./types";
 import { readFileAsBase64 } from "../lib/read-file";
@@ -170,6 +173,21 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
 
         const body: UploadAssetBody = { ...metadata, data: await readFileAsBase64(file) };
         return cmsRequest<AssetUploadResult>(path, jsonInit(body));
+      }
+    },
+
+    people: {
+      listPeople() {
+        return cmsRequest<SitePerson[]>(cmsApiPaths.people());
+      },
+      getPerson(personId: string) {
+        return cmsRequest<SitePerson>(cmsApiPaths.person(personId));
+      },
+      async deletePerson(personId: string) {
+        await cmsRequest<{ deleted: true }>(cmsApiPaths.person(personId), { method: "DELETE" });
+      },
+      personAction(personId: string, action: SitePersonAction) {
+        return cmsRequest<SitePersonActionResult>(cmsApiPaths.personAction(personId, action), { method: "POST" });
       }
     }
   };

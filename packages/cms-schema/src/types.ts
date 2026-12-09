@@ -253,7 +253,25 @@ export type CmsField = ObjectField | ReferenceField | PrimitiveField | SelectFie
  * - "path": a site path shown with its leading "/" (a redirect source stored
  *   as `old-page` reads `/old-page`, like the targets). Display only.
  */
-export type ListColumnValueType = "text" | "status" | "datetime" | "boolean" | "number" | "currency" | "badge" | "path" | "asset" | "image" | "video" | "file";
+export type ListColumnValueType =
+  | "text"
+  | "status"
+  | "datetime"
+  | "boolean"
+  | "number"
+  | "currency"
+  | "badge"
+  | "path"
+  | "asset"
+  | "image"
+  | "video"
+  | "file"
+  /** A discount code's state now (Active, Scheduled, Ended, Paused, Used up), derived from its fields. */
+  | "discount-status"
+  /** A count against an optional limit: "20 / 20", or just "141" when `limitField` is 0 or blank. */
+  | "usage"
+  /** A discount's value as shoppers read it: "10%", "$30", or "—" for free shipping. */
+  | "discount-amount";
 
 /** What a state means at a glance; values not listed in `tones` are neutral. */
 export type ListColumnTone = "success" | "pending" | "attention" | "danger" | "neutral";
@@ -267,6 +285,12 @@ export type ListColumn = {
   currencyField?: string;
   /** `badge` columns: the tone for each stored option value. */
   tones?: Record<string, ListColumnTone>;
+  /** `usage` columns: the field holding the limit (0 or blank means no limit). */
+  limitField?: string;
+  /** What an empty cell says, e.g. "No end date"; blank when omitted. */
+  emptyLabel?: string;
+  /** `datetime` columns: show the day only ("Jan 15, 2027"). */
+  dateOnly?: boolean;
 };
 
 export type CmsCollection = {
@@ -380,9 +404,57 @@ export type CmsStorageAdapter = {
   uploadAsset: (collectionId: string, fieldKey: string, file: File) => Promise<AssetUploadResult>;
 };
 
+/**
+ * Someone with an account on the site (a shopper, a member). Never carries a
+ * password or a hash: editors can send a reset, but never see or set one.
+ */
+export type SitePerson = {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  /** `invited`: has an account but has never set a password or signed in. `disabled`: can't sign in. */
+  status: SitePersonStatus;
+  /** How they sign in; null until they first do. */
+  signInMethod: SitePersonSignInMethod | null;
+  /** Null when the site doesn't verify email addresses. */
+  emailVerified: boolean | null;
+  lastSignedInAt: string | null;
+  source: SitePersonSource;
+  createdAt: string;
+  /** The `customers` record behind the account, when there is one. */
+  customerId?: string;
+};
+
+export type SitePersonStatus = "active" | "invited" | "disabled";
+export type SitePersonSignInMethod = "password" | "google" | "magic_link";
+export type SitePersonSource = "signed_up" | "checkout" | "imported" | "invited";
+export type SitePersonAction = "disable" | "enable" | "password-reset" | "invite";
+
+/**
+ * What an action sent: `email` when the site's mail provider accepted it;
+ * `none` when no provider is set up, so nothing reached the person (the link
+ * is never handed to the editor instead, since it would let them set the password).
+ */
+export type SitePersonDelivery = "email" | "none";
+
+export type SitePersonActionResult = { person: SitePerson; delivery?: SitePersonDelivery };
+
+/** The site's people (accounts), outside the collection registry. */
+export type CmsPeopleAdapter = {
+  listPeople: () => Promise<SitePerson[]>;
+  getPerson: (personId: string) => Promise<SitePerson>;
+  /** Removes the account; the customer record and its orders stay. */
+  deletePerson: (personId: string) => Promise<void>;
+  /** `disable`/`enable` change who can sign in; `password-reset` (active people) and `invite` (invited people) send an email. */
+  personAction: (personId: string, action: SitePersonAction) => Promise<SitePersonActionResult>;
+};
+
 /** Everything the CMS needs from a backend, injected via `CmsBackendProvider`. */
 export type CmsBackend = {
   name: string;
   data: CmsDataAdapter;
   storage: CmsStorageAdapter;
+  /** Absent on backends without accounts; the People area is hidden then. */
+  people?: CmsPeopleAdapter;
 };

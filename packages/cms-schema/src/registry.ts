@@ -470,10 +470,10 @@ export const collectionRegistry: CmsCollection[] = [
     listColumns: [
       { key: "code", label: "Code", width: "minmax(160px, 1fr)" },
       { key: "discountType", label: "Type", width: "130px" },
-      { key: "amount", label: "Amount", valueType: "number", width: "90px" },
-      { key: "timesUsed", label: "Used", valueType: "number", width: "80px" },
-      { key: "active", label: "Active", valueType: "boolean", width: "90px" },
-      { key: "endsAt", label: "Ends", valueType: "datetime", width: "170px" }
+      { key: "amount", label: "Amount", valueType: "discount-amount", width: "90px" },
+      { key: "timesUsed", label: "Used", valueType: "usage", limitField: "usageLimit", width: "90px" },
+      { key: "status", label: "Status", valueType: "discount-status", width: "120px" },
+      { key: "endsAt", label: "Ends", valueType: "datetime", width: "150px", emptyLabel: "No end date", dateOnly: true }
     ]
   },
 

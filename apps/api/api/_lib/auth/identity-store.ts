@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { CmsError } from "@three-acts/cms-schema";
+import { CmsError, type SitePersonSource } from "@three-acts/cms-schema";
 import { resolveDataDir } from "../cms/file-store";
 import { resolveSiteDataDir } from "../cms/resolve-store";
 import { getServiceClient } from "../supabase";
@@ -23,12 +23,22 @@ export type Identity = {
   /** The `customers` record this identity signs in as. */
   customerId: string;
   createdAt: string;
+  /** Set when an editor disables the account: it can't sign in until enabled. Older stores omit it. */
+  disabledAt?: string | null;
+  /** Stamped on each successful sign-in. */
+  lastSignedInAt?: string | null;
+  /** How the account came to be; `signed_up` when a store predates it. */
+  source?: SitePersonSource;
 };
+
+/** What editors can change on an account (never its password). */
+export type IdentityPatch = Partial<Pick<Identity, "disabledAt" | "lastSignedInAt">>;
 
 export type NewIdentity = {
   email: string;
   passwordHash: string | null;
   customerId: string;
+  source?: SitePersonSource;
 };
 
 export interface IdentityStore {
@@ -37,6 +47,26 @@ export interface IdentityStore {
   findByEmail(email: string): Promise<Identity | null>;
   create(identity: NewIdentity): Promise<Identity>;
   setPassword(email: string, passwordHash: string): Promise<void>;
+  /** Every account, newest first. */
+  list(): Promise<Identity[]>;
+  findById(id: string): Promise<Identity | null>;
+  /** Throws `not_found` when the account is gone. */
+  update(id: string, patch: IdentityPatch): Promise<Identity>;
+  /** Removes the credential only; the customer record and its orders stay. */
+  delete(id: string): Promise<void>;
+}
+
+function newIdentity(identity: NewIdentity, email: string): Identity {
+  return {
+    id: randomUUID(),
+    email,
+    passwordHash: identity.passwordHash,
+    customerId: identity.customerId,
+    createdAt: new Date().toISOString(),
+    disabledAt: null,
+    lastSignedInAt: null,
+    source: identity.source ?? "signed_up"
+  };
 }
 
 function normalizeEmail(email: string): string {
@@ -115,15 +145,34 @@ export class FileIdentityStore implements IdentityStore {
         throw new CmsError("conflict", "An account with this email already exists.");
       }
 
-      const created: Identity = {
-        id: randomUUID(),
-        email: normalized,
-        passwordHash: identity.passwordHash,
-        customerId: identity.customerId,
-        createdAt: new Date().toISOString()
-      };
-
+      const created = newIdentity(identity, normalized);
       return { next: [created, ...identities], result: { ...created } };
+    });
+  }
+
+  async list(): Promise<Identity[]> {
+    return (await this.load()).map((identity) => ({ ...identity }));
+  }
+
+  async findById(id: string): Promise<Identity | null> {
+    const found = (await this.load()).find((identity) => identity.id === id);
+    return found ? { ...found } : null;
+  }
+
+  update(id: string, patch: IdentityPatch): Promise<Identity> {
+    return this.mutate((identities) => {
+      const index = identities.findIndex((identity) => identity.id === id);
+      if (index < 0) throw new CmsError("not_found", "Account not found.");
+      const next = [...identities];
+      next[index] = { ...next[index], ...patch };
+      return { next, result: { ...next[index] } };
+    });
+  }
+
+  delete(id: string): Promise<void> {
+    return this.mutate((identities) => {
+      if (!identities.some((identity) => identity.id === id)) throw new CmsError("not_found", "Account not found.");
+      return { next: identities.filter((identity) => identity.id !== id), result: undefined };
     });
   }
 
@@ -156,15 +205,30 @@ export class MemoryIdentityStore implements IdentityStore {
       throw new Error(`An identity for "${normalized}" already exists.`);
     }
 
-    const created: Identity = {
-      id: randomUUID(),
-      email: normalized,
-      passwordHash: identity.passwordHash,
-      customerId: identity.customerId,
-      createdAt: new Date().toISOString()
-    };
+    const created = newIdentity(identity, normalized);
     this.identities = [created, ...this.identities];
     return { ...created };
+  }
+
+  async list(): Promise<Identity[]> {
+    return this.identities.map((identity) => ({ ...identity }));
+  }
+
+  async findById(id: string): Promise<Identity | null> {
+    const found = this.identities.find((identity) => identity.id === id);
+    return found ? { ...found } : null;
+  }
+
+  async update(id: string, patch: IdentityPatch): Promise<Identity> {
+    const index = this.identities.findIndex((identity) => identity.id === id);
+    if (index < 0) throw new CmsError("not_found", "Account not found.");
+    this.identities[index] = { ...this.identities[index], ...patch };
+    return { ...this.identities[index] };
+  }
+
+  async delete(id: string): Promise<void> {
+    if (!this.identities.some((identity) => identity.id === id)) throw new CmsError("not_found", "Account not found.");
+    this.identities = this.identities.filter((identity) => identity.id !== id);
   }
 
   async setPassword(email: string, passwordHash: string): Promise<void> {
@@ -183,7 +247,12 @@ type IdentityRow = {
   password_hash: string | null;
   customer_id: string;
   created_at: string;
+  disabled_at: string | null;
+  last_signed_in_at: string | null;
+  source: SitePersonSource;
 };
+
+const IDENTITY_COLUMNS = "id,email,password_hash,customer_id,created_at,disabled_at,last_signed_in_at,source";
 
 function toIdentity(row: IdentityRow): Identity {
   return {
@@ -191,7 +260,10 @@ function toIdentity(row: IdentityRow): Identity {
     email: row.email,
     passwordHash: row.password_hash,
     customerId: row.customer_id,
-    createdAt: row.created_at
+    createdAt: row.created_at,
+    disabledAt: row.disabled_at,
+    lastSignedInAt: row.last_signed_in_at,
+    source: row.source
   };
 }
 
@@ -216,7 +288,7 @@ export class SupabaseIdentityStore implements IdentityStore {
 
   async findByEmail(email: string): Promise<Identity | null> {
     const { data, error } = await this.client.from("shop_identities")
-      .select("id,email,password_hash,customer_id,created_at")
+      .select(IDENTITY_COLUMNS)
       .eq("email", normalizeEmail(email))
       .maybeSingle()
       .overrideTypes<IdentityRow, { merge: false }>();
@@ -229,9 +301,10 @@ export class SupabaseIdentityStore implements IdentityStore {
       .insert({
         email: normalizeEmail(identity.email),
         password_hash: identity.passwordHash,
-        customer_id: identity.customerId
+        customer_id: identity.customerId,
+        source: identity.source ?? "signed_up"
       })
-      .select("id,email,password_hash,customer_id,created_at")
+      .select(IDENTITY_COLUMNS)
       .single()
       .overrideTypes<IdentityRow, { merge: false }>();
     if (error?.code === "23505") throw new CmsError("conflict", "An account with this email already exists.");
@@ -246,6 +319,48 @@ export class SupabaseIdentityStore implements IdentityStore {
       .select("id")
       .maybeSingle();
     if (error) throw new Error(`Identity password update failed (${error.code}).`);
+    if (!data) throw new CmsError("not_found", "Account not found.");
+  }
+
+  async list(): Promise<Identity[]> {
+    const { data, error } = await this.client.from("shop_identities")
+      .select(IDENTITY_COLUMNS)
+      .order("created_at", { ascending: false })
+      .overrideTypes<IdentityRow[], { merge: false }>();
+    if (error) throw new Error(`Identity list failed (${error.code}).`);
+    return (data ?? []).map(toIdentity);
+  }
+
+  async findById(id: string): Promise<Identity | null> {
+    const { data, error } = await this.client.from("shop_identities")
+      .select(IDENTITY_COLUMNS)
+      .eq("id", id)
+      .maybeSingle()
+      .overrideTypes<IdentityRow, { merge: false }>();
+    // An id that isn't a uuid can't name an account.
+    if (error?.code === "22P02") return null;
+    if (error) throw new Error(`Identity lookup failed (${error.code}).`);
+    return data ? toIdentity(data) : null;
+  }
+
+  async update(id: string, patch: IdentityPatch): Promise<Identity> {
+    const row: Partial<IdentityRow> = {};
+    if (patch.disabledAt !== undefined) row.disabled_at = patch.disabledAt;
+    if (patch.lastSignedInAt !== undefined) row.last_signed_in_at = patch.lastSignedInAt;
+    const { data, error } = await this.client.from("shop_identities")
+      .update(row)
+      .eq("id", id)
+      .select(IDENTITY_COLUMNS)
+      .maybeSingle()
+      .overrideTypes<IdentityRow, { merge: false }>();
+    if (error && error.code !== "22P02") throw new Error(`Identity update failed (${error.code}).`);
+    if (!data) throw new CmsError("not_found", "Account not found.");
+    return toIdentity(data);
+  }
+
+  async delete(id: string): Promise<void> {
+    const { data, error } = await this.client.from("shop_identities").delete().eq("id", id).select("id").maybeSingle();
+    if (error && error.code !== "22P02") throw new Error(`Identity delete failed (${error.code}).`);
     if (!data) throw new CmsError("not_found", "Account not found.");
   }
 }

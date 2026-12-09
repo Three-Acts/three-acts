@@ -84,14 +84,14 @@ type SearchProps = Omit<ComponentPropsWithRef<"input">, "onChange" | "value" | "
  * sizes the field; other DOM props and the ref reach the `<input>` itself
  * (e.g. to focus it).
  */
-export function Search({ className, onChange, value, ...inputProps }: SearchProps) {
+export function Search({ className, onChange, placeholder, value, ...inputProps }: SearchProps) {
   const title = useContext(TitleContext);
   return (
     <Input
       aria-label={inputProps["aria-label"] ?? "Search records"}
       frameClassName={cn("w-55 min-w-36 shrink", className)}
       onValueChange={(next) => onChange(next)}
-      placeholder={inputProps.placeholder ?? `Search ${title.toLowerCase()}…`}
+      placeholder={placeholder ?? `Search ${title.toLowerCase()}…`}
       render={<input {...inputProps} />}
       type="search"
       value={value}
@@ -189,7 +189,8 @@ export function BrowseActions({
   onImport,
   onSearch,
   onSelect,
-  search
+  search,
+  searchPlaceholder
 }: {
   children?: ReactNode;
   create?: { label: string; onClick: () => void } | null;
@@ -198,10 +199,12 @@ export function BrowseActions({
   onSearch: (value: string) => void;
   onSelect?: () => void;
   search: string;
+  /** Defaults to "Search <title>…"; Forms says "Search submissions…" whichever form is open. */
+  searchPlaceholder?: string;
 }) {
   return (
     <Actions>
-      <Search onChange={onSearch} value={search} />
+      <Search onChange={onSearch} placeholder={searchPlaceholder} value={search} />
       {children}
       {onSelect ? <StartSelection onClick={onSelect} /> : null}
       {onImport ? <Import onClick={onImport} /> : null}

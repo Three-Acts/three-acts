@@ -1,13 +1,13 @@
 import { describeCmsError } from "../cms/errors";
 import type { CmsRecord, CmsRecordValue, PublishStatus } from "../cms/types";
 import { isCmsError } from "../cms/types";
-import { singularize } from "../lib/format";
+import { recordNoun } from "../lib/format";
 import { getRecordTitle, hasPublishWorkflow } from "../lib/records";
 import { exportRecords } from "../lib/export-records";
 import { mergeRecordResponse } from "../lib/merge-record-response";
 import { invalidateReferenceLabels } from "../hooks/use-reference-labels";
 import { invalidateReferenceUses } from "../lib/reference-uses";
-import type { RecordSort, RecordStatusFilter } from "../lib/record-query";
+import type { RecordFieldFilter, RecordSort, RecordStatusFilter } from "../lib/record-query";
 import type { RecordSession, WorkspaceDeps } from "./record-session";
 import { areValuesEqual, selectDraftRecord, selectIsDirty, type RecordListState } from "./state";
 
@@ -17,6 +17,8 @@ export type RecordListActions = {
   setSearch: (search: string) => void;
   setStatus: (status: RecordStatusFilter) => void;
   setSort: (sort: RecordSort) => void;
+  /** A panel's narrower view (one form's submissions); null shows every record. Leaves selection mode. */
+  setFieldFilter: (filter: RecordFieldFilter | null) => void;
   /** Clears search and status filter (the no-results recovery). */
   resetView: () => void;
   toggleSelectionMode: () => void;
@@ -53,10 +55,7 @@ export function createRecordListWriter({ store }: Pick<WorkspaceDeps, "store">):
 
 export function createRecordList(deps: WorkspaceDeps, session: RecordSession, writer: RecordListWriter): RecordListActions {
   const { store, data, selectors, setError, setNotice, refreshCollections } = deps;
-  const noun = (count: number) => {
-    const label = activeCollection()?.label ?? "records";
-    return (count === 1 ? singularize(label) : label).toLowerCase();
-  };
+  const noun = (count: number) => recordNoun(activeCollection() ?? { id: "", label: "records" }, count);
   const setList = (patch: Partial<RecordListState> | ((list: RecordListState) => Partial<RecordListState>)) =>
     store.set((state) => ({ ...state, list: { ...state.list, ...(typeof patch === "function" ? patch(state.list) : patch) } }));
   const activeCollection = () => selectors.activeCollection(store.get());
@@ -83,6 +82,7 @@ export function createRecordList(deps: WorkspaceDeps, session: RecordSession, wr
     setSearch: (search) => setList({ search }),
     setStatus: (status) => setList({ status }),
     setSort: (sort) => setList({ sort }),
+    setFieldFilter: (fieldFilter) => setList({ fieldFilter, selectionMode: false, selectedIds: new Set() }),
     resetView: () => setList({ search: "", status: "all" }),
 
     toggleSelectionMode: () => setList((list) => ({ selectionMode: !list.selectionMode, selectedIds: new Set() })),
@@ -179,8 +179,8 @@ export function createRecordList(deps: WorkspaceDeps, session: RecordSession, wr
     exportRecords(records) {
       const collection = activeCollection();
       if (!collection) return;
-      exportRecords(collection, records);
-      setNotice(`Exported ${records.length} ${noun(records.length)}`);
+      const fileName = exportRecords(collection, records);
+      setNotice({ title: `Exported ${records.length} ${noun(records.length)}`, description: `${fileName} is in your downloads.` });
     },
 
     /** Bulk status override for the selection toolbar's "Update items" menu. */
