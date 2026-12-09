@@ -3,14 +3,14 @@ import type { AuthUser } from "@three-acts/auth";
 import { CmsBackendProvider } from "../cms/backend-context";
 import { describeCmsError } from "../cms/errors";
 import type { RestCms } from "../cms/resolve-backend";
-import { WORKSPACES_PATH, workspaceFromPath, workspacePath } from "../cms/workspace-paths";
+import { sitePath, workspacePath, workspaceRoute } from "../cms/workspace-paths";
 import { CmsWorkspace } from "./cms-workspace";
 import { WorkspaceDashboard, type WorkspaceDirectory } from "./workspace-dashboard";
 
 export function ClientWorkspaces({ cms, onSignOut, user }: { cms: RestCms; onSignOut: () => Promise<void>; user: AuthUser }) {
   const [directory, setDirectory] = useState<WorkspaceDirectory>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const [selected, setSelected] = useState(() => workspaceFromPath(window.location.pathname));
+  const [route, setRoute] = useState(() => workspaceRoute(window.location.pathname));
   const [restoreFocus, setRestoreFocus] = useState(false);
 
   useEffect(() => {
@@ -26,29 +26,30 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: RestCms; onSig
     return () => controller.abort();
   }, [attempt, cms]);
 
-  const workspaces = directory.status === "ready" ? directory.workspaces : [];
-  const active = workspaces.find(({ slug }) => slug === selected);
-  const connection = useMemo(() => active ? cms.openWorkspace(active, user.id) : null, [active, cms, user.id]);
+  const workspace = (route.type === "editor" || route.type === "workspace") && directory.status === "ready"
+    ? directory.workspaces.find(({ slug }) => slug === route.workspaceSlug) : undefined;
+  const site = route.type === "editor" ? workspace?.sites.find(({ slug }) => slug === route.siteSlug) : undefined;
+  const connection = useMemo(() => workspace && site ? cms.openSite(workspace, site, user.id) : null, [workspace, site, cms, user.id]);
 
-  function selectWorkspace(slug: string): void {
-    // Keep the browser's Back entry for the directory. The editor already
-    // guards this switch and remounts the data connection for the new slug.
-    window.history.replaceState(null, "", workspacePath(slug));
-    setSelected(slug);
+  function selectSite(workspaceSlug: string, siteSlug: string): void {
+    // Keep the browser's Back entry for the workspace. The editor already
+    // guards this switch and remounts the data connection for the new site.
+    window.history.replaceState(null, "", sitePath(workspaceSlug, siteSlug));
+    setRoute({ type: "editor", workspaceSlug, siteSlug });
     setRestoreFocus(true);
   }
 
-  if (connection && active) {
+  if (connection && workspace && site) {
     return (
-      <CmsBackendProvider key={active.slug} {...connection} workspace={active}>
+      <CmsBackendProvider key={sitePath(workspace.slug, site.slug)} {...connection} site={site} workspace={workspace}>
         <CmsWorkspace
-          onOpenDashboard={() => {
+          onOpenWorkspace={() => {
             // Let the navigation guard commit its save or discard before unload.
-            window.setTimeout(() => window.location.assign(WORKSPACES_PATH), 0);
+            window.setTimeout(() => window.location.assign(workspacePath(workspace.slug)), 0);
           }}
           onSignOut={onSignOut}
           user={user}
-          workspaceSwitcher={{ workspaces, onChange: selectWorkspace, restoreFocus }}
+          siteSwitcher={{ sites: workspace.sites, onChange: (slug) => selectSite(workspace.slug, slug), restoreFocus }}
         />
       </CmsBackendProvider>
     );
@@ -59,8 +60,9 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: RestCms; onSig
       directory={directory}
       onRetry={() => { setDirectory({ status: "loading" }); setAttempt(attempt + 1); }}
       onSignOut={onSignOut}
-      unavailableWorkspace={directory.status === "ready" && selected !== null}
+      unavailable={directory.status === "ready" && route.type !== "directory" && (!workspace || route.type === "editor")}
       user={user}
+      workspace={workspace}
     />
   );
 }

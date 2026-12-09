@@ -1,5 +1,5 @@
 import path from "node:path";
-import { currentWorkspace, requireWorkspace, workspaceEnv, workspacesEnabled } from "../workspaces";
+import { MAIN_SITE_SLUG, currentSite, currentWorkspace, requireWorkspace, siteKey, workspaceEnv, workspacesEnabled } from "../workspaces";
 import { FileBlobStore, FileDataStore, resolveDataDir } from "./file-store";
 import { MemoryBlobStore, MemoryDataStore } from "./memory-store";
 import { SupabaseBlobStore, SupabaseDataStore } from "./supabase-store";
@@ -59,19 +59,21 @@ const dataStores = new Map<string, CmsDataStore>();
 let testDataStore: CmsDataStore | undefined;
 let cachedBlobStore: CmsBlobStore | undefined;
 
-export function resolveWorkspaceDataDir(): string {
-  const slug = currentWorkspace()?.slug ?? "default";
+export function resolveSiteDataDir(): string {
+  const workspace = currentWorkspace()?.slug ?? "default";
+  const site = currentSite()?.slug ?? MAIN_SITE_SLUG;
   const root = resolveDataDir();
-  return slug === "default" ? root : path.join(root, "client-workspaces", slug);
+  const workspaceDir = workspace === "default" ? root : path.join(root, "client-workspaces", workspace);
+  // Existing data stays where it is when a workspace adds another website.
+  return site === MAIN_SITE_SLUG ? workspaceDir : path.join(workspaceDir, "sites", site);
 }
 
 export function getDataStore(): CmsDataStore {
   if (workspacesEnabled()) requireWorkspace();
   if (testDataStore) return testDataStore;
 
-  const workspace = currentWorkspace();
-  const slug = workspace?.slug ?? "default";
-  const cached = dataStores.get(slug);
+  const key = siteKey();
+  const cached = dataStores.get(key);
   if (cached) return cached;
 
   let store: CmsDataStore;
@@ -79,7 +81,7 @@ export function getDataStore(): CmsDataStore {
     if (workspaceEnv("SUPABASE_URL") && workspaceEnv("SUPABASE_SERVICE_ROLE_KEY")) {
       store = new SupabaseDataStore();
     } else {
-      store = new FileDataStore({ dir: resolveWorkspaceDataDir(), loadSeed: slug === "default" ? loadDevSeed : undefined });
+      store = new FileDataStore({ dir: resolveSiteDataDir(), loadSeed: key === `default/${MAIN_SITE_SLUG}` ? loadDevSeed : undefined });
     }
   } else {
     const backend = resolveBackendName(process.env.CMS_DATA_BACKEND);
@@ -93,8 +95,8 @@ export function getDataStore(): CmsDataStore {
     }
   }
 
-  dataStores.set(slug, store);
-  console.info(`[cms] data backend for ${slug}: ${store.name}`);
+  dataStores.set(key, store);
+  console.info(`[cms] data backend for ${key}: ${store.name}`);
   return store;
 }
 

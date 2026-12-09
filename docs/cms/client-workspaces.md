@@ -1,27 +1,31 @@
 # Client workspaces and website delivery
 
-Create each client website with **Use this template** on the standalone [Three Acts Web template](https://github.com/Three-Acts/three-acts-web). Run one CMS and API for editors across clients. Each workspace connects to its own Supabase project and website deployment. The website builds from that workspace's published content and delivers media from Cloudflare R2.
+Create each website with **Use this template** on the standalone [Three Acts Web template](https://github.com/Three-Acts/three-acts-web). A client workspace groups that client's websites, such as a main site and a campaign landing page. Each site has its own content, data, and deployment. Workspace membership gives an editor access to the sites in that workspace.
 
 ## Configure the API and CMS
 
-1. Create a Supabase project for each client in the target environment. Review and apply the SQL files in `apps/api/schema/migrations` in filename order, including the shopper identities and CMS access migrations. The API uses the service-role credential for records and, where the site uses the shop, shopper identities. Keep this credential in the API deployment's environment. See the [schema setup](../../apps/api/schema/README.md).
-2. Set `CMS_WORKSPACES` in the API environment to a JSON array. Use unique lowercase slugs of up to 48 characters with letters, digits, and single hyphens as separators. Set `siteUrl` to the website's HTTPS origin to link to the site from the CMS. Set `previewImageUrl` to a public HTTPS screenshot URL, such as an image on your Cloudflare media hostname, to show it on the workspace card. Both are optional and accept loopback HTTP URLs during local development. List each editor's email in every workspace they can access.
+1. Create a Supabase project for each site in the target environment. Apply the SQL files in `apps/api/schema/migrations` in filename order. Keep the service-role credentials in the API deployment's environment. See the [schema setup](../../apps/api/schema/README.md).
+2. Set `CMS_WORKSPACES` on the API to a JSON array. Use lowercase slugs of up to 48 characters with letters, digits, and single hyphens. Each configured workspace lists its editor emails and a `sites` array. Use slug `main` for a main website. An empty sites array lets you prepare a workspace before adding a site. The optional `siteUrl` is the site's public HTTPS origin. Set `previewImageUrl` to a public HTTPS screenshot URL for the card. Both URLs accept loopback HTTP in local development.
 
    ```dotenv
-   CMS_WORKSPACES='[{"slug":"example-client","name":"Example Client","members":["editor@example.com"],"siteUrl":"https://www.example.com","previewImageUrl":"https://media.example.com/example-client/site-preview.jpg"}]'
-   WORKSPACE_EXAMPLE_CLIENT_SUPABASE_URL=https://project-ref.supabase.co
+   CMS_WORKSPACES='[{"slug":"example-client","name":"Example Client","members":["editor@example.com"],"sites":[{"slug":"main","name":"Main Website","siteUrl":"https://www.example.com"},{"slug":"launch","name":"Launch Landing Page","siteUrl":"https://launch.example.com","previewImageUrl":"https://media.example.com/example-client/sites/launch/site-preview.jpg"}]}]'
+   WORKSPACE_EXAMPLE_CLIENT_SUPABASE_URL=https://main-project-ref.supabase.co
    WORKSPACE_EXAMPLE_CLIENT_SUPABASE_SERVICE_ROLE_KEY=
    WORKSPACE_EXAMPLE_CLIENT_VERCEL_DEPLOY_HOOK_URL=
    WORKSPACE_EXAMPLE_CLIENT_VERCEL_PROJECT_ID=
    WORKSPACE_EXAMPLE_CLIENT_VERCEL_TOKEN=
-   WORKSPACE_EXAMPLE_CLIENT_VERCEL_TEAM_ID=
+   WORKSPACE_EXAMPLE_CLIENT__SITE_LAUNCH_SUPABASE_URL=https://launch-project-ref.supabase.co
+   WORKSPACE_EXAMPLE_CLIENT__SITE_LAUNCH_SUPABASE_SERVICE_ROLE_KEY=
+   WORKSPACE_EXAMPLE_CLIENT__SITE_LAUNCH_VERCEL_DEPLOY_HOOK_URL=
+   WORKSPACE_EXAMPLE_CLIENT__SITE_LAUNCH_VERCEL_PROJECT_ID=
+   WORKSPACE_EXAMPLE_CLIENT__SITE_LAUNCH_VERCEL_TOKEN=
    ```
 
-   For a deployment dashboard, paste the JSON value without the surrounding shell quotes. Prefix server variables with `WORKSPACE_` followed by the slug in uppercase with hyphens replaced by underscores. Each workspace's deploy hook points to its own website project. Set the project ID and token to show deploy progress. The team ID and `VERCEL_API_BASE` override are optional and use the same prefix. Use the reserved `default` slug to bring an existing site into the CMS with its original unprefixed API configuration and local data path.
-3. Set `AUTH_SECRET` and `CMS_EDITORS` in the API environment. `CMS_EDITORS` holds comma-separated `email:password` entries. `CMS_WORKSPACES` controls which clients an authenticated editor can open. With workspace mode enabled, deployed environments require credentials and a distinct Supabase project for each configured workspace.
-4. Configure `VITE_CMS_BACKEND=rest` and `API_ORIGIN` for the CMS. After signing in, editors open their assigned workspaces from the Client Workspaces dashboard. Select **Workspaces** in the editor to return. Direct editor links such as `/workspaces/example-client` require membership in that workspace.
+   For a deployment dashboard, paste the JSON without its shell quotes. The main site uses `WORKSPACE_<WORKSPACE>_` or the original unprefixed variables for the reserved `default` workspace. Additional sites use `WORKSPACE_<WORKSPACE>__SITE_<SITE>_` with two underscores before `SITE`. Uppercase both slugs and replace hyphens with underscores. The deploy hook and project ID must identify the selected site. Optional `VERCEL_TEAM_ID` and `VERCEL_API_BASE` follow the same prefixes.
+3. Set `AUTH_SECRET` and `CMS_EDITORS` in the API environment. `CMS_EDITORS` holds comma-separated `email:password` credentials. List each email only in the client workspaces that person should access. The same membership check protects the directory, CMS editing, uploads, and publishing. Access is provisioned in server configuration today.
+4. Set `VITE_CMS_BACKEND=rest` and `API_ORIGIN` on the CMS. Open a client workspace from the dashboard, then select a site. Direct links such as `/workspaces/example-client/launch` require membership in that workspace.
 
-For local record editing, `npm run dev:api` and `npm run dev:cms` can use the example `.env` files without a Supabase project. Set `CMS_WORKSPACES` and list your test email in two workspaces, then sign in using that email and a nonempty password with the default local auth mode. Named workspaces start empty and persist under `CMS_DATA_DIR/client-workspaces/<slug>`. The `default` workspace uses the original data directory and its development seed. Media uploads in workspace mode need R2 configuration even when records are stored locally.
+For local editing, the API can store records as files without Supabase. The main site keeps its original workspace data directory. An additional site starts empty under that workspace's `sites/<site-slug>` subdirectory. The main site in the reserved `default` workspace retains the local seed. Workspace-mode uploads need R2 credentials.
 
 ## Configure Cloudflare media delivery
 
@@ -39,11 +43,11 @@ For local record editing, `npm run dev:api` and `npm run dev:cms` can use the ex
    ]
    ```
 
-The API checks editor membership and signs a PUT URL for one object key in that workspace. The URL expires after 10 minutes. The CMS sends the file directly to R2, up to 100 MiB per upload. The saved field contains the public media URL, with an object key under `<workspace-slug>/`. The website has the public URL and needs only the media origin. The API keeps the bucket credentials.
+The API checks workspace membership and signs a PUT URL for the selected site. The URL expires after 10 minutes. The CMS sends the file directly to R2, up to 100 MiB per upload. Main site assets use `<workspace-slug>/`. Additional sites use `<workspace-slug>/sites/<site-slug>/`. The website renders URLs for its own site. The API keeps the bucket credentials.
 
 ## Connect the website
 
-Set these variables in the site generated from the template, alongside its public site origin. See the template's `.env.example` for the complete configuration.
+For the main site created from the template, set these variables alongside its public site origin. See the template's `.env.example` for the complete configuration.
 
 ```dotenv
 CONTENT_SOURCE=api
@@ -52,15 +56,15 @@ PUBLIC_WORKSPACE=example-client
 PUBLIC_MEDIA_ORIGIN=https://media.example.com
 ```
 
-Use the same workspace slug for the build and the browser bundle. Both send `X-Workspace`, including on public content and redirects, forms, and shop and shopper-auth requests. The workspace slug identifies published content. Editor membership is checked separately on every CMS record and publishing request. A shopper session is scoped to its own workspace.
+The CMS sends both `X-Workspace` and `X-Site`. API requests with `X-Workspace` alone select the main site, preserving existing website integrations. An integration for an additional site should send its slug in `X-Site` on build-time content and redirect requests and on browser requests for forms, the shop, and shopper accounts. Shopper accounts and sessions belong to one site.
 
-In a deployed workspace, shoppers with previous guest orders need to verify ownership before their history can be linked to an account. Public sign-up cannot claim an existing customer record by email alone.
+On a deployed site, shoppers with previous guest orders need to verify ownership before their history can be linked to an account. Public sign-up cannot claim an existing customer record by email alone.
 
-Save and queue edits in the chosen CMS workspace. **Publish** updates its live snapshots and triggers that client's deploy hook. The static website reads the live snapshots at build time. Existing live snapshots stay visible while editors work on new drafts.
+Save and queue edits in the chosen site. **Publish** updates that site’s live snapshots and triggers its deploy hook. The static website reads the live snapshots at build time. Existing live snapshots stay visible while editors work on new drafts.
 
 ## Move an existing site
 
-1. Keep the existing site's database under `default` and apply pending migrations. Keep a copy of its source media and a mapping of old URLs to new R2 URLs for rollback.
+1. Keep the existing site's configuration and database under `main` in its current workspace. A workspace with the older flat site configuration is treated as having one main site. Apply pending migrations and keep a mapping of existing media URLs for rollback.
 2. Upload public assets from the old site's Git checkout, local uploads, or Supabase Storage to R2. Update CMS image, gallery, video, file, and link fields, plus media embedded in rich text and site metadata. Use the new CDN URLs in branding and site settings. Queue and publish the updated records so the new URLs reach the live snapshots.
 3. Build a preview of the standalone repo against the target workspace. Check a published page with media, a draft change, a form submission, and the deployment status. Confirm media requests go to the configured Cloudflare hostname. Switch the existing site to the new repo once the preview passes.
 

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test, { type TestContext } from "node:test";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import type { Session } from "@three-acts/auth";
+import { signSessionToken } from "@three-acts/auth/server";
 import type { CmsRecord, ListRecordsResult } from "@three-acts/cms-schema";
 import account from "../auth/account";
 import session from "../auth/session";
@@ -25,6 +26,7 @@ import type { ApiHandler, ApiResponse } from "./http";
 type RequestInput = {
   method?: string;
   slug?: string;
+  site?: string;
   token?: string;
   origin?: string;
   query?: VercelRequest["query"];
@@ -33,6 +35,7 @@ type RequestInput = {
 
 const ALPHA = "test-alpha";
 const BETA = "test-beta";
+const LANDING = "launch";
 const ALPHA_EDITOR = "alpha-editor@example.com";
 const BOTH_EDITOR = "both-editor@example.com";
 const SECRET = "fixture-publish-token";
@@ -47,6 +50,22 @@ const WORKSPACES = [
     previewImageUrl: "https://media.example.com/test-alpha/dashboard.jpg"
   },
   { slug: BETA, name: "Test Beta", members: [BOTH_EDITOR], siteUrl: "https://beta.example.com" }
+];
+const alphaMain = {
+  slug: "main",
+  name: "Alpha website",
+  siteUrl: WORKSPACES[0].siteUrl,
+  previewImageUrl: WORKSPACES[0].previewImageUrl
+};
+const alphaLanding = {
+  slug: LANDING,
+  name: "Alpha launch page",
+  siteUrl: "https://launch.example.com",
+  previewImageUrl: "https://media.example.com/test-alpha/sites/launch/dashboard.jpg"
+};
+const WORKSPACE_DIRECTORY = [
+  { slug: ALPHA, name: WORKSPACES[0].name, members: WORKSPACES[0].members, sites: [alphaMain, alphaLanding] },
+  WORKSPACES[1]
 ];
 
 async function request<T>(handler: ApiHandler, input: RequestInput = {}) {
@@ -76,6 +95,7 @@ async function request<T>(handler: ApiHandler, input: RequestInput = {}) {
     method: input.method ?? "GET",
     headers: {
       "x-workspace": input.slug,
+      "x-site": input.site,
       authorization: input.token ? `Bearer ${input.token}` : undefined,
       origin: input.origin
     },
@@ -121,7 +141,7 @@ test("client workspaces isolate the CMS, published content and storefront API", 
   const dataDir = await mkdtemp(join(tmpdir(), "three-acts-workspaces-"));
   t.after(() => rm(dataDir, { recursive: true, force: true }));
   setEnv(t, {
-    CMS_WORKSPACES: JSON.stringify(WORKSPACES),
+    CMS_WORKSPACES: JSON.stringify(WORKSPACE_DIRECTORY),
     CMS_DATA_BACKEND: "file",
     CMS_DATA_DIR: dataDir,
     AUTH_SECRET: "fixture-auth-secret",
@@ -133,6 +153,8 @@ test("client workspaces isolate the CMS, published content and storefront API", 
     SUPABASE_SERVICE_ROLE_KEY: undefined,
     WORKSPACE_TEST_ALPHA_SUPABASE_URL: undefined,
     WORKSPACE_TEST_ALPHA_SUPABASE_SERVICE_ROLE_KEY: undefined,
+    WORKSPACE_TEST_ALPHA__SITE_LAUNCH_SUPABASE_URL: undefined,
+    WORKSPACE_TEST_ALPHA__SITE_LAUNCH_SUPABASE_SERVICE_ROLE_KEY: undefined,
     WORKSPACE_TEST_BETA_SUPABASE_URL: undefined,
     WORKSPACE_TEST_BETA_SUPABASE_SERVICE_ROLE_KEY: undefined,
     API_ALLOWED_ORIGINS: "https://alpha.example.com",
@@ -146,8 +168,7 @@ test("client workspaces isolate the CMS, published content and storefront API", 
 
   await t.test("the workspace directory and all write paths check the signed-in editor's membership", async () => {
     const visible = successful(await request(workspaces, { token: alphaEditor }));
-    const { slug, name, siteUrl, previewImageUrl } = WORKSPACES[0];
-    assert.deepEqual(visible, [{ slug, name, siteUrl, previewImageUrl }]);
+    assert.deepEqual(visible, [{ slug: ALPHA, name: WORKSPACES[0].name, sites: [alphaMain, alphaLanding] }]);
     assert.equal(successful(await request<unknown[]>(workspaces, { token: bothEditor })).length, 2);
     denied(await request(signIn, signInBody("unassigned@example.com")), 401, "unauthorized");
     denied(await request(signIn, signInBody(ALPHA_EDITOR, "wrong-password")), 401, "unauthorized");
@@ -156,6 +177,7 @@ test("client workspaces isolate the CMS, published content and storefront API", 
     denied(await request(collections, { slug: ALPHA }), 401, "unauthorized");
     denied(await request(collections, { token: alphaEditor }), 400, "workspace_required");
     denied(await request(collections, { slug: "unknown", token: alphaEditor }), 404, "workspace_not_found");
+    denied(await request(collections, { slug: ALPHA, site: "unknown", token: alphaEditor }), 404, "site_not_found");
     denied(await request(collections, { slug: BETA, token: alphaEditor }), 403, "forbidden");
     denied(await request(publish, { method: "POST", slug: BETA, token: alphaEditor }), 403, "forbidden");
     denied(await request(deploy, { method: "POST", slug: BETA, token: alphaEditor }), 403, "forbidden");
@@ -179,7 +201,7 @@ test("client workspaces isolate the CMS, published content and storefront API", 
 
     configure({ siteUrl: localSite, previewImageUrl: localPreview });
     assert.deepEqual(successful(await directory()), [
-      { slug: ALPHA, name: workspace.name, siteUrl: localSite, previewImageUrl: localPreview }
+      { slug: ALPHA, name: workspace.name, sites: [{ slug: "main", name: workspace.name, siteUrl: localSite, previewImageUrl: localPreview }] }
     ]);
 
     for (const invalid of [
@@ -252,19 +274,77 @@ test("client workspaces isolate the CMS, published content and storefront API", 
     denied(await request(publicRecords, { slug: BETA, query: { collectionId: "form-submissions" } }), 404, "not_found");
   });
 
-  await t.test("a shopper's login, session and account belong to one workspace", async () => {
+  await t.test("editors can manage sibling sites, each with its own drafts and published records", async () => {
+    const category = "site-specific-category";
+    const createCategory = (site: string, name: string) => request<CmsRecord>(records, {
+      method: "POST", slug: ALPHA, site, token: alphaEditor, query: CONTENT,
+      body: { values: { slug: category, name } }
+    });
+    const [main, landing] = (await Promise.all([
+      createCategory("main", "Main-only navigation"),
+      createCategory(LANDING, "Launch navigation")
+    ])).map((response) => successful(response));
+    assert.notEqual(main.id, landing.id);
+
+    denied(await request(record, {
+      method: "DELETE", slug: ALPHA, site: LANDING, token: alphaEditor,
+      query: { ...CONTENT, recordId: main.id }
+    }), 404, "not_found");
+
+    for (const [site, item] of [["main", main], [LANDING, landing]] as const) {
+      successful(await request(status, {
+        method: "POST", slug: ALPHA, site, token: alphaEditor, query: CONTENT,
+        body: { recordIds: [item.id], publishStatus: "queued_to_publish" }
+      }));
+    }
+
+    const publishSite = (site: string) => request(publish, {
+      method: "POST", slug: ALPHA, site, token: alphaEditor, body: CONTENT
+    });
+    const publishedIds = async (site?: string) =>
+      successful(await request<ListRecordsResult>(publicRecords, { slug: ALPHA, site, query: CONTENT }))
+        .records.filter(({ values }) => values.slug === category).map(({ id }) => id);
+    assert.deepEqual(successful(await publishSite(LANDING)), { published: 1 });
+    assert.deepEqual(await publishedIds(), [], "omitting the site must still select main");
+    assert.deepEqual(await publishedIds(LANDING), [landing.id]);
+    assert.deepEqual(successful(await publishSite("main")), { published: 1 });
+    assert.deepEqual(await publishedIds(), [main.id]);
+    assert.deepEqual(await publishedIds(LANDING), [landing.id]);
+  });
+
+  await t.test("a shopper's login, session and account belong to one site", async () => {
     const email = "fixture-shopper@example.com";
     const password = "fixture-shopper-password";
     const signedUp = successful(await request<Session>(signUp, {
       method: "POST", slug: ALPHA, body: { name: "Alpha shopper", email, password }
     }));
     assert.equal(signedUp.user.workspace, ALPHA);
+    assert.equal(signedUp.user.site, "main");
     const alphaAccount = successful(await request<{ customer: { name: string } }>(account, { slug: ALPHA, token: signedUp.token }));
     assert.equal(alphaAccount.customer.name, "Alpha shopper");
     denied(await request(account, { slug: BETA, token: signedUp.token }), 401, "unauthorized");
+    denied(await request(account, { slug: ALPHA, site: LANDING, token: signedUp.token }), 401, "unauthorized");
     denied(await request(collections, { slug: ALPHA, token: signedUp.token }), 401, "unauthorized");
     assert.deepEqual(successful(await request(session, { slug: BETA, token: signedUp.token })), { user: null });
     denied(await request(signIn, { method: "POST", slug: BETA, body: { email, password, scope: "shop" } }), 401, "unauthorized");
+    denied(await request(signIn, { method: "POST", slug: ALPHA, site: LANDING, body: { email, password, scope: "shop" } }), 401, "unauthorized");
+
+    const landingAccount = successful(await request<Session>(signUp, {
+      method: "POST", slug: ALPHA, site: LANDING, body: { name: "Launch shopper", email, password }
+    }));
+    assert.equal(landingAccount.user.workspace, ALPHA);
+    assert.equal(landingAccount.user.site, LANDING);
+    assert.notEqual(landingAccount.user.customerId, signedUp.user.customerId);
+    const landingProfile = successful(await request<{ customer: { name: string } }>(account, { slug: ALPHA, site: LANDING, token: landingAccount.token }));
+    assert.equal(landingProfile.customer.name, "Launch shopper");
+    assert.deepEqual(successful(await request(session, { slug: ALPHA, token: landingAccount.token })), { user: null });
+
+    const { token: legacyToken } = signSessionToken({
+      sub: signedUp.user.id, email, name: signedUp.user.name, scope: "shop",
+      workspace: ALPHA, customerId: signedUp.user.customerId
+    }, "fixture-auth-secret");
+    successful(await request(account, { slug: ALPHA, token: legacyToken }));
+    denied(await request(account, { slug: ALPHA, site: LANDING, token: legacyToken }), 401, "unauthorized");
 
     const betaAccount = successful(await request<Session>(signUp, {
       method: "POST", slug: BETA, body: { name: "Beta shopper", email, password }
@@ -273,24 +353,28 @@ test("client workspaces isolate the CMS, published content and storefront API", 
     assert.notEqual(betaAccount.user.customerId, signedUp.user.customerId);
   });
 
-  await t.test("site form submissions and their rate limit are scoped to the client", async () => {
+  await t.test("form submissions and their rate limit are scoped to each site", async () => {
     const preflight = await request(form, { method: "OPTIONS", origin: "https://alpha.example.com" });
     assert.equal(preflight.statusCode, 204);
     assert.match(preflight.headers.get("access-control-allow-headers") ?? "", /x-workspace/i);
+    assert.match(preflight.headers.get("access-control-allow-headers") ?? "", /x-site/i);
+    assert.match(preflight.headers.get("vary") ?? "", /x-site/i);
 
     const email = "fixture-newsletter@example.com";
-    const submit = (slug: string) => request(form, { method: "POST", slug, body: { form: "newsletter", email } });
+    const submit = (slug: string, site?: string) => request(form, { method: "POST", slug, site, body: { form: "newsletter", email } });
     for (let index = 0; index < 5; index += 1) successful(await submit(ALPHA), 201);
     denied(await submit(ALPHA), 429, "rate_limited");
     successful(await submit(BETA), 201);
+    successful(await submit(ALPHA, LANDING), 201);
 
-    const formRecords = (slug: string) => request<ListRecordsResult>(records, {
-      slug, token: bothEditor, query: { collectionId: "form-submissions" }
+    const formRecords = (slug: string, site?: string) => request<ListRecordsResult>(records, {
+      slug, site, token: bothEditor, query: { collectionId: "form-submissions" }
     });
     const count = (response: Awaited<ReturnType<typeof formRecords>>) =>
       successful(response).records.filter(({ values }) => values.email === email).length;
     assert.equal(count(await formRecords(ALPHA)), 5);
     assert.equal(count(await formRecords(BETA)), 1);
+    assert.equal(count(await formRecords(ALPHA, LANDING)), 1);
   });
 
   await t.test("publish rebuilds the selected site's project and cannot read another project's deployment", async (child) => {
@@ -303,6 +387,10 @@ test("client workspaces isolate the CMS, published content and storefront API", 
       WORKSPACE_TEST_ALPHA_VERCEL_TOKEN: "fixture-alpha-vercel",
       WORKSPACE_TEST_ALPHA_VERCEL_PROJECT_ID: "prj_alpha",
       WORKSPACE_TEST_ALPHA_VERCEL_DEPLOY_HOOK_URL: "https://deploy.example.test/alpha",
+      WORKSPACE_TEST_ALPHA__SITE_LAUNCH_VERCEL_API_BASE: "https://landing-vercel.example.test",
+      WORKSPACE_TEST_ALPHA__SITE_LAUNCH_VERCEL_TOKEN: "fixture-landing-vercel",
+      WORKSPACE_TEST_ALPHA__SITE_LAUNCH_VERCEL_PROJECT_ID: "prj_landing",
+      WORKSPACE_TEST_ALPHA__SITE_LAUNCH_VERCEL_DEPLOY_HOOK_URL: "https://deploy.example.test/landing",
       WORKSPACE_TEST_BETA_VERCEL_TOKEN: "fixture-beta-vercel",
       WORKSPACE_TEST_BETA_VERCEL_PROJECT_ID: "prj_beta",
       WORKSPACE_TEST_BETA_VERCEL_DEPLOY_HOOK_URL: undefined
@@ -315,6 +403,12 @@ test("client workspaces isolate the CMS, published content and storefront API", 
       if (init?.method === "POST") return Response.json({ job: { id: "fixture-job" } });
       if (url.pathname.endsWith("/dpl_Beta")) {
         return Response.json({ projectId: "prj_beta", readyState: "READY", url: "beta.example.test" });
+      }
+      if (url.pathname.endsWith("/dpl_Alpha")) {
+        return Response.json({ projectId: "prj_alpha", readyState: "READY", url: "alpha.example.test" });
+      }
+      if (url.searchParams.get("projectId") === "prj_landing") {
+        return Response.json({ deployments: [{ uid: "dpl_Landing", readyState: "READY" }] });
       }
       return Response.json({ deployments: [{ uid: "dpl_Alpha", readyState: "READY" }] });
     });
@@ -335,6 +429,17 @@ test("client workspaces isolate the CMS, published content and storefront API", 
       method: "POST", slug: BETA, token: bothEditor
     })).state, "unconfigured");
     assert.equal(outbound.length, 2, "missing client hook must not trigger the legacy site");
+    const landingTrigger = successful(await request<{ triggered: boolean; baselineDeploymentId: string }>(deploy, {
+      method: "POST", slug: ALPHA, site: LANDING, token: alphaEditor
+    }));
+    assert.equal(landingTrigger.triggered, true);
+    assert.equal(landingTrigger.baselineDeploymentId, "dpl_Landing");
+    const landingUrl = new URL(outbound[2].url);
+    assert.equal(landingUrl.origin, "https://landing-vercel.example.test");
+    assert.equal(landingUrl.searchParams.get("projectId"), "prj_landing");
+    assert.equal(outbound[2].token, "Bearer fixture-landing-vercel");
+    assert.equal(outbound[3].url, "https://deploy.example.test/landing");
+    denied(await request(deploymentStatus, { slug: ALPHA, site: LANDING, token: alphaEditor, query: { id: "dpl_Alpha" } }), 404);
     denied(await request(deploymentStatus, { slug: ALPHA, token: alphaEditor, query: { id: "dpl_Beta" } }), 404);
   });
 });
@@ -360,4 +465,30 @@ test("deployed workspace configuration must provide distinct database projects",
   process.env.WORKSPACE_HOSTED_TEST_BETA_SUPABASE_SERVICE_ROLE_KEY = "fixture-beta-key";
   denied(await readAlpha(), 503, "workspaces_unconfigured");
   assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("hosted sibling sites use separate cached Supabase clients", async (t) => {
+  const workspace = "data-projects";
+  const originBySite = { main: "https://main-db.example.test", [LANDING]: "https://launch-db.example.test" };
+  const keyBySite = { main: "fixture-main-key", [LANDING]: "fixture-landing-key" };
+  setEnv(t, {
+    CMS_WORKSPACES: JSON.stringify([{ slug: workspace, name: "Data Projects", members: [], sites: [alphaMain, alphaLanding] }]),
+    VERCEL_ENV: "preview",
+    WORKSPACE_DATA_PROJECTS_SUPABASE_URL: originBySite.main,
+    WORKSPACE_DATA_PROJECTS_SUPABASE_SERVICE_ROLE_KEY: keyBySite.main,
+    WORKSPACE_DATA_PROJECTS__SITE_LAUNCH_SUPABASE_URL: originBySite[LANDING],
+    WORKSPACE_DATA_PROJECTS__SITE_LAUNCH_SUPABASE_SERVICE_ROLE_KEY: keyBySite[LANDING]
+  });
+
+  const outbound: { origin: string; apiKey: string | null }[] = [];
+  t.mock.method(globalThis, "fetch", async (input: string, init?: RequestInit) => {
+    outbound.push({ origin: new URL(input).origin, apiKey: new Headers(init?.headers).get("apikey") });
+    return Response.json([], { headers: { "content-range": "*/0" } });
+  });
+
+  const read = async (site: keyof typeof originBySite) =>
+    successful(await request<ListRecordsResult>(publicRecords, { slug: workspace, site, query: CONTENT }));
+  const targetOrder = ["main", LANDING, "main", LANDING] as const;
+  for (const site of targetOrder) await read(site);
+  assert.deepEqual(outbound, targetOrder.map((site) => ({ origin: originBySite[site], apiKey: keyBySite[site] })));
 });

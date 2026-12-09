@@ -1,12 +1,12 @@
 import { isHoneypotTripped, leadScore, validateSubmission, type FormSubmission } from "@three-acts/forms";
 import { ApiError, json, ok, readJsonBody, withApi } from "../_lib/http";
 import { createSystemRecord, updateSystemRecord } from "../_lib/cms/service";
-import { currentWorkspace } from "../_lib/workspaces";
+import { siteKey } from "../_lib/workspaces";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_PER_WINDOW = 5;
 
-// In-memory per-process rate limit: workspace and lowercased email -> submission
+// In-memory per-process rate limit: site and lowercased email -> submission
 // timestamps still inside the current window. Resets on restart and isn't
 // shared across serverless instances — fine as a light deterrent, not a
 // hard guarantee. Module-level so it survives across requests handled by
@@ -14,7 +14,7 @@ const RATE_LIMIT_MAX_PER_WINDOW = 5;
 const submissionTimestamps = new Map<string, number[]>();
 
 function isRateLimited(email: string): boolean {
-  const key = `${currentWorkspace()?.slug ?? "default"}:${email.toLowerCase()}`;
+  const key = `${siteKey()}:${email.toLowerCase()}`;
   const now = Date.now();
   const recent = (submissionTimestamps.get(key) ?? []).filter((timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS);
 

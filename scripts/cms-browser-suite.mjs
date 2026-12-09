@@ -7,7 +7,7 @@
 //   npm run test:browser                       # every script in the suite
 //   npm run test:browser -- autosave status    # scripts whose name matches
 //
-// Env: CMS_URL (default http://localhost:5194), CMS_WORKSPACE (default "default"),
+// Env: CMS_URL (default http://localhost:5194), CMS_WORKSPACE (default "default"), CMS_SITE (default "main"),
 // API_URL (http://localhost:5195),
 // CHROME_CHANNEL (default "chrome"). Start the stack first, e.g. the API with
 // CMS_DATA_BACKEND=file CMS_STORAGE_BACKEND=file CMS_AUTH_MODE=open and a
@@ -52,7 +52,9 @@ const filters = process.argv.slice(2);
 const available = new Set((await readdir(suiteDir)).filter((name) => name.endsWith(".js")));
 const suite = (filters.length ? [...available].sort() : defaultSuite).filter((name) => available.has(name) && (!filters.length || filters.some((filter) => name.includes(filter))));
 if (!suite.length) throw new Error(`No browser scripts match: ${filters.join(", ") || suiteDir}`);
-const cms = new URL(`/workspaces/${encodeURIComponent(process.env.CMS_WORKSPACE ?? "default")}`, process.env.CMS_URL ?? "http://localhost:5194").toString();
+const workspace = encodeURIComponent(process.env.CMS_WORKSPACE ?? "default");
+const site = encodeURIComponent(process.env.CMS_SITE ?? "main");
+const cms = new URL(`/workspaces/${workspace}/${site}`, process.env.CMS_URL ?? "http://localhost:5194").toString();
 const env = { cms, api: process.env.API_URL ?? "http://localhost:5195", tag: "suite", ...(process.env.CMS_AUDIT_OUT ? { out: resolve(process.env.CMS_AUDIT_OUT) } : {}) };
 
 const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL ?? "chrome", headless: true });

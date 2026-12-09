@@ -13,6 +13,7 @@ export type SignSessionTokenPayload = {
   scope: AuthScope;
   customerId?: string;
   workspace?: string;
+  site?: string;
   role?: "admin" | "editor";
   /** Overrides `DEFAULT_TOKEN_TTL_SECONDS`. */
   ttlSeconds?: number;
@@ -25,6 +26,7 @@ type SessionTokenClaims = {
   scope: AuthScope;
   customerId?: string;
   workspace?: string;
+  site?: string;
   role?: "admin" | "editor";
   /** Issued-at, Unix seconds. */
   iat: number;
@@ -65,6 +67,7 @@ export function signSessionToken(payload: SignSessionTokenPayload, secret: strin
     scope: payload.scope,
     ...(payload.customerId !== undefined ? { customerId: payload.customerId } : {}),
     ...(payload.workspace !== undefined ? { workspace: payload.workspace } : {}),
+    ...(payload.site !== undefined ? { site: payload.site } : {}),
     ...(payload.role !== undefined ? { role: payload.role } : {}),
     iat: nowSeconds,
     exp
@@ -140,6 +143,7 @@ export function verifySessionToken(token: string, secret: string): AuthUser | nu
 
     if (typeof claims.customerId === "string") user.customerId = claims.customerId;
     if (typeof claims.workspace === "string") user.workspace = claims.workspace;
+    if (typeof claims.site === "string") user.site = claims.site;
     if (isRole(claims.role)) user.role = claims.role;
 
     return user;

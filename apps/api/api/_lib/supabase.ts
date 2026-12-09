@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { currentWorkspace, requireWorkspace, workspaceEnv, workspacesEnabled } from "./workspaces";
+import { requireWorkspace, siteKey, workspaceEnv, workspacesEnabled } from "./workspaces";
 
 /**
  * Server-only Supabase client foundation.
@@ -16,8 +16,8 @@ const clients = new Map<string, SupabaseClient>();
 
 export function getServiceClient(): SupabaseClient | null {
   if (workspacesEnabled()) requireWorkspace();
-  const slug = currentWorkspace()?.slug ?? "default";
-  const cached = clients.get(slug);
+  const key = siteKey();
+  const cached = clients.get(key);
   if (cached) return cached;
 
   const url = workspaceEnv("SUPABASE_URL");
@@ -30,6 +30,6 @@ export function getServiceClient(): SupabaseClient | null {
   const client = createClient(url, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false }
   });
-  clients.set(slug, client);
+  clients.set(key, client);
   return client;
 }

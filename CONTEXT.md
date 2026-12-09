@@ -5,8 +5,8 @@ Three Acts provides a shared editorial CMS and API for client workspaces. Each c
 ## Current architecture
 
 - **Public Web App** ([standalone website template](https://github.com/Three-Acts/three-acts-web)) uses Astro static output and React islands. It owns public routes, presentation, SEO/AEO, and build-time content reads. It renders public Cloudflare URLs for media. Client routes (cart, checkout, sign-in/up, account) render a static shell and hydrate to call the API at runtime.
-- **Editorial App** (`apps/cms`) is a private, desktop-first React/Vite app. Editors switch among the client workspaces assigned to their account.
-- **API App** (`apps/api`): Vercel functions and a matching local development server. It owns privileged operations, secrets, CMS/data routes, public published-content routes, deploy orchestration, and the storefront/auth bridge: sign-up, sign-in, session, account, checkout, orders, product reviews, discount validation, and form submissions. It checks workspace membership for CMS operations and issues signed R2 upload URLs. Client workspaces use separate Supabase projects for CMS records and shopper identities in deployed environments and file storage for local development.
+- **Editorial App** (`apps/cms`) is a private, desktop-first React/Vite app. Editors open a client workspace assigned to their account, then choose one of its sites.
+- **API App** (`apps/api`): Vercel functions and a matching local development server. It owns privileged operations, secrets, CMS/data routes, public published-content routes, deploy orchestration, and the storefront/auth bridge: sign-up, sign-in, session, account, checkout, orders, product reviews, discount validation, and form submissions. It checks workspace membership for CMS operations and issues signed R2 upload URLs. Each deployed site uses a separate Supabase project for CMS records and shopper identities. Local development uses site-scoped file storage.
 - **Collection Schema Package** (`packages/cms-schema`): the provider-neutral collection registry, field model, errors, REST contract, and column mapping shared by the CMS and API. The web app also consumes its field keys when mapping API content.
 - **Content Package** (`packages/content`): typed read models and a fetch client for editorial collections (articles, authors, categories, FAQs, testimonials, site/page settings, redirects), consumed through the Public Content Route. Ships a seed-backed fetch implementation so a zero-config build runs the same client code with no server.
 - **Ecommerce Package** (`packages/ecommerce`): product, order, and customer models, pricing (VAT, shipping, discounts), a storage-agnostic Cart store, and the shop API contract. `src/config.ts`'s `shopConfig` is the one file a client fork edits to retarget currency, VAT, shipping, and order numbering.
@@ -20,7 +20,7 @@ Content, Ecommerce, Auth, and Forms are **Domain Packages**: reusable, framework
 
 **Lightweight website:** run the standalone template with mock content. Static pages need no CMS, API, database, auth, or third-party provider. Add Astro islands only where interaction is required.
 
-**Application-backed website:** run the standalone website with `apps/cms` and `apps/api`. The CMS reads and writes data through the REST Bridge and uploads media using API-signed R2 URLs. The public site reads published content at build time and uses the same workspace at runtime for Cart, Checkout, sign-up and sign-in, account, and Form Submissions. Payments, webhooks, and other integrations belong behind the API boundary.
+**Application-backed website:** run the standalone website with `apps/cms` and `apps/api`. The CMS reads and writes data through the REST Bridge and uploads media using API-signed R2 URLs. The public site reads published content at build time and uses the same site scope at runtime for Cart, Checkout, sign-up and sign-in, account, and Form Submissions. Payments, webhooks, and other integrations belong behind the API boundary.
 
 The paths are incremental: begin lightweight and add application capabilities without moving public rendering or provider credentials into the browser.
 
@@ -29,7 +29,7 @@ The paths are incremental: begin lightweight and add application capabilities wi
 - Keep the standalone website static-first. Do not hydrate a whole page when a small island is sufficient.
 - Keep secrets and provider SDKs that require privileged credentials in `apps/api`.
 - Use `apps/api` for data writes, auth, and media upload authorization. Send CMS upload bytes directly to R2 using the signed URL. Keep persistent media outside the website repository.
-- Use a distinct Supabase project per deployed client workspace and workspace-prefixed R2 object keys for public media.
+- Use a distinct Supabase project per deployed site and site-scoped R2 object keys for public media.
 - Change CMS fields in the Collection Registry first, then generate and review schema changes. Do not derive the editor from live database introspection.
 - Keep browser API calls same-origin through `/api/*` by default. Direct cross-origin URLs are an explicit deployment choice.
 - The mock web content, mock CMS backend, and Memory stores are zero-configuration development paths. They are not production persistence.
@@ -55,7 +55,7 @@ The Public Web App plus whichever server-side capabilities a client needs, typic
 
 ## CMS language
 
-A **Client Workspace** holds the records, editor memberships, and deployments for one client. The site sends its workspace slug as `X-Workspace` for build and browser API requests. Public reads expose live snapshots. CMS requests require membership in the selected workspace.
+A **Client Workspace** groups one client’s sites and grants access through workspace membership. A **Site** is an individual website, such as a main website or campaign landing page, with its own content, media, and publishing destination. Requests select the workspace with `X-Workspace` and the site with `X-Site`. The main site handles requests that omit `X-Site`. Public reads expose the selected site’s live snapshots.
 
 ## Language
 

@@ -4,7 +4,7 @@ import path from "node:path";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { CmsError } from "@three-acts/cms-schema";
 import { resolveDataDir } from "../cms/file-store";
-import { resolveWorkspaceDataDir } from "../cms/resolve-store";
+import { resolveSiteDataDir } from "../cms/resolve-store";
 import { getServiceClient } from "../supabase";
 import { isHosted, requireWorkspace, workspacesEnabled } from "../workspaces";
 
@@ -195,7 +195,7 @@ function toIdentity(row: IdentityRow): Identity {
   };
 }
 
-/** Durable credentials in the same database as the workspace's customer records. */
+/** Durable credentials in the same database as the site's customer records. */
 export class SupabaseIdentityStore implements IdentityStore {
   constructor(private readonly client: SupabaseClient) {}
 
@@ -254,7 +254,7 @@ const fileStores = new Map<string, FileIdentityStore>();
 let legacyStore: IdentityStore | undefined;
 let testStore: IdentityStore | undefined;
 
-/** Workspace mode always uses a durable store scoped to the current workspace. */
+/** Workspace mode always uses a durable store scoped to the selected site. */
 export function getIdentityStore(): IdentityStore {
   if (testStore) return testStore;
   if (!workspacesEnabled()) {
@@ -265,9 +265,9 @@ export function getIdentityStore(): IdentityStore {
   requireWorkspace();
   const client = getServiceClient();
   if (client) return new SupabaseIdentityStore(client);
-  if (isHosted()) throw new CmsError("unavailable", "Workspace database is not configured.");
+  if (isHosted()) throw new CmsError("unavailable", "Site database is not configured.");
 
-  const dir = resolveWorkspaceDataDir();
+  const dir = resolveSiteDataDir();
   let store = fileStores.get(dir);
   if (!store) {
     store = new FileIdentityStore({ dir });

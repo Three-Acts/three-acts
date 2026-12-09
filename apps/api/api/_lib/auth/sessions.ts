@@ -3,7 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import type { AuthUser, Session } from "@three-acts/auth";
 import { signSessionToken, verifySessionToken } from "@three-acts/auth/server";
 import { ApiError } from "../http";
-import { currentWorkspace, editorWorkspaces, isHosted, requireWorkspace, workspacesEnabled } from "../workspaces";
+import { MAIN_SITE_SLUG, currentSite, currentWorkspace, editorWorkspaces, isHosted, requireWorkspace, siteKey, workspacesEnabled } from "../workspaces";
 import { getAuthSecret, getTokenTtlSeconds } from "./config";
 
 /** Signs a `Session` for `user`, using the configured secret and TTL (see `config.ts`). */
@@ -12,7 +12,7 @@ export function issueSession(user: AuthUser): Session {
   const ttlSeconds = getTokenTtlSeconds();
 
   if (user.scope === "shop" && workspacesEnabled()) {
-    user = { ...user, workspace: requireWorkspace().slug };
+    user = { ...user, workspace: requireWorkspace().slug, site: currentSite()?.slug ?? MAIN_SITE_SLUG };
   }
 
   const signed = signSessionToken(
@@ -24,6 +24,7 @@ export function issueSession(user: AuthUser): Session {
       customerId: user.customerId,
       role: user.role,
       workspace: user.workspace,
+      site: user.site,
       ttlSeconds
     },
     secret
@@ -57,8 +58,10 @@ export function authenticate(request: VercelRequest): AuthUser | null {
   try {
     const user = verifySessionToken(token, getAuthSecret());
     if (user?.scope === "shop") {
-      const slug = workspacesEnabled() ? currentWorkspace()?.slug : "default";
-      if (!slug || (user.workspace ?? "default") !== slug) return null;
+      if (workspacesEnabled() && !currentWorkspace()) return null;
+      // Sessions issued before sites were introduced still belong to main.
+      const sessionSiteKey = `${user.workspace ?? "default"}/${user.site ?? MAIN_SITE_SLUG}`;
+      if (sessionSiteKey !== siteKey()) return null;
     }
     return user;
   } catch {
