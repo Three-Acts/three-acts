@@ -220,3 +220,8 @@ export const toneTextVariants = cv({
     }
   }
 });
+
+/** SegmentedControl's pressed item: raised, with the same top highlight and drop shadow as a raised button. */
+export const segmentActiveClass = "bg-cms-raised text-cms-text shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.1),0_0.5px_0.5px_rgba(0,0,0,0.8)]";
+/** An item: 24px, a quieter icon until hovered or pressed. Also for a trailing "…" trigger inside the well. */
+export const segmentItemClass = cn("grid size-6 shrink-0 place-items-center rounded-cms-sm text-cms-muted transition-colors hover:text-cms-text", focusRing);
