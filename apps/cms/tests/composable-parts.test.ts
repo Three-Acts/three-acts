@@ -12,6 +12,10 @@ register(`data:text/javascript,${encodeURIComponent(`export async function load(
 const Toolbar = await import("../src/components/workspace/toolbar");
 const { Bar } = await import("../src/components/atoms/bar");
 const { Button } = await import("../src/components/atoms/button");
+const { Input } = await import("../src/components/atoms/input");
+const { FormField } = await import("../src/components/atoms/form-field");
+const { DetailList, DetailRow, Section } = await import("../src/components/atoms/section");
+const { EditorSection } = await import("../src/components/editor/editor-section");
 const { NavItem } = await import("../src/components/atoms/nav-item");
 const { Tab } = await import("../src/components/atoms/tab");
 const { MenuItem, MenuItems, MenuPopup, MenuSeparator } = await import("../src/components/atoms/menu");
@@ -111,6 +115,60 @@ test("PageHeader: a directory skeletons a workspace's name; a tab announces its 
   assert.match(workspace, /<h1[^>]*>Cedar House<\/h1><p[^>]*>.*2 sites.*1 member</);
   const tab = renderToStaticMarkup(createElement(PageHeader, { kind: "tab", status: "Unsaved changes", title: "Settings" }));
   assert.match(tab, /<p aria-live="polite"[^>]*>Unsaved changes<\/p>/);
+});
+
+const classesOf = (html: string, tag: string) => new Set(html.match(new RegExp(`<${tag}[^>]*class="([^"]*)"`))?.[1].split(" ") ?? []);
+const hasAll = (classes: Set<string>, ...names: string[]) => names.every((name) => classes.has(name));
+
+// Base UI links labels, help and errors to the control after mount, so these
+// check the server markup: each field keeps its label, mark, control and text.
+test("Input is the bare field; FormField owns its label, help and error", () => {
+  const bare = renderToStaticMarkup(createElement(Input, { defaultValue: "Cedar House" }));
+  assert.match(bare, /^<input /);
+  assert.doesNotMatch(bare, /<label/);
+  const field = renderToStaticMarkup(createElement(FormField, { children: createElement(Input, { required: true }), description: "Shown on the byline.", error: "Enter a name.", label: "Name", required: true }));
+  assert.match(field, /<label[^>]*>Name<span aria-hidden="true"[^>]*>\*<\/span><\/label><p[^>]*>Shown on the byline\.<\/p><input[^>]*aria-invalid="true"[^>]*required=""/);
+  assert.match(field, />Enter a name\.<\/div><\/div>$/);
+});
+
+test("Sign-in keeps its labelled, required email and password fields", async () => {
+  const { LoginScreen } = await import("../src/screens/login-screen");
+  const html = renderToStaticMarkup(createElement(LoginScreen, { isLoading: false, onSignIn: () => {} }));
+  for (const [label, type, autoComplete] of [["Email", "email", "email"], ["Password", "password", "current-password"]]) {
+    const field = html.match(new RegExp(`<label[^>]*>${label}<span aria-hidden="true"[^>]*>\\*</span></label>(<input[^>]*>)`))?.[1] ?? "";
+    assert.ok(field, `${label} is labelled, marked required and followed by its input`);
+    assert.match(field, new RegExp(`autoComplete="${autoComplete}"|autocomplete="${autoComplete}"`));
+    assert.match(field, new RegExp(`type="${type}"`));
+    assert.match(field, /required=""/);
+  }
+});
+
+test("Section: inset pads 16 and spaces its heading 16; not inset, 8", () => {
+  const inset = renderToStaticMarkup(createElement(Section, { children: "rows", title: "Sender" }));
+  assert.ok(hasAll(classesOf(inset, "section"), "p-4"));
+  assert.ok(hasAll(classesOf(inset, "h2"), "uppercase", "mb-4"));
+  assert.match(inset, />Sender<\/h2>rows<\/section>$/);
+  const flush = renderToStaticMarkup(createElement(Section, { inset: false, level: 3, title: "File" }));
+  assert.match(flush, /^<section><h3 /);
+  assert.ok(hasAll(classesOf(flush, "h3"), "mb-2"));
+  const editor = classesOf(renderToStaticMarkup(createElement(EditorSection, { children: null, title: "General" })), "section");
+  assert.ok(hasAll(editor, "p-4", "border-b", "border-cms-line", "last:border-b-0"));
+  // Settings tabs pad their sections differently; the override must survive the merge.
+  const settings = classesOf(renderToStaticMarkup(createElement(EditorSection, { children: null, className: "px-0 py-6", title: "General" })), "section");
+  assert.ok(hasAll(settings, "px-0", "py-6", "border-b"));
+});
+
+test("DetailRow: wide puts the label in a 180px column; compact puts the value right", () => {
+  const wide = renderToStaticMarkup(createElement(DetailList, { children: createElement(DetailRow, { children: "Thandiwe Mokoena", label: "Name" }) }));
+  assert.ok(hasAll(classesOf(wide, "dl"), "grid", "gap-2.5"));
+  assert.ok(hasAll(classesOf(wide, "div"), "grid", "grid-cols-[11.25rem_minmax(0,1fr)]", "items-start", "gap-4"));
+  assert.ok(hasAll(classesOf(wide, "dt"), "text-cms-muted"));
+  assert.ok(hasAll(classesOf(wide, "dd"), "min-w-0", "break-words"));
+  assert.match(wide, /<dt[^>]*>Name<\/dt><dd[^>]*>Thandiwe Mokoena<\/dd>/);
+  const compact = renderToStaticMarkup(createElement(DetailList, { children: createElement(DetailRow, { children: "182 kB", label: "Size" }), layout: "compact" }));
+  assert.ok(hasAll(classesOf(compact, "dl"), "gap-2"));
+  assert.ok(hasAll(classesOf(compact, "div"), "flex", "justify-between", "gap-4"));
+  assert.ok(hasAll(classesOf(compact, "dd"), "text-right", "break-words"));
 });
 
 // Overlays render through a portal, so these read the element trees the parts return.

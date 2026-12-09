@@ -4,7 +4,7 @@ import { Lock } from "lucide-react";
 import type { InvitationPreview } from "@three-acts/agency";
 import type { Session } from "@three-acts/auth";
 import { ApiRequestError } from "@three-acts/utils";
-import { Button, Input, ToastProvider } from "../components/atoms";
+import { Button, FormField, Input, ToastProvider } from "../components/atoms";
 import { KEPT_COPY, RETRY_COPY, useActionToasts } from "../components/dashboard/action-toasts";
 import type { AgencyClient } from "../cms/agency-client";
 import { AuthLayout, invalidFieldRing, LoginLoadingScreen } from "./login-screen";
@@ -187,38 +187,36 @@ function AcceptForm({
       {/* Base UI validates required fields and focuses the first error on submit. */}
       <Form className="grid" onFormSubmit={() => void accept()}>
         {isNew ? (
-          <Input
-            autoComplete="name"
-            className={invalidFieldRing}
-            error={errors.name}
-            label="Your name"
-            messages={{ valueMissing: "Enter your name." }}
-            onChange={(event) => setName(event.target.value)}
-            required
-            value={name}
-          />
+          <FormField error={errors.name} label="Your name" messages={{ valueMissing: "Enter your name." }} required>
+            <Input
+              autoComplete="name"
+              className={invalidFieldRing}
+              onChange={(event) => setName(event.target.value)}
+              required
+              value={name}
+            />
+          </FormField>
         ) : null}
-        <Input
-          autoComplete="username"
-          className="text-cms-muted"
-          label="Email"
-          readOnly
-          trailing={<Lock aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />}
-          value={preview.email}
-        />
-        <Input
-          autoComplete={isNew ? "new-password" : "current-password"}
-          className={invalidFieldRing}
-          description={isNew ? `At least ${MIN_PASSWORD} characters.` : undefined}
-          error={errors.password}
-          label={isNew ? "Choose a password" : "Password"}
-          messages={{ valueMissing: isNew ? "Choose a password." : "Enter your password.", tooShort: `Use at least ${MIN_PASSWORD} characters.` }}
-          minLength={isNew ? MIN_PASSWORD : undefined}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-          type="password"
-          value={password}
-        />
+        <FormField label="Email">
+          <Input
+            autoComplete="username"
+            className="text-cms-muted"
+            readOnly
+            trailing={<Lock aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />}
+            value={preview.email}
+          />
+        </FormField>
+        <FormField description={isNew ? `At least ${MIN_PASSWORD} characters.` : undefined} error={errors.password} label={isNew ? "Choose a password" : "Password"} messages={{ valueMissing: isNew ? "Choose a password." : "Enter your password.", tooShort: `Use at least ${MIN_PASSWORD} characters.` }} required>
+          <Input
+            autoComplete={isNew ? "new-password" : "current-password"}
+            className={invalidFieldRing}
+            minLength={isNew ? MIN_PASSWORD : undefined}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+            type="password"
+            value={password}
+          />
+        </FormField>
         <Button className="mt-2 w-full" disabled={busy} size="md" type="submit" variant="primary">
           {busy ? "Joining…" : isNew ? "Create account and join" : "Sign in and join"}
         </Button>

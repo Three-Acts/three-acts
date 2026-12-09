@@ -474,18 +474,17 @@ export function FieldControl(props: FieldControlProps) {
   }
 
   return (
-    <Input
-      description={field.helpText}
-      error={error}
-      label={field.label}
-      onChange={(event) =>
-        onUpdateValue(field.key, field.type === "datetime" ? fromDateTimeLocal(event.target.value) : event.target.value)
-      }
-      required={field.required}
-      // A date is a picker (32, like DateTimeInput in the frames); text is an input (28).
-      className={field.type === "datetime" ? "h-control" : undefined}
-      type={field.type === "datetime" ? "datetime-local" : "text"}
-      value={field.type === "datetime" ? toDateTimeLocal(String(value ?? "")) : String(value)}
-    />
+    <FormField description={field.helpText} error={error} label={field.label} required={field.required}>
+      <Input
+        onChange={(event) =>
+          onUpdateValue(field.key, field.type === "datetime" ? fromDateTimeLocal(event.target.value) : event.target.value)
+        }
+        required={field.required}
+        // A date is a picker (32, like DateTimeInput in the frames); text is an input (28).
+        className={field.type === "datetime" ? "h-control" : undefined}
+        type={field.type === "datetime" ? "datetime-local" : "text"}
+        value={field.type === "datetime" ? toDateTimeLocal(String(value ?? "")) : String(value)}
+      />
+    </FormField>
   );
 }

@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Copy, Download, FileText, Gauge, Mail, Trash2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { formatDateTime } from "../../lib/format";
 import { getRecordTitle } from "../../lib/records";
 import { useRecordSession, useWorkspaceActions, type RecordSessionView } from "../../workspace";
 import { useNavigationGuard } from "../../workspace/navigation";
-import { BareIconButton, Button, ConfirmDialog, ScrollArea, Tooltip, useToast } from "../atoms";
+import { BareIconButton, Button, ConfirmDialog, DetailList, DetailRow, ScrollArea, Section, Tooltip, useToast } from "../atoms";
 import { buttonVariants, focusRing } from "../atoms/styles";
-import { EditorSection } from "../editor/editor-section";
 import * as Layout from "../editor/record-editor-layout";
 import { SettingsHeader } from "../editor/settings-header";
 import { attachmentName, consentText, deleteSubmissionDescription, formLabel, replyHref, submissionSourceNote } from "./submissions";
@@ -91,15 +90,15 @@ export function SubmissionPane() {
 
       <ScrollArea className="min-h-0 flex-1">
         {message ? (
-          <EditorSection title="Message">
+          <Section title="Message">
             <p className="m-0 whitespace-pre-wrap rounded-cms border border-cms-line bg-cms-surface px-4 py-3 text-ui leading-6 text-cms-text">{message}</p>
-          </EditorSection>
+          </Section>
         ) : null}
 
-        <EditorSection title="Sender">
-          <Details>
-            <Detail label="Name">{sender}</Detail>
-            <Detail label="Email">
+        <Section title="Sender">
+          <DetailList>
+            <DetailRow label="Name">{sender}</DetailRow>
+            <DetailRow label="Email">
               {email ? (
                 <a className={cn("rounded-cms-sm text-cms-text underline underline-offset-2 hover:text-cms-accent", focusRing)} href={`mailto:${email}`}>
                   {email}
@@ -107,34 +106,34 @@ export function SubmissionPane() {
               ) : (
                 "—"
               )}
-            </Detail>
-            <Detail label="Received"><span className="tabular-nums">{formatDateTime(received)}</span></Detail>
-          </Details>
-        </EditorSection>
+            </DetailRow>
+            <DetailRow label="Received"><span className="tabular-nums">{formatDateTime(received)}</span></DetailRow>
+          </DetailList>
+        </Section>
 
-        <EditorSection title="Fields">
-          <Details>
-            {values.company ? <Detail label="Company">{String(values.company)}</Detail> : null}
-            {values.phone ? <Detail label="Phone">{String(values.phone)}</Detail> : null}
-            <Detail label="Consent">{consentText(values.consent)}</Detail>
-            {attachment ? <Detail label="Attachment"><AttachmentChip url={attachment} /></Detail> : null}
-          </Details>
-        </EditorSection>
+        <Section title="Fields">
+          <DetailList>
+            {values.company ? <DetailRow label="Company">{String(values.company)}</DetailRow> : null}
+            {values.phone ? <DetailRow label="Phone">{String(values.phone)}</DetailRow> : null}
+            <DetailRow label="Consent">{consentText(values.consent)}</DetailRow>
+            {attachment ? <DetailRow label="Attachment"><AttachmentChip url={attachment} /></DetailRow> : null}
+          </DetailList>
+        </Section>
 
-        <EditorSection title="Submission">
-          <Details>
-            <Detail label="Form">{formName || "—"}</Detail>
-            <Detail label="Submission ID"><code className="font-mono text-ui">{String(values.submissionId || record.id)}</code></Detail>
+        <Section title="Submission">
+          <DetailList>
+            <DetailRow label="Form">{formName || "—"}</DetailRow>
+            <DetailRow label="Submission ID"><code className="font-mono text-ui">{String(values.submissionId || record.id)}</code></DetailRow>
             {values.score !== undefined && values.score !== null && values.score !== "" ? (
-              <Detail label="Lead score">
+              <DetailRow label="Lead score">
                 <span className="inline-flex items-center gap-1.5 text-cms-accent tabular-nums">
                   <Gauge aria-hidden="true" size={13} />
                   {String(values.score)}
                 </span>
-              </Detail>
+              </DetailRow>
             ) : null}
-          </Details>
-        </EditorSection>
+          </DetailList>
+        </Section>
       </ScrollArea>
 
       <Layout.Footer
@@ -160,19 +159,6 @@ export function SubmissionPane() {
         title="Delete this submission?"
       />
     </Layout.Root>
-  );
-}
-
-function Details({ children }: { children: ReactNode }) {
-  return <dl className="m-0 grid grid-cols-[12rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-ui">{children}</dl>;
-}
-
-function Detail({ children, label }: { children: ReactNode; label: string }) {
-  return (
-    <>
-      <dt className="text-cms-muted">{label}</dt>
-      <dd className="m-0 min-w-0 break-words text-cms-text">{children}</dd>
-    </>
   );
 }
 

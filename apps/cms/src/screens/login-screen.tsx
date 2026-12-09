@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Form } from "@base-ui/react/form";
 import type { SignInCredentials } from "@three-acts/auth";
 import wordmark from "../assets/sign-in-wordmark.svg";
-import { Button, Input, Logo } from "../components/atoms";
+import { Button, FormField, Input, Logo } from "../components/atoms";
 
 export const invalidFieldRing = "data-invalid:outline-2 data-invalid:outline-solid data-invalid:outline-offset-0 focus-visible:data-invalid:outline-3";
 
@@ -40,26 +40,26 @@ export function LoginScreen({
       </p>
       {/* Base UI validates required fields and focuses the first error on submit. */}
       <Form className="grid" onFormSubmit={() => void onSignIn({ email, password })}>
-        <Input
-          autoComplete="email"
-          className={invalidFieldRing}
-          label="Email"
-          messages={{ valueMissing: "Enter your email address.", typeMismatch: "Enter a full email address, like name@studio.com." }}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-          type="email"
-          value={email}
-        />
-        <Input
-          autoComplete="current-password"
-          className={invalidFieldRing}
-          label="Password"
-          messages={{ valueMissing: "Enter your password." }}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-          type="password"
-          value={password}
-        />
+        <FormField label="Email" messages={{ valueMissing: "Enter your email address.", typeMismatch: "Enter a full email address, like name@studio.com." }} required>
+          <Input
+            autoComplete="email"
+            className={invalidFieldRing}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+            type="email"
+            value={email}
+          />
+        </FormField>
+        <FormField label="Password" messages={{ valueMissing: "Enter your password." }} required>
+          <Input
+            autoComplete="current-password"
+            className={invalidFieldRing}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+            type="password"
+            value={password}
+          />
+        </FormField>
         <Button className="mt-2 w-full" disabled={isLoading} size="md" type="submit" variant="primary">
           {isLoading ? "Signing in…" : "Log in"}
         </Button>
