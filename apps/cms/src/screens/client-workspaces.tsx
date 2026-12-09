@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AuthUser } from "@three-acts/auth";
 import type { WorkspaceCapabilities } from "@three-acts/agency";
 import { ApiRequestError } from "@three-acts/utils";
@@ -6,6 +6,7 @@ import { CmsBackendProvider } from "../cms/backend-context";
 import type { ResolvedCmsBackend } from "../cms/resolve-backend";
 import { WORKSPACES_PATH, sitePath, workspacePath, workspaceRoute } from "../cms/workspace-paths";
 import { ToastProvider } from "../components/atoms";
+import type { LeaveGuard } from "../components/dashboard";
 import { CmsWorkspace } from "./cms-workspace";
 import { WorkspacesDashboard, type DashboardNotice, type DirectoryWorkspace, type WorkspaceDirectory } from "./workspaces-dashboard";
 
@@ -34,11 +35,22 @@ async function loadDirectory(cms: ResolvedCmsBackend, signal: AbortSignal): Prom
   return { status: "ready", me: known, workspaces: workspaces.value };
 }
 
-export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBackend; onSignOut: () => Promise<void>; user: AuthUser }) {
+export function ClientWorkspaces({
+  cms,
+  initialNotice,
+  onSignOut,
+  user
+}: {
+  cms: ResolvedCmsBackend;
+  /** A toast to show once the dashboard opens, e.g. after accepting an invitation. */
+  initialNotice?: DashboardNotice;
+  onSignOut: () => Promise<void>;
+  user: AuthUser;
+}) {
   const [directory, setDirectory] = useState<WorkspaceDirectory>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [route, setRoute] = useState(() => workspaceRoute(window.location.pathname));
-  const [notice, setNotice] = useState<DashboardNotice>();
+  const [notice, setNotice] = useState<DashboardNotice | undefined>(initialNotice);
   const [restoreFocus, setRestoreFocus] = useState(false);
 
   useEffect(() => {
@@ -54,8 +66,28 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBac
     return () => controller.abort();
   }, [attempt, cms]);
 
+  // A tab with unsaved changes (Settings) holds every move inside the dashboard until the person decides.
+  const leaveGuard = useRef<LeaveGuard | null>(null);
+  const shownPath = useRef(window.location.pathname);
+  const setLeaveGuard = useCallback((guard: LeaveGuard | null) => {
+    leaveGuard.current = guard;
+  }, []);
+
   useEffect(() => {
-    const onPopState = () => setRoute(workspaceRoute(window.location.pathname));
+    const onPopState = () => {
+      const target = window.location.pathname;
+      const go = () => {
+        if (window.location.pathname !== target) window.history.pushState(null, "", target);
+        shownPath.current = target;
+        setRoute(workspaceRoute(target));
+      };
+      // Back and Forward have already moved the address: put it back while the tab asks.
+      if (leaveGuard.current?.(go)) {
+        window.history.pushState(null, "", shownPath.current);
+        return;
+      }
+      go();
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
@@ -63,9 +95,13 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBac
   /** Moves within the dashboard without reloading. Opening a site is a full page load instead, so the editor's guards cover leaving it. */
   const navigate = useCallback((href: string) => {
     if (href === window.location.pathname) return;
-    window.history.pushState(null, "", href);
-    setRoute(workspaceRoute(href));
-    window.scrollTo(0, 0);
+    const go = () => {
+      window.history.pushState(null, "", href);
+      shownPath.current = href;
+      setRoute(workspaceRoute(href));
+      window.scrollTo(0, 0);
+    };
+    if (!leaveGuard.current?.(go)) go();
   }, []);
 
   const workspaces = directory.status === "ready" ? directory.workspaces : undefined;
@@ -77,8 +113,10 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBac
   // back to the nearest page that exists. The route changes while rendering,
   // so the missing page never paints; the address bar follows in the effect.
   const [fallbackAddress, setFallbackAddress] = useState<{ href: string }>();
+  const me = directory.me;
   const fallback: { href: string; notice: DashboardNotice } | undefined = !workspaces ? undefined
     : route.type === "invalid" || (workspaceSlug && !workspace) ? { href: WORKSPACES_PATH, notice: "workspace-unavailable" }
+    : (route.type === "team" && !me?.capabilities.viewTeam) || (route.type === "settings" && !me?.capabilities.viewSettings) ? { href: WORKSPACES_PATH, notice: "page-unavailable" }
     : route.type === "editor" && workspace && !site ? { href: workspacePath(workspace.slug), notice: "site-unavailable" }
     : undefined;
   if (fallback) {
@@ -87,7 +125,9 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBac
     setFallbackAddress({ href: fallback.href });
   }
   useEffect(() => {
-    if (fallbackAddress) window.history.replaceState(null, "", fallbackAddress.href);
+    if (!fallbackAddress) return;
+    window.history.replaceState(null, "", fallbackAddress.href);
+    shownPath.current = fallbackAddress.href;
   }, [fallbackAddress]);
 
   const connection = useMemo(() => workspace && site ? cms.openSite(workspace, site, user.id) : null, [workspace, site, cms, user.id]);
@@ -96,6 +136,7 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBac
     // Keep the browser's Back entry for the workspace. The editor already
     // guards this switch and remounts the data connection for the new site.
     window.history.replaceState(null, "", sitePath(slug, siteSlug));
+    shownPath.current = sitePath(slug, siteSlug);
     setRoute({ type: "editor", workspaceSlug: slug, siteSlug });
     setRestoreFocus(true);
   }
@@ -128,6 +169,7 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBac
         directory={directory}
         navigate={navigate}
         notice={notice}
+        onLeaveGuard={setLeaveGuard}
         onNoticeShown={noticeShown}
         onRetry={() => {
           setDirectory((current) => ({ status: "loading", me: current.me }));
@@ -135,6 +177,7 @@ export function ClientWorkspaces({ cms, onSignOut, user }: { cms: ResolvedCmsBac
         }}
         onSignOut={onSignOut}
         updateWorkspaces={updateWorkspaces}
+        tab={route.type === "team" || route.type === "settings" ? route.type : undefined}
         user={user}
         workspaceSlug={route.type === "workspace" ? route.workspaceSlug : route.type === "editor" ? route.workspaceSlug : undefined}
       />

@@ -9,13 +9,15 @@ import { panelHeaderClass, popupClass } from "./styles";
 type ModalProps = {
   children: ReactNode;
   className?: string;
+  /** The scrolling body's padding and layout; 12px padding unless set. */
+  bodyClassName?: string;
   footer?: ReactNode;
   onClose: () => void;
   open: boolean;
   title: string;
 };
 
-export function Modal({ children, className, footer, onClose, open, title }: ModalProps) {
+export function Modal({ bodyClassName, children, className, footer, onClose, open, title }: ModalProps) {
   return (
     <Dialog.Root
       open={open}
@@ -42,7 +44,7 @@ export function Modal({ children, className, footer, onClose, open, title }: Mod
           </header>
           {/* A flex viewport shrinks with the bounded dialog. A percentage height
               resolves against intrinsic content here and can cover the footer. */}
-          <ScrollArea className="flex min-h-0 flex-1 flex-col overflow-hidden" viewportClassName="min-h-0 h-auto flex-1 p-3 text-ui">
+          <ScrollArea className="flex min-h-0 flex-1 flex-col overflow-hidden" viewportClassName={cn("min-h-0 h-auto flex-1 p-3 text-ui", bodyClassName)}>
             {children}
           </ScrollArea>
           {footer ? <footer className="flex shrink-0 items-center justify-end gap-1.5 border-t border-cms-line px-3 py-2.5">{footer}</footer> : null}

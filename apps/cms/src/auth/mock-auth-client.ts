@@ -31,7 +31,12 @@ function storedSession(): Session | null {
  * client editor) with any password. The session lasts for this tab, so
  * moving between the dashboard and a site keeps you signed in.
  */
-export function createMockAuthClient(): AuthClient {
+export type MockAuthClient = AuthClient & {
+  /** Signs in with a session the mock agency issued, e.g. on accepting an invitation. */
+  adopt(session: Session): void;
+};
+
+export function createMockAuthClient(): MockAuthClient {
   let session: Session | null = null;
   const listeners = new Set<() => void>();
 
@@ -70,6 +75,7 @@ export function createMockAuthClient(): AuthClient {
     signUp,
     signOut,
     restore,
+    adopt: set,
     getAccessToken: () => session?.token ?? null,
     getUser: () => session?.user ?? null,
     getSession: () => session,
@@ -82,4 +88,4 @@ export function createMockAuthClient(): AuthClient {
   };
 }
 
-export const mockAuthClient: AuthClient = createMockAuthClient();
+export const mockAuthClient: MockAuthClient = createMockAuthClient();

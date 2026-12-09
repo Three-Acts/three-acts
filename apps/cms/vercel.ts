@@ -10,6 +10,10 @@ export const config: VercelConfig = {
   rewrites: [
     ...(apiOrigin ? [routes.rewrite("/api/(.*)", `${apiOrigin}/api/$1`)] : []),
     routes.rewrite("/workspaces", "/"),
-    routes.rewrite("/workspaces/(.*)", "/")
+    routes.rewrite("/workspaces/(.*)", "/"),
+    // The agency's Team and Settings tabs, and where invitation links land.
+    routes.rewrite("/team", "/"),
+    routes.rewrite("/settings", "/"),
+    routes.rewrite("/invitations", "/")
   ]
 };

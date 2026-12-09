@@ -93,3 +93,11 @@ export function initials(name: string): string {
   const last = words.length > 1 ? Array.from(words[words.length - 1])[0] ?? "" : "";
   return (first + last).toUpperCase();
 }
+
+/** An invitation's initials, from the email before the @: "priya@…" is PR, "sam.lee@…" is SL. */
+export function emailInitials(email: string): string {
+  const local = email.split("@")[0] ?? "";
+  const words = local.split(/[._+-]+/).filter(Boolean);
+  if (words.length > 1) return initials(words.join(" "));
+  return Array.from(local).slice(0, 2).join("").toUpperCase() || "?";
+}

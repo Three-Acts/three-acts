@@ -25,6 +25,8 @@ type AvatarProps = {
   name: string;
   /** A logo or photo. Initials show until one exists. */
   src?: string;
+  /** Initials when the name can't give them, e.g. an email address. */
+  initials?: string;
   shape?: "person" | "workspace";
   /** 28px (sm), 36px (md), 40px (lg). */
   size?: "sm" | "md" | "lg";
@@ -32,10 +34,10 @@ type AvatarProps = {
   decorative?: boolean;
 };
 
-export function Avatar({ className, decorative = true, name, shape, size, src }: AvatarProps) {
+export function Avatar({ className, decorative = true, initials: shown, name, shape, size, src }: AvatarProps) {
   return (
     <span aria-hidden={decorative || undefined} aria-label={decorative ? undefined : name} className={cn(avatarVariants({ shape, size }), className)} role={decorative ? undefined : "img"}>
-      {src ? <img alt="" className="size-full object-cover" src={src} /> : initials(name)}
+      {src ? <img alt="" className="size-full object-cover" src={src} /> : shown ?? initials(name)}
     </span>
   );
 }

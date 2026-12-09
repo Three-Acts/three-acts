@@ -14,3 +14,9 @@ export function linkClick(href: string, navigate: Navigate) {
     navigate(href);
   };
 }
+
+/**
+ * Asked before the dashboard moves away from a tab. Returns true to hold the
+ * move (the tab asks first) and calls `proceed` if the person goes ahead.
+ */
+export type LeaveGuard = (proceed: () => void) => boolean;

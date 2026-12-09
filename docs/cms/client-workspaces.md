@@ -57,6 +57,17 @@ On the first start with an empty store, the API imports:
 
 Remove the plaintext `CMS_EDITORS` passwords once the import has run. Sessions signed before the agency store sign out once; people sign in again with the same password.
 
+### Dashboard pages
+
+| Address | Who sees it | What it does |
+| --- | --- | --- |
+| `/workspaces` | Everyone signed in | The workspaces you can open, as a grid or list. |
+| `/team` | Agency owners, admins and editors | Teammates and pending team invitations. Owners and admins invite people, change roles and workspace access, remove people, and resend, copy or revoke invitations. Editors see the list without actions or invitations. |
+| `/settings` | Agency owners, admins and editors | Agency name, reply-to email, team email domains, **Clients can invite people**, and the owner. Owners and admins save changes; the owner can transfer ownership to an admin. Editors see the settings read-only. Leaving with unsaved changes asks first. |
+| `/invitations#<token>` | Anyone with the link | Accepts an invitation, signed in or not, then opens `/workspaces` signed in as the invited person. |
+
+Client people who open `/team` or `/settings` land on `/workspaces` with a notice. The CMS's `vercel.ts` rewrites these addresses to the app.
+
 ### Workspace keys and addresses
 
 A workspace's **key** is fixed when it's created: environment prefixes (`WORKSPACE_<KEY>_…`), R2 prefixes, local data directories, the `X-Workspace` header, shop sessions and the website's `PUBLIC_WORKSPACE` all use it. Its **address** (`/workspaces/<address>` in the CMS) starts equal to the key and admins can change it without touching any of those. A key or address in use, or the key of a deleted workspace, can't be taken again, and `default` is reserved.
@@ -80,6 +91,8 @@ To see how a failure looks, set `three-acts:mock-fail` in the tab's session stor
 ```js
 sessionStorage.setItem("three-acts:mock-fail", "workspaces,createWorkspace");
 ```
+
+Mock invitations report that they were emailed. Set `three-acts:mock-delivery` to `link` to see the copy-a-link flow instead. To accept an invitation, open one of the sample links: `/invitations#inv-priya.sample-priya` (a team invitation) or `/invitations#inv-marco.sample-marco` (a Cedar House invitation).
 
 Remove `three-acts:mock-agency` from session storage to start again from the sample.
 

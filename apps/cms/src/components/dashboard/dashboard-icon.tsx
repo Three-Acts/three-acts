@@ -12,6 +12,7 @@ import monitor from "../../assets/icons/monitor.svg";
 import monitor32 from "../../assets/icons/monitor-32.svg";
 import user from "../../assets/icons/user.svg";
 import usersThree from "../../assets/icons/users-three.svg";
+import usersThree20 from "../../assets/icons/users-three-20.svg";
 import warningCircle from "../../assets/icons/warning-circle.svg";
 
 /**
@@ -32,6 +33,7 @@ const icons = {
   "monitor-32": { src: monitor32, size: 32 },
   user: { src: user, size: 13 },
   "users-three": { src: usersThree, size: 14 },
+  "users-three-20": { src: usersThree20, size: 20 },
   "warning-circle": { src: warningCircle, size: 20 }
 } as const;
 

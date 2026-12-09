@@ -18,7 +18,7 @@ export type CardMenuItem = {
 export function CardMenu({ items, label }: { items: CardMenuItem[]; label: string }) {
   return (
     <Menu.Root>
-      <Menu.Trigger aria-label={label} className={iconButtonVariants({ tone: "bare", size: "md" })}>
+      <Menu.Trigger aria-label={label} className={cn(iconButtonVariants({ tone: "bare", size: "md" }), "data-popup-open:bg-cms-raised data-popup-open:text-cms-text")}>
         <MoreHorizontal aria-hidden="true" size={14} />
       </Menu.Trigger>
       <Menu.Portal>

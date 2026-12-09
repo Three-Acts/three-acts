@@ -4,6 +4,8 @@ import { Button } from "./button";
 import { popupClass } from "./styles";
 
 type ConfirmDialogProps = {
+  /** The way back out, e.g. "Keep editing". */
+  cancelLabel?: string;
   confirmLabel?: string;
   description: string;
   onConfirm: () => void;
@@ -20,7 +22,7 @@ type ConfirmDialogProps = {
  * the danger button. This is the only place a solid danger fill appears — the
  * weight belongs at the point of no return.
  */
-export function ConfirmDialog({ confirmLabel = "Delete", description, onConfirm, onOpenChange, open, title }: ConfirmDialogProps) {
+export function ConfirmDialog({ cancelLabel = "Cancel", confirmLabel = "Delete", description, onConfirm, onOpenChange, open, title }: ConfirmDialogProps) {
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
@@ -34,7 +36,7 @@ export function ConfirmDialog({ confirmLabel = "Delete", description, onConfirm,
           <AlertDialog.Title className="m-0 text-ui-lg font-semibold">{title}</AlertDialog.Title>
           <AlertDialog.Description className="mb-4 mt-2 text-ui leading-5 text-cms-muted">{description}</AlertDialog.Description>
           <div className="flex justify-end gap-1.5">
-            <AlertDialog.Close render={<Button />}>Cancel</AlertDialog.Close>
+            <AlertDialog.Close render={<Button />}>{cancelLabel}</AlertDialog.Close>
             <Button
               onClick={() => {
                 onConfirm();

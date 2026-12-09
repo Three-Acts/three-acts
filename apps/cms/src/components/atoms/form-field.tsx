@@ -7,6 +7,8 @@ export type FormFieldProps = {
   className?: string;
   /** Help text, wired to the control with `aria-describedby`. */
   description?: string;
+  /** Help that reads after the control, such as what the chosen option means. Above it otherwise. */
+  descriptionBelow?: boolean;
   /** Only needed for controls Base UI cannot discover itself (e.g. a raw file input). */
   htmlFor?: string;
   /** Explicit associations for controls outside Base UI, such as CodeMirror. */
@@ -37,7 +39,7 @@ export type ValidityKey = "valueMissing" | "typeMismatch" | "patternMismatch" | 
  * Switch, and NumberField parts associate themselves with the label and the
  * description automatically, so no id threading is needed for those.
  */
-export function FormField({ children, className, description, descriptionId, error, htmlFor, label, labelId, messages, required }: FormFieldProps) {
+export function FormField({ children, className, description, descriptionBelow, descriptionId, error, htmlFor, label, labelId, messages, required }: FormFieldProps) {
   return (
     <Field.Root
       className={cn(
@@ -60,8 +62,9 @@ export function FormField({ children, className, description, descriptionId, err
           </span>
         ) : null}
       </Field.Label>
-      {description ? <Field.Description className="m-0 text-ui text-cms-subtle" id={descriptionId}>{description}</Field.Description> : null}
+      {description && !descriptionBelow ? <Field.Description className="m-0 text-ui text-cms-subtle" id={descriptionId}>{description}</Field.Description> : null}
       {children}
+      {description && descriptionBelow ? <Field.Description className="m-0 text-ui text-cms-subtle" id={descriptionId}>{description}</Field.Description> : null}
       {error ? (
         <Field.Error className="m-0 text-ui text-cms-danger" data-field-error="" match>
           {error}
