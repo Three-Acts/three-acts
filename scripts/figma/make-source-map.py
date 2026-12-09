@@ -14,7 +14,7 @@ for key,node in state['components'].items():
     elif key=='Brand/Wordmark':code='Wordmark';source='https://github.com/Three-Acts/three-acts-web/blob/main/src/components/brand/wordmark.astro';note='Exact supplied SVG wordmark.'
     else:
         source=exports.get(code)
-        if key=='RecordsToolbar':source='apps/cms/src/components/workspace/records-toolbar.tsx';code='RecordsToolbar.Root'
+        if key=='RecordsToolbar':source='apps/cms/src/components/workspace/toolbar.tsx';code='Toolbar.Root'
         if key in ['EditorHeader','EditorFooter']:source='apps/cms/src/components/editor/record-editor-layout.tsx';code='EditorLayout.'+('Header' if key=='EditorHeader' else 'Footer')
         if code=='Menu':source='@base-ui/react/menu';note='Composed menu anatomy, not a separate application export.'
         if key.split('/')[0] in ['ObjectCard','RepeatedObjects','ReferenceRow','TableHeader','TableRow','SidebarItem','RecordListHeader','RecordListRow','ItemDetails','SiteSettingsSidebar']:note='Internal anatomy/composition of the named source component.'

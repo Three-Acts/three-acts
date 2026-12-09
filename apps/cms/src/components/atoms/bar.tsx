@@ -34,7 +34,7 @@ export function Bar({ children, className, edge = "bottom", end, leading, ref, r
     render,
     props: {
       ...props,
-      className: cn("flex h-bar shrink-0 items-center gap-2 pr-3", leading ? "pl-0" : "pl-3", edgeClass[edge], className),
+      className: cn("flex h-bar shrink-0 items-center gap-2 pr-3 pointer-coarse:h-auto pointer-coarse:min-h-bar pointer-coarse:py-1", leading ? "pl-0" : "pl-3", edgeClass[edge], className),
       children: (
         <>
           {leading ? <div className="flex h-full shrink-0 items-center">{leading}</div> : null}

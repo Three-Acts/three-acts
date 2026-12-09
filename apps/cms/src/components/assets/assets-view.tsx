@@ -562,28 +562,28 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
       <Bar
         end={
           <div className="flex items-center gap-0.5">
-          <Tooltip content="Copy link">
-            <IconButton
-              aria-label="Copy link"
-              className="bg-transparent shadow-none hover:bg-cms-surface"
-              onClick={() => {
-                void navigator.clipboard?.writeText(new URL(asset.url, window.location.href).toString())
-                  .then(() => toast.push({ tone: "success", title: "Link copied", duration: 2500 }));
-              }}
-            >
-              <Copy aria-hidden="true" size={13} />
-            </IconButton>
-          </Tooltip>
-          <Tooltip content="Open in a new tab">
-            <IconButton aria-label="Open in a new tab" className="bg-transparent shadow-none hover:bg-cms-surface" render={<a href={asset.url} rel="noreferrer" target="_blank" />}>
-              <ExternalLink aria-hidden="true" size={13} />
-            </IconButton>
-          </Tooltip>
-          <Tooltip content="Close">
-            <IconButton aria-label="Close details" className="bg-transparent shadow-none hover:bg-cms-surface" onClick={onClose}>
-              <X aria-hidden="true" size={13} />
-            </IconButton>
-          </Tooltip>
+            <Tooltip content="Copy link">
+              <IconButton
+                aria-label="Copy link"
+                className="bg-transparent shadow-none hover:bg-cms-surface"
+                onClick={() => {
+                  void navigator.clipboard?.writeText(new URL(asset.url, window.location.href).toString())
+                    .then(() => toast.push({ tone: "success", title: "Link copied", duration: 2500 }));
+                }}
+              >
+                <Copy aria-hidden="true" size={13} />
+              </IconButton>
+            </Tooltip>
+            <Tooltip content="Open in a new tab">
+              <IconButton aria-label="Open in a new tab" className="bg-transparent shadow-none hover:bg-cms-surface" render={<a href={asset.url} rel="noreferrer" target="_blank" />}>
+                <ExternalLink aria-hidden="true" size={13} />
+              </IconButton>
+            </Tooltip>
+            <Tooltip content="Close">
+              <IconButton aria-label="Close details" className="bg-transparent shadow-none hover:bg-cms-surface" onClick={onClose}>
+                <X aria-hidden="true" size={13} />
+              </IconButton>
+            </Tooltip>
           </div>
         }
         render={<header />}
@@ -644,26 +644,26 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
         render={<footer />}
         start={
           <div className="flex items-center gap-1.5">
-        <Button onClick={() => replaceInput.current?.click()}>
-          <RefreshCw aria-hidden="true" size={13} />
-          Replace
-        </Button>
-        <input
-          accept={ACCEPTED_ASSET_TYPES}
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            event.target.value = "";
-            if (file) onReplace(file, uses?.length ?? 0);
-          }}
-          ref={replaceInput}
-          tabIndex={-1}
-          type="file"
-        />
-        <Button onClick={() => download(asset)}>
-          <Download aria-hidden="true" size={13} />
-          Download
-        </Button>
+            <Button onClick={() => replaceInput.current?.click()}>
+              <RefreshCw aria-hidden="true" size={13} />
+              Replace
+            </Button>
+            <input
+              accept={ACCEPTED_ASSET_TYPES}
+              hidden
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) onReplace(file, uses?.length ?? 0);
+              }}
+              ref={replaceInput}
+              tabIndex={-1}
+              type="file"
+            />
+            <Button onClick={() => download(asset)}>
+              <Download aria-hidden="true" size={13} />
+              Download
+            </Button>
           </div>
         }
       />

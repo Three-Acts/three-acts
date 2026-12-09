@@ -35,23 +35,28 @@ test("Toolbar.Root of kind assets is a container for its compact labels", () => 
 });
 
 test("Bar lays out leading, start and end with its edge, and composes a tag", () => {
-  const ref = createRef<HTMLElement>();
   const html = renderToStaticMarkup(
     createElement(Bar, {
+      className: "border-cms-line-strong",
       edge: "top",
       end: createElement("button", null, "Save"),
       leading: createElement("span", null, "Logo"),
-      ref,
       render: createElement("footer"),
       start: createElement("h2", null, "Title"),
       "data-testid": "bar"
     } as never)
   );
+  const root = html.match(/^<footer[^>]*class="([^"]*)"/)?.[1].split(" ") ?? [];
   assert.match(html, /^<footer[^>]*data-testid="bar"/);
-  assert.match(html, /^<footer[^>]*class="[^"]*h-bar[^"]*"/);
-  assert.match(html, /^<footer[^>]*class="[^"]*border-t[^"]*"/);
-  assert.match(html, /^<footer[^>]*class="[^"]*pl-0[^"]*"/, "a leading cell sits flush with the edge");
+  for (const name of ["flex", "h-bar", "items-center", "gap-2", "pr-3", "border-t", "pl-0"]) assert.ok(root.includes(name), `root has ${name}`);
+  assert.ok(root.includes("border-cms-line-strong") && !root.includes("border-cms-line"), "a caller's border colour replaces the default");
+  const slot = (content: string) => html.match(new RegExp(`<div class="([^"]*)">${content}`))?.[1].split(" ") ?? [];
+  assert.ok(["flex-1", "min-w-0"].every((name) => slot("<h2>").includes(name)), "start fills and can shrink");
+  assert.ok(["ml-auto", "shrink-0"].every((name) => slot("<button>").includes(name)), "end hugs the far edge");
   assert.ok(html.indexOf("Logo") < html.indexOf("Title") && html.indexOf("Title") < html.indexOf("Save"));
+
+  const plain = renderToStaticMarkup(createElement(Bar, { start: "x" } as never)).match(/^<div[^>]*class="([^"]*)"/)?.[1].split(" ") ?? [];
+  assert.ok(plain.includes("border-b") && plain.includes("pl-3"), "a bottom edge and 12px sides by default");
   assert.doesNotMatch(renderToStaticMarkup(createElement(Bar, { edge: "none", start: "x" } as never)), /border-/);
 });
 

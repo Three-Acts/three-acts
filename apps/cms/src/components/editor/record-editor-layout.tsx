@@ -28,7 +28,7 @@ export function Root({ className, ref, ...props }: RootProps) {
  * it when the whole page scrolls (the formatting toolbar on compact layouts)
  * sit just under it.
  */
-export function Header({ className, ref, ...props }: Omit<BarProps, "ref"> & { ref?: Ref<HTMLElement> }) {
+export function Header({ className, ref, ...props }: Omit<BarProps, "ref" | "render"> & { ref?: Ref<HTMLElement> }) {
   const local = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     const header = local.current;
