@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { CmsCollection, CmsRecord, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 import type { SeedCollections } from "@three-acts/cms-schema/seed";
 import { cloneRecord, RecordCollectionEngine } from "./collection-engine";
-import { byRequestedAt, cmsBuckets, type CmsBlobStore, type CmsDataStore, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
+import { cmsBuckets, markPublished, selectFileDeletions, type CmsBlobStore, type CmsDataStore, type FileDeletionQuery, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
 
 /** Directory holding `apps/api/package.json`, resolved from this module's own location (not `process.cwd()`). */
 function resolvePackageDir(): string {
@@ -210,7 +210,7 @@ export class FileDataStore implements CmsDataStore {
       if (!Array.isArray(parsed.deletions)) return [];
       return parsed.deletions.filter((entry): entry is QueuedFileDeletion => {
         const candidate = entry as Partial<QueuedFileDeletion> | null;
-        return typeof candidate?.url === "string" && typeof candidate.requestedAt === "string";
+        return typeof candidate?.url === "string" && typeof candidate.requestedAt === "string" && (candidate.publishedAt === undefined || typeof candidate.publishedAt === "string");
       });
     } catch (error) {
       if (isEnoent(error)) return [];
@@ -238,9 +238,13 @@ export class FileDataStore implements CmsDataStore {
     });
   }
 
-  async listFileDeletions(): Promise<QueuedFileDeletion[]> {
+  markFileDeletionsPublished(publishedAt: string): Promise<void> {
+    return this.changeFileDeletions((entries) => markPublished(entries, publishedAt));
+  }
+
+  async listFileDeletions(query?: FileDeletionQuery): Promise<QueuedFileDeletion[]> {
     await this.fileDeletionsWrite.catch(() => {});
-    return (await this.readFileDeletions()).sort(byRequestedAt);
+    return selectFileDeletions(await this.readFileDeletions(), query);
   }
 
   dropFileDeletions(dropped: QueuedFileDeletion[]): Promise<void> {

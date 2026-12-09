@@ -19,8 +19,9 @@ const readStringParam = (value: unknown): string | undefined =>
  * Requires publish auth (see `requireAuth`).
  *
  * Once a lookup reports READY (the end of a publish or rebuild, whichever
- * way it's asked), stored files of assets deleted before the deployment the
- * production domains serve now was made are deleted (`collectDeletedFiles`).
+ * way it's asked), stored files of deleted assets are deleted when a publish
+ * after the delete started before the deployment every production domain
+ * serves now was made (`collectDeletedFiles`).
  */
 export default withApi(["GET"], async (request, response) => {
   requireAuth(request);

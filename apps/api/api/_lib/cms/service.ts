@@ -45,7 +45,7 @@ import {
 import { deployHookConfigured } from "../vercel";
 import { workspacesEnabled } from "../workspaces";
 import { getBlobStore, getDataStore } from "./resolve-store";
-import { byRequestedAt, type CmsBlobStore, type StoredBlob } from "./store";
+import type { CmsBlobStore, StoredBlob } from "./store";
 
 /** How long a CDN may serve a content API answer outside workspaces: s-maxage=60 plus stale-while-revalidate=300. */
 const CONTENT_CACHE_WINDOW_MS = 360_000;
@@ -437,9 +437,12 @@ function optionalBlobStore(): CmsBlobStore | null {
   }
 }
 
-/** A stored file's place, ignoring any query or fragment, so two spellings of one file match. Null for outside links. */
+/** A stored file's URL without any query or fragment, so two spellings of one file queue and match as one. */
+const fileUrl = (url: string) => url.replace(/[?#].*$/, "");
+
+/** A stored file's place. Null for outside links. */
 function locateFile(blobs: CmsBlobStore, url: string): StoredBlob | null {
-  return blobs.locate(url.replace(/[?#].*$/, ""));
+  return blobs.locate(fileUrl(url));
 }
 
 const blobKey = ({ bucket, path }: StoredBlob) => `${bucket}\n${path}`;
@@ -460,7 +463,7 @@ async function queueAssetFile(asset: CmsRecord): Promise<void> {
   const blobs = optionalBlobStore();
   const blob = typeof url === "string" && url && blobs ? locateFile(blobs, url) : null;
   if (!blob || !blobs || (await libraryFileKeys(blobs)).has(blobKey(blob))) return;
-  await getDataStore().queueFileDeletions([url as string], new Date().toISOString());
+  await getDataStore().queueFileDeletions([fileUrl(url as string)], new Date().toISOString());
 }
 
 export type CollectedFiles = { deleted: number; kept: number; failed: number };
@@ -470,26 +473,23 @@ const MAX_FILES_PER_COLLECTION = 120;
 const FILE_DELETE_CONCURRENCY = 8;
 
 /**
- * Deletes the stored files of assets deleted by `liveSince`, when the
- * snapshot now live was made. Until then the live site keeps showing them;
- * afterwards pages that still use one show a missing file, as the delete
- * confirmation says. A file an asset uses again leaves the queue and stays.
+ * Deletes the stored files of assets whose first publish after the delete
+ * started by `liveSince`, the time the content now live was read. Until then
+ * the live site keeps showing them; afterwards pages that still use one show
+ * a missing file, as the delete confirmation says. A rebuild or deploy with
+ * no publish since the delete leaves them. A file an asset uses again leaves
+ * the queue and stays.
  *
  * Oldest first and bounded per run (the rest wait for the next one); each
  * batch leaves the queue as soon as it's done. A delete that fails goes back
- * in the queue with the current time, so it's tried after the next live
- * publish and never holds up newer ones.
+ * in the queue with the current time, so it waits for the next publish and
+ * never holds up newer ones.
  */
 export async function collectDeletedFiles(liveSince: string): Promise<CollectedFiles> {
   const result: CollectedFiles = { deleted: 0, kept: 0, failed: 0 };
-  const since = Date.parse(liveSince);
-  if (Number.isNaN(since)) return result;
+  if (Number.isNaN(Date.parse(liveSince))) return result;
   const store = getDataStore();
-  // A delete in the same millisecond as the snapshot came before its content was read.
-  const due = (await store.listFileDeletions())
-    .filter(({ requestedAt }) => Date.parse(requestedAt) <= since)
-    .sort(byRequestedAt)
-    .slice(0, MAX_FILES_PER_COLLECTION);
+  const due = await store.listFileDeletions({ publishedBy: liveSince, limit: MAX_FILES_PER_COLLECTION });
   const blobs = due.length ? optionalBlobStore() : null;
   if (!blobs) return { ...result, failed: due.length };
 
@@ -541,7 +541,7 @@ async function discardStoredFiles(urls: string[]): Promise<void> {
       failed.push(url);
     }
   }));
-  if (failed.length) await getDataStore().queueFileDeletions(failed, new Date().toISOString()).catch(() => undefined);
+  if (failed.length) await getDataStore().queueFileDeletions(failed.map(fileUrl), new Date().toISOString()).catch(() => undefined);
 }
 
 /** Editors import into collections they can create in, and into `importable` ones the site fills (form submissions). */
@@ -1077,10 +1077,12 @@ export async function publishQueued(collectionId?: string): Promise<{ published:
     published += await store.publishQueued(collection);
   }
 
-  // With no site to rebuild, the content API serves the new snapshot now, so
-  // files deleted before this publish can go: in workspaces at once; else
-  // once the CDN's cached content API answers (s-maxage + stale-while-
-  // revalidate) can't predate it, i.e. deletes made that long before. With a
+  // Files deleted before this publish are due once its content is live.
+  await getDataStore().markFileDeletionsPublished(startedAt).catch((error: unknown) => console.error("[cms] couldn’t mark deleted asset files as published; the next publish will", error));
+  // With no site to rebuild, the content API serves the new snapshot now. In
+  // workspaces its answers aren't cached, so this publish's deletes can go.
+  // Elsewhere a CDN may serve an answer read up to s-maxage + stale-while-
+  // revalidate ago, so only deletes published that long before can. With a
   // site, /api/deploy-status collects them once the rebuild is live.
   if (!deployHookConfigured()) {
     const cacheWindow = workspacesEnabled() ? 0 : CONTENT_CACHE_WINDOW_MS;

@@ -21,11 +21,29 @@ import { collectionRegistry, type CmsCollection, type CmsRecord, type CmsRecordV
 export type UpdateRecordOptions = { liveValuesPatch?: Record<string, CmsRecordValue> };
 
 /** A stored file waiting to be deleted once a publish made after `requestedAt` is live. */
-export type QueuedFileDeletion = { url: string; requestedAt: string };
+/** A stored file to delete: when its asset was deleted, and when the first publish after that started. */
+export type QueuedFileDeletion = { url: string; requestedAt: string; publishedAt?: string };
 
-/** Oldest request first. */
-export function byRequestedAt(a: QueuedFileDeletion, b: QueuedFileDeletion): number {
-  return Date.parse(a.requestedAt) - Date.parse(b.requestedAt);
+/** Which entries `listFileDeletions` returns: those published by a time (all when unset), at most `limit`. */
+export type FileDeletionQuery = { publishedBy?: string; limit?: number };
+
+/** Oldest first: by publish, then by request. */
+export function byPublishThenRequest(a: QueuedFileDeletion, b: QueuedFileDeletion): number {
+  const published = Date.parse(a.publishedAt ?? "9999-12-31") - Date.parse(b.publishedAt ?? "9999-12-31");
+  return published || Date.parse(a.requestedAt) - Date.parse(b.requestedAt);
+}
+
+/** `listFileDeletions` over entries held in memory or a file. */
+export function selectFileDeletions(entries: QueuedFileDeletion[], { limit, publishedBy }: FileDeletionQuery = {}): QueuedFileDeletion[] {
+  const by = publishedBy === undefined ? undefined : Date.parse(publishedBy);
+  const selected = by === undefined ? entries : entries.filter(({ publishedAt }) => publishedAt !== undefined && Date.parse(publishedAt) <= by);
+  return [...selected].sort(byPublishThenRequest).slice(0, limit);
+}
+
+/** Marks entries requested by `publishedAt` and not yet published. */
+export function markPublished(entries: QueuedFileDeletion[], publishedAt: string): QueuedFileDeletion[] {
+  const at = Date.parse(publishedAt);
+  return entries.map((entry) => (entry.publishedAt === undefined && Date.parse(entry.requestedAt) <= at ? { ...entry, publishedAt } : entry));
 }
 
 /** A row to insert. `createdAt` defaults to now. */
@@ -85,13 +103,17 @@ export interface CmsDataStore {
   /**
    * The site's queue of stored files to delete (`collectDeletedFiles` in
    * service.ts): an asset deleted from the library keeps its file until a
-   * publish made after the delete is live. Queuing a URL that's already
-   * queued moves it to the new time: the file was in use again until then.
-   * The list is oldest first. Dropping removes an entry only while its time
-   * is the one given, so a URL queued again meanwhile stays queued.
+   * publish made after the delete is live.
+   *
+   * Queuing a URL that's already queued moves it to the new time and clears
+   * its publish: the file was in use again until then. Each publish marks
+   * the entries requested by its start that no publish has marked yet. The
+   * list is oldest publish first. Dropping removes an entry only while its
+   * request time is the one given, so a URL queued again meanwhile stays.
    */
   queueFileDeletions(urls: string[], requestedAt: string): Promise<void>;
-  listFileDeletions(): Promise<QueuedFileDeletion[]>;
+  markFileDeletionsPublished(publishedAt: string): Promise<void>;
+  listFileDeletions(query?: FileDeletionQuery): Promise<QueuedFileDeletion[]>;
   dropFileDeletions(entries: QueuedFileDeletion[]): Promise<void>;
 }
 

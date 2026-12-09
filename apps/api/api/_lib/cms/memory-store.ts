@@ -1,7 +1,7 @@
 import type { CmsCollection, CmsRecord, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 import type { SeedCollections } from "@three-acts/cms-schema/seed";
 import { cloneRecord, RecordCollectionEngine } from "./collection-engine";
-import { byRequestedAt, cmsBuckets, type CmsBlobStore, type CmsDataStore, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
+import { cmsBuckets, markPublished, selectFileDeletions, type CmsBlobStore, type CmsDataStore, type FileDeletionQuery, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
 
 /**
  * In-process `CmsDataStore`/`CmsBlobStore` for local dev without Supabase.
@@ -113,18 +113,24 @@ export class MemoryDataStore implements CmsDataStore {
     return this.engineFor(collection).setPublishStatus(recordIds, status);
   }
 
-  private readonly fileDeletions = new Map<string, string>();
+  private fileDeletions: QueuedFileDeletion[] = [];
 
   async queueFileDeletions(urls: string[], requestedAt: string): Promise<void> {
-    for (const url of urls) this.fileDeletions.set(url, requestedAt);
+    const queued = new Set(urls);
+    this.fileDeletions = [...this.fileDeletions.filter(({ url }) => !queued.has(url)), ...[...queued].map((url) => ({ url, requestedAt }))];
   }
 
-  async listFileDeletions(): Promise<QueuedFileDeletion[]> {
-    return [...this.fileDeletions].map(([url, requestedAt]) => ({ url, requestedAt })).sort(byRequestedAt);
+  async markFileDeletionsPublished(publishedAt: string): Promise<void> {
+    this.fileDeletions = markPublished(this.fileDeletions, publishedAt);
+  }
+
+  async listFileDeletions(query?: FileDeletionQuery): Promise<QueuedFileDeletion[]> {
+    return selectFileDeletions(this.fileDeletions, query);
   }
 
   async dropFileDeletions(entries: QueuedFileDeletion[]): Promise<void> {
-    for (const { url, requestedAt } of entries) if (this.fileDeletions.get(url) === requestedAt) this.fileDeletions.delete(url);
+    const times = new Map(entries.map(({ url, requestedAt }) => [url, requestedAt]));
+    this.fileDeletions = this.fileDeletions.filter(({ url, requestedAt }) => times.get(url) !== requestedAt);
   }
 }
 

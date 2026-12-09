@@ -14,7 +14,7 @@ import {
   type PublishStatus
 } from "@three-acts/cms-schema";
 import { getServiceClient } from "../supabase";
-import { cmsBuckets, type CmsBlobStore, type CmsDataStore, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
+import { cmsBuckets, type CmsBlobStore, type CmsDataStore, type FileDeletionQuery, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
 
 /** Field types whose backing column is free text and safe to `ilike` search over. */
 const SEARCHABLE_FIELD_TYPES = new Set<CmsField["type"]>(["text", "textarea", "slug"]);
@@ -30,6 +30,11 @@ function requireClient(): SupabaseClient {
 /** Stored files waiting for the next live publish (`CmsDataStore.queueFileDeletions`). */
 const FILE_DELETIONS_TABLE = "cms_file_deletions";
 const DROP_BATCH = 40;
+
+/** A PostgREST filter value in double quotes, so its commas, dots and colons don't end it. */
+function postgrestQuoted(value: string): string {
+  return `"${value.replace(/["\\]/g, (character) => `\\${character}`)}"`;
+}
 
 function resolveSortColumn(collection: CmsCollection, key: string): string {
   const sys = systemColumnsFor(collection);
@@ -311,25 +316,33 @@ export class SupabaseDataStore implements CmsDataStore {
     if (!urls.length) return;
     const { error } = await this.getClient()
       .from(FILE_DELETIONS_TABLE)
-      .upsert([...new Set(urls)].map((url) => ({ url, requested_at: requestedAt })), { onConflict: "url" });
+      .upsert([...new Set(urls)].map((url) => ({ url, requested_at: requestedAt, published_at: null })), { onConflict: "url" });
     if (error) throw error;
   }
 
-  async listFileDeletions(): Promise<QueuedFileDeletion[]> {
-    const { data, error } = await this.getClient().from(FILE_DELETIONS_TABLE).select("url, requested_at").order("requested_at").limit(1000);
+  async markFileDeletionsPublished(publishedAt: string): Promise<void> {
+    const { error } = await this.getClient().from(FILE_DELETIONS_TABLE).update({ published_at: publishedAt }).is("published_at", null).lte("requested_at", publishedAt);
     if (error) throw error;
-    return (data ?? []).map((row: { url: string; requested_at: string }) => ({ url: row.url, requestedAt: new Date(row.requested_at).toISOString() }));
   }
 
-  // One request per request time and a few dozen URLs, keeping each query string short.
+  async listFileDeletions({ limit = 1000, publishedBy }: FileDeletionQuery = {}): Promise<QueuedFileDeletion[]> {
+    let query = this.getClient().from(FILE_DELETIONS_TABLE).select("url, requested_at, published_at");
+    if (publishedBy !== undefined) query = query.lte("published_at", publishedBy);
+    const { data, error } = await query.order("published_at", { nullsFirst: false }).order("requested_at").limit(limit);
+    if (error) throw error;
+    return (data ?? []).map((row: { url: string; requested_at: string; published_at: string | null }) => ({
+      url: row.url,
+      requestedAt: new Date(row.requested_at).toISOString(),
+      ...(row.published_at ? { publishedAt: new Date(row.published_at).toISOString() } : {})
+    }));
+  }
+
+  // One request per few dozen entries, each matched by its URL and request time.
   async dropFileDeletions(entries: QueuedFileDeletion[]): Promise<void> {
-    const byTime = new Map<string, string[]>();
-    for (const { url, requestedAt } of entries) byTime.set(requestedAt, [...(byTime.get(requestedAt) ?? []), url]);
-    for (const [requestedAt, urls] of byTime) {
-      for (let start = 0; start < urls.length; start += DROP_BATCH) {
-        const { error } = await this.getClient().from(FILE_DELETIONS_TABLE).delete().eq("requested_at", requestedAt).in("url", urls.slice(start, start + DROP_BATCH));
-        if (error) throw error;
-      }
+    for (let start = 0; start < entries.length; start += DROP_BATCH) {
+      const match = entries.slice(start, start + DROP_BATCH).map(({ url, requestedAt }) => `and(url.eq.${postgrestQuoted(url)},requested_at.eq.${postgrestQuoted(requestedAt)})`);
+      const { error } = await this.getClient().from(FILE_DELETIONS_TABLE).delete().or(match.join(","));
+      if (error) throw error;
     }
   }
 }

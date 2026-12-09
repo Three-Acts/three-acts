@@ -25,6 +25,19 @@ it("keeps a deleted asset's file until the next publish is live, then deletes it
   await data.deleteRecord("media-library", first.id);
   assert.deepEqual(mockFileDeletions(), [first.url]);
   assert.ok(mockFileStored(first.url));
+
+  // A rebuild with no publish since the delete still shows it.
+  t.mock.timers.tick(1000);
+  const rebuild = await publishing.deploy();
+  const rebuilding = await publishing.deployStatus({ after: rebuild.baselineDeploymentId, since: rebuild.triggeredAt });
+  t.mock.timers.tick(5000);
+  assert.equal((await publishing.deployStatus({ id: rebuilding.id })).state, "READY");
+  assert.ok(mockFileStored(first.url), "the live content is the last publish's");
+
+  // Publish, then the rebuild the CMS starts.
+  t.mock.timers.tick(1000);
+  await data.publishQueued();
+  assert.ok(mockFileStored(first.url));
   t.mock.timers.tick(1000);
   const { baselineDeploymentId, triggeredAt } = await publishing.deploy();
   assert.ok(mockFileStored(first.url), "the old build is live until the rebuild is ready");

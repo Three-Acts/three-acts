@@ -50,23 +50,28 @@ const records: Record<string, CmsRecord[]> = cloneSeedCollections();
  */
 const MOCK_STORAGE = "/mock-storage/";
 const storedFiles = new Set<string>();
-const fileDeletions = new Map<string, number>();
+/** When each file's asset was deleted, and when the first publish after that started. */
+const fileDeletions = new Map<string, { requestedAt: number; publishedAt?: number }>();
 
 function libraryUses(url: string): boolean {
   return (records["media-library"] ?? []).some(({ values }) => values.file === url);
 }
 
-/** A file queued again moves to the new time: it was in use until then. */
+/** A file queued again moves to the new time and waits for the next publish: it was in use until then. */
 function queueAssetFile(asset: CmsRecord | undefined) {
   const url = asset?.values.file;
   if (typeof url !== "string" || !url.startsWith(MOCK_STORAGE) || libraryUses(url)) return;
-  fileDeletions.set(url, Date.now());
+  fileDeletions.set(url, { requestedAt: Date.now() });
 }
 
-/** Deletes the files of assets deleted by `liveSince`, when the live snapshot was made; a file back in the library stays. */
+function markFileDeletionsPublished(publishedAt: number) {
+  for (const entry of fileDeletions.values()) if (entry.publishedAt === undefined && entry.requestedAt <= publishedAt) entry.publishedAt = publishedAt;
+}
+
+/** Deletes the files whose first publish after the delete started by `liveSince`, when the live content was read; a file back in the library stays. */
 function collectDeletedFiles(liveSince: number) {
-  for (const [url, requestedAt] of fileDeletions) {
-    if (requestedAt > liveSince) continue;
+  for (const [url, { publishedAt }] of fileDeletions) {
+    if (publishedAt === undefined || publishedAt > liveSince) continue;
     if (!libraryUses(url)) storedFiles.delete(url);
     fileDeletions.delete(url);
   }
@@ -357,6 +362,7 @@ const backend = {
       }
 
       // Without a site to rebuild the new snapshot is live now; otherwise the READY deployment collects.
+      markFileDeletionsPublished(startedAt);
       if (!mockDeployConfigured()) collectDeletedFiles(startedAt);
       return delay({ published }, 200);
     },

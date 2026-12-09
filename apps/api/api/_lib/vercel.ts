@@ -276,12 +276,16 @@ async function fetchLatestDeployment(projectId: string): Promise<DeploymentStatu
   return toDeploymentStatus(latest);
 }
 
+/** At most this many production domains are checked; a project with more collects nothing. */
+const MAX_LIVE_DOMAINS = 10;
+
 /**
- * When the deployment the site's production domains serve now was created,
- * or undefined when that can't be told (no token or project, no domain, a
- * failed lookup). It's read from the alias, not the newest READY deployment:
- * after an Instant Rollback, or with automatic domain assignment off, a newer
- * build can be READY while an older one is live. Never throws.
+ * When the oldest deployment any of the site's production domains serves now
+ * was created, or undefined when that can't be told for every one of them
+ * (no token or project, no domain, too many, a failed lookup). It's read
+ * from the aliases, not the newest READY deployment: after an Instant
+ * Rollback, or with automatic domain assignment off, a newer build can be
+ * READY while an older one is live. Never throws.
  */
 export async function getLiveDeploymentCreatedAt(): Promise<string | undefined> {
   const token = workspaceEnv("VERCEL_TOKEN");
@@ -292,20 +296,26 @@ export async function getLiveDeploymentCreatedAt(): Promise<string | undefined> 
       const response = await fetch(buildUrl(path, params), { headers: authHeaders() });
       return response.ok ? ((await response.json()) as T) : undefined;
     };
-    const domains = await get<{ domains?: Array<{ name?: string; redirect?: string | null; gitBranch?: string | null; customEnvironmentId?: string | null }> }>(
+    const listed = await get<{ domains?: Array<{ name?: string; redirect?: string | null; gitBranch?: string | null; customEnvironmentId?: string | null }> }>(
       `/v9/projects/${encodeURIComponent(projectId)}/domains`,
       { limit: "100" }
     );
-    // Production domains: not a redirect, not tied to a branch or a custom environment. The *.vercel.app one first.
-    const production = (domains?.domains ?? []).filter(({ name, redirect, gitBranch, customEnvironmentId }) => name && !redirect && !gitBranch && !customEnvironmentId);
-    const host = (production.find(({ name }) => name?.endsWith(".vercel.app")) ?? production[0])?.name;
-    if (!host) return undefined;
-    const alias = await get<{ deploymentId?: string | null; projectId?: string | null }>(`/v4/aliases/${encodeURIComponent(host)}`, { projectId });
-    if (!alias?.deploymentId || (alias.projectId && alias.projectId !== projectId)) return undefined;
-    const deployment = await get<{ projectId?: string; readyState?: string; status?: string; createdAt?: number }>(`/v13/deployments/${encodeURIComponent(alias.deploymentId)}`);
-    if (!deployment?.createdAt || deployment.projectId !== projectId) return undefined;
-    if (normalizeState(deployment.readyState ?? deployment.status) !== "READY") return undefined;
-    return new Date(deployment.createdAt).toISOString();
+    // Production domains: not a redirect, not tied to a branch or a custom environment.
+    const hosts = (listed?.domains ?? [])
+      .filter(({ name, redirect, gitBranch, customEnvironmentId }) => name && !redirect && !gitBranch && !customEnvironmentId)
+      .map(({ name }) => name as string);
+    if (!hosts.length || hosts.length > MAX_LIVE_DOMAINS) return undefined;
+
+    const created = await Promise.all(hosts.map(async (host) => {
+      const alias = await get<{ deploymentId?: string | null }>(`/v4/aliases/${encodeURIComponent(host)}`);
+      if (!alias?.deploymentId) return undefined;
+      const deployment = await get<{ projectId?: string; readyState?: string; status?: string; createdAt?: number }>(`/v13/deployments/${encodeURIComponent(alias.deploymentId)}`);
+      // Like a lookup by id: in workspaces the deployment must be this site's.
+      if (!deployment?.createdAt || (workspacesEnabled() && deployment.projectId !== projectId)) return undefined;
+      return normalizeState(deployment.readyState ?? deployment.status) === "READY" ? deployment.createdAt : undefined;
+    }));
+    if (created.some((time) => time === undefined)) return undefined;
+    return new Date(Math.min(...(created as number[]))).toISOString();
   } catch {
     return undefined;
   }
