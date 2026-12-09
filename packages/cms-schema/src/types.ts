@@ -99,6 +99,12 @@ type FieldBase<TType extends FieldType> = {
    * editors must not be able to falsify.
    */
   readOnly?: boolean;
+  /**
+   * The editor section heading this field sits under. Collections that name
+   * sections get exactly those, in order of first appearance; fields without
+   * one are grouped by task as usual.
+   */
+  editorSection?: string;
 };
 
 export type PrimitiveField = FieldBase<Exclude<FieldType, "object" | "reference" | "select" | "slug" | "asset" | "image" | "image-gallery" | "video" | "file" | "link">> & {

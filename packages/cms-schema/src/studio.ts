@@ -44,40 +44,74 @@ export const studioCollections: CmsCollection[] = [
     tableName: "composer_examples",
     group: "Studio",
     titleField: "title",
-    description: "A guided example of the generic composer: one nested object and a repeatable list of objects with ordinary fields. This is a CMS demo, not a published page or block builder.",
+    description: "One example of every field the editor offers, grouped into the sections an editor meets them in. This is a CMS demo, not a published page or block builder.",
     fields: [
-      { key: "title", label: "Example title", type: "text", required: true },
-      { key: "summary", label: "Summary", type: "textarea", required: true, helpText: "A normal primitive field alongside the nested examples." },
-      { key: "featured", label: "Featured example", type: "boolean" },
+      { key: "title", label: "Title", type: "text", required: true, editorSection: "Content" },
+      { key: "slug", label: "Slug", type: "slug", required: true, urlPrefix: "threeacts.dev/examples/", editorSection: "Content" },
+      { key: "summary", label: "Summary", type: "textarea", helpText: "Shown on cards and in search results.", editorSection: "Content" },
+      { key: "body", label: "Body", type: "textarea", format: "rich-text", editorSection: "Content" },
+      { key: "tags", label: "Tags", type: "text", format: "tags", helpText: "Press Enter or comma to add a tag.", editorSection: "Content" },
+      {
+        key: "format",
+        label: "Format",
+        type: "select",
+        helpText: "Sets the label on the examples index.",
+        options: [{ label: "Case study", value: "case-study" }, { label: "Launch note", value: "launch-note" }, { label: "Process", value: "process" }],
+        editorSection: "Details"
+      },
+      { key: "duration", label: "Duration (weeks)", type: "number", helpText: "Whole weeks from kickoff to launch.", editorSection: "Details" },
+      { key: "publishedAt", label: "Published at", type: "datetime", required: true, helpText: "Shown as the example date; drives ordering.", editorSection: "Details" },
+      { key: "readingTime", label: "Reading time (min)", type: "number", computed: { kind: "reading-time", from: "body" }, helpText: "Calculated from the body when the item is saved.", editorSection: "Details" },
+      { key: "featured", label: "Featured", type: "boolean", helpText: "Pin to the top of the examples index.", editorSection: "Details" },
+      { key: "importedFrom", label: "Imported from", type: "text", readOnly: true, helpText: "Set by the importer.", editorSection: "Details" },
+      { key: "client", label: "Client", type: "reference", collectionId: "clients", required: true, helpText: "Choose the client this example is for.", editorSection: "Relationships" },
+      { key: "services", label: "Services", type: "reference", collectionId: "services", cardinality: "multiple", maxItems: 4, helpText: "Up to 4 services.", editorSection: "Relationships" },
+      { key: "website", label: "Website", type: "link", editorSection: "Relationships" },
+      {
+        key: "callToAction",
+        label: "Call to action",
+        type: "link",
+        helpText: "The page the button links to.",
+        pages: [{ id: "home", label: "Home", href: "/" }, { id: "work", label: "Work", href: "/work" }, { id: "contact", label: "Contact", href: "/contact" }],
+        editorSection: "Relationships"
+      },
+      { key: "coverImage", label: "Cover image", type: "image", bucket: "cms-assets", accept: "image/*", required: true, helpText: "Shown at the top of the example and on cards.", editorSection: "Media" },
+      { key: "gallery", label: "Gallery", type: "image-gallery", bucket: "cms-assets", accept: "image/*", maxItems: 8, helpText: "Up to 8 images.", editorSection: "Media" },
+      { key: "launchFilm", label: "Launch film", type: "video", bucket: "cms-assets", accept: "video/*", required: true, editorSection: "Media" },
+      { key: "pressKit", label: "Press kit", type: "file", bucket: "cms-documents", editorSection: "Media" },
+      { key: "logo", label: "Logo", type: "asset", bucket: "cms-assets", helpText: "An asset from the media library.", editorSection: "Media" },
       {
         key: "testimonial",
-        label: "Nested testimonial object",
+        label: "Testimonial",
         type: "object",
-        helpText: "One composed object. Add or edit its ordinary child fields below.",
+        helpText: "The quote shown on the example page.",
+        editorSection: "Structured content",
         fields: [
           { key: "name", label: "Name", type: "text", required: true },
           { key: "role", label: "Role", type: "text" },
           { key: "quote", label: "Quote", type: "textarea", required: true },
           { key: "rating", label: "Rating", type: "number" },
-          { key: "featured", label: "Feature this quote", type: "boolean" },
+          { key: "featured", label: "Featured", type: "boolean" },
           { key: "profile", label: "Profile link", type: "link" }
         ]
       },
       {
         key: "results",
-        label: "Repeatable result objects",
+        label: "Results",
         type: "object",
         cardinality: "multiple",
         maxItems: 5,
-        helpText: "Add several objects, each combining text, a number and context.",
+        helpText: "Up to 5 results.",
+        editorSection: "Structured content",
         fields: [
           { key: "label", label: "Result label", type: "text", required: true },
           { key: "value", label: "Change (%)", type: "number", required: true },
           { key: "context", label: "Context", type: "textarea" },
           { key: "verified", label: "Verified", type: "boolean" }
         ]
-      }
+      },
+      { key: "schemaMarkup", label: "Schema markup", type: "textarea", format: "json-ld", helpText: "JSON-LD added to the page head.", editorSection: "Structured content" }
     ],
-    listColumns: [{ key: "title", label: "Example" }, { key: "featured", label: "Featured", valueType: "boolean" }]
+    listColumns: [{ key: "title", label: "Name" }]
   }
 ];
