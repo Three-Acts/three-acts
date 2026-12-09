@@ -96,7 +96,6 @@ export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, previe
             <Button
               aria-label={isPublishing ? "Publishing site" : "Publish site"}
               className="group"
-              size="md"
               disabled={running !== null}
               render={<Popover.Trigger id={publishTriggerId} />}
             >

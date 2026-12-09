@@ -63,7 +63,7 @@ export function NotificationsPopover({ agency, navigate, onUnreadChange, unread 
       open={open}
     >
       <span className="relative">
-        <Popover.Trigger aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} className={cn(iconButtonVariants({ tone: "bare", size: "md" }), "data-popup-open:bg-cms-raised data-popup-open:text-cms-text")}>
+        <Popover.Trigger aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} className={cn(iconButtonVariants({ tone: "bare", size: "sm" }), "data-popup-open:bg-cms-raised data-popup-open:text-cms-text")}>
           <DashboardIcon name="bell" />
         </Popover.Trigger>
         {unread ? <span aria-hidden="true" className="pointer-events-none absolute left-4.25 top-1 size-2 rounded-full border border-cms-bg bg-cms-accent forced-colors:bg-[Highlight]" /> : null}
@@ -74,7 +74,7 @@ export function NotificationsPopover({ agency, navigate, onUnreadChange, unread 
           <Popover.Popup className={cn(popupClass, "w-85 max-w-viewport overflow-hidden")}>
             <div className="flex items-center justify-between border-b border-cms-line py-2 pl-3 pr-2">
               <Popover.Title className="m-0 text-ui-lg font-semibold">Notifications</Popover.Title>
-              <Button disabled={!anyUnread} onClick={() => void markAllRead()} size="md" variant="ghost">Mark all as read</Button>
+              <Button disabled={!anyUnread} onClick={() => void markAllRead()} variant="ghost">Mark all as read</Button>
             </div>
             {feed.status === "loading" ? (
               <div aria-busy="true" aria-label="Loading notifications" className="flex flex-col gap-1 p-1">

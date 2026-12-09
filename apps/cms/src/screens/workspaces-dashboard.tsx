@@ -298,8 +298,8 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
         <DirectoryHeader
           actions={canAddSite || loading || workspace?.capabilities.invite ? (
             <>
-              {workspace?.capabilities.invite ? <Button className="px-2" onClick={() => inviteDialog.show()} size="md"><User aria-hidden="true" size={13} />Invite</Button> : null}
-              {canAddSite || loading ? <Button disabled={loading} onClick={() => newSite.show()} className="px-2" size="md" variant="primary"><Plus aria-hidden="true" size={13} />New site</Button> : null}
+              {workspace?.capabilities.invite ? <Button className="px-2" onClick={() => inviteDialog.show()}><User aria-hidden="true" size={13} />Invite</Button> : null}
+              {canAddSite || loading ? <Button disabled={loading} onClick={() => newSite.show()} className="px-2" variant="primary"><Plus aria-hidden="true" size={13} />New site</Button> : null}
             </>
           ) : null}
           heading={{ kind: "workspace", name: workspace?.name, logoUrl: workspace?.logoUrl, sites: workspace?.sites.length, members: workspace?.memberCount }}
@@ -354,7 +354,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       <>
         <DirectoryHeader
           actions={canCreateWorkspace || (loading && !me) ? (
-            <Button disabled={loading} onClick={() => newWorkspace.show()} className="px-2" size="md" variant="primary"><Plus aria-hidden="true" size={13} />New workspace</Button>
+            <Button disabled={loading} onClick={() => newWorkspace.show()} className="px-2" variant="primary"><Plus aria-hidden="true" size={13} />New workspace</Button>
           ) : null}
           heading={{ kind: "title", title: "Workspaces" }}
           loading={loading}

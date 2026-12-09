@@ -8,7 +8,7 @@ type BareIconButtonProps = ComponentPropsWithRef<"button"> & {
   render?: ReactElement<Record<string, unknown>>;
   /** Set false when `render` is not a real <button> (e.g. an anchor) so Base UI adds the button semantics itself. */
   nativeButton?: boolean;
-  /** `sm` (24px) by default; `md` (28px) beside text fields. */
+  /** `sm` (28px) by default, the frames' size; `md` (32px) beside a select. */
   size?: "sm" | "md";
 };
 

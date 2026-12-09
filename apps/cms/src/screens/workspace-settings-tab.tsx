@@ -204,7 +204,7 @@ export function WorkspaceSettingsTab({ agency, failed: directoryFailed, navigate
     <>
       <TabHeader
         actions={(canEdit || !workspace) && !directoryFailed ? (
-          <Button disabled={!dirty || busy} form={formId} size="md" type="submit" variant="primary">{saving ? "Saving…" : "Save changes"}</Button>
+          <Button disabled={!dirty || busy} form={formId} type="submit" variant="primary">{saving ? "Saving…" : "Save changes"}</Button>
         ) : null}
         description={workspace?.name}
         logo={directoryFailed ? undefined : { name: workspace?.name, src: workspace?.logoUrl }}

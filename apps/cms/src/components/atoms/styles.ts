@@ -115,7 +115,8 @@ export const buttonVariants = cv({
       ghost: ["bg-transparent text-cms-muted hover:bg-cms-raised hover:text-cms-text disabled:bg-transparent disabled:text-cms-subtle data-disabled:bg-transparent data-disabled:text-cms-subtle"]
     },
     size: {
-      // Exact heights from the control tokens (theme.css): md matches a text field.
+      // Exact heights from the control tokens (theme.css). Every button in the
+      // frames is sm (28), the height of a text input; md (32) matches a select.
       sm: ["h-control-sm px-2 text-ui"],
       md: ["h-control px-2.5 text-ui"]
     }
@@ -125,8 +126,8 @@ export const buttonVariants = cv({
 
 /**
  * Square icon-only buttons. `bare` sits flat in chrome; `raised` is bevelled
- * like a button. `sm` (24px) sits beside small buttons and selects, `md`
- * (28px) beside text fields.
+ * like a button. `sm` (28px) is the frames' size, beside buttons and text
+ * inputs; `md` (32px) beside selects.
  */
 export const iconButtonVariants = cv({
   base: ["grid shrink-0 place-items-center rounded-cms transition-colors pointer-coarse:size-10 disabled:cursor-not-allowed disabled:opacity-50", focusRing],
@@ -144,13 +145,14 @@ export const iconButtonVariants = cv({
 });
 
 /**
- * Dense field control with the shared 11.5px body scale. At least one control
- * tall (`min-h-control`); single-line inputs and select triggers fix it at
- * exactly `h-control`, multi-line fields (textarea, tags) grow.
+ * Dense field control with the shared 11.5px body scale. At least one compact
+ * control tall (`min-h-control-sm`); text inputs fix it at exactly that,
+ * select triggers and pickers at `h-control`, and multi-line fields
+ * (textarea, tags) grow.
  */
 export const inputVariants = cv({
   base: [
-    "min-h-control w-full rounded-cms border border-cms-line-strong bg-cms-surface px-2 py-1 text-field text-cms-text",
+    "min-h-control-sm w-full rounded-cms border border-cms-line-strong bg-cms-surface px-2 py-1 text-field text-cms-text",
     "placeholder:text-cms-subtle",
     `${wellShadow} transition-colors`,
     "outline-cms-accent/20",
@@ -178,7 +180,7 @@ export const inputVariants = cv({
  * inside keeps its own ring) and its invalid border; the inner input is bare.
  */
 export const inputFrameClass = cn(
-  "relative flex h-control w-full min-w-0 items-center gap-1.5 rounded-cms border border-cms-line-strong bg-cms-surface px-2 text-field text-cms-text",
+  "relative flex h-control-sm w-full min-w-0 items-center gap-1.5 rounded-cms border border-cms-line-strong bg-cms-surface px-2 text-field text-cms-text",
   `${wellShadow} transition-colors`,
   // The ring follows the text input or a bare picker trigger (`data-frame-focus`), never an adornment button.
   "outline-cms-accent/20 outline-hidden has-[:is(input,[data-frame-focus]):focus-visible]:border-cms-accent has-[:is(input,[data-frame-focus]):focus-visible]:outline-3 has-[:is(input,[data-frame-focus]):focus-visible]:outline-solid has-[:is(input,[data-frame-focus]):focus-visible]:outline-offset-0",

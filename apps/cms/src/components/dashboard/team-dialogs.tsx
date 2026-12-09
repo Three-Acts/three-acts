@@ -66,6 +66,7 @@ export function InviteTeammateDialog({ agencyName, invite, onClose, onFailure, o
         />
         <FormField className="mb-0" description={teamRoleCopy[role].invite} descriptionBelow label="Role">
           <Select
+            size="sm"
             disabled={form.busy}
             onValueChange={(next) => setRole(next === "admin" ? "admin" : "editor")}
             options={[{ value: "editor", label: "Editor" }, { value: "admin", label: "Admin" }]}

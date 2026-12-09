@@ -136,7 +136,7 @@ export default function AgencySettingsTab({ agency, me, onLeaveGuard }: AgencySe
     <>
       <TabHeader
         actions={canEdit && state.status !== "error" ? (
-          <Button disabled={!dirty || saving} form={formId} size="md" type="submit" variant="primary">{saving ? "Saving…" : "Save changes"}</Button>
+          <Button disabled={!dirty || saving} form={formId} type="submit" variant="primary">{saving ? "Saving…" : "Save changes"}</Button>
         ) : null}
         description={ready?.saved.name ?? me.agency.name}
         status={state.status === "error" ? undefined : status}
@@ -280,6 +280,7 @@ function TransferOwnershipDialog({ agencyName, candidates, onClose, onFailure, o
         <p className="m-0 text-ui text-cms-muted">Choose an admin to own {agencyName}. Only the owner can transfer ownership again. You stay on the team as an admin.</p>
         <FormField className="mb-0" description={candidates.length ? "Only admins can become the owner." : "Make someone an admin on the Team tab first. Only admins can become the owner."} descriptionBelow label="New owner">
           <Select
+            size="sm"
             disabled={form.busy || !candidates.length}
             onValueChange={setPersonId}
             options={candidates.map(({ id, name }) => ({ value: id, label: name }))}

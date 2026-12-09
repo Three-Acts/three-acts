@@ -103,7 +103,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
       <fieldset aria-describedby={field.helpText ? descriptionId : undefined} className="mb-4 min-w-0 border-0 p-0 last:mb-0">
         <Legend field={field} />
         {field.helpText ? <p className="mb-2 mt-0 text-ui text-cms-subtle" id={descriptionId}>{field.helpText}</p> : null}
-        <div className={cn(inputVariants({ tone: "display" }), "gap-1.5")}>
+        <div className={cn(inputVariants({ tone: "display" }), "min-h-control gap-1.5")}>
           <meta.Icon aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} />
           <span className="sr-only">{meta.label}: </span>
           <span className="min-w-0 truncate text-cms-text">{catalogLabel || resolved.href || "No link"}</span>
@@ -216,7 +216,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
 
   const row = (
     <InputFrame
-      className="gap-0 px-0"
+      className="h-control gap-0 px-0"
       invalid={Boolean(error)}
       onDragEnter={uploads ? (event) => { if (hasFiles(event)) { event.preventDefault(); setDragging(true); } } : undefined}
       onDragLeave={uploads ? (event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false); } : undefined}

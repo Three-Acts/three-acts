@@ -104,7 +104,7 @@ export function ViewOptions<TFilter extends string, TSort extends string>({ filt
       <Popover.Trigger
         aria-label={applied ? `${label}, ${applied} applied` : label}
         data-toolbar-action="view-options"
-        render={<Button size="md" />}
+        render={<Button />}
       >
         {filter ? <Filter aria-hidden="true" size={13} /> : <ArrowUpDown aria-hidden="true" size={13} />}
         <span className={compactLabelClass}>{label}</span>
