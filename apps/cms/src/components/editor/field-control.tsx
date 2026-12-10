@@ -26,8 +26,6 @@ import { ReferenceControl } from "./reference-control";
 import { StructuredControl } from "./structured-control";
 import { MultiReferenceControl } from "./multi-reference-control";
 
-const MarkdownControl = lazy(() => import("./markdown-control").then(module => ({ default: module.MarkdownControl })));
-
 const READ_ONLY_FIELD_HINT = "Set by the site";
 const CodeEditor = lazy(() => import("../atoms/code-editor").then((module) => ({ default: module.CodeEditor })));
 // TipTap is its own chunk: only records with a rich-text field load it.
@@ -160,7 +158,6 @@ export function FieldControl(props: FieldControlProps) {
   if (field.type === "reference" && field.cardinality === "multiple") return <MultiReferenceControl error={error} field={field} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} value={String(value)} />;
   if (field.cardinality === "multiple" || field.type === "object") return <StructuredControl {...props} readOnly={fieldReadOnly} />;
   if (field.type === "reference") return <ReferenceControl error={error} excludedIds={props.referenceExcludedIds} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} />;
-  if (field.type === "markdown") return <Suspense fallback={<RichTextSkeleton />}><MarkdownControl error={error} field={field} value={String(value)} onChange={next => onUpdateValue(field.key, next)} readOnly={fieldReadOnly} /></Suspense>;
 
   if (field.type === "link") {
     return <LinkFieldControl error={error} field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />;
