@@ -1,6 +1,6 @@
 import { collectionRegistry } from "./registry";
 import { cloneSeedCollections } from "@three-acts/cms-schema/seed";
-import { CmsError, MAX_ASSET_UPLOAD_BYTES, applyComputedFields, assertReferencesKept, canCreateRecords, createValidationCollector, hasPublishWorkflow, resolveSavedStatus, isReadOnlyField, validateFieldValue, validateUniqueFieldValues, preserveReadOnlyChildren, resolveFieldPath, validateReferences } from "./types";
+import { CmsError, MAX_ASSET_UPLOAD_BYTES, applyComputedFields, assertReferencesKept, canCreateRecords, createValidationCollector, hasPublishWorkflow, importUpdateStatus, isUniqueField, matchImportRows, resolveSavedStatus, isReadOnlyField, validateFieldValue, validateUniqueFieldValues, preserveReadOnlyChildren, resolveFieldPath, serializeImageGallery, serializeImageValue, validateReferences, withoutExistingUniqueValues } from "./types";
 import type {
   AssetUploadResult,
   CmsBackend,
@@ -8,6 +8,7 @@ import type {
   CmsField,
   CmsRecord,
   CmsRecordValue,
+  ImportRecordsOptions,
   ListRecordsOptions,
   PublishStatus,
   SaveRecordOptions,
@@ -167,9 +168,10 @@ const backend = {
       return delay(undefined, 160);
     },
 
-    async importRecords(collectionId: string, rows: Array<Record<string, CmsRecordValue>>) {
-      const collection = assertCreatable(getCollection(collectionId));
-      assertSingletonCapacity(collection, rows.length);
+    async importRecords(collectionId: string, rows: Array<Record<string, CmsRecordValue>>, options?: ImportRecordsOptions) {
+      // Form submissions are site-created but `importable`: a backup can be restored.
+      const target = getCollection(collectionId);
+      const collection = target.importable ? target : assertCreatable(target);
       const imported = await Promise.all(rows.map(async (row) => {
         const base = createEmptyRecord(collection, generateId(collection.id));
         const values = { ...base.values };
@@ -187,15 +189,83 @@ const backend = {
         }
         for (const field of collection.fields) values[field.key] = preserveReadOnlyChildren(field, values[field.key], undefined);
         applyComputedFields(collection, values);
+        // A restored submission gets the id the site gives every submission, and keeps its original date.
+        let createdAt = base.createdAt;
+        if (collection.id === "form-submissions") {
+          values.submissionId = `sub_${base.id}`;
+          const received = typeof values.submittedAt === "string" ? Date.parse(values.submittedAt) : Number.NaN;
+          if (Number.isFinite(received) && received <= Date.now()) createdAt = new Date(received).toISOString();
+        }
 
         await assertValidFormats(collection, values, !hasPublishWorkflow(collection));
 
-        return { ...base, values };
+        return { ...base, createdAt, values };
       }));
 
-      validateUniqueFieldValues(collection, imported, records[collectionId] ?? []);
-      records[collectionId] = [...imported, ...(records[collectionId] ?? [])];
-      return delay(imported.map(cloneRecord), 260);
+      const kept = options?.onExisting === "skip" ? withoutExistingUniqueValues(collection, imported, records[collectionId] ?? []).kept : imported;
+      assertSingletonCapacity(collection, kept.length);
+      validateUniqueFieldValues(collection, kept, records[collectionId] ?? []);
+      if (options?.downloadImages) {
+        // The mock can't fetch, so the "downloaded" copy is the link itself, added to Assets like an upload.
+        const keptIndexes = new Set(kept.map((record) => imported.indexOf(record)));
+        for (const [index, row] of rows.entries()) {
+          if (!keptIndexes.has(index)) continue;
+          const record = imported[index];
+          for (const field of collection.fields) {
+            const url = row[field.key];
+            if ((field.type !== "image" && field.type !== "image-gallery") || typeof url !== "string" || !/^https?:\/\//i.test(url.trim())) continue;
+            const fileName = decodeURIComponent(new URL(url.trim()).pathname.split("/").filter(Boolean).pop() ?? "") || "image";
+            const image = { src: url.trim(), fileName };
+            record.values[field.key] = field.type === "image-gallery" ? serializeImageGallery([image]) : serializeImageValue(image);
+            mockLibraryAsset(url.trim(), fileName);
+          }
+        }
+      }
+      records[collectionId] = [...kept, ...(records[collectionId] ?? [])];
+      return delay(kept.map(cloneRecord), 260);
+    },
+
+    async importUpdates(collectionId: string, matchField: string, rows: Array<Record<string, CmsRecordValue>>) {
+      const collection = assertWritable(getCollection(collectionId));
+      const match = collection.fields.find((field) => field.key === matchField);
+      if (!match) {
+        throw new CmsError("validation", `${collection.label} has no ${matchField} field to match rows by.`);
+      }
+      if (!isUniqueField(match)) {
+        throw new CmsError("validation", `${collection.label} can’t match rows by ${match.label}: it isn’t unique.`);
+      }
+      const current = records[collectionId] ?? [];
+      const matches = matchImportRows(current, matchField, rows);
+      // Every row is checked before any record changes, as on the server.
+      const updates = new Map<string, Record<string, CmsRecordValue>>();
+      let unmatched = 0;
+      for (const [index, row] of rows.entries()) {
+        const record = matches[index];
+        if (!record) {
+          unmatched += 1;
+          continue;
+        }
+        const values = { ...(updates.get(record.id) ?? record.values) };
+        for (const field of collection.fields) {
+          if (field.key === matchField || !(field.key in row) || isReadOnlyField(field)) continue;
+          try {
+            values[field.key] = coerceValue(field, row[field.key]);
+          } catch (error) {
+            throw new CmsError("validation", `Import row ${index + 1}: ${error instanceof Error ? error.message : "Invalid value."}`);
+          }
+        }
+        const publishStatus = hasPublishWorkflow(collection) ? importUpdateStatus(record.publishStatus) : record.publishStatus;
+        await assertValidFormats(collection, values, !hasPublishWorkflow(collection) || publishStatus === "published" || publishStatus === "queued_to_publish");
+        updates.set(record.id, values);
+      }
+      validateUniqueFieldValues(collection, [...updates].map(([id, values]) => ({ id, values })), current);
+      const saved: CmsRecord[] = [];
+      for (const [id, values] of updates) {
+        const stored = current.find((record) => record.id === id)!;
+        const publishStatus = hasPublishWorkflow(collection) ? importUpdateStatus(stored.publishStatus) : stored.publishStatus;
+        saved.push(await backend.data.saveRecord(collectionId, { ...cloneRecord(stored), publishStatus, values }));
+      }
+      return delay({ records: saved, unmatched }, 120);
     },
 
     async publishQueued(collectionId?: string) {
@@ -389,6 +459,26 @@ function assertWritable(collection: CmsCollection) {
 }
 
 /** Enforce record-source gating: only collections editors can create into accept a create or import. */
+/** An image an import linked, added to Assets (the media library) as an upload would be. */
+function mockLibraryAsset(url: string, fileName: string) {
+  const library = collectionRegistry.find(({ id }) => id === "media-library");
+  if (!library) return;
+  const asset = createEmptyRecord(library, generateId(library.id));
+  const extension = fileName.split(".").pop()?.toLowerCase() ?? "";
+  asset.values = {
+    ...asset.values,
+    assetName: fileName,
+    altText: "",
+    license: "owned",
+    sensitive: false,
+    file: url,
+    fileType: extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : extension === "gif" ? "image/gif" : "image/jpeg",
+    fileSize: 0,
+    uploadedAt: new Date().toISOString()
+  };
+  records[library.id] = [asset, ...(records[library.id] ?? [])];
+}
+
 function assertCreatable(collection: CmsCollection): CmsCollection {
   if (!canCreateRecords(collection)) {
     throw new CmsError("forbidden", `${collection.label} records are created by the site, not the CMS.`);

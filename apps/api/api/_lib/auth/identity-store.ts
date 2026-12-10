@@ -39,6 +39,8 @@ export type NewIdentity = {
   passwordHash: string | null;
   customerId: string;
   source?: SitePersonSource;
+  /** When the account began, if earlier than now (an import keeps the old system's date). */
+  createdAt?: string;
 };
 
 export interface IdentityStore {
@@ -62,7 +64,7 @@ function newIdentity(identity: NewIdentity, email: string): Identity {
     email,
     passwordHash: identity.passwordHash,
     customerId: identity.customerId,
-    createdAt: new Date().toISOString(),
+    createdAt: identity.createdAt ?? new Date().toISOString(),
     disabledAt: null,
     lastSignedInAt: null,
     source: identity.source ?? "signed_up"
@@ -302,7 +304,8 @@ export class SupabaseIdentityStore implements IdentityStore {
         email: normalizeEmail(identity.email),
         password_hash: identity.passwordHash,
         customer_id: identity.customerId,
-        source: identity.source ?? "signed_up"
+        source: identity.source ?? "signed_up",
+        ...(identity.createdAt ? { created_at: identity.createdAt } : {})
       })
       .select(IDENTITY_COLUMNS)
       .single()

@@ -1,4 +1,4 @@
-import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus, SiteDomainAction, SitePersonAction } from "./types";
+import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, PublishStatus, SiteDomainAction, SitePersonAction, SitePersonImport } from "./types";
 
 /**
  * Wire contract for the CMS REST bridge (`apps/api/api/cms/*`), consumed by
@@ -12,6 +12,7 @@ import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, 
  *   PUT    /api/cms/collections/:collectionId/records/:recordId   body SaveRecordBody     -> CmsRecord (409 on conflict)
  *   DELETE /api/cms/collections/:collectionId/records/:recordId   -> { deleted: true }
  *   POST   /api/cms/collections/:collectionId/import              body ImportRecordsBody  -> CmsRecord[]
+ *          (with `match`: updates the records each row matches     -> ImportUpdateResult)
  *   POST   /api/cms/collections/:collectionId/assets/:fieldKey    body UploadAssetBody    -> AssetUploadResult
  *   POST   /api/cms/collections/:collectionId/assets/:fieldKey    body PrepareAssetUploadBody -> PreparedAssetUpload
  *   POST   /api/cms/collections/:collectionId/status              body SetPublishStatusBody -> CmsRecord[]
@@ -19,6 +20,8 @@ import type { AssetUploadResult, CmsRecord, CmsRecordValue, ListRecordsOptions, 
  *   GET    /api/cms/people                                        -> SitePerson[]
  *   GET    /api/cms/people/:personId                              -> SitePerson
  *   DELETE /api/cms/people/:personId                              -> { deleted: true }
+ *   POST   /api/cms/people/import                                 body ImportPeopleBody   -> ImportPeopleResult
+ *   POST   /api/cms/people/invite                                 body InvitePeopleBody   -> InvitePeopleResult
  *   POST   /api/cms/people/:personId/(disable|enable|password-reset|invite) -> SitePersonActionResult
  *   GET    /api/cms/publishing                                    -> SitePublishing
  *   POST   /api/cms/publishing/domains                            body AddDomainBody      -> SitePublishing
@@ -42,6 +45,8 @@ export const cmsApiPaths = {
   people: () => "/cms/people" as const,
   person: (personId: string) => `/cms/people/${encodeURIComponent(personId)}` as const,
   personAction: (personId: string, action: SitePersonAction) => `/cms/people/${encodeURIComponent(personId)}/${action}` as const,
+  importPeople: () => "/cms/people/import" as const,
+  invitePeople: () => "/cms/people/invite" as const,
   publishing: () => "/cms/publishing" as const,
   domains: () => "/cms/publishing/domains" as const,
   domain: (name: string) => `/cms/publishing/domains/${encodeURIComponent(name)}` as const,
@@ -57,7 +62,16 @@ export const SITE_PERSON_ACTIONS: readonly SitePersonAction[] = ["disable", "ena
 
 export type CreateRecordBody = { values?: Partial<Record<string, CmsRecordValue>> };
 export type SaveRecordBody = { record: CmsRecord; expectedModifiedAt?: string };
-export type ImportRecordsBody = { rows: Array<Record<string, CmsRecordValue>> };
+/**
+ * `onExisting: "skip"` leaves out rows whose unique values (a redirect's
+ * source path, a slug) already belong to a record, instead of refusing the
+ * import. `match` turns the import into an update: each row updates the record
+ * whose `match` field has the same value, and rows that match none are skipped.
+ * `downloadImages` stores linked images in Assets (see ImportRecordsOptions).
+ */
+export type ImportRecordsBody = { rows: Array<Record<string, CmsRecordValue>>; onExisting?: "skip"; match?: string; downloadImages?: boolean };
+export type ImportPeopleBody = { people: SitePersonImport[] };
+export type InvitePeopleBody = { ids: string[] };
 export type PublishBody = { collectionId?: string };
 export type SetPublishStatusBody = { recordIds: string[]; publishStatus: Exclude<PublishStatus, "published"> };
 type AssetUploadMetadata = { fileName: string; contentType: string; size: number };

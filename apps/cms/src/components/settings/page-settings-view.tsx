@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
+import { ExternalLink, Upload } from "lucide-react";
 import { useClientSiteOrigin } from "../../cms/backend-context";
 import type { CmsField, ImageField, PublishStatus } from "../../cms/types";
 import { applyTitleTemplate, parseSchemaMarkup } from "../../cms/types";
@@ -24,6 +24,9 @@ import {
 import type { SiteDefaults } from "./page-settings/seo";
 import { usePageSettings } from "./page-settings/use-page-settings";
 import type { SettingsViewProps } from "./index";
+import { pageSettingsImport } from "../import/area-imports";
+
+const ImportScreen = lazy(() => import("../import/import-screen").then((module) => ({ default: module.ImportScreen })));
 
 
 const noop = () => {};
@@ -42,7 +45,15 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
   // Required-but-empty errors only appear once a save has been attempted;
   // format errors (bad path, bad JSON) show as they're typed.
   const [showRequired, setShowRequired] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const editable = isEditable(collection);
+
+  async function importPages(rows: Parameters<typeof settings.importPages>[0]) {
+    const result = await settings.importPages(rows);
+    setIsImportOpen(false);
+    const notice = pageSettingsImport.notice(result.records.length, result.unmatched);
+    window.setTimeout(() => toast.push({ tone: "success", ...notice, duration: 6000 }), 0);
+  }
 
   function guard(action: () => void) {
     if (isDirty) {
@@ -128,9 +139,25 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
-      <PageList isLoading={settings.isLoading} onSelect={selectPage} pages={pages} selectedId={selectedId} />
+      <PageList isLoading={settings.isLoading} onSelect={(pageId) => (isImportOpen ? undefined : selectPage(pageId))} pages={pages} selectedId={selectedId} />
 
-      {draft ? (
+      {isImportOpen ? (
+        <Suspense fallback={<div className="flex-1" />}>
+          <ImportScreen
+            collection={collection}
+            existing={pages}
+            fieldCopy={pageSettingsImport.fieldCopy}
+            fieldKeys={pageSettingsImport.fieldKeys}
+            intro={pageSettingsImport.intro}
+            match={pageSettingsImport.match}
+            noun={pageSettingsImport.noun}
+            onClose={() => setIsImportOpen(false)}
+            onImport={importPages}
+            title={pageSettingsImport.title}
+            verb={pageSettingsImport.verb}
+          />
+        </Suspense>
+      ) : draft ? (
         <section
           aria-label={`${pageName || "Untitled page"} settings`}
           className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg"
@@ -144,7 +171,11 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
           {/* Same header as a record: the page's name and save state, then the publish actions —
               Save keeps a draft; Queue to publish / Move to draft / Unpublish / Revert to live are explicit.
               The URL is a read-only field in the form, not a chip here. */}
-          <SettingsHeader editor={{ collection, onSave: handleSave, settings }} title={pageName || "Untitled page"} />
+          <SettingsHeader
+            editor={{ collection, onSave: handleSave, settings }}
+            more={editable ? [{ label: "Import page settings", icon: <Upload aria-hidden="true" className="size-4" />, onSelect: () => guard(() => { if (isDirty) void settings.discard(); setIsImportOpen(true); }) }] : undefined}
+            title={pageName || "Untitled page"}
+          />
 
           <div className="flex min-h-0 flex-1">
             <ScrollArea className="min-h-0 min-w-0 flex-1" viewportClassName="[overflow-anchor:none]">

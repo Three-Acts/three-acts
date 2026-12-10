@@ -21,8 +21,25 @@ function normalizeHeader(value: string): string {
  * collection's title "Name", so the title field also answers to "Name" (and a
  * field named "name" to "Title").
  */
+/** Column names other tools export common fields under. */
+const FIELD_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  inventory: ["stock", "quantity", "qty"],
+  submittedAt: ["submitted", "received", "date", "created"],
+  name: ["full name", "customer name", "contact name"],
+  submittedBy: ["name", "full name"],
+  sourcePath: ["from", "old url", "old path", "source"],
+  targetUrl: ["to", "new url", "new path", "target", "destination"],
+  statusCode: ["status code", "status", "code", "type"],
+  pagePath: ["url", "path", "page url"],
+  joinedAt: ["joined", "created", "signed up", "date joined"],
+  ogTitle: ["og title", "social title"],
+  ogDescription: ["og description", "social description"],
+  ogImage: ["og image", "share image", "social image"],
+  images: ["image", "image url", "image link", "photo"]
+};
+
 function aliasesFor(field: CmsField, collection: CmsCollection): string[] {
-  const names = [field.key, field.label];
+  const names = [field.key, field.label, ...(FIELD_ALIASES[field.key] ?? [])];
   const key = normalizeHeader(field.key);
   if (field.key === collection.titleField || key === "title" || key === "name") names.push("name", "title");
   return names.map(normalizeHeader);
@@ -155,7 +172,29 @@ function csvValue(field: CmsField, value: string): CmsRecordValue {
  * collection is flagged, with the right value suggested when the CSV used the
  * target's title instead.
  */
-export function previewImport(table: CsvTable, collection: CmsCollection, mapping: ImportMapping, existing: CmsRecord[] = [], references?: ImportReferenceIndexes): {
+export type ImportPreviewOptions = {
+  /** Rewrites a cell before it's checked, by field key (a status code column to 301/302). */
+  transforms?: Readonly<Record<string, (raw: string) => string>>;
+  /**
+   * Reference fields whose missing targets the import creates (a product's
+   * category): a value matches a target's stored value or, ignoring case, its
+   * title, and one that matches neither is kept to be created, not a problem.
+   */
+  createReferences?: readonly string[];
+  /** Image fields keep a bare web address as it is, for the import to download (products). */
+  imageLinks?: boolean;
+  /** Extra checks on a whole row (an email's format), reported like any other problem. */
+  checkRow?: (row: Record<string, CmsRecordValue>) => Array<{ field: string; message: string }>;
+};
+
+export function previewImport(
+  table: CsvTable,
+  collection: CmsCollection,
+  mapping: ImportMapping,
+  existing: CmsRecord[] = [],
+  references?: ImportReferenceIndexes,
+  options: ImportPreviewOptions = {}
+): {
   rows: Array<Record<string, CmsRecordValue>>;
   issues: ImportIssue[];
   mappedFields: CmsField[];
@@ -178,7 +217,15 @@ export function previewImport(table: CsvTable, collection: CmsCollection, mappin
     }));
     for (const field of mappedFields) {
       const header = table.headers[Number(mapping[field.key])];
-      const raw = csvValue(field, source[header] ?? "");
+      const cell = source[header] ?? "";
+      const transform = options.transforms?.[field.key];
+      const raw = csvValue(field, transform && cell.trim() ? transform(cell) : cell);
+      if (options.imageLinks && (field.type === "image" || field.type === "image-gallery") && typeof raw === "string" && /^https?:\/\//i.test(raw.trim())) {
+        row[field.key] = raw.trim();
+        // The import downloads over https only, as the API does.
+        if (!/^https:\/\//i.test(raw.trim())) issues.push({ row: rowNumber, field: field.label, message: "Only https image links can be downloaded." });
+        continue;
+      }
       try {
         row[field.key] = validateFieldValue(field, raw, false);
       } catch (error) {
@@ -193,6 +240,13 @@ export function previewImport(table: CsvTable, collection: CmsCollection, mappin
             ? parseMultipleValue(row[field.key]).map(String)
             : [String(row[field.key] ?? "")];
         } catch { /* Malformed arrays were reported by shared validation above. */ }
+      }
+      if (targets && options.createReferences?.includes(field.key) && field.cardinality !== "multiple") {
+        // Matched by stored value or title; anything else becomes a new target on import.
+        const value = String(row[field.key] ?? "").trim();
+        const byTitle = value && !targets.has(value) ? [...targets].find(([, title]) => title.trim().toLowerCase() === value.toLowerCase())?.[0] : undefined;
+        if (byTitle) row[field.key] = byTitle;
+        referencedValues = [];
       }
       for (const referenced of referencedValues.filter(value => value.trim())) {
         if (targets && !targets.has(referenced)) {
@@ -235,6 +289,9 @@ export function previewImport(table: CsvTable, collection: CmsCollection, mappin
       }
     });
     if (publishable && missingRequired.length > 0) incompleteCount += 1;
+    for (const problem of options.checkRow?.(row) ?? []) {
+      if (!issues.some((issue) => issue.row === rowNumber && issue.field === problem.field)) issues.push({ row: rowNumber, ...problem });
+    }
     return row;
   });
   return { rows, issues, mappedFields, incompleteCount };

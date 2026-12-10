@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { hasPublishWorkflow, resolveSavedStatus, validateUniqueFieldValues } from "@three-acts/cms-schema";
 import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
+import type { NewRecordRow } from "./store";
 
 /** Field types whose values are matched against a free-text search term. */
 const SEARCHABLE_FIELD_TYPES = new Set(["text", "textarea", "slug"]);
@@ -111,13 +112,13 @@ export class RecordCollectionEngine {
     return record ? cloneRecord(record) : null;
   }
 
-  insert(rows: Array<{ publishStatus: PublishStatus; values: Record<string, CmsRecordValue> }>): CmsRecord[] {
+  insert(rows: NewRecordRow[]): CmsRecord[] {
     const now = new Date().toISOString();
     const inserted = rows.map(
       (row): CmsRecord => ({
         id: randomUUID(),
         publishStatus: row.publishStatus,
-        createdAt: now,
+        createdAt: row.createdAt ?? now,
         modifiedAt: now,
         values: { ...row.values },
         liveValues: null

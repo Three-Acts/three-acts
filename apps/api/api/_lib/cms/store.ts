@@ -20,6 +20,9 @@ import type { CmsCollection, CmsRecord, CmsRecordValue, ListRecordsOptions, List
  */
 export type UpdateRecordOptions = { liveValuesPatch?: Record<string, CmsRecordValue> };
 
+/** A row to insert. `createdAt` defaults to now. */
+export type NewRecordRow = { publishStatus: PublishStatus; values: Record<string, CmsRecordValue>; createdAt?: string };
+
 export interface CmsDataStore {
   readonly name: string;
 
@@ -38,11 +41,8 @@ export interface CmsDataStore {
 
   getRecord(collection: CmsCollection, recordId: string): Promise<CmsRecord | null>;
 
-  /** The store owns ids and timestamps for new rows. */
-  insertRecords(
-    collection: CmsCollection,
-    rows: Array<{ publishStatus: PublishStatus; values: Record<string, CmsRecordValue> }>
-  ): Promise<CmsRecord[]>;
+  /** The store owns ids and timestamps for new rows; a row may give its creation date (a restored submission). */
+  insertRecords(collection: CmsCollection, rows: NewRecordRow[]): Promise<CmsRecord[]>;
 
   /**
    * Persists `record` as given (the caller has already merged/validated

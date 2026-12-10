@@ -10,6 +10,7 @@ import { ConfirmDialog, rememberAssetMeta, useToast, type ToastOptions } from ".
 import { RecordEditor } from "../editor";
 import { fieldsOfError } from "../../workspace/record-session";
 import { ImportScreen } from "../import";
+import { redirectImport } from "../import/area-imports";
 import * as RecordsToolbar from "../workspace/records-toolbar";
 import { RecordTable } from "../workspace/record-table";
 import type { SettingsViewProps } from "./index";
@@ -73,8 +74,9 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
     },
     [toast]
   );
-  function notify(title: string) {
-    window.setTimeout(() => toast.push({ tone: "success", title, duration: 4000 }), 0);
+  function notify(message: string | { title: string; description: string }) {
+    const content = typeof message === "string" ? { title: message } : message;
+    window.setTimeout(() => toast.push({ tone: "success", ...content, duration: 4000 }), 0);
   }
 
   const isDirty = Boolean(draft && saved && JSON.stringify(draft.values) !== JSON.stringify(saved.values));
@@ -284,10 +286,11 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
 
   async function importRecords(rows: Array<Record<string, CmsRecordValue>>) {
     try {
-      const imported = await data.importRecords(collection.id, rows);
+      // A From path that already redirects is skipped, not refused.
+      const imported = await data.importRecords(collection.id, rows, { onExisting: "skip" });
       setRecords((current) => [...imported, ...current]);
       setIsImportOpen(false);
-      notify(`Imported ${imported.length} ${imported.length === 1 ? newLabel : collection.label.toLowerCase()}`);
+      notify(redirectImport.notice(imported.length, rows.length - imported.length));
       onSaved();
     } catch (cause) {
       // The import screen shows the refusal as a toast.
@@ -365,7 +368,18 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
           </RecordEditor.Root>
         </RecordEditor.Provider>
       ) : isImportOpen ? (
-        <ImportScreen collection={collection} onClose={() => setIsImportOpen(false)} onImport={importRecords} />
+        <ImportScreen
+          checkExisting={redirectImport.checkExisting}
+          collection={collection}
+          fieldCopy={redirectImport.fieldCopy}
+          fieldKeys={redirectImport.fieldKeys}
+          intro={redirectImport.intro}
+          noun={redirectImport.noun}
+          onClose={() => setIsImportOpen(false)}
+          onImport={importRecords}
+          title={redirectImport.title}
+          transforms={redirectImport.transforms}
+        />
       ) : (
         <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
           <RecordsToolbar.Root title={title}>

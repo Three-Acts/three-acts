@@ -1,4 +1,4 @@
-import { applyPersonAction, CmsError } from "./types";
+import { applyPersonAction, CmsError, importedPastDate, personImportProblem } from "./types";
 import type { CmsPeopleAdapter, CmsRecord, CmsRecordValue, SitePerson, SitePersonSignInMethod, SitePersonSource } from "./types";
 
 /**
@@ -58,6 +58,7 @@ const clone = (person: SitePerson): SitePerson => ({ ...person });
 /** People over the mock's own customers, read when the list is first asked for. */
 export function createMockPeople(customers: () => readonly CmsRecord[]): CmsPeopleAdapter {
   let people: SitePerson[] | null = null;
+  let nextImport = 0;
   const all = () => (people ??= seedPeople(customers()));
   const find = (personId: string) => {
     const person = all().find(({ id }) => id === personId);
@@ -78,6 +79,46 @@ export function createMockPeople(customers: () => readonly CmsRecord[]): CmsPeop
       people = all().map((person) => (person.id === personId ? next : person));
       const sends = action === "password-reset" || action === "invite";
       return delay({ person: clone(next), ...(sends ? { delivery: "email" as const } : {}) }, sends ? 600 : 240);
+    },
+    async importPeople(rows) {
+      // Checks every row first, then adds the new emails as Invited, as the API does.
+      const joinedDates = rows.map((row, index) => {
+        const problem = personImportProblem(row);
+        if (problem) throw new CmsError("validation", `Import row ${index + 1}: ${problem.message}`);
+        const joined = importedPastDate(row.joinedAt);
+        if (joined && "problem" in joined) throw new CmsError("validation", `Import row ${index + 1}: Joined ${joined.problem}.`);
+        return joined?.iso;
+      });
+      const taken = new Set(all().map(({ email }) => email.toLowerCase()));
+      const added: SitePerson[] = [];
+      let skipped = 0;
+      for (const [index, row] of rows.entries()) {
+        const email = row.email.trim().toLowerCase();
+        if (taken.has(email)) {
+          skipped += 1;
+          continue;
+        }
+        taken.add(email);
+        added.push({
+          id: `per_imp${(nextImport += 1).toString(36)}`,
+          name: row.name.trim(),
+          email,
+          ...(row.phone?.trim() ? { phone: row.phone.trim() } : {}),
+          status: "invited",
+          signInMethod: null,
+          emailVerified: null,
+          lastSignedInAt: null,
+          source: "imported",
+          createdAt: joinedDates[index] ?? new Date().toISOString()
+        });
+      }
+      people = [...added, ...all()];
+      return delay({ people: added.map(clone), skipped }, 480);
+    },
+    async invitePeople(ids) {
+      const wanted = new Set(ids);
+      const sent = all().filter((person) => wanted.has(person.id) && person.status === "invited").length;
+      return delay({ sent, delivery: "email" as const }, 700);
     }
   };
 }

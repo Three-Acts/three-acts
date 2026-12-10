@@ -1,4 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { lookup as dnsLookup, type LookupAddress } from "node:dns";
+import { request as httpsRequest } from "node:https";
+import { BlockList, isIP, type LookupFunction } from "node:net";
 import {
   CmsError,
   MAX_ASSET_UPLOAD_BYTES,
@@ -18,11 +21,20 @@ import {
   preserveReadOnlyChildren,
   resolveFieldPath,
   isUniqueField,
+  importUpdateStatus,
+  matchImportRows,
+  serializeImageGallery,
+  serializeImageValue,
+  withoutExistingUniqueValues,
   type AssetUploadResult,
   type CmsCollection,
   type CmsCollectionSummary,
+  type CmsField,
   type CmsRecord,
   type CmsRecordValue,
+  type ImportRecordsOptions,
+  type ImageValue,
+  type ImportUpdateResult,
   type ListRecordsOptions,
   type ListRecordsResult,
   type PrepareAssetUploadBody,
@@ -286,6 +298,20 @@ export async function createSystemRecord(
   return record;
 }
 
+/** `createSystemRecord` for many records at once: every one is checked, then they're inserted together. */
+export async function createSystemRecords(
+  collectionId: string,
+  rows: Array<Partial<Record<string, CmsRecordValue>>>,
+  publishStatus: PublishStatus = "not_published"
+): Promise<CmsRecord[]> {
+  if (rows.length === 0) return [];
+  const collection = getCollectionOrThrow(collectionId);
+  await assertSingletonCapacity(collection, rows.length);
+  const normalized = await Promise.all(rows.map((values) => buildRecordValues(collection, values, undefined, { enforceRequired: true, allowReadOnlyInput: true })));
+  await assertUniqueValues(collection, normalized.map((values) => ({ values })));
+  return getDataStore().insertRecords(collection, normalized.map((values) => ({ publishStatus, values })));
+}
+
 /**
  * The site's own write path for updating a record it already created (e.g.
  * decrementing inventory, aggregating a customer's order totals). Merges
@@ -389,32 +415,397 @@ export async function deleteRecord(collectionId: string, recordId: string): Prom
   }
 }
 
-export async function importRecords(collectionId: string, rows: Array<Record<string, CmsRecordValue>>): Promise<CmsRecord[]> {
-  const collection = assertCanCreate(assertWritable(getCollectionOrThrow(collectionId)));
+/** Editors import into collections they can create in, and into `importable` ones the site fills (form submissions). */
+function assertCanImport(collection: CmsCollection): CmsCollection {
+  return collection.importable ? collection : assertCanCreate(assertWritable(collection));
+}
 
+function assertImportRows(rows: unknown): asserts rows is Array<Record<string, CmsRecordValue>> {
   if (!Array.isArray(rows)) {
     throw new CmsError("validation", "rows must be an array.");
   }
   if (rows.length > MAX_IMPORT_ROWS) {
     throw new CmsError("validation", `Import is limited to ${MAX_IMPORT_ROWS} rows per request.`);
   }
+}
 
-  await assertSingletonCapacity(collection, rows.length);
+/** Names the row so a long import can be fixed without guessing. */
+function rowError(error: unknown, index: number): unknown {
+  if (isCmsError(error) && error.code === "validation") {
+    return new CmsError("validation", `Import row ${index + 1}: ${error.message}`, { details: { ...(error.details as object | undefined), row: index + 1 } });
+  }
+  return error;
+}
 
-  const prepared = await Promise.all(rows.map(async (row, index) => {
+export async function importRecords(
+  collectionId: string,
+  rows: Array<Record<string, CmsRecordValue>>,
+  options: ImportRecordsOptions = {}
+): Promise<CmsRecord[]> {
+  const collection = assertCanImport(getCollectionOrThrow(collectionId));
+  assertImportRows(rows);
+
+  const build = (source: Array<Record<string, CmsRecordValue>>) => Promise.all(source.map(async (row, index) => {
     try {
       return { publishStatus: "not_published" as const, values: await buildRecordValues(collection, { ...collection.createDefaults, ...row }, undefined, { enforceRequired: !hasPublishWorkflow(collection) }) };
     } catch (error) {
-      // Name the row so a long import can be fixed without guessing.
-      if (isCmsError(error) && error.code === "validation") {
-        throw new CmsError("validation", `Import row ${index + 1}: ${error.message}`, { details: { ...(error.details as object | undefined), row: index + 1 } });
-      }
-      throw error;
+      throw rowError(error, index);
     }
   }));
 
-  await assertUniqueValues(collection, prepared);
-  return getDataStore().insertRecords(collection, prepared);
+  // Every row is checked (linked images left out) before anything is fetched or written.
+  const links = options.downloadImages ? imageLinks(collection, rows) : [];
+  const prepared = await build(links.length ? rows.map((row, index) => withoutImageLinks(row, links, index)) : rows);
+
+  // Rows whose unique values are already taken are left out rather than refused, when asked.
+  const keep = options.onExisting === "skip" && collection.fields.some(isUniqueField)
+    ? new Set(withoutExistingUniqueValues(collection, prepared, (await getDataStore().listRecords(collection, {})).records).kept)
+    : null;
+  const keptIndexes = prepared.flatMap((item, index) => (!keep || keep.has(item) ? [index] : []));
+  let kept = keptIndexes.map((index) => prepared[index]);
+
+  await assertSingletonCapacity(collection, kept.length);
+  await assertUniqueValues(collection, kept);
+
+  let libraryRecords: CmsRecord[] = [];
+  try {
+    if (links.length) {
+      const wanted = new Set(keptIndexes);
+      const stored = await storeImageLinks(collection, links.filter((link) => wanted.has(link.row)));
+      libraryRecords = stored.libraryRecords;
+      const rebuilt = await build(rows.map((row, index) => withStoredImages(row, stored.images, links, index)));
+      kept = keptIndexes.map((index) => rebuilt[index]);
+    }
+
+    // A restored submission gets the id the site gives every submission, set before the insert so a
+    // committed import is complete, and keeps its original date as its creation date.
+    const rowsToInsert = collection.id === FORM_SUBMISSIONS
+      ? kept.map((row) => ({ ...row, createdAt: importedDate(row.values.submittedAt), values: { ...row.values, submissionId: `sub_${randomUUID()}` } }))
+      : kept;
+    return rowsToInsert.length ? await getDataStore().insertRecords(collection, rowsToInsert) : [];
+  } catch (error) {
+    // The images' library entries go with the failed import, so Assets doesn't fill with strays.
+    await removeLibraryRecords(libraryRecords);
+    throw error;
+  }
+}
+
+/** An imported date as an ISO timestamp, or undefined (now) when empty, unreadable or in the future. */
+function importedDate(value: CmsRecordValue | undefined): string | undefined {
+  if (typeof value !== "string" || !value.trim()) return undefined;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && time <= Date.now() ? new Date(time).toISOString() : undefined;
+}
+
+/** An image cell that's a bare web address, to fetch into Assets. */
+type ImageLink = { row: number; field: CmsField; url: string };
+
+function imageLinks(collection: CmsCollection, rows: Array<Record<string, CmsRecordValue>>): ImageLink[] {
+  const fields = collection.fields.filter((field) => field.type === "image" || field.type === "image-gallery");
+  return rows.flatMap((row, index) => fields.flatMap((field) => {
+    const value = row[field.key];
+    return typeof value === "string" && /^https?:\/\//i.test(value.trim()) ? [{ row: index, field, url: value.trim() }] : [];
+  }));
+}
+
+function withoutImageLinks(row: Record<string, CmsRecordValue>, links: ImageLink[], index: number): Record<string, CmsRecordValue> {
+  const next = { ...row };
+  for (const link of links) if (link.row === index) delete next[link.field.key];
+  return next;
+}
+
+function withStoredImages(
+  row: Record<string, CmsRecordValue>,
+  stored: Map<string, ImageValue>,
+  links: ImageLink[],
+  index: number
+): Record<string, CmsRecordValue> {
+  const next = withoutImageLinks(row, links, index);
+  for (const link of links) {
+    const image = link.row === index ? stored.get(link.url) : undefined;
+    if (image) next[link.field.key] = link.field.type === "image-gallery" ? serializeImageGallery([image]) : serializeImageValue(image);
+  }
+  return next;
+}
+
+const MEDIA_LIBRARY = "media-library";
+const IMAGE_FETCH_TIMEOUT_MS = 15_000;
+const IMAGE_IMPORT_DEADLINE_MS = 120_000;
+const IMAGE_FETCH_CONCURRENCY = 6;
+const MAX_IMPORT_IMAGES = 500;
+
+type StoredImageLinks = { images: Map<string, ImageValue>; libraryRecords: CmsRecord[] };
+
+/**
+ * Fetches each linked image once and stores it like an upload, a few at a
+ * time and within an overall deadline. Their media library entries (so they
+ * show in Assets) are added only once every image has arrived. A link that
+ * can't be fetched refuses the import with its row.
+ */
+async function storeImageLinks(collection: CmsCollection, links: ImageLink[]): Promise<StoredImageLinks> {
+  const unique = [...new Map(links.map((link) => [link.url, link])).values()];
+  if (unique.length > MAX_IMPORT_IMAGES) {
+    throw new CmsError("validation", `An import downloads at most ${MAX_IMPORT_IMAGES} images. Split the file and import it in parts.`);
+  }
+  const deadline = AbortSignal.timeout(IMAGE_IMPORT_DEADLINE_MS);
+  const files = await mapWithConcurrency(unique, IMAGE_FETCH_CONCURRENCY, async (link) => {
+    let file: { data: Buffer; contentType: string; fileName: string };
+    let location: ReturnType<typeof assetLocation>;
+    try {
+      file = await fetchImage(link.url, deadline);
+      location = assetLocation(collection.id, link.field.key, { mode: "prepare", fileName: file.fileName, contentType: file.contentType, size: file.data.length }, MAX_ASSET_UPLOAD_BYTES);
+    } catch (error) {
+      if (deadline.aborted) {
+        throw new CmsError("validation", `Downloading the images took longer than ${IMAGE_IMPORT_DEADLINE_MS / 60_000} minutes. Import fewer rows at a time.`);
+      }
+      const reason = error instanceof Error ? error.message : "";
+      throw new CmsError("validation", `Import row ${link.row + 1}: ${link.field.label} couldn’t be downloaded from ${link.url}. ${reason}`.trim(), {
+        details: { row: link.row + 1, field: link.field.key }
+      });
+    }
+    const uploaded = await getBlobStore().upload({ ...location, data: file.data });
+    return { link, url: uploaded.url, fileName: file.fileName, contentType: file.contentType, size: file.data.length };
+  });
+
+  const images = new Map(files.map((file) => [file.link.url, { src: file.url, fileName: file.fileName, size: file.size } satisfies ImageValue]));
+  const libraryRecords = collectionRegistry.some(({ id }) => id === MEDIA_LIBRARY)
+    ? await createSystemRecords(MEDIA_LIBRARY, files.map((file) => ({
+      assetName: file.fileName,
+      altText: "",
+      license: "owned",
+      sensitive: false,
+      file: file.url,
+      fileType: file.contentType,
+      fileSize: file.size,
+      uploadedAt: new Date().toISOString()
+    })))
+    : [];
+  return { images, libraryRecords };
+}
+
+async function removeLibraryRecords(records: CmsRecord[]): Promise<void> {
+  if (records.length === 0) return;
+  const library = getCollectionOrThrow(MEDIA_LIBRARY);
+  await Promise.allSettled(records.map((record) => getDataStore().deleteRecord(library, record.id)));
+}
+
+/** Runs `task` over `items`, at most `limit` at once; the first failure stops new work and is thrown once the rest settle. */
+async function mapWithConcurrency<T, R>(items: T[], limit: number, task: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  let failure: { error: unknown } | null = null;
+  const worker = async () => {
+    while (!failure && next < items.length) {
+      const index = next++;
+      try {
+        results[index] = await task(items[index]);
+      } catch (error) {
+        failure ??= { error };
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  if (failure) throw (failure as { error: unknown }).error;
+  return results;
+}
+
+/**
+ * Address ranges an import never fetches from: this machine, private networks,
+ * and ranges that wrap or translate them. One list per family: a single
+ * BlockList also matches IPv4 addresses against IPv4-mapped IPv6 rules.
+ */
+const privateIpv4 = new BlockList();
+for (const [network, prefix] of [
+  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12],
+  ["192.0.0.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15], ["224.0.0.0", 4], ["240.0.0.0", 4]
+] as const) privateIpv4.addSubnet(network, prefix, "ipv4");
+const privateIpv6 = new BlockList();
+for (const [network, prefix] of [
+  ["::", 127], ["64:ff9b::", 96], ["64:ff9b:1::", 48], ["2001:db8::", 32], ["2002::", 16],
+  ["fc00::", 7], ["fe80::", 10], ["fec0::", 10], ["ff00::", 8]
+] as const) privateIpv6.addSubnet(network, prefix, "ipv6");
+
+/** Whether an IP address is one an import must not reach. Anything that isn't an address counts as private. */
+export function isPrivateAddress(address: string): boolean {
+  const family = isIP(address);
+  if (family === 4) return privateIpv4.check(address, "ipv4");
+  if (family !== 6) return true;
+  // IPv4-mapped (::ffff:a.b.c.d, or in hex) reaches an IPv4 host: refused rather than unpacked.
+  if (/^::ffff:|^(0{1,4}:){5}ffff:/i.test(address)) return true;
+  return privateIpv6.check(address, "ipv6");
+}
+
+/** Host names an import never fetches from, judged by the name alone. Every resolved address is checked again on connect. */
+export function isPrivateImageHost(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, "");
+  if (isIP(host)) return isPrivateAddress(host);
+  return host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".home.arpa") || !host.includes(".");
+}
+
+class PrivateAddressError extends Error {
+  readonly code = "EPRIVATEADDRESS";
+  constructor() {
+    super("That address isn’t on the public web.");
+  }
+}
+
+/**
+ * dns.lookup that refuses a name resolving to any private address. Used as the
+ * connection's own lookup, so the address checked is the address connected to
+ * (a name can't switch to a private address between the check and the fetch).
+ */
+const publicLookup: LookupFunction = (hostname, options, callback) => {
+  dnsLookup(hostname, { ...options, all: true }, (error, addresses) => {
+    if (error) return callback(error, "", 0);
+    const list = addresses as LookupAddress[];
+    if (list.length === 0 || list.some((entry) => isPrivateAddress(entry.address))) return callback(new PrivateAddressError(), "", 0);
+    if (options.all) return callback(null, list);
+    return callback(null, list[0].address, list[0].family);
+  });
+};
+
+/** What an image request answered: its status, type, declared size and body. */
+export type ImageResponse = { status: number; contentType: string; contentLength: number | null; body: AsyncIterable<Uint8Array> & { destroy?: () => void } };
+export type ImageRequester = (url: URL, signal: AbortSignal) => Promise<ImageResponse>;
+
+/** A GET over https with the public-only lookup. Redirects aren't followed: one could point at a private address. */
+const requestPublicImage: ImageRequester = (url, signal) => new Promise((resolve, reject) => {
+  const request = httpsRequest(url, { method: "GET", lookup: publicLookup, signal, headers: { accept: "image/*" } }, (response) => {
+    const declared = response.headers["content-length"];
+    resolve({
+      status: response.statusCode ?? 0,
+      contentType: String(response.headers["content-type"] ?? ""),
+      contentLength: declared !== undefined && Number.isFinite(Number(declared)) ? Number(declared) : null,
+      body: response
+    });
+  });
+  request.on("error", reject);
+  request.end();
+});
+
+let requestImage: ImageRequester = requestPublicImage;
+
+/** Tests swap the network for a stub; call without an argument to restore it. */
+export function setImageRequesterForTests(requester?: ImageRequester): void {
+  requestImage = requester ?? requestPublicImage;
+}
+
+async function fetchImage(url: string, deadline: AbortSignal): Promise<{ data: Buffer; contentType: string; fileName: string }> {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error("It isn’t a web address.");
+  }
+  if (parsed.protocol !== "https:") throw new Error("Only https addresses are fetched.");
+  if (isPrivateImageHost(parsed.hostname)) throw new PrivateAddressError();
+
+  const signal = AbortSignal.any([AbortSignal.timeout(IMAGE_FETCH_TIMEOUT_MS), deadline]);
+  let response: ImageResponse;
+  try {
+    response = await requestImage(parsed, signal);
+  } catch (error) {
+    if (error instanceof PrivateAddressError) throw error;
+    throw new Error(signal.aborted ? "It took too long to answer." : "It couldn’t be reached.");
+  }
+
+  const limit = `It’s over the ${MAX_ASSET_UPLOAD_BYTES / (1024 * 1024)} MiB limit.`;
+  try {
+    if (response.status >= 300 && response.status < 400) throw new Error("It redirects elsewhere, and redirects aren’t followed.");
+    if (response.status < 200 || response.status >= 300) throw new Error(`The server answered ${response.status}.`);
+    const contentType = response.contentType.split(";")[0].trim().toLowerCase();
+    if (!contentType.startsWith("image/")) throw new Error("It isn’t an image.");
+    if (response.contentLength !== null && response.contentLength > MAX_ASSET_UPLOAD_BYTES) throw new Error(limit);
+    // Read with a cap: a body without a length (or with a false one) stops at the limit.
+    const chunks: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of response.body) {
+      size += chunk.length;
+      if (size > MAX_ASSET_UPLOAD_BYTES) throw new Error(limit);
+      chunks.push(Buffer.from(chunk));
+    }
+    return { data: Buffer.concat(chunks), contentType, fileName: imageFileName(parsed) };
+  } catch (error) {
+    response.body.destroy?.();
+    if (signal.aborted && !(error instanceof Error && error.message === limit)) throw new Error("It took too long to download.");
+    throw error;
+  }
+}
+
+/** The file name in an image link, readable and short enough to store. */
+function imageFileName(url: URL): string {
+  const last = url.pathname.split("/").filter(Boolean).pop() ?? "";
+  let name: string;
+  try {
+    name = decodeURIComponent(last);
+  } catch {
+    name = last;
+  }
+  name = name.trim() || "image";
+  if (name.length <= 200) return name;
+  const dot = name.lastIndexOf(".");
+  const extension = dot > 0 && name.length - dot <= 10 ? name.slice(dot) : "";
+  return name.slice(0, 200 - extension.length) + extension;
+}
+
+const FORM_SUBMISSIONS = "form-submissions";
+
+
+/**
+ * An import that updates: each row updates the record whose `matchField`
+ * value (a page's URL) matches; rows that match none are counted, not
+ * created. Only the columns a row carries change. Every row is checked before
+ * anything is written; the records then save one by one.
+ */
+export async function importUpdates(collectionId: string, matchField: string, rows: Array<Record<string, CmsRecordValue>>): Promise<ImportUpdateResult> {
+  const collection = assertWritable(getCollectionOrThrow(collectionId));
+  assertImportRows(rows);
+  const match = collection.fields.find((field) => field.key === matchField);
+  if (!match) {
+    throw new CmsError("validation", `${collection.label} has no ${matchField} field to match rows by.`);
+  }
+  // A unique field names one record per row, so an update can't fan out.
+  if (!isUniqueField(match)) {
+    throw new CmsError("validation", `${collection.label} can’t match rows by ${match.label}: it isn’t unique.`);
+  }
+
+  const store = getDataStore();
+  const { records } = await store.listRecords(collection, {});
+  const matches = matchImportRows(records, matchField, rows);
+  const updates = new Map<string, { record: CmsRecord; values: Record<string, CmsRecordValue> }>();
+  let unmatched = 0;
+  for (const [index, row] of rows.entries()) {
+    const record = matches[index];
+    if (!record) {
+      unmatched += 1;
+      continue;
+    }
+    // The URL identifies the page; an import never changes it.
+    const changes = Object.fromEntries(Object.entries(row).filter(([key]) => key !== matchField));
+    const current = updates.get(record.id)?.values ?? record.values;
+    const publishStatus = hasPublishWorkflow(collection) ? importUpdateStatus(record.publishStatus) : record.publishStatus;
+    try {
+      // The same checks the save below makes, so a bad row stops the import before anything is written.
+      const enforceRequired = !hasPublishWorkflow(collection) || publishStatus === "published" || publishStatus === "queued_to_publish";
+      const values = await buildRecordValues(collection, { ...current, ...changes }, record.values, { enforceRequired, liveValues: record.liveValues });
+      updates.set(record.id, { record, values });
+    } catch (error) {
+      throw rowError(error, index);
+    }
+  }
+
+  const planned = [...updates.values()].map(({ record, values }) => ({ ...record, values }));
+  await assertUniqueValues(collection, planned);
+  for (const { record, values } of updates.values()) {
+    await assertReferencesKept(collection, record.values, values, async (referencing) => (await store.listRecords(referencing, {})).records);
+  }
+
+  const updated: CmsRecord[] = [];
+  for (const { record, values } of updates.values()) {
+    const publishStatus = hasPublishWorkflow(collection) ? importUpdateStatus(record.publishStatus) : record.publishStatus;
+    updated.push(await saveRecord(collection.id, record.id, { ...record, publishStatus, values }, record.modifiedAt));
+  }
+  return { records: updated, unmatched };
 }
 
 function assetLocation(

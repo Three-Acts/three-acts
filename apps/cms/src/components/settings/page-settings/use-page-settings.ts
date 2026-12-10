@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCmsBackend } from "../../../cms/backend-context";
-import type { CmsCollectionSummary, CmsRecord } from "../../../cms/types";
+import type { CmsCollectionSummary, CmsRecord, CmsRecordValue, ImportUpdateResult } from "../../../cms/types";
 import { useSettingsRecord } from "../../../hooks/use-settings-record";
 import { readSiteDefaults, suggestPagePath, text } from "./seo";
 import type { SiteDefaults } from "./seo";
@@ -139,10 +139,40 @@ export function usePageSettings(collection: CmsCollectionSummary, { onDirtyChang
     }
   }
 
+  /**
+   * Updates the pages a CSV's rows match by URL (see ImportUpdateResult) and
+   * shows the result: the list and the open page take the new values.
+   */
+  async function importPages(rows: Array<Record<string, CmsRecordValue>>): Promise<ImportUpdateResult> {
+    const openId = record.draft?.id;
+    let result: ImportUpdateResult;
+    try {
+      result = await data.importUpdates(collection.id, "pagePath", rows);
+    } catch (error) {
+      // Pages save one by one, so some may have changed before the failure: show what's stored now.
+      try {
+        const next = sortPages((await data.listRecords(collection.id)).records);
+        setPages(next);
+        load(next.find((page) => page.id === openId) ?? next[0] ?? null);
+        onSavedRef.current();
+      } catch {
+        // The list catches up on its next load.
+      }
+      throw error;
+    }
+    const updated = new Map(result.records.map((page) => [page.id, page]));
+    const next = pages.map((page) => updated.get(page.id) ?? page);
+    setPages(next);
+    load(next.find((page) => page.id === openId) ?? next[0] ?? null);
+    if (result.records.length) onSavedRef.current();
+    return result;
+  }
+
   return {
     ...record,
     createPage,
     deletePage,
+    importPages,
     hasSiteSettings,
     isLoading,
     pages,

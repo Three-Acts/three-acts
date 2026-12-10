@@ -14,7 +14,7 @@ import {
   type PublishStatus
 } from "@three-acts/cms-schema";
 import { getServiceClient } from "../supabase";
-import type { CmsBlobStore, CmsDataStore, UpdateRecordOptions } from "./store";
+import type { CmsBlobStore, CmsDataStore, NewRecordRow, UpdateRecordOptions } from "./store";
 
 /** Field types whose backing column is free text and safe to `ilike` search over. */
 const SEARCHABLE_FIELD_TYPES = new Set<CmsField["type"]>(["text", "textarea", "slug"]);
@@ -216,7 +216,7 @@ export class SupabaseDataStore implements CmsDataStore {
 
   async insertRecords(
     collection: CmsCollection,
-    rows: Array<{ publishStatus: PublishStatus; values: Record<string, CmsRecordValue> }>
+    rows: NewRecordRow[]
   ): Promise<CmsRecord[]> {
     const client = this.getClient();
     const sys = systemColumnsFor(collection);
@@ -226,7 +226,7 @@ export class SupabaseDataStore implements CmsDataStore {
       ...mapRecordToRow(collection, row.values),
       [sys.publishStatus]: row.publishStatus,
       ...(hasPublishWorkflow(collection) ? { [sys.liveValues]: row.publishStatus === "published" ? row.values : null } : {}),
-      [sys.createdAt]: now,
+      [sys.createdAt]: row.createdAt ?? now,
       [sys.modifiedAt]: now
     }));
 

@@ -1,6 +1,17 @@
-import { applyPersonAction, CmsError, type CmsRecord, type SitePerson, type SitePersonAction, type SitePersonActionResult } from "@three-acts/cms-schema";
+import {
+  applyPersonAction,
+  CmsError,
+  importedPastDate,
+  personImportProblem,
+  type CmsRecord,
+  type ImportPeopleResult,
+  type InvitePeopleResult,
+  type SitePerson,
+  type SitePersonAction,
+  type SitePersonActionResult
+} from "@three-acts/cms-schema";
 import { hashPassword } from "@three-acts/auth/server";
-import { findRecords, getRecord } from "../cms/service";
+import { createSystemRecords, findRecords, getRecord } from "../cms/service";
 import { getAuthSecret } from "../auth/config";
 import { getIdentityStore, type Identity } from "../auth/identity-store";
 import { linkMatchesPassword, readAccountLink, signAccountLink, type AccountLinkPurpose } from "../auth/account-links";
@@ -87,6 +98,87 @@ export async function personAction(personId: string, action: SitePersonAction): 
       return { person, delivery };
     }
   }
+}
+
+const MAX_IMPORT_PEOPLE = 1000;
+const MAX_INVITES = 1000;
+
+/**
+ * Pre-creates accounts from a CSV: each new email gets a customer record
+ * (name, phone) and an Invited account with no password, dated from the old
+ * system when the row says when they joined. Emails that already have an
+ * account, or a customer record, are skipped; nothing is emailed. Every row is
+ * checked before anything is written.
+ */
+export async function importPeople(rows: unknown): Promise<ImportPeopleResult> {
+  if (!Array.isArray(rows)) throw new CmsError("validation", "people must be an array.");
+  if (rows.length > MAX_IMPORT_PEOPLE) throw new CmsError("validation", `Import is limited to ${MAX_IMPORT_PEOPLE} people per request.`);
+
+  const people = rows.map((row: unknown, index) => {
+    const source = (row && typeof row === "object" ? row : {}) as Record<string, unknown>;
+    const problem = personImportProblem(source);
+    if (problem) throw new CmsError("validation", `Import row ${index + 1}: ${problem.message}`, { details: { field: problem.field, row: index + 1 } });
+    const joined = importedPastDate(source.joinedAt);
+    if (joined && "problem" in joined) {
+      throw new CmsError("validation", `Import row ${index + 1}: Joined ${joined.problem}.`, { details: { field: "joinedAt", row: index + 1 } });
+    }
+    return {
+      name: String(source.name).trim(),
+      email: String(source.email).trim().toLowerCase(),
+      phone: typeof source.phone === "string" ? source.phone.trim() : "",
+      createdAt: joined?.iso
+    };
+  });
+
+  const store = getIdentityStore();
+  const [identities, customers] = await Promise.all([store.list(), findRecords("customers", () => true)]);
+  const withAccount = new Set(identities.map((identity) => identity.email.toLowerCase()));
+  // A customer with no account yet (a guest checkout, or an import that stopped part-way) gets one
+  // instead of being skipped, so running the same file again finishes the job.
+  const customerByEmail = new Map(customers.map((customer) => [text(customer.values.email).toLowerCase(), customer]));
+  const seen = new Set<string>();
+  const toLink: Array<{ person: (typeof people)[number]; customer: CmsRecord }> = [];
+  const toCreate: Array<(typeof people)[number]> = [];
+  let skipped = 0;
+  for (const person of people) {
+    // Also skips a repeat of an email earlier in the same file.
+    if (withAccount.has(person.email) || seen.has(person.email)) {
+      skipped += 1;
+      continue;
+    }
+    seen.add(person.email);
+    const customer = customerByEmail.get(person.email);
+    if (customer) toLink.push({ person, customer });
+    else toCreate.push(person);
+  }
+
+  const created = await createSystemRecords("customers", toCreate.map((person) => ({ name: person.name, email: person.email, ...(person.phone ? { phone: person.phone } : {}) })));
+  const createdByEmail = new Map(created.map((customer) => [text(customer.values.email).toLowerCase(), customer]));
+  const pairs = [...toLink, ...toCreate.map((person) => ({ person, customer: createdByEmail.get(person.email)! }))];
+  const imported: SitePerson[] = [];
+  for (const { person, customer } of pairs) {
+    const identity = await store.create({ email: person.email, passwordHash: null, customerId: customer.id, source: "imported", ...(person.createdAt ? { createdAt: person.createdAt } : {}) });
+    imported.push(toSitePerson(identity, customer));
+  }
+  return { people: imported, skipped };
+}
+
+/** Emails a claim link to each invited person. People who aren't invited any more are left out. */
+export async function invitePeople(ids: unknown): Promise<InvitePeopleResult> {
+  if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string")) throw new CmsError("validation", "ids must be an array of person ids.");
+  if (ids.length > MAX_INVITES) throw new CmsError("validation", `Invites are limited to ${MAX_INVITES} people at a time.`);
+  let sent = 0;
+  let delivery: InvitePeopleResult["delivery"] = "email";
+  for (const id of new Set(ids)) {
+    const identity = await getIdentityStore().findById(id);
+    if (!identity) continue;
+    const person = toSitePerson(identity, await customerFor(identity));
+    if (person.status !== "invited") continue;
+    delivery = await sendAccountEmail(identity, person.name, "invite");
+    if (delivery === "none") break;
+    sent += 1;
+  }
+  return { sent, delivery };
 }
 
 function siteName(): string {

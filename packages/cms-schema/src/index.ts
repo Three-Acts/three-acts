@@ -7,6 +7,7 @@ export * from "./discounts";
 export * from "./people";
 export * from "./publishing";
 export * from "./analytics";
+export * from "./imports";
 export * from "./publish-model";
 export * from "./references";
 export * from "./images";

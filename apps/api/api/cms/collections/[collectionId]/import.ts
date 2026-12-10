@@ -1,11 +1,14 @@
 import type { ImportRecordsBody } from "@three-acts/cms-schema";
 import { ApiError, ok, readJsonBody, withApi } from "../../../_lib/http";
 import { requireAuth } from "../../../_lib/auth";
-import { importRecords } from "../../../_lib/cms/service";
+import { importRecords, importUpdates } from "../../../_lib/cms/service";
 
 const readStringParam = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
 
-/** POST /api/cms/collections/:collectionId/import  body ImportRecordsBody -> CmsRecord[] */
+/**
+ * POST /api/cms/collections/:collectionId/import  body ImportRecordsBody -> CmsRecord[]
+ * With `match`, the rows update the records they match instead -> ImportUpdateResult.
+ */
 export default withApi(["POST"], async (request, response) => {
   requireAuth(request);
 
@@ -15,5 +18,13 @@ export default withApi(["POST"], async (request, response) => {
   }
 
   const body = readJsonBody<ImportRecordsBody>(request);
-  ok(response, await importRecords(collectionId, body.rows ?? []));
+  if (body.match !== undefined) {
+    if (typeof body.match !== "string" || !body.match) throw new ApiError(400, "invalid_body", "match must name a field.");
+    ok(response, await importUpdates(collectionId, body.match, body.rows ?? []));
+    return;
+  }
+  ok(response, await importRecords(collectionId, body.rows ?? [], {
+    ...(body.onExisting === "skip" ? { onExisting: "skip" } : {}),
+    ...(body.downloadImages === true ? { downloadImages: true } : {})
+  }));
 }, "required");

@@ -26,12 +26,36 @@ export type RecordListActions = {
   toggleSelectAll: (selected: boolean) => void;
   setImportOpen: (open: boolean) => void;
   deleteRecords: (ids: string[]) => Promise<void>;
-  importRecords: (rows: Array<Record<string, CmsRecordValue>>) => Promise<void>;
+  importRecords: (rows: Array<Record<string, CmsRecordValue>>, options?: ListImportOptions) => Promise<void>;
   exportRecords: (records: CmsRecord[]) => void;
   updateStatus: (status: Exclude<PublishStatus, "published">, ids?: string[]) => Promise<void>;
   dismissBulkIssue: () => void;
   /** Re-reads records and the open record (if clean) after a publish changed statuses server-side. */
   refresh: () => Promise<void>;
+};
+
+/**
+ * `onExisting: "skip"` leaves out rows whose unique values are taken (see
+ * ImportRecordsBody). `notice` words the toast once it's done, from the
+ * number imported and the number skipped.
+ */
+/** An import that failed. `refused`: the API turned it down, so nothing was saved. */
+export class ImportFailedError extends Error {
+  constructor(message: string, readonly refused: boolean) {
+    super(message);
+  }
+}
+
+/** The API answered and refused: nothing from the request was saved. */
+function isImportRefusal(error: unknown): boolean {
+  return isCmsError(error) && error.code !== "unavailable" && error.code !== "unknown";
+}
+
+export type ListImportOptions = {
+  onExisting?: "skip";
+  /** Fetch image links into Assets (see ImportRecordsOptions). */
+  downloadImages?: boolean;
+  notice?: (imported: number, skipped: number) => { title: string; description: string };
 };
 
 /** Store updaters the record session also uses (create/duplicate/save keep the list in step). */
@@ -153,26 +177,39 @@ export function createRecordList(deps: WorkspaceDeps, session: RecordSession, wr
       }
     },
 
-    async importRecords(rows) {
+    async importRecords(rows, options = {}) {
       const collection = activeCollection();
       if (!collection) return;
       const collectionId = collection.id;
 
-      // A refusal is thrown to the import screen, which shows it as a toast.
-      try {
-        const imported = await data.importRecords(collectionId, rows);
+      const refresh = async () => {
         invalidateReferenceLabels(collectionId);
         invalidateReferenceUses(collectionId);
         const { records } = await data.listRecords(collectionId);
         writer.setRecords(collectionId, records);
         await refreshCollections();
-        setList({ isImportOpen: false });
-        if (imported.length > 0) {
-          const draftNote = hasPublishWorkflow(collection) ? " — unpublished drafts" : "";
-          setNotice(`Imported ${imported.length} ${noun(imported.length)}${draftNote}.`);
-        }
+      };
+
+      // A failure is thrown to the import screen, which shows it as a toast.
+      let imported: CmsRecord[];
+      try {
+        const { onExisting, downloadImages } = options;
+        imported = await data.importRecords(collectionId, rows, onExisting || downloadImages ? { onExisting, downloadImages } : undefined);
       } catch (error) {
-        throw new Error(describeCmsError(error));
+        const refused = isImportRefusal(error);
+        // Without an answer the rows may be saved, so the list shows what's there before anyone retries.
+        if (!refused) await refresh().catch(() => undefined);
+        throw new ImportFailedError(refused ? describeCmsError(error) : `${describeCmsError(error)} Some rows may have been imported. Check the list before trying again.`, refused);
+      }
+
+      // The import is saved from here on: a list that fails to reload catches up on its next load.
+      await refresh().catch(() => undefined);
+      setList({ isImportOpen: false });
+      if (options.notice) {
+        setNotice(options.notice(imported.length, rows.length - imported.length));
+      } else if (imported.length > 0) {
+        const draftNote = hasPublishWorkflow(collection) ? " — unpublished drafts" : "";
+        setNotice(`Imported ${imported.length} ${noun(imported.length)}${draftNote}.`);
       }
     },
 
