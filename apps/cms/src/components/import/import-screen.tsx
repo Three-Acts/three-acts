@@ -22,7 +22,7 @@ import { isUniqueField, matchImportRows } from "@three-acts/cms-schema";
 import { buildReferenceLabelIndex } from "../../lib/reference-labels";
 import { hasPublishWorkflow } from "../../lib/records";
 import { cn } from "@three-acts/utils";
-import { Button, buttonVariants, fileLabelFocusRing, IconButton, inputVariants, PanelHeader, panelHeaderClass, ScrollArea, Select, useToast, type SelectOption, type ToastOptions } from "../atoms";
+import { Bar, Button, buttonVariants, fileLabelFocusRing, IconButton, inputVariants, ScrollArea, Select, useToast, type SelectOption, type ToastOptions } from "../atoms";
 import { FileDropZone, Toggle } from "../atoms/editor";
 
 /** How one field reads in this import, where it differs from the collection ("Source path" → "From"). */
@@ -417,13 +417,16 @@ export function ImportScreen({
   );
 
   const header = (actions: ReactNode, middle?: ReactNode) => (
-    <PanelHeader className="gap-2">
-      <h2 className="m-0 min-w-0 truncate text-ui-lg font-semibold text-cms-text">{title}</h2>
-      <span className="ml-auto flex shrink-0 items-center gap-2">
-        {middle}
-        {actions}
-      </span>
-    </PanelHeader>
+    <Bar
+      end={
+        <div className="flex items-center gap-2">
+          {middle}
+          {actions}
+        </div>
+      }
+      render={<header />}
+      start={<h2 className="m-0 min-w-0 truncate text-ui-lg font-semibold text-cms-text">{title}</h2>}
+    />
   );
 
   if (step === "choose" || !records || !table) {
@@ -588,10 +591,11 @@ export function ImportScreen({
       {/* Field mapping is capped at 480px; the row preview takes the rest. */}
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,30rem)_minmax(0,1fr)] text-ui">
         <section aria-labelledby={`${id}-mapping`} className="flex min-h-0 flex-col border-r border-cms-line">
-          <header className={cn(panelHeaderClass, "gap-2")}>
-            <h3 className="m-0 mr-auto text-ui font-semibold" id={`${id}-mapping`}>Field mapping</h3>
-            <Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} variant="ghost">Clear all</Button>
-          </header>
+          <Bar
+            end={<Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} variant="ghost">Clear all</Button>}
+            render={<header />}
+            start={<h3 className="m-0 text-ui font-semibold" id={`${id}-mapping`}>Field mapping</h3>}
+          />
           <ScrollArea className="flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1">
             <ul aria-label="Columns" className="m-0 list-none p-0">
               {table.headers.map((name, column) => {
@@ -635,11 +639,16 @@ export function ImportScreen({
         </section>
 
         <section aria-labelledby={`${id}-row`} className="flex min-h-0 flex-col">
-          <header className={cn(panelHeaderClass, "gap-3")}>
-            <h3 className="m-0 mr-auto text-ui font-semibold" id={`${id}-row`}>Row preview</h3>
-            <span className="tabular-nums text-cms-subtle">CSV row {rowNumber}</span>
-            <Toggle checked={isSkipped} disabled={isImporting} label="Skip this row" onChange={setSkip} />
-          </header>
+          <Bar
+            end={
+              <div className="flex items-center gap-3">
+                <span className="tabular-nums text-cms-subtle">CSV row {rowNumber}</span>
+                <Toggle checked={isSkipped} disabled={isImporting} label="Skip this row" onChange={setSkip} />
+              </div>
+            }
+            render={<header />}
+            start={<h3 className="m-0 text-ui font-semibold" id={`${id}-row`}>Row preview</h3>}
+          />
           <ScrollArea className="flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1">
             <dl className={cn("m-0", isSkipped && "opacity-50")}>
               {fields.map((field) => {

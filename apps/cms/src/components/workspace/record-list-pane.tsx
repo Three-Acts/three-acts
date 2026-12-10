@@ -4,7 +4,7 @@ import { cn } from "@three-acts/utils";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
 import { singularize } from "../../lib/format";
 import { canCreate, getRecordTitle, hasPublishWorkflow } from "../../lib/records";
-import { BareIconButton, columnHeaderClass, currentRowBarClass, insetFocusRing, PanelHeader, ScrollArea, StatusBadge, statusSummary, Tooltip } from "../atoms";
+import { BareIconButton, columnHeaderClass, currentRowBarClass, insetFocusRing, Bar, ScrollArea, StatusBadge, statusSummary, Tooltip } from "../atoms";
 
 type RecordListPaneProps = {
   collection: CmsCollectionSummary;
@@ -18,7 +18,7 @@ type RecordListPaneProps = {
 
 // The narrow list pane a record's editor opens beside: the table "collapses"
 // to its title column, so the header (40px) and column-header (32px) bands
-// land at the same heights as the full table view — see PanelHeader and
+// land at the same heights as the full table view — see Bar and
 // columnHeaderClass. Titles stay on one line, cut off with an ellipsis, and
 // publish-workflow collections show each record's status the way the page
 // list does: the compact StatusBadge (shape + colour, plus the Live marker)
@@ -32,16 +32,19 @@ export function RecordListPane({ collection, onCreate, onSelectRecord, records, 
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <PanelHeader className="justify-between">
-        <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-cms-text">{title}</h1>
-        {canCreate(collection) ? (
-          <Tooltip content={newLabel}>
-            <BareIconButton aria-label={newLabel} onClick={onCreate}>
-              <Plus size={15} />
-            </BareIconButton>
-          </Tooltip>
-        ) : null}
-      </PanelHeader>
+      <Bar
+        end={
+          canCreate(collection) ? (
+            <Tooltip content={newLabel}>
+              <BareIconButton aria-label={newLabel} onClick={onCreate}>
+                <Plus size={15} />
+              </BareIconButton>
+            </Tooltip>
+          ) : null
+        }
+        render={<header />}
+        start={<h1 className="m-0 min-w-0 truncate text-title font-semibold text-cms-text">{title}</h1>}
+      />
       <div className={cn(columnHeaderClass, "flex justify-between px-3")}>
         <span>{columnLabel}</span>
         {publishable ? <span>Status</span> : null}

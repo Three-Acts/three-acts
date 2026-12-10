@@ -15,7 +15,7 @@ import * as SitePanel from "../site/site-panel";
 import { peopleImport, peopleImportCollection } from "../import/area-imports";
 import { RecordListPane } from "../workspace/record-list-pane";
 import { RecordTable } from "../workspace/record-table";
-import * as RecordsToolbar from "../workspace/records-toolbar";
+import * as Toolbar from "../workspace/toolbar";
 import { RecordResultCount, ViewOptions, type ViewOption } from "../workspace/record-filters";
 import {
   countPeople,
@@ -301,24 +301,24 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
             <RecordListPane collection={PEOPLE_COLLECTION} onCreate={noop} onSelectRecord={setOpenId} records={rows} selectedRecordId={open.id} title={title} />
           ) : (
             <>
-              <RecordsToolbar.Root className="@container/toolbar" title={title}>
+              <Toolbar.Root kind="assets" title={title}>
                 {selected ? (
                   <>
-                    <RecordsToolbar.SelectionTitle count={selectedPeople.length} />
-                    <RecordsToolbar.Actions>
+                    <Toolbar.SelectionTitle count={selectedPeople.length} />
+                    <Toolbar.Actions>
                       {selectedPeople.length > 0 ? (
                         <>
-                          <RecordsToolbar.ExportSelected onClick={() => exportView(selectedPeople)} />
-                          <RecordsToolbar.DeleteSelected disabled={busy} onClick={() => setDeleting(selectedPeople)} />
+                          <Toolbar.ExportSelected onClick={() => exportView(selectedPeople)} />
+                          <Toolbar.DeleteSelected disabled={busy} onClick={() => setDeleting(selectedPeople)} />
                         </>
                       ) : null}
-                      <RecordsToolbar.CancelSelection onClick={() => setSelected(null)} />
-                    </RecordsToolbar.Actions>
+                      <Toolbar.CancelSelection onClick={() => setSelected(null)} />
+                    </Toolbar.Actions>
                   </>
                 ) : (
                   <>
-                    <RecordsToolbar.Title>{title}</RecordsToolbar.Title>
-                    <RecordsToolbar.BrowseActions
+                    <Toolbar.Title>{title}</Toolbar.Title>
+                    <Toolbar.BrowseActions
                       onExport={() => exportView(shown)}
                       onImport={() => {
                         setOpenId(null);
@@ -330,10 +330,10 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
                       searchPlaceholder="Search people…"
                     >
                       <ViewOptions<PeopleFilter, PeopleSort> sort={{ label: "Sort by", options: sortOptions, value: sort, defaultValue: "signed-in-desc", onChange: setSort }} />
-                    </RecordsToolbar.BrowseActions>
+                    </Toolbar.BrowseActions>
                   </>
                 )}
-              </RecordsToolbar.Root>
+              </Toolbar.Root>
               {body}
               <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3">
                 {people === null ? null : selected ? (
@@ -455,13 +455,16 @@ function PersonDetail({
           </Details>
         </EditorSection>
       </ScrollArea>
-      <Layout.Footer className="h-11 flex-nowrap justify-between gap-3 py-0">
-        <p className="m-0 min-w-0 truncate text-ui text-cms-subtle">Editors can send a password reset but never see or set a password.</p>
-        <Button className="shrink-0" disabled={busy} onClick={onDelete} variant="danger-subtle">
-          <Trash2 aria-hidden="true" size={13} />
-          Delete account
-        </Button>
-      </Layout.Footer>
+      <Layout.Footer
+        className="gap-3"
+        end={
+          <Button disabled={busy} onClick={onDelete} variant="danger-subtle">
+            <Trash2 aria-hidden="true" size={13} />
+            Delete account
+          </Button>
+        }
+        start={<p className="m-0 min-w-0 truncate text-ui text-cms-subtle">Editors can send a password reset but never see or set a password.</p>}
+      />
     </Layout.Root>
   );
 }

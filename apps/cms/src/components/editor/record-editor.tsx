@@ -7,7 +7,7 @@ import { cn } from "@three-acts/utils";
 import type { CmsField, CmsRecordValue, ImageGalleryField, PublishStatus } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { canCreate, getRecordTitle, hasPublishWorkflow, isEditable } from "../../lib/records";
-import { BareIconButton, Button, buttonVariants, ConfirmDialog, focusRing, PanelHeader, popupClass, showsLiveMarker, SplitButton, StatusPill, Tooltip, useToast, type ToastOptions } from "../atoms";
+import { BareIconButton, Bar, Button, buttonVariants, ConfirmDialog, focusRing, popupClass, showsLiveMarker, SplitButton, StatusPill, Tooltip, useToast, type ToastOptions } from "../atoms";
 import { WorkspaceContext } from "../../workspace/controller";
 import type { RecordSessionView } from "../../workspace/controller";
 import { useNavigationGuard, useOptionalNavigationGuard } from "../../workspace/navigation";
@@ -463,13 +463,13 @@ export function Scope({ children, saveShortcut = false }: { children: ReactNode;
   );
 }
 
-/** The record header: one 40px row (`h-header`), back and title on the left; save state, status and actions on the right. */
-export function Header({ className, ...props }: ComponentPropsWithRef<"header">) {
-  return <Layout.Header className={cn("h-header flex-nowrap py-0", className)} {...props} />;
+/** The record header: the editor header bar, back and title on the left; save state, status and actions on the right. */
+export function Header(props: ComponentPropsWithRef<typeof Layout.Header>) {
+  return <Layout.Header {...props} />;
 }
 
 /** Duplicate/Delete row at the foot of the editor. */
-export function Footer(props: ComponentPropsWithRef<"footer">) {
+export function Footer(props: ComponentPropsWithRef<typeof Layout.Footer>) {
   return <Layout.Footer {...props} />;
 }
 
@@ -958,10 +958,10 @@ export function Content({ children }: { children?: ReactNode }) {
 
   return (
     <Tabs.Root className="flex min-h-0 flex-1 flex-col" onValueChange={(value) => setView(String(value))} value={view}>
-      <Tabs.List aria-label="Editor view" className="flex min-h-header shrink-0 items-center gap-1 border-b border-cms-line px-3 py-1">
+      <Bar className="gap-1" render={<Tabs.List aria-label="Editor view" />}>
         <Tabs.Tab className={tabClass} value="write"><PenLine aria-hidden="true" size={13} />Write</Tabs.Tab>
         <Tabs.Tab className={tabClass} value="preview"><Eye aria-hidden="true" size={13} />Preview</Tabs.Tab>
-      </Tabs.List>
+      </Bar>
       <Tabs.Panel className={tabPanelClass} value="write"><Layout.Body>{body}</Layout.Body></Tabs.Panel>
       <Tabs.Panel className={tabPanelClass} tabIndex={-1} value="preview"><Layout.Body><Preview /></Layout.Body></Tabs.Panel>
     </Tabs.Root>
@@ -1006,13 +1006,13 @@ export function Loading() {
   const loadError = useRecordSession(selectLoadError);
   return (
     <div aria-busy={loadError ? undefined : "true"} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
-      <PanelHeader>
+      <Layout.Header>
         <Tooltip content="Back to table">
           <BareIconButton aria-label="Back to table" onClick={() => guard(() => session.select(null))}>
             <ArrowLeft size={15} />
           </BareIconButton>
         </Tooltip>
-      </PanelHeader>
+      </Layout.Header>
       <div className="grid flex-1 place-items-center p-8 text-center">
         {loadError ? (
           <div className="grid justify-items-center gap-3" role="alert">

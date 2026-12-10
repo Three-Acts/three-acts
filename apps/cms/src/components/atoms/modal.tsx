@@ -3,8 +3,9 @@ import { X } from "lucide-react";
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "@three-acts/utils";
 import { BareIconButton } from "./bare-icon-button";
+import { Bar } from "./bar";
 import { ScrollArea } from "./scroll-area";
-import { panelHeaderClass, popupClass } from "./styles";
+import { popupClass } from "./styles";
 
 type ModalProps = {
   children: ReactNode;
@@ -36,18 +37,21 @@ export function Modal({ bodyClassName, children, className, footer, onClose, ope
             className
           )}
         >
-          <header className={cn(panelHeaderClass, "justify-between")}>
-            <Dialog.Title className="text-ui-lg font-semibold">{title}</Dialog.Title>
-            <BareIconButton aria-label="Close" onClick={onClose}>
-              <X size={15} />
-            </BareIconButton>
-          </header>
+          <Bar
+            end={
+              <BareIconButton aria-label="Close" onClick={onClose}>
+                <X size={15} />
+              </BareIconButton>
+            }
+            render={<header />}
+            start={<Dialog.Title className="truncate text-ui-lg font-semibold">{title}</Dialog.Title>}
+          />
           {/* A flex viewport shrinks with the bounded dialog. A percentage height
               resolves against intrinsic content here and can cover the footer. */}
           <ScrollArea className="flex min-h-0 flex-1 flex-col overflow-hidden" viewportClassName={cn("min-h-0 h-auto flex-1 p-3 text-ui", bodyClassName)}>
             {children}
           </ScrollArea>
-          {footer ? <footer className="flex shrink-0 items-center justify-end gap-1.5 border-t border-cms-line px-3 py-2.5">{footer}</footer> : null}
+          {footer ? <Bar edge="top" end={footer} render={<footer />} /> : null}
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

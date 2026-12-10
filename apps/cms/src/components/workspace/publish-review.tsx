@@ -6,7 +6,7 @@ import { useCmsBackend } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
 import { getRecordTitle, hasPublishWorkflow } from "../../lib/records";
-import { BareIconButton, Button, popupClass, ScrollArea } from "../atoms";
+import { BareIconButton, Bar, Button, popupClass, ScrollArea } from "../atoms";
 
 type QueuedCollection = { collection: CmsCollectionSummary; records: CmsRecord[] };
 type QueueReview = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; groups: QueuedCollection[] };
@@ -71,12 +71,15 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
     <Popover.Portal>
       <Popover.Positioner align="end" className="z-60 outline-none" collisionPadding={8} side="bottom" sideOffset={8}>
         <Popover.Popup className={cn(popupClass, "flex max-h-[min(36rem,var(--available-height))] w-96 max-w-[calc(100vw-1rem)] flex-col overflow-hidden text-ui")}>
-          <header className="flex min-h-header shrink-0 items-center justify-between gap-3 border-b border-cms-line px-3 py-1">
-            <Popover.Title className="m-0 text-ui-lg font-semibold">{mode === "deployment" ? "Retry site rebuild" : "Publish site"}</Popover.Title>
-            <BareIconButton aria-label="Close publication options" onClick={onClose}>
-              <X aria-hidden="true" size={14} />
-            </BareIconButton>
-          </header>
+          <Bar
+            end={
+              <BareIconButton aria-label="Close publication options" onClick={onClose}>
+                <X aria-hidden="true" size={14} />
+              </BareIconButton>
+            }
+            render={<header />}
+            start={<Popover.Title className="m-0 text-ui-lg font-semibold">{mode === "deployment" ? "Retry site rebuild" : "Publish site"}</Popover.Title>}
+          />
           <ScrollArea className="flex min-h-0 flex-1 flex-col overflow-hidden" viewportClassName="min-h-0 h-auto flex-1 p-3">
             <div className="grid gap-3">
               <section aria-label="Publish destination" className="grid gap-1.5">
@@ -132,12 +135,18 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
               ) : null}
             </div>
           </ScrollArea>
-          <footer className="flex shrink-0 items-center justify-end gap-1.5 border-t border-cms-line px-3 py-2">
-            <Button onClick={onClose}>Cancel</Button>
-            <Button disabled={!canConfirm} onClick={() => onConfirm(mode === "deployment" ? 0 : count)} variant="primary">
-              {confirmLabel}
-            </Button>
-          </footer>
+          <Bar
+            edge="top"
+            end={
+              <>
+                <Button onClick={onClose}>Cancel</Button>
+                <Button disabled={!canConfirm} onClick={() => onConfirm(mode === "deployment" ? 0 : count)} variant="primary">
+                  {confirmLabel}
+                </Button>
+              </>
+            }
+            render={<footer />}
+          />
         </Popover.Popup>
       </Popover.Positioner>
     </Popover.Portal>

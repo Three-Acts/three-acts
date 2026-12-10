@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@three-acts/utils";
-import { focusRing, forcedCurrentClass, Logo } from "../atoms";
+import { Bar, focusRing, forcedCurrentClass, Logo } from "../atoms";
 import { linkClick, type Navigate } from "./navigation";
 
 export type DashboardTabLink = { id: string; label: string; href: string };
@@ -21,11 +21,16 @@ type DashboardTopBarProps = {
  */
 export function DashboardTopBar({ activeTab, end, homeHref, navigate, tabs }: DashboardTopBarProps) {
   return (
-    <header className="flex h-header shrink-0 items-center border-b border-cms-line-strong bg-cms-bg">
-      <a aria-label="All workspaces" className={cn("grid h-full w-9.25 shrink-0 place-items-center rounded-cms", focusRing)} href={homeHref} onClick={linkClick(homeHref, navigate)}>
-        <Logo alt="" />
-      </a>
-      <div className="flex h-full min-w-0 flex-1 items-center justify-between pl-2 pr-3">
+    <Bar
+      className="border-cms-line-strong bg-cms-bg"
+      end={end}
+      leading={
+        <a aria-label="All workspaces" className={cn("grid h-full w-9.25 place-items-center rounded-cms", focusRing)} href={homeHref} onClick={linkClick(homeHref, navigate)}>
+          <Logo alt="" />
+        </a>
+      }
+      render={<header />}
+      start={
         <nav aria-label="Dashboard" className="flex h-full items-center gap-1">
           {tabs.map((tab) => {
             const active = tab.id === activeTab;
@@ -46,8 +51,7 @@ export function DashboardTopBar({ activeTab, end, homeHref, navigate, tabs }: Da
             );
           })}
         </nav>
-        <div className="flex items-center gap-1.5">{end}</div>
-      </div>
-    </header>
+      }
+    />
   );
 }
