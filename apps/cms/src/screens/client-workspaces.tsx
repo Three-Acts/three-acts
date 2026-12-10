@@ -6,7 +6,7 @@ import { CmsBackendProvider } from "../cms/backend-context";
 import type { ResolvedCmsBackend } from "../cms/resolve-backend";
 import { WORKSPACES_PATH, sitePath, workspacePath, workspaceRoute } from "../cms/workspace-paths";
 import { ToastProvider } from "../components/atoms";
-import type { LeaveGuard } from "../components/dashboard";
+import type { LeaveGuard, Navigate } from "../components/dashboard";
 import { CmsWorkspace } from "./cms-workspace";
 import { WorkspacesDashboard, type DashboardNotice, type DirectoryWorkspace, type WorkspaceDirectory } from "./workspaces-dashboard";
 
@@ -93,10 +93,11 @@ export function ClientWorkspaces({
   }, []);
 
   /** Moves within the dashboard without reloading. Opening a site is a full page load instead, so the editor's guards cover leaving it. */
-  const navigate = useCallback((href: string) => {
+  const navigate = useCallback<Navigate>((href, options) => {
     if (href === window.location.pathname) return;
     const go = () => {
-      window.history.pushState(null, "", href);
+      if (options?.replace) window.history.replaceState(null, "", href);
+      else window.history.pushState(null, "", href);
       shownPath.current = href;
       setRoute(workspaceRoute(href));
       window.scrollTo(0, 0);
@@ -180,6 +181,7 @@ export function ClientWorkspaces({
         tab={route.type === "team" || route.type === "settings" ? route.type : undefined}
         user={user}
         workspaceSlug={route.type === "workspace" ? route.workspaceSlug : route.type === "editor" ? route.workspaceSlug : undefined}
+        workspaceTab={route.type === "workspace" ? route.tab : "overview"}
       />
     </ToastProvider>
   );

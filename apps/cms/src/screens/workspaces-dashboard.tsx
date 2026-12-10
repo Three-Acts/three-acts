@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Copy, Globe, PencilLine, Plus, Settings2, Trash2 } from "lucide-react";
+import { ArrowRight, Copy, Globe, PencilLine, Plus, Settings2, Trash2, User, Users } from "lucide-react";
 import type { AuthUser } from "@three-acts/auth";
 import type { MeView, WorkspaceCapabilities } from "@three-acts/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { copyText } from "../lib/copy-text";
 import { websiteHost } from "../lib/format";
 import type { ClientSite, ClientWorkspace } from "../cms/resolve-backend";
-import { SETTINGS_PATH, TEAM_PATH, WORKSPACES_PATH, sitePath, workspacePath } from "../cms/workspace-paths";
+import { SETTINGS_PATH, TEAM_PATH, WORKSPACES_PATH, sitePath, workspacePath, workspaceTabPath, type WorkspaceTab } from "../cms/workspace-paths";
 import { Button, ConfirmDialog } from "../components/atoms";
 import {
   CardMenu,
@@ -16,6 +16,7 @@ import {
   DirectoryCardSkeleton,
   DirectoryHeader,
   EmptyState,
+  InviteMemberDialog,
   KEPT_COPY,
   MemberRowSkeleton,
   MemberTable,
@@ -28,11 +29,15 @@ import {
   linkClick,
   useActionToasts,
   useDialog,
+  useInvitationToasts,
+  memberInvitationSentCopy,
   type DirectoryView,
   type LeaveGuard,
   type Navigate
 } from "../components/dashboard";
 import { TeamTab } from "./team-tab";
+import { WorkspaceMembersTab } from "./workspace-members-tab";
+import { WorkspaceSettingsTab } from "./workspace-settings-tab";
 
 // Settings uses the editor's field controls, so it loads with them rather than with the first screen.
 const AgencySettingsTab = lazy(() => import("./agency-settings-tab"));
@@ -57,6 +62,8 @@ type DashboardProps = {
   directory: WorkspaceDirectory;
   /** Set inside a client workspace. */
   workspaceSlug?: string;
+  /** Which of the workspace's pages is open: its sites, its members or its settings. */
+  workspaceTab: WorkspaceTab;
   /** Set on the agency's Team or Settings tab. */
   tab?: AgencyTab;
   navigate: Navigate;
@@ -89,14 +96,16 @@ function matches(query: string, ...terms: (string | undefined)[]): boolean {
 }
 
 /** The workspaces dashboard and, inside a client workspace, its sites. */
-export function WorkspacesDashboard({ agency, directory, navigate, notice, onLeaveGuard, onNoticeShown, onRetry, onSignOut, tab, updateWorkspaces, user, workspaceSlug }: DashboardProps) {
-  const { toast, settled, failure } = useActionToasts();
+export function WorkspacesDashboard({ agency, directory, navigate, notice, onLeaveGuard, onNoticeShown, onRetry, onSignOut, tab, updateWorkspaces, user, workspaceSlug, workspaceTab }: DashboardProps) {
+  const { toast, settled, failure, failed: actionFailed } = useActionToasts();
+  const invitationToasts = useInvitationToasts();
   const me = directory.me;
   const [unread, setUnread] = useState(me?.unreadNotifications ?? 0);
   const [query, setQuery] = useState("");
   const [view, setView] = useState<DirectoryView>(storedView);
   const newWorkspace = useDialog();
   const newSite = useDialog();
+  const inviteDialog = useDialog();
   const renameDialog = useDialog<DirectoryWorkspace>();
   const deleteDialog = useDialog<DirectoryWorkspace>();
   const removeDialog = useDialog<ClientSite>();
@@ -159,7 +168,11 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       await agency.deleteWorkspace(target.key);
       settled(`${target.name} couldn’t be deleted`);
       updateWorkspaces((current) => current.filter(({ key }) => key !== target.key));
-      if (workspaceSlug === target.slug) navigate(WORKSPACES_PATH);
+      if (workspaceSlug === target.slug) {
+        // Unsaved settings of a deleted workspace have nowhere to go.
+        onLeaveGuard(null);
+        navigate(WORKSPACES_PATH, { replace: true });
+      }
       toast.push({ tone: "success", title: `${target.name} deleted`, duration: 5000 });
     } catch {
       failure(`${target.name} couldn’t be deleted`, () => void deleteWorkspace(target));
@@ -186,7 +199,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
   const name = me?.person.name ?? user.name;
   const topBar = (
     <DashboardTopBar
-      activeTab={tab ?? (workspaceSlug ? "overview" : "dashboard")}
+      activeTab={tab ?? (workspaceSlug ? workspaceTab : "dashboard")}
       end={(
         <>
           {me ? <NotificationsPopover agency={agency} navigate={navigate} onUnreadChange={setUnread} unread={unread} /> : null}
@@ -196,7 +209,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       homeHref={WORKSPACES_PATH}
       navigate={navigate}
       tabs={workspaceSlug
-        ? [{ id: "overview", label: "Overview", href: workspacePath(workspaceSlug) }]
+        ? (["overview", "members", "settings"] as const).map((id) => ({ id, label: id === "overview" ? "Overview" : id === "members" ? "Members" : "Settings", href: workspaceTabPath(workspaceSlug, id) }))
         : [
           { id: "dashboard", label: "Dashboard", href: WORKSPACES_PATH },
           ...(me?.capabilities.viewTeam ? [{ id: "team", label: "Team", href: TEAM_PATH }] : []),
@@ -234,6 +247,39 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
           : <SettingsSkeleton />}
       </>
     );
+  } else if (workspaceSlug && workspaceTab === "members") {
+    content = workspace ? (
+      <WorkspaceMembersTab
+        agency={agency}
+        key={workspace.key}
+        navigate={navigate}
+        onMemberCount={(memberCount) => replace({ ...workspace, memberCount })}
+        workspace={workspace}
+      />
+    ) : (
+      <>
+        <TabHeader logo={failed ? undefined : {}} title="Members" />
+        {failed ? (
+          <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Members couldn’t load" />
+        ) : (
+          <MemberTable detailLabel="Last active" label="Members">{Array.from({ length: 4 }, (_, index) => <MemberRowSkeleton key={index} />)}</MemberTable>
+        )}
+      </>
+    );
+  } else if (workspaceSlug && workspaceTab === "settings") {
+    content = (
+      <WorkspaceSettingsTab
+        agency={agency}
+        failed={failed}
+        key={workspace?.key ?? "loading"}
+        navigate={navigate}
+        onDelete={(target) => deleteDialog.show(target)}
+        onLeaveGuard={onLeaveGuard}
+        onRetry={onRetry}
+        onSaved={replace}
+        workspace={workspace}
+      />
+    );
   } else if (workspaceSlug) {
     const sites = workspace ? [...workspace.sites].sort((a, b) => byName.compare(a.name, b.name)).filter((site) => matches(query, site.name, site.slug, site.siteUrl)) : [];
     const canAddSite = Boolean(workspace?.capabilities.manageSites);
@@ -241,8 +287,11 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
     content = (
       <>
         <DirectoryHeader
-          actions={canAddSite || loading ? (
-            <Button disabled={loading} onClick={() => newSite.show()} className="px-2" size="md" variant="primary"><Plus aria-hidden="true" size={13} />New site</Button>
+          actions={canAddSite || loading || workspace?.capabilities.invite ? (
+            <>
+              {workspace?.capabilities.invite ? <Button className="px-2" onClick={() => inviteDialog.show()} size="md"><User aria-hidden="true" size={13} />Invite</Button> : null}
+              {canAddSite || loading ? <Button disabled={loading} onClick={() => newSite.show()} className="px-2" size="md" variant="primary"><Plus aria-hidden="true" size={13} />New site</Button> : null}
+            </>
           ) : null}
           heading={{ kind: "workspace", name: workspace?.name, logoUrl: workspace?.logoUrl, sites: workspace?.sites.length, members: workspace?.memberCount }}
           loading={loading}
@@ -314,8 +363,12 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
           <ul aria-label="Workspaces" className={listClass(view)}>
             {shown.map((item) => {
               const href = workspacePath(item.slug);
-              const manage = [
+              const items = [
+                { label: "Open workspace", icon: <ArrowRight size={13} />, onSelect: () => navigate(href) },
                 ...(item.capabilities.editSettings ? [{ label: "Rename", icon: <PencilLine size={13} />, onSelect: () => renameDialog.show(item) }] : []),
+                // Members and Settings open for everyone who can open the workspace; editors see them read-only.
+                { label: "Members", icon: <Users size={13} />, onSelect: () => navigate(workspaceTabPath(item.slug, "members")) },
+                { label: "Workspace settings", icon: <Settings2 size={13} />, onSelect: () => navigate(workspaceTabPath(item.slug, "settings")) },
                 ...(item.capabilities.delete ? [{ label: "Delete workspace…", icon: <Trash2 size={13} />, danger: true, onSelect: () => deleteDialog.show(item) }] : [])
               ];
               return (
@@ -325,9 +378,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
                   key={item.key}
                   kind="workspace"
                   logoUrl={item.logoUrl}
-                  menu={manage.length ? (
-                    <CardMenu items={[{ label: "Open workspace", icon: <ArrowRight size={13} />, onSelect: () => navigate(href) }, ...manage]} label={`${item.name} actions`} />
-                  ) : null}
+                  menu={<CardMenu items={items} label={`${item.name} actions`} />}
                   name={item.name}
                   onOpen={linkClick(href, navigate)}
                   tiles={item.sites.map((site) => site.previewImageUrl)}
@@ -374,6 +425,20 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
           onFailure={(entered, retry) => failure(`${entered} couldn’t be created`, retry, KEPT_COPY)}
           open={newSite.open}
           workspace={workspace}
+        />
+      ) : null}
+      {workspace?.capabilities.invite ? (
+        <InviteMemberDialog
+          invite={async (input) => {
+            const sent = await agency.inviteMember(workspace.key, input);
+            settled("Invitation couldn’t be sent");
+            invitationToasts.sent(input.email, sent, { title: `Invitation sent to ${input.email}`, description: memberInvitationSentCopy(workspace.name, input.role) });
+          }}
+          key={`invite-${inviteDialog.key}`}
+          onClose={inviteDialog.hide}
+          onFailure={(_email, error, retry) => actionFailed("Invitation couldn’t be sent", error, retry, KEPT_COPY)}
+          open={inviteDialog.open}
+          workspaceName={workspace.name}
         />
       ) : null}
       <RenameWorkspaceDialog

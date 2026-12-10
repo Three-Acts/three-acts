@@ -32,7 +32,9 @@ import {
   workspaceCapabilities,
   type AgencyDocument,
   type Command,
-  type CommandContext
+  type CommandContext,
+  checkLogo,
+  LOGO_MAX_BYTES
 } from "./index";
 import { SAMPLE_PEOPLE as P, sampleAgency } from "./sample";
 
@@ -291,6 +293,9 @@ test("sites: admins add and remove them, slugs are never reused, websites must b
   let doc = sample();
   refused(doc, P.daniel.id, createSite, { key: "cedar-house", name: "Spring launch", slug: "spring-launch" }, "forbidden");
   refused(doc, P.hannah.id, createSite, { key: "cedar-house", name: "Journal", slug: "journal" }, "address_taken");
+  // The workspace's own Members and Settings pages share the address space with its sites.
+  refused(doc, P.hannah.id, createSite, { key: "cedar-house", name: "Settings", slug: "settings" }, "address_reserved", 409);
+  refused(doc, P.hannah.id, createSite, { key: "cedar-house", name: "Members", slug: "members" }, "address_reserved");
   refused(doc, P.hannah.id, createSite, { key: "cedar-house", name: "Spring", slug: "spring", siteUrl: "spring.example" }, "invalid");
   refused(doc, P.hannah.id, createSite, { key: "cedar-house", name: "Spring", slug: "spring", siteUrl: "http://spring.example" }, "invalid");
   refused(doc, P.hannah.id, createSite, { key: "cedar-house", name: "Spring", slug: "spring", siteUrl: "https://spring.example/path" }, "invalid");
@@ -350,4 +355,33 @@ test("slugify turns names into addresses", () => {
   assert.equal(slugify("  Café Ünïcode  "), "cafe-unicode");
   assert.equal(slugify("!!!"), "");
   assert.equal(slugify("a".repeat(60)).length, 48);
+});
+
+test("workspace logos: square PNGs of 128 px or more, square SVGs without scripts", () => {
+  const png = (width: number, height: number) => {
+    const bytes = new Uint8Array(33);
+    bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
+    const view = new DataView(bytes.buffer);
+    view.setUint32(16, width);
+    view.setUint32(20, height);
+    return bytes;
+  };
+  const svg = (source: string) => new TextEncoder().encode(source);
+  const rejected = (type: string, bytes: Uint8Array) => assert.throws(() => checkLogo(type, bytes), (error: unknown) =>
+    isAgencyError(error) && error.status === 422 && error.code === "logo_rejected" && error.field === "logo");
+
+  assert.equal(checkLogo("image/png", png(256, 256)), "image/png");
+  assert.equal(checkLogo("image/png", png(128, 128)), "image/png");
+  rejected("image/png", png(64, 64));
+  rejected("image/png", png(400, 200));
+  rejected("image/png", svg("not a png at all, just text"));
+  rejected("image/jpeg", png(256, 256));
+  rejected("image/png", new Uint8Array(LOGO_MAX_BYTES + 1));
+
+  assert.equal(checkLogo("image/svg+xml", svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg>')), "image/svg+xml");
+  assert.equal(checkLogo("image/svg+xml", svg('<?xml version="1.0"?><svg width="64" height="64"></svg>')), "image/svg+xml");
+  rejected("image/svg+xml", svg('<svg viewBox="0 0 200 50"></svg>'));
+  rejected("image/svg+xml", svg('<svg viewBox="0 0 24 24"><script>alert(1)</script></svg>'));
+  rejected("image/svg+xml", svg('<svg viewBox="0 0 24 24" onload="alert(1)"></svg>'));
+  rejected("image/svg+xml", svg("<html></html>"));
 });

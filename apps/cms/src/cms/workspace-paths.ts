@@ -27,11 +27,19 @@ export function sitePath(workspace: string, site: string): string {
   return `${workspacePath(workspace)}/${site}`;
 }
 
+/** A client workspace's own pages beside Overview. The agency reserves these as site addresses, so no site can shadow them. */
+export type WorkspaceTab = "overview" | "members" | "settings";
+const WORKSPACE_TABS = new Set<string>(["members", "settings"]);
+
+export function workspaceTabPath(workspace: string, tab: WorkspaceTab): string {
+  return tab === "overview" ? workspacePath(workspace) : `${workspacePath(workspace)}/${tab}`;
+}
+
 export type WorkspaceRoute =
   | { type: "directory" }
   | { type: "team" }
   | { type: "settings" }
-  | { type: "workspace"; workspaceSlug: string }
+  | { type: "workspace"; workspaceSlug: string; tab: WorkspaceTab }
   | { type: "editor"; workspaceSlug: string; siteSlug: string }
   | { type: "invalid" };
 
@@ -46,6 +54,8 @@ export function workspaceRoute(pathname: string): WorkspaceRoute {
 
   const slugs = path.slice(WORKSPACES_PATH.length + 1).split("/");
   if (slugs.length > 2 || slugs.some((slug) => !slugPattern.test(slug))) return { type: "invalid" };
-  const [workspaceSlug, siteSlug] = slugs;
-  return siteSlug ? { type: "editor", workspaceSlug, siteSlug } : { type: "workspace", workspaceSlug };
+  const [workspaceSlug, second] = slugs;
+  if (!second) return { type: "workspace", workspaceSlug, tab: "overview" };
+  if (WORKSPACE_TABS.has(second)) return { type: "workspace", workspaceSlug, tab: second as WorkspaceTab };
+  return { type: "editor", workspaceSlug, siteSlug: second };
 }

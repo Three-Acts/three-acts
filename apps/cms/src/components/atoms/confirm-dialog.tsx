@@ -7,6 +7,8 @@ type ConfirmDialogProps = {
   /** The way back out, e.g. "Keep editing". */
   cancelLabel?: string;
   confirmLabel?: string;
+  /** `primary` for a confirmation that isn't destructive, e.g. changing an address. */
+  confirmVariant?: "danger" | "primary";
   description: string;
   onConfirm: () => void;
   onOpenChange: (open: boolean) => void;
@@ -20,9 +22,10 @@ type ConfirmDialogProps = {
  * delete is always an explicit choice. No `initialFocus` override is set, so
  * Base UI's default lands focus on the first focusable control — Cancel, not
  * the danger button. This is the only place a solid danger fill appears — the
- * weight belongs at the point of no return.
+ * weight belongs at the point of no return. A confirmation that loses nothing
+ * (changing an address) passes `confirmVariant="primary"`.
  */
-export function ConfirmDialog({ cancelLabel = "Cancel", confirmLabel = "Delete", description, onConfirm, onOpenChange, open, title }: ConfirmDialogProps) {
+export function ConfirmDialog({ cancelLabel = "Cancel", confirmLabel = "Delete", confirmVariant = "danger", description, onConfirm, onOpenChange, open, title }: ConfirmDialogProps) {
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
@@ -42,7 +45,7 @@ export function ConfirmDialog({ cancelLabel = "Cancel", confirmLabel = "Delete",
                 onConfirm();
                 onOpenChange(false);
               }}
-              variant="danger"
+              variant={confirmVariant}
             >
               {confirmLabel}
             </Button>

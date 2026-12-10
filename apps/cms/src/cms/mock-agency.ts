@@ -6,6 +6,7 @@ import {
   applyCommand,
   canSignIn,
   changeMemberRole,
+  checkLogo,
   createSite,
   createWorkspace,
   deleteWorkspace,
@@ -38,6 +39,7 @@ import {
 } from "@three-acts/agency";
 import { sampleAgency } from "@three-acts/agency/sample";
 import { ApiRequestError } from "@three-acts/utils";
+import { readFileAsDataUrl } from "../lib/read-file";
 import type { AgencyClient } from "./agency-client";
 
 /** Long enough to see loading states, short enough not to slow anyone down. */
@@ -240,6 +242,20 @@ export function createMockAgencyClient(currentPersonId: () => string | null): Ag
       run(updateWorkspace, { key, ...patch });
       return workspaceDetailView(doc, actor(), key);
     }),
+    uploadWorkspaceLogo: async (key, file) => {
+      const [bytes, dataUrl] = await Promise.all([file.arrayBuffer(), readFileAsDataUrl(file)]);
+      return settle(() => {
+        checkLogo(file.type, new Uint8Array(bytes));
+        // The same permission check as saving settings.
+        const { key: workspaceKey } = run(updateWorkspace, { key });
+        // The mock has no file storage, so the picture stays inline in the session.
+        const next = structuredClone(doc);
+        const workspace = next.workspaces.find((candidate) => candidate.key === workspaceKey);
+        if (workspace) workspace.logoUrl = dataUrl;
+        commit(next);
+        return workspaceDetailView(doc, actor(), workspaceKey);
+      });
+    },
     deleteWorkspace: (key) => settle(() => {
       run(deleteWorkspace, { key });
     }),

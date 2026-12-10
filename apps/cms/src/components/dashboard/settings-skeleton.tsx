@@ -4,13 +4,19 @@ import { EditorSection } from "../editor/editor-section";
 /** Agency settings sections pad 24px with no side inset: the tab's column already has it. */
 export const settingsSectionClass = "px-0 py-6";
 
-/** Holds each settings section while the values load. */
-export function SettingsSkeleton() {
+type SkeletonSectionShape = { title: string; fields: string[] };
+
+const AGENCY_SECTIONS: SkeletonSectionShape[] = [
+  { title: "General", fields: ["w-140", "w-140"] },
+  { title: "Team", fields: ["w-140", "w-80"] },
+  { title: "Ownership", fields: ["w-100"] }
+];
+
+/** Holds each settings section while the values load: the agency's by default, or the sections given (field widths as classes). */
+export function SettingsSkeleton({ sections = AGENCY_SECTIONS }: { sections?: SkeletonSectionShape[] }) {
   return (
     <div aria-busy="true" aria-label="Loading settings" className="flex flex-col">
-      <SkeletonSection fields={["w-140", "w-140"]} title="General" />
-      <SkeletonSection fields={["w-140", "w-80"]} title="Team" />
-      <SkeletonSection fields={["w-100"]} title="Ownership" />
+      {sections.map((section) => <SkeletonSection fields={section.fields} key={section.title} title={section.title} />)}
     </div>
   );
 }
