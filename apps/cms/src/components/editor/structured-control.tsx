@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { GripVertical, X, Plus } from "lucide-react";
 import {
   moveValue,
   parseImageGallery,
@@ -18,17 +17,15 @@ import {
 } from "../../cms/types";
 import { getImageDimensions } from "../../lib/image-dimensions";
 import { useCmsBackend } from "../../cms/backend-context";
-import { BareIconButton, Button, FormField, rememberAssetMeta } from "../atoms";
-import { SortableList } from "../atoms/sortable-list";
+import { FormField, ListField, ListFieldCell, ListFieldEmpty, ListFieldFooter, ListFieldRow, rememberAssetMeta, useToast, type ListColumn } from "../atoms";
+import { useSortable } from "../atoms/use-sortable";
 import { FieldControl, type FieldControlProps } from "./field-control";
+import { ListCell } from "./list-cells";
+import { cellWidth, invalidCell } from "./list-field-model";
 
 function emptyValue(field: CmsField): CmsRecordValue {
   if (field.type === "object") return JSON.stringify({ id: crypto.randomUUID(), values: {} });
   return field.type === "boolean" ? false : "";
-}
-
-function objectIdentity(value: CmsRecordValue): string | undefined {
-  try { return parseObjectValue(value)?.id; } catch { return undefined; }
 }
 
 function hasValue(value: CmsRecordValue): boolean {
@@ -46,17 +43,24 @@ function parseLiveItems(field: CmsField, value: CmsRecordValue | undefined): Cms
 }
 
 type UploadField = AssetField | ImageField | VideoField | FileField | LinkField;
+/** Where focus goes once the list re-renders: a row's first (or a given) cell, a remove button, or Add. */
+type PendingFocus = { kind: "cell"; index: number; column?: number } | { kind: "remove"; index: number } | { kind: "add" };
 
+/**
+ * Objects and lists (Figma ListField): a table whose rows are the items and
+ * whose columns are an object's fields, or a grouped list of single values.
+ * A single object is a list with a maximum of one.
+ */
 export function StructuredControl(props: FieldControlProps) {
   const { collectionId, field, liveValue, onUpdateValue, readOnly, recordId, schemaPath = field.key, value } = props;
   const { storage } = useCmsBackend();
-  const [uploadState, setUploadState] = useState<{ recordId: string; busy: boolean; error: string }>({ recordId, busy: false, error: "" });
-  const busy = uploadState.recordId === recordId && uploadState.busy;
-  const error = uploadState.recordId === recordId ? uploadState.error : "";
+  const toast = useToast();
+  // The cell (item identity and child key) whose upload is in flight.
+  const [uploading, setUploading] = useState<{ recordId: string; target: string } | null>(null);
+  const busy = uploading?.recordId === recordId;
   const scopeRef = useRef({ recordId, active: true });
   const latestRef = useRef({ recordId, value });
-  const pendingFocus = useRef<string | null>(null);
-  const actionRefs = useRef(new Map<string, HTMLButtonElement | null>());
+  const pendingFocus = useRef<PendingFocus | null>(null);
   const addRef = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
     latestRef.current = { recordId, value };
@@ -79,21 +83,42 @@ export function StructuredControl(props: FieldControlProps) {
   const multiple = field.cardinality === "multiple";
   const isObject = field.type === "object";
   const itemField = multiple ? { ...field, cardinality: "single" as const, required: field.itemRequired } : field;
-  const disabled = Boolean(readOnly || busy || parseError);
+  const maxItems = multiple ? field.maxItems : 1;
+  const editable = !readOnly && !parseError;
   const change = (next: CmsRecordValue[]) => {
     onUpdateValue(field.key, multiple ? JSON.stringify(next) : next[0] ?? "");
   };
+  const rowName = (index: number) => `${field.label} row ${index + 1}`;
+  /** Focus `target` once the new list renders; dropped if the change doesn't land. */
+  const changeAndFocus = (next: CmsRecordValue[], target: PendingFocus) => {
+    pendingFocus.current = target;
+    change(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (pendingFocus.current === target) pendingFocus.current = null;
+    }));
+  };
+  const sortable = useSortable({ items, onMove: (from, to) => change(moveValue(items, from, to)), disabled: !editable || busy || items.length < 2, rowLabel: rowName });
 
+  // Runs once the list settles: after an upload, its cell is back.
   useEffect(() => {
-    const focusKey = pendingFocus.current;
-    if (focusKey === null) return;
+    const target = pendingFocus.current;
+    if (target === null || busy) return;
     pendingFocus.current = null;
     const frame = requestAnimationFrame(() => {
-      if (focusKey === "__add") addRef.current?.focus({ preventScroll: true });
-      else actionRefs.current.get(focusKey)?.focus({ preventScroll: true });
+      const rowsElement = sortable.rootRef.current;
+      // Someone moved on (e.g. to another field during an upload): leave focus there.
+      const active = document.activeElement;
+      if (active && active !== document.body && !rowsElement?.closest("[data-list-field]")?.contains(active)) return;
+      const rows = rowsElement?.querySelectorAll<HTMLElement>(":scope > [data-sort-row]");
+      const row = target.kind === "add" ? undefined : rows?.[target.index];
+      const cell = target.kind === "cell" && target.column !== undefined ? row?.querySelectorAll<HTMLElement>(":scope > [role=cell]")[target.column + (editable ? 1 : 0)] : undefined;
+      const control = target.kind === "cell"
+        ? (cell ?? row)?.querySelector<HTMLElement>(`${cell ? "" : "[role=cell]:not(:first-child) "}:is(input:not([type=file]), button):not(:disabled)`)
+        : target.kind === "remove" ? row?.querySelector<HTMLElement>("[role=cell]:last-child button") : undefined;
+      (control ?? addRef.current)?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [items]);
+  }, [busy, editable, items, sortable.rootRef]);
 
   async function upload(uploadField: UploadField, file: File, path: string, previousValue: CmsRecordValue): Promise<CmsRecordValue> {
     if (!collectionId) throw new Error("Collection unavailable for upload.");
@@ -117,165 +142,180 @@ export function StructuredControl(props: FieldControlProps) {
       : { src: result.url, ...metadata });
   }
 
-  async function runUpload(task: () => Promise<CmsRecordValue>, commit: (next: CmsRecordValue) => void) {
+  async function runUpload(target: string, task: () => Promise<CmsRecordValue>, commit: (next: CmsRecordValue) => void) {
     const scope = scopeRef.current;
     const source = latestRef.current;
-    setUploadState({ recordId: source.recordId, busy: true, error: "" });
+    setUploading({ recordId: source.recordId, target });
     try {
       const next = await task();
+      // The list can't change while it uploads (it is locked), so an unchanged
+      // value means the item and its position are still the ones uploaded to.
       if (scope.active && scopeRef.current === scope && latestRef.current.recordId === source.recordId && latestRef.current.value === source.value) {
         commit(next);
       }
     } catch (cause) {
-      if (scope.active && scopeRef.current === scope) setUploadState({ recordId: source.recordId, busy: true, error: cause instanceof Error ? cause.message : String(cause) });
+      if (scope.active && scopeRef.current === scope) {
+        toast.push({ tone: "error", title: "Couldn’t upload the file.", description: cause instanceof Error ? cause.message : String(cause) });
+      }
     } finally {
-      if (scope.active && scopeRef.current === scope) setUploadState((current) => current.recordId === source.recordId ? { ...current, busy: false } : current);
+      if (scope.active && scopeRef.current === scope) setUploading((current) => current?.recordId === source.recordId ? null : current);
     }
+  }
+
+  const childFields = isObject ? field.fields : [itemField];
+  const columns: ListColumn[] = childFields.map((child) => ({ key: child.key, label: child.label, width: cellWidth(child) }));
+  const invalid = invalidCell(field, props.error);
+
+  if (parseError) {
+    return (
+      <FormField error={props.error} description={field.helpText} label={field.label} required={!readOnly && field.required}>
+        <p className="m-0 text-ui text-cms-danger" role="alert">{parseError} The saved value was kept.</p>
+      </FormField>
+    );
   }
 
   return (
     <FormField error={props.error} description={field.helpText} label={field.label} required={!readOnly && field.required}>
-      {parseError || error ? <p className="m-0 text-ui text-cms-danger" role="alert">{parseError || error}</p> : null}
-      {busy ? <p className="m-0 text-ui text-cms-subtle" role="status">Uploading…</p> : null}
-
-      <SortableList items={items} disabled={disabled} getKey={(raw, index) => { const id = isObject ? objectIdentity(raw) : undefined; return id ? `object:${id}` : `position:${index}`; }} onMove={(from, to) => change(moveValue(items, from, to))} renderItem={(raw, index, handleProps) => {
-        let object = null;
-        if (isObject) {
-          try {
-            object = parseObjectValue(raw);
-          } catch (cause) {
-            return <p className="m-0 text-ui text-cms-danger" key={`invalid-${index}`} role="alert">Invalid structured item {index + 1}: {cause instanceof Error ? cause.message : String(cause)}</p>;
+      <span aria-live="polite" className="sr-only" role="status">{sortable.announcement}</span>
+      <ListField
+        actions={editable}
+        columns={columns}
+        footer={editable ? (
+          <ListFieldFooter
+            addAriaLabel={`Add item to ${field.label}`}
+            addDisabled={busy}
+            addRef={addRef}
+            count={items.length}
+            maxItems={maxItems}
+            onAdd={() => changeAndFocus([...items, emptyValue(itemField)], { kind: "cell", index: items.length })}
+          />
+        ) : undefined}
+        header={isObject}
+        label={field.label}
+        rowsRef={sortable.rootRef}
+      >
+        {items.length === 0 ? <ListFieldEmpty /> : items.map((raw, index) => {
+          const drag = sortable.drag;
+          const rowProps = {
+            dragging: drag?.from === index,
+            dropTarget: drag && drag.to === index && drag.from !== index ? (drag.to < drag.from ? "before" as const : "after" as const) : undefined,
+            handleProps: editable ? sortable.handleProps(index) : undefined,
+            onRemove: editable ? () => {
+              const after = items.filter((_, itemIndex) => itemIndex !== index);
+              changeAndFocus(after, after.length ? { kind: "remove", index: Math.min(index, after.length - 1) } : { kind: "add" });
+            } : undefined,
+            removeDisabled: busy,
+            removeLabel: `Remove ${rowName(index)}`
+          };
+          let object = null;
+          if (isObject) {
+            let problem = "";
+            try {
+              object = parseObjectValue(raw);
+              if (!object) problem = "This item is empty.";
+            } catch (cause) {
+              problem = cause instanceof Error ? cause.message : String(cause);
+            }
+            // Still a row, so it can be moved or removed and rows after it keep their positions.
+            if (!object) {
+              return (
+                <ListFieldRow key={`invalid-${index}`} {...rowProps}>
+                  <ListFieldCell span={Math.max(1, columns.length)}>
+                    <span className="truncate text-cms-danger" title={problem}>Item {index + 1} can’t be shown: {problem} The saved value was kept.</span>
+                  </ListFieldCell>
+                </ListFieldRow>
+              );
+            }
           }
-          if (!object) return null;
-        }
 
-        const identity = object?.id ?? `${recordId}-${field.key}-${index}`;
-        const objectList = isObject && multiple;
-        let liveObject = null;
-        if (object) {
-          try { liveObject = liveItems.map(parseObjectValue).find((candidate) => candidate?.id === object?.id) ?? null; }
-          catch { /* A corrupt live value must not make the working copy uneditable. */ }
-        }
-        const children = object
-          ? field.type === "object" ? field.fields.map((child) => ({ field: child, value: object!.values[child.key], live: liveObject?.values[child.key] })) : []
-          : [{ field: itemField, value: raw, live: liveItems[index] }];
-
-        const removeItem = () => {
-          const after = items.filter((_, itemIndex) => itemIndex !== index);
-          const focusIndex = index < after.length ? index : after.length - 1;
-          const focusIdentity = focusIndex >= 0
-            ? (isObject ? objectIdentity(after[focusIndex]) : `${recordId}-${field.key}-${focusIndex}`) ?? "__add"
-            : "__add";
-          pendingFocus.current = focusIdentity;
-          change(after);
-        };
-        const removeAction = (
-          <BareIconButton aria-label={`Remove ${field.label}${multiple ? ` item ${index + 1}` : ""}`} disabled={disabled} onClick={removeItem} ref={(node) => { actionRefs.current.set(identity, node); }}>
-            <X aria-hidden="true" size={13} />
-          </BareIconButton>
-        );
-
-        return (
-          <fieldset
-            aria-label={`${field.label}${multiple ? ` ${index + 1}` : ""}`}
-            className={objectList
-              ? "grid min-w-0 w-full gap-2 rounded-cms border border-cms-line-strong bg-cms-surface p-2"
-              : "grid min-w-0 gap-2 border-0 border-t border-cms-line p-0 pt-2"}
-            disabled={Boolean(readOnly || busy)}
-            key={identity}
-          >
-            <legend className="sr-only">{objectList ? `Item ${index + 1}` : field.label}</legend>
-            {objectList ? (
-              <div className="flex min-w-0 items-center gap-2 border-b border-cms-line pb-1.5">
-                {!readOnly ? <BareIconButton {...handleProps}><GripVertical aria-hidden="true" size={13} /></BareIconButton> : null}
-                <span className="min-w-0 flex-1 text-ui font-medium text-cms-text">Item {index + 1}</span>
-                {!readOnly ? removeAction : null}
-              </div>
-            ) : !readOnly ? (
-              <div className="flex items-center justify-between gap-2">
-                {multiple ? <BareIconButton {...handleProps}><GripVertical aria-hidden="true" size={13} /></BareIconButton> : <span />}
-                {removeAction}
-              </div>
-            ) : null}
-            {children.map(({ field: child, value: childValue, live: childLive }) => {
-              const path = object ? `${schemaPath}.${child.key}` : schemaPath;
-              const itemValue = childValue ?? "";
-              const commit = (next: CmsRecordValue) => {
-                if (object) {
-                  const current = parseObjectValue(raw);
-                  if (!current) return;
-                  change(items.map((item, itemIndex) => itemIndex === index
-                    ? JSON.stringify({ ...current, values: { ...current.values, [child.key]: next } })
-                    : item));
-                } else {
-                  change(items.map((item, itemIndex) => itemIndex === index ? next : item));
-                }
-              };
-              const uploadCurrent = (uploadField: UploadField, file: File) => {
-                void runUpload(() => upload(uploadField, file, path, itemValue), commit);
-              };
-              const childProps: FieldControlProps = {
-                ...props,
-                // Group validation is displayed once on the owning field.
-                error: undefined,
-                collectionId,
-                schemaPath: path,
-                references: undefined,
-                slugFromTitle: undefined,
-                referenceExcludedIds: field.type === "reference" && multiple ? items.flatMap((item, itemIndex) => {
-                  if (itemIndex === index) return [];
-                  const siblingValue = object ? parseObjectValue(item)?.values[child.key] : item;
-                  return siblingValue ? [String(siblingValue)] : [];
-                }) : undefined,
-                field: child,
-                fields: object && field.type === "object" ? field.fields : props.fields,
-                liveValue: childLive,
-                onUpdateValue: (_key, next) => commit(next),
-                readOnly: Boolean(readOnly || busy),
-                recordId: `${recordId}-${identity}`,
-                uploadingField: busy ? child.key : null,
-                value: childValue ?? "",
-                onAssetUpload: (uploadField, file) => uploadCurrent(uploadField, file),
-                onGalleryUpload: (_galleryField: ImageGalleryField, files) => {
-                  void runUpload(async () => {
-                    const additions = await Promise.all(files.map(async (file) =>
-                      JSON.parse(String(await upload({ ...child, type: "image" } as ImageField, file, path, itemValue)))
-                    ));
-                    return serializeImageGallery([...parseImageGallery(itemValue), ...additions]);
-                  }, commit);
-                },
-                onGalleryItemUpload: (_galleryField: ImageGalleryField, itemIndex, file) => {
-                  void runUpload(async () => {
-                    const gallery = parseImageGallery(itemValue);
-                    gallery[itemIndex] = JSON.parse(String(await upload({ ...child, type: "image" } as ImageField, file, path, itemValue)));
-                    return serializeImageGallery(gallery);
-                  }, commit);
-                }
-              };
-              return <FieldControl key={child.key} {...childProps} />;
-            })}
-
-          </fieldset>
-        );
-      }} />
-
-      {!readOnly && !parseError && (multiple || !items.length) ? (
-        <Button
-          className="justify-self-start"
-          disabled={busy || (field.maxItems !== undefined && items.length >= field.maxItems)}
-          onClick={() => {
-            const next = emptyValue(itemField);
-            const parsed = isObject ? parseObjectValue(next)?.id : `${recordId}-${field.key}-${items.length}`;
-            pendingFocus.current = parsed ?? "__add";
-            change([...items, next]);
-          }}
-          ref={addRef}
-          type="button"
-          variant="normal"
-        >
-          <Plus aria-hidden="true" size={13} /> Add {field.label}
-        </Button>
-      ) : null}
+          const identity = object?.id ?? `${recordId}-${field.key}-${index}`;
+          let liveObject = null;
+          if (object) {
+            try { liveObject = liveItems.map(parseObjectValue).find((candidate) => candidate?.id === object?.id) ?? null; }
+            catch { /* A corrupt live value must not make the working copy uneditable. */ }
+          }
+          const children = object && field.type === "object"
+            ? field.fields.map((child) => ({ field: child, value: object!.values[child.key], live: liveObject?.values[child.key] }))
+            : [{ field: itemField, value: raw, live: liveItems[index] }];
+          return (
+            <ListFieldRow key={object ? `object:${object.id}` : `position:${index}`} {...rowProps}>
+              {children.map(({ field: child, value: childValue, live: childLive }, column) => {
+                const path = object ? `${schemaPath}.${child.key}` : schemaPath;
+                const itemValue = childValue ?? "";
+                const target = `${identity}:${child.key}`;
+                const commit = (next: CmsRecordValue) => {
+                  if (object) {
+                    const current = parseObjectValue(raw);
+                    if (!current) return;
+                    change(items.map((item, itemIndex) => itemIndex === index
+                      ? JSON.stringify({ ...current, values: { ...current.values, [child.key]: next } })
+                      : item));
+                  } else {
+                    change(items.map((item, itemIndex) => itemIndex === index ? next : item));
+                  }
+                };
+                const uploadCurrent = (uploadField: UploadField, file: File) => {
+                  void runUpload(target, () => upload(uploadField, file, path, itemValue), commit);
+                };
+                const cellLabel = isObject ? `${child.label}, row ${index + 1}` : `${field.label} ${index + 1}`;
+                const childProps: FieldControlProps = {
+                  ...props,
+                  // Group validation is displayed once on the owning field.
+                  error: undefined,
+                  collectionId,
+                  schemaPath: path,
+                  references: undefined,
+                  slugFromTitle: undefined,
+                  referenceExcludedIds: field.type === "reference" && multiple ? items.flatMap((item, itemIndex) => {
+                    if (itemIndex === index) return [];
+                    const siblingValue = object ? parseObjectValue(item)?.values[child.key] : item;
+                    return siblingValue ? [String(siblingValue)] : [];
+                  }) : undefined,
+                  field: child,
+                  fields: object && field.type === "object" ? field.fields : props.fields,
+                  liveValue: childLive,
+                  onUpdateValue: (_key, next) => commit(next),
+                  readOnly: Boolean(readOnly || busy),
+                  recordId: `${recordId}-${identity}`,
+                  uploadingField: uploading?.target === target ? child.key : null,
+                  value: itemValue,
+                  onAssetUpload: (uploadField, file) => uploadCurrent(uploadField, file),
+                  onGalleryUpload: (_galleryField: ImageGalleryField, files) => {
+                    void runUpload(target, async () => {
+                      const additions = await Promise.all(files.map(async (file) =>
+                        JSON.parse(String(await upload({ ...child, type: "image" } as ImageField, file, path, itemValue)))
+                      ));
+                      return serializeImageGallery([...parseImageGallery(itemValue), ...additions]);
+                    }, commit);
+                  },
+                  onGalleryItemUpload: (_galleryField: ImageGalleryField, itemIndex, file) => {
+                    void runUpload(target, async () => {
+                      const gallery = parseImageGallery(itemValue);
+                      gallery[itemIndex] = JSON.parse(String(await upload({ ...child, type: "image" } as ImageField, file, path, itemValue)));
+                      return serializeImageGallery(gallery);
+                    }, commit);
+                  }
+                };
+                return (
+                  <ListCell
+                    field={child}
+                    invalid={invalid?.index === index && (invalid.key === null || invalid.key === child.key) ? props.error : undefined}
+                    key={child.key}
+                    label={cellLabel}
+                    onChange={commit}
+                    onImageFile={(file) => uploadCurrent(child as ImageField, file)}
+                    onKeepFocus={() => { pendingFocus.current = { kind: "cell", index, column }; }}
+                    readOnly={Boolean(readOnly || busy)}
+                    renderEditor={() => <FieldControl {...childProps} />}
+                    uploading={uploading?.target === target}
+                    value={childValue}
+                  />
+                );
+              })}
+            </ListFieldRow>
+          );
+        })}
+      </ListField>
     </FormField>
   );
 }
