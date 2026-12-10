@@ -28,7 +28,7 @@ const DUPLICATE_NOTICE_MS = 2000;
  * text input is a Base UI Field control, so a surrounding `FormField`
  * labels and describes it.
  */
-export function TagInput({ disabled, value, onChange, placeholder = "Add a tagâ€¦", readOnly, required }: TagInputProps) {
+export function TagInput({ disabled, value, onChange, placeholder = "Add a tag", readOnly, required }: TagInputProps) {
   const tags = parseTags(value);
   const [draft, setDraft] = useState("");
   const [announcement, setAnnouncement] = useState("");
@@ -80,8 +80,9 @@ export function TagInput({ disabled, value, onChange, placeholder = "Add a tagâ€
 
   if (readOnly) {
     return tags.length ? (
-      <ul aria-label="Tags" className="m-0 flex list-none flex-wrap gap-1 p-0">
-        {tags.map((tag, index) => <li className="inline-flex h-5 items-center rounded-cms-sm bg-cms-raised px-2 text-ui text-cms-muted" key={`${tag}-${index}`}>{tag}</li>)}
+      // TagInput State=Read-only: the tags on a 32 row, no frame.
+      <ul aria-label="Tags" className="m-0 flex min-h-control list-none flex-wrap items-center gap-1 p-0">
+        {tags.map((tag, index) => <li className="inline-flex h-5.5 items-center rounded-cms-sm bg-cms-raised px-2 text-ui text-cms-muted" key={`${tag}-${index}`}>{tag}</li>)}
       </ul>
     ) : <div className={cn(inputVariants({ tone: "display" }), "min-h-control")}>â€”</div>;
   }
@@ -97,7 +98,8 @@ export function TagInput({ disabled, value, onChange, placeholder = "Add a tagâ€
       )}
       data-disabled={disabled ? "" : undefined}
       onClick={(event) => {
-        if (event.target === event.currentTarget) inputRef.current?.focus();
+        // Empty space (around the chips or the entry) focuses the entry; chips keep their clicks.
+        if (event.target instanceof Element && !event.target.closest("li, button, input")) inputRef.current?.focus();
       }}
     >
       {tags.length ? (
@@ -127,8 +129,11 @@ export function TagInput({ disabled, value, onChange, placeholder = "Add a tagâ€
           ))}
         </ul>
       ) : null}
+      {/* The entry and its hint share one flex item, so the hint appearing
+          never pushes the entry onto a new line. */}
+      <span className="flex min-w-24 flex-1 items-center gap-2">
       <BaseInput
-        className="h-5 min-w-24 flex-1 border-0 bg-transparent p-0 text-field text-cms-text outline-none placeholder:text-cms-subtle data-disabled:cursor-not-allowed"
+        className="h-5 min-w-0 flex-1 border-0 bg-transparent p-0 text-field text-cms-text outline-none placeholder:text-cms-subtle data-disabled:cursor-not-allowed"
         disabled={disabled}
         enterKeyHint="enter"
         onBlur={() => {
@@ -151,7 +156,14 @@ export function TagInput({ disabled, value, onChange, placeholder = "Add a tagâ€
         <span aria-hidden="true" className="shrink-0 text-ui text-cms-draft">
           Already added
         </span>
+      ) : draft.trim() ? (
+        // TagInput State=Pending tag: a typed tag isn't one until it's added.
+        // Visual only: leaving the field adds it too, so nothing is lost unseen.
+        <span aria-hidden="true" className="shrink-0 pr-1 text-ui text-cms-draft">
+          Press Enter to add
+        </span>
       ) : null}
+      </span>
       <span aria-live="polite" className="sr-only" role="status">{announcement}</span>
     </div>
   );

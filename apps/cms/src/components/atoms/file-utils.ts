@@ -91,6 +91,12 @@ export function assetObjectName(fieldLabel: string | undefined, noun: string): s
   return phrase.toLowerCase().split(/\s+/).includes(noun) ? phrase : `${phrase} ${noun}`;
 }
 
+/** "MP4 · 48.2 MB": the file type (from its name, else its content type) and size, whichever are known. */
+export function mediaMetaLine(fileName: string, size?: number, contentType?: string, dimensions?: string | null): string {
+  const extension = /\.([a-z0-9]+)$/i.exec(fileName)?.[1] ?? contentType?.split("/")[1]?.split(/[+;]/)[0];
+  return [extension?.toUpperCase(), dimensions, size !== undefined ? formatFileSize(size) : null].filter(Boolean).join(" · ");
+}
+
 export type NaturalSize = { width: number; height: number };
 
 /** "JPG · 1600 × 1200 · 240 KB": the file type, dimensions and size, whichever are known. */
@@ -100,4 +106,19 @@ export function imageMetaLine(image: ImageValue, naturalSize?: NaturalSize | nul
   const width = image.width ?? naturalSize?.width;
   const height = image.height ?? naturalSize?.height;
   return [extension, width && height ? `${width} × ${height}` : null, image.size !== undefined ? formatFileSize(image.size) : null].filter(Boolean).join(" · ");
+}
+
+/**
+ * A select's empty choice: "Choose a format…", "Choose an SEO type…". An
+ * acronym keeps its capitals, and the article follows how the word is said
+ * ("a unit", "an hour").
+ */
+export function choosePrompt(label: string): string {
+  const words = label.trim().split(/\s+/);
+  const isAcronym = (word: string) => word.length > 1 && word === word.toUpperCase();
+  const first = words[0] ?? "";
+  const an = isAcronym(first)
+    ? /^[AEFHILMNORSX]/.test(first)
+    : /^(?:[aeio]|u(?![^aeiou][aeiou])|hour|honou?r|heir)/i.test(first);
+  return `Choose ${an ? "an" : "a"} ${words.map((word) => (isAcronym(word) ? word : word.toLowerCase())).join(" ")}…`;
 }

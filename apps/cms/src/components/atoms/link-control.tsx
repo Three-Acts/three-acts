@@ -99,7 +99,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
     return (
       <fieldset aria-describedby={field.helpText ? descriptionId : undefined} className="mb-4 min-w-0 border-0 p-0 last:mb-0">
         <Legend field={field} />
-        {field.helpText ? <p className="mb-2 mt-0 text-ui text-cms-subtle" id={descriptionId}>{field.helpText}</p> : null}
+        {field.helpText ? <p className="mb-1 mt-0 text-ui text-cms-subtle" id={descriptionId}>{field.helpText}</p> : null}
         <div className={cn(inputVariants({ tone: "display" }), "min-h-control gap-1.5")}>
           <meta.Icon aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} />
           <span className="sr-only">{meta.label}: </span>
@@ -107,7 +107,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
           {catalogLabel && resolved.href ? <span className="min-w-0 flex-1 truncate font-mono text-cms-subtle">{resolved.href}</span> : <span className="flex-1" />}
           {navigable && link.target === "_blank" ? <span className="shrink-0 text-cms-subtle">New tab</span> : null}
         </div>
-        {validation ? <p className="m-0 mt-1.5 text-ui text-cms-danger" role="alert">{validation}</p> : null}
+        {validation ? <p className="m-0 mt-1 text-ui text-cms-danger" role="alert">{validation}</p> : null}
       </fieldset>
     );
   }
@@ -165,7 +165,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
           setTouched(true);
           update({ destinationId: id || undefined, href: catalog.find((option) => option.id === id)?.href ?? "" });
         }}
-        options={[{ value: "", label: link.type === "page" ? "Choose a page…" : "Choose a section…" }, ...catalog.map((option) => ({ value: option.id, label: option.label, description: option.href }))]}
+        options={[{ value: "", label: link.type === "page" ? "Choose a page…" : "Choose a section…", placeholder: true }, ...catalog.map((option) => ({ value: option.id, label: option.label, description: option.href }))]}
         value={link.destinationId ?? ""}
       />
     ) : (
@@ -182,7 +182,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
           const choice = choices.find((item) => item.key === key);
           update({ collectionId: choice?.collectionId, recordId: choice?.recordId, href: choice?.href ?? "" });
         }}
-        options={[{ value: "", label: "Choose an item…" }, ...choices.map((choice) => ({ value: choice.key, label: choice.label, description: choice.href, group: choice.group }))]}
+        options={[{ value: "", label: "Choose an item…", placeholder: true }, ...choices.map((choice) => ({ value: choice.key, label: choice.label, description: choice.href, group: choice.group }))]}
         value={selectedCollectionItemKey(choices, link)}
       />
     ) : (
@@ -240,7 +240,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
   return (
     <fieldset aria-describedby={field.helpText ? descriptionId : undefined} className="mb-4 min-w-0 border-0 p-0 last:mb-0">
       <Legend field={field} />
-      {field.helpText ? <p className="mb-2 mt-0 text-ui text-cms-subtle" id={descriptionId}>{field.helpText}</p> : null}
+      {field.helpText ? <p className="mb-1 mt-0 text-ui text-cms-subtle" id={descriptionId}>{field.helpText}</p> : null}
       {row}
       {uploads ? (
         <input
@@ -257,7 +257,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
           type="file"
         />
       ) : null}
-      {error ? <p className="m-0 mt-1.5 text-ui text-cms-danger" id={errorId} role="alert">{error}</p> : null}
+      {error ? <p className="m-0 mt-1 text-ui text-cms-danger" id={errorId} role="alert">{error}</p> : null}
     </fieldset>
   );
 }
@@ -272,9 +272,10 @@ function hasFiles(event: DragEvent) {
   return Array.from(event.dataTransfer.types).includes("Files");
 }
 
+/** Spaced as FormField: 4 under the legend, whether a description or the control comes next. */
 function Legend({ field }: { field: LinkField }) {
   return (
-    <legend className="mb-1.5 flex items-center gap-1 text-ui font-medium text-cms-muted">
+    <legend className={"mb-1 flex items-center gap-1 text-ui font-medium text-cms-muted"}>
       {field.label}
       {field.required ? <span aria-hidden="true" className="text-cms-danger">*</span> : null}
     </legend>

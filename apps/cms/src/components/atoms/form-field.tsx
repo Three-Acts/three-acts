@@ -57,12 +57,14 @@ export function FormField({ children, className, description, descriptionBelow, 
   return (
     <Field.Root
       className={cn(
-        "mb-4 grid gap-1.5 last:mb-0",
+        "mb-4 grid gap-1 last:mb-0",
         inline && "grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3",
         // Composite controls aren't Base UI controls, so the invalid border
         // reaches their frames from here: the tag input and code editor
         // (`controlFrameClass`) and the rich-text editor's `.cms-rich-text`.
         "data-invalid:[&_.cms-control-frame]:border-cms-danger data-invalid:[&_.cms-rich-text]:border-cms-danger",
+        // With the same resting 3px ring as an invalid input.
+        "data-invalid:[&_:is(.cms-control-frame,.cms-rich-text)]:outline-3 data-invalid:[&_:is(.cms-control-frame,.cms-rich-text)]:outline-solid data-invalid:[&_:is(.cms-control-frame,.cms-rich-text)]:outline-offset-0 data-invalid:[&_:is(.cms-control-frame,.cms-rich-text)]:outline-cms-danger/25",
         className
       )}
       invalid={error ? true : undefined}

@@ -159,7 +159,9 @@ export const inputVariants = cv({
     "outline-hidden focus-visible:border-cms-accent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-0",
     // An invalid control is marked on its own edge too, not only by the message under it.
     // Base UI sets data-invalid inside an invalid Field; aria-invalid covers plain controls.
-    "data-invalid:border-cms-danger data-invalid:outline-cms-danger/25 aria-invalid:border-cms-danger aria-invalid:outline-cms-danger/25",
+    // Input State=Invalid keeps its 3px danger ring at rest, not only on focus.
+    "data-invalid:border-cms-danger data-invalid:outline-3 data-invalid:outline-solid data-invalid:outline-offset-0 data-invalid:outline-cms-danger/25",
+    "aria-invalid:border-cms-danger aria-invalid:outline-3 aria-invalid:outline-solid aria-invalid:outline-offset-0 aria-invalid:outline-cms-danger/25",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50"
   ],
   variants: {
@@ -183,7 +185,9 @@ export const inputFrameClass = cn(
   `${wellShadow} transition-colors`,
   // The ring follows the text input or a bare picker trigger (`data-frame-focus`), never an adornment button.
   "outline-cms-accent/20 outline-hidden has-[:is(input,[data-frame-focus]):focus-visible]:border-cms-accent has-[:is(input,[data-frame-focus]):focus-visible]:outline-3 has-[:is(input,[data-frame-focus]):focus-visible]:outline-solid has-[:is(input,[data-frame-focus]):focus-visible]:outline-offset-0",
-  "data-invalid:border-cms-danger data-invalid:outline-cms-danger/25 has-[input[data-invalid]]:border-cms-danger has-[input[aria-invalid=true]]:border-cms-danger"
+  "data-invalid:border-cms-danger data-invalid:outline-3 data-invalid:outline-solid data-invalid:outline-offset-0 data-invalid:outline-cms-danger/25",
+  "has-[input[data-invalid]]:border-cms-danger has-[input[data-invalid]]:outline-3 has-[input[data-invalid]]:outline-solid has-[input[data-invalid]]:outline-offset-0 has-[input[data-invalid]]:outline-cms-danger/25",
+  "has-[input[aria-invalid=true]]:border-cms-danger has-[input[aria-invalid=true]]:outline-3 has-[input[aria-invalid=true]]:outline-solid has-[input[aria-invalid=true]]:outline-offset-0 has-[input[aria-invalid=true]]:outline-cms-danger/25"
 );
 
 /** The bare `<input>` inside `inputFrameClass`: no border, fill, or ring of its own. */

@@ -7,7 +7,7 @@ import { cn } from "@three-acts/utils";
 import type { CmsField, CmsRecordValue, ImageGalleryField, PublishStatus } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { canCreate, getRecordTitle, hasPublishWorkflow, isEditable } from "../../lib/records";
-import { BareIconButton, Bar, Button, buttonVariants, ConfirmDialog, focusRing, MenuItems, MenuPopup, showsLiveMarker, SplitButton, StatusPill, Tab, Tooltip, useToast, type ToastOptions } from "../atoms";
+import { BareIconButton, Bar, Button, buttonVariants, ConfirmDialog, DetailList, DetailRow, focusRing, MenuItems, MenuPopup, showsLiveMarker, SplitButton, StatusPill, Tab, Tooltip, useToast, type ToastOptions } from "../atoms";
 import { WorkspaceContext } from "../../workspace/controller";
 import type { RecordSessionView } from "../../workspace/controller";
 import { useNavigationGuard, useOptionalNavigationGuard } from "../../workspace/navigation";
@@ -15,7 +15,6 @@ import type { UploadableField } from "../../workspace/record-session";
 import { useStoreSelector, type Store } from "../../workspace/store";
 import { useRecordSession, useWorkspaceActions } from "../../workspace/hooks";
 import { EditorSection } from "./editor-section";
-import { DetailRow } from "./detail-row";
 import { FieldControl } from "./field-control";
 import { groupEditorFields } from "./field-groups";
 import { describeSaveIssue, planPublishActions, saveStateOf, statusIssueParts, type PublishActionKind } from "./save-state";
@@ -887,12 +886,12 @@ export function Details() {
   const hasLive = useEditor(selectHasLive);
   return (
     <EditorSection level={3} title="Item details">
-      <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+      <DetailList>
         {publishable && status ? <DetailRow label="Publish status"><StatusPill live={hasLive} status={status} /></DetailRow> : null}
         <DetailRow label="Created"><span className="tabular-nums">{formatDateTime(createdAt)}</span></DetailRow>
         <DetailRow label="Modified"><span className="tabular-nums">{formatDateTime(modifiedAt)}</span></DetailRow>
-        <DetailRow label="Item ID"><code className="break-all">{id}</code></DetailRow>
-      </div>
+        <DetailRow label="Item ID"><code className="break-all font-mono">{id}</code></DetailRow>
+      </DetailList>
     </EditorSection>
   );
 }

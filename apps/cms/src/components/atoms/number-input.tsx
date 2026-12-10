@@ -1,7 +1,6 @@
-import { ChevronDown, ChevronUp } from "lucide-react";
 import { NumberField } from "@base-ui/react/number-field";
 import { cn } from "@three-acts/utils";
-import { controlShadow, focusRing, inputVariants } from "./styles";
+import { inputVariants } from "./styles";
 
 type NumberInputProps = {
   className?: string;
@@ -10,15 +9,9 @@ type NumberInputProps = {
   value: number | null;
 };
 
-const stepper = cn(
-  "grid w-5 pointer-coarse:size-10 flex-1 place-items-center rounded-cms-sm bg-cms-surface text-cms-muted transition-colors",
-  "hover:bg-cms-raised hover:text-cms-text",
-  controlShadow,
-  focusRing
-);
-
-// Base UI NumberField: keyboard stepping, wheel/scrub guards, and locale-aware
-// parsing that a bare `<input type="number">` does not provide.
+// Base UI NumberField: keyboard stepping (Arrow Up and Down), wheel/scrub
+// guards, and locale-aware parsing that a bare `<input type="number">` does
+// not provide. A plain input as in the frames: no stepper buttons.
 export function NumberInput({ className, onValueChange, required, value }: NumberInputProps) {
   return (
     <NumberField.Root
@@ -31,17 +24,7 @@ export function NumberInput({ className, onValueChange, required, value }: Numbe
       required={required}
       value={value}
     >
-      <NumberField.Group className="flex items-stretch gap-1">
-        <NumberField.Input className={cn(inputVariants(), "flex-1 tabular-nums")} />
-        <div className="flex shrink-0 flex-col pointer-coarse:flex-row gap-0.5">
-          <NumberField.Increment aria-label="Increase" className={stepper}>
-            <ChevronUp size={11} />
-          </NumberField.Increment>
-          <NumberField.Decrement aria-label="Decrease" className={stepper}>
-            <ChevronDown size={11} />
-          </NumberField.Decrement>
-        </div>
-      </NumberField.Group>
+      <NumberField.Input className={cn(inputVariants(), "h-control-sm tabular-nums")} />
     </NumberField.Root>
   );
 }

@@ -211,7 +211,7 @@ export function ListCell({ field, invalid, label, onChange, onImageFile, onKeepF
             bare
             className="h-full px-2"
             onValueChange={(next) => onChange(next)}
-            options={[{ label: "Choose…", value: "" }, ...options]}
+            options={[{ label: "Choose…", placeholder: true, value: "" }, ...options]}
             value={String(value ?? "")}
           />
         </CellField>

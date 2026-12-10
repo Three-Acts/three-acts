@@ -14,6 +14,8 @@ export type SelectOption = {
   trailing?: ReactNode;
   /** One line under the label in the open list, e.g. what a status means. Not shown in the trigger. */
   description?: string;
+  /** The empty choice standing in for a value ("Choose a format…"): muted in the trigger, like a placeholder. */
+  placeholder?: boolean;
   /** Heading for a run of options (e.g. the collection an item belongs to). Consecutive options sharing it form one group. */
   group?: string;
 };
@@ -95,7 +97,7 @@ export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValu
           inputVariants(),
           "flex items-center justify-between gap-2 text-left",
           size === "sm" ? "h-control-sm min-h-control-sm py-0" : "h-control",
-          bare && "h-auto min-h-6.5 w-auto min-w-0 flex-1 self-stretch rounded-none border-0 bg-transparent shadow-none focus-visible:outline-none",
+          bare && "h-auto min-h-6.5 w-auto min-w-0 flex-1 self-stretch rounded-none border-0 bg-transparent shadow-none focus-visible:outline-none data-invalid:outline-none aria-invalid:outline-none",
           className
         )}
         data-frame-focus={bare ? "" : undefined}
@@ -107,7 +109,7 @@ export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValu
 
             if (match && renderValue) return <span className="block min-w-0 truncate">{renderValue(match)}</span>;
             if (match) {
-              return <span className="flex min-w-0 items-center gap-1.5">{match.icon}<span className="min-w-0 flex-1 truncate">{match.label}</span>{match.trailing}</span>;
+              return <span className="flex min-w-0 items-center gap-1.5">{match.icon}<span className={cn("min-w-0 flex-1 truncate", match.placeholder && "text-cms-subtle")}>{match.label}</span>{match.trailing}</span>;
             }
 
             // A value the option list doesn't know about (e.g. imported data)
