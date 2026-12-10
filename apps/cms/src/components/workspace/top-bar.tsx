@@ -39,7 +39,7 @@ const currentDestination: PublishDestination = {
 export function TopBar({ activeTab, availableTabs, onOpenWorkspace, onBeforePublish, onPublished, onSignOut, onTabChange, siteSwitcher, user }: TopBarProps) {
   const { site, workspace } = useCmsConnection();
   const destination = workspace && site
-    ? { id: `${workspace.slug}/${site.slug}`, label: site.name, description: workspace.name, url: site.siteUrl }
+    ? { id: `${workspace.key}/${site.slug}`, label: site.name, description: workspace.name, url: site.siteUrl }
     : currentDestination;
   const publishTriggerId = useId();
   const retryTriggerId = useId();

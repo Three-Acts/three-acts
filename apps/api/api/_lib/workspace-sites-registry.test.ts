@@ -43,6 +43,7 @@ const sites = [
 test("flat workspace configuration preserves the main site's identity and metadata", (t) => {
   setEnv(t, { CMS_WORKSPACES: JSON.stringify([client]), VERCEL: undefined, VERCEL_ENV: undefined, NODE_ENV: "test" });
   assert.deepEqual(editorWorkspaces(EDITOR), [{
+    key: client.slug,
     slug: client.slug,
     name: client.name,
     sites: [{ slug: "main", name: client.name, siteUrl: client.siteUrl, previewImageUrl: client.previewImageUrl }]

@@ -2,6 +2,7 @@ import type { PublishBody } from "@three-acts/cms-schema";
 import { ok, readJsonBody, withApi } from "../_lib/http";
 import { requireAuth } from "../_lib/auth";
 import { publishQueued } from "../_lib/cms/service";
+import { agencyEnabled } from "../_lib/workspaces";
 
 /**
  * POST /api/cms/publish  body PublishBody -> { published: number }
@@ -11,7 +12,12 @@ import { publishQueued } from "../_lib/cms/service";
  * separate step — see /api/deploy.
  */
 export default withApi(["POST"], async (request, response) => {
-  requireAuth(request);
+  const user = requireAuth(request);
   const body = readJsonBody<PublishBody>(request);
-  ok(response, await publishQueued(body.collectionId));
+  const result = await publishQueued(body.collectionId);
+  if (agencyEnabled() && result.published > 0) {
+    const { recordSitePublish } = await import("../_lib/agency/service");
+    await recordSitePublish(user.id);
+  }
+  ok(response, result);
 }, "required");

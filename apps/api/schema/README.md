@@ -71,3 +71,11 @@ Hosted Supabase configuration, credentials, permissions and network behavior
 still require deployment-environment verification. See
 `docs/reviews/cms-workflow-audit/supabase-snapshot-evidence.md` for the exact
 local proof and its limits.
+
+## Agency store (Supabase)
+
+`schema/agency/agency-documents.sql` creates the one table the agency store
+needs (people, roles, workspaces, invitations and settings). Run it in the
+agency's own Supabase project, never a client site's database, then set
+`AGENCY_SUPABASE_URL` and `AGENCY_SUPABASE_SERVICE_ROLE_KEY`. See
+`docs/cms/client-workspaces.md` for the first-start import.

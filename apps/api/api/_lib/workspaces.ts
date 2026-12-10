@@ -1,17 +1,25 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { VercelRequest } from "@vercel/node";
+import type { AgencyDocument } from "@three-acts/agency";
 import { ApiError } from "./http";
 
-type Site = { slug: string; name: string; siteUrl?: string; previewImageUrl?: string };
-type Workspace = { slug: string; name: string; members: string[]; sites: Site[] };
-type WorkspaceConfig = Omit<Workspace, "sites"> & Partial<Pick<Site, "siteUrl" | "previewImageUrl">> & { sites?: Site[] };
-type Scope = { workspace: Workspace; site: Site };
+export type Site = { slug: string; name: string; siteUrl?: string; previewImageUrl?: string };
+/**
+ * `key` is the workspace's immutable identity: environment prefixes, storage
+ * paths, the `X-Workspace` header and shop sessions all use it. `slug` is
+ * its address in CMS links, which can change when the agency store manages
+ * workspaces. Env-configured workspaces have `key === slug`.
+ */
+export type Workspace = { key: string; slug: string; name: string; members: string[]; sites: Site[] };
+type WorkspaceConfig = Omit<Workspace, "sites" | "key"> & Partial<Pick<Site, "siteUrl" | "previewImageUrl">> & { sites?: Site[] };
+export type Scope = { workspace: Workspace; site: Site; agency?: AgencyDocument };
 
 export const MAIN_SITE_SLUG = "main";
-const DEFAULT_WORKSPACE = "default";
+export const DEFAULT_WORKSPACE = "default";
 const slugFormat = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const context = new AsyncLocalStorage<Scope | undefined>();
 const legacy: Workspace = {
+  key: DEFAULT_WORKSPACE,
   slug: DEFAULT_WORKSPACE,
   name: "Workspace",
   members: [],
@@ -19,8 +27,19 @@ const legacy: Workspace = {
 };
 let cached: { raw: string; hosted: boolean; workspaces: Workspace[] } | undefined;
 
+/** The agency store manages people, roles and workspaces when it's configured. */
+export function agencyEnabled(): boolean {
+  return Boolean(process.env.AGENCY_SUPABASE_URL || process.env.AGENCY_SUPABASE_SERVICE_ROLE_KEY || process.env.AGENCY_STORE);
+}
+
+/**
+ * Multi-client mode: on with `CMS_WORKSPACES` or the agency store. Every
+ * hosted safety switch (signed sessions, durable shop identities, R2, Vercel
+ * project pinning, no shared CDN caching) keys off this, so removing
+ * `CMS_WORKSPACES` after the agency store imports it changes nothing.
+ */
 export function workspacesEnabled(): boolean {
-  return Boolean(process.env.CMS_WORKSPACES);
+  return Boolean(process.env.CMS_WORKSPACES) || agencyEnabled();
 }
 
 export function isHosted(): boolean {
@@ -41,9 +60,9 @@ function workspaceWebUrl(value: unknown, hosted: boolean): URL {
   return url;
 }
 
-function environmentPrefix(workspaceSlug: string, siteSlug: string): string {
-  const workspace = workspaceSlug.replaceAll("-", "_").toUpperCase();
-  if (siteSlug === MAIN_SITE_SLUG) return workspaceSlug === DEFAULT_WORKSPACE ? "" : `WORKSPACE_${workspace}_`;
+export function environmentPrefix(workspaceKey: string, siteSlug: string): string {
+  const workspace = workspaceKey.replaceAll("-", "_").toUpperCase();
+  if (siteSlug === MAIN_SITE_SLUG) return workspaceKey === DEFAULT_WORKSPACE ? "" : `WORKSPACE_${workspace}_`;
   const site = siteSlug.replaceAll("-", "_").toUpperCase();
   // Slugs never produce consecutive underscores, so this cannot overlap a main-site prefix.
   return `WORKSPACE_${workspace}__SITE_${site}_`;
@@ -77,7 +96,26 @@ function workspaceSites(config: WorkspaceConfig, hosted: boolean): Site[] {
   });
 }
 
-function registry(): Workspace[] {
+/**
+ * A site's database URL, checked for shape. Throws when hosted and missing,
+ * or when only one of the URL and key is set.
+ */
+export function siteDatabaseOrigin(workspaceKey: string, siteSlug: string, hosted: boolean): string | undefined {
+  const prefix = environmentPrefix(workspaceKey, siteSlug);
+  const url = process.env[`${prefix}SUPABASE_URL`];
+  const key = process.env[`${prefix}SUPABASE_SERVICE_ROLE_KEY`];
+  if (Boolean(url) !== Boolean(key) || (hosted && !url)) throw new Error("invalid database configuration");
+  if (!url) return undefined;
+  const database = new URL(url);
+  if (
+    (database.protocol !== "https:" && (hosted || database.protocol !== "http:")) ||
+    database.username || database.password || database.pathname !== "/" || database.search || database.hash
+  ) throw new Error("invalid database URL");
+  return database.origin;
+}
+
+/** Workspaces from `CMS_WORKSPACES`, validated. Also the agency store's import source. */
+export function configuredWorkspaces(): Workspace[] {
   const raw = process.env.CMS_WORKSPACES;
   if (!raw) return [legacy];
   const hosted = isHosted();
@@ -101,24 +139,18 @@ function registry(): Workspace[] {
 
       const sites = workspaceSites(workspace, hosted);
       for (const site of sites) {
-        const prefix = environmentPrefix(workspace.slug, site.slug);
-        const url = process.env[`${prefix}SUPABASE_URL`];
-        const key = process.env[`${prefix}SUPABASE_SERVICE_ROLE_KEY`];
-        if (Boolean(url) !== Boolean(key) || (hosted && !url)) throw new Error("invalid database configuration");
-        if (url && key) {
-          const database = new URL(url);
-          if (
-            (database.protocol !== "https:" && (hosted || database.protocol !== "http:")) ||
-            database.username || database.password || database.pathname !== "/" || database.search || database.hash
-          ) throw new Error("invalid database URL");
-          if (databases.has(database.origin) || (hosted && serviceKeys.has(key))) throw new Error("database is shared");
-          databases.add(database.origin);
+        const origin = siteDatabaseOrigin(workspace.slug, site.slug, hosted);
+        if (origin) {
+          const key = process.env[`${environmentPrefix(workspace.slug, site.slug)}SUPABASE_SERVICE_ROLE_KEY`] ?? "";
+          if (databases.has(origin) || (hosted && serviceKeys.has(key))) throw new Error("database is shared");
+          databases.add(origin);
           serviceKeys.add(key);
         }
       }
 
       slugs.add(workspace.slug);
       return {
+        key: workspace.slug,
         slug: workspace.slug,
         name: workspace.name,
         members: workspace.members.map((email) => email.trim().toLowerCase()),
@@ -140,20 +172,27 @@ export function currentSite(): Site | undefined {
   return context.getStore()?.site;
 }
 
+/** The agency document the current request was resolved against, when the agency store is on. */
+export function currentAgency(): AgencyDocument | undefined {
+  return context.getStore()?.agency;
+}
+
+/** Identifies the selected site for caches, data directories and rate limits. Uses the immutable workspace key. */
 export function siteKey(): string {
-  return `${currentWorkspace()?.slug ?? DEFAULT_WORKSPACE}/${currentSite()?.slug ?? MAIN_SITE_SLUG}`;
+  return `${currentWorkspace()?.key ?? DEFAULT_WORKSPACE}/${currentSite()?.slug ?? MAIN_SITE_SLUG}`;
 }
 
 /** Main sites preserve legacy settings. Additional sites have independent credentials and deploy hooks. */
 export function workspaceEnv(name: string): string | undefined {
-  const prefix = environmentPrefix(currentWorkspace()?.slug ?? DEFAULT_WORKSPACE, currentSite()?.slug ?? MAIN_SITE_SLUG);
+  const prefix = environmentPrefix(currentWorkspace()?.key ?? DEFAULT_WORKSPACE, currentSite()?.slug ?? MAIN_SITE_SLUG);
   return process.env[`${prefix}${name}`];
 }
 
+/** `CMS_WORKSPACES` membership. The agency store answers this itself when it's on. */
 export function editorWorkspaces(email: string) {
-  return registry()
+  return configuredWorkspaces()
     .filter((workspace) => !workspacesEnabled() || workspace.members.includes(email.toLowerCase()))
-    .map(({ slug, name, sites }) => ({ slug, name, sites }));
+    .map(({ slug, name, sites }) => ({ key: slug, slug, name, sites }));
 }
 
 export function requireWorkspace(): Workspace {
@@ -162,20 +201,32 @@ export function requireWorkspace(): Workspace {
   return workspace;
 }
 
+function header(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
 export function withWorkspace(
   request: Pick<VercelRequest, "headers">,
   required: boolean,
   run: () => void | Promise<void>
 ): void | Promise<void> {
-  const workspaceSlug = request.headers["x-workspace"];
-  const siteSlug = request.headers["x-site"];
-  if (workspaceSlug === undefined && siteSlug === undefined && !required) {
+  const workspaceKey = header(request.headers["x-workspace"]);
+  const siteSlug = header(request.headers["x-site"]);
+  if (workspaceKey === undefined && siteSlug === undefined && !required) {
     return context.run(undefined, run);
   }
-  if (workspaceSlug === undefined && workspacesEnabled()) {
+  if (workspaceKey === undefined && workspacesEnabled()) {
     throw new ApiError(400, "workspace_required", "Select a client workspace.");
   }
-  const workspace = registry().find((candidate) => candidate.slug === (workspaceSlug ?? DEFAULT_WORKSPACE));
+
+  if (agencyEnabled()) {
+    // Loaded on demand: most deployments without the agency store never need it.
+    return import("./agency/service")
+      .then(({ resolveAgencyScope }) => resolveAgencyScope(workspaceKey ?? DEFAULT_WORKSPACE, siteSlug ?? MAIN_SITE_SLUG))
+      .then((scope) => context.run(scope, run));
+  }
+
+  const workspace = configuredWorkspaces().find((candidate) => candidate.key === (workspaceKey ?? DEFAULT_WORKSPACE));
   if (!workspace) throw new ApiError(404, "workspace_not_found", "Workspace not found.");
 
   const site = workspace.sites.find((candidate) => candidate.slug === (siteSlug ?? MAIN_SITE_SLUG));

@@ -168,7 +168,7 @@ test("client workspaces isolate the CMS, published content and storefront API", 
 
   await t.test("the workspace directory and all write paths check the signed-in editor's membership", async () => {
     const visible = successful(await request(workspaces, { token: alphaEditor }));
-    assert.deepEqual(visible, [{ slug: ALPHA, name: WORKSPACES[0].name, sites: [alphaMain, alphaLanding] }]);
+    assert.deepEqual(visible, [{ key: ALPHA, slug: ALPHA, name: WORKSPACES[0].name, sites: [alphaMain, alphaLanding] }]);
     assert.equal(successful(await request<unknown[]>(workspaces, { token: bothEditor })).length, 2);
     denied(await request(signIn, signInBody("unassigned@example.com")), 401, "unauthorized");
     denied(await request(signIn, signInBody(ALPHA_EDITOR, "wrong-password")), 401, "unauthorized");
@@ -201,7 +201,7 @@ test("client workspaces isolate the CMS, published content and storefront API", 
 
     configure({ siteUrl: localSite, previewImageUrl: localPreview });
     assert.deepEqual(successful(await directory()), [
-      { slug: ALPHA, name: workspace.name, sites: [{ slug: "main", name: workspace.name, siteUrl: localSite, previewImageUrl: localPreview }] }
+      { key: ALPHA, slug: ALPHA, name: workspace.name, sites: [{ slug: "main", name: workspace.name, siteUrl: localSite, previewImageUrl: localPreview }] }
     ]);
 
     for (const invalid of [

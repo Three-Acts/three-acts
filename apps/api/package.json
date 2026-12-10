@@ -24,6 +24,7 @@
     "@aws-sdk/client-s3": "3.1187.0",
     "@aws-sdk/s3-request-presigner": "3.1187.0",
     "@supabase/supabase-js": "^2.110.0",
+    "@three-acts/agency": "*",
     "@three-acts/auth": "*",
     "@three-acts/cms-schema": "*",
     "@three-acts/ecommerce": "*",

@@ -60,7 +60,7 @@ let testDataStore: CmsDataStore | undefined;
 let cachedBlobStore: CmsBlobStore | undefined;
 
 export function resolveSiteDataDir(): string {
-  const workspace = currentWorkspace()?.slug ?? "default";
+  const workspace = currentWorkspace()?.key ?? "default";
   const site = currentSite()?.slug ?? MAIN_SITE_SLUG;
   const root = resolveDataDir();
   const workspaceDir = workspace === "default" ? root : path.join(root, "client-workspaces", workspace);

@@ -47,7 +47,7 @@ export class R2BlobStore implements CmsBlobStore {
   }
 
   private object(input: { bucket: string; path: string }) {
-    const workspace = currentWorkspace()?.slug ?? "default";
+    const workspace = currentWorkspace()?.key ?? "default";
     const site = currentSite()?.slug ?? MAIN_SITE_SLUG;
     // Main keeps existing public URLs. Other sites get their own namespace.
     const prefix = site === MAIN_SITE_SLUG ? workspace : `${workspace}/sites/${site}`;

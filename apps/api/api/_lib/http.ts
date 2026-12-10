@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { isAgencyError } from "@three-acts/agency";
 import { isCmsError } from "@three-acts/cms-schema";
 import { applyCors, handleOptions } from "./cors";
 import { withWorkspace } from "./workspaces";
@@ -74,12 +75,16 @@ export const error = (
 
 /**
  * Translates a `CmsError` (thrown by `cms/service.ts` and the store layer)
- * into the `ApiError` `withApi` already knows how to render. Anything else is
+ * or an `AgencyError` (thrown by agency commands) into the `ApiError`
+ * `withApi` already knows how to render. Anything else is
  * returned as-is so the caller's normal unknown-error handling still applies.
  */
 export const toApiError = (caughtError: unknown): unknown => {
   if (isCmsError(caughtError)) {
     return new ApiError(caughtError.status, caughtError.code, caughtError.message, caughtError.details);
+  }
+  if (isAgencyError(caughtError)) {
+    return new ApiError(caughtError.status, caughtError.code, caughtError.message, caughtError.field ? { field: caughtError.field } : undefined);
   }
   return caughtError;
 };
