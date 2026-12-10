@@ -133,7 +133,8 @@ export function useSettingsRecord({ collection, onDirtyChange, onSaved }: UseSet
       // Base UI's toast `add` flushes synchronously; defer it so it never runs
       // inside a React render/effect phase.
       const description = describeCmsError(error);
-      window.setTimeout(() => toast.push({ tone: "error", title, description, duration: 8000 }), 0);
+      // Failures stay until dismissed: tinted, like every error toast.
+      window.setTimeout(() => toast.push({ tone: "error", emphasis: "tinted", title, description }), 0);
     },
     [toast]
   );
@@ -218,8 +219,9 @@ export function useSettingsRecord({ collection, onDirtyChange, onSaved }: UseSet
       return isCurrent(request) ? saved : null;
     } catch (error) {
       if (isCurrent(request)) {
+        // A conflict is the header's toast, with Reload latest (SettingsHeader → RecordEditor.IssueToasts).
         if (isCmsError(error) && error.code === "conflict") setHasConflict(true);
-        reportError(error, "Unable to save");
+        else reportError(error, "Changes not saved");
       }
       return null;
     } finally {

@@ -1,5 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Field } from "@base-ui/react/field";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@three-acts/utils";
 import type { AuthUser } from "@three-acts/auth";
 import { collectionRegistry } from "../cms/registry";
@@ -8,7 +7,7 @@ import { singularize } from "../lib/format";
 import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
 import { useCmsBackend } from "../cms/backend-context";
-import { ConfirmDialog, focusRing, Select, ToastProvider, useToast } from "../components/atoms";
+import { ConfirmDialog, focusRing, ToastProvider, useToast, ViewportBarrier } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable, TopBar } from "../components/workspace";
 import type { WorkspaceTab } from "../components/workspace";
 import type { SiteSwitcher } from "../components/workspace/top-bar";
@@ -44,17 +43,6 @@ function openingTab(): WorkspaceTab {
   return availableTabs.find((tab) => tab === requested) ?? "cms";
 }
 
-/** Below `lg` an open record lets the top bar and collection picker scroll away (only the record header stays pinned). */
-const NARROW_QUERY = "(max-width: 1023px)";
-function subscribeNarrow(onChange: () => void) {
-  const query = window.matchMedia(NARROW_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-function useNarrowViewport() {
-  return useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW_QUERY).matches, () => false);
-}
-
 const settingsFallback = (
   <main className="grid flex-1 place-items-center p-8 text-center" role="status">
     <p className="m-0 text-ui text-cms-subtle">Loading settings…</p>
@@ -76,11 +64,13 @@ type CmsWorkspaceProps = {
 export function CmsWorkspace(props: CmsWorkspaceProps) {
   return (
     <ToastProvider>
-      <WorkspaceProvider>
-        <NavigationGuardProvider>
-          <WorkspaceScreen {...props} />
-        </NavigationGuardProvider>
-      </WorkspaceProvider>
+      <ViewportBarrier>
+        <WorkspaceProvider>
+          <NavigationGuardProvider>
+            <WorkspaceScreen {...props} />
+          </NavigationGuardProvider>
+        </WorkspaceProvider>
+      </ViewportBarrier>
     </ToastProvider>
   );
 }
@@ -110,9 +100,6 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   const hasRecord = useRecordSession(selectHasRecord);
   // The dashboard's "Site settings" opens a site with `#site-settings`.
   const [activeTab, setActiveTab] = useState<WorkspaceTab>(() => openingTab());
-  const narrow = useNarrowViewport();
-  // Editing on a small screen: the page scrolls as one, so chrome above the record header scrolls away.
-  const scrollAway = narrow && activeTab === "cms" && Boolean(selectedRecordId);
   // Bumping the revision remounts a clean settings screen so it re-reads
   // records the publish pipeline just changed.
   const [settingsRevision, setSettingsRevision] = useState(0);
@@ -149,8 +136,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   };
 
   return (
-    // scroll-pt: caret and focus scrolling keep content clear of the pinned one-line record header.
-    <div className={cn("cms-workspace flex h-dvh flex-col bg-cms-bg text-ui text-cms-text", scrollAway && "scroll-pt-16 overflow-y-auto")}>
+    <div className="cms-workspace relative flex h-dvh flex-col overflow-clip bg-cms-bg text-ui text-cms-text">
       {selectedRecordId && hasRecord && activeTab === "cms" ? (
         <a
           className={skipLinkClass}
@@ -180,8 +166,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
       <NoticeToasts />
       <BulkIssueToast />
       <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} siteSwitcher={guardedSwitcher} user={user} />
-      {activeTab === "cms" ? <MobileCollectionPicker /> : null}
-      <div className={cn("flex min-h-0", scrollAway ? "flex-none" : "flex-1")}>
+      <div className="flex min-h-0 flex-1">
         {activeTab === "cms" ? <Sidebar /> : null}
 
         {activeTab !== "cms" && !settingsCollection ? (
@@ -214,7 +199,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
           </main>
         ) : activeCollection ? (
           // Clipped so the editor's enter motion (a few px of translate) never widens the page.
-          <main className={cn("relative flex min-w-0 flex-1", scrollAway ? "overflow-x-clip" : "min-h-0 overflow-hidden")}>
+          <main className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
             <section
               aria-label={`${activeCollection.label} records`}
               className={cn(
@@ -381,28 +366,6 @@ const selectGroups = (view: CollectionsView) => view.groups;
 const selectActiveId = (view: CollectionsView) => view.activeId;
 const selectCollectionsLoading = (view: CollectionsView) => view.isLoading;
 
-function MobileCollectionPicker() {
-  const { guard } = useNavigationGuard();
-  const { collections } = useWorkspaceActions();
-  const groups = useCollections(selectGroups);
-  const activeId = useCollections(selectActiveId);
-  return (
-    <nav aria-label="CMS collections" className="lg:hidden">
-      <Field.Root className="flex shrink-0 items-center gap-3 border-b border-cms-line px-3 py-2">
-        <Field.Label className="text-ui text-cms-muted">Collection</Field.Label>
-        <Select
-          className="min-w-0 flex-1"
-          onValueChange={(collectionId) => {
-            if (collectionId !== activeId) guard(() => collections.select(collectionId));
-          }}
-          options={groups.flatMap((group) => group.collections.map((collection) => ({ label: collection.label, value: collection.id })))}
-          value={activeId}
-        />
-      </Field.Root>
-    </nav>
-  );
-}
-
 function Sidebar() {
   const { guard } = useNavigationGuard();
   const { collections } = useWorkspaceActions();
@@ -554,23 +517,20 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
         ) : (
           <>
             <RecordsToolbar.Title />
-            <RecordsToolbar.Actions>
-              <RecordsToolbar.Search onChange={list.setSearch} value={search} />
+            <RecordsToolbar.BrowseActions
+              // Importing creates new records, so it follows the same permission as New ….
+              create={canCreate(collection) ? { label: singularize(collection.label), onClick: () => guard(() => void session.create()) } : null}
+              onExport={() => list.exportRecords(filteredRecords)}
+              onImport={canCreate(collection) ? () => list.setImportOpen(true) : null}
+              onSearch={list.setSearch}
+              onSelect={() => {
+                pendingFocus.current = "rows";
+                list.toggleSelectionMode();
+              }}
+              search={search}
+            >
               <RecordViewOptions onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} />
-              <RecordsToolbar.StartSelection
-                onClick={() => {
-                  pendingFocus.current = "rows";
-                  list.toggleSelectionMode();
-                }}
-              />
-              <RecordsToolbar.ExportView onClick={() => list.exportRecords(filteredRecords)} />
-              {canCreate(collection) ? (
-                <>
-                  <RecordsToolbar.Import onClick={() => list.setImportOpen(true)} />
-                  <RecordsToolbar.Create label={singularize(collection.label)} onClick={() => guard(() => void session.create())} />
-                </>
-              ) : null}
-            </RecordsToolbar.Actions>
+            </RecordsToolbar.BrowseActions>
           </>
         )}
       </RecordsToolbar.Root>

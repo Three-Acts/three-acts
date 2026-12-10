@@ -1,10 +1,6 @@
 // Final interface review UXF-03 / UXF-04 / UXF-09: editing long bodies on small
 // screens and by keyboard.
-// - UXF-04 (390×844 and 720×500): after scrolling far down a long body, the
-//   formatting toolbar stays visible right under the pinned record header; the
-//   link popover (⌘K / Ctrl+K, and the toolbar's Link button, also after the
-//   selection was scrolled away) opens on-screen.
-// - UXF-09 (compact and 1440×1000): typing after scrolling past the caret
+// - UXF-09 (1440×1000): typing after scrolling past the caret
 //   brings the caret into view below the sticky toolbar, never under it.
 // - UXF-03 (1440×1000): the Preview can be reached and scrolled by keyboard —
 //   Tab reaches the scroll region with a visible focus ring, PageDown/End scroll.
@@ -105,48 +101,8 @@ async page => {
   };
 
   try {
-    // --- UXF-04 / UXF-09, compact layouts
-    for (const [width, height] of [[390, 844], [720, 500]]) {
-      const size = `${width}x${height}`;
-      const p = await open(width, height);
-      check(await selectMarker(p, 50) === 'marker50', `${size}: a word far down the body is selected`);
-      const header = await headerBottom(p);
-      const toolbar = await toolbarBox(p);
-      check(toolbar.top >= header - 1 && toolbar.top <= header + 2, `${size}: the formatting toolbar stays visible right under the record header (toolbar top ${toolbar.top}, header bottom ${header})`);
-      await p.screenshot({ path: `${env.out}/loop4-compact-toolbar-${size}.png` });
-
-      await p.keyboard.press('ControlOrMeta+k');
-      const viaShortcut = await linkInputInView(p);
-      check(viaShortcut.inView && viaShortcut.focused, `${size}: ⌘K opens the link field on-screen and focused (top ${viaShortcut.top} of ${viaShortcut.height})`);
-      await p.screenshot({ path: `${env.out}/loop4-compact-link-${size}.png` });
-      await closeLink(p);
-
-      await selectMarker(p, 52);
-      await p.getByRole('toolbar', { name: 'Formatting' }).getByRole('button', { name: 'Link', exact: true }).click();
-      const viaButton = await linkInputInView(p);
-      check(viaButton.inView && viaButton.focused, `${size}: the toolbar Link button opens the link field on-screen (top ${viaButton.top})`);
-      await closeLink(p);
-
-      // The reviewer's flow: select low in the body, scroll away, then tap Link.
-      await selectMarker(p, 54);
-      await p.locator('.cms-workspace').evaluate(el => el.scrollBy(0, -1500));
-      await p.waitForTimeout(150);
-      await p.getByRole('toolbar', { name: 'Formatting' }).getByRole('button', { name: 'Link', exact: true }).click();
-      const scrolledAway = await linkInputInView(p);
-      check(scrolledAway.inView && scrolledAway.focused, `${size}: with the selection scrolled away, Link still opens on-screen (top ${scrolledAway.top})`);
-      await closeLink(p);
-
-      // UXF-09: put the caret low in the body, scroll past it, type.
-      await selectMarker(p, width === 390 ? 40 : 44);
-      await p.keyboard.press('ArrowRight');
-      await p.locator('.cms-workspace').evaluate(el => el.scrollBy(0, 700));
-      await p.waitForTimeout(150);
-      await p.keyboard.press('q');
-      await p.waitForTimeout(250);
-      const caret = await caretTop(p);
-      const bar = await toolbarBox(p);
-      check(caret !== null && bar.bottom > 0 && caret >= bar.bottom && caret < height, `${size}: after typing, the caret (y ${caret}) is on-screen below the sticky toolbar (bottom ${bar.bottom})`);
-    }
+    // The compact (390×844, 720×500) checks went with the narrow layouts: below 1024px the
+    // workspace is covered by the minimum-width barrier (minimum-width.js).
 
     // --- Desktop: UXF-09 and UXF-03
     const p = await open(1440, 1000);

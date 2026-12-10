@@ -16,7 +16,7 @@ type CollectionSidebarProps = {
 
 export function CollectionSidebar({ activeCollectionId, groups, isLoading, onSelectCollection }: CollectionSidebarProps) {
   return (
-    <aside className="hidden w-pane lg:flex shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg" aria-label="CMS collections">
+    <aside className="flex w-pane shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg" aria-label="CMS collections">
       <PanelHeader>
         <span className="text-ui-lg font-semibold text-cms-text">Collections</span>
       </PanelHeader>

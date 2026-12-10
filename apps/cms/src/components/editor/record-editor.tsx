@@ -1,13 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, lazy, memo, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentPropsWithRef, type ReactNode, type RefObject } from "react";
-import { AlertCircle, ArrowLeft, Check, Copy, EllipsisVertical, Eye, Lock, MoreHorizontal, PenLine, RotateCcw, Trash2, X } from "lucide-react";
+import { createContext, lazy, memo, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode, type RefObject } from "react";
+import { ArrowLeft, Check, CircleAlert, CircleDot, Copy, Eye, Loader2, Lock, MoreHorizontal, PenLine, RotateCcw, Trash2 } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
 import { Tabs } from "@base-ui/react/tabs";
 import { cn } from "@three-acts/utils";
 import type { CmsField, CmsRecordValue, ImageGalleryField, PublishStatus } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { canCreate, getRecordTitle, hasPublishWorkflow, isEditable } from "../../lib/records";
-import { BareIconButton, Button, buttonVariants, ConfirmDialog, focusRing, PanelHeader, popupClass, showsLiveMarker, SplitButton, StatusPill, statusShortLabels, statusSummary, Tooltip } from "../atoms";
+import { BareIconButton, Button, buttonVariants, ConfirmDialog, focusRing, PanelHeader, popupClass, showsLiveMarker, SplitButton, StatusPill, Tooltip, useToast, type ToastOptions } from "../atoms";
 import { WorkspaceContext } from "../../workspace/controller";
 import type { RecordSessionView } from "../../workspace/controller";
 import { useNavigationGuard, useOptionalNavigationGuard } from "../../workspace/navigation";
@@ -18,7 +18,7 @@ import { EditorSection } from "./editor-section";
 import { DetailRow } from "./detail-row";
 import { FieldControl } from "./field-control";
 import { groupEditorFields } from "./field-groups";
-import { describeSaveIssue, describeStatusIssue, planPublishActions, saveStateOf, type PublishActionKind } from "./save-state";
+import { describeSaveIssue, planPublishActions, saveStateOf, statusIssueParts, type PublishActionKind } from "./save-state";
 import { isSlugLinked } from "../../workspace/slug";
 import { describeDeleteImpact, referencedValueFields } from "../../lib/reference-uses";
 import { RecordRelations } from "./record-relations";
@@ -161,21 +161,6 @@ function useEditor<T>(selector: (view: RecordSessionView) => T, isEqual?: (a: T,
 
 type ConfirmKind = "delete" | "discard" | "reload" | "unpublish" | "revert";
 
-/**
- * Small or short viewports (below lg, or under 700px tall — e.g. a phone, or
- * 200% zoom): the editor keeps one pinned line (the header) and moves
- * Duplicate/Delete into a header menu, so most of the height is for writing.
- */
-const COMPACT_QUERY = "(max-width: 1023px), (max-height: 699px)";
-function subscribeCompact(onChange: () => void) {
-  const query = window.matchMedia(COMPACT_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-export function useCompactEditor(): boolean {
-  return useSyncExternalStore(subscribeCompact, () => window.matchMedia(COMPACT_QUERY).matches, () => false);
-}
-
 /** Editor-local UI state shared by the parts of one open record. */
 type EditorUi = {
   confirm: (kind: ConfirmKind) => void;
@@ -188,7 +173,6 @@ type EditorUi = {
   restoreFocus: () => void;
   /** One-based index of the last field reached by Show field. */
   issueProgress: { current: number; total: number } | null;
-  compact: boolean;
 };
 const EditorUiContext = createContext<EditorUi | null>(null);
 
@@ -254,7 +238,7 @@ const FIELD_FOCUS_ORDER = [
   'button:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])'
 ];
 
-function useEditorUiController(rootRef: RefObject<HTMLElement | null>, compact: boolean) {
+function useEditorUiController(rootRef: RefObject<HTMLElement | null>) {
   const source = useEditorSource();
   const title = useEditor(selectTitle);
   const hasLive = useEditor(selectHasLive);
@@ -354,10 +338,9 @@ function useEditorUiController(rootRef: RefObject<HTMLElement | null>, compact: 
           target?.focus();
         });
       },
-      issueProgress: currentIssueProgress,
-      compact
+      issueProgress: currentIssueProgress
     }),
-    [compact, currentIssueProgress, fieldErrors, rootRef, statusIssue, view]
+    [currentIssueProgress, fieldErrors, rootRef, statusIssue, view]
   );
   const dialog = (
     <ConfirmDialog
@@ -382,9 +365,8 @@ function RootContent({ children, className, onBlur, ref: consumerRef, ...props }
   const source = useEditorSource();
   const title = useEditor(selectTitle);
   const editable = useEditor(selectEditable);
-  const compact = useCompactEditor();
   const rootRef = useRef<HTMLElement | null>(null);
-  const { ui, dialog } = useEditorUiController(rootRef, compact);
+  const { ui, dialog } = useEditorUiController(rootRef);
 
   useEffect(() => {
     if (!editable) return;
@@ -451,10 +433,10 @@ function RootContent({ children, className, onBlur, ref: consumerRef, ...props }
  * With `saveShortcut`, ⌘S / Ctrl+S saves from anywhere on the page while it
  * is mounted (unless a closer handler already took the keystroke).
  */
-export function Scope({ children, compact = false, saveShortcut = false }: { children: ReactNode; compact?: boolean; saveShortcut?: boolean }) {
+export function Scope({ children, saveShortcut = false }: { children: ReactNode; saveShortcut?: boolean }) {
   const source = useEditorSource();
   const rootRef = useRef<HTMLElement | null>(null);
-  const { ui, dialog } = useEditorUiController(rootRef, compact);
+  const { ui, dialog } = useEditorUiController(rootRef);
 
   useEffect(() => {
     if (!saveShortcut) return;
@@ -481,82 +463,24 @@ export function Scope({ children, compact = false, saveShortcut = false }: { chi
   );
 }
 
-/**
- * The record header. On wide viewports it is one 40px row (`h-header`):
- * back and title on the left; save state, status and actions on the right.
- * On compact viewports it is pinned and has two rows: back, save state,
- * status and actions; then the title on a row of its own (up to two lines),
- * so neither squeezes the other.
- */
+/** The record header: one 40px row (`h-header`), back and title on the left; save state, status and actions on the right. */
 export function Header({ className, ...props }: ComponentPropsWithRef<"header">) {
-  const { compact } = useEditorUi();
-  return (
-    <Layout.Header
-      className={cn(compact ? "sticky top-0 z-20 flex-wrap gap-x-2 gap-y-1 bg-cms-bg py-2" : "h-header flex-nowrap py-0", className)}
-      data-compact={compact ? "" : undefined}
-      {...props}
-    />
-  );
+  return <Layout.Header className={cn("h-header flex-nowrap py-0", className)} {...props} />;
 }
 
-/** Duplicate/Delete row; on compact viewports these live in the header's More actions menu instead. */
+/** Duplicate/Delete row at the foot of the editor. */
 export function Footer(props: ComponentPropsWithRef<"footer">) {
-  const { compact } = useEditorUi();
-  if (compact) return null;
   return <Layout.Footer {...props} />;
 }
 
 /** Left cluster of the header: back and title. */
 export function Heading({ className, ...props }: ComponentPropsWithRef<"div">) {
-  const { compact } = useEditorUi();
-  // Compact: its parts join the header's rows directly (see Header).
-  return <div className={cn(compact ? "contents" : "flex min-w-0 flex-1 items-center gap-2.5", className)} {...props} />;
+  return <div className={cn("flex min-w-0 flex-1 items-center gap-2.5", className)} {...props} />;
 }
 
 /** Right cluster of the header: save state, status and actions. */
 export function Actions({ className, ...props }: ComponentPropsWithRef<"div">) {
-  const { compact } = useEditorUi();
-  // Compact: fills the first row beside Back; the save state takes the slack and truncates.
-  return <div className={cn("flex items-center gap-2 flex-nowrap", compact ? "min-w-0 flex-1 justify-end" : "shrink-0 gap-3", className)} {...props} />;
-}
-
-/**
- * The header overflow menu on compact viewports: Duplicate, Discard (explicit
- * save), Delete — the actions the pinned footer holds on larger screens.
- */
-export function MoreActions() {
-  const { actions } = useEditorSource();
-  const { compact, confirm } = useEditorUi();
-  const collection = useEditor(selectCollection);
-  const editable = useEditor(selectEditable);
-  const autosaves = useEditor(selectAutosaves);
-  const isDirty = useEditor(selectIsDirty);
-  const busy = useEditor(selectBusy);
-  if (!compact || !collection) return null;
-  const items = [
-    ...(editable && canCreate(collection) ? [{ label: "Duplicate", onSelect: () => actions.duplicate() }] : []),
-    ...(editable && !autosaves && isDirty && actions.discard ? [{ label: "Discard changes", onSelect: () => confirm("discard") }] : []),
-    { label: "Delete", onSelect: () => confirm("delete") }
-  ];
-  return (
-    <Menu.Root>
-      {/* Vertical dots: record actions, distinct from the horizontal "More publish options". */}
-      <Menu.Trigger aria-label="More actions" className={cn(buttonVariants({ variant: "normal" }), "px-1.5")} disabled={busy}>
-        <EllipsisVertical aria-hidden="true" size={15} />
-      </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner align="end" className="z-60 outline-none" sideOffset={4}>
-          <Menu.Popup className={cn(popupClass, "min-w-40 p-1 text-ui")}>
-            {items.map((item) => (
-              <Menu.Item className="flex cursor-default items-center rounded-cms-sm px-2 py-1.5 outline-none data-highlighted:bg-cms-raised" key={item.label} onClick={item.onSelect}>
-                {item.label}
-              </Menu.Item>
-            ))}
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
-  );
+  return <div className={cn("flex shrink-0 flex-nowrap items-center gap-3", className)} {...props} />;
 }
 
 export function Back() {
@@ -573,20 +497,9 @@ export function Back() {
 /** The record title (h2). Focusable by script (tabIndex −1) so opening a record lands there. */
 export function Title({ children, className, ...props }: ComponentPropsWithRef<"div">) {
   const title = useEditor(selectTitle);
-  const collection = useEditor(selectCollection);
-  const { compact } = useEditorUi();
   return (
-    <div className={cn(compact ? "contents" : "min-w-0", className)} {...props}>
-      {compact && collection ? <h1 className="sr-only">{collection.label}</h1> : null}
-      <h2
-        className={cn(
-          "m-0 min-w-0 text-sm font-semibold text-cms-text outline-none",
-          // Compact: its own row under the controls, wrapping to two lines before truncating.
-          compact ? "order-last line-clamp-2 basis-full break-words" : "truncate"
-        )}
-        data-record-heading=""
-        tabIndex={-1}
-      >
+    <div className={cn("min-w-0", className)} {...props}>
+      <h2 className="m-0 min-w-0 truncate text-sm font-semibold text-cms-text outline-none" data-record-heading="" tabIndex={-1}>
         {title}
       </h2>
       {children}
@@ -594,13 +507,9 @@ export function Title({ children, className, ...props }: ComponentPropsWithRef<"
   );
 }
 
-/**
- * Save state (and, on compact viewports, a short live-site note) at the start
- * of the header's right cluster.
- */
+/** Save state at the start of the header's right cluster. */
 export function StatusLine({ className, ...props }: ComponentPropsWithRef<"div">) {
-  const { compact } = useEditorUi();
-  return <div className={cn("flex min-w-0 items-center gap-x-2 whitespace-nowrap text-ui text-cms-muted", compact ? "flex-1 flex-nowrap overflow-hidden" : "shrink-0", className)} {...props} />;
+  return <div className={cn("flex min-w-0 shrink-0 items-center gap-x-2 whitespace-nowrap text-ui text-cms-muted", className)} {...props} />;
 }
 
 /**
@@ -619,11 +528,7 @@ export function SaveState() {
   return (
     <>
       <p aria-live="polite" className="m-0 flex items-center gap-1.5" role="status">
-        {state.kind === "saved" ? (
-          <Check aria-hidden="true" size={12} className="text-cms-success" />
-        ) : (
-          <span aria-hidden="true" className={cn("size-1.5 rounded-full", state.kind === "failed" || state.kind === "invalid" || state.kind === "conflict" ? "bg-cms-danger" : "bg-cms-pending")} />
-        )}
+        <SaveStateIcon kind={state.kind} />
         <span className={cn(settles && "transition-[opacity,translate] duration-150 ease-out starting:translate-y-0.5 starting:opacity-0")} key={state.kind}>
           {state.label}
         </span>
@@ -635,6 +540,14 @@ export function SaveState() {
       ) : null}
     </>
   );
+}
+
+/** One 12px glyph per save state, in its status hue (Figma SettingsHeader › Save state). */
+function SaveStateIcon({ kind }: { kind: ReturnType<typeof selectSaveState>["kind"] }) {
+  if (kind === "saved") return <Check aria-hidden="true" className="shrink-0 text-cms-success" size={12} />;
+  if (kind === "saving" || kind === "uploading") return <Loader2 aria-hidden="true" className="shrink-0 text-cms-pending motion-safe:animate-spin" size={12} />;
+  if (kind === "unsaved") return <CircleDot aria-hidden="true" className="shrink-0 text-cms-draft" size={12} />;
+  return <CircleAlert aria-hidden="true" className={cn("shrink-0", kind === "missing" ? "text-cms-draft" : "text-cms-danger")} size={12} />;
 }
 
 const selectLiveState = (view: RecordSessionView) => {
@@ -649,46 +562,12 @@ const selectLiveState = (view: RecordSessionView) => {
 };
 const sameLiveState = (a: ReturnType<typeof selectLiveState>, b: ReturnType<typeof selectLiveState>) => a?.text === b?.text && a?.canRevert === b?.canRevert;
 
-/**
- * A short note on what the working values mean for the live site, on compact
- * viewports only. Wide headers keep one row: the full note is the status
- * badge's tooltip and Revert to live version is in the publish menu.
- */
-export function LiveState() {
-  const { compact } = useEditorUi();
-  const live = useEditor(selectLiveState, sameLiveState);
-  const status = useEditor(selectPublishStatus);
-  if (!live || !compact) return null;
-  // The pinned compact header keeps this concise so a phone user can see what
-  // happens to the live site without opening a menu.
-  const shortText = status === "queued_to_publish"
-    ? "Queued · next publish"
-    : status === "published"
-      ? "Live site is current"
-      : live.canRevert
-        ? "Draft · live unchanged"
-        : "Not on live site";
-  return <span className="min-w-0 truncate text-cms-muted" title={live.text}>{shortText}</span>;
-}
-
 export function Status() {
-  const { compact } = useEditorUi();
   const live = useEditor(selectLiveState, sameLiveState);
   const publishable = useEditor(selectPublishable);
   const status = useEditor(selectPublishStatus);
   const hasLive = useEditor(selectHasLive);
   if (!publishable || !status) return null;
-  if (compact) {
-    // The short label becomes visible once the compact header has room for it.
-    const shortLabel = statusShortLabels[status];
-    return (
-      <span className="inline-flex shrink-0 items-center">
-        <StatusPill compact live={hasLive} status={status} />
-        <span className="sr-only">{statusSummary(status, hasLive)}</span>
-        <span aria-hidden="true" className="hidden min-[600px]:inline text-ui text-cms-muted">{shortLabel}</span>
-      </span>
-    );
-  }
   // Wide headers drop the live-site line. Screen readers get it beside the badge; sighted
   // users get it as the badge's tooltip, unless the live marker already explains (its own tooltip).
   if (!live) return <StatusPill live={hasLive} status={status} />;
@@ -811,75 +690,131 @@ export function SaveButton() {
 }
 
 /**
- * Save failures and conflicts with their recovery action, and — separately —
- * a refused status change (the content is saved; the record just is not
- * queued/moved), which offers "Show field" and is dismissible.
+ * Save failures and refused status changes as persistent toasts in the
+ * corner, never a banner that pushes the form down. Each stays until its
+ * issue clears (a retry lands, the field is fixed, a reload) or it is
+ * dismissed. Dismissing a refused status change clears it; dismissing a save
+ * failure only hides the toast, and the header still says what is true.
  */
-export function Alerts() {
+export function IssueToasts() {
   return (
     <>
-      <SaveAlert />
-      <StatusAlert />
+      <SaveIssueToast />
+      <StatusIssueToast />
     </>
   );
 }
 
-function StatusAlert() {
+/**
+ * Mirrors `options` as one persistent toast: pushed when it appears, updated
+ * when it changes, closed when it goes (or the editor unmounts). After the
+ * person dismisses it, the same `key` doesn't bring it back.
+ */
+function usePersistentToast(options: ToastOptions | null, key: string | null) {
+  const toast = useToast();
+  const id = useRef<string | null>(null);
+  const dismissedKey = useRef<string | null>(null);
+  useEffect(() => {
+    // Base UI's toast manager flushes synchronously, which React rejects inside an effect body.
+    const timer = window.setTimeout(() => {
+      if (!options || key === null) {
+        const current = id.current;
+        id.current = null;
+        if (current) toast.dismiss(current);
+        return;
+      }
+      if (dismissedKey.current === key) return;
+      dismissedKey.current = null;
+      const entry: { id: string | null } = { id: null };
+      const withClose: ToastOptions = {
+        ...options,
+        onClose: () => {
+          // Closed by the person (not because the issue cleared): remember it.
+          if (!entry.id || id.current !== entry.id) return;
+          id.current = null;
+          dismissedKey.current = key;
+          options.onClose?.();
+        }
+      };
+      if (id.current) {
+        entry.id = id.current;
+        toast.update(id.current, withClose);
+      } else {
+        entry.id = id.current = toast.push(withClose);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [key, options, toast]);
+  useEffect(
+    () => () => {
+      const current = id.current;
+      id.current = null;
+      if (current) window.setTimeout(() => toast.dismiss(current), 0);
+    },
+    [toast]
+  );
+}
+
+function SaveIssueToast() {
+  const { actions } = useEditorSource();
+  const { confirm, showErrorField } = useEditorUi();
+  const saveIssue = useEditor(selectSaveIssue);
+  const hasConflict = useEditor(selectHasConflict);
+  const autosaves = useEditor(selectAutosaves);
+  const issueKind = useEditor(selectSaveIssueKind);
+  const collection = useEditor(selectCollection);
+  const fieldCount = useEditor(selectFieldErrorCount);
+  const state = useEditor(selectSaveState, sameSaveState);
+  const kind = hasConflict ? "conflict" : issueKind;
+  const canSaveAsNew = kind === "missing" && Boolean(actions.saveAsNew) && Boolean(collection && canCreate(collection));
+  const options = useMemo<ToastOptions | null>(() => {
+    if (!saveIssue) return null;
+    const action =
+      kind === "conflict" && actions.reload
+        ? { label: "Reload latest", onClick: () => confirm("reload") }
+        : kind === "invalid" && fieldCount > 0
+          ? { label: "Show field", onClick: showErrorField }
+          : canSaveAsNew
+            ? { label: "Save as new item", onClick: () => void actions.saveAsNew?.() }
+            : kind !== "invalid" && kind !== "missing" && autosaves && actions.retry
+              ? { label: "Retry", onClick: () => actions.retry?.() }
+              : null;
+    return {
+      tone: kind === "missing" ? "warning" : "error",
+      emphasis: "tinted",
+      title: state.label,
+      description: describeSaveIssue(kind, saveIssue, autosaves),
+      actions: action ? [action] : undefined
+    };
+  }, [actions, autosaves, canSaveAsNew, confirm, fieldCount, kind, saveIssue, showErrorField, state.label]);
+  // Stays through automatic retries; goes once a save lands or the edits are reloaded.
+  usePersistentToast(options, saveIssue ? `${kind}:${saveIssue}` : null);
+  return null;
+}
+
+function StatusIssueToast() {
   const { actions } = useEditorSource();
   const { restoreFocus, showErrorField } = useEditorUi();
   const issue = useEditor(selectStatusIssue);
   const collection = useEditor(selectCollection);
-  if (!issue) return null;
-  const labelOf = (key: string) => collection?.fields.find((field) => field.key === key)?.label ?? key;
-  return (
-    <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-cms-line-strong bg-cms-surface px-4 py-3 text-ui text-cms-text" role="alert">
-      <AlertCircle aria-hidden="true" className="shrink-0 text-cms-draft" size={14} />
-      <span className="min-w-0 flex-1">{describeStatusIssue(issue, labelOf)}</span>
-      {issue.fields.length > 0 ? <Button onClick={showErrorField}>Show field</Button> : null}
-      {actions.dismissStatusIssue ? (
-        <Tooltip content="Dismiss">
-          <BareIconButton aria-label="Dismiss" onClick={() => { actions.dismissStatusIssue?.(); restoreFocus(); }}>
-            <X size={14} />
-          </BareIconButton>
-        </Tooltip>
-      ) : null}
-    </div>
-  );
-}
-
-export function CompactIssueNavigation() {
-  const { compact, issueProgress, showErrorField } = useEditorUi();
-  const issue = useEditor(selectStatusIssue);
-  if (!compact || !issue?.fields.length) return null;
-  const next = issueProgress ? issueProgress.current % issueProgress.total + 1 : 1;
-  return (
-    <Button aria-label={`Next issue, ${next} of ${issue.fields.length}`} className="shrink-0 whitespace-nowrap px-2" onClick={showErrorField}>
-      Next {next}/{issue.fields.length}
-    </Button>
-  );
-}
-
-function SaveAlert() {
-  const { actions } = useEditorSource();
-  const { confirm } = useEditorUi();
-  const saveIssue = useEditor(selectSaveIssue);
-  const hasConflict = useEditor(selectHasConflict);
-  const autosaves = useEditor(selectAutosaves);
-  const kind = useEditor(selectSaveIssueKind);
-  const collection = useEditor(selectCollection);
-  const isSaving = useEditor(selectIsSaving);
-  const { showErrorField } = useEditorUi();
-  const fieldCount = useEditor(selectFieldErrorCount);
-  if (!saveIssue) return null;
-  return (
-    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-cms-danger-line bg-cms-danger-surface px-4 py-3 text-ui text-cms-text" role="alert">
-      <span className="min-w-0 flex-1">{describeSaveIssue(hasConflict ? "conflict" : kind, saveIssue, autosaves)}</span>
-      {hasConflict && actions.reload ? <Button onClick={() => confirm("reload")}>Reload latest</Button> : null}
-      {kind === "invalid" && fieldCount > 0 ? <Button onClick={showErrorField}>Show field</Button> : null}
-      {kind === "missing" && actions.saveAsNew && collection && canCreate(collection) ? <Button disabled={isSaving} onClick={() => void actions.saveAsNew?.()}>Save as new item</Button> : null}
-      {!hasConflict && kind !== "invalid" && kind !== "missing" && autosaves && actions.retry ? <Button onClick={actions.retry}>Retry</Button> : null}
-    </div>
-  );
+  const options = useMemo<ToastOptions | null>(() => {
+    if (!issue) return null;
+    const labelOf = (key: string) => collection?.fields.find((field) => field.key === key)?.label ?? key;
+    const { title, reason } = statusIssueParts(issue, labelOf);
+    return {
+      tone: "error",
+      emphasis: "tinted",
+      title,
+      description: `${reason} The content is saved.`,
+      actions: issue.fields.length > 0 ? [{ label: "Show field", onClick: showErrorField }] : undefined,
+      onClose: () => {
+        actions.dismissStatusIssue?.();
+        restoreFocus();
+      }
+    };
+  }, [actions, collection, issue, restoreFocus, showErrorField]);
+  usePersistentToast(options, issue ? JSON.stringify(issue) : null);
+  return null;
 }
 
 // Re-renders only when its own props change; each slot below hands it a
@@ -1107,16 +1042,13 @@ export function DefaultLayout() {
         <Actions>
           <StatusLine>
             <SaveState />
-            <LiveState />
-            <CompactIssueNavigation />
           </StatusLine>
           <Status />
           <PublishActions />
           <SaveButton />
-          <MoreActions />
         </Actions>
       </Header>
-      <Alerts />
+      <IssueToasts />
       <Content />
       <Footer>
         <Duplicate />

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
-import { ArrowRight, Ban, ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { ArrowRight, Ban, ChevronLeft, ChevronRight, CircleAlert, FileText } from "lucide-react";
 import type { CmsCollectionSummary, CmsField, CmsRecord, CmsRecordValue } from "../../cms/types";
 import { useCmsBackend } from "../../cms/backend-context";
 import { readCsvRecords, tableFromRecords, type CsvRecords } from "../../lib/csv";
@@ -326,7 +326,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
 
   const header = (actions: ReactNode, middle?: ReactNode) => (
     <PanelHeader className="gap-2">
-      <h2 className="m-0 min-w-0 truncate text-title font-semibold text-cms-text">Import into {collection.label}</h2>
+      <h2 className="m-0 min-w-0 truncate text-ui-lg font-semibold text-cms-text">Import into {collection.label}</h2>
       <span className="ml-auto flex shrink-0 items-center gap-2">
         {middle}
         {actions}
@@ -343,7 +343,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
             <p className="m-0 text-ui text-cms-muted">Choose a CSV, confirm its header row, map its columns to fields, and review the rows before creating new {publishable ? "unpublished " : ""}records. Existing records are never updated.</p>
             <FileDropZone
               accept=".csv,text/csv"
-              icon={<FileText aria-hidden="true" className="text-cms-muted" size={20} />}
+              icon={<FileText aria-hidden="true" className="text-cms-muted" size={16} />}
               inputId={`${id}-file`}
               onFiles={(files) => handleFile(files[0])}
               onRejected={() => toasts.notify("file", { tone: "error", emphasis: "tinted", title: "That isn’t a CSV file", description: "Choose a .csv file exported from a spreadsheet or another CMS." })}
@@ -372,7 +372,9 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
           </>
         )}
         <ScrollArea className="flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1">
-          <div className="mx-auto grid w-full max-w-5xl items-start gap-6 p-6 text-ui md:grid-cols-[16rem_minmax(0,1fr)]">
+          {/* Centred in the space below the header, like the choose-file step. */}
+          <div className="flex min-h-full flex-col justify-center">
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-[16rem_minmax(0,1fr)] items-start gap-6 p-6 text-ui">
             <fieldset className="m-0 grid min-w-0 gap-3 border-0 p-0">
               <legend className="mb-1 text-ui-lg font-semibold text-cms-text">Is the first row the header?</legend>
               <p className="m-0 text-cms-muted">A header row names the columns, so they can be matched to fields for you.</p>
@@ -395,16 +397,17 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
               <table className="w-full border-collapse text-left text-ui">
                 {hasHeader ? null : (
                   <thead className="bg-cms-surface text-cms-subtle">
-                    <tr>{columns.map((column) => <th className="whitespace-nowrap px-3 py-2 font-medium" key={column} scope="col">Column {column + 1}</th>)}</tr>
+                    <tr>{columns.map((column) => <th className="w-37 max-w-37 min-w-37 whitespace-nowrap px-3 py-2 font-medium" key={column} scope="col">Column {column + 1}</th>)}</tr>
                   </thead>
                 )}
                 <tbody>
-                  {records.records.slice(0, 8).map((cells, index) => {
+                  {/* The header row (when there is one) and four sample rows. */}
+                  {records.records.slice(0, hasHeader ? 5 : 4).map((cells, index) => {
                     const isHeaderRow = hasHeader && index === 0;
                     return (
                       <tr className={cn("border-t border-cms-line first:border-t-0", isHeaderRow ? "bg-cms-raised font-medium text-cms-text" : "text-cms-muted")} key={index}>
                         {columns.map((column) => (
-                          <td className={cn("max-w-48 truncate px-3 py-2", isHeaderRow && "border-b border-cms-line-strong")} key={column} title={cells[column] ?? ""}>{cells[column] ?? ""}</td>
+                          <td className={cn("w-37 max-w-37 min-w-37 truncate px-3 py-2", isHeaderRow && "border-b border-cms-line")} key={column} title={cells[column] ?? ""}>{cells[column] ?? ""}</td>
                         ))}
                       </tr>
                     );
@@ -412,6 +415,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
                 </tbody>
               </table>
             </div>
+          </div>
           </div>
         </ScrollArea>
       </section>
@@ -470,7 +474,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
       </IconButton>
       {problemRows.length && nextProblem !== undefined ? (
         <Button aria-label={`Show the next row with problems (${plural(problemRows.length, "row")})`} onClick={() => setRowIndex(nextProblem)} variant="ghost">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-cms-danger" />
+          <CircleAlert aria-hidden="true" className="text-cms-danger" size={13} />
           {plural(problemRows.length, "problem row")}
         </Button>
       ) : null}
@@ -488,8 +492,9 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
         </>,
         pager
       )}
-      <div className="grid min-h-0 flex-1 grid-rows-2 text-ui md:grid-cols-2 md:grid-rows-1">
-        <section aria-labelledby={`${id}-mapping`} className="flex min-h-0 flex-col border-b border-cms-line md:border-b-0 md:border-r">
+      {/* Field mapping is capped at 480px; the row preview takes the rest. */}
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,30rem)_minmax(0,1fr)] text-ui">
+        <section aria-labelledby={`${id}-mapping`} className="flex min-h-0 flex-col border-r border-cms-line">
           <header className={cn(panelHeaderClass, "gap-2")}>
             <h3 className="m-0 mr-auto text-ui font-semibold" id={`${id}-mapping`}>Field mapping</h3>
             <Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} variant="ghost">Clear all</Button>
@@ -516,7 +521,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
                         disabled={isImporting}
                         onValueChange={(next) => setMapping((previous) => mapColumn(previous, column, next || null))}
                         options={[
-                          { label: "Don’t import", value: "", icon: <Ban aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} /> },
+                          { label: "Don’t import", value: "", icon: <Ban aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /> },
                           ...fields.map((field) => {
                             const from = columnOf(field.key);
                             return {
@@ -549,14 +554,14 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
                 const value = displayValue(shownRow?.[field.key]);
                 const issue = rowIssues.find((item) => item.field === field.label);
                 return (
-                  <div className="grid gap-1 border-b border-cms-line px-3 py-2.5" key={field.key}>
+                  <div className="grid gap-1 p-3" key={field.key}>
                     <dt className="flex flex-wrap items-baseline gap-x-1.5">
                       <span className="font-medium text-cms-text">{field.label}</span>
                       {field.required ? <span className="text-cms-danger" title={publishable ? "Required to publish" : "Required"}>*</span> : null}
                       <span className="text-cms-subtle">{typeLabel(field)}{mapped ? ` · from ${columnOf(field.key)}` : ""}</span>
                     </dt>
                     {field.helpText ? <dd className="m-0 text-cms-subtle">{field.helpText}</dd> : null}
-                    <dd className={cn(inputVariants({ tone: "display" }), "m-0 h-auto items-start whitespace-pre-wrap break-words", issue && "border-cms-danger")}>
+                    <dd className={cn(inputVariants({ tone: "display" }), "m-0 h-control min-w-0", issue && "border-cms-danger")} title={mapped && value ? value : undefined}>
                       <RowValue mapped={mapped} value={value} />
                     </dd>
                     {issue ? <dd className="m-0 text-cms-danger">{issue.message}</dd> : null}
@@ -574,7 +579,7 @@ export function ImportScreen({ collection, onImport, onClose }: ImportScreenProp
 function RowValue({ mapped, value }: { mapped: boolean; value: string }): ReactNode {
   if (!mapped) return <span className="text-cms-subtle">Not imported</span>;
   if (!value) return <span className="text-cms-subtle">Empty</span>;
-  return <span className="line-clamp-6 text-cms-text">{value}</span>;
+  return <span className="truncate text-cms-text">{value}</span>;
 }
 
 /** One answer in the header-row question: a native radio, styled as a dot. */

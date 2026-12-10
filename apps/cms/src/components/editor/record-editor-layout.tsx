@@ -81,7 +81,7 @@ export function Body({ children, className, contentClassName, viewportClassName,
     <ScrollArea
       {...props}
       className={cn("min-h-0 flex-1", className)}
-      viewportClassName={cn("[overflow-anchor:none] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-cms-accent max-lg:[#record-editor_&]:overflow-visible!", viewportClassName)}
+      viewportClassName={cn("[overflow-anchor:none] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-cms-accent", viewportClassName)}
     >
       {/* `relative` keeps absolutely positioned sr-only parts of fields (hidden
           inputs, labels) inside the scroll viewport; otherwise they extend the

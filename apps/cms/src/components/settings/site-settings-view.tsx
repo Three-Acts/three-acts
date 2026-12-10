@@ -2,14 +2,13 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AlertTriangle, Settings2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
-import { Field } from "@base-ui/react/field";
 import { useCmsBackend } from "../../cms/backend-context";
 import type { CmsField } from "../../cms/types";
 import { parseSchemaMarkup } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { useSettingsRecord } from "../../hooks/use-settings-record";
-import { SettingsPublishActions } from "../editor/settings-actions";
-import { Button, ConfirmDialog, focusRing, forcedCurrentClass, FormField, PanelHeader, ScrollArea, Select, StatusBadge, Textarea } from "../atoms";
+import { SettingsHeader } from "../editor/settings-header";
+import { Button, ConfirmDialog, focusRing, forcedCurrentClass, FormField, PanelHeader, ScrollArea, StatusBadge, Textarea } from "../atoms";
 import { DetailRow, EditorSection, FieldControl } from "../editor";
 import type { SettingsViewProps } from "./index";
 import { MediaSettingsView } from "./redirect-settings-view";
@@ -213,7 +212,7 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   const saveBlock = schemaResult.ok
     ? null
     : {
-        reason: "Fix the structured data first",
+        reason: "Fix the structured data before saving: it must be valid JSON-LD.",
         show: () => {
           const textarea = schemaFieldRef.current?.querySelector("textarea");
           textarea?.scrollIntoView({ block: "center" });
@@ -227,12 +226,9 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
       // Save stores a draft; publishing is the explicit Queue to publish action (never a side effect of Save).
       // ⌘S / Ctrl+S is handled by the header actions, from anywhere on the screen.
       header={
-        <SettingsPublishActions
-          blocked={saveBlock}
-          collection={collection}
-          onSave={(status) => save(status)}
-          settings={settingsRecord}
-          title={<SettingsTitle>{collection.label}</SettingsTitle>}
+        <SettingsHeader
+          editor={{ blocked: saveBlock, collection, onSave: (status) => save(status), settings: settingsRecord }}
+          title={collection.label}
         />
       }
       title={collection.label}
@@ -330,20 +326,8 @@ function SiteSettingsLayout({
   showRedirects: boolean;
 }) {
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row">
-      <Field.Root className="grid shrink-0 gap-1.5 border-b border-cms-line-strong px-3 py-2 lg:hidden">
-        <Field.Label className="text-ui font-medium text-cms-muted">Site settings section</Field.Label>
-        <Select
-          onValueChange={(section) => onSectionChange(section as SiteSection)}
-          options={[
-            { label: "General", value: "general" },
-            ...(showRedirects ? [{ label: "Redirects", value: "redirects" }] : []),
-            ...(showMedia ? [{ label: "Media", value: "media" }] : [])
-          ]}
-          value={activeSection}
-        />
-      </Field.Root>
-      <aside aria-label="Site settings sections" className="hidden w-pane shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg lg:flex">
+    <div className="flex min-h-0 min-w-0 flex-1">
+      <aside aria-label="Site settings sections" className="flex w-pane shrink-0 flex-col border-r border-cms-line-strong bg-cms-bg">
         <PanelHeader>
           <span className="text-ui-lg font-semibold text-cms-text">Site settings</span>
         </PanelHeader>
@@ -388,14 +372,8 @@ function SiteSettingsLayout({
 function SettingsShell({ children, header, title }: { children: ReactNode; header?: ReactNode; title: string }) {
   return (
     <section aria-label={title} className="flex min-h-0 min-w-0 flex-1 flex-col bg-cms-bg">
-      <PanelHeader className="h-auto min-h-header flex-wrap justify-between gap-y-2 py-1">
-        {header ?? <SettingsTitle>{title}</SettingsTitle>}
-      </PanelHeader>
+      {header ?? <SettingsHeader title={title} />}
       {children}
     </section>
   );
-}
-
-function SettingsTitle({ children }: { children: ReactNode }) {
-  return <h1 className="m-0 min-w-0 truncate text-title font-semibold text-cms-text">{children}</h1>;
 }
