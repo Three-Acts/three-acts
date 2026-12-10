@@ -83,7 +83,7 @@ export function TagInput({ disabled, value, onChange, placeholder = "Add a tag�
       <ul aria-label="Tags" className="m-0 flex list-none flex-wrap gap-1 p-0">
         {tags.map((tag, index) => <li className="inline-flex h-5 items-center rounded-cms-sm bg-cms-raised px-2 text-ui text-cms-muted" key={`${tag}-${index}`}>{tag}</li>)}
       </ul>
-    ) : <div className={cn(inputVariants({ tone: "display" }))}>—</div>;
+    ) : <div className={cn(inputVariants({ tone: "display" }), "min-h-control")}>—</div>;
   }
 
   return (

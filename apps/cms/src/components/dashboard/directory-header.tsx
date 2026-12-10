@@ -67,7 +67,7 @@ const views: { value: DirectoryView; label: string; icon: "grid-four" | "list-bu
 /** Grid or list: a two-item segmented control of icon buttons. */
 function ViewSwitch({ disabled, onView, view }: { disabled?: boolean; onView: (view: DirectoryView) => void; view: DirectoryView }) {
   return (
-    <div aria-label="View" className={cn("flex h-control items-center gap-0.5 rounded-cms border border-cms-line-strong bg-cms-surface p-px", wellShadow)} role="group">
+    <div aria-label="View" className={cn("flex h-control-sm items-center gap-0.5 rounded-cms border border-cms-line-strong bg-cms-surface p-px", wellShadow)} role="group">
       {views.map((option) => {
         const active = option.value === view;
         return (

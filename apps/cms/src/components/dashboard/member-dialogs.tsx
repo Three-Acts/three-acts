@@ -74,6 +74,7 @@ export function InviteMemberDialog({ invite, onClose, onFailure, open, workspace
         />
         <FormField className="mb-0" description={workspaceRoleCopy[role].field(workspaceName)} descriptionBelow label="Role">
           <Select
+            size="sm"
             disabled={form.busy}
             onValueChange={(next) => setRole(next === "admin" ? "admin" : "editor")}
             options={roleOptions}

@@ -104,7 +104,7 @@ type ActionProps = Omit<ComponentPropsWithRef<typeof Button>, "children">;
 /** `data-toolbar-action` names each part, so the screen can return focus to it after a mode switch. */
 export function StartSelection(props: ActionProps) {
   return (
-    <Button data-toolbar-action="select" size="md" {...props}>
+    <Button data-toolbar-action="select" {...props}>
       <CheckSquare aria-hidden="true" size={13} />
       <span className={compactLabelClass}>Select</span>
     </Button>
@@ -113,7 +113,7 @@ export function StartSelection(props: ActionProps) {
 
 export function CancelSelection(props: ActionProps) {
   return (
-    <Button data-toolbar-action="cancel-selection" size="md" {...props}>
+    <Button data-toolbar-action="cancel-selection" {...props}>
       <X size={13} />
       Cancel
     </Button>
@@ -127,11 +127,11 @@ export function CancelSelection(props: ActionProps) {
 export function SearchChip({ onClear, query }: { onClear: () => void; query: string }) {
   if (!query.trim()) return null;
   return (
-    <span className="inline-flex h-control max-w-55 min-w-0 items-center gap-1 rounded-cms border border-cms-line-strong bg-cms-surface pl-2 text-ui text-cms-muted" data-search-chip="">
+    <span className="inline-flex h-control-sm max-w-55 min-w-0 items-center gap-1 rounded-cms border border-cms-line-strong bg-cms-surface pl-2 text-ui text-cms-muted" data-search-chip="">
       <span className="min-w-0 truncate">
         Search: <span className="text-cms-text">{query}</span>
       </span>
-      <button aria-label={`Clear search “${query}”`} className={cn("grid size-control shrink-0 place-items-center rounded-cms-sm text-cms-subtle hover:text-cms-text", focusRing)} onClick={onClear} type="button">
+      <button aria-label={`Clear search “${query}”`} className={cn("grid size-6.5 shrink-0 place-items-center rounded-cms-sm text-cms-subtle hover:text-cms-text", focusRing)} onClick={onClear} type="button">
         <X aria-hidden="true" size={12} />
       </button>
     </span>
@@ -141,7 +141,7 @@ export function SearchChip({ onClear, query }: { onClear: () => void; query: str
 /** Export the records currently in view (search and filters applied). */
 export function ExportView(props: ActionProps) {
   return (
-    <Button size="md" {...props}>
+    <Button {...props}>
       <Download size={13} />
       Export view
     </Button>
@@ -150,7 +150,7 @@ export function ExportView(props: ActionProps) {
 
 export function ExportSelected(props: ActionProps) {
   return (
-    <Button size="md" {...props}>
+    <Button {...props}>
       <Download size={13} />
       Export
     </Button>
@@ -159,7 +159,7 @@ export function ExportSelected(props: ActionProps) {
 
 export function DeleteSelected(props: ActionProps) {
   return (
-    <Button size="md" variant="danger-subtle" {...props}>
+    <Button variant="danger-subtle" {...props}>
       <Trash2 size={13} />
       Delete
     </Button>
@@ -168,7 +168,7 @@ export function DeleteSelected(props: ActionProps) {
 
 /** The bulk "Update items" status menu; each option carries its own enabled state. */
 export function UpdateItems(props: Omit<ComponentPropsWithRef<typeof MenuButton>, "label"> & { label?: string }) {
-  return <MenuButton data-toolbar-action="update-items" label="Update items" size="md" {...props} />;
+  return <MenuButton data-toolbar-action="update-items" label="Update items" {...props} />;
 }
 
 /** A divider before Cancel. */
@@ -216,7 +216,7 @@ export function BrowseActions({
 
 export function Import(props: ActionProps) {
   return (
-    <Button size="md" {...props}>
+    <Button {...props}>
       <Upload size={13} />
       Import
     </Button>
@@ -226,7 +226,7 @@ export function Import(props: ActionProps) {
 /** The primary "New …" action; `label` is the singular noun ("Article"). */
 export function Create({ label, ...props }: ActionProps & { label: string }) {
   return (
-    <Button data-toolbar-action="create" size="md" variant="primary" {...props}>
+    <Button data-toolbar-action="create" variant="primary" {...props}>
       <Plus size={13} />
       New {label}
     </Button>

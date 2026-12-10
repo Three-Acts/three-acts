@@ -359,7 +359,7 @@ export function FieldControl(props: FieldControlProps) {
             className={cn(
               inputVariants({ tone: "display" }),
               // Room for the trailing hint icon inside the control.
-              "min-w-0 whitespace-pre-wrap pr-8",
+              "min-h-control min-w-0 whitespace-pre-wrap pr-8",
               field.type === "textarea" && "min-h-13 items-start py-1.5",
               // Mono is for identifiers, not for every read-only value — a
               // `readonly` field can just as easily hold a person's name.
@@ -482,6 +482,8 @@ export function FieldControl(props: FieldControlProps) {
         onUpdateValue(field.key, field.type === "datetime" ? fromDateTimeLocal(event.target.value) : event.target.value)
       }
       required={field.required}
+      // A date is a picker (32, like DateTimeInput in the frames); text is an input (28).
+      className={field.type === "datetime" ? "h-control" : undefined}
       type={field.type === "datetime" ? "datetime-local" : "text"}
       value={field.type === "datetime" ? toDateTimeLocal(String(value ?? "")) : String(value)}
     />

@@ -35,7 +35,7 @@ type SelectProps = {
   popupHeader?: ReactNode;
   /** What the trigger shows for the chosen option, when it differs from the list (e.g. "Show Item 2 of 40"). */
   renderValue?: (option: SelectOption) => ReactNode;
-  /** `md` (28px) matches a text field; `sm` (24px) sits in a header beside small buttons. */
+  /** `md` (32px), the frames' select height in forms; `sm` (28px) sits beside buttons (a pager). */
   size?: "sm" | "md";
   value: string;
 };

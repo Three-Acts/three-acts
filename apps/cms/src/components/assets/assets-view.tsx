@@ -310,7 +310,7 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
     body = query.trim()
       ? (
         <CenteredMessage
-          action={<Button onClick={() => setQuery("")} size="md">Clear search</Button>}
+          action={<Button onClick={() => setQuery("")}>Clear search</Button>}
           description={`Try another name, or clear the search to see all ${plural(total, "asset")}.`}
           title={`No assets match “${query.trim()}”`}
         />
@@ -362,7 +362,7 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
             <>
               <RecordsToolbar.SelectionTitle count={selected.size} />
               <RecordsToolbar.Actions>
-                <Button disabled={selectedAssets.length === 0} onClick={() => selectedAssets.forEach(download)} size="md">
+                <Button disabled={selectedAssets.length === 0} onClick={() => selectedAssets.forEach(download)}>
                   <Download aria-hidden="true" size={13} />
                   Download
                 </Button>
@@ -380,7 +380,7 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
                   sort={{ label: "Sort by", options: sortOptions, value: sort, defaultValue: "uploaded-desc", onChange: setSort }}
                 />
                 <RecordsToolbar.StartSelection disabled={assets.length === 0} onClick={() => setSelected(new Set())} />
-                <Button onClick={chooseFiles} size="md" variant="primary">
+                <Button onClick={chooseFiles} variant="primary">
                   <Upload aria-hidden="true" size={13} />
                   Upload
                 </Button>
@@ -630,7 +630,7 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
         ) : uses === null ? <p className="m-0 text-ui text-cms-subtle">Checking pages and records…</p> : null}
       </ScrollArea>
       <div className="flex shrink-0 items-center gap-1.5 border-t border-cms-line p-2">
-        <Button onClick={() => replaceInput.current?.click()} size="md">
+        <Button onClick={() => replaceInput.current?.click()}>
           <RefreshCw aria-hidden="true" size={13} />
           Replace
         </Button>
@@ -646,7 +646,7 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
           tabIndex={-1}
           type="file"
         />
-        <Button onClick={() => download(asset)} size="md">
+        <Button onClick={() => download(asset)}>
           <Download aria-hidden="true" size={13} />
           Download
         </Button>

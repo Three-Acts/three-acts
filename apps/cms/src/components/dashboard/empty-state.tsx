@@ -21,7 +21,7 @@ export function EmptyState({ action, description, icon, title }: EmptyStateProps
         <p className="m-0 max-w-90 text-ui text-cms-muted">{description}</p>
       </div>
       {/* The row keeps its height without an action, so every empty state is the same size. */}
-      <div className="flex min-h-control items-center gap-1.5">{action}</div>
+      <div className="flex min-h-control-sm items-center gap-1.5">{action}</div>
     </div>
   );
 }

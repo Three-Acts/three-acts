@@ -50,7 +50,7 @@ export function DirectoryCard(props: DirectoryCardProps) {
     <div className="relative z-10 flex shrink-0 items-center gap-1">
       {visit ? (
         <Tooltip content={`Visit ${websiteHost(visit)}`}>
-          <a aria-label={`Visit ${websiteHost(visit)}`} className={iconButtonVariants({ tone: "bare", size: "md" })} href={visit} rel="noreferrer" target="_blank">
+          <a aria-label={`Visit ${websiteHost(visit)}`} className={iconButtonVariants({ tone: "bare", size: "sm" })} href={visit} rel="noreferrer" target="_blank">
             <Globe aria-hidden="true" size={14} />
           </a>
         </Tooltip>

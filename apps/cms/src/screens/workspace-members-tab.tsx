@@ -197,7 +197,7 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
 
   // The header's button is text only; the empty state's leads with a plus.
   const inviteButton = (where: "header" | "empty") => (
-    <Button className="px-2" disabled={state.status === "loading"} onClick={() => invite.show()} size="md" variant="primary">
+    <Button className="px-2" disabled={state.status === "loading"} onClick={() => invite.show()} variant="primary">
       {where === "empty" ? <Plus aria-hidden="true" size={13} /> : null}Invite
     </Button>
   );
