@@ -18,6 +18,7 @@ export { PopoverFooter, PopoverHeader, PopoverPopup } from "./popover";
 export { Counter } from "./counter";
 export { Tab } from "./tab";
 export { ScrollArea } from "./scroll-area";
+export { DetailList, DetailRow, Section, type SectionProps } from "./section";
 export { Skeleton } from "./skeleton";
 export { SplitButton, MenuButton, type SplitButtonOption, type MenuButtonOption } from "./split-button";
 export { FrameInput, Input, InputFrame } from "./input";

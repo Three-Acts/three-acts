@@ -6,7 +6,7 @@ import { describeCmsError } from "../../cms/errors";
 import { isCmsError } from "../../cms/types";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
 import { getImageDimensions } from "../../lib/image-dimensions";
-import { Bar, Button, Checkbox, ConfirmDialog, eyebrowClass, focusRing, FormField, IconButton, Input, NavItem, ScrollArea, Select, Tooltip, useToast } from "../atoms";
+import { Bar, BareIconButton, Button, Checkbox, ConfirmDialog, DetailList, DetailRow, focusRing, FormField, iconButtonVariants, Input, NavItem, ScrollArea, Section, Select, Tooltip, useToast } from "../atoms";
 import { Toggle } from "../atoms/editor";
 import * as SitePanel from "../site/site-panel";
 import * as Toolbar from "../workspace/toolbar";
@@ -563,26 +563,26 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
         end={
           <div className="flex items-center gap-0.5">
             <Tooltip content="Copy link">
-              <IconButton
+              <BareIconButton
                 aria-label="Copy link"
-                className="bg-transparent shadow-none hover:bg-cms-surface"
                 onClick={() => {
                   void navigator.clipboard?.writeText(new URL(asset.url, window.location.href).toString())
                     .then(() => toast.push({ tone: "success", title: "Link copied", duration: 2500 }));
                 }}
               >
                 <Copy aria-hidden="true" size={13} />
-              </IconButton>
+              </BareIconButton>
             </Tooltip>
             <Tooltip content="Open in a new tab">
-              <IconButton aria-label="Open in a new tab" className="bg-transparent shadow-none hover:bg-cms-surface" render={<a href={asset.url} rel="noreferrer" target="_blank" />}>
+              {/* A link, not a button: it opens the file. Styled as the bare icon button beside it. */}
+              <a aria-label="Open in a new tab" className={iconButtonVariants({ tone: "bare", size: "sm" })} href={asset.url} rel="noreferrer" target="_blank">
                 <ExternalLink aria-hidden="true" size={13} />
-              </IconButton>
+              </a>
             </Tooltip>
             <Tooltip content="Close">
-              <IconButton aria-label="Close details" className="bg-transparent shadow-none hover:bg-cms-surface" onClick={onClose}>
+              <BareIconButton aria-label="Close details" onClick={onClose}>
                 <X aria-hidden="true" size={13} />
-              </IconButton>
+              </BareIconButton>
             </Tooltip>
           </div>
         }
@@ -615,28 +615,29 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
           <Toggle checked={asset.sensitive} onChange={(sensitive) => onSave({ sensitive })} />
         </FormField>
 
-        <h3 className={cn(eyebrowClass, "mb-2 mt-5")}>File</h3>
-        <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-ui">
-          {facts.map(([label, value]) => (
-            <div className="contents" key={label}>
-              <dt className="text-cms-subtle">{label}</dt>
-              <dd className="m-0 text-right tabular-nums text-cms-text">{value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <h3 className={cn(eyebrowClass, "mb-2 mt-5")}>{uses === null ? "Used in…" : uses.length === 0 ? "Not used yet" : `Used in ${plural(uses.length, "place")}`}</h3>
-        {uses && uses.length > 0 ? (
-          <ul className="m-0 grid list-none gap-1.5 p-0 text-ui">
-            {uses.map((use) => (
-              <li className="flex min-w-0 items-center gap-2" key={`${use.collectionId}/${use.recordId}/${use.fieldLabel}`}>
-                <Link2 aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />
-                <span className="shrink-0 text-cms-subtle">{use.collectionLabel}</span>
-                <span className="truncate text-cms-text">{use.recordTitle} · {use.fieldLabel}</span>
-              </li>
+        <Section className="mt-4" inset={false} level={3} title="File">
+          <DetailList className="tabular-nums" layout="compact">
+            {facts.map(([label, value]) => (
+              <DetailRow key={label} label={label}>
+                {value}
+              </DetailRow>
             ))}
-          </ul>
-        ) : uses === null ? <p className="m-0 text-ui text-cms-subtle">Checking pages and records…</p> : null}
+          </DetailList>
+        </Section>
+
+        <Section className="mt-4" inset={false} level={3} title={uses === null ? "Used in…" : uses.length === 0 ? "Not used yet" : `Used in ${plural(uses.length, "place")}`}>
+          {uses && uses.length > 0 ? (
+            <ul className="m-0 grid list-none gap-2 p-0 text-ui">
+              {uses.map((use) => (
+                <li className="flex min-w-0 items-center gap-2" key={`${use.collectionId}/${use.recordId}/${use.fieldLabel}`}>
+                  <Link2 aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />
+                  <span className="shrink-0 text-cms-muted">{use.collectionLabel}</span>
+                  <span className="truncate text-cms-text">{use.recordTitle} · {use.fieldLabel}</span>
+                </li>
+              ))}
+            </ul>
+          ) : uses === null ? <p className="m-0 text-ui text-cms-subtle">Checking pages and records…</p> : null}
+        </Section>
       </ScrollArea>
       <Bar
         edge="top"

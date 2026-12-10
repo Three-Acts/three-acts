@@ -48,22 +48,21 @@ export function InviteTeammateDialog({ agencyName, invite, onClose, onFailure, o
       title={`Invite to ${agencyName}`}
     >
       <DialogForm busy={form.busy} busyLabel="Sending invitation…" className="flex flex-col gap-4" formId={formId} onSubmit={submit}>
-        <Input
-          autoComplete="off"
-          autoFocus
-          disabled={form.busy}
-          error={form.errors.email}
-          fieldClassName="mb-0"
-          label="Email address"
-          onChange={(event) => {
-            setEmail(event.target.value);
-            form.setErrors({});
-          }}
-          placeholder="name@studio.com"
-          required
-          type="email"
-          value={email}
-        />
+        <FormField className="mb-0" error={form.errors.email} label="Email address" required>
+          <Input
+            autoComplete="off"
+            autoFocus
+            disabled={form.busy}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              form.setErrors({});
+            }}
+            placeholder="name@studio.com"
+            required
+            type="email"
+            value={email}
+          />
+        </FormField>
         <FormField className="mb-0" description={teamRoleCopy[role].invite} descriptionBelow label="Role">
           <Select
             size="sm"

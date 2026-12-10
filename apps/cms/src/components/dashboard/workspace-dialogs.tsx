@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from "react";
 import { slugify } from "@three-acts/agency";
-import { Input, Modal } from "../atoms";
+import { FormField, Input, Modal } from "../atoms";
 import { DialogFooter, DialogForm } from "./dialog-form";
 import { useDialogForm } from "./use-dialog-form";
 
@@ -38,36 +38,33 @@ export function NewWorkspaceDialog({ create, onClose, onFailure, open }: NewWork
   return (
     <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Creating…" canSubmit={Boolean(name.trim() && slug)} formId={formId} onCancel={onClose} submitLabel="Create workspace" />} onClose={onClose} open={open} title="New workspace">
       <DialogForm busy={form.busy} busyLabel="Creating…" formId={formId} onSubmit={submit}>
-        <Input
-          autoFocus
-          fieldClassName="mb-0"
-          disabled={form.busy}
-          error={form.errors.name}
-          label="Workspace name"
-          onChange={(event) => {
-            setName(event.target.value);
-            if (!slugEdited) setSlug(slugify(event.target.value));
-            form.setErrors({});
-          }}
-          placeholder="e.g. Harbour & Co"
-          required
-          value={name}
-        />
-        <Input
-          description={form.errors.slug ? undefined : "Lowercase letters, numbers and hyphens. Used in links to this workspace."}
-          fieldClassName="mb-0"
-          disabled={form.busy}
-          error={form.errors.slug}
-          label="Workspace address"
-          onChange={(event) => {
-            setSlug(event.target.value.toLowerCase());
-            setSlugEdited(true);
-            form.setErrors({});
-          }}
-          placeholder="workspace-address"
-          required
-          value={slug}
-        />
+        <FormField className="mb-0" error={form.errors.name} label="Workspace name" required>
+          <Input
+            autoFocus
+            disabled={form.busy}
+            onChange={(event) => {
+              setName(event.target.value);
+              if (!slugEdited) setSlug(slugify(event.target.value));
+              form.setErrors({});
+            }}
+            placeholder="e.g. Harbour & Co"
+            required
+            value={name}
+          />
+        </FormField>
+        <FormField className="mb-0" description={form.errors.slug ? undefined : "Lowercase letters, numbers and hyphens. Used in links to this workspace."} error={form.errors.slug} label="Workspace address" required>
+          <Input
+            disabled={form.busy}
+            onChange={(event) => {
+              setSlug(event.target.value.toLowerCase());
+              setSlugEdited(true);
+              form.setErrors({});
+            }}
+            placeholder="workspace-address"
+            required
+            value={slug}
+          />
+        </FormField>
       </DialogForm>
     </Modal>
   );
@@ -91,21 +88,20 @@ export function RenameWorkspaceDialog({ current, onClose, onFailure, open, renam
   return (
     <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Saving…" canSubmit={canSubmit} formId={formId} onCancel={onClose} submitLabel="Save" />} onClose={onClose} open={open} title={`Rename ${current}`}>
       <DialogForm busy={form.busy} busyLabel="Saving…" formId={formId} onSubmit={(event) => { event.preventDefault(); void form.run(); }}>
-        <Input
-          autoFocus
-          fieldClassName="mb-0"
-          disabled={form.busy}
-          error={form.errors.name}
-          label="Workspace name"
-          onChange={(event) => {
-            setName(event.target.value);
-            form.setErrors({});
-          }}
-          // Renaming usually means replacing: start with the old name selected.
-          onFocus={(event) => event.currentTarget.select()}
-          required
-          value={name}
-        />
+        <FormField className="mb-0" error={form.errors.name} label="Workspace name" required>
+          <Input
+            autoFocus
+            disabled={form.busy}
+            onChange={(event) => {
+              setName(event.target.value);
+              form.setErrors({});
+            }}
+            // Renaming usually means replacing: start with the old name selected.
+            onFocus={(event) => event.currentTarget.select()}
+            required
+            value={name}
+          />
+        </FormField>
       </DialogForm>
     </Modal>
   );
@@ -147,51 +143,46 @@ export function NewSiteDialog({ create, onClose, onFailure, open, workspace }: N
   return (
     <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Creating…" canSubmit={Boolean(name.trim() && slug)} formId={formId} onCancel={onClose} submitLabel="Create site" />} onClose={onClose} open={open} title={`New site in ${workspace.name}`}>
       <DialogForm busy={form.busy} busyLabel="Creating…" formId={formId} onSubmit={submit}>
-        <Input
-          autoFocus
-          fieldClassName="mb-0"
-          disabled={form.busy}
-          error={form.errors.name}
-          label="Site name"
-          onChange={(event) => {
-            setName(event.target.value);
-            if (!slugEdited) setSlug(slugify(event.target.value));
-            form.setErrors({});
-          }}
-          placeholder="e.g. Spring launch"
-          required
-          value={name}
-        />
-        <Input
-          description={form.errors.slug ? undefined : `Used in CMS links, like /workspaces/${workspace.slug}/${slug || "spring-launch"}.`}
-          fieldClassName="mb-0"
-          disabled={form.busy}
-          error={form.errors.slug}
-          label="Site address"
-          onChange={(event) => {
-            setSlug(event.target.value.toLowerCase());
-            setSlugEdited(true);
-            form.setErrors({});
-          }}
-          placeholder="site-address"
-          required
-          value={slug}
-        />
-        <Input
-          description={form.errors.siteUrl ? undefined : "Leave empty if the site isn’t live yet. Its card then reads “CMS only”."}
-          fieldClassName="mb-0"
-          disabled={form.busy}
-          error={form.errors.siteUrl}
-          inputMode="url"
-          label="Website address"
-          onChange={(event) => {
-            setSiteUrl(event.target.value);
-            form.setErrors({});
-          }}
-          placeholder="https://"
-          type="url"
-          value={siteUrl}
-        />
+        <FormField className="mb-0" error={form.errors.name} label="Site name" required>
+          <Input
+            autoFocus
+            disabled={form.busy}
+            onChange={(event) => {
+              setName(event.target.value);
+              if (!slugEdited) setSlug(slugify(event.target.value));
+              form.setErrors({});
+            }}
+            placeholder="e.g. Spring launch"
+            required
+            value={name}
+          />
+        </FormField>
+        <FormField className="mb-0" description={form.errors.slug ? undefined : `Used in CMS links, like /workspaces/${workspace.slug}/${slug || "spring-launch"}.`} error={form.errors.slug} label="Site address" required>
+          <Input
+            disabled={form.busy}
+            onChange={(event) => {
+              setSlug(event.target.value.toLowerCase());
+              setSlugEdited(true);
+              form.setErrors({});
+            }}
+            placeholder="site-address"
+            required
+            value={slug}
+          />
+        </FormField>
+        <FormField className="mb-0" description={form.errors.siteUrl ? undefined : "Leave empty if the site isn’t live yet. Its card then reads “CMS only”."} error={form.errors.siteUrl} label="Website address">
+          <Input
+            disabled={form.busy}
+            inputMode="url"
+            onChange={(event) => {
+              setSiteUrl(event.target.value);
+              form.setErrors({});
+            }}
+            placeholder="https://"
+            type="url"
+            value={siteUrl}
+          />
+        </FormField>
       </DialogForm>
     </Modal>
   );

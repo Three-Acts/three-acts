@@ -6,9 +6,8 @@ import { describeCmsError } from "../../cms/errors";
 import type { CmsPeopleAdapter, CmsRecordValue, SitePerson, SitePersonAction, SitePersonImport } from "../../cms/types";
 import { exportRecords } from "../../lib/export-records";
 import { formatDateTime } from "../../lib/format";
-import { BareIconButton, Button, ConfirmDialog, NavItem, ScrollArea, StatusBadge, Tooltip, useToast } from "../atoms";
+import { BareIconButton, Button, ConfirmDialog, DetailList, DetailRow, NavItem, ScrollArea, Section, StatusBadge, Tooltip, useToast } from "../atoms";
 import { buttonVariants } from "../atoms/styles";
-import { EditorSection } from "../editor/editor-section";
 import * as Layout from "../editor/record-editor-layout";
 import { SettingsHeader, type SettingsHeaderMoreItem } from "../editor/settings-header";
 import * as SitePanel from "../site/site-panel";
@@ -432,28 +431,28 @@ function PersonDetail({
         title={person.name}
       />
       <ScrollArea className="min-h-0 flex-1">
-        <EditorSection title="Profile">
-          <Details>
-            <Detail label="Name">{person.name}</Detail>
-            <Detail label="Email">{person.email}</Detail>
-            {person.phone ? <Detail label="Phone">{person.phone}</Detail> : null}
-            <Detail label="Joined">{formatDate(person.createdAt)}</Detail>
-          </Details>
-        </EditorSection>
-        <EditorSection title="Sign-in">
-          <Details>
-            <Detail label="Status"><StatusBadge label={personStatusLabels[person.status]} tone={personStatusTones[person.status]} /></Detail>
-            <Detail label="Method">{person.signInMethod ? signInLabels[person.signInMethod] : "Not set up yet"}</Detail>
-            {person.emailVerified === null ? null : <Detail label="Email verified">{person.emailVerified ? "Yes" : "No"}</Detail>}
-            <Detail label="Last signed in"><span className="tabular-nums">{person.lastSignedInAt ? formatDateTime(person.lastSignedInAt) : "Never"}</span></Detail>
-          </Details>
-        </EditorSection>
-        <EditorSection title="Record">
-          <Details>
-            <Detail label="Source">{sourceLabels[person.source]}</Detail>
-            <Detail label="Person ID"><code className="font-mono text-ui">{person.id}</code></Detail>
-          </Details>
-        </EditorSection>
+        <Section title="Profile">
+          <DetailList>
+            <DetailRow label="Name">{person.name}</DetailRow>
+            <DetailRow label="Email">{person.email}</DetailRow>
+            {person.phone ? <DetailRow label="Phone">{person.phone}</DetailRow> : null}
+            <DetailRow label="Joined">{formatDate(person.createdAt)}</DetailRow>
+          </DetailList>
+        </Section>
+        <Section title="Sign-in">
+          <DetailList>
+            <DetailRow label="Status"><StatusBadge label={personStatusLabels[person.status]} tone={personStatusTones[person.status]} /></DetailRow>
+            <DetailRow label="Method">{person.signInMethod ? signInLabels[person.signInMethod] : "Not set up yet"}</DetailRow>
+            {person.emailVerified === null ? null : <DetailRow label="Email verified">{person.emailVerified ? "Yes" : "No"}</DetailRow>}
+            <DetailRow label="Last signed in"><span className="tabular-nums">{person.lastSignedInAt ? formatDateTime(person.lastSignedInAt) : "Never"}</span></DetailRow>
+          </DetailList>
+        </Section>
+        <Section title="Record">
+          <DetailList>
+            <DetailRow label="Source">{sourceLabels[person.source]}</DetailRow>
+            <DetailRow label="Person ID"><code className="font-mono text-ui">{person.id}</code></DetailRow>
+          </DetailList>
+        </Section>
       </ScrollArea>
       <Layout.Footer
         className="gap-3"
@@ -466,19 +465,6 @@ function PersonDetail({
         start={<p className="m-0 min-w-0 truncate text-ui text-cms-subtle">Editors can send a password reset but never see or set a password.</p>}
       />
     </Layout.Root>
-  );
-}
-
-function Details({ children }: { children: ReactNode }) {
-  return <dl className="m-0 grid grid-cols-[12rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-ui">{children}</dl>;
-}
-
-function Detail({ children, label }: { children: ReactNode; label: string }) {
-  return (
-    <>
-      <dt className="text-cms-muted">{label}</dt>
-      <dd className="m-0 min-w-0 break-words text-cms-text">{children}</dd>
-    </>
   );
 }
 

@@ -160,33 +160,30 @@ export default function AgencySettingsTab({ agency, me, onLeaveGuard }: AgencySe
         <form aria-busy={saving || undefined} aria-label="Agency settings" className="flex flex-col" id={formId} noValidate onSubmit={submit}>
           <EditorSection className={section} title="General">
             <div className="flex flex-col gap-4">
-              <Input
-                className={canEdit ? undefined : "text-cms-muted"}
-                disabled={saving}
-                error={errors.name}
-                fieldClassName={field}
-                label="Agency name"
-                onChange={(event) => edit({ name: event.target.value }, "name")}
-                readOnly={!canEdit}
-                required
-                trailing={lockIcon}
-                value={ready.draft.name}
-              />
-              <Input
-                autoComplete="email"
-                className={canEdit ? undefined : "text-cms-muted"}
-                description={errors.replyTo ? undefined : "Invitations and notifications reply to this address."}
-                disabled={saving}
-                error={errors.replyTo}
-                fieldClassName={field}
-                label="Reply-to email"
-                onChange={(event) => edit({ replyTo: event.target.value }, "replyTo")}
-                placeholder="team@studio.com"
-                readOnly={!canEdit}
-                trailing={lockIcon}
-                type="email"
-                value={ready.draft.replyTo}
-              />
+              <FormField className={field} error={errors.name} label="Agency name" required>
+                <Input
+                  className={canEdit ? undefined : "text-cms-muted"}
+                  disabled={saving}
+                  onChange={(event) => edit({ name: event.target.value }, "name")}
+                  readOnly={!canEdit}
+                  required
+                  trailing={lockIcon}
+                  value={ready.draft.name}
+                />
+              </FormField>
+              <FormField className={field} description={errors.replyTo ? undefined : "Invitations and notifications reply to this address."} error={errors.replyTo} label="Reply-to email">
+                <Input
+                  autoComplete="email"
+                  className={canEdit ? undefined : "text-cms-muted"}
+                  disabled={saving}
+                  onChange={(event) => edit({ replyTo: event.target.value }, "replyTo")}
+                  placeholder="team@studio.com"
+                  readOnly={!canEdit}
+                  trailing={lockIcon}
+                  type="email"
+                  value={ready.draft.replyTo}
+                />
+              </FormField>
             </div>
           </EditorSection>
           <EditorSection className={section} title="Team">

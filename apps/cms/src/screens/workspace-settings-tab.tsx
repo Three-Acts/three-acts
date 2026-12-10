@@ -3,7 +3,7 @@ import { Lock } from "lucide-react";
 import { checkLogo, type WorkspaceView } from "@three-acts/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { workspaceTabPath } from "../cms/workspace-paths";
-import { Avatar, Button, ConfirmDialog, Input } from "../components/atoms";
+import { Avatar, Button, ConfirmDialog, FormField, Input } from "../components/atoms";
 import { EditorSection } from "../components/editor/editor-section";
 import {
   EmptyState,
@@ -221,33 +221,30 @@ export function WorkspaceSettingsTab({ agency, failed: directoryFailed, navigate
         <form aria-busy={saving || undefined} aria-label={`${workspace.name} settings`} className="flex flex-col" id={formId} noValidate onSubmit={submit}>
           <EditorSection className={settingsSectionClass} title="General">
             <div className="flex flex-col gap-4">
-              <Input
-                className={canEdit ? undefined : "text-cms-muted"}
-                disabled={saving}
-                error={errors.name}
-                fieldClassName={field}
-                label="Workspace name"
-                onChange={(event) => edit({ name: event.target.value }, "name")}
-                readOnly={!canEdit}
-                required
-                trailing={lockIcon}
-                value={draft.name}
-              />
-              <Input
-                autoComplete="off"
-                className={canEdit ? undefined : "text-cms-muted"}
-                description={errors.slug ? undefined : addressDescription(draft.slug, workspace.slug)}
-                disabled={saving}
-                error={errors.slug}
-                fieldClassName={field}
-                label="Workspace address"
-                onChange={(event) => edit({ slug: event.target.value.toLowerCase() }, "slug")}
-                readOnly={!canEdit}
-                required
-                spellCheck={false}
-                trailing={lockIcon}
-                value={draft.slug}
-              />
+              <FormField className={field} error={errors.name} label="Workspace name" required>
+                <Input
+                  className={canEdit ? undefined : "text-cms-muted"}
+                  disabled={saving}
+                  onChange={(event) => edit({ name: event.target.value }, "name")}
+                  readOnly={!canEdit}
+                  required
+                  trailing={lockIcon}
+                  value={draft.name}
+                />
+              </FormField>
+              <FormField className={field} description={errors.slug ? undefined : addressDescription(draft.slug, workspace.slug)} error={errors.slug} label="Workspace address" required>
+                <Input
+                  autoComplete="off"
+                  className={canEdit ? undefined : "text-cms-muted"}
+                  disabled={saving}
+                  onChange={(event) => edit({ slug: event.target.value.toLowerCase() }, "slug")}
+                  readOnly={!canEdit}
+                  required
+                  spellCheck={false}
+                  trailing={lockIcon}
+                  value={draft.slug}
+                />
+              </FormField>
             </div>
           </EditorSection>
           <EditorSection className={settingsSectionClass} title="Logo">

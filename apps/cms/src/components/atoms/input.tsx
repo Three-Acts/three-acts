@@ -2,7 +2,6 @@ import type { ComponentPropsWithoutRef, ComponentPropsWithRef, ReactNode } from 
 import { Search } from "lucide-react";
 import { Input as BaseInput } from "@base-ui/react/input";
 import { cn } from "@three-acts/utils";
-import { FormField, type FormFieldProps } from "./form-field";
 import { frameInputClass, inputFrameClass, inputVariants } from "./styles";
 
 type InputProps = Omit<ComponentPropsWithoutRef<typeof BaseInput>, "className"> & {
@@ -20,37 +19,16 @@ type InputProps = Omit<ComponentPropsWithoutRef<typeof BaseInput>, "className"> 
   frameClassName?: string;
   /** Marks the field invalid when the error comes from outside a Base UI Field. */
   invalid?: boolean;
-  /**
-   * A label turns the input into a whole form field: the label (with the
-   * required mark) above, then `description`, the input, and the error. The
-   * same `FormField` shell wraps every other control (select, toggle, upload).
-   */
-  label?: FormFieldProps["label"];
-  description?: FormFieldProps["description"];
-  /** An error from outside the input (e.g. the API refused the value); needs `label`. */
-  error?: FormFieldProps["error"];
-  /** App wording for native validation failures; needs `label`. */
-  messages?: FormFieldProps["messages"];
-  /** Classes for the field shell when `label` is set (spacing in a form). */
-  fieldClassName?: string;
 };
 
 /**
- * The one text field. A search box is this input with `type="search"`: the
- * same frame, focus ring and invalid border, plus a leading search glyph.
- * Adornments sit inside the border, so the field still reads as one control.
- * Given a `label`, it is also the whole form field (label, description, error).
+ * The one text field, bare: no label, help or error of its own. Put it in a
+ * `FormField` for those, as with every other control. A search box is this
+ * input with `type="search"`: the same frame, focus ring and invalid border,
+ * plus a leading search glyph. Adornments sit inside the border, so the field
+ * still reads as one control.
  */
-export function Input({ description, error, fieldClassName, label, messages, ...props }: InputProps) {
-  if (label === undefined) return <InputControl {...props} />;
-  return (
-    <FormField className={fieldClassName} description={description} error={error} label={label} messages={messages} required={props.required}>
-      <InputControl {...props} />
-    </FormField>
-  );
-}
-
-function InputControl({ className, frameClassName, invalid, leading, mono, trailing, ...props }: Omit<InputProps, "description" | "error" | "fieldClassName" | "label" | "messages">) {
+export function Input({ className, frameClassName, invalid, leading, mono, trailing, ...props }: InputProps) {
   const start = leading ?? (props.type === "search" ? <Search aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /> : null);
 
   if (!start && !trailing) {
