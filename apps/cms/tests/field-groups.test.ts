@@ -24,6 +24,14 @@ describe("editor task grouping", () => {
     assert.deepEqual(groups.find((group) => group.title === "Publishing")!.fields.map((field) => field.key), ["author", "category", "tags", "publishedAt", "readingTime", "featured"]);
   });
 
+  it("uses a collection's named editor sections, in order, whether or not it can be edited", () => {
+    const fields = collectionRegistry.find((collection) => collection.id === "composer-examples")!.fields;
+    const expected = ["Content", "Details", "Relationships", "Media", "Structured content"];
+    assert.deepEqual(groupEditorFields(fields, true).map((group) => group.title), expected);
+    assert.deepEqual(groupEditorFields(fields, false).map((group) => group.title), expected);
+    assert.deepEqual(groupEditorFields(fields, true).find((group) => group.title === "Structured content")!.fields.map((field) => field.key), ["testimonial", "results", "schemaMarkup"]);
+  });
+
   it("preserves the natural field order for system-generated records", () => {
     const fields = collectionRegistry.find((collection) => collection.id === "form-submissions")!.fields;
     assert.deepEqual(groupEditorFields(fields, false), [{ title: "Details", fields }]);

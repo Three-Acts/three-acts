@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T15:54:29.255Z",
+  "generatedAt": "2026-12-09T20:29:28.098Z",
   "tables": {
     "articles": {
       "collectionId": "articles",
@@ -706,17 +706,126 @@
           "fieldType": "text",
           "fieldKey": "title"
         },
+        "slug": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "slug",
+          "fieldKey": "slug",
+          "unique": true
+        },
         "summary": {
           "type": "text",
           "kind": "field",
           "fieldType": "textarea",
           "fieldKey": "summary"
         },
+        "body": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "textarea",
+          "fieldKey": "body"
+        },
+        "tags": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "text",
+          "fieldKey": "tags"
+        },
+        "format": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "select",
+          "fieldKey": "format",
+          "selectOptions": [
+            "case-study",
+            "launch-note",
+            "process"
+          ]
+        },
+        "duration": {
+          "type": "numeric",
+          "kind": "field",
+          "fieldType": "number",
+          "fieldKey": "duration"
+        },
+        "published_at": {
+          "type": "timestamptz",
+          "kind": "field",
+          "fieldType": "datetime",
+          "fieldKey": "publishedAt"
+        },
+        "reading_time": {
+          "type": "numeric",
+          "kind": "field",
+          "fieldType": "number",
+          "fieldKey": "readingTime"
+        },
         "featured": {
           "type": "boolean",
           "kind": "field",
           "fieldType": "boolean",
           "fieldKey": "featured"
+        },
+        "imported_from": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "text",
+          "fieldKey": "importedFrom"
+        },
+        "client": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "reference",
+          "fieldKey": "client"
+        },
+        "services": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "reference",
+          "fieldKey": "services",
+          "cardinality": "multiple"
+        },
+        "website": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "link",
+          "fieldKey": "website"
+        },
+        "call_to_action": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "link",
+          "fieldKey": "callToAction"
+        },
+        "cover_image": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "image",
+          "fieldKey": "coverImage"
+        },
+        "gallery": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "image-gallery",
+          "fieldKey": "gallery"
+        },
+        "launch_film": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "video",
+          "fieldKey": "launchFilm"
+        },
+        "press_kit": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "file",
+          "fieldKey": "pressKit"
+        },
+        "logo": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "asset",
+          "fieldKey": "logo"
         },
         "testimonial": {
           "type": "text",
@@ -730,6 +839,12 @@
           "fieldType": "object",
           "fieldKey": "results",
           "cardinality": "multiple"
+        },
+        "schema_markup": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "textarea",
+          "fieldKey": "schemaMarkup"
         }
       },
       "publishStatuses": [

@@ -63,17 +63,18 @@ relationship errors, list operations and schema migration checks.
 ### Try the examples in the CMS
 
 Run `npm run dev:cms`, sign in to the local workspace, and open **Studio →
-Composer examples**. The mock backend includes a record named **Nested objects
-and repeatable results**, without an external service. For persistent testing,
+Composer examples**. **Cedar House launch** has one example of every field the
+editor offers, grouped into Content, Details, Relationships, Media and
+Structured content, without an external service. For persistent testing,
 use the local REST/file backend described in the root README; existing saved
 records are not overwritten when the seed changes.
 
-1. Edit **Summary** and **Featured example** as ordinary fields.
-2. Expand **Nested testimonial object**. Its name, role, quote, rating, feature
-   switch and profile link are child fields of one object.
-3. Under **Repeatable result objects**, add a result and edit its label, number,
-   context and verification switch. Add another result and move it to see that
-   object identity and order are retained.
+1. Edit **Summary** and **Featured** as ordinary fields.
+2. **Testimonial** is one object: its name, role, quote, rating, feature
+   switch and profile link are child fields of a single item.
+3. Under **Results**, add a result and edit its label, number, context and
+   verification switch. Add another result and move it to see that object
+   identity and order are retained.
 4. Save, leave the record and reopen it to inspect the nested values and order.
 
 This collection is a discoverable generic-editor example. It does not claim to
