@@ -1,7 +1,24 @@
 import { useState } from "react";
 import { Form } from "@base-ui/react/form";
 import type { SignInCredentials } from "@three-acts/auth";
+import wordmark from "../assets/sign-in-wordmark.svg";
 import { Button, Input, Logo } from "../components/atoms";
+
+const invalidFieldRing = "data-invalid:outline-2 data-invalid:outline-solid data-invalid:outline-offset-0 focus-visible:data-invalid:outline-3";
+
+export function LoginLoadingScreen() {
+  return (
+    <main className="grid min-h-dvh place-items-center bg-cms-bg px-6 text-cms-text">
+      <div className="flex w-full max-w-70 flex-col items-center gap-4" role="status">
+        <Logo alt="" className="size-12" />
+        <span className="sr-only">Loading your session…</span>
+        <div aria-hidden="true" className="h-0.5 w-full overflow-hidden rounded-full bg-cms-raised">
+          <div className="h-full w-[76%] rounded-full bg-cms-accent" />
+        </div>
+      </div>
+    </main>
+  );
+}
 
 export function LoginScreen({
   error,
@@ -15,34 +32,29 @@ export function LoginScreen({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-
   return (
-    <main className="flex min-h-screen flex-col bg-cms-bg text-cms-text">
-      <header className="flex shrink-0 items-center px-6 py-4">
-        <Logo />
-      </header>
-      {/* The pair is centred as one block; both columns share a top edge so the
-          brand heading and the form heading start on the same line. */}
-      <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 pb-16 lg:px-16">
-      <div className="grid w-full grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
-        <section>
-          {/* The display face gets room here and nowhere else in the workspace. */}
+    <main className="flex min-h-dvh flex-col justify-center gap-8 bg-cms-bg p-6 text-cms-text lg:flex-row lg:justify-normal lg:gap-16">
+      <section className="flex items-center justify-center rounded-cms-lg bg-cms-raised px-6 py-8 lg:min-w-0 lg:flex-1 lg:p-3">
+        <div className="w-full max-w-95">
           <h1 className="m-0 font-serif text-display font-semibold tracking-tight">Back of house.</h1>
-          <p className="mb-2 mt-3 text-field leading-6 text-cms-muted">
-            Sign in to manage content for your client workspaces.
+          <p className="m-0 text-ui leading-6 text-cms-muted">
+            Sign in to manage content for your client workspaces. Each workspace is private, and only assigned editors can access its collections, assets, and drafts.
           </p>
-        </section>
-        <section className="mx-auto w-full max-w-95 lg:ml-auto lg:mr-0 lg:pt-1">
-          <h2 className="m-0 text-ui-lg font-semibold">Welcome back</h2>
+        </div>
+      </section>
+
+      <section aria-labelledby="sign-in-heading" className="flex min-w-0 flex-col items-center justify-center gap-8 py-2 lg:flex-1 lg:gap-12 lg:py-0">
+        <img alt="Three Acts" className="block h-auto shrink-0" src={wordmark} width={100} />
+        <div className="w-full max-w-95">
+          <h2 className="m-0 text-ui-lg font-semibold" id="sign-in-heading">Welcome back</h2>
           <p className="mb-6 mt-1.5 text-ui text-cms-muted">
-            Sign in with your editor account.
+            Sign in with the email address and password provided by your workspace administrator.
           </p>
-          {/* Base UI Form validates every field on submit, shows each message
-              under its field (not the browser bubble) and focuses the first
-              invalid control; `onFormSubmit` only runs once all are valid. */}
+          {/* Base UI validates required fields and focuses the first error on submit. */}
           <Form className="grid" onFormSubmit={() => void onSignIn({ email, password })}>
             <Input
               autoComplete="email"
+              className={invalidFieldRing}
               label="Email"
               messages={{ valueMissing: "Enter your email address.", typeMismatch: "Enter a full email address, like name@studio.com." }}
               onChange={(event) => setEmail(event.target.value)}
@@ -52,6 +64,7 @@ export function LoginScreen({
             />
             <Input
               autoComplete="current-password"
+              className={invalidFieldRing}
               label="Password"
               messages={{ valueMissing: "Enter your password." }}
               onChange={(event) => setPassword(event.target.value)}
@@ -68,9 +81,8 @@ export function LoginScreen({
               {error}
             </p>
           ) : null}
-        </section>
-      </div>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

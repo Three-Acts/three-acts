@@ -11,11 +11,11 @@ const ACCOUNT = "0123456789abcdef0123456789abcdef";
 const SECRET = "local-upload-test-session-secret";
 const MEDIA_ORIGIN = "https://media.example.test";
 
-async function prepare(workspace: string, email: string, overrides?: Record<string, unknown>) {
+async function prepare(workspace: string, email: string, overrides?: Record<string, unknown>, site?: string) {
   const { token } = signSessionToken({ sub: email, email, name: email, scope: "cms" }, SECRET);
   const request = {
     method: "POST",
-    headers: { authorization: `Bearer ${token}`, "x-workspace": workspace },
+    headers: { authorization: `Bearer ${token}`, "x-workspace": workspace, "x-site": site },
     query: { collectionId: "products", fieldKey: "productVideo" },
     body: { mode: "prepare", fileName: "A little film.mp4", contentType: "video/mp4", size: MAX_DIRECT_ASSET_UPLOAD_BYTES, ...overrides }
   } as unknown as VercelRequest;
@@ -33,12 +33,17 @@ async function prepare(workspace: string, email: string, overrides?: Record<stri
   return { status, body };
 }
 
-test("workspace editors receive a Cloudflare PUT scoped to the workspace, validated field, and upload metadata", async (t) => {
+test("workspace editors receive a Cloudflare PUT scoped to the site, validated field, and upload metadata", async (t) => {
   const editor = "editor@example.test";
   const env = {
     AUTH_SECRET: SECRET,
     CMS_WORKSPACES: JSON.stringify([
-      { slug: "client-one", name: "Client One", members: [editor] },
+      {
+        slug: "client-one",
+        name: "Client One",
+        members: [editor],
+        sites: [{ slug: "main", name: "Main Site" }, { slug: "launch", name: "Launch page" }]
+      },
       { slug: "client-two", name: "Client Two", members: ["client-two@example.test"] }
     ]),
     R2_ACCOUNT_ID: ACCOUNT,
@@ -57,12 +62,13 @@ test("workspace editors receive a Cloudflare PUT scoped to the workspace, valida
   }
   t.after(() => setBlobStoreForTests(undefined));
 
-  const [allowed, duplicate, forbidden, wrongType, oversized] = await Promise.all([
+  const [allowed, duplicate, forbidden, wrongType, oversized, landing] = await Promise.all([
     prepare("client-one", editor),
     prepare("client-one", editor),
     prepare("client-two", editor),
     prepare("client-one", editor, { contentType: "image/png" }),
-    prepare("client-one", editor, { size: MAX_DIRECT_ASSET_UPLOAD_BYTES + 1 })
+    prepare("client-one", editor, { size: MAX_DIRECT_ASSET_UPLOAD_BYTES + 1 }),
+    prepare("client-one", editor, undefined, "launch")
   ]);
 
   assert.equal(allowed.status, 200);
@@ -82,6 +88,11 @@ test("workspace editors receive a Cloudflare PUT scoped to the workspace, valida
 
   assert.ok(duplicate.body.ok && duplicate.body.data.mode === "direct");
   assert.notEqual(duplicate.body.data.asset.path, asset.path, "two uploads never sign the same object key");
+  assert.equal(landing.status, 200);
+  assert.ok(landing.body.ok && landing.body.data.mode === "direct");
+  assert.match(landing.body.data.asset.path, /^client-one\/sites\/launch\/cms-assets\/products\/productVideo\//);
+  assert.equal(new URL(landing.body.data.uploadUrl).pathname, `/site-media/${landing.body.data.asset.path}`);
+  assert.equal(landing.body.data.asset.url, `${MEDIA_ORIGIN}/${landing.body.data.asset.path}`);
   assert.equal(forbidden.status, 403);
   assert.equal(wrongType.status, 400);
   assert.equal(oversized.status, 400);

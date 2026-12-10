@@ -183,7 +183,7 @@ async function fetchDeploymentById(id: string, projectId: string | undefined): P
   };
 
   if (workspacesEnabled() && deployment.projectId !== projectId) {
-    throw new ApiError(404, "not_found", "Deployment not found in this workspace.");
+    throw new ApiError(404, "not_found", "Deployment not found for this site.");
   }
 
   return {

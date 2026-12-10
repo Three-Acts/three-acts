@@ -2,85 +2,67 @@ import { useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "@three-acts/auth";
 import { CmsBackendProvider } from "../cms/backend-context";
 import { describeCmsError } from "../cms/errors";
-import type { ClientWorkspace, RestCms } from "../cms/resolve-backend";
-import { Button } from "../components/atoms";
+import type { RestCms } from "../cms/resolve-backend";
+import { sitePath, workspacePath, workspaceRoute } from "../cms/workspace-paths";
 import { CmsWorkspace } from "./cms-workspace";
-
-type WorkspaceList =
-  | { status: "loading" }
-  | { status: "error"; message: string }
-  | { status: "ready"; workspaces: ClientWorkspace[] };
-
-function readLastWorkspace(editorId: string): string | null {
-  try {
-    return sessionStorage.getItem(`three-acts:cms-workspace:${editorId}`);
-  } catch {
-    return null;
-  }
-}
+import { WorkspaceDashboard, type WorkspaceDirectory } from "./workspace-dashboard";
 
 export function ClientWorkspaces({ cms, onSignOut, user }: { cms: RestCms; onSignOut: () => Promise<void>; user: AuthUser }) {
-  const [state, setState] = useState<WorkspaceList>({ status: "loading" });
+  const [directory, setDirectory] = useState<WorkspaceDirectory>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const [selected, setSelected] = useState(() => readLastWorkspace(user.id));
+  const [route, setRoute] = useState(() => workspaceRoute(window.location.pathname));
   const [restoreFocus, setRestoreFocus] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
     void cms.listWorkspaces(controller.signal).then(
       (workspaces) => {
-        if (!controller.signal.aborted) setState({ status: "ready", workspaces });
+        if (!controller.signal.aborted) setDirectory({ status: "ready", workspaces });
       },
       (error) => {
-        if (!controller.signal.aborted) setState({ status: "error", message: describeCmsError(error) });
+        if (!controller.signal.aborted) setDirectory({ status: "error", message: describeCmsError(error) });
       }
     );
     return () => controller.abort();
   }, [attempt, cms]);
 
-  const workspaces = state.status === "ready" ? state.workspaces : [];
-  const active = workspaces.find(({ slug }) => slug === selected) ?? workspaces[0];
-  const connection = useMemo(() => active ? cms.openWorkspace(active, user.id) : null, [active, cms, user.id]);
+  const workspace = (route.type === "editor" || route.type === "workspace") && directory.status === "ready"
+    ? directory.workspaces.find(({ slug }) => slug === route.workspaceSlug) : undefined;
+  const site = route.type === "editor" ? workspace?.sites.find(({ slug }) => slug === route.siteSlug) : undefined;
+  const connection = useMemo(() => workspace && site ? cms.openSite(workspace, site, user.id) : null, [workspace, site, cms, user.id]);
 
-  function selectWorkspace(slug: string): void {
-    setSelected(slug);
+  function selectSite(workspaceSlug: string, siteSlug: string): void {
+    // Keep the browser's Back entry for the workspace. The editor already
+    // guards this switch and remounts the data connection for the new site.
+    window.history.replaceState(null, "", sitePath(workspaceSlug, siteSlug));
+    setRoute({ type: "editor", workspaceSlug, siteSlug });
     setRestoreFocus(true);
-    try {
-      sessionStorage.setItem(`three-acts:cms-workspace:${user.id}`, slug);
-    } catch {
-      // The selector still works when browser storage is disabled.
-    }
   }
 
-  if (connection && active) {
+  if (connection && workspace && site) {
     return (
-      <CmsBackendProvider key={active.slug} {...connection} workspace={active}>
+      <CmsBackendProvider key={sitePath(workspace.slug, site.slug)} {...connection} site={site} workspace={workspace}>
         <CmsWorkspace
+          onOpenWorkspace={() => {
+            // Let the navigation guard commit its save or discard before unload.
+            window.setTimeout(() => window.location.assign(workspacePath(workspace.slug)), 0);
+          }}
           onSignOut={onSignOut}
           user={user}
-          workspaceSwitcher={{ workspaces, onChange: selectWorkspace, restoreFocus }}
+          siteSwitcher={{ sites: workspace.sites, onChange: (slug) => selectSite(workspace.slug, slug), restoreFocus }}
         />
       </CmsBackendProvider>
     );
   }
 
-  if (state.status === "loading") {
-    return <main className="grid min-h-screen place-items-center bg-cms-bg text-cms-muted" role="status">Loading workspaces…</main>;
-  }
-
-  const failed = state.status === "error";
   return (
-    <main className="grid min-h-screen place-items-center bg-cms-bg p-6 text-cms-text">
-      <div className="grid max-w-96 gap-3">
-        <h1 className="m-0 text-ui-lg font-semibold">{failed ? "Workspaces could not load" : "No client workspaces"}</h1>
-        <p className="m-0 text-ui text-cms-muted" role={failed ? "alert" : undefined}>
-          {failed ? state.message : "Ask your administrator for access to a client workspace."}
-        </p>
-        <div className="flex gap-2">
-          {failed ? <Button onClick={() => { setState({ status: "loading" }); setAttempt(attempt + 1); }} variant="primary">Try again</Button> : null}
-          <Button onClick={() => void onSignOut()}>Sign out</Button>
-        </div>
-      </div>
-    </main>
+    <WorkspaceDashboard
+      directory={directory}
+      onRetry={() => { setDirectory({ status: "loading" }); setAttempt(attempt + 1); }}
+      onSignOut={onSignOut}
+      unavailable={directory.status === "ready" && route.type !== "directory" && (!workspace || route.type === "editor")}
+      user={user}
+      workspace={workspace}
+    />
   );
 }

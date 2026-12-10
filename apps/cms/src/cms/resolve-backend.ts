@@ -1,16 +1,29 @@
 import { createAuthClient } from "@three-acts/auth";
 import type { ApiFetch, AuthClient } from "@three-acts/auth";
-import { apiFetch, createWorkspaceApiFetch } from "../lib/api-client";
+import { apiFetch, createSiteApiFetch } from "../lib/api-client";
 import { mockAuthClient } from "../auth/mock-auth-client";
 import { sessionStore } from "../auth/session-store";
 import { lazyMockCmsBackend } from "./lazy-mock-backend";
 import { createRestCmsBackend } from "./rest-backend";
 import type { CmsBackend } from "./types";
 
-export type ClientWorkspace = {
+export type ClientSite = {
   slug: string;
   name: string;
   siteUrl?: string;
+  previewImageUrl?: string;
+};
+
+export type ClientWorkspace = {
+  slug: string;
+  name: string;
+  sites: ClientSite[];
+};
+
+type WorkspaceSummary = Omit<ClientWorkspace, "sites"> & {
+  sites?: ClientSite[];
+  siteUrl?: string;
+  previewImageUrl?: string;
 };
 
 type WorkspaceConnection = {
@@ -22,7 +35,7 @@ export type RestCms = {
   mode: "rest";
   authClient: AuthClient;
   listWorkspaces: (signal: AbortSignal) => Promise<ClientWorkspace[]>;
-  openWorkspace: (workspace: ClientWorkspace, editorId: string) => WorkspaceConnection;
+  openSite: (workspace: ClientWorkspace, site: ClientSite, editorId: string) => WorkspaceConnection;
 };
 
 export type ResolvedCmsBackend = RestCms | {
@@ -31,7 +44,7 @@ export type ResolvedCmsBackend = RestCms | {
   backend: CmsBackend;
 };
 
-/** Auth and workspace discovery share an unscoped client. Editing uses a new client for each workspace. */
+/** Auth and workspace discovery share an unscoped client. Editing uses a new client for each site. */
 export function resolveCmsBackend(): ResolvedCmsBackend {
   const value = import.meta.env.VITE_CMS_BACKEND;
 
@@ -39,10 +52,18 @@ export function resolveCmsBackend(): ResolvedCmsBackend {
     return {
       mode: "rest",
       authClient: createAuthClient({ apiFetch, store: sessionStore, scope: "cms" }),
-      listWorkspaces: (signal) => apiFetch("/cms/workspaces", { signal }),
-      openWorkspace: (workspace, editorId) => {
-        const workspaceFetch = createWorkspaceApiFetch(workspace.slug, editorId);
-        return { apiFetch: workspaceFetch, backend: createRestCmsBackend({ apiFetch: workspaceFetch }) };
+      async listWorkspaces(signal) {
+        const summaries = await apiFetch<WorkspaceSummary[]>("/cms/workspaces", { signal });
+        // Older APIs expose the main site directly on each workspace.
+        return summaries.map(({ slug, name, sites, siteUrl, previewImageUrl }) => ({
+          slug,
+          name,
+          sites: sites ?? [{ slug: "main", name: "Main website", siteUrl, previewImageUrl }]
+        }));
+      },
+      openSite: (workspace, site, editorId) => {
+        const siteFetch = createSiteApiFetch(workspace.slug, site.slug, editorId);
+        return { apiFetch: siteFetch, backend: createRestCmsBackend({ apiFetch: siteFetch }) };
       }
     };
   }

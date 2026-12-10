@@ -44,7 +44,7 @@ Run `npm run dev` in the website checkout separately. Use the [workspace setup g
 - `packages/cms-schema` owns the collection registry and CMS contract shared by the editor, API, and build-time content source.
 - `packages/utils` contains provider-neutral utility code shared by the apps. The CMS and the standalone website each own their theme tokens.
 
-Deployed workspaces use separate Supabase projects for records and shopper identities. Cloudflare R2 stores workspace media for public delivery.
+Each client workspace groups its sites. Deployed sites use separate Supabase projects for records and shopper identities. Cloudflare R2 stores site media for public delivery.
 
 ## Commands
 
@@ -62,7 +62,7 @@ The root `build`, `lint`, and `typecheck` commands run their corresponding scrip
 
 ## API App
 
-Deploy `apps/api` as its own Vercel project. The API mediates data writes and signs CMS uploads to Cloudflare. Set the `X-Workspace` header on workspace-scoped calls when `CMS_WORKSPACES` is enabled. Site builds and browser API calls both use the site’s `PUBLIC_WORKSPACE` value.
+Deploy `apps/api` as its own Vercel project. The API mediates data writes and signs CMS uploads to Cloudflare. Site-scoped API calls use `X-Workspace` and `X-Site` when `CMS_WORKSPACES` is enabled. Existing site integrations that send `X-Workspace` alone target the main site.
 
 - `GET /api/health` - health check endpoint.
 - `GET /api/meta` - template metadata endpoint.
@@ -156,15 +156,15 @@ The `.env.example` files are the authoritative per-app setup references. The mat
 | `PUBLIC_API_URL` | web | Optional direct browser API base URL instead of the same-origin rewrite. Requires matching API CORS configuration. |
 | `VITE_API_URL` | cms | Optional direct browser API base URL instead of the same-origin rewrite. Requires matching API CORS configuration. |
 | `API_ALLOWED_ORIGINS` | api | Optional comma-separated origins allowed to call the API directly from browsers. Normal same-origin rewrite traffic does not need it. |
-| `CMS_WORKSPACES` | api | Optional JSON array of workspace slugs, names, editor email memberships, and site origins. |
+| `CMS_WORKSPACES` | api | Optional JSON array of client workspaces, their members, and their sites. |
 | `PUBLISH_TOKEN` | api | Server-only bearer for legacy single-site API scripts. |
 | `VITE_CMS_BACKEND` | cms | `rest` talks to the API's REST bridge, built on `@three-acts/auth` for sign-in; `mock` is the in-browser Test Collection Set with a mock auth client. |
 | `CMS_DATA_BACKEND` | api | Single-site data backend. Options are `file`, `memory`, and `supabase`. See the API environment example for defaults. |
 | `CMS_STORAGE_BACKEND` | api | Asset backend in single-site mode. Use `r2` for Cloudflare R2. Workspace mode uses R2. |
 | `R2_ACCOUNT_ID` / `R2_BUCKET` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` / `R2_PUBLIC_ORIGIN` | api | R2 bucket, signing credentials, and public media origin. |
-| `PUBLIC_WORKSPACE` / `PUBLIC_MEDIA_ORIGIN` | website | Workspace slug and Cloudflare media origin for the generated website. |
+| `PUBLIC_WORKSPACE` / `PUBLIC_MEDIA_ORIGIN` | website | Workspace and Cloudflare media origin for the existing site template, which uses the main site. |
 | `CMS_DATA_DIR` | api | Directory the `file` data/storage backend reads and writes, resolved relative to `apps/api`. Defaults to `./data` (gitignored except `.gitkeep`). |
-| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | api | Service-role Supabase settings for the reserved `default` workspace or legacy single-site API. Named clients use workspace-prefixed variables. |
+| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | api | Service-role Supabase settings for the reserved `default` workspace or legacy single-site API. Named workspaces and additional sites use prefixed variables. |
 | `AUTH_SECRET` | api | Signs/verifies session tokens (`@three-acts/auth/server`). Required in production and in every deployed workspace environment. |
 | `AUTH_TOKEN_TTL_SECONDS` | api | Session token lifetime, in seconds. Defaults to `1209600` (14 days). |
 | `CMS_AUTH_MODE` | api | `open` allows local development sign-in. Deployed workspaces require a matching `CMS_EDITORS` entry. |

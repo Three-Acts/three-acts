@@ -1,7 +1,7 @@
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { CmsError } from "@three-acts/cms-schema";
-import { currentWorkspace } from "../workspaces";
+import { MAIN_SITE_SLUG, currentSite, currentWorkspace } from "../workspaces";
 import type { CmsBlobStore } from "./store";
 
 const CACHE_CONTROL = "public, max-age=31536000, immutable";
@@ -47,8 +47,11 @@ export class R2BlobStore implements CmsBlobStore {
   }
 
   private object(input: { bucket: string; path: string }) {
-    const slug = currentWorkspace()?.slug ?? "default";
-    const path = `${slug}/${input.bucket}/${input.path}`;
+    const workspace = currentWorkspace()?.slug ?? "default";
+    const site = currentSite()?.slug ?? MAIN_SITE_SLUG;
+    // Main keeps existing public URLs. Other sites get their own namespace.
+    const prefix = site === MAIN_SITE_SLUG ? workspace : `${workspace}/sites/${site}`;
+    const path = `${prefix}/${input.bucket}/${input.path}`;
     const url = `${this.origin}/${path.split("/").map(encodeURIComponent).join("/")}`;
     return { path, url };
   }

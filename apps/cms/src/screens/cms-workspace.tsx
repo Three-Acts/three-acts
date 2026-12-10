@@ -11,7 +11,7 @@ import { useCmsBackend } from "../cms/backend-context";
 import { ConfirmDialog, focusRing, Select, ToastProvider, useToast } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, RecordsToolbar, RecordTable, TopBar } from "../components/workspace";
 import type { WorkspaceTab } from "../components/workspace";
-import type { WorkspaceSwitcher } from "../components/workspace/top-bar";
+import type { SiteSwitcher } from "../components/workspace/top-bar";
 import { RecordResultCount, RecordViewOptions } from "../components/workspace/record-filters";
 // Not needed for the first paint: settings screens and the CSV import dialog load on demand.
 const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
@@ -60,8 +60,9 @@ const settingsFallback = (
  */
 type CmsWorkspaceProps = {
   onSignOut: () => Promise<void>;
+  onOpenWorkspace?: () => void;
+  siteSwitcher?: SiteSwitcher;
   user: AuthUser;
-  workspaceSwitcher?: WorkspaceSwitcher;
 };
 
 export function CmsWorkspace(props: CmsWorkspaceProps) {
@@ -92,7 +93,7 @@ function skipTo(event: { preventDefault: () => void }, selector: string) {
   document.querySelector<HTMLElement>(selector)?.focus();
 }
 
-function WorkspaceScreen({ onSignOut, user, workspaceSwitcher }: CmsWorkspaceProps) {
+function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: CmsWorkspaceProps) {
   const { actions } = useWorkspace();
   const { guard, isSettingsDirty, setSettingsDirty } = useNavigationGuard();
   const activeCollection = useCollections(selectActive);
@@ -133,9 +134,9 @@ function WorkspaceScreen({ onSignOut, user, workspaceSwitcher }: CmsWorkspacePro
     return Promise.resolve();
   }
 
-  const guardedSwitcher = workspaceSwitcher && {
-    ...workspaceSwitcher,
-    onChange: (slug: string) => guard(() => workspaceSwitcher.onChange(slug))
+  const guardedSwitcher = siteSwitcher && {
+    ...siteSwitcher,
+    onChange: (slug: string) => guard(() => siteSwitcher.onChange(slug))
   };
 
   return (
@@ -169,7 +170,7 @@ function WorkspaceScreen({ onSignOut, user, workspaceSwitcher }: CmsWorkspacePro
       <ErrorToasts />
       <NoticeToasts />
       <BulkIssueToast />
-      <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} user={user} workspaceSwitcher={guardedSwitcher} />
+      <TopBar activeTab={activeTab} availableTabs={availableTabs} onBeforePublish={handleBeforePublish} onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined} onPublished={handlePublished} onSignOut={handleSignOutRequest} onTabChange={handleTabChange} siteSwitcher={guardedSwitcher} user={user} />
       {activeTab === "cms" ? <MobileCollectionPicker /> : null}
       <div className={cn("flex min-h-0", scrollAway ? "flex-none" : "flex-1")}>
         {activeTab === "cms" ? <Sidebar /> : null}

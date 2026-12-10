@@ -3,12 +3,13 @@ import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
 import type { ApiFetch } from "@three-acts/auth";
 import { apiFetch as defaultApiFetch } from "../lib/api-client";
-import type { ClientWorkspace } from "./resolve-backend";
+import type { ClientSite, ClientWorkspace } from "./resolve-backend";
 import type { CmsBackend } from "./types";
 
 type CmsBackendConnection = {
   backend: CmsBackend;
   apiFetch: ApiFetch;
+  site?: ClientSite;
   workspace?: ClientWorkspace;
 };
 
@@ -18,9 +19,10 @@ export function CmsBackendProvider({
   apiFetch = defaultApiFetch,
   backend,
   children,
+  site,
   workspace
 }: Omit<CmsBackendConnection, "apiFetch"> & { apiFetch?: ApiFetch; children: ReactNode }) {
-  return <CmsBackendContext.Provider value={{ backend, apiFetch, workspace }}>{children}</CmsBackendContext.Provider>;
+  return <CmsBackendContext.Provider value={{ backend, apiFetch, site, workspace }}>{children}</CmsBackendContext.Provider>;
 }
 
 export function useCmsConnection(): CmsBackendConnection {
@@ -35,6 +37,7 @@ export function useCmsBackend(): CmsBackend {
 
 /** undefined keeps the legacy preview host, and an empty string renders a relative preview. */
 export function useClientSiteOrigin(): string | undefined {
-  const workspace = useContext(CmsBackendContext)?.workspace;
-  return workspace?.siteUrl ?? (workspace && workspace.slug !== "default" ? "" : undefined);
+  const connection = useContext(CmsBackendContext);
+  const usesLegacyPreview = connection?.workspace?.slug === "default" && connection.site?.slug === "main";
+  return connection?.site?.siteUrl ?? (connection?.site && !usesLegacyPreview ? "" : undefined);
 }

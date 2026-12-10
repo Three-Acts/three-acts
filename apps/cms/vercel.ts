@@ -7,7 +7,9 @@ export const config: VercelConfig = {
   buildCommand: "npm run build",
   outputDirectory: "dist",
   cleanUrls: true,
-  rewrites: apiOrigin
-    ? [routes.rewrite("/api/(.*)", `${apiOrigin}/api/$1`)]
-    : []
+  rewrites: [
+    ...(apiOrigin ? [routes.rewrite("/api/(.*)", `${apiOrigin}/api/$1`)] : []),
+    routes.rewrite("/workspaces", "/"),
+    routes.rewrite("/workspaces/(.*)", "/")
+  ]
 };

@@ -14,6 +14,8 @@ export type AuthUser = {
   customerId?: string;
   /** The client workspace that issued a storefront session. */
   workspace?: string;
+  /** The site within that workspace. Older sessions belong to main. */
+  site?: string;
   /** Set only for `scope: "cms"` users. */
   role?: "admin" | "editor";
 };
