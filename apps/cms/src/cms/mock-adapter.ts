@@ -16,7 +16,7 @@ import type {
 } from "./types";
 import { normalizeDateTime } from "../lib/format";
 import { createMockPeople } from "./mock-people";
-import { createMockPublishing } from "./mock-publishing";
+import { createMockPublishing, mockDeployConfigured } from "./mock-publishing";
 import { withMockFailures } from "./mock-faults";
 
 function matchesAccept(file: File, accept?: string): boolean {
@@ -41,6 +41,50 @@ function matchesAccept(file: File, accept?: string): boolean {
  * for the lifetime of the page.
  */
 const records: Record<string, CmsRecord[]> = cloneSeedCollections();
+
+/**
+ * Files the mock "stores" (uploads), and the deleted assets' files waiting for
+ * the next live publish, as the API keeps them (collectDeletedFiles in
+ * apps/api/api/_lib/cms/service.ts). Seeded assets link to an outside CDN, so
+ * like outside links they're never queued.
+ */
+const MOCK_STORAGE = "/mock-storage/";
+const storedFiles = new Set<string>();
+/** When each file's asset was deleted, and when the first publish after that started. */
+const fileDeletions = new Map<string, { requestedAt: number; publishedAt?: number }>();
+
+function libraryUses(url: string): boolean {
+  return (records["media-library"] ?? []).some(({ values }) => values.file === url);
+}
+
+/** A file queued again moves to the new time and waits for the next publish: it was in use until then. */
+function queueAssetFile(asset: CmsRecord | undefined) {
+  const url = asset?.values.file;
+  if (typeof url !== "string" || !url.startsWith(MOCK_STORAGE) || libraryUses(url)) return;
+  fileDeletions.set(url, { requestedAt: Date.now() });
+}
+
+function markFileDeletionsPublished(publishedAt: number) {
+  for (const entry of fileDeletions.values()) if (entry.publishedAt === undefined && entry.requestedAt <= publishedAt) entry.publishedAt = publishedAt;
+}
+
+/** Deletes the files whose first publish after the delete started by `liveSince`, when the live content was read; a file back in the library stays. */
+function collectDeletedFiles(liveSince: number) {
+  for (const [url, { publishedAt }] of fileDeletions) {
+    if (publishedAt === undefined || publishedAt > liveSince) continue;
+    if (!libraryUses(url)) storedFiles.delete(url);
+    fileDeletions.delete(url);
+  }
+}
+
+/** For tests: the queued files, and whether a file is still stored. */
+export function mockFileDeletions(): string[] {
+  return [...fileDeletions.keys()];
+}
+
+export function mockFileStored(url: string): boolean {
+  return storedFiles.has(url);
+}
 
 function delay<T>(value: T, ms = 180): Promise<T> {
   return new Promise((resolve) => {
@@ -164,7 +208,10 @@ const backend = {
       getCollection(collectionId);
       // Intentionally does NOT call assertWritable: readonly collections still
       // allow delete ("view, export, delete only" — see CollectionMode in types.ts).
+      const deleted = (records[collectionId] ?? []).find((item) => item.id === recordId);
       records[collectionId] = (records[collectionId] ?? []).filter((item) => item.id !== recordId);
+      // An asset leaves the library at once; its file waits for the next live publish.
+      if (collectionId === "media-library") queueAssetFile(deleted);
       return delay(undefined, 160);
     },
 
@@ -313,6 +360,10 @@ const backend = {
         });
       }
 
+      // Without a site to rebuild the new snapshot is live now; otherwise the READY deployment collects.
+      const publishedAt = Date.now();
+      markFileDeletionsPublished(publishedAt);
+      if (!mockDeployConfigured()) collectDeletedFiles(publishedAt);
       return delay({ published }, 200);
     },
 
@@ -372,7 +423,7 @@ const backend = {
 
   people: createMockPeople(() => records.customers ?? []),
 
-  publishing: createMockPublishing(countPublished),
+  publishing: createMockPublishing(countPublished, collectDeletedFiles),
 
   storage: {
     async uploadAsset(collectionId: string, fieldKey: string, file: File) {
@@ -400,10 +451,11 @@ const backend = {
       const safeName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
       const result: AssetUploadResult = {
         path: `${bucket}/${collection.tableName}/${fieldKey}/${Date.now()}-${safeName}`,
-        url: `/mock-storage/${bucket}/${collection.tableName}/${fieldKey}/${safeName}`,
+        url: `${MOCK_STORAGE}${bucket}/${collection.tableName}/${fieldKey}/${safeName}`,
         fileName: file.name,
         size: file.size
       };
+      storedFiles.add(result.url);
 
       return delay(result, 260);
     }
@@ -458,7 +510,6 @@ function assertWritable(collection: CmsCollection) {
   return collection;
 }
 
-/** Enforce record-source gating: only collections editors can create into accept a create or import. */
 /** An image an import linked, added to Assets (the media library) as an upload would be. */
 function mockLibraryAsset(url: string, fileName: string) {
   const library = collectionRegistry.find(({ id }) => id === "media-library");
@@ -479,6 +530,7 @@ function mockLibraryAsset(url: string, fileName: string) {
   records[library.id] = [asset, ...(records[library.id] ?? [])];
 }
 
+/** Enforce record-source gating: only collections editors can create into accept a create or import. */
 function assertCreatable(collection: CmsCollection): CmsCollection {
   if (!canCreateRecords(collection)) {
     throw new CmsError("forbidden", `${collection.label} records are created by the site, not the CMS.`);

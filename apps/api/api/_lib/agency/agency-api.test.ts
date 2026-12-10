@@ -374,7 +374,9 @@ test("workspace logos: admins upload a checked file, stored outside any site", a
     async upload(input) {
       stored.push({ bucket: input.bucket, path: input.path, contentType: input.contentType, scope: input.scope, size: input.data.length });
       return { path: input.path, url: `/api/uploads/${input.bucket}/${input.path}` };
-    }
+    },
+    locate: () => null,
+    async delete() {}
   });
   t.after(() => setBlobStoreForTests(undefined));
   const png = (size: number) => {

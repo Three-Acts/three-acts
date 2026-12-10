@@ -42,7 +42,13 @@ import {
   type PublishStatus,
   type UploadAssetBody
 } from "@three-acts/cms-schema";
+import { deployHookConfigured } from "../vercel";
+import { workspacesEnabled } from "../workspaces";
 import { getBlobStore, getDataStore } from "./resolve-store";
+import type { CmsBlobStore, StoredBlob } from "./store";
+
+/** How long a CDN may serve a content API answer outside workspaces: s-maxage=60 plus stale-while-revalidate=300. */
+const CONTENT_CACHE_WINDOW_MS = 360_000;
 
 const MAX_IMPORT_ROWS = 1000;
 const MAX_STATUS_RECORD_IDS = 1000;
@@ -407,12 +413,135 @@ export async function saveRecord(
 
 export async function deleteRecord(collectionId: string, recordId: string): Promise<void> {
   const collection = getCollectionOrThrow(collectionId);
+  const store = getDataStore();
+  // An asset leaves the library at once; its stored file waits for the next live publish.
+  const asset = collection.id === MEDIA_LIBRARY ? await store.getRecord(collection, recordId) : null;
   // Intentionally not gated by assertWritable: readonly collections still
   // allow delete ("view, export, delete only" — see CollectionMode in types.ts).
-  const deleted = await getDataStore().deleteRecord(collection, recordId);
+  const deleted = await store.deleteRecord(collection, recordId);
   if (!deleted) {
     throw new CmsError("not_found", `Unknown record: ${recordId}`);
   }
+  if (asset) {
+    // The asset is gone either way; a file that isn't queued is only a stray in storage.
+    await queueAssetFile(asset).catch((error: unknown) => console.error(`[cms] couldn’t queue the file of asset ${asset.id} for deletion`, error));
+  }
+}
+
+/** The blob store, or null where none is configured: then there's no stored file of ours to delete. */
+function optionalBlobStore(): CmsBlobStore | null {
+  try {
+    return getBlobStore();
+  } catch {
+    return null;
+  }
+}
+
+/** A stored file's URL without any query or fragment, so two spellings of one file queue and match as one. */
+const fileUrl = (url: string) => url.replace(/[?#].*$/, "");
+
+/** A stored file's place. Null for outside links. */
+function locateFile(blobs: CmsBlobStore, url: string): StoredBlob | null {
+  return blobs.locate(fileUrl(url));
+}
+
+const blobKey = ({ bucket, path }: StoredBlob) => `${bucket}\n${path}`;
+
+/** The stored files the library uses, by place. One that an asset still uses is never deleted. */
+async function libraryFileKeys(blobs: CmsBlobStore): Promise<Set<string>> {
+  if (!collectionRegistry.some(({ id }) => id === MEDIA_LIBRARY)) return new Set();
+  const { records } = await getDataStore().listRecords(getCollectionOrThrow(MEDIA_LIBRARY), {});
+  return new Set(records.flatMap(({ values }) => {
+    const blob = typeof values.file === "string" && values.file ? locateFile(blobs, values.file) : null;
+    return blob ? [blobKey(blob)] : [];
+  }));
+}
+
+/** Queues a deleted asset's file, when it's stored by us and no other asset uses it. Outside links are left alone. */
+async function queueAssetFile(asset: CmsRecord): Promise<void> {
+  const url = asset.values.file;
+  const blobs = optionalBlobStore();
+  const blob = typeof url === "string" && url && blobs ? locateFile(blobs, url) : null;
+  if (!blob || !blobs || (await libraryFileKeys(blobs)).has(blobKey(blob))) return;
+  await getDataStore().queueFileDeletions([fileUrl(url as string)], new Date().toISOString());
+}
+
+export type CollectedFiles = { deleted: number; kept: number; failed: number };
+
+/** At most this many files per run, this many at once: a run fits in the request that makes it. */
+const MAX_FILES_PER_COLLECTION = 120;
+const FILE_DELETE_CONCURRENCY = 8;
+
+/**
+ * Deletes the stored files of assets whose first publish after the delete
+ * started by `liveSince`, the time the content now live was read. Until then
+ * the live site keeps showing them; afterwards pages that still use one show
+ * a missing file, as the delete confirmation says. A rebuild or deploy with
+ * no publish since the delete leaves them. A file an asset uses again leaves
+ * the queue and stays.
+ *
+ * Oldest first and bounded per run (the rest wait for the next one); each
+ * batch leaves the queue as soon as it's done. A delete that fails goes back
+ * in the queue with the current time, so it waits for the next publish and
+ * never holds up newer ones.
+ */
+export async function collectDeletedFiles(liveSince: string): Promise<CollectedFiles> {
+  const result: CollectedFiles = { deleted: 0, kept: 0, failed: 0 };
+  if (Number.isNaN(Date.parse(liveSince))) return result;
+  const store = getDataStore();
+  const due = await store.listFileDeletions({ publishedBy: liveSince, limit: MAX_FILES_PER_COLLECTION });
+  const blobs = due.length ? optionalBlobStore() : null;
+  if (!blobs) return { ...result, failed: due.length };
+
+  const used = await libraryFileKeys(blobs);
+  for (let start = 0; start < due.length; start += FILE_DELETE_CONCURRENCY) {
+    const batch = due.slice(start, start + FILE_DELETE_CONCURRENCY);
+    const failed: string[] = [];
+    await Promise.all(batch.map(async ({ url }) => {
+      const blob = locateFile(blobs, url);
+      if (!blob || used.has(blobKey(blob))) {
+        result.kept += 1;
+        return;
+      }
+      try {
+        await blobs.delete(blob);
+        result.deleted += 1;
+      } catch (error) {
+        result.failed += 1;
+        failed.push(url);
+        console.error(`[cms] couldn’t delete ${url}; it’s tried again after the next publish`, error);
+      }
+    }));
+    if (failed.length) await store.queueFileDeletions(failed, new Date().toISOString());
+    await store.dropFileDeletions(batch.filter(({ url }) => !failed.includes(url)));
+  }
+  return result;
+}
+
+/** For the publish and deploy-status steps: collecting never fails them. */
+export async function collectDeletedFilesQuietly(liveSince: string): Promise<void> {
+  try {
+    await collectDeletedFiles(liveSince);
+  } catch (error) {
+    console.error("[cms] collecting deleted asset files failed; they stay queued", error);
+  }
+}
+
+/** Files a failed request stored and nothing uses yet: deleted now, or queued when that fails. */
+async function discardStoredFiles(urls: string[]): Promise<void> {
+  const blobs = urls.length ? optionalBlobStore() : null;
+  if (!blobs) return;
+  const failed: string[] = [];
+  await Promise.all(urls.map(async (url) => {
+    const blob = blobs.locate(url);
+    if (!blob) return;
+    try {
+      await blobs.delete(blob);
+    } catch {
+      failed.push(url);
+    }
+  }));
+  if (failed.length) await getDataStore().queueFileDeletions(failed.map(fileUrl), new Date().toISOString()).catch(() => undefined);
 }
 
 /** Editors import into collections they can create in, and into `importable` ones the site fills (form submissions). */
@@ -468,11 +597,13 @@ export async function importRecords(
   await assertUniqueValues(collection, kept);
 
   let libraryRecords: CmsRecord[] = [];
+  let storedFiles: string[] = [];
   try {
     if (links.length) {
       const wanted = new Set(keptIndexes);
       const stored = await storeImageLinks(collection, links.filter((link) => wanted.has(link.row)));
       libraryRecords = stored.libraryRecords;
+      storedFiles = [...stored.images.values()].map(({ src }) => src);
       const rebuilt = await build(rows.map((row, index) => withStoredImages(row, stored.images, links, index)));
       kept = keptIndexes.map((index) => rebuilt[index]);
     }
@@ -484,8 +615,11 @@ export async function importRecords(
       : kept;
     return rowsToInsert.length ? await getDataStore().insertRecords(collection, rowsToInsert) : [];
   } catch (error) {
-    // The images' library entries go with the failed import, so Assets doesn't fill with strays.
-    await removeLibraryRecords(libraryRecords);
+    // The images go with the failed import, entries and files, so Assets and storage don't fill with strays.
+    // A file whose Assets entry couldn't be removed stays with it.
+    const removed = await removeLibraryRecords(libraryRecords);
+    const kept = new Set(libraryRecords.filter(({ id }) => !removed.has(id)).map(({ values }) => values.file));
+    await discardStoredFiles(storedFiles.filter((url) => !kept.has(url)));
     throw error;
   }
 }
@@ -548,6 +682,17 @@ async function storeImageLinks(collection: CmsCollection, links: ImageLink[]): P
     throw new CmsError("validation", `An import downloads at most ${MAX_IMPORT_IMAGES} images. Split the file and import it in parts.`);
   }
   const deadline = AbortSignal.timeout(IMAGE_IMPORT_DEADLINE_MS);
+  const uploaded: string[] = [];
+  try {
+    return await downloadImageLinks(collection, unique, deadline, uploaded);
+  } catch (error) {
+    // Images that arrived before the failure aren't used by anything.
+    await discardStoredFiles(uploaded);
+    throw error;
+  }
+}
+
+async function downloadImageLinks(collection: CmsCollection, unique: ImageLink[], deadline: AbortSignal, uploaded: string[]): Promise<StoredImageLinks> {
   const files = await mapWithConcurrency(unique, IMAGE_FETCH_CONCURRENCY, async (link) => {
     let file: { data: Buffer; contentType: string; fileName: string };
     let location: ReturnType<typeof assetLocation>;
@@ -563,8 +708,9 @@ async function storeImageLinks(collection: CmsCollection, links: ImageLink[]): P
         details: { row: link.row + 1, field: link.field.key }
       });
     }
-    const uploaded = await getBlobStore().upload({ ...location, data: file.data });
-    return { link, url: uploaded.url, fileName: file.fileName, contentType: file.contentType, size: file.data.length };
+    const stored = await getBlobStore().upload({ ...location, data: file.data });
+    uploaded.push(stored.url);
+    return { link, url: stored.url, fileName: file.fileName, contentType: file.contentType, size: file.data.length };
   });
 
   const images = new Map(files.map((file) => [file.link.url, { src: file.url, fileName: file.fileName, size: file.size } satisfies ImageValue]));
@@ -583,10 +729,12 @@ async function storeImageLinks(collection: CmsCollection, links: ImageLink[]): P
   return { images, libraryRecords };
 }
 
-async function removeLibraryRecords(records: CmsRecord[]): Promise<void> {
-  if (records.length === 0) return;
+/** Removes the entries it can; returns the ids it removed. */
+async function removeLibraryRecords(records: CmsRecord[]): Promise<Set<string>> {
+  if (records.length === 0) return new Set();
   const library = getCollectionOrThrow(MEDIA_LIBRARY);
-  await Promise.allSettled(records.map((record) => getDataStore().deleteRecord(library, record.id)));
+  const results = await Promise.allSettled(records.map((record) => getDataStore().deleteRecord(library, record.id)));
+  return new Set(records.flatMap(({ id }, index) => (results[index].status === "fulfilled" ? [id] : [])));
 }
 
 /** Runs `task` over `items`, at most `limit` at once; the first failure stops new work and is thrown once the rest settle. */
@@ -926,6 +1074,21 @@ export async function publishQueued(collectionId?: string): Promise<{ published:
   let published = 0;
   for (const collection of collections) {
     published += await store.publishQueued(collection);
+  }
+
+  // Files deleted before this publish are due once content read after it is
+  // live. Stamped once the records are promoted, so a deployment that started
+  // reading during the promotions doesn't count.
+  const publishedAt = new Date().toISOString();
+  await getDataStore().markFileDeletionsPublished(publishedAt).catch((error: unknown) => console.error("[cms] couldn’t mark deleted asset files as published; the next publish will", error));
+  // With no site to rebuild, the content API serves the new snapshot now. In
+  // workspaces its answers aren't cached, so this publish's deletes can go.
+  // Elsewhere a CDN may serve an answer read up to s-maxage + stale-while-
+  // revalidate ago, so only deletes published that long before can. With a
+  // site, /api/deploy-status collects them once the rebuild is live.
+  if (!deployHookConfigured()) {
+    const cacheWindow = workspacesEnabled() ? 0 : CONTENT_CACHE_WINDOW_MS;
+    await collectDeletedFilesQuietly(new Date(Date.parse(publishedAt) - cacheWindow).toISOString());
   }
 
   return { published };

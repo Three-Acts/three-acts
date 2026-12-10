@@ -1,10 +1,10 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { CmsCollection, CmsRecord, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 import type { SeedCollections } from "@three-acts/cms-schema/seed";
 import { cloneRecord, RecordCollectionEngine } from "./collection-engine";
-import type { CmsBlobStore, CmsDataStore, NewRecordRow, UpdateRecordOptions } from "./store";
+import { cmsBuckets, markPublished, selectFileDeletions, type CmsBlobStore, type CmsDataStore, type FileDeletionQuery, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
 
 /** Directory holding `apps/api/package.json`, resolved from this module's own location (not `process.cwd()`). */
 function resolvePackageDir(): string {
@@ -196,9 +196,66 @@ export class FileDataStore implements CmsDataStore {
   async setPublishStatus(collection: CmsCollection, recordIds: string[], status: PublishStatus): Promise<CmsRecord[]> {
     return this.mutate(collection, (engine) => engine.setPublishStatus(recordIds, status));
   }
+
+  /** Beside the collection files; the leading dot keeps it clear of any collection id. */
+  private get fileDeletionsPath(): string {
+    return path.join(this.dir, ".file-deletions.json");
+  }
+
+  private fileDeletionsWrite: Promise<void> = Promise.resolve();
+
+  private async readFileDeletions(): Promise<QueuedFileDeletion[]> {
+    try {
+      const parsed = JSON.parse(await readFile(this.fileDeletionsPath, "utf8")) as { deletions?: unknown };
+      if (!Array.isArray(parsed.deletions)) return [];
+      return parsed.deletions.filter((entry): entry is QueuedFileDeletion => {
+        const candidate = entry as Partial<QueuedFileDeletion> | null;
+        return typeof candidate?.url === "string" && typeof candidate.requestedAt === "string" && (candidate.publishedAt === undefined || typeof candidate.publishedAt === "string");
+      });
+    } catch (error) {
+      if (isEnoent(error)) return [];
+      throw error;
+    }
+  }
+
+  /** Read, change and write the queue file, one change at a time. */
+  private changeFileDeletions(change: (entries: QueuedFileDeletion[]) => QueuedFileDeletion[]): Promise<void> {
+    const next = this.fileDeletionsWrite.catch(() => {}).then(async () => {
+      const entries = change(await this.readFileDeletions());
+      await mkdir(this.dir, { recursive: true });
+      const tmpPath = `${this.fileDeletionsPath}.tmp`;
+      await writeFile(tmpPath, JSON.stringify({ deletions: entries }, null, 2), "utf8");
+      await rename(tmpPath, this.fileDeletionsPath);
+    });
+    this.fileDeletionsWrite = next;
+    return next;
+  }
+
+  queueFileDeletions(urls: string[], requestedAt: string): Promise<void> {
+    return this.changeFileDeletions((entries) => {
+      const queued = new Set(urls);
+      return [...entries.filter(({ url }) => !queued.has(url)), ...[...queued].map((url) => ({ url, requestedAt }))];
+    });
+  }
+
+  markFileDeletionsPublished(publishedAt: string): Promise<void> {
+    return this.changeFileDeletions((entries) => markPublished(entries, publishedAt));
+  }
+
+  async listFileDeletions(query?: FileDeletionQuery): Promise<QueuedFileDeletion[]> {
+    await this.fileDeletionsWrite.catch(() => {});
+    return selectFileDeletions(await this.readFileDeletions(), query);
+  }
+
+  dropFileDeletions(dropped: QueuedFileDeletion[]): Promise<void> {
+    const times = new Map(dropped.map(({ url, requestedAt }) => [url, requestedAt]));
+    return this.changeFileDeletions((entries) => entries.filter(({ url, requestedAt }) => times.get(url) !== requestedAt));
+  }
 }
 
 /** `CmsBlobStore` that writes uploads under `CMS_DATA_DIR/uploads/<bucket>/<path>`, served by `GET /api/uploads/[...path]`. */
+const FILE_UPLOADS = "/api/uploads/";
+
 export class FileBlobStore implements CmsBlobStore {
   readonly name = "file";
   private readonly dir: string;
@@ -222,6 +279,23 @@ export class FileBlobStore implements CmsBlobStore {
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, input.data);
 
-    return { path: input.path, url: `/api/uploads/${input.bucket}/${input.path}` };
+    return { path: input.path, url: `${FILE_UPLOADS}${input.bucket}/${input.path}` };
+  }
+
+  locate(url: string): StoredBlob | null {
+    if (!url.startsWith(FILE_UPLOADS)) return null;
+    const [bucket, ...rest] = url.slice(FILE_UPLOADS.length).split("/");
+    return cmsBuckets().has(bucket) && rest.length ? { bucket, path: rest.join("/") } : null;
+  }
+
+  async delete(blob: StoredBlob): Promise<void> {
+    const uploadsRoot = path.resolve(this.dir, "uploads", blob.bucket);
+    const target = path.resolve(uploadsRoot, blob.path);
+    // Never reach outside the bucket directory, whatever the URL said.
+    if (!target.startsWith(uploadsRoot + path.sep)) {
+      throw new Error(`Refusing to delete outside its bucket directory: ${blob.path}`);
+    }
+    await rm(target, { force: true });
   }
 }
+

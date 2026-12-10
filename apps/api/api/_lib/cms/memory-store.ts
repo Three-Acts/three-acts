@@ -1,7 +1,7 @@
 import type { CmsCollection, CmsRecord, ListRecordsOptions, ListRecordsResult, PublishStatus } from "@three-acts/cms-schema";
 import type { SeedCollections } from "@three-acts/cms-schema/seed";
 import { cloneRecord, RecordCollectionEngine } from "./collection-engine";
-import type { CmsBlobStore, CmsDataStore, NewRecordRow, UpdateRecordOptions } from "./store";
+import { cmsBuckets, markPublished, selectFileDeletions, type CmsBlobStore, type CmsDataStore, type FileDeletionQuery, type NewRecordRow, type QueuedFileDeletion, type StoredBlob, type UpdateRecordOptions } from "./store";
 
 /**
  * In-process `CmsDataStore`/`CmsBlobStore` for local dev without Supabase.
@@ -112,17 +112,63 @@ export class MemoryDataStore implements CmsDataStore {
     await this.init();
     return this.engineFor(collection).setPublishStatus(recordIds, status);
   }
+
+  private fileDeletions: QueuedFileDeletion[] = [];
+
+  async queueFileDeletions(urls: string[], requestedAt: string): Promise<void> {
+    const queued = new Set(urls);
+    this.fileDeletions = [...this.fileDeletions.filter(({ url }) => !queued.has(url)), ...[...queued].map((url) => ({ url, requestedAt }))];
+  }
+
+  async markFileDeletionsPublished(publishedAt: string): Promise<void> {
+    this.fileDeletions = markPublished(this.fileDeletions, publishedAt);
+  }
+
+  async listFileDeletions(query?: FileDeletionQuery): Promise<QueuedFileDeletion[]> {
+    return selectFileDeletions(this.fileDeletions, query);
+  }
+
+  async dropFileDeletions(entries: QueuedFileDeletion[]): Promise<void> {
+    const times = new Map(entries.map(({ url, requestedAt }) => [url, requestedAt]));
+    this.fileDeletions = this.fileDeletions.filter(({ url, requestedAt }) => times.get(url) !== requestedAt);
+  }
 }
 
-/** In-process `CmsBlobStore` for local dev without Supabase Storage; never persists bytes. */
+const DEV_STORAGE = "/dev-storage/";
+
+/**
+ * In-process `CmsBlobStore` for local dev without Supabase Storage. Bytes are
+ * never kept; the store remembers which URLs it handed out, so a delete can be
+ * checked (`has`).
+ */
 export class MemoryBlobStore implements CmsBlobStore {
   readonly name = "memory";
+  private readonly stored = new Set<string>();
 
   async upload(input: { bucket: string; path: string; contentType: string; data: Buffer }): Promise<{ path: string; url: string }> {
-    // Dev-only fake URL. Bytes are intentionally not retained anywhere beyond
-    // this call (only `size`, via the caller's AssetUploadResult, survives).
     void input.contentType;
     void input.data.length;
-    return { path: input.path, url: `/dev-storage/${input.bucket}/${input.path}` };
+    const url = `${DEV_STORAGE}${input.bucket}/${input.path}`;
+    this.stored.add(url);
+    return { path: input.path, url };
+  }
+
+  has(url: string): boolean {
+    return this.stored.has(url);
+  }
+
+  /** Every stored file's URL, for tests. */
+  urls(): string[] {
+    return [...this.stored];
+  }
+
+  locate(url: string): StoredBlob | null {
+    if (!url.startsWith(DEV_STORAGE)) return null;
+    const [bucket, ...rest] = url.slice(DEV_STORAGE.length).split("/");
+    return cmsBuckets().has(bucket) && rest.length ? { bucket, path: rest.join("/") } : null;
+  }
+
+  async delete(blob: StoredBlob): Promise<void> {
+    this.stored.delete(`${DEV_STORAGE}${blob.bucket}/${blob.path}`);
   }
 }

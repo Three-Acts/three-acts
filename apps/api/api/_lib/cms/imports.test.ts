@@ -129,8 +129,9 @@ test("the import route updates with `match` and skips with `onExisting`", async 
 type StubImage = { status?: number; type?: string; length?: number | null; chunks?: Uint8Array[] };
 
 /** Swaps the network for answers keyed by URL; records what was asked for. */
-function stubImages(t: TestContext, answers: Record<string, StubImage>): string[] {
+function stubImages(t: TestContext, answers: Record<string, StubImage>): { fetched: string[]; blobs: MemoryBlobStore } {
   const fetched: string[] = [];
+  const blobs = new MemoryBlobStore();
   setImageRequesterForTests(async (url) => {
     fetched.push(String(url));
     const answer = answers[String(url)] ?? { status: 404 };
@@ -142,17 +143,17 @@ function stubImages(t: TestContext, answers: Record<string, StubImage>): string[
       body: Readable.from(chunks)
     } satisfies ImageResponse;
   });
-  setBlobStoreForTests(new MemoryBlobStore());
+  setBlobStoreForTests(blobs);
   t.after(() => {
     setImageRequesterForTests(undefined);
     setBlobStoreForTests(undefined);
   });
-  return fetched;
+  return { fetched, blobs };
 }
 
 test("a product import fetches linked images into Assets and points the product at the stored copy", async (t) => {
   setup(t);
-  const fetched = stubImages(t, { "https://cdn.example/mug%20front.jpg": {} });
+  const { fetched } = stubImages(t, { "https://cdn.example/mug%20front.jpg": {} });
   const assetsBefore = (await findRecords("media-library", () => true)).length;
 
   const [product] = await importRecords("products", [
@@ -174,7 +175,7 @@ test("a product import fetches linked images into Assets and points the product 
 test("an image that can't be used refuses the import, names the row and adds nothing to Assets", async (t) => {
   setup(t);
   const big = 4 * 1024 * 1024;
-  const fetched = stubImages(t, {
+  const { fetched, blobs } = stubImages(t, {
     "https://cdn.example/ok.jpg": {},
     "https://cdn.example/moved.jpg": { status: 301 },
     "https://cdn.example/page.jpg": { type: "text/html" },
@@ -199,11 +200,12 @@ test("an image that can't be used refuses the import, names the row and adds not
   await assert.rejects(attempt("https://localhost./a.jpg", "L8"), isValidation(/isn’t on the public web/));
   assert.ok(!fetched.slice(before).some((url) => !url.endsWith("/ok.jpg")), "a private address is never fetched");
   assert.equal((await findRecords("media-library", () => true)).length, assetsBefore, "no image from a refused import shows in Assets");
+  assert.deepEqual(blobs.urls(), [], "and none is left in storage");
 });
 
-test("a product import that fails after its images arrived takes their Assets entries with it", async (t) => {
+test("a product import that fails after its images arrived takes their Assets entries and files with it", async (t) => {
   setup(t);
-  stubImages(t, { "https://cdn.example/a.jpg": {} });
+  const { blobs } = stubImages(t, { "https://cdn.example/a.jpg": {} });
   const assetsBefore = (await findRecords("media-library", () => true)).length;
   const store = getDataStore();
   const insert = store.insertRecords.bind(store);
@@ -213,6 +215,25 @@ test("a product import that fails after its images arrived takes their Assets en
   });
   await assert.rejects(importRecords("products", [{ title: "Bowl", sku: "IMP-BOWL", images: "https://cdn.example/a.jpg" }], { downloadImages: true }), /database went away/);
   assert.equal((await findRecords("media-library", () => true)).length, assetsBefore);
+  assert.deepEqual(blobs.urls(), [], "the downloaded file is deleted too");
+});
+
+test("a failed import keeps the file of an Assets entry it couldn't remove", async (t) => {
+  setup(t);
+  const { blobs } = stubImages(t, { "https://cdn.example/kept.jpg": {} });
+  const store = getDataStore();
+  const insert = store.insertRecords.bind(store);
+  t.mock.method(store, "insertRecords", async (collection: { id: string }, rows: never) => {
+    if (collection.id === "products") throw new Error("database went away");
+    return insert(collection as never, rows);
+  });
+  t.mock.method(store, "deleteRecord", async () => {
+    throw new Error("database went away");
+  });
+  await assert.rejects(importRecords("products", [{ title: "Bowl", sku: "IMP-BOWL-2", images: "https://cdn.example/kept.jpg" }], { downloadImages: true }), /database went away/);
+  const [entry] = await findRecords("media-library", ({ values }) => typeof values.file === "string" && blobs.urls().includes(values.file));
+  assert.ok(entry, "the Assets entry is still there");
+  assert.equal(blobs.urls().length, 1, "so its file stays with it");
 });
 
 test("private hosts and addresses are recognised", () => {

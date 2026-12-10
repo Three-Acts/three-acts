@@ -290,7 +290,13 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
     setSelected(null);
     const failed = targets.length - deleted.size;
     if (failed === 0) {
-      toast.push({ tone: "success", title: deleted.size === 1 ? `Deleted ${targets[0].name}` : `Deleted ${plural(deleted.size, "asset")}`, duration: 4000 });
+      toast.push({
+        tone: "success",
+        title: deleted.size === 1 ? `Deleted ${targets[0].name}` : `Deleted ${plural(deleted.size, "asset")}`,
+        // The API keeps the stored files until the next publish is live (collectDeletedFiles).
+        description: deleted.size === 1 ? "Its stored file is deleted at the next publish." : "Their stored files are deleted at the next publish.",
+        duration: 4000
+      });
     } else {
       const firstError = results.find((result): result is PromiseRejectedResult => result.status === "rejected")?.reason;
       toast.push({ tone: "error", emphasis: "tinted", title: `${plural(failed, "asset")} weren’t deleted`, description: describeCmsError(firstError) });
@@ -661,13 +667,18 @@ function DeleteAssets({ assets, onClose, onConfirm }: { assets: Asset[]; onClose
   const uses = useAssetUses(assets.map(({ url }) => url));
   const many = assets.length > 1;
   const them = many ? "them" : "it";
-  const used = uses && uses.length > 0
-    ? `${describeUses(uses)} ${new Set(uses.map(({ collectionId, recordId }) => `${collectionId}/${recordId}`)).size === 1 ? "uses" : "use"} ${them} and will keep showing ${many ? "the files" : "the file"}, but ${many ? "they" : "it"} won’t be in Assets any more. `
-    : "";
+  const stored = many ? "the stored files are" : "the stored file is";
+  const users = new Set((uses ?? []).map(({ collectionId, recordId }) => `${collectionId}/${recordId}`)).size;
+  // The assets leave the library at once; their stored files go once the next publish is live.
+  const what = uses === null
+    ? "Checking where they’re used… "
+    : users > 0
+      ? `${describeUses(uses)} ${users === 1 ? "uses" : "use"} ${them}. The live site keeps showing ${them} until the next publish; after that ${users === 1 ? `the ${describeUses(uses).replace(/^One /, "").toLowerCase()} shows` : "those pages show"} a missing file and ${stored} deleted. `
+      : `${stored.charAt(0).toUpperCase()}${stored.slice(1)} deleted at the next publish. `;
   return (
     <ConfirmDialog
       confirmLabel={many ? `Delete ${plural(assets.length, "asset")}` : "Delete asset"}
-      description={`${uses === null ? "Checking where they’re used… " : used}This can’t be undone.`}
+      description={`${what}This can’t be undone.`}
       onConfirm={onConfirm}
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose();
