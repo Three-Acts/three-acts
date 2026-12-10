@@ -1,10 +1,11 @@
 name: CI
 
 on:
+  # Not `edited`: a title or description edit would add skipped runs that hide
+  # the real result (and count as passing for required checks). A PR moved onto
+  # another base keeps its checks; update its branch to check it against the new base.
   pull_request:
-    # `edited` so a PR moved onto another base branch (as each stacked PR is
-    # once the one below it merges) is checked against its new base.
-    types: [opened, synchronize, reopened, ready_for_review, edited]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -14,8 +15,6 @@ permissions:
 jobs:
   checks:
     name: Typecheck, lint, test and build
-    # A title or description edit changes nothing to check.
-    if: github.event.action != 'edited' || github.event.changes.base != null
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -32,7 +31,6 @@ jobs:
 
   browser:
     name: Browser suite
-    if: github.event.action != 'edited' || github.event.changes.base != null
     runs-on: ubuntu-latest
     timeout-minutes: 40
     # No secrets: a file-backed API with open sign-in and the runner's own Chrome.
