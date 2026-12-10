@@ -9,35 +9,29 @@ async page => {
   const results = [];
   const check = (condition, message) => { if (!condition) throw new Error(`FAIL ${message}`); results.push(`PASS ${message}`); };
   try {
-    await p.goto(env.cms);
-    const email = p.getByRole('textbox', { name: 'Email', exact: true });
-    if (await email.isVisible().catch(() => false)) {
-      await email.fill('reference-replace@example.test');
-      await p.getByRole('textbox', { name: 'Password', exact: true }).fill('local');
-      await p.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await p.getByRole('grid').first().waitFor();
-    const token = await p.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    const headers = { Authorization: `Bearer ${token}` };
+    const { headers } = await env.signIn(p, { email: 'reference-replace@example.test', password: 'local' });
+    // Each choice names the record and, since 8d0359d ("Rebuild multi-references as the
+    // purple ReferenceList"), its publish status after it ("Maya Rosenberg Published").
+    const maya = () => p.getByRole('option', { name: /^Maya Rosenberg\b/ });
     for (const how of ['pointer', 'keyboard']) {
       const title = `Reference replace ${how} ${Date.now()}`;
       const created = await (await p.request.post(`${env.api}/api/cms/collections/articles/records`, { headers, data: { values: { title, slug: `reference-replace-${how}-${Date.now()}`, author: 'ghost-author' } } })).json();
       const id = created.data.id;
       try {
         await p.reload();
-        await p.getByRole('grid').first().waitFor();
+        await env.openCollection(p, 'Articles');
         await p.getByRole('gridcell', { name: title, exact: true }).click();
         const combo = p.getByRole('combobox', { name: 'Author', exact: true });
         await combo.waitFor();
         await p.getByText('This saved reference is unavailable', { exact: false }).waitFor();
         if (how === 'pointer') {
           await combo.click();
-          await p.getByRole('option', { name: 'Maya Rosenberg', exact: true }).click();
+          await maya().click();
         } else {
           await combo.focus();
           await p.keyboard.press('Enter');
-          await p.getByRole('option', { name: 'Maya Rosenberg', exact: true }).waitFor();
-          await p.getByRole('option', { name: 'Maya Rosenberg', exact: true }).focus();
+          await maya().waitFor();
+          await maya().focus();
           await p.keyboard.press('Enter');
         }
         let stored = '';

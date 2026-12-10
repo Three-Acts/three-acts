@@ -10,6 +10,13 @@
 // Site settings: Save never queues (F12); ⌘S/Ctrl+S saves with focus outside the panel (F13);
 // invalid JSON-LD blocks Save/Queue/⌘S with a visible reason and focuses the field (final review N6).
 // The edited Twitter handle is restored and the status is left as found.
+//
+// Site shell: page settings live in the site's Pages section (dd89e90); the Twitter handle and
+// the sitewide schema in Settings › Analytics & SEO (1fac884). Settings screens share the
+// record header, whose live-site line is read beside the status badge (sighted users get it as
+// the badge's tooltip) and whose Revert to live version sits in the publish options menu
+// (b2ff1bd). Since ca94115 a blocked save says why in an error toast with Show field instead
+// of a header button.
 async page => {
   const env = Object.assign({
     cms: 'http://localhost:5194',
@@ -25,6 +32,10 @@ async page => {
   const notes = [];
   const check = (condition, message) => { if (!condition) throw new Error(message); results.push(`PASS ${message}`); };
   const statusIs = label => page.waitForFunction(text => [...document.querySelectorAll('[role="status"]')].some(el => el.textContent === text), label, { timeout: 10000 });
+  // The header's live-site line (", Live site is up to date" beside the status badge).
+  const liveLine = text => page.getByRole('main').getByText(text);
+  // Toasts (env.toast explains why their parts are found with includeHidden).
+  const toast = text => env.toast(page, text);
   page.on('dialog', dialog => dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss());
   // No deploy can ever be requested.
   await page.route('**/api/deploy', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, error: { code: 'unavailable', message: 'Isolated audit' } }) }));
@@ -34,36 +45,28 @@ async page => {
   let pageOriginal = null;
   let siteOriginal = null;
   try {
-    await page.goto(`${env.cms}/`);
-    await Promise.race([
-      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
-    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    headers = { Authorization: `Bearer ${token}` };
+    ({ headers } = await env.signIn(page, { email: env.email, password: env.password }));
     const pages = (await (await page.request.get(pagesBase, { headers })).json()).data.records;
     const target = pages.find(record => record.values.pageName === 'Licences' && record.publishStatus === 'published' && record.liveValues)
       ?? pages.find(record => record.publishStatus === 'published' && record.liveValues);
     pageOriginal = structuredClone(target);
     const publicPage = async () => (await (await page.request.get(`${env.api}/api/content/collections/page-settings/records`)).json()).data.records.find(record => record.id === target.id);
+    const openTarget = async () => {
+      await env.openSection(page, 'Pages');
+      await page.getByRole('navigation', { name: 'Pages', exact: true }).getByRole('button', { name: target.values.pageName, exact: true }).click();
+      await page.getByRole('region', { name: `${target.values.pageName} settings`, exact: true }).waitFor();
+    };
 
     // --- Page settings (F1)
-    await page.getByRole('button', { name: 'Page', exact: true }).click();
-    await page.getByRole('button', { name: new RegExp(`^${target.values.pageName}\\b`) }).first().click();
+    await openTarget();
     const metaTitle = page.getByRole('textbox', { name: 'Meta title', exact: true });
     await metaTitle.waitFor();
-    await page.getByText('Live site is up to date', { exact: true }).waitFor();
+    await liveLine('Live site is up to date').waitFor();
     check(await page.getByRole('button', { name: 'Queue to publish', exact: true }).count() === 0, 'a published, unchanged page offers no publish action');
     const newTitle = `${target.values.metaTitle} (r2 publish check)`;
     await metaTitle.fill(newTitle);
     await statusIs('Unsaved changes');
-    check(await page.getByText('Draft changes — live site unchanged', { exact: true }).count() === 1, 'an edit says the live site is unchanged');
+    check(await liveLine('Draft changes — live site unchanged').count() === 1, 'an edit says the live site is unchanged');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await statusIs('Saved');
     const drafted = (await (await page.request.get(`${pagesBase}/${target.id}`, { headers })).json()).data;
@@ -71,7 +74,7 @@ async page => {
     check((await publicPage())?.values.metaTitle === target.values.metaTitle, 'the public route still serves the live title');
     await page.screenshot({ path: `${env.out}/${env.tag}-settings-page-draft.png` });
     await page.getByRole('button', { name: 'Queue to publish', exact: true }).click();
-    await page.getByText(/^Queued — /).waitFor();
+    await liveLine(/Queued — /).waitFor();
     const queued = (await (await page.request.get(`${pagesBase}/${target.id}`, { headers })).json()).data;
     check(queued.publishStatus === 'queued_to_publish', 'Queue to publish queues the page (the missing path in F1)');
     await page.screenshot({ path: `${env.out}/${env.tag}-settings-page-queued.png` });
@@ -83,22 +86,22 @@ async page => {
       check((await publicPage())?.values.metaTitle === newTitle, 'the public route shows the new title after publishing');
       // Put the original back live: edit, queue, publish again (only this page is queued).
       await page.reload();
-      await page.getByRole('button', { name: 'Page', exact: true }).click();
-      await page.getByRole('button', { name: new RegExp(`^${target.values.pageName}\\b`) }).first().click();
+      await openTarget();
       await metaTitle.fill(target.values.metaTitle);
       await page.getByRole('button', { name: 'Queue to publish', exact: true }).click();
-      await page.getByText(/^Queued — /).waitFor();
+      await liveLine(/Queued — /).waitFor();
       await page.request.post(`${env.api}/api/cms/publish`, { headers, data: { collectionId: 'page-settings' } });
     } else {
       notes.push(`Promotion not attempted: the page-settings queue also holds ${queue.filter(record => record.id !== target.id).map(record => record.values.pageName).join(', ')} (another agent's state).`);
-      // Restore: Move to draft, then Revert to live version.
+      // Restore: Move to draft, then Revert to live version (both in the publish options menu).
       await page.getByRole('button', { name: 'More publish options', exact: true }).click();
       await page.getByRole('menuitem', { name: 'Move to draft', exact: true }).click();
-      await page.getByRole('button', { name: 'Revert to live version', exact: true }).waitFor();
+      await liveLine('Draft changes — live site unchanged').waitFor();
       check((await (await page.request.get(`${pagesBase}/${target.id}`, { headers })).json()).data.publishStatus === 'draft', 'Move to draft takes it out of the queue');
-      await page.getByRole('button', { name: 'Revert to live version', exact: true }).click();
-      await page.getByRole('alertdialog').getByRole('button', { name: 'Revert to live', exact: true }).click();
-      await page.getByText('Live site is up to date', { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'More publish options', exact: true }).click();
+      await page.getByRole('menuitem', { name: 'Revert to live version', exact: true }).click();
+      await page.getByRole('alertdialog', { name: 'Revert to the live version?', exact: true }).getByRole('button', { name: 'Revert to live', exact: true }).click();
+      await liveLine('Live site is up to date').waitFor();
     }
     const restoredPage = (await (await page.request.get(`${pagesBase}/${target.id}`, { headers })).json()).data;
     check(restoredPage.publishStatus === 'published' && restoredPage.values.metaTitle === target.values.metaTitle, 'the page is back to its original values and status');
@@ -107,7 +110,8 @@ async page => {
     // --- Site settings: Save never queues (F12); ⌘S works with focus outside the panel (F13)
     const siteBefore = (await (await page.request.get(siteBase, { headers })).json()).data.records[0];
     siteOriginal = structuredClone(siteBefore);
-    await page.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
+    await env.openSection(page, 'Settings');
+    await page.getByRole('navigation', { name: 'Settings sections', exact: true }).getByRole('button', { name: 'Analytics & SEO', exact: true }).click();
     const handle = page.getByRole('textbox', { name: 'Twitter handle', exact: true });
     await handle.waitFor();
     await handle.fill(`${siteBefore.values.twitterHandle ?? ''}x`);
@@ -116,10 +120,12 @@ async page => {
     const siteSaved = (await (await page.request.get(`${siteBase}/${siteBefore.id}`, { headers })).json()).data;
     check(siteSaved.publishStatus !== 'queued_to_publish', `Site settings Save does not queue (status ${siteSaved.publishStatus})`);
     await handle.fill(siteBefore.values.twitterHandle ?? '');
-    // Focus outside the panel: the guard dialog on CMS, then Cancel returns focus to the top bar.
-    await page.getByRole('button', { name: 'CMS', exact: true }).click();
-    await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel', exact: true }).click();
-    const outside = await page.evaluate(() => !document.activeElement?.closest('section'));
+    // Focus outside the panel: the guard dialog on CMS, then Cancel returns focus to the site navigation.
+    await page.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'CMS', exact: true }).click();
+    const leaveGuard = page.getByRole('alertdialog', { name: 'Discard unsaved changes?', exact: true });
+    await leaveGuard.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await leaveGuard.waitFor({ state: 'detached' });
+    const outside = await page.evaluate(() => document.activeElement !== document.body && !document.activeElement?.closest('section'));
     const saved = page.waitForResponse(response => response.url().includes('/collections/site-settings/records/') && response.request().method() === 'PUT');
     await page.keyboard.press('ControlOrMeta+s');
     await saved;
@@ -137,14 +143,19 @@ async page => {
     const countPuts = request => { if (request.method() === 'PUT' && request.url().includes('/collections/site-settings/records/')) puts++; };
     page.on('request', countPuts);
     await schema.fill('{ "@type": ');
-    const reason = page.getByRole('button', { name: /Fix the structured data first/ });
-    await reason.waitFor({ timeout: 5000 }).catch(() => {});
-    check(await reason.isVisible(), 'the header says what blocks saving');
     const schemaFocused = () => schema.evaluate(el => el === document.activeElement);
     await handle.focus();
     await page.getByRole('button', { name: 'Save', exact: true }).click();
+    // The reason is an error toast with Show field (ca94115), not a header button.
+    const blocked = toast('Fix the structured data before saving');
+    await blocked.waitFor({ timeout: 5000 }).catch(() => {});
+    check(await blocked.isVisible() && /Check these settings/.test(await blocked.innerText()), 'trying to save says what blocks saving (error toast)');
     await page.waitForTimeout(300);
     check(await schemaFocused(), 'Save with invalid JSON-LD moves focus to the structured data field');
+    await handle.focus();
+    await blocked.getByRole('button', { name: 'Show field', exact: true, includeHidden: true }).click();
+    await page.waitForTimeout(300);
+    check(await schemaFocused(), 'the toast’s Show field action goes back to the structured data field');
     await handle.focus();
     await page.keyboard.press('ControlOrMeta+s');
     await page.waitForTimeout(300);

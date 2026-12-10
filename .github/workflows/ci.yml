@@ -1,10 +1,11 @@
 name: CI
 
 on:
+  # Not `edited`: a title or description edit would add skipped runs that hide
+  # the real result (and count as passing for required checks). A PR moved onto
+  # another base keeps its checks; update its branch to check it against the new base.
   pull_request:
-    # `edited` so a PR moved onto another base branch (as each stacked PR is
-    # once the one below it merges) is checked against its new base.
-    types: [opened, synchronize, reopened, ready_for_review, edited]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -14,8 +15,6 @@ permissions:
 jobs:
   checks:
     name: Typecheck, lint, test and build
-    # A title or description edit changes nothing to check.
-    if: github.event.action != 'edited' || github.event.changes.base != null
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -29,3 +28,40 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  browser:
+    name: Browser suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # No secrets: a file-backed API with open sign-in and the runner's own Chrome.
+    env:
+      CMS_URL: http://localhost:5194
+      API_URL: http://localhost:5195
+      CMS_AUDIT_OUT: ${{ github.workspace }}/output/browser-suite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Start the API and the CMS
+        run: |
+          mkdir -p "$CMS_AUDIT_OUT"
+          cd apps/api
+          PORT=5195 CMS_DATA_BACKEND=file CMS_STORAGE_BACKEND=file CMS_DATA_DIR="$RUNNER_TEMP/cms-data" \
+            PUBLISH_TOKEN=local CMS_AUTH_MODE=open nohup npx tsx scripts/dev-server.ts > "$CMS_AUDIT_OUT/api.log" 2>&1 &
+          cd ../cms
+          VITE_CMS_BACKEND=rest API_ORIGIN="$API_URL" nohup npx vite --port 5194 --strictPort > "$CMS_AUDIT_OUT/cms.log" 2>&1 &
+          for attempt in $(seq 60); do
+            curl -sf "$API_URL/api/health" > /dev/null && curl -sf "$CMS_URL/" > /dev/null && exit 0
+            sleep 2
+          done
+          echo "The API or the CMS did not start" && exit 1
+      - run: npm run test:browser
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-suite
+          path: output/browser-suite
+          retention-days: 7

@@ -7,22 +7,22 @@
 // 3. (Final review N1) Duplicate on a discount code (explicit save) with
 //    unsaved edits asks first, like Back: Cancel keeps the edits on the
 //    original; Discard duplicates the saved version. Nothing is dropped silently.
-// Fixtures are created through the API and deleted afterwards. Uses a local
-// PNG from the evidence folder as the upload.
+// Fixtures are created through the API and deleted afterwards. The upload is
+// a PNG made in memory (a screenshot of the page), so no file is read.
 async page => {
   const env = Object.assign({
     cms: 'http://localhost:5194',
     api: 'http://localhost:5195',
-    out: '/Users/Craig/Developer/Projects/three-acts/output/playwright/cms-audit-r2/d-composition',
     tag: 'after',
     email: 'switch-integrity@example.test',
-    password: 'audit-local',
-    image: '/Users/Craig/Developer/Projects/three-acts/output/playwright/cms-audit-r2/d-composition/after-editor-390.png'
+    password: 'audit-local'
   }, globalThis.CMS_AUDIT_ENV || page.cmsAuditEnv || {});
   const ctx = await page.context().browser().newContext({ viewport: { width: 1440, height: 1000 } });
   page = await ctx.newPage();
   const results = [];
   const check = (condition, message) => { if (!condition) throw new Error(message); results.push(`PASS ${message}`); };
+  // Evidence screenshots go under env.out (CMS_AUDIT_OUT) only; without it none are written.
+  const shot = name => (env.out ? page.screenshot({ path: `${env.out}/${env.tag}-${name}.png` }) : undefined);
   page.on('dialog', dialog => dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss());
   const base = `${env.api}/api/cms/collections/articles/records`;
   const createdIds = [];
@@ -31,19 +31,8 @@ async page => {
   let headers;
   let releaseUpload;
   try {
-    await page.goto(`${env.cms}/`);
-    await Promise.race([
-      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
-    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    headers = { Authorization: `Bearer ${token}` };
+    ({ headers } = await env.signIn(page, { email: env.email, password: env.password }));
+    await env.openCollection(page, 'Articles');
     const stamp = Date.now();
     const make = async suffix => {
       const body = await (await page.request.post(base, { headers, data: { values: { title: `Switch ${suffix} ${stamp}`, slug: `switch-${suffix.toLowerCase()}-${stamp}`, excerpt: `Fixture ${suffix}.`, body: 'Fixture body.' } } })).json();
@@ -69,7 +58,7 @@ async page => {
     check(all.length === listCountBefore + 1 && Boolean(copy), 'Duplicate created one copy');
     check((await server(a.id)).values.excerpt === 'Fixture A. edited', 'the original kept the edit that was still inside the debounce');
     check(copy.values.excerpt === 'Fixture A. edited', 'the copy was made from the saved original');
-    await page.screenshot({ path: `${env.out}/${env.tag}-switch-duplicate.png` });
+    await shot('switch-duplicate');
 
     // 2. Navigate mid-upload: waits for the upload, saves it, then leaves.
     await page.getByRole('button', { name: 'Back to table', exact: true }).click();
@@ -89,7 +78,8 @@ async page => {
         // released by cleanup
       }
     });
-    await page.locator(`input[type="file"][id^="${a.id}-coverImage"]`).first().setInputFiles(env.image);
+    const upload = { name: 'switch-upload.png', mimeType: 'image/png', buffer: await page.screenshot() };
+    await page.locator(`input[type="file"][id^="${a.id}-coverImage"]`).first().setInputFiles(upload);
     await started;
     await page.waitForFunction(() => [...document.querySelectorAll('[role="status"]')].some(el => el.textContent === 'Uploading…'));
     await page.getByRole('button', { name: b.values.title, exact: true }).click();
@@ -98,8 +88,8 @@ async page => {
     releaseUpload();
     await page.waitForFunction(title => [...document.querySelectorAll('input')].some(el => el.value === title), b.values.title);
     const cover = String((await server(a.id)).values.coverImage || '');
-    check(/after-editor-390/.test(cover) || /"src":"[^"]+"/.test(cover), `the finished upload was saved with the record before leaving (${cover.slice(0, 80)}…)`);
-    await page.screenshot({ path: `${env.out}/${env.tag}-switch-upload.png` });
+    check(/switch-upload/.test(cover) || /"src":"[^"]+"/.test(cover), `the finished upload was saved with the record before leaving (${cover.slice(0, 80)}…)`);
+    await shot('switch-upload');
     await page.unroute(uploadPattern);
 
     // --- 3. Explicit-save Duplicate (N1)
@@ -108,15 +98,16 @@ async page => {
     discountsBefore = codesBefore;
     const fixture = (await (await page.request.post(codes, { headers, data: { values: { code: `SWITCH${Date.now()}`, discountType: 'percentage', amount: 10 } } })).json()).data;
     discountIds.push(fixture.id);
-    await page.getByRole('button', { name: /^Discount codes\s+\d+$/ }).click();
-    await page.getByRole('gridcell', { name: fixture.values.code, exact: true }).click();
+    // Discount codes are "Discounts" under Ecommerce since the site rail (dd89e90).
+    const discounts = await env.openCollection(page, 'Discounts');
+    await discounts.getByRole('gridcell', { name: fixture.values.code, exact: true }).click();
     const codeBox = page.getByRole('textbox', { name: 'Code', exact: true });
     await codeBox.waitFor();
     await codeBox.fill(`${fixture.values.code}X`);
     await page.getByRole('spinbutton', { name: 'Amount', exact: true }).or(page.getByRole('textbox', { name: 'Amount', exact: true })).first().fill('25');
     await page.getByRole('status').filter({ hasText: 'Unsaved changes' }).waitFor();
     await page.getByRole('button', { name: 'Duplicate', exact: true }).click();
-    const ask = page.getByRole('alertdialog');
+    const ask = page.getByRole('alertdialog', { name: 'Discard unsaved changes?', exact: true });
     await ask.waitFor({ timeout: 5000 }).catch(() => {});
     check(await ask.isVisible() && /unsaved changes/i.test(await ask.innerText()), 'Duplicate on a dirty discount code asks before leaving it');
     await ask.getByRole('button', { name: 'Cancel', exact: true }).click();
@@ -132,7 +123,7 @@ async page => {
     const original = after.find(record => record.id === fixture.id);
     check(codeCopy && codeCopy.values.amount === 10 && !codeCopy.values.code, `Discard duplicates the saved version (copy amount ${codeCopy?.values.amount}, code blank)`);
     check(original.values.code === fixture.values.code && original.values.amount === 10, 'the original keeps its saved values');
-    await page.screenshot({ path: `${env.out}/${env.tag}-switch-explicit-duplicate.png` });
+    await shot('switch-explicit-duplicate');
     return { env: { cms: env.cms, api: env.api, tag: env.tag }, results };
   } finally {
     if (releaseUpload) releaseUpload();

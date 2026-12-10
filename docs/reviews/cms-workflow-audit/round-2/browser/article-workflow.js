@@ -5,8 +5,9 @@
 // reading time → reload → editor re-renders the formatting → Preview →
 // Queue to publish → promote (API publishQueued for articles; no deploy) →
 // public content route serves the formatted body.
-// Leaves the published fixture in place for the Astro build check; the
-// orchestrator restores the data directory afterwards.
+// Promotes every queued article, so the suite runs it last. The fixture article
+// itself is deleted at the end: the suite shares one store and has no
+// orchestrator to restore the data directory (round 2 kept it for an Astro build).
 async page => {
   const env = Object.assign({ cms: 'http://localhost:5194', api: 'http://localhost:5195', out: 'output/playwright/cms-audit-r2/orch' }, page.cmsAuditEnv || {});
   const ctx = await page.context().browser().newContext({ viewport: { width: 1440, height: 1000 } });
@@ -18,17 +19,19 @@ async page => {
   const title = `Formatting workflow ${stamp}`;
   const writes = [];
   p.on('request', request => { if (request.url().includes('/api/cms/') && request.method() === 'PUT') writes.push(Date.now()); });
-  try {
-    await p.goto(env.cms);
-    const email = p.getByRole('textbox', { name: 'Email', exact: true });
-    if (await email.isVisible().catch(() => false)) {
-      await email.fill('workflow@example.test');
-      await p.getByRole('textbox', { name: 'Password', exact: true }).fill('local');
-      await p.getByRole('button', { name: 'Log in', exact: true }).click();
+  // New Article creates the record at once: remember it, so even a run that fails early cleans up.
+  const createdIds = new Set();
+  p.on('response', response => {
+    if (response.request().method() === 'POST' && /\/api\/cms\/collections\/articles\/records$/.test(new URL(response.url()).pathname)) {
+      response.json().then(body => { if (body?.data?.id) createdIds.add(body.data.id); }).catch(() => {});
     }
-    await p.getByRole('grid').first().waitFor();
-    const token = await p.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    const headers = { Authorization: `Bearer ${token}` };
+  });
+  // Toasts (env.toast explains why their parts are found with includeHidden).
+  const toast = text => env.toast(p, text);
+  let headers;
+  try {
+    ({ headers } = await env.signIn(p, { email: 'workflow@example.test', password: 'local' }));
+    await env.openCollection(p, 'Articles');
     const apiRecord = async id => (await (await p.request.get(`${env.api}/api/cms/collections/articles/records/${id}`, { headers })).json()).data;
 
     // 1. Create and fill the plain fields.
@@ -86,7 +89,8 @@ async page => {
     await p.getByText(`cover-${stamp}.svg`).first().waitFor({ timeout: 10000 });
     await p.getByRole('textbox', { name: `Alt text for cover-${stamp}.svg` }).fill('A green test cover');
     await p.getByRole('combobox', { name: 'Author', exact: true }).click();
-    await p.getByRole('option', { name: 'Maya Rosenberg', exact: true }).click();
+    // Reference choices carry the record's status after the name (8d0359d).
+    await p.getByRole('option', { name: /^Maya Rosenberg\b/ }).click();
     const tags = p.getByRole('textbox', { name: 'Tags', exact: true });
     await tags.click();
     await p.keyboard.type('editorial, Rich text');
@@ -115,13 +119,13 @@ async page => {
 
     // 5. Reload and reopen: formatting survives.
     await p.reload();
-    await p.getByRole('grid').first().waitFor();
+    await env.openCollection(p, 'Articles');
     await p.getByRole('gridcell', { name: title, exact: true }).click();
     await p.locator('[contenteditable="true"] h2').first().waitFor();
     const reopened = p.locator('[contenteditable="true"]').first();
     check(await reopened.locator('strong').count() >= 1 && await reopened.locator('a[href="https://threeacts.dev/docs"]').count() === 1 && await reopened.locator('blockquote').count() === 1, 'reload + reopen renders the stored formatting');
     check(await p.getByRole('textbox', { name: 'Title', exact: true }).inputValue() === title, 'reopened title matches');
-    const table = p.getByRole('button', { name: /Back to/ }).first();
+    const table = p.getByRole('button', { name: 'Back to table', exact: true });
 
     // 6. Preview shares the AST.
     await p.getByRole('tab', { name: 'Preview' }).click();
@@ -140,15 +144,24 @@ async page => {
 
     // 7. Queue, then promote (articles only; no deploy request).
     // Required "Published at" is still empty: queueing must be refused with field-level feedback.
+    // The refusal is a persistent toast with Show field (7f20f4d), not a banner above the form.
     await p.getByRole('button', { name: 'Queue to publish', exact: true }).click();
-    await p.getByText(/Published at/).filter({ hasText: /required|missing|needs/i }).first().waitFor({ timeout: 10000 });
-    check((await apiRecord(id)).publishStatus === 'not_published', 'queueing with a missing required field is refused with a message naming the field');
+    const refused = toast("Can't queue to publish yet");
+    await refused.waitFor({ timeout: 10000 });
+    const refusal = await refused.innerText();
+    check(/Published at/.test(refusal) && /required|missing|needs/i.test(refusal) && (await apiRecord(id)).publishStatus === 'not_published', `queueing with a missing required field is refused with a message naming the field (${refusal.replace(/\s+/g, ' ').trim()})`);
+    check(await p.getByText(/Published at/).filter({ hasText: /required|missing|needs/i }).count() >= 1, 'the field itself shows the error');
+    const publishedAt = p.locator('input[type="datetime-local"]').first();
+    await titleBox.focus();
+    await refused.getByRole('button', { name: 'Show field', exact: true, includeHidden: true }).click();
+    await p.waitForFunction(() => document.activeElement?.matches('input[type="datetime-local"]'), null, { timeout: 3000 }).catch(() => {});
+    check(await publishedAt.evaluate(el => el === document.activeElement), 'the toast’s Show field action takes the editor to Published at');
     await p.screenshot({ path: `${env.out}/22-workflow-validation.png` });
-    await p.locator('input[type="datetime-local"]').first().fill('2026-11-06T09:00');
+    await publishedAt.fill('2026-11-06T09:00');
     await p.waitForTimeout(400);
     await p.getByRole('button', { name: 'Queue to publish', exact: true }).click();
     for (let attempt = 0; attempt < 40 && (stored = await apiRecord(id)).publishStatus !== 'queued_to_publish'; attempt++) await p.waitForTimeout(250);
-    await p.getByText('Queued to publish', { exact: true }).first().waitFor();
+    await p.getByRole('region', { name: `${title} editor`, exact: true }).getByText('Queued to publish', { exact: true }).filter({ visible: true }).first().waitFor();
     check(stored.publishStatus === 'queued_to_publish', 'Queue to publish sets the queued status');
     const promoted = await (await p.request.post(`${env.api}/api/cms/publish`, { headers, data: { collectionId: 'articles' } })).json();
     check(promoted.ok && promoted.data.published >= 1, 'publishQueued promoted the queued articles');
@@ -158,6 +171,11 @@ async page => {
     await table.click().catch(() => {});
     return { results: results.join('\n'), id, slug, saves: writes.length };
   } finally {
+    // The fixture: the record New Article created, and anything saved under the fixture's slug.
+    if (headers) {
+      const records = (await (await p.request.get(`${env.api}/api/cms/collections/articles/records`, { headers })).json()).data?.records ?? [];
+      for (const record of records.filter(item => createdIds.has(item.id) || item.values.slug === slug)) await p.request.delete(`${env.api}/api/cms/collections/articles/records/${record.id}`, { headers }).catch(() => {});
+    }
     await ctx.close();
   }
 }

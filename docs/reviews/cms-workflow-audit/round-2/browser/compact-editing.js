@@ -28,16 +28,7 @@ async page => {
     contexts.push(ctx);
     const p = await ctx.newPage();
     p.on('dialog', dialog => dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss());
-    await p.goto(`${env.cms}/`);
-    await Promise.race([
-      p.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      p.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await p.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await p.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await p.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await p.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
+    await env.signIn(p, env);
     await p.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
     if (!fixture) {
       const token = await p.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);

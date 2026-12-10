@@ -24,19 +24,8 @@ async page => {
   let headers;
   let restore = null;
   try {
-    await page.goto(`${env.cms}/`);
-    await Promise.race([
-      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
+    ({ headers } = await env.signIn(page, env));
     await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
-    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    headers = { Authorization: `Bearer ${token}` };
     const redirectsBase = `${env.api}/api/cms/collections/redirect-rules/records`;
 
     // Redirects: compound toolbar + editor parts through a local source.

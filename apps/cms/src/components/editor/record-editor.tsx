@@ -695,9 +695,12 @@ export function IssueToasts() {
 /**
  * Mirrors `options` as one persistent toast: pushed when it appears, updated
  * when it changes, closed when it goes (or the editor unmounts). After the
- * person dismisses it, the same `key` doesn't bring it back.
+ * person dismisses it, the same `key` doesn't bring it back, even when the issue
+ * clears for a moment (a save issue clears while each automatic retry is in flight).
+ * With `newAfterClear`, an issue that clears and comes back is a new one: a
+ * refusal dismissed (which clears it) and refused again is shown again.
  */
-function usePersistentToast(options: ToastOptions | null, key: string | null) {
+function usePersistentToast(options: ToastOptions | null, key: string | null, { newAfterClear = false }: { newAfterClear?: boolean } = {}) {
   const toast = useToast();
   const id = useRef<string | null>(null);
   const dismissedKey = useRef<string | null>(null);
@@ -705,6 +708,7 @@ function usePersistentToast(options: ToastOptions | null, key: string | null) {
     // Base UI's toast manager flushes synchronously, which React rejects inside an effect body.
     const timer = window.setTimeout(() => {
       if (!options || key === null) {
+        if (newAfterClear) dismissedKey.current = null;
         const current = id.current;
         id.current = null;
         if (current) toast.dismiss(current);
@@ -731,7 +735,7 @@ function usePersistentToast(options: ToastOptions | null, key: string | null) {
       }
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [key, options, toast]);
+  }, [key, newAfterClear, options, toast]);
   useEffect(
     () => () => {
       const current = id.current;
@@ -800,7 +804,8 @@ function StatusIssueToast() {
       }
     };
   }, [actions, collection, issue, restoreFocus, showErrorField]);
-  usePersistentToast(options, issue ? JSON.stringify(issue) : null);
+  // Dismissing clears the issue, so the next refusal, however alike, is shown.
+  usePersistentToast(options, issue ? JSON.stringify(issue) : null, { newAfterClear: true });
   return null;
 }
 

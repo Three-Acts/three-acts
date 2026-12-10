@@ -1,9 +1,7 @@
 // Round-1 async-race characterisation (docs/reviews/cms-workflow-audit/browser/async-races.js),
-// parameterised for round 2. Run with browser_run_code_unsafe({ filename }).
-// Configure first with a separate call (globals do not survive between calls; the shared page object does), e.g.
-//   async page => { page.cmsAuditEnv = { cms: "http://localhost:5194", api: "http://localhost:5195", tag: "after" }; }
-// Defaults target the original built preview (CMS 5186 / API 5185).
-// Always runs in an isolated browser context (the MCP browser is shared).
+// parameterised for round 2. Run with `npm run test:browser -- async-races`: the runner
+// supplies env (addresses, output folder and the shared sign-in and navigation helpers).
+// Always runs in an isolated browser context.
 // Semantics are unchanged from round 1 for explicit-save editors. It detects
 // the save model: on an autosaving collection there is no "Save" button, a
 // save is started with Ctrl+S (save now), leaving a record waits for its
@@ -31,22 +29,11 @@ async page => {
   };
   page.on('dialog', dialog => dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss());
   try {
-    await page.goto(`${env.cms}/`);
-    // The dev server boots slower than the built preview: wait for the login form or the workspace.
-    await Promise.race([
-      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
-    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    const headers = { Authorization: `Bearer ${token}` };
+    const { headers } = await env.signIn(page, { email: env.email, password: env.password });
     const base = `${env.api}/api/cms/collections/articles/records`;
+    const categoriesBase = `${env.api}/api/cms/collections/article-categories/records`;
     const createdIds = [];
+    const createdCategoryIds = [];
     const make = async suffix => {
       const response = await page.request.post(base, { headers, data: { values: { title: `Async review ${suffix}`, slug: `async-review-${suffix.toLowerCase()}-${Date.now()}`, excerpt: 'Isolated async safety fixture.', body: 'Initial fixture body.' } } });
       const body = await response.json();
@@ -64,13 +51,25 @@ async page => {
       }
       return record;
     };
-    const a = await make('A');
-    const b = await make('B');
     const routes = [];
     const releases = [];
     try {
+      // Fixtures are made inside the try so a failed setup still deletes what it made.
+      const a = await make('A');
+      const b = await make('B');
+      // Since 1fac884 a publish refreshes the open record only when it published
+      // something, and with nothing queued the panel offers "Rebuild site", which
+      // never refreshes. One queued fixture (a complete article category) keeps the
+      // run a publish whatever the shared store's queue holds; the publish itself
+      // is still simulated, so nothing goes live, and the fixture is deleted after.
+      const category = await (await page.request.post(categoriesBase, { headers, data: { values: { name: `Async review queue ${Date.now()}`, slug: `async-review-queue-${Date.now()}` } } })).json();
+      if (!category.ok) throw new Error(JSON.stringify(category));
+      createdCategoryIds.push(category.data.id);
+      const queued = await (await page.request.post(`${env.api}/api/cms/collections/article-categories/status`, { headers, data: { recordIds: [category.data.id], publishStatus: 'queued_to_publish' } })).json();
+      if (!queued.ok) throw new Error(JSON.stringify(queued));
       await page.reload();
-      await page.getByRole('gridcell', { name: 'Async review A', exact: true }).click();
+      const articles = await env.openCollection(page, 'Articles');
+      await articles.getByRole('gridcell', { name: 'Async review A', exact: true }).click();
       const autosaves = await page.getByRole('button', { name: 'Save', exact: true }).count() === 0;
       let releaseSave;
       const saveHold = new Promise(resolve => { releaseSave = resolve; releases.push(resolve); });
@@ -152,16 +151,21 @@ async page => {
         }
       };
       const publishPattern = '**/api/cms/publish';
-      const publishHandler = route => route.fulfill({ json: { ok: true, data: { published: 0 } } });
+      // Reports one published item so the run refreshes the open record (1fac884: only a publish that published refreshes).
+      const publishHandler = route => route.fulfill({ json: { ok: true, data: { published: 1 } } });
       const deployPattern = '**/api/deploy';
       const deployHandler = route => route.fulfill({ json: { ok: true, data: { triggered: false, state: 'unconfigured', triggeredAt: new Date().toISOString(), message: 'Isolated async review; no deployment requested.' } } });
       await page.route(refreshPattern, refreshHandler); routes.push([refreshPattern, refreshHandler]);
       await page.route(publishPattern, publishHandler); routes.push([publishPattern, publishHandler]);
       await page.route(deployPattern, deployHandler); routes.push([deployPattern, deployHandler]);
-      await page.getByRole('button', { name: /^Publish site/ }).click();
-      await page.getByRole('dialog', { name: 'Review publication', exact: true }).waitFor();
+      // The top bar's Publish opens the "Publish site" panel (the "Review publication" dialog when this script was written).
+      await page.getByRole('button', { name: 'Publish site', exact: true }).click();
+      const publishPanel = page.getByRole('dialog', { name: 'Publish site', exact: true });
+      await publishPanel.waitFor();
+      const confirmPublish = publishPanel.getByRole('button', { name: /^Publish \d+ items?$/ });
+      await confirmPublish.waitFor();
       interceptRefresh = true;
-      await page.getByRole('dialog', { name: 'Review publication', exact: true }).getByRole('button', { name: /^(Publish \d+ items?|Rebuild site)$/ }).click();
+      await confirmPublish.click();
       await refreshStarted;
       await page.getByRole('textbox', { name: 'Title', exact: true }).fill('Typed during publication refresh');
       const refreshed = page.waitForResponse(response => response.url().endsWith(`/records/${b.id}`) && response.request().method() === 'GET');
@@ -207,8 +211,7 @@ async page => {
       await page.route(createPattern, createHandler); routes.push([createPattern, createHandler]);
       await page.getByRole('button', { name: 'New Article', exact: true }).click();
       await createStarted;
-      await page.getByRole('button', { name: /^Authors\s+\d+$/ }).click();
-      await page.getByRole('grid', { name: 'Authors table', exact: true }).waitFor();
+      await env.openCollection(page, 'Authors');
       releaseCreate();
       await page.waitForTimeout(500);
       check(await page.getByRole('grid', { name: 'Authors table', exact: true }).count() === 1, 'late article creation leaves Authors collection active');
@@ -220,6 +223,7 @@ async page => {
       await page.waitForTimeout(200);
       for (const [pattern, handler] of routes) await page.unroute(pattern, handler).catch(() => {});
       for (const id of createdIds) await page.request.delete(`${base}/${id}`, { headers }).catch(() => {});
+      for (const id of createdCategoryIds) await page.request.delete(`${categoriesBase}/${id}`, { headers }).catch(() => {});
     }
   } finally {
     await ctx.close();

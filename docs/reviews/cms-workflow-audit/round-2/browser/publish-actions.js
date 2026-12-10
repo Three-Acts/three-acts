@@ -4,6 +4,7 @@
 // - published & clean → no primary ("Live site is up to date"), menu: Unpublish
 // - published → edit → autosaved draft: "Draft changes — live site unchanged",
 //   the public API still serves the live values, Queue to publish + Unpublish
+//   (and Revert to live version, in the same menu since b2ff1bd)
 // - Revert to live version (confirm) restores every field — text, image JSON,
 //   gallery, video/file JSON, numbers, booleans, rich text — and the status
 //   returns to published.
@@ -14,7 +15,6 @@ async page => {
   const env = Object.assign({
     cms: 'http://localhost:5194',
     api: 'http://localhost:5195',
-    out: '/Users/Craig/Developer/Projects/three-acts/output/playwright/cms-audit-r2/d-composition',
     tag: 'after',
     email: 'publish-actions@example.test',
     password: 'audit-local'
@@ -23,11 +23,22 @@ async page => {
   page = await ctx.newPage();
   const results = [];
   const check = (condition, message) => { if (!condition) throw new Error(message); results.push(`PASS ${message}`); };
+  // Evidence screenshots go under env.out (CMS_AUDIT_OUT) only; without it none are written.
+  const shot = name => (env.out ? page.screenshot({ path: `${env.out}/${env.tag}-${name}.png` }) : undefined);
   const statusIs = label => page.waitForFunction(text => [...document.querySelectorAll('[role="status"]')].some(el => el.textContent === text), label, { timeout: 10000 });
   const header = () => page.locator('header').filter({ has: page.getByRole('button', { name: 'Back to table', exact: true }) });
   // The API's own comparison: missing, null and "" are the same empty value.
   const sameValues = (a, b) => Object.keys({ ...a, ...b }).every(key => (a[key] ?? '') === (b[key] ?? ''));
   const sameAsLive = record => sameValues(record.values, record.liveValues || {});
+  // The live-site line is the status badge's screen-reader text (", Not on the live site")
+  // and its tooltip since b2ff1bd, which dropped the visible line from the header.
+  const liveState = text => header().getByText(`, ${text}`, { exact: true });
+  // b2ff1bd also moved Revert to live version from that line into the publish menu.
+  const revertToLive = async () => {
+    await page.getByRole('button', { name: 'More publish options', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Revert to live version', exact: true }).click();
+  };
+  const revertDialog = () => page.getByRole('alertdialog', { name: 'Revert to the live version?', exact: true });
   const menuItems = async () => {
     await page.getByRole('button', { name: 'More publish options', exact: true }).click();
     await page.getByRole('menuitem').first().waitFor();
@@ -38,26 +49,26 @@ async page => {
   };
   page.on('dialog', dialog => dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss());
   const writes = [];
-  page.on('request', request => { if (/\/api\/(cms\/publish|deploy)/.test(request.url())) writes.push(request.url()); });
+  // Publishing is POST /api/cms/publish and deploying is /api/deploy. The site shell's
+  // reads of the publishing state (GET /api/cms/publishing since 1fac884, /api/deploy-status)
+  // publish nothing, so only those two paths count.
+  page.on('request', request => { if (/^\/api\/(cms\/publish|deploy)$/.test(new URL(request.url()).pathname)) writes.push(`${request.method()} ${request.url()}`); });
   const articles = `${env.api}/api/cms/collections/articles/records`;
   const products = `${env.api}/api/cms/collections/products/records`;
   let headers;
   const createdIds = [];
+  // Seeded records this run drafts, so a failed run still puts them back (draft + values
+  // equal to the live snapshot is resolved by the API to published, as Revert does).
+  const seeded = [];
+  const restoreSeeded = async (url, before) => {
+    const now = (await (await page.request.get(`${url}/${before.id}`, { headers })).json()).data;
+    if (sameValues(now.values, before.values) && now.publishStatus === before.publishStatus) return;
+    const values = Object.fromEntries([...new Set([...Object.keys(now.values), ...Object.keys(before.values)])].map(key => [key, before.values[key] ?? null]));
+    await page.request.put(`${url}/${before.id}`, { headers, data: { expectedModifiedAt: now.modifiedAt, record: { ...now, values, publishStatus: 'draft' } } });
+  };
   try {
-    await page.goto(`${env.cms}/`);
-    // The dev server boots slower than the built preview: wait for the login form or the workspace.
-    await Promise.race([
-      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
-    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    headers = { Authorization: `Bearer ${token}` };
+    ({ headers } = await env.signIn(page, { email: env.email, password: env.password }));
+    await env.openCollection(page, 'Articles');
     const list = async url => (await (await page.request.get(url, { headers })).json()).data.records;
     const get = async (url, id) => (await (await page.request.get(`${url}/${id}`, { headers })).json()).data;
 
@@ -75,17 +86,17 @@ async page => {
     await page.getByRole('textbox', { name: 'Title', exact: true }).waitFor();
     check(await header().getByRole('button', { name: 'Queue to publish', exact: true }).count() === 1, 'not published: primary is Queue to publish');
     check(await page.getByRole('button', { name: 'More publish options', exact: true }).count() === 0, 'not published: no menu (nothing else applies)');
-    check(await page.getByText('Not on the live site', { exact: true }).count() === 1, 'not published: states it is not on the live site');
-    await page.screenshot({ path: `${env.out}/${env.tag}-actions-not-published.png` });
+    check(await liveState('Not on the live site').count() === 1, 'not published: states it is not on the live site');
+    await shot('actions-not-published');
 
     // queued: no primary, menu offers Move back to draft only (no live version).
     await header().getByRole('button', { name: 'Queue to publish', exact: true }).click();
-    await page.getByText('Queued — goes live at the next publish', { exact: true }).waitFor();
+    await liveState('Queued — goes live at the next publish').waitFor();
     check(await header().getByRole('button', { name: 'Queue to publish', exact: true }).count() === 0, 'queued: no Queue to publish (it would do nothing)');
     const queuedItems = await menuItems();
     check(JSON.stringify(queuedItems) === JSON.stringify(['Move to draft']), `queued: menu offers Move back to draft (${queuedItems})`);
     check((await get(articles, created.data.id)).publishStatus === 'queued_to_publish', 'queued on the server');
-    await page.screenshot({ path: `${env.out}/${env.tag}-actions-queued.png` });
+    await shot('actions-queued');
     await page.getByRole('button', { name: 'More publish options', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Move to draft', exact: true }).click();
     await header().getByRole('button', { name: 'Queue to publish', exact: true }).waitFor();
@@ -95,35 +106,42 @@ async page => {
     const target = seedArticles.find(record => record.publishStatus === 'published' && record.liveValues && record.values.title === 'Getting the most out of Field')
       ?? seedArticles.find(record => record.publishStatus === 'published' && record.liveValues && sameAsLive(record));
     const original = await get(articles, target.id);
+    seeded.push([articles, original]);
     await page.getByRole('button', { name: target.values.title, exact: true }).click();
     await page.waitForFunction(text => [...document.querySelectorAll('input')].some(el => el.value === text), target.values.title);
     check(await header().getByRole('button', { name: 'Queue to publish', exact: true }).count() === 0, 'published & clean: no publish primary');
-    check(await page.getByText('Live site is up to date', { exact: true }).count() === 1, 'published & clean: quiet live state');
+    check(await liveState('Live site is up to date').count() === 1, 'published & clean: quiet live state');
     check(JSON.stringify(await menuItems()) === JSON.stringify(['Unpublish']), 'published & clean: Unpublish lives in the menu');
-    await page.screenshot({ path: `${env.out}/${env.tag}-actions-published.png` });
+    await shot('actions-published');
 
     // edit → autosaved draft; live site unchanged.
     const excerpt = page.getByRole('textbox', { name: 'Excerpt', exact: true });
     await excerpt.click(); await excerpt.press('End'); await excerpt.pressSequentially(' (draft edit)', { delay: 30 });
-    const alt = page.getByRole('textbox', { name: 'Cover image', exact: true });
-    if (await alt.count()) await alt.fill('Draft alt text');
+    // The cover's alt text box is "Alt text for <file name>" (atoms/image-card.tsx); the old
+    // "Cover image" lookup matched nothing, so this edit was silently skipped. It is now required.
+    const cover = JSON.parse(original.values.coverImage || '{}');
+    const coverFile = cover.fileName || String(cover.src || '').split('/').pop();
+    const alt = page.getByRole('textbox', { name: `Alt text for ${coverFile}`, exact: true });
+    if (coverFile) await alt.fill('Draft alt text');
     await statusIs('Saved');
-    await page.getByText('Draft changes — live site unchanged', { exact: true }).waitFor();
+    await liveState('Draft changes — live site unchanged').waitFor();
     const drafted = await get(articles, target.id);
-    check(drafted.publishStatus === 'draft' && !sameAsLive(drafted), 'autosaved edit makes it a draft on the server');
+    check(drafted.publishStatus === 'draft' && !sameAsLive(drafted) && (!coverFile || String(drafted.values.coverImage).includes('Draft alt text')), 'autosaved edit makes it a draft on the server (excerpt and cover image alt text)');
     const publicRecord = (await (await page.request.get(`${env.api}/api/content/collections/articles/records`)).json()).data.records.find(record => record.id === target.id);
     check(publicRecord && publicRecord.values.excerpt === original.liveValues.excerpt, 'public content API still serves the live excerpt');
     check(await header().getByRole('button', { name: 'Queue to publish', exact: true }).count() === 1, 'draft with a live version: primary Queue to publish');
-    check(JSON.stringify(await menuItems()) === JSON.stringify(['Unpublish']), 'draft with a live version: Unpublish in the menu');
-    await page.screenshot({ path: `${env.out}/${env.tag}-actions-draft-live-unchanged.png` });
+    const draftItems = await menuItems();
+    check(JSON.stringify(draftItems) === JSON.stringify(['Unpublish', 'Revert to live version']), `draft with a live version: Unpublish and Revert to live version in the menu (${draftItems})`);
+    await shot('actions-draft-live-unchanged');
 
     // Revert to live version (confirm) → values equal live, status published.
-    await page.getByRole('button', { name: 'Revert to live version', exact: true }).click();
-    await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel', exact: true }).click();
+    await revertToLive();
+    await revertDialog().getByRole('button', { name: 'Cancel', exact: true }).click();
+    await revertDialog().waitFor({ state: 'hidden' });
     check(!sameAsLive(await get(articles, target.id)), 'cancelled revert changes nothing');
-    await page.getByRole('button', { name: 'Revert to live version', exact: true }).click();
-    await page.getByRole('alertdialog').getByRole('button', { name: 'Revert to live', exact: true }).click();
-    await page.getByText('Live site is up to date', { exact: true }).waitFor();
+    await revertToLive();
+    await revertDialog().getByRole('button', { name: 'Revert to live', exact: true }).click();
+    await liveState('Live site is up to date').waitFor();
     const reverted = await get(articles, target.id);
     check(reverted.publishStatus === 'published' && sameAsLive(reverted), 'revert restores every article field and returns to published');
     check(sameValues(reverted.values, original.values), 'seeded article values are back exactly as before the test');
@@ -132,6 +150,7 @@ async page => {
     // Gallery / video / file JSON / numbers / boolean / rich text: drafted through the API, reverted in the UI.
     const product = (await list(products)).find(record => record.publishStatus === 'published' && record.liveValues && sameAsLive(record) && String(record.values.images || '').startsWith('['));
     const productBefore = await get(products, product.id);
+    seeded.push([products, productBefore]);
     const images = JSON.parse(productBefore.values.images);
     const draftValues = {
       ...productBefore.values,
@@ -144,19 +163,20 @@ async page => {
     };
     const drafting = await (await page.request.put(`${products}/${product.id}`, { headers, data: { expectedModifiedAt: productBefore.modifiedAt, record: { ...productBefore, values: draftValues } } })).json();
     check(drafting.ok && drafting.data.publishStatus === 'draft', 'product drafted (gallery reordered, JSON/number/boolean/rich text changed)');
-    await page.getByRole('button', { name: /^Products\s+\d+$/ }).click();
+    await env.openCollection(page, 'Products');
     await page.getByRole('gridcell', { name: product.values.title, exact: true }).click();
-    await page.getByText('Draft changes — live site unchanged', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Revert to live version', exact: true }).click();
-    await page.getByRole('alertdialog').getByRole('button', { name: 'Revert to live', exact: true }).click();
-    await page.getByText('Live site is up to date', { exact: true }).waitFor();
+    await liveState('Draft changes — live site unchanged').waitFor();
+    await revertToLive();
+    await revertDialog().getByRole('button', { name: 'Revert to live', exact: true }).click();
+    await liveState('Live site is up to date').waitFor();
     const productAfter = await get(products, product.id);
     check(productAfter.publishStatus === 'published' && sameAsLive(productAfter), 'revert restores gallery, JSON, number, boolean and rich-text fields; status published');
     check(sameValues(productAfter.values, productBefore.values), 'seeded product values are back exactly as before the test');
-    await page.screenshot({ path: `${env.out}/${env.tag}-actions-revert-product.png` });
-    check(writes.length === 0, 'no publish or deploy request was made');
+    await shot('actions-revert-product');
+    check(writes.length === 0, `no publish or deploy request was made${writes.length ? ` (${writes.join(', ')})` : ''}`);
     return { env: { cms: env.cms, api: env.api, tag: env.tag }, results, revertedArticle: target.values.title, revertedProduct: product.values.title };
   } finally {
+    for (const [url, before] of seeded) if (headers) await restoreSeeded(url, before).catch(() => {});
     for (const id of createdIds) if (headers) await page.request.delete(`${articles}/${id}`, { headers }).catch(() => {});
     await ctx.close();
   }

@@ -3,7 +3,7 @@
 // and the workspace underneath is inert; at 1024px and wider there is no barrier
 // and no horizontal scroll, and the records toolbar and settings header stay on
 // one 40px row. Replaces small-screens.js and compact-header.js.
-// Read-only: opens the Articles table and Site settings.
+// Read-only: opens the Articles table and the General settings section.
 async page => {
   const env = Object.assign({
     cms: 'http://localhost:5194',
@@ -20,17 +20,8 @@ async page => {
   const p = await ctx.newPage();
   p.on('request', request => { if (/\/api\/cms\//.test(request.url()) && request.method() !== 'GET') writes.push(request.url()); });
   try {
-    await p.goto(`${env.cms}/`);
-    await Promise.race([
-      p.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      p.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await p.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await p.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await p.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await p.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await p.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
+    await env.signIn(p, { email: env.email, password: env.password });
+    await env.openCollection(p, 'Articles');
 
     const barrier = p.getByRole('alertdialog', { name: 'This window is too small for the CMS' });
     await p.setViewportSize({ width: 1023, height: 768 });
@@ -50,8 +41,12 @@ async page => {
     check(toolbar.scrollWidth === 1024, `1024px: no horizontal scroll (${toolbar.scrollWidth})`);
     check(toolbar.toolbar === 40, `1024px: the records toolbar is one 40px row (${toolbar.toolbar})`);
 
-    await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
-    const heading = p.getByRole('heading', { level: 1, name: 'Site settings', exact: true }).last();
+    // Settings opens on its General section since 1fac884 ("Add Settings sections…"):
+    // its SettingsHeader (heading, save state, status, Queue to publish, ⋯, Save) took
+    // the place of the single "Site settings" header.
+    await env.openSection(p, 'Settings');
+    const general = p.getByRole('region', { name: 'General', exact: true });
+    const heading = general.getByRole('heading', { level: 1, name: 'General', exact: true });
     await heading.waitFor();
     const header = await heading.evaluate(el => Math.round(el.closest('header').getBoundingClientRect().height));
     check(header === 40, `1024px: the settings header is one 40px row (${header})`);
