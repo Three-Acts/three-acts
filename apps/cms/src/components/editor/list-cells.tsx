@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Field } from "@base-ui/react/field";
 import { Popover } from "@base-ui/react/popover";
 import { NumberField } from "@base-ui/react/number-field";
@@ -18,13 +18,12 @@ import {
   type LinkField,
   type SelectField
 } from "../../cms/types";
-import { useCmsBackend } from "../../cms/backend-context";
 import { formatDateTime } from "../../lib/format";
 import { Checkbox, ListFieldCell, PopoverPopup, Select, useToast } from "../atoms";
 import { fileNameFromImage, fileNameFromMedia, matchesAccept } from "../atoms/file-utils";
 import { ImageMenuPopup } from "../atoms/image-menu";
 import { focusRing } from "../atoms/styles";
-import { referenceOptions } from "./reference-options";
+import { useReferenceLabel } from "../../hooks/use-reference-labels";
 import { cellKind } from "./list-field-model";
 
 function isEmpty(value: CmsRecordValue | undefined): boolean {
@@ -49,25 +48,11 @@ function linkLabel(raw: CmsRecordValue, field: LinkField): string {
   return link.href.replace(/^(https?:\/\/(www\.)?|mailto:|tel:)/i, "").replace(/\/$/, "");
 }
 
-function useReferenceLabel(collectionId: string | undefined, id: string): string | null {
-  const { data } = useCmsBackend();
-  const [label, setLabel] = useState<{ id: string; label: string } | null>(null);
-  useEffect(() => {
-    if (!collectionId || !id) return;
-    let current = true;
-    Promise.all([data.listCollections(), data.listRecords(collectionId)]).then(([collections, { records }]) => {
-      const collection = collections.find((item) => item.id === collectionId);
-      const match = collection ? referenceOptions(collection, records).find((option) => option.value === id) : undefined;
-      if (current) setLabel({ id, label: match?.label ?? `${id} (unavailable)` });
-    }).catch(() => { if (current) setLabel({ id, label: id }); });
-    return () => { current = false; };
-  }, [collectionId, data, id]);
-  return label?.id === id ? label.label : null;
-}
-
 function ReferenceValue({ field, value }: { field: CmsField; value: string }) {
   const collectionId = field.type === "reference" ? field.collectionId : field.type === "text" ? field.reference?.collectionId : undefined;
-  const label = useReferenceLabel(collectionId, value);
+  const resolved = useReferenceLabel(collectionId, field.type === "text" ? field.reference?.valueField ?? "$id" : "$id", value);
+  // A failed or unfinished load shows the stored value; only a loaded list without it says unavailable.
+  const label = resolved.kind === "label" ? resolved.label : resolved.kind === "missing" ? `${value} (unavailable)` : value;
   return (
     <>
       <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} />

@@ -91,9 +91,9 @@ results. Both records are included in the local seed.
 1. Open **A calmer booking journey for Cedar House**. Edit **Project story**
    in the rich-text editor. **Client** points to Cedar House Guest
    Lodge; **Services delivered** contains three ordered relationships.
-2. Use **Add Services delivered** to add an available service after removing
-   one, then use the item's **Move up** / **Move down** controls to change its
-   order. Already selected services are omitted from other choices.
+2. Remove a service, then use **Add service** to pick it again from the
+   menu of services not yet linked. Drag a row by its handle, or focus the
+   handle and use the arrow keys, to change the order.
 3. Under **Client testimonial**, edit Nandi's name, role and quote,
    or upload a **Portrait**. These are child fields of one composed object.
 4. Under **Project results**, add a result, enter its label and percentage,

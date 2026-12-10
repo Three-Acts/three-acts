@@ -101,16 +101,16 @@ export function ListFieldRow({ children, dragging, dropTarget, handleProps, onRe
         "col-span-full grid grid-cols-subgrid items-center border-b py-0.5 transition-colors",
         !handleProps && !onRemove && rowInset,
         connection ? "border-cms-connection-line hover:bg-cms-connection-hover" : "border-cms-line hover:bg-cms-raised",
-        dragging && "relative z-1 rounded-cms border border-cms-line-strong bg-cms-elevated shadow-cms-popup hover:bg-cms-elevated",
-        dropTarget === "before" && "shadow-[inset_0_2px_0_var(--color-cms-accent)]",
-        dropTarget === "after" && "shadow-[inset_0_-2px_0_var(--color-cms-accent)]"
+        dragging && cn("relative z-1 rounded-cms border shadow-cms-popup", connection ? "border-cms-connection-line bg-cms-connection-surface hover:bg-cms-connection-surface" : "border-cms-line-strong bg-cms-elevated hover:bg-cms-elevated"),
+        dropTarget === "before" && (connection ? "shadow-[inset_0_2px_0_var(--color-cms-connection)]" : "shadow-[inset_0_2px_0_var(--color-cms-accent)]"),
+        dropTarget === "after" && (connection ? "shadow-[inset_0_-2px_0_var(--color-cms-connection)]" : "shadow-[inset_0_-2px_0_var(--color-cms-accent)]")
       )}
       data-sort-row=""
       role="row"
     >
       {handleProps ? (
         <div className="flex justify-end" role="cell">
-          <BareIconButton {...handleProps} className={cn("touch-none", connection ? "text-cms-connection" : "text-cms-muted")}>
+          <BareIconButton {...handleProps} className="touch-none text-cms-muted">
             <GripVertical aria-hidden="true" size={13} />
           </BareIconButton>
         </div>
@@ -164,35 +164,39 @@ export function ListFieldCell({ children, className, editable, flush, invalid, s
 }
 
 /** The row an empty list shows. */
-export function ListFieldEmpty({ children = "Nothing added yet." }: { children?: ReactNode }) {
+export function ListFieldEmpty({ children = "Nothing added yet.", tone = "default" }: { children?: ReactNode; tone?: "default" | "connection" }) {
   return (
-    <div className="col-span-full flex h-9.25 items-center border-b border-cms-line px-3 text-ui text-cms-subtle" role="row">
+    <div className={cn("col-span-full flex h-10.25 items-center border-b px-3 text-ui text-cms-subtle", tone === "connection" ? "border-cms-connection-line" : "border-cms-line")} role="row">
       <span role="cell">{children}</span>
     </div>
   );
 }
 
 type ListFieldFooterProps = {
+  /** A control of its own in place of the Add button, e.g. a menu that picks what to add. */
+  add?: ReactNode;
   addLabel?: string;
   /** Add is off while uploading or at the maximum. */
   addDisabled?: boolean;
   addRef?: Ref<HTMLButtonElement>;
   count: number;
   maxItems?: number;
-  onAdd: () => void;
+  onAdd?: () => void;
   /** Spelled out for screen readers; starts with the visible label, e.g. "Add item to Results". */
   addAriaLabel?: string;
 };
 
 /** Add, and how many items there are against the maximum. */
-export function ListFieldFooter({ addAriaLabel, addDisabled, addLabel = "Add item", addRef, count, maxItems, onAdd }: ListFieldFooterProps) {
+export function ListFieldFooter({ add, addAriaLabel, addDisabled, addLabel = "Add item", addRef, count, maxItems, onAdd }: ListFieldFooterProps) {
   const full = maxItems !== undefined && count >= maxItems;
   return (
     <div className="flex items-center gap-2 py-1.5 pl-1 pr-3">
-      <Button aria-label={addAriaLabel} disabled={addDisabled || full} onClick={onAdd} ref={addRef} variant="ghost">
-        <Plus aria-hidden="true" size={13} /> {addLabel}
-      </Button>
-      <span className="ml-auto text-ui tabular-nums text-cms-muted">
+      {add ?? (
+        <Button aria-label={addAriaLabel} disabled={addDisabled || full} onClick={onAdd} ref={addRef} variant="ghost">
+          <Plus aria-hidden="true" size={13} /> {addLabel}
+        </Button>
+      )}
+      <span className="ml-auto text-ui tabular-nums text-cms-subtle">
         {maxItems === undefined ? `${count} ${count === 1 ? "item" : "items"}` : `${count} of ${maxItems}`}
         {/* One of one needs no warning: it is a single object. */}
         {full && maxItems > 1 ? " · maximum reached" : null}
