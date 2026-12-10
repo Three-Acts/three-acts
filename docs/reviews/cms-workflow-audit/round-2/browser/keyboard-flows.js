@@ -1,11 +1,11 @@
 // Final interface review UXF-05 / 06 / 11 / 14 / 16: keyboard and focus residue.
 // - UXF-11: the table view's first Tab stops are "Skip to records" and "Skip to New Article".
 // - UXF-06: focus never drops to <body> after entering or cancelling Select mode, after
-//   Dismiss on a bulk refusal, on opening a redirect rule, or on Back from an untouched New record.
+//   dismissing a bulk refusal toast, on opening a redirect rule, or on Back from an untouched New record.
 // - UXF-14: in Select mode an active search stays visible as a chip that clears it.
-// - UXF-16: each refused item in the bulk banner opens that record.
-// - UXF-05: a refused queue marks the Author picker inline (aria-invalid); Show field puts
-//   the caret in the Body (not its toolbar) and repeated presses move to the next field.
+// - UXF-16: each refused item in the bulk refusal toast opens that record.
+// - UXF-05: a refused queue marks the Author picker inline (aria-invalid); the refusal toast's
+//   Show field puts the caret in the Body (not its toolbar) and repeated presses move to the next field.
 // Two incomplete fixture articles are created through the API and deleted afterwards.
 async page => {
   const env = Object.assign({
@@ -29,19 +29,12 @@ async page => {
   let headers;
   const ids = [];
   try {
-    await page.goto(`${env.cms}/`);
-    await Promise.race([
-      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
-    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    headers = { Authorization: `Bearer ${token}` };
+    ({ headers } = await env.signIn(page, { email: env.email, password: env.password }));
+    await env.openCollection(page, 'Articles');
+    // Refusals are persistent error toasts in the Notifications region (bulk: 2fb5534;
+    // the editor's: 7f20f4d), not banners.
+    const toast = text => env.toast(page, text);
+    const toastButton = (text, name) => env.toastButton(page, text, name);
     const stamp = Date.now();
     for (const letter of ['A', 'B']) {
       const created = (await (await page.request.post(base, { headers, data: { values: { title: `Keyboard flows ${letter} ${stamp}`, slug: `keyboard-flows-${letter.toLowerCase()}-${stamp}` } } })).json()).data;
@@ -84,21 +77,22 @@ async page => {
     const queueSelected = async () => {
       await page.getByRole('button', { name: 'Update items', exact: true }).click();
       await page.getByRole('menuitem', { name: 'Queue to publish', exact: true }).click();
-      await page.getByRole('alert').filter({ hasText: "Can't queue" }).waitFor();
+      await toast("Can't queue").waitFor();
     };
     await queueSelected();
-    await page.getByRole('alert').filter({ hasText: "Can't queue" }).getByRole('button', { name: 'Dismiss', exact: true }).click();
+    // The toast's close button is "Dismiss notification" (was the banner's "Dismiss").
+    await toastButton("Can't queue", 'Dismiss notification').click();
+    await toast("Can't queue").waitFor({ state: 'detached' });
     await page.waitForTimeout(200);
     check((await active()).text === 'Update items', 'Dismiss returns focus to Update items');
     await queueSelected();
-    await page.getByRole('alert').filter({ hasText: "Can't queue" }).getByRole('button', { name: `“Keyboard flows A ${stamp}”` }).click();
+    await toastButton("Can't queue", `“Keyboard flows A ${stamp}”`).click();
     await page.waitForFunction(title => document.querySelector('[data-record-heading]')?.textContent?.trim() === title, `Keyboard flows A ${stamp}`);
     check(true, 'the refused item’s name opens that record');
 
     // UXF-05: refused queue marks Author; Show field → Body editable, then the next field.
     await page.getByRole('button', { name: 'Queue to publish', exact: true }).click();
-    const banner = page.getByRole('alert').filter({ hasText: /Can't queue to publish yet/ });
-    await banner.waitFor();
+    await toast("Can't queue to publish yet").waitFor();
     const authorInvalid = await page.evaluate(() => {
       const label = [...document.querySelectorAll('label')].find(item => item.textContent.replace('*', '').trim() === 'Author');
       const root = label?.closest('[data-field-root], div');
@@ -109,7 +103,7 @@ async page => {
     const seen = [];
     let body = null;
     for (let press = 0; press < 6 && !body; press++) {
-      await banner.getByRole('button', { name: 'Show field', exact: true }).click();
+      await toastButton("Can't queue to publish yet", 'Show field').click();
       await page.waitForTimeout(250);
       const now = await active();
       seen.push(now.editable ? 'Body(editable)' : `${now.tag}:${now.text.slice(0, 20)}`);

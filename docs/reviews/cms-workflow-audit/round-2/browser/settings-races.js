@@ -3,6 +3,9 @@
 // assertions are unchanged. Configure with globalThis.CMS_AUDIT_ENV (see
 // async-races.js); defaults target the original built preview (5186 / 5185).
 // Always runs in an isolated browser context.
+//
+// Site shell (dd89e90, ca94115): pages live in the site's Pages section, listed by
+// name only; a save conflict is a toast whose "Reload latest" asks for confirmation.
 async page => {
   const env = Object.assign({
     cms: 'http://localhost:5186',
@@ -18,21 +21,12 @@ async page => {
   const check = (condition, message) => { if (!condition) throw new Error(message); results.push(`PASS ${message}`); };
   page.on('dialog', dialog => dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss());
   try {
-    await page.goto(`${env.cms}/`);
-    // The dev server boots slower than the built preview: wait for the login form or the workspace.
-    await Promise.race([
-      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await page.getByRole('button', { name: 'Page', exact: true }).waitFor();
-    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    const headers = { Authorization: `Bearer ${token}` };
+    const { headers } = await env.signIn(page, { email: env.email, password: env.password });
     const base = `${env.api}/api/cms/collections/page-settings/records`;
+    // Fixtures a killed run left behind would duplicate the page names this script clicks.
+    const leftovers = (await (await page.request.get(base, { headers })).json()).data.records
+      .filter(record => /^Async page [AB]\b/.test(record.values.pageName ?? '') && String(record.values.pagePath ?? '').startsWith('/async-review-'));
+    for (const record of leftovers) await page.request.delete(`${base}/${record.id}`, { headers });
     const createdIds = [];
     const routes = [];
     const releases = [];
@@ -45,9 +39,16 @@ async page => {
     };
     const a = await make('A');
     const b = await make('B');
+    // The Pages panel lists pages by name. Page A's entry is whichever copy of A the panel
+    // last held, so it is matched with or without the late save's name.
+    const pageButton = name => page.getByRole('navigation', { name: 'Pages', exact: true }).getByRole('button', { name, exact: true });
+    const pageA = () => page.getByRole('navigation', { name: 'Pages', exact: true }).getByRole('button', { name: /^Async page A( saved)?$/ });
+    // The dirty-page guard; named, so an error toast (also an alertdialog) never matches it.
+    const dialog = page.getByRole('alertdialog', { name: 'Discard unsaved changes?', exact: true });
     try {
-      await page.getByRole('button', { name: 'Page', exact: true }).click();
-      await page.getByRole('button', { name: /^Async page A\s/ }).click();
+      await env.openSection(page, 'Pages');
+      await pageButton('Async page A').click();
+      await page.getByRole('region', { name: 'Async page A settings', exact: true }).waitFor();
       let releaseSave;
       const saveHold = new Promise(resolve => { releaseSave = resolve; releases.push(resolve); });
       let saveIntercepted;
@@ -64,28 +65,33 @@ async page => {
       await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('Async page A saved');
       await page.getByRole('button', { name: 'Save', exact: true }).click();
       await saveStarted;
-      await page.getByRole('button', { name: /^Async page B\s/ }).click();
-      await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
+      await pageButton('Async page B').click();
+      await dialog.getByRole('button', { name: 'Discard', exact: true }).click();
+      await page.getByRole('region', { name: 'Async page B settings', exact: true }).waitFor();
       await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('Async page B unsaved');
       const saved = page.waitForResponse(response => response.url().endsWith(`/records/${a.id}`) && response.request().method() === 'PUT');
       releaseSave(); await saved;
       await page.waitForTimeout(100);
       check(await page.getByRole('textbox', { name: 'Page name', exact: true }).inputValue() === 'Async page B unsaved', 'late page A save preserves page B values');
-      await page.getByRole('button', { name: /^Async page A\s/ }).click();
-      await page.getByRole('alertdialog').waitFor();
-      check(await page.getByRole('alertdialog').count() === 1, 'late page A save preserves B dirty navigation guard');
-      await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel', exact: true }).click();
+      await pageA().click();
+      await dialog.waitFor();
+      check(await dialog.count() === 1, 'late page A save preserves B dirty navigation guard');
+      await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
       await page.screenshot({ path: `${env.out}/${env.tag}-race-settings-save.png` });
       await page.unroute(savePattern, saveHandler);
 
-      await page.getByRole('button', { name: /^Async page A\s/ }).click();
-      await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
+      await pageA().click();
+      await dialog.getByRole('button', { name: 'Discard', exact: true }).click();
+      await page.getByRole('region', { name: /^Async page A( saved)? settings$/ }).waitFor();
       const currentA = (await (await page.request.get(`${base}/${a.id}`, { headers })).json()).data;
       const changed = await (await page.request.put(`${base}/${a.id}`, { headers, data: { expectedModifiedAt: currentA.modifiedAt, record: { ...currentA, values: { ...currentA.values, metaTitle: 'Concurrent saved title' } } } })).json();
       check(changed.ok, 'concurrent local page update succeeds');
       await page.getByRole('textbox', { name: 'Meta title', exact: true }).fill('Stale local title');
       await page.getByRole('button', { name: 'Save', exact: true }).click();
-      await page.getByRole('button', { name: 'Reload latest', exact: true }).waitFor();
+      // The conflict is a toast (ca94115) whose tone-matched action is Reload latest.
+      const conflictToast = env.toast(page, 'changed elsewhere');
+      const reloadLatest = conflictToast.getByRole('button', { name: 'Reload latest', exact: true, includeHidden: true });
+      await reloadLatest.waitFor();
       let releaseReload;
       const reloadHold = new Promise(resolve => { releaseReload = resolve; releases.push(resolve); });
       let reloadIntercepted;
@@ -96,20 +102,21 @@ async page => {
         const response = await route.fetch(); reloadIntercepted(); await reloadHold; await route.fulfill({ response }).catch(() => {});
       };
       await page.route(reloadPattern, reloadHandler); routes.push([reloadPattern, reloadHandler]);
-      await page.getByRole('button', { name: 'Reload latest', exact: true }).click();
-      // If the recovery action asks for confirmation, explicitly accept it.
-      if (await page.getByRole('alertdialog').count()) await page.getByRole('alertdialog').getByRole('button', { name: 'Reload latest', exact: true }).click();
+      await reloadLatest.click();
+      // The recovery action asks for confirmation (it replaces unsaved edits): accept it.
+      await page.getByRole('alertdialog', { name: 'Reload the latest version?', exact: true }).getByRole('button', { name: 'Reload latest', exact: true }).click();
       await reloadStarted;
-      await page.getByRole('button', { name: /^Async page B\s/ }).click();
-      await page.getByRole('alertdialog').getByRole('button', { name: 'Discard', exact: true }).click();
+      await pageButton('Async page B').click();
+      await dialog.getByRole('button', { name: 'Discard', exact: true }).click();
+      await page.getByRole('region', { name: 'Async page B settings', exact: true }).waitFor();
       await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('Async page B during reload');
       const reloaded = page.waitForResponse(response => response.url().endsWith(`/records/${a.id}`) && response.request().method() === 'GET');
       releaseReload(); await reloaded; await page.waitForTimeout(100);
       check(await page.getByRole('textbox', { name: 'Page name', exact: true }).inputValue() === 'Async page B during reload', 'late page A reload cannot replace page B edits');
-      await page.getByRole('button', { name: /^Async page A\s/ }).click();
-      await page.getByRole('alertdialog').waitFor();
-      check(await page.getByRole('alertdialog').count() === 1, 'late page A reload keeps B dirty navigation guard');
-      await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel', exact: true }).click();
+      await pageA().click();
+      await dialog.waitFor();
+      check(await dialog.count() === 1, 'late page A reload keeps B dirty navigation guard');
+      await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
       await page.screenshot({ path: `${env.out}/${env.tag}-race-settings-reload.png` });
       return { env: { cms: env.cms, api: env.api, tag: env.tag }, results };
     } finally {

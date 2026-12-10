@@ -1,5 +1,6 @@
 // Shared steps for the CMS browser scripts. The suite runner hands these to
-// every script on its env (`env.signIn`, `env.openSection`, `env.openCollection`),
+// every script on its env (`env.signIn`, `env.openSection`, `env.openCollection`,
+// `env.toast`, `env.toastButton`),
 // so a change to how the CMS signs in or lays out a site is fixed here once.
 //
 // The CMS opens on the agency's workspace dashboard. A site's editor lives at
@@ -8,6 +9,8 @@
 
 /** Collections that live in the Ecommerce section rather than CMS, by their sidebar label. */
 const ECOMMERCE_COLLECTIONS = new Set(["Orders", "Discounts", "Products", "Categories"]);
+/** Ecommerce's shorter sidebar labels (site-areas.ts); the table keeps the collection's own label. */
+const TABLE_LABELS = { Discounts: "Discount codes", Categories: "Product categories" };
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -49,10 +52,29 @@ export function cmsHelpers(env) {
     await openSection(page, section);
     const nav = page.getByRole("navigation", { name: `${section === "CMS" ? "Collections" : section}: collections`, exact: true });
     await nav.getByRole("button", { name: new RegExp(`^${escape(label)}\\s+\\d+$`) }).click();
-    const grid = page.getByRole("grid", { name: `${label} table`, exact: true });
+    const tableLabel = section === "Ecommerce" ? (TABLE_LABELS[label] ?? label) : label;
+    const grid = page.getByRole("grid", { name: `${tableLabel} table`, exact: true });
     await grid.waitFor();
     return grid;
   }
 
-  return { signIn, openSection, openCollection };
+  /**
+   * A toast in the "Notifications" region: save issues, refusals, conflicts and publish results.
+   * `match` is text the toast contains (string or RegExp), or `{ title }` for its exact title.
+   * Base UI keeps a high-priority (error) toast aria-hidden until it is focused and
+   * announces it through a separate alert, so look inside toasts with `includeHidden`.
+   */
+  function toast(page, match) {
+    const toasts = page.getByRole("region", { name: "Notifications", exact: true }).locator("[data-cms-toast]");
+    return match && typeof match === "object" && "title" in match
+      ? toasts.filter({ has: page.getByRole("heading", { name: match.title, exact: true, includeHidden: true }) })
+      : toasts.filter({ hasText: match });
+  }
+
+  /** One of a toast's buttons (its actions, or "Dismiss notification"), by exact name. */
+  function toastButton(page, match, name) {
+    return toast(page, match).getByRole("button", { name, exact: true, includeHidden: true });
+  }
+
+  return { signIn, openSection, openCollection, toast, toastButton };
 }

@@ -21,3 +21,6 @@ apps/api/data/*
 # Figma triad agent runtime (queues, logs, screenshots); curated evidence lives in
 # docs/design-system/triads and output/figma/triads.
 output/figma/.triad-runtime/
+
+# Browser suite output (npm run test:browser): screenshots and failure frames.
+output/browser-suite/

@@ -30,28 +30,19 @@ async page => {
   let headers;
   const createdIds = [];
   try {
-    await page.goto(`${env.cms}/`);
-    await Promise.race([
-      page.getByRole('textbox', { name: 'Email', exact: true }).waitFor().catch(() => {}),
-      page.getByRole('button', { name: /^Publish site/ }).waitFor().catch(() => {})
-    ]);
-    if (await page.getByRole('textbox', { name: 'Email', exact: true }).isVisible()) {
-      await page.getByRole('textbox', { name: 'Email', exact: true }).fill(env.email);
-      await page.getByRole('textbox', { name: 'Password', exact: true }).fill(env.password);
-      await page.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
-    const token = await page.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    headers = { Authorization: `Bearer ${token}` };
+    ({ headers } = await env.signIn(page, { email: env.email, password: env.password }));
+    await env.openCollection(page, 'Articles');
 
     // UX-02: Search, then each action, as ordinary Tab stops.
-    await page.getByRole('searchbox').or(page.getByPlaceholder('Search articles…')).first().focus();
+    // The order is Figma's browse order since f5dff7b ("Give the records toolbar one
+    // browse order…"): Search, Filter & sort, Select, Import, Export view, New.
+    await page.getByRole('group', { name: 'Articles actions', exact: true }).getByRole('searchbox').focus();
     const order = [];
-    for (let index = 0; index < 4; index++) {
+    for (let index = 0; index < 5; index++) {
       await page.keyboard.press('Tab');
       order.push((await active()).name);
     }
-    check(JSON.stringify(order) === JSON.stringify(['Select', 'Export view', 'Import', 'New Article']), `collection actions are Tab stops after Search (${order.join(' → ')})`);
+    check(JSON.stringify(order) === JSON.stringify(['Filter & sort', 'Select', 'Import', 'Export view', 'New Article']), `collection actions are Tab stops after Search (${order.join(' → ')})`);
 
     // UX-01: New Article → Title focused; UX-04: the slug follows the title.
     await page.keyboard.press('Enter');
@@ -81,7 +72,7 @@ async page => {
 
     // Skip to editor: first Tab stop with a record open.
     // It precedes the top bar: Shift+Tab from the first top-bar control reaches it, and it is visible when focused.
-    await page.getByRole('navigation', { name: 'Workspace' }).getByRole('button').first().focus();
+    await page.getByRole('banner').getByRole('button').first().focus();
     await page.keyboard.press('Shift+Tab');
     const skip = await active();
     const skipBox = await page.getByRole('link', { name: 'Skip to editor', exact: true }).boundingBox();
@@ -90,15 +81,22 @@ async page => {
     check((await active()).heading, 'Skip to editor moves focus to the editor heading');
 
     // A refused queue keeps focus on the control (not <body>).
+    // Since 7f20f4d the refusal is a persistent error toast (with Show field) in the
+    // Notifications region, not a banner above the form.
     await page.getByRole('button', { name: 'Queue to publish', exact: true }).focus();
     await page.keyboard.press('Enter');
-    await page.getByRole('alert').filter({ hasText: "Can't queue to publish yet" }).waitFor();
+    const refusal = env.toast(page, "Can't queue to publish yet");
+    await refusal.waitFor();
+    check(await env.toastButton(page, "Can't queue to publish yet", 'Show field').count() === 1, 'a refused queue shows an error toast with Show field');
     await page.waitForTimeout(200);
     const afterRefusal = await active();
     check(!afterRefusal.isBody, `a refused queue keeps focus in the editor (${afterRefusal.name})`);
 
     // Delete (confirm) → the neighbouring row is focused.
-    await page.locator('footer').getByRole('button', { name: 'Delete', exact: true }).click();
+    // By keyboard, as the rest of this script: the refusal toast sits over the footer's
+    // Delete button in the bottom-right corner, so a pointer click lands on the toast.
+    await page.locator('footer').getByRole('button', { name: 'Delete', exact: true }).focus();
+    await page.keyboard.press('Enter');
     await page.getByRole('alertdialog').getByRole('button', { name: 'Delete', exact: true }).click();
     await page.getByRole('grid', { name: 'Articles table', exact: true }).waitFor();
     await page.waitForFunction(() => document.activeElement?.hasAttribute('data-record-id'), null, { timeout: 5000 }).catch(() => {});
@@ -116,7 +114,8 @@ async page => {
     const queue = page.locator('header').getByRole('button', { name: 'Queue to publish', exact: true });
     await queue.focus();
     await page.keyboard.press('Enter');
-    await page.getByText('Queued — goes live at the next publish', { exact: true }).waitFor();
+    // The live-site line is the status badge's tooltip and screen-reader text since b2ff1bd.
+    await page.locator('header').getByText('Queued — goes live at the next publish').waitFor();
     await page.waitForTimeout(150);
     const afterQueue = await active();
     check(afterQueue.name === 'More publish options', `after queueing, focus moves to the replacement control (${afterQueue.name})`);

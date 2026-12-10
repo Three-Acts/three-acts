@@ -1,7 +1,7 @@
 // Opens every record of the three rich-text collections through the REST CMS
 // and asserts that merely opening (and waiting past the autosave debounce)
 // never writes: no PUT/POST/PATCH to /api/cms and the publish status of every
-// record is unchanged afterwards. Usage: browser_run_code_unsafe with this file.
+// record is unchanged afterwards. Run with `npm run test:browser -- never-dirty`.
 async page => {
   const env = Object.assign({ cms: 'http://localhost:5194', api: 'http://localhost:5195' }, page.cmsAuditEnv || {});
   const API = env.api;
