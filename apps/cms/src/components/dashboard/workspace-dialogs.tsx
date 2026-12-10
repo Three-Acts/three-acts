@@ -1,60 +1,12 @@
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { slugify } from "@three-acts/agency";
-import { Button, Input, Modal } from "../atoms";
-import { fieldRefusal } from "./dialog-errors";
+import { Input, Modal } from "../atoms";
+import { DialogFooter, DialogForm } from "./dialog-form";
+import { useDialogForm } from "./use-dialog-form";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SLUG_HINT = "Use lowercase letters, numbers and hyphens.";
-
-type Errors = Partial<Record<"name" | "slug" | "siteUrl", string>>;
-
-/**
- * A form in a dialog that keeps what was typed when the request fails. A
- * refusal about one field shows under that field; anything else goes to
- * `onFailure` (a toast with Try again), and the dialog stays open. The
- * caller gives each opening a new `key`, so every dialog starts empty.
- */
-function useDialogForm<T>(submit: () => Promise<T>, onDone: (result: T) => void, onFailure: (retry: () => void) => void, fieldMessage?: (refusal: { field: string; code: string; message: string }) => string) {
-  const [busy, setBusy] = useState(false);
-  const [errors, setErrors] = useState<Errors>({});
-
-  async function run() {
-    setBusy(true);
-    try {
-      const result = await submit();
-      onDone(result);
-    } catch (error) {
-      const refusal = fieldRefusal(error);
-      if (refusal && ["name", "slug", "siteUrl"].includes(refusal.field)) {
-        setErrors({ [refusal.field]: fieldMessage?.(refusal) ?? refusal.message });
-      } else {
-        onFailure(() => void run());
-      }
-    } finally {
-      setBusy(false);
-    }
-  }
-  return { busy, errors, setErrors, run };
-}
-
-/** The form inside the dialog. Its submit button is in the dialog's footer, tied to it by `form={formId}`. */
-function DialogForm({ busy, busyLabel, children, formId, onSubmit }: { busy: boolean; busyLabel: string; children: ReactNode; formId: string; onSubmit: (event: FormEvent) => void }) {
-  return (
-    <form aria-busy={busy || undefined} className="flex flex-col gap-3" id={formId} noValidate onSubmit={onSubmit}>
-      {children}
-      <span aria-live="polite" className="sr-only">{busy ? busyLabel : ""}</span>
-    </form>
-  );
-}
-
-function footer({ busy, busyLabel, canSubmit, formId, onCancel, submitLabel }: { busy: boolean; busyLabel: string; canSubmit: boolean; formId: string; onCancel: () => void; submitLabel: string }) {
-  return (
-    <>
-      <Button disabled={busy} onClick={onCancel}>Cancel</Button>
-      <Button disabled={busy || !canSubmit} form={formId} type="submit" variant="primary">{busy ? busyLabel : submitLabel}</Button>
-    </>
-  );
-}
+const FIELDS = ["name", "slug", "siteUrl"] as const;
 
 type NewWorkspaceDialogProps = {
   create: (input: { name: string; slug: string }) => Promise<void>;
@@ -69,12 +21,13 @@ export function NewWorkspaceDialog({ create, onClose, onFailure, open }: NewWork
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugEdited, setSlugEdited] = useState(false);
-  const form = useDialogForm(
-    () => create({ name: name.trim(), slug }),
-    () => onClose(),
-    (retry) => onFailure(name.trim(), retry),
-    (refusal) => refusal.code === "address_taken" ? `Another workspace already uses ${slug}. Choose a different address.` : refusal.message
-  );
+  const form = useDialogForm({
+    fields: FIELDS,
+    submit: () => create({ name: name.trim(), slug }),
+    onDone: () => onClose(),
+    onFailure: (_error, retry) => onFailure(name.trim(), retry),
+    fieldMessage: (refusal) => refusal.code === "address_taken" ? `Another workspace already uses ${slug}. Choose a different address.` : refusal.message
+  });
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -83,7 +36,7 @@ export function NewWorkspaceDialog({ create, onClose, onFailure, open }: NewWork
   }
 
   return (
-    <Modal className="w-110" footer={footer({ busy: form.busy, busyLabel: "Creating…", canSubmit: Boolean(name.trim() && slug), formId, onCancel: onClose, submitLabel: "Create workspace" })} onClose={onClose} open={open} title="New workspace">
+    <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Creating…" canSubmit={Boolean(name.trim() && slug)} formId={formId} onCancel={onClose} submitLabel="Create workspace" />} onClose={onClose} open={open} title="New workspace">
       <DialogForm busy={form.busy} busyLabel="Creating…" formId={formId} onSubmit={submit}>
         <Input
           autoFocus
@@ -132,11 +85,11 @@ type RenameWorkspaceDialogProps = {
 export function RenameWorkspaceDialog({ current, onClose, onFailure, open, rename }: RenameWorkspaceDialogProps) {
   const formId = useId();
   const [name, setName] = useState(current);
-  const form = useDialogForm(() => rename(name.trim()), () => onClose(), onFailure);
+  const form = useDialogForm({ fields: FIELDS, submit: () => rename(name.trim()), onDone: () => onClose(), onFailure: (_error, retry) => onFailure(retry) });
   const canSubmit = Boolean(name.trim()) && name.trim() !== current;
 
   return (
-    <Modal className="w-110" footer={footer({ busy: form.busy, busyLabel: "Saving…", canSubmit, formId, onCancel: onClose, submitLabel: "Save" })} onClose={onClose} open={open} title={`Rename ${current}`}>
+    <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Saving…" canSubmit={canSubmit} formId={formId} onCancel={onClose} submitLabel="Save" />} onClose={onClose} open={open} title={`Rename ${current}`}>
       <DialogForm busy={form.busy} busyLabel="Saving…" formId={formId} onSubmit={(event) => { event.preventDefault(); void form.run(); }}>
         <Input
           autoFocus
@@ -174,12 +127,13 @@ export function NewSiteDialog({ create, onClose, onFailure, open, workspace }: N
   const [slugEdited, setSlugEdited] = useState(false);
   const [siteUrl, setSiteUrl] = useState("");
   const website = siteUrl.trim() && siteUrl.trim() !== "https://" ? siteUrl.trim() : undefined;
-  const form = useDialogForm(
-    () => create({ name: name.trim(), slug, ...(website ? { siteUrl: website } : {}) }),
-    () => onClose(),
-    (retry) => onFailure(name.trim(), retry),
-    (refusal) => refusal.code === "address_taken" ? `Another site in ${workspace.name} already uses ${slug}. Choose a different address.` : refusal.message
-  );
+  const form = useDialogForm({
+    fields: FIELDS,
+    submit: () => create({ name: name.trim(), slug, ...(website ? { siteUrl: website } : {}) }),
+    onDone: () => onClose(),
+    onFailure: (_error, retry) => onFailure(name.trim(), retry),
+    fieldMessage: (refusal) => refusal.code === "address_taken" ? `Another site in ${workspace.name} already uses ${slug}. Choose a different address.` : refusal.message
+  });
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -191,7 +145,7 @@ export function NewSiteDialog({ create, onClose, onFailure, open, workspace }: N
   }
 
   return (
-    <Modal className="w-110" footer={footer({ busy: form.busy, busyLabel: "Creating…", canSubmit: Boolean(name.trim() && slug), formId, onCancel: onClose, submitLabel: "Create site" })} onClose={onClose} open={open} title={`New site in ${workspace.name}`}>
+    <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Creating…" canSubmit={Boolean(name.trim() && slug)} formId={formId} onCancel={onClose} submitLabel="Create site" />} onClose={onClose} open={open} title={`New site in ${workspace.name}`}>
       <DialogForm busy={form.busy} busyLabel="Creating…" formId={formId} onSubmit={submit}>
         <Input
           autoFocus

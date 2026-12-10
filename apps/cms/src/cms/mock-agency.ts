@@ -45,6 +45,12 @@ const LATENCY_MS = 250;
 const FAR_FUTURE = "2999-01-01T00:00:00.000Z";
 
 const STORAGE_KEY = "three-acts:mock-agency";
+/**
+ * The mock behaves as if email is set up, so invitations "go out". Set this
+ * key to `link` in session storage to see what happens without email: the
+ * person gets a link to copy and send themselves.
+ */
+const DELIVERY_KEY = "three-acts:mock-delivery";
 
 /**
  * The dashboard and the editor are separate page loads, so the mock keeps
@@ -192,7 +198,9 @@ export function createMockAgencyClient(currentPersonId: () => string | null): Ag
     commit(applied.doc);
     return applied.result;
   };
-  const sent = (invitation: Invitation): InvitationSent => ({ invitationId: invitation.id, delivery: "link", link: mockLink(invitation) });
+  const sent = (invitation: Invitation): InvitationSent => storage()?.getItem(DELIVERY_KEY) === "link"
+    ? { invitationId: invitation.id, delivery: "link", link: mockLink(invitation) }
+    : { invitationId: invitation.id, delivery: "email" };
   const now = () => new Date().toISOString();
 
   return withMockFailures({

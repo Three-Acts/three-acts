@@ -1,4 +1,23 @@
 export const WORKSPACES_PATH = "/workspaces";
+/** The agency's tabs sit at the root, so no workspace slug can ever shadow them. */
+export const TEAM_PATH = "/team";
+export const SETTINGS_PATH = "/settings";
+/** Where an invitation link lands: `/invitations#<token>`. The token stays in the fragment, out of server logs. */
+export const INVITATIONS_PATH = "/invitations";
+
+/**
+ * The token of an invitation link (`/invitations#<token>`), or `undefined`
+ * anywhere else. An invitation link that lost its fragment gives `""`, so the
+ * screen can say the link is incomplete instead of opening sign-in.
+ */
+export function invitationToken({ hash, pathname }: { hash: string; pathname: string }): string | undefined {
+  if (pathname.replace(/\/+$/, "") !== INVITATIONS_PATH) return undefined;
+  try {
+    return decodeURIComponent(hash.replace(/^#/, "")).trim();
+  } catch {
+    return "";
+  }
+}
 
 export function workspacePath(workspace: string): string {
   return `${WORKSPACES_PATH}/${workspace}`;
@@ -8,8 +27,10 @@ export function sitePath(workspace: string, site: string): string {
   return `${workspacePath(workspace)}/${site}`;
 }
 
-type WorkspaceRoute =
+export type WorkspaceRoute =
   | { type: "directory" }
+  | { type: "team" }
+  | { type: "settings" }
   | { type: "workspace"; workspaceSlug: string }
   | { type: "editor"; workspaceSlug: string; siteSlug: string }
   | { type: "invalid" };
@@ -19,6 +40,8 @@ const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function workspaceRoute(pathname: string): WorkspaceRoute {
   const path = pathname.replace(/\/+$/, "");
   if (!path || path === WORKSPACES_PATH) return { type: "directory" };
+  if (path === TEAM_PATH) return { type: "team" };
+  if (path === SETTINGS_PATH) return { type: "settings" };
   if (!path.startsWith(`${WORKSPACES_PATH}/`)) return { type: "invalid" };
 
   const slugs = path.slice(WORKSPACES_PATH.length + 1).split("/");

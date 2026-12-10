@@ -11,6 +11,8 @@ type TagInputProps = {
   onChange: (next: string) => void;
   placeholder?: string;
   readOnly?: boolean;
+  /** Keeps the field's frame but locks it, e.g. while a save runs or for someone who can only look. */
+  disabled?: boolean;
   required?: boolean;
 };
 
@@ -26,7 +28,7 @@ const DUPLICATE_NOTICE_MS = 2000;
  * text input is a Base UI Field control, so a surrounding `FormField`
  * labels and describes it.
  */
-export function TagInput({ value, onChange, placeholder = "Add a tag…", readOnly, required }: TagInputProps) {
+export function TagInput({ disabled, value, onChange, placeholder = "Add a tag…", readOnly, required }: TagInputProps) {
   const tags = parseTags(value);
   const [draft, setDraft] = useState("");
   const [announcement, setAnnouncement] = useState("");
@@ -90,8 +92,10 @@ export function TagInput({ value, onChange, placeholder = "Add a tag…", readOn
         inputVariants(),
         controlFrameClass,
         "flex h-auto min-h-control cursor-text flex-wrap items-center gap-1 py-0.5",
-        "has-[input:focus-visible]:border-cms-accent has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-0"
+        "has-[input:focus-visible]:border-cms-accent has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-0",
+        disabled && "cursor-not-allowed opacity-50"
       )}
+      data-disabled={disabled ? "" : undefined}
       onClick={(event) => {
         if (event.target === event.currentTarget) inputRef.current?.focus();
       }}
@@ -109,7 +113,8 @@ export function TagInput({ value, onChange, placeholder = "Add a tag…", readOn
               <span className="truncate">{tag}</span>
               <button
                 aria-label={`Remove tag ${tag}`}
-                className={cn("grid size-5 pointer-coarse:size-10 shrink-0 place-items-center rounded-cms-sm text-cms-muted transition-colors hover:bg-cms-action-hover hover:text-cms-text", focusRing)}
+                disabled={disabled}
+                className={cn("grid size-5 pointer-coarse:size-10 shrink-0 place-items-center rounded-cms-sm text-cms-muted transition-colors enabled:hover:bg-cms-action-hover enabled:hover:text-cms-text disabled:cursor-not-allowed", focusRing)}
                 onClick={() => {
                   remove(index);
                   inputRef.current?.focus();
@@ -123,7 +128,8 @@ export function TagInput({ value, onChange, placeholder = "Add a tag…", readOn
         </ul>
       ) : null}
       <BaseInput
-        className="h-5 min-w-24 flex-1 border-0 bg-transparent p-0 text-field text-cms-text outline-none placeholder:text-cms-subtle"
+        className="h-5 min-w-24 flex-1 border-0 bg-transparent p-0 text-field text-cms-text outline-none placeholder:text-cms-subtle data-disabled:cursor-not-allowed"
+        disabled={disabled}
         enterKeyHint="enter"
         onBlur={() => {
           if (draft.trim()) commit([draft]);

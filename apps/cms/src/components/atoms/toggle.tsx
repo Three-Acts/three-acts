@@ -12,7 +12,7 @@ type ToggleProps = {
 // Base UI Switch associates itself with a surrounding Field label automatically.
 export function Toggle({ checked, disabled, label, onChange }: ToggleProps) {
   return (
-    <label className="inline-flex w-fit cursor-pointer items-center gap-2 text-ui text-cms-text">
+    <label className={`inline-flex w-fit items-center gap-2 text-ui text-cms-text ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
       <Switch.Root
         checked={checked}
         disabled={disabled}

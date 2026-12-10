@@ -1,5 +1,5 @@
 import { createAuthClient } from "@three-acts/auth";
-import type { ApiFetch, AuthClient } from "@three-acts/auth";
+import type { ApiFetch, AuthClient, Session } from "@three-acts/auth";
 import { apiFetch, createSiteApiFetch } from "../lib/api-client";
 import { mockAuthClient } from "../auth/mock-auth-client";
 import { sessionStore } from "../auth/session-store";
@@ -45,6 +45,8 @@ type WorkspaceConnection = {
 export type ResolvedCmsBackend = {
   mode: "rest" | "mock";
   authClient: AuthClient;
+  /** Signs in with a session the API issued outside sign-in, e.g. on accepting an invitation. */
+  adoptSession: (session: Session) => void;
   agency: AgencyClient;
   listWorkspaces: (signal: AbortSignal) => Promise<ClientWorkspace[]>;
   openSite: (workspace: ClientWorkspace, site: ClientSite, editorId: string) => WorkspaceConnection;
@@ -66,6 +68,7 @@ export function resolveCmsBackend(): ResolvedCmsBackend {
     return {
       mode: "rest",
       authClient: createAuthClient({ apiFetch, store: sessionStore, scope: "cms" }),
+      adoptSession: (session) => sessionStore.set(session),
       agency: createRestAgencyClient(apiFetch),
       async listWorkspaces(signal) {
         const summaries = await apiFetch<WorkspaceSummary[]>("/cms/workspaces", { signal });
@@ -86,6 +89,7 @@ export function resolveCmsBackend(): ResolvedCmsBackend {
   return {
     mode: "mock",
     authClient: mockAuthClient,
+    adoptSession: (session) => mockAuthClient.adopt(session),
     agency,
     listWorkspaces: async () => (await agency.workspaces()).map(toClientWorkspace),
     openSite: () => ({ apiFetch, backend: lazyMockCmsBackend })

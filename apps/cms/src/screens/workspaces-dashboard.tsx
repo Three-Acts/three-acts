@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Copy, Globe, PencilLine, Plus, Settings2, Trash2 } from "lucide-react";
 import type { AuthUser } from "@three-acts/auth";
 import type { MeView, WorkspaceCapabilities } from "@three-acts/agency";
@@ -6,8 +6,8 @@ import type { AgencyClient } from "../cms/agency-client";
 import { copyText } from "../lib/copy-text";
 import { websiteHost } from "../lib/format";
 import type { ClientSite, ClientWorkspace } from "../cms/resolve-backend";
-import { WORKSPACES_PATH, sitePath, workspacePath } from "../cms/workspace-paths";
-import { Button, ConfirmDialog, useToast } from "../components/atoms";
+import { SETTINGS_PATH, TEAM_PATH, WORKSPACES_PATH, sitePath, workspacePath } from "../cms/workspace-paths";
+import { Button, ConfirmDialog } from "../components/atoms";
 import {
   CardMenu,
   DashboardAccountMenu,
@@ -16,14 +16,26 @@ import {
   DirectoryCardSkeleton,
   DirectoryHeader,
   EmptyState,
+  KEPT_COPY,
+  MemberRowSkeleton,
+  MemberTable,
   NewSiteDialog,
   NewWorkspaceDialog,
   NotificationsPopover,
   RenameWorkspaceDialog,
+  SettingsSkeleton,
+  TabHeader,
   linkClick,
+  useActionToasts,
+  useDialog,
   type DirectoryView,
+  type LeaveGuard,
   type Navigate
 } from "../components/dashboard";
+import { TeamTab } from "./team-tab";
+
+// Settings uses the editor's field controls, so it loads with them rather than with the first screen.
+const AgencySettingsTab = lazy(() => import("./agency-settings-tab"));
 
 /** A workspace as the dashboard shows it. Without the agency store only `open` is ever allowed. */
 export type DirectoryWorkspace = ClientWorkspace & { logoUrl?: string; memberCount?: number; capabilities: WorkspaceCapabilities };
@@ -35,14 +47,21 @@ export type WorkspaceDirectory =
   | { status: "ready"; me?: MeView; workspaces: DirectoryWorkspace[] };
 
 /** Why the dashboard was opened instead of the address that was asked for. */
-export type DashboardNotice = "workspace-unavailable" | "site-unavailable";
+export type DashboardNotice = "workspace-unavailable" | "site-unavailable" | "page-unavailable" | { joined: string };
+
+/** The agency's own tabs beside Dashboard. */
+export type AgencyTab = "team" | "settings";
 
 type DashboardProps = {
   agency: AgencyClient;
   directory: WorkspaceDirectory;
   /** Set inside a client workspace. */
   workspaceSlug?: string;
+  /** Set on the agency's Team or Settings tab. */
+  tab?: AgencyTab;
   navigate: Navigate;
+  /** A tab with unsaved changes holds navigation until the person decides. */
+  onLeaveGuard: (guard: LeaveGuard | null) => void;
   notice?: DashboardNotice;
   onNoticeShown: () => void;
   onRetry: () => void;
@@ -55,19 +74,6 @@ type DashboardProps = {
 const VIEW_KEY = "three-acts:directory-view";
 const byName = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-const RETRY_COPY = "Check your connection and try again.";
-const KEPT_COPY = "Check your connection and try again. What you entered is kept.";
-
-/**
- * A dialog's open state and what it's about. The subject stays while the
- * dialog animates closed, so its title doesn't blank, and each opening gets a
- * new key so the dialog starts with fresh fields.
- */
-function useDialog<T = undefined>() {
-  const [state, setState] = useState<{ key: number; open: boolean; subject?: T }>({ key: 0, open: false });
-  const hide = useCallback(() => setState((current) => ({ ...current, open: false })), []);
-  return { ...state, hide, show: (subject?: T) => setState(({ key }) => ({ key: key + 1, open: true, subject })) };
-}
 
 function storedView(): DirectoryView {
   try {
@@ -83,8 +89,8 @@ function matches(query: string, ...terms: (string | undefined)[]): boolean {
 }
 
 /** The workspaces dashboard and, inside a client workspace, its sites. */
-export function WorkspacesDashboard({ agency, directory, navigate, notice, onNoticeShown, onRetry, onSignOut, updateWorkspaces, user, workspaceSlug }: DashboardProps) {
-  const toast = useToast();
+export function WorkspacesDashboard({ agency, directory, navigate, notice, onLeaveGuard, onNoticeShown, onRetry, onSignOut, tab, updateWorkspaces, user, workspaceSlug }: DashboardProps) {
+  const { toast, settled, failure } = useActionToasts();
   const me = directory.me;
   const [unread, setUnread] = useState(me?.unreadNotifications ?? 0);
   const [query, setQuery] = useState("");
@@ -109,11 +115,22 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onNot
     setQueryFor(workspaceSlug);
     setQuery("");
   }
+  // Each notice toasts once, even when React runs the effect twice in development.
+  const shownNotice = useRef<DashboardNotice>(undefined);
   useEffect(() => {
-    if (!notice) return;
-    toast.push(notice === "workspace-unavailable"
-      ? { tone: "warning", emphasis: "tinted", title: "That workspace isn’t available", description: "It may have been deleted, or you no longer have access. Ask your agency admin if you need it." }
-      : { tone: "warning", emphasis: "tinted", title: "That site isn’t available", description: "It may have been removed, or you no longer have access. Ask your agency admin if you need it." });
+    if (!notice) {
+      shownNotice.current = undefined;
+      return;
+    }
+    if (shownNotice.current === notice) return;
+    shownNotice.current = notice;
+    toast.push(typeof notice === "object"
+      ? { tone: "success", title: `You’ve joined ${notice.joined}` }
+      : notice === "workspace-unavailable"
+        ? { tone: "warning", emphasis: "tinted", title: "That workspace isn’t available", description: "It may have been deleted, or you no longer have access. Ask your agency admin if you need it." }
+        : notice === "site-unavailable"
+          ? { tone: "warning", emphasis: "tinted", title: "That site isn’t available", description: "It may have been removed, or you no longer have access. Ask your agency admin if you need it." }
+          : { tone: "warning", emphasis: "tinted", title: "That page isn’t available", description: "Only your agency’s team can open it. Ask your agency admin if you need it." });
     onNoticeShown();
   }, [notice, onNoticeShown, toast]);
 
@@ -135,29 +152,6 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onNot
   const failed = directory.status === "error";
   const canCreateWorkspace = Boolean(me?.capabilities.manageWorkspaces);
 
-  // One failure toast per action: failing again replaces it, and succeeding clears it.
-  const failures = useRef(new Map<string, string>());
-  const settled = (title: string) => {
-    const id = failures.current.get(title);
-    if (id) toast.dismiss(id);
-    failures.current.delete(title);
-  };
-  /** A failure stays up until it's retried, closed or the action succeeds. */
-  const failure = (title: string, retry: () => void, description = RETRY_COPY) => {
-    settled(title);
-    const id = toast.push({
-      tone: "error",
-      emphasis: "tinted",
-      title,
-      description,
-      actions: [{ label: "Try again", onClick: () => {
-        settled(title);
-        retry();
-      } }],
-      onClose: () => failures.current.delete(title)
-    });
-    failures.current.set(title, id);
-  };
   const replace = (next: DirectoryWorkspace) => updateWorkspaces((current) => current.map((item) => item.key === next.key ? { ...item, ...next } : item));
 
   async function deleteWorkspace(target: DirectoryWorkspace) {
@@ -192,7 +186,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onNot
   const name = me?.person.name ?? user.name;
   const topBar = (
     <DashboardTopBar
-      activeTab={workspaceSlug ? "overview" : "dashboard"}
+      activeTab={tab ?? (workspaceSlug ? "overview" : "dashboard")}
       end={(
         <>
           {me ? <NotificationsPopover agency={agency} navigate={navigate} onUnreadChange={setUnread} unread={unread} /> : null}
@@ -203,7 +197,11 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onNot
       navigate={navigate}
       tabs={workspaceSlug
         ? [{ id: "overview", label: "Overview", href: workspacePath(workspaceSlug) }]
-        : [{ id: "dashboard", label: "Dashboard", href: WORKSPACES_PATH }]}
+        : [
+          { id: "dashboard", label: "Dashboard", href: WORKSPACES_PATH },
+          ...(me?.capabilities.viewTeam ? [{ id: "team", label: "Team", href: TEAM_PATH }] : []),
+          ...(me?.capabilities.viewSettings ? [{ id: "settings", label: "Settings", href: SETTINGS_PATH }] : [])
+        ]}
     />
   );
 
@@ -214,7 +212,29 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onNot
   );
 
   let content: ReactNode;
-  if (workspaceSlug) {
+  if (tab) {
+    const title = tab === "team" ? "Team" : "Settings";
+    // The tabs load their own data once `me` says what the person can do.
+    content = me && tab === "team" ? (
+      <TeamTab agency={agency} me={me} workspaces={workspaces.map(({ key, logoUrl, name, sites }) => ({ key, logoUrl, name, siteCount: sites.length }))} />
+    ) : me ? (
+      <Suspense fallback={<><TabHeader description={me.agency.name} title={title} /><SettingsSkeleton /></>}>
+        <AgencySettingsTab agency={agency} me={me} onLeaveGuard={onLeaveGuard} />
+      </Suspense>
+    ) : failed ? (
+      <>
+        <TabHeader title={title} />
+        <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title={tab === "team" ? "The team couldn’t load" : "Settings couldn’t load"} />
+      </>
+    ) : (
+      <>
+        <TabHeader title={title} />
+        {tab === "team"
+          ? <MemberTable detailLabel="Workspaces" label="Team">{Array.from({ length: 5 }, (_, index) => <MemberRowSkeleton key={index} />)}</MemberTable>
+          : <SettingsSkeleton />}
+      </>
+    );
+  } else if (workspaceSlug) {
     const sites = workspace ? [...workspace.sites].sort((a, b) => byName.compare(a.name, b.name)).filter((site) => matches(query, site.name, site.slug, site.siteUrl)) : [];
     const canAddSite = Boolean(workspace?.capabilities.manageSites);
     const hasSites = Boolean(workspace?.sites.length);
