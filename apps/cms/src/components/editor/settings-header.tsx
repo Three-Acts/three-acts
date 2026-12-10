@@ -45,6 +45,8 @@ type SettingsHeaderProps = {
   action?: ReactNode;
   /** The record this screen saves. Without one the header has no save state (Save=None), status or Save. */
   editor?: SettingsHeaderEditor;
+  /** Before the title, e.g. Back to the list on screens too narrow to show it. */
+  leading?: ReactNode;
   /** Beside the title, e.g. a page's read-only URL. */
   meta?: ReactNode;
   /** The ⋯ menu's items; omitted, there is no menu. */
@@ -69,9 +71,10 @@ type SettingsHeaderProps = {
  * blocked save shows the field to fix, and a request made while a save is in
  * flight runs as soon as it lands.
  */
-export function SettingsHeader({ action, editor, meta, more, publishAction = true, saveButton = true, statusBadge = true, title }: SettingsHeaderProps) {
+export function SettingsHeader({ action, editor, leading, meta, more, publishAction = true, saveButton = true, statusBadge = true, title }: SettingsHeaderProps) {
   const heading = (
     <div className="flex min-w-0 flex-1 items-center gap-2">
+      {leading}
       <h1 className="m-0 min-w-0 truncate text-title font-semibold text-cms-text outline-none" data-record-heading="" tabIndex={-1}>
         {title}
       </h1>

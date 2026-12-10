@@ -1165,7 +1165,8 @@ const discountDefs: DiscountDef[] = [
   { code: "AGENCY15", description: "Trade discount for agency/reseller accounts buying multiple licenses. Paused June 2026 — trade pricing now handled directly.", discountType: "percentage", amount: 15, minimumSubtotal: 500, usageLimit: 0, startsDaysAgo: 420, endsDaysAgo: null, active: false, uptake: 0.9, resellerOnly: true },
   { code: "REFERAFRIEND", description: "Refer-a-friend reward, $30 off — referral reward for existing licence holders.", discountType: "fixed_amount", amount: 30, minimumSubtotal: 75, usageLimit: 0, startsDaysAgo: 300, endsDaysAgo: null, active: true, uptake: 0.04 },
   { code: "GIFT-WINNER-2026", description: "100% off — social media giveaway winner (one use).", discountType: "percentage", amount: 100, minimumSubtotal: 0, usageLimit: 1, startsDaysAgo: daysBefore(2026, 4, 1), endsDaysAgo: daysBefore(2026, 5, 1), active: true, uptake: 0 },
-  { code: "SPRING2026", description: "Spring launch, 10% off — scheduled, starts next week.", discountType: "percentage", amount: 10, minimumSubtotal: 0, usageLimit: 500, startsDaysAgo: -7, endsDaysAgo: -37, active: true, uptake: 0 }
+  // Fixed dates, not relative to seedNow: the code stays "Scheduled" in a demo run any time before March 2027.
+  { code: "SPRING2027", description: "Spring launch, 10% off — scheduled for March.", discountType: "percentage", amount: 10, minimumSubtotal: 0, usageLimit: 500, startsDaysAgo: daysBefore(2027, 3, 1), endsDaysAgo: daysBefore(2027, 4, 15), active: true, uptake: 0 }
 ];
 
 // --- Orders ------------------------------------------------------------------

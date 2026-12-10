@@ -43,6 +43,7 @@ import {
   selectIsDirty,
   selectLastSavedRecord,
   type RecordSessionState,
+  type WorkspaceNotice,
   type WorkspaceSelectors,
   type WorkspaceState,
   areValuesEqual
@@ -57,7 +58,7 @@ export type WorkspaceDeps = {
   storage: CmsStorageAdapter;
   selectors: WorkspaceSelectors;
   setError: (message: string | null) => void;
-  setNotice: (message: string | null) => void;
+  setNotice: (message: WorkspaceNotice | null) => void;
   refreshCollections: () => Promise<void>;
 };
 

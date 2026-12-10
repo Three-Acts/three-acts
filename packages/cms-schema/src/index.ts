@@ -3,6 +3,8 @@ export * from "./errors";
 export * from "./api-contract";
 export * from "./columns";
 export * from "./computed";
+export * from "./discounts";
+export * from "./people";
 export * from "./publish-model";
 export * from "./references";
 export * from "./images";

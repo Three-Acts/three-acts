@@ -1,6 +1,6 @@
 import type { UpdateAccountRequest } from "@three-acts/auth";
 import { ok, readJsonBody, withApi } from "../_lib/http";
-import { requireShopAuth } from "../_lib/auth/sessions";
+import { requireActiveShopAuth } from "../_lib/auth/sessions";
 import { getAccount, updateAccount } from "../_lib/auth/service";
 
 /**
@@ -8,7 +8,7 @@ import { getAccount, updateAccount } from "../_lib/auth/service";
  * PUT /api/auth/account  body UpdateAccountRequest -> { customer: Customer }
  */
 export default withApi(["GET", "PUT"], async (request, response) => {
-  const user = requireShopAuth(request);
+  const user = await requireActiveShopAuth(request);
 
   if (request.method === "GET") {
     ok(response, await getAccount(user));

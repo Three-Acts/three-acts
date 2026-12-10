@@ -1,12 +1,15 @@
-import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactElement } from "react";
+import { shopConfig } from "@three-acts/ecommerce";
 import { Check, CircleAlert } from "lucide-react";
 import { cn } from "@three-acts/utils";
-import type { CmsCollectionSummary, CmsField, CmsRecord, ListColumn } from "../../cms/types";
+import { discountStatus, discountStatusLabels, discountStatusTones, formatDiscountAmount, type CmsCollectionSummary, type CmsField, type CmsRecord, type ListColumn } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { getRecordTitle, sourceDescription } from "../../lib/records";
 import { formatCellMoney, formatCellNumber, selectOptionLabel, sitePath } from "../../lib/table-values";
 import { useReferenceLabels, type ReferenceLabels } from "../../hooks/use-reference-labels";
 import { resolveReferenceLabel } from "../../lib/reference-labels";
+import { EmptyState } from "../dashboard/empty-state";
+import type { DashboardIconName } from "../dashboard/dashboard-icon";
 import { Button, Checkbox, columnHeaderClass, insetFocusRing, ScrollArea, StatusBadge, Tooltip } from "../atoms";
 
 type RecordTableProps = {
@@ -18,6 +21,8 @@ type RecordTableProps = {
    * remount) re-arms it, so the same id can be focused again next time.
    */
   focusRecordId?: string;
+  /** What an empty collection shows instead of the generic "No records yet" (Forms, People). */
+  empty?: { icon: DashboardIconName | ReactElement; title: string; description: string };
   /** Whether `records` is already filtered by a search query — changes the empty-state copy. */
   hasSearch?: boolean;
   isLoading: boolean;
@@ -42,6 +47,7 @@ const rowFocusClass = cn("scroll-mt-8 focus-visible:bg-cms-surface focus-visible
 
 export function RecordTable({
   collection,
+  empty,
   focusRecordId,
   hasSearch,
   isLoading,
@@ -97,6 +103,10 @@ export function RecordTable({
             <p className="m-0 text-ui text-cms-muted">No {collection.label.toLowerCase()} match this view.</p>
             <p className="m-0 text-micro text-cms-subtle">Try a different search or status.</p>
             {onResetView ? <Button onClick={onResetView}>Clear search and filters</Button> : null}
+          </div>
+        ) : empty ? (
+          <div className="w-full px-2">
+            <EmptyState description={empty.description} icon={empty.icon} title={empty.title} />
           </div>
         ) : (
           <div className="grid gap-1">
@@ -217,11 +227,11 @@ export function RecordTable({
 }
 
 function isStatusColumn(column: ListColumn) {
-  return column.key === "publishStatus" || column.valueType === "status" || column.valueType === "badge";
+  return column.key === "publishStatus" || column.valueType === "status" || column.valueType === "badge" || column.valueType === "discount-status";
 }
 
 function isNumericColumn(column: ListColumn) {
-  return column.valueType === "number" || column.valueType === "currency";
+  return column.valueType === "number" || column.valueType === "currency" || column.valueType === "usage" || column.valueType === "discount-amount";
 }
 
 /**
@@ -249,7 +259,11 @@ function renderColumnValue(collection: CmsCollectionSummary, record: CmsRecord, 
   const value = key === "createdAt" || key === "modifiedAt" ? record[key] : record.values[key];
 
   if (valueType === "datetime") {
-    return formatDateTime(String(value ?? ""));
+    return formatDateTime(String(value ?? ""), { dateOnly: column.dateOnly }) || column.emptyLabel || "";
+  }
+
+  if (valueType === "discount-amount") {
+    return formatDiscountAmount(record.values, shopConfig.currency);
   }
 
   if (valueType === "boolean") {
@@ -262,6 +276,17 @@ function renderColumnValue(collection: CmsCollectionSummary, record: CmsRecord, 
 
   if (valueType === "number") {
     return formatCellNumber(value);
+  }
+
+  if (valueType === "usage") {
+    const limit = column.limitField ? Number(record.values[column.limitField] ?? 0) : 0;
+    const used = formatCellNumber(value ?? 0);
+    return limit > 0 ? `${used} / ${formatCellNumber(limit)}` : used;
+  }
+
+  if (valueType === "discount-status") {
+    const status = discountStatus(record.values);
+    return <StatusBadge label={discountStatusLabels[status]} tone={discountStatusTones[status]} />;
   }
 
   if (valueType === "badge") {

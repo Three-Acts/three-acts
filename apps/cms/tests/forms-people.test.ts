@@ -1,0 +1,101 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { collectionRegistry, type SitePerson } from "@three-acts/cms-schema";
+import type { CmsCollectionSummary, CmsRecord } from "../src/cms/types.ts";
+import {
+  attachmentName,
+  countByForm,
+  formFilter,
+  noSubmissionsDescription,
+  recordCountLabel,
+  replyHref,
+  submissionsTitle
+} from "../src/components/forms/submissions.ts";
+import { countPeople, deletePeopleCopy, emailAction, toPersonRecord, viewPeople } from "../src/components/people/people.ts";
+import { seedPeople } from "../src/cms/mock-people.ts";
+import { cloneSeedCollections } from "@three-acts/cms-schema/seed";
+
+const submissions = collectionRegistry.find(({ id }) => id === "form-submissions") as unknown as CmsCollectionSummary;
+
+function submission(id: string, form: string): CmsRecord {
+  return { id, values: { form }, publishStatus: "published", createdAt: "2026-08-01T10:00:00Z", modifiedAt: "2026-08-01T10:00:00Z" };
+}
+
+describe("form submissions", () => {
+  it("names the open form, counts each form and says what the footer is counting", () => {
+    assert.equal(submissionsTitle(submissions, null), "All submissions");
+    assert.equal(submissionsTitle(submissions, formFilter("contact")), "Contact");
+    assert.deepEqual([...countByForm([submission("a", "contact"), submission("b", "contact"), submission("c", "newsletter")])], [["contact", 2], ["newsletter", 1]]);
+    assert.equal(recordCountLabel(submissions, 1, 1), "1 submission");
+    assert.equal(recordCountLabel(submissions, 12, 48), "12 of 48 submissions");
+    assert.equal(recordCountLabel({ ...submissions, id: "discount-codes", label: "Discount codes" }, 10, 10), "10 discount codes");
+  });
+
+  it("shows attachments by the name the sender gave them and replies by email", () => {
+    assert.equal(attachmentName("https://files.example/form-004-studio%20portfolio.pdf?sig=1"), "studio portfolio.pdf");
+    assert.equal(attachmentName("brief.docx"), "brief.docx");
+    assert.equal(replyHref("ada+site@example.com", "Contact"), "mailto:ada%2Bsite@example.com?subject=Re%3A%20your%20contact%20form%20message");
+    assert.equal(noSubmissionsDescription(submissions), "Submissions arrive from the site’s forms — contact, newsletter and inquiry.");
+  });
+});
+
+function person(overrides: Partial<SitePerson>): SitePerson {
+  return {
+    id: "per_1",
+    name: "Ada Lovelace",
+    email: "ada@example.com",
+    status: "active",
+    signInMethod: "password",
+    emailVerified: true,
+    lastSignedInAt: "2026-08-02T10:00:00Z",
+    source: "signed_up",
+    createdAt: "2026-01-01T10:00:00Z",
+    ...overrides
+  };
+}
+
+describe("people", () => {
+  const list = [
+    person({ id: "a", name: "Zoë Botha", lastSignedInAt: "2026-08-01T10:00:00Z" }),
+    person({ id: "b", name: "ada mokoena", email: "ada@studio.example", lastSignedInAt: "2026-08-03T10:00:00Z" }),
+    person({ id: "c", name: "Ben Ito", status: "invited", signInMethod: null, lastSignedInAt: null, createdAt: "2026-08-05T10:00:00Z" }),
+    person({ id: "d", name: "Cara Lee", status: "disabled", signInMethod: "google" })
+  ];
+
+  it("filters by status, searches name and email, and sorts the never-signed-in last", () => {
+    assert.deepEqual(viewPeople(list, { filter: "all", query: "", sort: "signed-in-desc" }).map(({ id }) => id), ["b", "d", "a", "c"]);
+    assert.deepEqual(viewPeople(list, { filter: "all", query: "", sort: "name-asc" }).map(({ id }) => id), ["b", "c", "d", "a"]);
+    assert.deepEqual(viewPeople(list, { filter: "active", query: "STUDIO", sort: "name-asc" }).map(({ id }) => id), ["b"]);
+    assert.deepEqual(countPeople(list), { all: 4, active: 2, invited: 1, disabled: 1 });
+    assert.deepEqual(list.map(({ id }) => id), ["a", "b", "c", "d"], "the input stays as it was");
+  });
+
+  it("offers the email that fits the account, and never a reset for Google sign-in", () => {
+    assert.equal(emailAction(list[0]), "password-reset");
+    assert.equal(emailAction(list[2]), "invite");
+    assert.equal(emailAction(list[3]), null);
+    assert.equal(emailAction(person({ signInMethod: "magic_link" })), null);
+  });
+
+  it("shows people in the table by the design's columns", () => {
+    const row = toPersonRecord(list[2]);
+    assert.equal(row.values.status, "Invited");
+    assert.equal(row.values.signIn, "—");
+    assert.equal(row.values.lastSignedIn, "Never");
+    assert.equal(deletePeopleCopy([list[0]]).confirmLabel, "Delete account");
+    assert.equal(deletePeopleCopy(list).title, "Delete 4 people?");
+  });
+
+  it("seeds the mock's people from the shop's customers", () => {
+    const customers = cloneSeedCollections().customers;
+    const seeded = seedPeople(customers);
+    assert.equal(seeded.length, customers.length);
+    assert.deepEqual(countPeople(seeded), { all: 150, active: 128, invited: 17, disabled: 5 });
+    assert.equal(new Set(seeded.map(({ id }) => id)).size, seeded.length);
+    for (const entry of seeded) {
+      assert.match(entry.id, /^per_[0-9a-z]{6}$/);
+      assert.ok(customers.some(({ id }) => id === entry.customerId));
+      if (entry.status === "invited") assert.equal(entry.lastSignedInAt, null);
+    }
+  });
+});

@@ -1,0 +1,453 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, Ban, CircleCheck, KeyRound, Mail, Send, Trash2 } from "lucide-react";
+import { cn } from "@three-acts/utils";
+import { useCmsBackend } from "../../cms/backend-context";
+import { describeCmsError } from "../../cms/errors";
+import type { CmsPeopleAdapter, SitePerson, SitePersonAction } from "../../cms/types";
+import { exportRecords } from "../../lib/export-records";
+import { formatDateTime } from "../../lib/format";
+import { BareIconButton, Button, ConfirmDialog, ScrollArea, StatusBadge, Tooltip, useToast } from "../atoms";
+import { buttonVariants } from "../atoms/styles";
+import { EditorSection } from "../editor/editor-section";
+import * as Layout from "../editor/record-editor-layout";
+import { SettingsHeader, type SettingsHeaderMoreItem } from "../editor/settings-header";
+import * as SitePanel from "../site/site-panel";
+import { RecordListPane } from "../workspace/record-list-pane";
+import { RecordTable } from "../workspace/record-table";
+import * as RecordsToolbar from "../workspace/records-toolbar";
+import { RecordResultCount, ViewOptions, type ViewOption } from "../workspace/record-filters";
+import {
+  countPeople,
+  deletePeopleCopy,
+  emailAction,
+  PEOPLE_COLLECTION,
+  peopleFilters,
+  personStatusLabels,
+  personStatusTones,
+  signInLabels,
+  sourceLabels,
+  toPersonRecord,
+  viewPeople,
+  type PeopleFilter,
+  type PeopleSort
+} from "./people";
+
+const sortOptions: Array<ViewOption<PeopleSort>> = [
+  { value: "signed-in-desc", label: "Last signed in" },
+  { value: "name-asc", label: "Name A–Z" },
+  { value: "joined-desc", label: "Newest accounts" }
+];
+
+const noop = () => {};
+
+/**
+ * The site's people: everyone with an account, by status. Editors can email
+ * someone, send a password reset or a fresh invite, disable or enable an
+ * account and delete it, but never see or set a password.
+ */
+export function PeopleView() {
+  const { people: adapter } = useCmsBackend();
+  if (!adapter) {
+    return (
+      <div className="grid flex-1 place-items-center p-8 text-center">
+        <p className="m-0 text-ui text-cms-subtle">This site has no accounts to manage.</p>
+      </div>
+    );
+  }
+  return <People adapter={adapter} />;
+}
+
+function People({ adapter }: { adapter: CmsPeopleAdapter }) {
+  const toast = useToast();
+  const [people, setPeople] = useState<SitePerson[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<PeopleFilter>("all");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<PeopleSort>("signed-in-desc");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Set<string> | null>(null);
+  const [deleting, setDeleting] = useState<SitePerson[] | null>(null);
+  const [focusId, setFocusId] = useState<string | undefined>();
+  const [busy, setBusy] = useState(false);
+
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let cancelled = false;
+    adapter.listPeople().then(
+      (list) => {
+        if (!cancelled) setPeople(list);
+      },
+      (error: unknown) => {
+        if (!cancelled) setLoadError(describeCmsError(error));
+      }
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [adapter, attempt]);
+  const retry = () => {
+    setLoadError(null);
+    setAttempt((count) => count + 1);
+  };
+
+  const counts = useMemo(() => countPeople(people ?? []), [people]);
+  const shown = useMemo(() => viewPeople(people ?? [], { filter, query, sort }), [filter, people, query, sort]);
+  const rows = useMemo(() => shown.map(toPersonRecord), [shown]);
+  const open = people?.find((person) => person.id === openId) ?? null;
+  const title = peopleFilters.find(({ id }) => id === filter)?.label ?? "All people";
+  const selectedPeople = selected ? shown.filter((person) => selected.has(person.id)) : [];
+
+  const replace = (next: SitePerson) => setPeople((current) => current?.map((person) => (person.id === next.id ? next : person)) ?? current);
+
+  async function act(person: SitePerson, action: SitePersonAction) {
+    const sends = action === "password-reset" || action === "invite";
+    const pending = sends ? toast.push({ tone: "loading", title: action === "invite" ? "Sending an invite…" : "Sending a password reset…", description: person.email }) : null;
+    setBusy(true);
+    try {
+      const result = await adapter.personAction(person.id, action);
+      replace(result.person);
+      const done = actionToast(result.person, action, result.delivery);
+      if (pending) toast.update(pending, done);
+      else
+        toast.push({
+          ...done,
+          actions:
+            action === "disable"
+              ? [{ label: "Undo", onClick: () => void act(result.person, "enable") }]
+              : undefined
+        });
+    } catch (error) {
+      const failed = { tone: "error" as const, title: failedTitle(action, person), description: describeCmsError(error) };
+      if (pending) toast.update(pending, failed);
+      else toast.push(failed);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove(targets: SitePerson[]) {
+    setDeleting(null);
+    setBusy(true);
+    const results = await Promise.allSettled(targets.map((person) => adapter.deletePerson(person.id)));
+    setBusy(false);
+    const removed = new Set(targets.filter((_, index) => results[index].status === "fulfilled").map(({ id }) => id));
+    // The row to land on afterwards: the next one still in view.
+    const index = shown.findIndex((person) => removed.has(person.id));
+    const neighbour = index < 0 ? undefined : (shown.slice(index).find((person) => !removed.has(person.id)) ?? shown.slice(0, index).reverse().find((person) => !removed.has(person.id)));
+    setPeople((current) => current?.filter((person) => !removed.has(person.id)) ?? current);
+    if (openId && removed.has(openId)) setOpenId(null);
+    // Leave selection mode once everything chosen is gone; anything that failed stays selected to retry.
+    setSelected((current) => {
+      if (!current) return current;
+      const remaining = new Set([...current].filter((id) => !removed.has(id)));
+      return remaining.size > 0 ? remaining : null;
+    });
+    setFocusId(neighbour?.id);
+    const failed = targets.length - removed.size;
+    if (failed === 0) {
+      toast.push({ tone: "success", title: targets.length === 1 ? `Deleted “${targets[0].name}”` : `Deleted ${targets.length} accounts` });
+    } else {
+      const reason = results.find((result): result is PromiseRejectedResult => result.status === "rejected")?.reason;
+      toast.push({
+        tone: "error",
+        title: failed === targets.length ? (targets.length === 1 ? `Couldn’t delete “${targets[0].name}”` : `Couldn’t delete ${failed} accounts`) : `Deleted ${removed.size}, couldn’t delete ${failed}`,
+        description: describeCmsError(reason)
+      });
+    }
+  }
+
+  const exportView = (list: SitePerson[]) => {
+    const fileName = exportRecords(PEOPLE_COLLECTION, list.map(toPersonRecord));
+    toast.push({ tone: "success", title: `Exported ${list.length} ${list.length === 1 ? "person" : "people"}`, description: `${fileName} is in your downloads.` });
+  };
+
+  const close = () => {
+    setFocusId(openId ?? undefined);
+    setOpenId(null);
+  };
+
+  let body: ReactNode;
+  if (loadError) {
+    body = (
+      <div className="grid flex-1 place-items-center p-8 text-center">
+        <div className="grid justify-items-center gap-2">
+          <p className="m-0 text-ui font-medium text-cms-text">Couldn’t load people</p>
+          <p className="m-0 max-w-90 text-ui text-cms-subtle">{loadError}</p>
+          <Button onClick={retry}>Try again</Button>
+        </div>
+      </div>
+    );
+  } else {
+    body = (
+      <RecordTable
+        collection={PEOPLE_COLLECTION}
+        empty={{
+          icon: "users-three",
+          title: filter === "all" ? "No people yet" : `No ${title.toLowerCase()} people`,
+          description: filter === "all" ? "People appear here when they sign up on the site, or when you invite or import them." : "Nobody has this status right now."
+        }}
+        focusRecordId={focusId}
+        hasSearch={query.trim().length > 0}
+        isLoading={people === null}
+        onResetView={() => setQuery("")}
+        onSelectRecord={(id) => {
+          setFocusId(undefined);
+          setOpenId(id);
+        }}
+        onToggleSelectAll={(all) => setSelected(all ? new Set(shown.map(({ id }) => id)) : new Set())}
+        onToggleSelected={(id) =>
+          setSelected((current) => {
+            const next = new Set(current ?? []);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            return next;
+          })
+        }
+        records={rows}
+        selectedIds={selected ?? new Set()}
+        selectionMode={selected !== null}
+      />
+    );
+  }
+
+  return (
+    <>
+      <SitePanel.Root title="People">
+        <SitePanel.List>
+          {peopleFilters.map((entry) => (
+            <SitePanel.Item
+              active={filter === entry.id}
+              count={people ? counts[entry.id] : undefined}
+              key={entry.id}
+              onSelect={() => {
+                setFilter(entry.id);
+                setOpenId(null);
+                setSelected(null);
+              }}
+            >
+              {entry.label}
+            </SitePanel.Item>
+          ))}
+        </SitePanel.List>
+      </SitePanel.Root>
+
+      <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
+        <section
+          aria-label={title}
+          className={cn("flex min-h-0 flex-col border-r border-cms-line-strong", open ? "hidden w-72 shrink-0 xl:flex" : "min-w-0 flex-1")}
+        >
+          {open ? (
+            <RecordListPane collection={PEOPLE_COLLECTION} onCreate={noop} onSelectRecord={setOpenId} records={rows} selectedRecordId={open.id} title={title} />
+          ) : (
+            <>
+              <RecordsToolbar.Root className="@container/toolbar" title={title}>
+                {selected ? (
+                  <>
+                    <RecordsToolbar.SelectionTitle count={selectedPeople.length} />
+                    <RecordsToolbar.Actions>
+                      {selectedPeople.length > 0 ? (
+                        <>
+                          <RecordsToolbar.ExportSelected onClick={() => exportView(selectedPeople)} />
+                          <RecordsToolbar.DeleteSelected disabled={busy} onClick={() => setDeleting(selectedPeople)} />
+                        </>
+                      ) : null}
+                      <RecordsToolbar.CancelSelection onClick={() => setSelected(null)} />
+                    </RecordsToolbar.Actions>
+                  </>
+                ) : (
+                  <>
+                    <RecordsToolbar.Title>{title}</RecordsToolbar.Title>
+                    <RecordsToolbar.BrowseActions
+                      onExport={() => exportView(shown)}
+                      onSearch={setQuery}
+                      onSelect={people && people.length > 0 ? () => setSelected(new Set()) : undefined}
+                      search={query}
+                      searchPlaceholder="Search people…"
+                    >
+                      <ViewOptions<PeopleFilter, PeopleSort> sort={{ label: "Sort by", options: sortOptions, value: sort, defaultValue: "signed-in-desc", onChange: setSort }} />
+                    </RecordsToolbar.BrowseActions>
+                  </>
+                )}
+              </RecordsToolbar.Root>
+              {body}
+              <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3">
+                {people === null ? null : selected ? (
+                  <span className="text-ui tabular-nums text-cms-subtle" role="status">{selectedPeople.length} of {shown.length} selected</span>
+                ) : (
+                  <PeopleCount shown={shown.length} total={filter === "all" ? counts.all : counts[filter]} />
+                )}
+              </footer>
+            </>
+          )}
+        </section>
+
+        {open ? (
+          <PersonDetail
+            busy={busy}
+            key={open.id}
+            onAction={(action) => void act(open, action)}
+            onBack={close}
+            onDelete={() => setDeleting([open])}
+            person={open}
+          />
+        ) : null}
+      </div>
+
+      {deleting ? (
+        <ConfirmDialog
+          {...deletePeopleCopy(deleting)}
+          onConfirm={() => void remove(deleting)}
+          onOpenChange={(isOpen) => {
+            if (!isOpen) setDeleting(null);
+          }}
+          open
+        />
+      ) : null}
+    </>
+  );
+}
+
+function PeopleCount({ shown, total }: { shown: number; total: number }) {
+  return (
+    <span className="text-ui tabular-nums text-cms-subtle">
+      <RecordResultCount className="sr-only" count={shown} noun="person" total={total} />
+      <span aria-hidden="true">{shown === total ? `${total} ${total === 1 ? "person" : "people"}` : `${shown} of ${total} people`}</span>
+    </span>
+  );
+}
+
+function PersonDetail({
+  busy,
+  onAction,
+  onBack,
+  onDelete,
+  person
+}: {
+  busy: boolean;
+  onAction: (action: SitePersonAction) => void;
+  onBack: () => void;
+  onDelete: () => void;
+  person: SitePerson;
+}) {
+  const rootRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    rootRef.current?.querySelector<HTMLElement>("[data-record-heading]")?.focus({ preventScroll: true });
+  }, []);
+
+  const sends = emailAction(person);
+  const more: SettingsHeaderMoreItem[] = [];
+  if (sends === "password-reset") more.push({ label: "Send password reset", icon: <KeyRound aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("password-reset") });
+  if (sends === "invite") more.push({ label: "Resend invite", icon: <Send aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("invite") });
+  more.push(
+    person.status === "disabled"
+      ? { label: "Enable account", icon: <CircleCheck aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("enable") }
+      : { label: "Disable account", icon: <Ban aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("disable") }
+  );
+
+  return (
+    <Layout.Root aria-label={person.name} ref={rootRef}>
+      <SettingsHeader
+        action={
+          <a className={buttonVariants({ size: "sm", variant: "normal" })} href={`mailto:${person.email}`}>
+            <Mail aria-hidden="true" size={13} />
+            Email
+          </a>
+        }
+        leading={
+          <span className="xl:hidden">
+            <Tooltip content="Back to people">
+              <BareIconButton aria-label="Back to people" onClick={onBack}>
+                <ArrowLeft size={16} />
+              </BareIconButton>
+            </Tooltip>
+          </span>
+        }
+        more={more}
+        title={person.name}
+      />
+      <ScrollArea className="min-h-0 flex-1">
+        <EditorSection title="Profile">
+          <Details>
+            <Detail label="Name">{person.name}</Detail>
+            <Detail label="Email">{person.email}</Detail>
+            {person.phone ? <Detail label="Phone">{person.phone}</Detail> : null}
+            <Detail label="Joined">{formatDate(person.createdAt)}</Detail>
+          </Details>
+        </EditorSection>
+        <EditorSection title="Sign-in">
+          <Details>
+            <Detail label="Status"><StatusBadge label={personStatusLabels[person.status]} tone={personStatusTones[person.status]} /></Detail>
+            <Detail label="Method">{person.signInMethod ? signInLabels[person.signInMethod] : "Not set up yet"}</Detail>
+            {person.emailVerified === null ? null : <Detail label="Email verified">{person.emailVerified ? "Yes" : "No"}</Detail>}
+            <Detail label="Last signed in"><span className="tabular-nums">{person.lastSignedInAt ? formatDateTime(person.lastSignedInAt) : "Never"}</span></Detail>
+          </Details>
+        </EditorSection>
+        <EditorSection title="Record">
+          <Details>
+            <Detail label="Source">{sourceLabels[person.source]}</Detail>
+            <Detail label="Person ID"><code className="font-mono text-ui">{person.id}</code></Detail>
+          </Details>
+        </EditorSection>
+      </ScrollArea>
+      <Layout.Footer className="h-11 flex-nowrap justify-between gap-3 py-0">
+        <p className="m-0 min-w-0 truncate text-ui text-cms-subtle">Editors can send a password reset but never see or set a password.</p>
+        <Button className="shrink-0" disabled={busy} onClick={onDelete} variant="danger-subtle">
+          <Trash2 aria-hidden="true" size={13} />
+          Delete account
+        </Button>
+      </Layout.Footer>
+    </Layout.Root>
+  );
+}
+
+function Details({ children }: { children: ReactNode }) {
+  return <dl className="m-0 grid grid-cols-[12rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-ui">{children}</dl>;
+}
+
+function Detail({ children, label }: { children: ReactNode; label: string }) {
+  return (
+    <>
+      <dt className="text-cms-muted">{label}</dt>
+      <dd className="m-0 min-w-0 break-words text-cms-text">{children}</dd>
+    </>
+  );
+}
+
+const dateFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" });
+function formatDate(value: string): string {
+  const time = Date.parse(value);
+  return Number.isNaN(time) ? "—" : dateFormat.format(time);
+}
+
+function actionToast(person: SitePerson, action: SitePersonAction, delivery: "email" | "none" | undefined) {
+  if ((action === "password-reset" || action === "invite") && delivery === "none") {
+    return {
+      tone: "warning" as const,
+      title: "Email isn’t set up for this site",
+      description: `Nothing was sent to ${person.email}. Ask whoever runs the site to connect an email provider.`
+    };
+  }
+  switch (action) {
+    case "password-reset":
+      return { tone: "success" as const, title: "Password reset sent", description: `${person.email} gets a link to choose a new password.` };
+    case "invite":
+      return { tone: "success" as const, title: "Invite sent", description: `${person.email} gets a link to set up their account.` };
+    case "disable":
+      return { tone: "success" as const, title: `Disabled ${person.name}`, description: "They can’t sign in until the account is enabled again." };
+    case "enable":
+      return { tone: "success" as const, title: `Enabled ${person.name}`, description: "They can sign in again." };
+  }
+}
+
+function failedTitle(action: SitePersonAction, person: SitePerson): string {
+  switch (action) {
+    case "password-reset":
+      return "Couldn’t send the password reset";
+    case "invite":
+      return "Couldn’t send the invite";
+    case "disable":
+      return `Couldn’t disable ${person.name}`;
+    case "enable":
+      return `Couldn’t enable ${person.name}`;
+  }
+}

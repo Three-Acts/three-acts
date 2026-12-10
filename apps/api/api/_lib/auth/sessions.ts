@@ -17,6 +17,7 @@ import {
   workspacesEnabled
 } from "../workspaces";
 import { getAuthSecret, getTokenTtlSeconds } from "./config";
+import { getIdentityStore } from "./identity-store";
 
 /** Signs a `Session` for `user`, using the configured secret and TTL (see `config.ts`). */
 export function issueSession(user: AuthUser): Session {
@@ -118,6 +119,20 @@ function requireAgencySiteAuth(request: VercelRequest): AuthUser {
 export function requireShopAuth(request: VercelRequest): AuthUser {
   const user = authenticate(request);
   if (!user || user.scope !== "shop") {
+    throw new ApiError(401, "unauthorized", "Sign in required.");
+  }
+  return user;
+}
+
+/**
+ * `requireShopAuth`, plus a check that the account still exists and isn't
+ * disabled, so a session issued before an editor disabled or deleted the
+ * account stops working straight away rather than when it expires.
+ */
+export async function requireActiveShopAuth(request: VercelRequest): Promise<AuthUser> {
+  const user = requireShopAuth(request);
+  const identity = await getIdentityStore().findByEmail(user.email);
+  if (!identity || identity.disabledAt || identity.customerId !== user.customerId) {
     throw new ApiError(401, "unauthorized", "Sign in required.");
   }
   return user;

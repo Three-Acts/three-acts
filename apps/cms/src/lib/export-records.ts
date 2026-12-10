@@ -40,6 +40,9 @@ function exportTimestamp(): string {
   return `${date}-${time}`;
 }
 
-export function exportRecords(collection: CmsCollection, records: CmsRecord[]): void {
-  downloadCsv(`${collection.id}-${exportTimestamp()}.csv`, recordsToCsv(collection, records));
+/** Downloads the records as CSV and returns the file's name. */
+export function exportRecords(collection: CmsCollection, records: CmsRecord[]): string {
+  const fileName = `${collection.id}-${exportTimestamp()}.csv`;
+  downloadCsv(fileName, recordsToCsv(collection, records));
+  return fileName;
 }

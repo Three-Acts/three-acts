@@ -12,6 +12,8 @@ type RecordListPaneProps = {
   onSelectRecord: (recordId: string) => void;
   records: CmsRecord[];
   selectedRecordId: string;
+  /** The header's title when the list is a narrower view than the collection ("Contact"). */
+  title?: string;
 };
 
 // The narrow list pane a record's editor opens beside: the table "collapses"
@@ -22,7 +24,7 @@ type RecordListPaneProps = {
 // list does: the compact StatusBadge (shape + colour, plus the Live marker)
 // at the row's end, the full status in a tooltip on hover or focus, and an
 // accessible description, so the button's name stays the title.
-export function RecordListPane({ collection, onCreate, onSelectRecord, records, selectedRecordId }: RecordListPaneProps) {
+export function RecordListPane({ collection, onCreate, onSelectRecord, records, selectedRecordId, title = collection.label }: RecordListPaneProps) {
   const columnLabel = collection.listColumns[0]?.label ?? "Name";
   const newLabel = `New ${singularize(collection.label)}`;
   const publishable = hasPublishWorkflow(collection);
@@ -31,7 +33,7 @@ export function RecordListPane({ collection, onCreate, onSelectRecord, records, 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <PanelHeader className="justify-between">
-        <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-cms-text">{collection.label}</h1>
+        <h1 className="min-w-0 flex-1 truncate text-title font-semibold text-cms-text">{title}</h1>
         {canCreate(collection) ? (
           <Tooltip content={newLabel}>
             <BareIconButton aria-label={newLabel} onClick={onCreate}>

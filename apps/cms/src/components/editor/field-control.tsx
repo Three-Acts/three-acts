@@ -368,7 +368,7 @@ export function FieldControl(props: FieldControlProps) {
           >
             {readOnlyDisplay(field, shown)}
           </div>
-          <Tooltip content={hint} side="left">
+          <Tooltip align="end" content={hint} side="bottom">
             {/* Inset in the control's trailing slot, centred on its first line. */}
             <span className={cn("absolute right-2.5 inline-flex items-center text-cms-subtle", field.type === "textarea" ? "top-2.5" : "top-1/2 -translate-y-1/2")}>
               <HintIcon aria-hidden="true" size={12} />

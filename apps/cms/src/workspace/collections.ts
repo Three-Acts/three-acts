@@ -76,7 +76,7 @@ export function createCollections(
         ...state,
         error: null,
         collections: { ...state.collections, activeId: collectionId },
-        list: { ...state.list, isLoading: true, search: "", status: "all", sort: "modified-desc", selectionMode: false, selectedIds: new Set(), isImportOpen: false }
+        list: { ...state.list, isLoading: true, search: "", status: "all", sort: "modified-desc", fieldFilter: null, selectionMode: false, selectedIds: new Set(), isImportOpen: false }
       }));
       session.actions.reset();
     }

@@ -1,4 +1,4 @@
-import type { CmsBackend, CmsDataAdapter, CmsStorageAdapter } from "./types";
+import type { CmsBackend, CmsDataAdapter, CmsPeopleAdapter, CmsStorageAdapter } from "./types";
 
 // The mock adapter carries the whole seed dataset; loading it on first use
 // keeps it out of the main bundle whenever the REST backend is selected.
@@ -34,5 +34,7 @@ export const lazyMockCmsBackend: CmsBackend = {
     publishQueued: true,
     setPublishStatus: true
   }),
-  storage: forward<CmsStorageAdapter>((backend) => backend.storage, { uploadAsset: true })
+  storage: forward<CmsStorageAdapter>((backend) => backend.storage, { uploadAsset: true }),
+  // The mock always has people; `!` keeps the forwarder's shape.
+  people: forward<CmsPeopleAdapter>((backend) => backend.people!, { listPeople: true, getPerson: true, deletePerson: true, personAction: true })
 };

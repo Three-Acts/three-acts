@@ -3,20 +3,25 @@ import type { CollectionGroup } from "../workspace/collection-sidebar";
 import type { SiteRailItem } from "./site-rail";
 
 /** The areas of a site, one per rail item. */
-export type SiteArea = "cms" | "pages" | "assets" | "ecommerce" | "settings";
+export type SiteArea = "cms" | "pages" | "assets" | "forms" | "ecommerce" | "people" | "settings";
 
 export const SITE_AREAS: SiteRailItem<SiteArea>[] = [
   { id: "cms", label: "CMS", icon: "rail-database" },
   { id: "pages", label: "Pages", icon: "rail-file" },
   { id: "assets", label: "Assets", icon: "rail-image" },
+  { id: "forms", label: "Forms", icon: "rail-mailbox" },
   { id: "ecommerce", label: "Ecommerce", icon: "rail-basket" },
+  { id: "people", label: "People", icon: "rail-user" },
   { id: "settings", label: "Settings", icon: "rail-gear-six" }
 ];
 
 /** Areas whose panel lists collections and whose main column is the record table. */
-export type CollectionArea = "cms" | "ecommerce";
+export type CollectionArea = "cms" | "ecommerce" | "forms";
 
-export const isCollectionArea = (area: SiteArea): area is CollectionArea => area === "cms" || area === "ecommerce";
+export const isCollectionArea = (area: SiteArea): area is CollectionArea => area === "cms" || area === "ecommerce" || area === "forms";
+
+/** Forms lists one collection, split by its `form` field in the panel. */
+export const FORM_SUBMISSIONS_ID = "form-submissions";
 
 /**
  * Ecommerce shows the shop collections as Sales and Catalogue, with shorter
@@ -33,6 +38,7 @@ const OUTSIDE_PANELS = new Set(["customers", "product-reviews"]);
 /** Which area a collection's records open in; null for collections no panel lists. */
 export function collectionArea(collectionId: string): CollectionArea | null {
   if (ECOMMERCE_IDS.has(collectionId)) return "ecommerce";
+  if (collectionId === FORM_SUBMISSIONS_ID) return "forms";
   if (OUTSIDE_PANELS.has(collectionId)) return null;
   return "cms";
 }
@@ -50,7 +56,7 @@ export function areaGroups(area: CollectionArea, groups: CollectionGroup[]): Col
     })).filter(({ collections }) => collections.length > 0);
   }
   return groups
-    .map(({ group, collections }) => ({ group, collections: collections.filter(({ id }) => collectionArea(id) === "cms") }))
+    .map(({ group, collections }) => ({ group, collections: collections.filter(({ id }) => collectionArea(id) === area) }))
     .filter(({ collections }) => collections.length > 0);
 }
 

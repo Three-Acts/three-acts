@@ -9,7 +9,7 @@ import { autosavesCollection, createRecordSession, type RecordSessionActions, ty
 import { createStore, memoizeOne, type Store } from "./store";
 import type { AutosaveSnapshot } from "./autosave-queue";
 import type { CollectionGroup } from "../components/workspace/collection-sidebar";
-import type { RecordSort, RecordStatusFilter } from "../lib/record-query";
+import type { RecordFieldFilter, RecordSort, RecordStatusFilter } from "../lib/record-query";
 import {
   createInitialState,
   createSelectors,
@@ -20,6 +20,7 @@ import {
   type BulkIssue,
   type FieldError,
   type StatusIssue,
+  type WorkspaceNotice,
   type WorkspaceSelectors,
   type WorkspaceState
 } from "./state";
@@ -47,6 +48,7 @@ export type RecordListView = {
   search: string;
   status: RecordStatusFilter;
   sort: RecordSort;
+  fieldFilter: RecordFieldFilter | null;
   isImportOpen: boolean;
   bulkIssue: BulkIssue | null;
 };
@@ -110,7 +112,7 @@ export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "st
     "reference" in field && field.reference ? referenceLabelFor(backend as CmsBackend, field.reference.collectionId, field.reference.valueField, value) : null
   );
   const setError = (message: string | null) => store.set((state) => (state.error === message ? state : { ...state, error: message }));
-  const setNotice = (message: string | null) => store.set((state) => (state.notice === message ? state : { ...state, notice: message }));
+  const setNotice = (message: WorkspaceNotice | null) => store.set((state) => (state.notice === message ? state : { ...state, notice: message }));
   const refreshCollections = createCollectionsRefresher(store, backend.data, setError);
   const deps = { store, data: backend.data, storage: backend.storage, selectors, setError, setNotice, refreshCollections };
 
@@ -178,6 +180,7 @@ export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "st
       search: listState.search,
       status: listState.status,
       sort: listState.sort,
+      fieldFilter: listState.fieldFilter,
       isImportOpen: listState.isImportOpen,
       bulkIssue: listState.bulkIssue
     })
