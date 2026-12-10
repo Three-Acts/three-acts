@@ -8,7 +8,7 @@ import { recordNoun, singularize } from "../lib/format";
 import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
 import { useCmsBackend } from "../cms/backend-context";
-import { ConfirmDialog, focusRing, ToastProvider, useToast, ViewportBarrier } from "../components/atoms";
+import { ConfirmDialog, focusRing, NavItem, ToastProvider, useToast, ViewportBarrier } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, Toolbar, RecordTable } from "../components/workspace";
 import { SiteRail } from "../components/site/site-rail";
 import { SiteTopBar } from "../components/site/site-top-bar";
@@ -488,13 +488,13 @@ function FormsSidebar() {
   return (
     <SitePanel.Root title="Form submissions">
       <SitePanel.List>
-        <SitePanel.Item active={!fieldFilter} count={ready ? records.length : undefined} onSelect={() => open(null)}>
+        <NavItem active={!fieldFilter} count={ready ? records.length : undefined} onSelect={() => open(null)}>
           All submissions
-        </SitePanel.Item>
+        </NavItem>
         {formOptions(collection).map((form) => (
-          <SitePanel.Item active={fieldFilter?.value === form.value} count={ready ? (counts.get(form.value) ?? 0) : undefined} key={form.value} onSelect={() => open(form.value)}>
+          <NavItem active={fieldFilter?.value === form.value} count={ready ? (counts.get(form.value) ?? 0) : undefined} key={form.value} onSelect={() => open(form.value)}>
             {form.label}
-          </SitePanel.Item>
+          </NavItem>
         ))}
       </SitePanel.List>
     </SitePanel.Root>

@@ -9,7 +9,7 @@ import { checkAnalyticsId, isAnalyticsProvider } from "@three-acts/cms-schema";
 import { formatDateTime } from "../../lib/format";
 import { useSettingsRecord } from "../../hooks/use-settings-record";
 import { SettingsHeader } from "../editor/settings-header";
-import { Button, ConfirmDialog, FormField, ScrollArea, StatusBadge, Textarea } from "../atoms";
+import { Button, ConfirmDialog, FormField, NavItem, ScrollArea, StatusBadge, Textarea } from "../atoms";
 import { EditorSection, FieldControl } from "../editor";
 import { Fact, FactList } from "./fact-list";
 import * as SitePanel from "../site/site-panel";
@@ -417,9 +417,9 @@ function SiteSettingsLayout({
       <SitePanel.Root label="Settings sections" title="Settings">
         <SitePanel.List>
           {SETTINGS_SECTIONS.filter(({ id }) => id !== "redirects" || showRedirects).map((section) => (
-            <SitePanel.Item active={activeSection === section.id} key={section.id} onSelect={() => onSectionChange(section.id)}>
+            <NavItem active={activeSection === section.id} key={section.id} onSelect={() => onSectionChange(section.id)}>
               {section.label}
-            </SitePanel.Item>
+            </NavItem>
           ))}
         </SitePanel.List>
       </SitePanel.Root>

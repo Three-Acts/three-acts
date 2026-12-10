@@ -1,3 +1,4 @@
+import { NavItem } from "../../atoms";
 import type { CmsRecord } from "../../../cms/types";
 import * as SitePanel from "../../site/site-panel";
 import { text } from "./seo";
@@ -17,9 +18,9 @@ export function PageList({ isLoading, onSelect, pages, selectedId }: PageListPro
       {!isLoading && pages.length === 0 ? <SitePanel.Message>No pages yet. Add one for each static route the site renders.</SitePanel.Message> : null}
       <SitePanel.List>
         {pages.map((page) => (
-          <SitePanel.Item active={page.id === selectedId} key={page.id} onSelect={() => onSelect(page.id)}>
+          <NavItem active={page.id === selectedId} key={page.id} onSelect={() => onSelect(page.id)}>
             {text(page.values, "pageName") || "Untitled page"}
-          </SitePanel.Item>
+          </NavItem>
         ))}
       </SitePanel.List>
     </SitePanel.Root>

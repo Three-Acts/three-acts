@@ -14,7 +14,7 @@ import {
   MemberRowSkeleton,
   MemberTable,
   RoleMenu,
-  TabHeader,
+  PageHeader,
   agencyAdminsNote,
   isOnlyAdmin,
   lastActiveLabel,
@@ -204,10 +204,11 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
 
   return (
     <>
-      <TabHeader
+      <PageHeader
         actions={canInvite && state.status !== "error" ? inviteButton("header") : null}
         description={membersSummary(workspaceName, view)}
-        logo={{ name: workspaceName, src: workspace.logoUrl }}
+        kind="tab"
+        mark={{ name: workspaceName, src: workspace.logoUrl }}
         search={state.status === "error" || empty ? undefined : { label: "Find a person", placeholder: "Find a person", query, onQuery: setQuery, disabled: state.status === "loading" }}
         title="Members"
       />

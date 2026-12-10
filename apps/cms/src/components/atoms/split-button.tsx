@@ -2,7 +2,8 @@ import type { ComponentPropsWithRef, ReactElement } from "react";
 import { ChevronDown } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
 import { cn } from "@three-acts/utils";
-import { buttonVariants, popupClass, type ButtonSize, type ButtonVariant } from "./styles";
+import { buttonVariants, type ButtonSize, type ButtonVariant } from "./styles";
+import { MenuItems, MenuPopup } from "./menu";
 import { Button } from "./button";
 
 export type SplitButtonOption = {
@@ -38,22 +39,9 @@ export function SplitButton({ disabled, label, onClick, options, primaryDisabled
         >
           <ChevronDown size={12} />
         </Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Positioner align="end" className="z-60 outline-none" sideOffset={4}>
-            <Menu.Popup className={cn(popupClass, "min-w-46 p-1 text-ui")}>
-              {options.map((option) => (
-                <Menu.Item
-                  className="flex cursor-default items-center rounded-cms-sm px-2 py-1.5 outline-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-cms-raised"
-                  disabled={option.disabled}
-                  key={option.label}
-                  onClick={option.onSelect}
-                >
-                  {option.label}
-                </Menu.Item>
-              ))}
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
+        <MenuPopup className="min-w-46">
+          <MenuItems items={options} />
+        </MenuPopup>
       </Menu.Root>
     </div>
   );
@@ -79,22 +67,9 @@ export function MenuButton({ align = "end", className, disabled, label, options,
         {label}
         <ChevronDown size={13} />
       </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner align={align} className="z-60 outline-none" sideOffset={4}>
-          <Menu.Popup className={cn(popupClass, "min-w-46 p-1 text-ui")}>
-            {options.map((option) => (
-              <Menu.Item
-                className="flex cursor-default items-center rounded-cms-sm px-2 py-1.5 outline-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-cms-raised"
-                disabled={option.disabled}
-                key={option.label}
-                onClick={option.onSelect}
-              >
-                {option.label}
-              </Menu.Item>
-            ))}
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
+      <MenuPopup align={align} className="min-w-46">
+        <MenuItems items={options} />
+      </MenuPopup>
     </Menu.Root>
   );
 }

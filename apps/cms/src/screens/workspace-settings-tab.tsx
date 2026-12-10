@@ -11,7 +11,7 @@ import {
   LOGO_RULE,
   RETRY_COPY,
   SettingsSkeleton,
-  TabHeader,
+  PageHeader,
   WORKSPACE_SETTINGS_FIELDS,
   addressDescription,
   addressTakenMessage,
@@ -202,12 +202,13 @@ export function WorkspaceSettingsTab({ agency, failed: directoryFailed, navigate
 
   return (
     <>
-      <TabHeader
+      <PageHeader
         actions={(canEdit || !workspace) && !directoryFailed ? (
           <Button disabled={!dirty || busy} form={formId} type="submit" variant="primary">{saving ? "Saving…" : "Save changes"}</Button>
         ) : null}
         description={workspace?.name}
-        logo={directoryFailed ? undefined : { name: workspace?.name, src: workspace?.logoUrl }}
+        kind="tab"
+        mark={directoryFailed ? undefined : { name: workspace?.name, src: workspace?.logoUrl }}
         status={directoryFailed ? undefined : status}
         title="Settings"
       />

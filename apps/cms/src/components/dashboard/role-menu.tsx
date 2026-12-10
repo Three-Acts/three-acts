@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Menu } from "@base-ui/react/menu";
 import { Check } from "lucide-react";
 import { cn } from "@three-acts/utils";
-import { popupClass } from "../atoms";
+import { menuItemClass, MenuPopup } from "../atoms";
 
 export type RoleOption<T extends string> = {
   value: T;
@@ -38,39 +38,35 @@ export function RoleMenu<T extends string>({ anchor, label, onClose, onSelect, o
   const shownValue = value ?? last.value;
   return (
     <Menu.Root onOpenChange={(next) => !next && onClose()} open={open}>
-      <Menu.Portal>
-        <Menu.Positioner align="start" anchor={anchor ?? last.anchor} className="z-60 outline-none" sideOffset={4}>
-          <Menu.Popup aria-label={label} className={cn(popupClass, "w-77.5 p-1")}>
-            <Menu.RadioGroup
-              onValueChange={(next: T) => {
-                if (next !== shownValue) onSelect(next);
-              }}
-              value={shownValue ?? null}
+      <MenuPopup align="start" anchor={anchor ?? last.anchor} aria-label={label} className="w-77.5">
+        <Menu.RadioGroup
+          onValueChange={(next: T) => {
+            if (next !== shownValue) onSelect(next);
+          }}
+          value={shownValue ?? null}
+        >
+          {options.map((option) => (
+            <Menu.RadioItem
+              className={cn(menuItemClass, "items-start p-2")}
+              closeOnClick
+              disabled={option.disabled}
+              key={option.value}
+              value={option.value}
             >
-              {options.map((option) => (
-                <Menu.RadioItem
-                  className="flex cursor-default items-start gap-2 rounded-cms-sm p-2 outline-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-cms-raised"
-                  closeOnClick
-                  disabled={option.disabled}
-                  key={option.value}
-                  value={option.value}
-                >
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="flex items-center gap-1.5 text-field text-cms-text">
-                      <span aria-hidden="true" className="grid size-3.5 place-items-center text-cms-muted">{option.icon}</span>
-                      {option.label}
-                    </span>
-                    <span className="text-ui text-cms-subtle">{option.description}</span>
-                  </span>
-                  <Menu.RadioItemIndicator className="mt-0.5 text-cms-accent">
-                    <Check aria-hidden="true" size={13} />
-                  </Menu.RadioItemIndicator>
-                </Menu.RadioItem>
-              ))}
-            </Menu.RadioGroup>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="flex items-center gap-1.5 text-field text-cms-text">
+                  <span aria-hidden="true" className="grid size-3.5 place-items-center text-cms-muted">{option.icon}</span>
+                  {option.label}
+                </span>
+                <span className="text-ui text-cms-subtle">{option.description}</span>
+              </span>
+              <Menu.RadioItemIndicator className="mt-0.5 text-cms-accent">
+                <Check aria-hidden="true" size={13} />
+              </Menu.RadioItemIndicator>
+            </Menu.RadioItem>
+          ))}
+        </Menu.RadioGroup>
+      </MenuPopup>
     </Menu.Root>
   );
 }

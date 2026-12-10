@@ -98,18 +98,20 @@ export const buttonVariants = cv({
     "disabled:cursor-not-allowed data-disabled:cursor-not-allowed",
     focusRing
   ],
+  // A trigger whose menu or popover is open shows its pressed state (Figma State=Pressed). Keyed on
+  // aria-expanded, which menu and popover triggers set and tooltip triggers do not.
   variants: {
     variant: {
       // Raised, so a normal button still reads on a surface-filled card; hover lifts one step further.
-      normal: [`bg-cms-raised text-cms-text hover:bg-cms-elevated ${controlShadow}`, ...filledDisabled],
+      normal: [`bg-cms-raised text-cms-text hover:bg-cms-elevated aria-expanded:bg-cms-elevated ${controlShadow}`, ...filledDisabled],
       // The signature: light text on the accent. The accent means "you can act here".
-      primary: [`bg-cms-accent text-cms-accent-ink hover:bg-cms-accent-hover active:bg-cms-accent-press ${controlShadow}`, ...filledDisabled],
+      primary: [`bg-cms-accent text-cms-accent-ink hover:bg-cms-accent-hover active:bg-cms-accent-press aria-expanded:bg-cms-accent-press ${controlShadow}`, ...filledDisabled],
       // A deeper red than the coral `text-cms-danger`, so white text clears AA (see theme.css).
-      danger: [`bg-cms-danger-fill text-cms-accent-ink hover:bg-cms-danger-fill-hover active:bg-cms-danger-fill-press ${controlShadow}`, ...filledDisabled],
+      danger: [`bg-cms-danger-fill text-cms-accent-ink hover:bg-cms-danger-fill-hover active:bg-cms-danger-fill-press aria-expanded:bg-cms-danger-fill-press ${controlShadow}`, ...filledDisabled],
       // Quiet destructive action: looks like a normal button until hovered or pressed, then turns
       // red. For deletes that already confirm, where a resting red button would pull focus.
       "danger-subtle": [`bg-cms-raised text-cms-text hover:bg-cms-danger-fill hover:text-cms-accent-ink active:bg-cms-danger-fill-press active:text-cms-accent-ink ${controlShadow}`, ...filledDisabled],
-      ghost: ["bg-transparent text-cms-muted hover:bg-cms-raised hover:text-cms-text disabled:bg-transparent disabled:text-cms-subtle data-disabled:bg-transparent data-disabled:text-cms-subtle"]
+      ghost: ["bg-transparent text-cms-muted hover:bg-cms-raised hover:text-cms-text aria-expanded:bg-cms-raised aria-expanded:text-cms-text disabled:bg-transparent disabled:text-cms-subtle data-disabled:bg-transparent data-disabled:text-cms-subtle"]
     },
     size: {
       // Exact heights from the control tokens (theme.css). Every button in the
@@ -189,7 +191,7 @@ export const frameInputClass = "min-h-6.5 min-w-0 flex-1 self-stretch bg-transpa
 
 /** Square adornment button inside `inputFrameClass` (link type, new tab): flush with the frame, inset ring. */
 export const frameButtonClass = cn(
-  "flex shrink-0 items-center justify-center gap-0.5 self-stretch text-cms-muted transition-colors hover:bg-cms-raised hover:text-cms-text data-popup-open:bg-cms-raised data-popup-open:text-cms-text disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-w-10",
+  "flex shrink-0 items-center justify-center gap-0.5 self-stretch text-cms-muted transition-colors hover:bg-cms-raised hover:text-cms-text aria-expanded:bg-cms-raised aria-expanded:text-cms-text disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-w-10",
   insetFocusRing
 );
 

@@ -7,7 +7,7 @@ import { cn } from "@three-acts/utils";
 import type { CmsField, CmsRecordValue, ImageGalleryField, PublishStatus } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { canCreate, getRecordTitle, hasPublishWorkflow, isEditable } from "../../lib/records";
-import { BareIconButton, Bar, Button, buttonVariants, ConfirmDialog, focusRing, popupClass, showsLiveMarker, SplitButton, StatusPill, Tooltip, useToast, type ToastOptions } from "../atoms";
+import { BareIconButton, Bar, Button, buttonVariants, ConfirmDialog, focusRing, MenuItems, MenuPopup, showsLiveMarker, SplitButton, StatusPill, Tab, Tooltip, useToast, type ToastOptions } from "../atoms";
 import { WorkspaceContext } from "../../workspace/controller";
 import type { RecordSessionView } from "../../workspace/controller";
 import { useNavigationGuard, useOptionalNavigationGuard } from "../../workspace/navigation";
@@ -642,21 +642,9 @@ export function PublishActions() {
       <Menu.Trigger aria-label="More publish options" className={cn(buttonVariants({ variant: "normal" }), "px-1.5")} disabled={disabled}>
         <MoreHorizontal aria-hidden="true" size={15} />
       </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner align="end" className="z-60 outline-none" sideOffset={4}>
-          <Menu.Popup className={cn(popupClass, "min-w-46 p-1 text-ui")}>
-            {options.map((option) => (
-              <Menu.Item
-                className="flex cursor-default items-center rounded-cms-sm px-2 py-1.5 outline-none data-highlighted:bg-cms-raised"
-                key={option.label}
-                onClick={option.onSelect}
-              >
-                {option.label}
-              </Menu.Item>
-            ))}
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
+      <MenuPopup className="min-w-46">
+        <MenuItems items={options} />
+      </MenuPopup>
     </Menu.Root>
     </div>
   );
@@ -931,11 +919,6 @@ export function Preview() {
   );
 }
 
-const tabClass = cn(
-  "inline-flex h-6 pointer-coarse:min-h-10 items-center gap-1.5 rounded-cms px-2 text-ui text-cms-muted transition-colors hover:bg-cms-surface data-active:bg-cms-raised data-active:text-cms-text",
-  focusRing
-);
-
 /**
  * The scrolling body: fields and details by default, with Write / Preview
  * tabs whenever the collection declares a registry `preview`.
@@ -959,8 +942,8 @@ export function Content({ children }: { children?: ReactNode }) {
   return (
     <Tabs.Root className="flex min-h-0 flex-1 flex-col" onValueChange={(value) => setView(String(value))} value={view}>
       <Bar className="gap-1" render={<Tabs.List aria-label="Editor view" />}>
-        <Tabs.Tab className={tabClass} value="write"><PenLine aria-hidden="true" size={13} />Write</Tabs.Tab>
-        <Tabs.Tab className={tabClass} value="preview"><Eye aria-hidden="true" size={13} />Preview</Tabs.Tab>
+        <Tab render={<Tabs.Tab value="write" />} variant="pill"><PenLine aria-hidden="true" size={13} />Write</Tab>
+        <Tab render={<Tabs.Tab value="preview" />} variant="pill"><Eye aria-hidden="true" size={13} />Preview</Tab>
       </Bar>
       <Tabs.Panel className={tabPanelClass} value="write"><Layout.Body>{body}</Layout.Body></Tabs.Panel>
       <Tabs.Panel className={tabPanelClass} tabIndex={-1} value="preview"><Layout.Body><Preview /></Layout.Body></Tabs.Panel>

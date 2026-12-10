@@ -10,7 +10,7 @@ import {
   KEPT_COPY,
   SETTINGS_FIELDS,
   SettingsSkeleton,
-  TabHeader,
+  PageHeader,
   changedFields,
   discardCopy,
   fieldsNeedFixing,
@@ -134,11 +134,12 @@ export default function AgencySettingsTab({ agency, me, onLeaveGuard }: AgencySe
 
   return (
     <>
-      <TabHeader
+      <PageHeader
         actions={canEdit && state.status !== "error" ? (
           <Button disabled={!dirty || saving} form={formId} type="submit" variant="primary">{saving ? "Saving…" : "Save changes"}</Button>
         ) : null}
         description={ready?.saved.name ?? me.agency.name}
+        kind="tab"
         status={state.status === "error" ? undefined : status}
         title="Settings"
       />

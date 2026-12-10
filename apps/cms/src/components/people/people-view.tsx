@@ -6,7 +6,7 @@ import { describeCmsError } from "../../cms/errors";
 import type { CmsPeopleAdapter, CmsRecordValue, SitePerson, SitePersonAction, SitePersonImport } from "../../cms/types";
 import { exportRecords } from "../../lib/export-records";
 import { formatDateTime } from "../../lib/format";
-import { BareIconButton, Button, ConfirmDialog, ScrollArea, StatusBadge, Tooltip, useToast } from "../atoms";
+import { BareIconButton, Button, ConfirmDialog, NavItem, ScrollArea, StatusBadge, Tooltip, useToast } from "../atoms";
 import { buttonVariants } from "../atoms/styles";
 import { EditorSection } from "../editor/editor-section";
 import * as Layout from "../editor/record-editor-layout";
@@ -257,7 +257,7 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
       <SitePanel.Root title="People">
         <SitePanel.List>
           {peopleFilters.map((entry) => (
-            <SitePanel.Item
+            <NavItem
               active={filter === entry.id}
               count={people ? counts[entry.id] : undefined}
               key={entry.id}
@@ -269,7 +269,7 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
               }}
             >
               {entry.label}
-            </SitePanel.Item>
+            </NavItem>
           ))}
         </SitePanel.List>
       </SitePanel.Root>
