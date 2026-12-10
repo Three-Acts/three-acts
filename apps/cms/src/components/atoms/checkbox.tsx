@@ -9,9 +9,11 @@ type CheckboxProps = {
   className?: string;
   indeterminate?: boolean;
   onChange: (checked: boolean) => void;
+  /** -1 for a pointer shortcut that duplicates a keyboard path (a card's select box). */
+  tabIndex?: number;
 };
 
-export function Checkbox({ ariaLabel, checked, className, indeterminate, onChange }: CheckboxProps) {
+export function Checkbox({ ariaLabel, checked, className, indeterminate, onChange, tabIndex }: CheckboxProps) {
   return (
     <BaseCheckbox.Root
       aria-label={ariaLabel}
@@ -25,6 +27,7 @@ export function Checkbox({ ariaLabel, checked, className, indeterminate, onChang
       )}
       indeterminate={indeterminate}
       onCheckedChange={(value) => onChange(value === true)}
+      tabIndex={tabIndex}
     >
       <BaseCheckbox.Indicator className="flex">
         {indeterminate ? <Minus size={11} strokeWidth={3} /> : <Check size={11} strokeWidth={3} />}

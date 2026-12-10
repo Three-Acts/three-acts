@@ -21,6 +21,7 @@ const SiteSettingsView = lazy(() => import("../components/settings").then((modul
 const PageSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.PageSettingsView })));
 const ImportScreen = lazy(() => import("../components/import").then((module) => ({ default: module.ImportScreen })));
 const EditorPane = lazy(() => import("./editor-pane"));
+const AssetsView = lazy(() => import("../components/assets/assets-view").then((module) => ({ default: module.AssetsView })));
 
 const editorFallback = (
   <div aria-busy="true" className="grid min-w-0 flex-1 place-items-center bg-cms-bg p-8 text-center">
@@ -35,6 +36,7 @@ import { NavigationGuardProvider, useNavigationGuard } from "../workspace/naviga
 // collection summaries finish loading.
 const availableAreas = SITE_AREAS.filter(({ id }) => {
   if (id === "pages") return collectionRegistry.some((collection) => collection.settingsView === "pages");
+  if (id === "assets") return collectionRegistry.some((collection) => collection.settingsView === "media");
   if (id === "settings") return collectionRegistry.some((collection) => collection.settingsView === "site");
   if (id === "ecommerce") return collectionRegistry.some((collection) => !collection.settingsView && collectionArea(collection.id) === "ecommerce");
   return true;
@@ -133,7 +135,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   const redirectRulesCollection = settingsCollections.find((collection) => collection.settingsView === "redirects");
   const mediaCollection = settingsCollections.find((collection) => collection.settingsView === "media");
   const pageSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "pages");
-  const settingsCollection = area === "settings" ? siteSettingsCollection : area === "pages" ? pageSettingsCollection : undefined;
+  const settingsCollection = area === "settings" ? siteSettingsCollection : area === "pages" ? pageSettingsCollection : area === "assets" ? mediaCollection : undefined;
   const collectionView = isCollectionArea(area);
 
   // The publish pipeline flips queued records to published server-side, so
@@ -236,7 +238,9 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
           // Pages and Settings bring their own panel (the page list, the settings sections).
           <main className="relative flex min-h-0 min-w-0 flex-1">
             <Suspense fallback={settingsFallback}>
-            {area === "pages" ? (
+            {area === "assets" ? (
+              <AssetsView collection={settingsCollection} key={settingsCollection.id} />
+            ) : area === "pages" ? (
               <PageSettingsView
                 collection={settingsCollection}
                 key={`${settingsCollection.id}-${settingsRevision}`}
@@ -247,7 +251,6 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
               <SiteSettingsView
                 collection={settingsCollection}
                 key={`${settingsCollection.id}-${settingsRevision}`}
-                mediaCollection={mediaCollection}
                 onDirtyChange={setSettingsDirty}
                 onSaved={actions.collections.refresh}
                 redirectCollection={redirectRulesCollection}

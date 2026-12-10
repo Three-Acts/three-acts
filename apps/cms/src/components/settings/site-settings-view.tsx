@@ -11,7 +11,6 @@ import { SettingsHeader } from "../editor/settings-header";
 import { Button, ConfirmDialog, focusRing, forcedCurrentClass, FormField, PanelHeader, ScrollArea, StatusBadge, Textarea } from "../atoms";
 import { DetailRow, EditorSection, FieldControl } from "../editor";
 import type { SettingsViewProps } from "./index";
-import { MediaSettingsView } from "./redirect-settings-view";
 import { RedirectSettingsView } from "./redirect-settings-view";
 
 /** Field keys per section, in display order. Unknown keys are skipped; unlisted fields land in "Other". */
@@ -24,10 +23,10 @@ const SECTIONS: Array<{ title: string; keys: string[] }> = [
 
 const SCHEMA_KEY = "schemaMarkup";
 const HIDDEN_KEYS = new Set(["titleTemplate"]);
-type SiteSection = "general" | "redirects" | "media";
+type SiteSection = "general" | "redirects";
 const ignoreDirtyChange = () => {};
 
-export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectCollection, mediaCollection }: SettingsViewProps) {
+export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectCollection }: SettingsViewProps) {
   const { data } = useCmsBackend();
   const settingsRecord = useSettingsRecord({ collection, onDirtyChange: ignoreDirtyChange, onSaved });
   const { draft, isDirty, lastSaved, load, reportError, save, updateValue, uploadAsset, uploadGallery, uploadGalleryItem, uploadingField } = settingsRecord;
@@ -57,7 +56,6 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
   const layoutProps = {
     activeSection,
     onSectionChange: handleSectionChange,
-    showMedia: Boolean(mediaCollection),
     showRedirects: Boolean(redirectCollection),
     navigationGuard: (
       <ConfirmDialog
@@ -108,14 +106,6 @@ export function SiteSettingsView({ collection, onDirtyChange, onSaved, redirectC
     return (
       <SiteSettingsLayout {...layoutProps}>
         <RedirectSettingsView collection={redirectCollection} onDirtyChange={setNestedDirty} onSaved={onSaved} />
-      </SiteSettingsLayout>
-    );
-  }
-
-  if (activeSection === "media" && mediaCollection) {
-    return (
-      <SiteSettingsLayout {...layoutProps}>
-        <MediaSettingsView collection={mediaCollection} onDirtyChange={setNestedDirty} onSaved={onSaved} />
       </SiteSettingsLayout>
     );
   }
@@ -315,14 +305,12 @@ function SiteSettingsLayout({
   children,
   navigationGuard,
   onSectionChange,
-  showMedia,
   showRedirects
 }: {
   activeSection: SiteSection;
   children: ReactNode;
   navigationGuard: ReactNode;
   onSectionChange: (section: SiteSection) => void;
-  showMedia: boolean;
   showRedirects: boolean;
 }) {
   return (
@@ -348,16 +336,6 @@ function SiteSettingsLayout({
               type="button"
             >
               Redirects
-            </button>
-          ) : null}
-          {showMedia ? (
-            <button
-              aria-current={activeSection === "media" ? "page" : undefined}
-              className={cn("min-h-7 pointer-coarse:min-h-10 rounded-cms px-2 py-1 text-left text-ui", focusRing, activeSection === "media" ? cn("bg-cms-raised font-medium text-cms-text", forcedCurrentClass) : "text-cms-muted hover:bg-cms-surface hover:text-cms-text")}
-              onClick={() => onSectionChange("media")}
-              type="button"
-            >
-              Media
             </button>
           ) : null}
         </nav>

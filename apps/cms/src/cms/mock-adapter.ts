@@ -316,7 +316,7 @@ export const mockCmsBackend: CmsBackend = {
         throw new CmsError("validation", `${field.label} does not accept this file type.`);
       }
       if (file.size <= 0 || file.size > MAX_ASSET_UPLOAD_BYTES) {
-        throw new CmsError("validation", `File exceeds the ${MAX_ASSET_UPLOAD_BYTES} byte upload limit.`);
+        throw new CmsError("validation", `File exceeds the ${MAX_ASSET_UPLOAD_BYTES / (1024 * 1024)} MiB upload limit.`);
       }
 
       const bucket = (field as { bucket: string }).bucket;

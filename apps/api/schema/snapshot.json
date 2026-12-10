@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-07T14:53:57.220Z",
+  "generatedAt": "2026-12-09T14:42:38.762Z",
   "tables": {
     "articles": {
       "collectionId": "articles",
@@ -1645,6 +1645,18 @@
           "kind": "field",
           "fieldType": "asset",
           "fieldKey": "file"
+        },
+        "file_type": {
+          "type": "text",
+          "kind": "field",
+          "fieldType": "text",
+          "fieldKey": "fileType"
+        },
+        "file_size": {
+          "type": "numeric",
+          "kind": "field",
+          "fieldType": "number",
+          "fieldKey": "fileSize"
         },
         "uploaded_at": {
           "type": "timestamptz",
