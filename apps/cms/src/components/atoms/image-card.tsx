@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { DragEvent, KeyboardEvent } from "react";
 import { Field } from "@base-ui/react/field";
 import { Image as ImageIcon } from "lucide-react";
 import type { ImageValue } from "../../cms/types";
@@ -23,27 +22,16 @@ type ImageCardProps = {
   onRejected?: () => void;
   /** Id for the replace file input; required when `onReplace` is set. */
   replaceInputId?: string;
-  /** Gallery reorder: the whole card is natively draggable, no handle. */
-  draggable?: boolean;
-  isDragging?: boolean;
-  isDropTarget?: boolean;
-  onDragStart?: (event: DragEvent<HTMLElement>) => void;
-  onDragOver?: (event: DragEvent<HTMLElement>) => void;
-  onDrop?: (event: DragEvent<HTMLElement>) => void;
-  onDragEnd?: () => void;
-  onMoveKeyDown?: (event: KeyboardEvent<HTMLElement>) => void;
-  /** Accessible position label, e.g. "Image 2 of 5". */
-  positionLabel?: string;
-  /** What Replace and Delete act on, e.g. "cover image" or "image 2 of 5". */
+  /** What Replace and Delete act on, e.g. "cover image". */
   object?: string;
   /** The control's `RejectedNote` id while a refused file is shown; describes Replace. */
   rejectedNoteId?: string;
 };
 
 /**
- * Single image / gallery item card, composed from `AssetTile` pieces: a
- * proportion-preserving preview left, filename + resolution/size meta + alt
- * caption + Replace and quiet Delete right. Gallery drag/keyboard ride on `AssetTile.Root`.
+ * Single image card, composed from `AssetTile` pieces: a proportion-preserving
+ * preview left, filename + resolution/size meta + alt caption + Replace and
+ * quiet Delete right.
  */
 export function ImageCard({
   image,
@@ -56,15 +44,6 @@ export function ImageCard({
   onDelete,
   onRejected,
   replaceInputId,
-  draggable,
-  isDragging,
-  isDropTarget,
-  onDragStart,
-  onDragOver,
-  onDrop,
-  onDragEnd,
-  onMoveKeyDown,
-  positionLabel,
   object = "image",
   rejectedNoteId
 }: ImageCardProps) {
@@ -82,18 +61,7 @@ export function ImageCard({
   const canDelete = Boolean(onDelete) && !readOnly;
 
   return (
-    <AssetTile.Root
-      label={positionLabel ? `${positionLabel}: ${fileName}` : fileName}
-      stackOnNarrow
-      draggable={draggable}
-      isDragging={isDragging}
-      isDropTarget={isDropTarget}
-      onDragStart={onDragStart}
-      onDragOver={onDragOver}
-      onDrop={onDrop}
-      onDragEnd={onDragEnd}
-      onMoveKeyDown={onMoveKeyDown}
-    >
+    <AssetTile.Root label={fileName} stackOnNarrow>
       <AssetTile.Preview aspectRatio={aspectRatio}>
         {mediaFailed ? (
           <AssetTile.Icon>

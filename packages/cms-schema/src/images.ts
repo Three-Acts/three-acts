@@ -208,6 +208,24 @@ export function moveImageItem(items: readonly ImageValue[], fromIndex: number, t
  * (JSON) or legacy (plain URL) form. The public site build reads cover
  * images through this so old rows keep rendering after the field conversion.
  */
+/**
+ * Swaps in a replacement for the gallery image that was at `original.index`
+ * with `original.src` when the upload started. The gallery may have been
+ * reordered or trimmed since, so the image is found by its file (the copy
+ * nearest its old position when it appears twice); its alt text is kept.
+ * Returns null when that image is no longer in the gallery.
+ */
+export function replaceGalleryItem(items: readonly ImageValue[], original: { index: number; src: string }, replacement: ImageValue): ImageValue[] | null {
+  let target = -1;
+  items.forEach((item, index) => {
+    if (item.src === original.src && (target === -1 || Math.abs(index - original.index) < Math.abs(target - original.index))) target = index;
+  });
+  if (target === -1) return null;
+  const next = [...items];
+  next[target] = { ...replacement, alt: items[target].alt };
+  return next;
+}
+
 export function imageSrc(raw: unknown): string {
   return parseImageValue(raw)?.src ?? "";
 }

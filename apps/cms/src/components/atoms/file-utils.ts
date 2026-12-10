@@ -90,3 +90,14 @@ export function assetObjectName(fieldLabel: string | undefined, noun: string): s
   const phrase = /^[A-Z][a-z]/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label;
   return phrase.toLowerCase().split(/\s+/).includes(noun) ? phrase : `${phrase} ${noun}`;
 }
+
+export type NaturalSize = { width: number; height: number };
+
+/** "JPG · 1600 × 1200 · 240 KB": the file type, dimensions and size, whichever are known. */
+export function imageMetaLine(image: ImageValue, naturalSize?: NaturalSize | null): string {
+  const fileName = fileNameFromImage(image);
+  const extension = /\.([a-z0-9]+)$/i.exec(fileName)?.[1]?.toUpperCase();
+  const width = image.width ?? naturalSize?.width;
+  const height = image.height ?? naturalSize?.height;
+  return [extension, width && height ? `${width} × ${height}` : null, image.size !== undefined ? formatFileSize(image.size) : null].filter(Boolean).join(" · ");
+}

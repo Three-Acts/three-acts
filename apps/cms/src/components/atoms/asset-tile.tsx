@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import type { DragEvent, KeyboardEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { RefreshCw, Trash2 } from "lucide-react";
 import { cn } from "@three-acts/utils";
 import { Button } from "./button";
@@ -10,45 +10,16 @@ type RootProps = {
   children: ReactNode;
   label: string;
   stackOnNarrow?: boolean;
-  draggable?: boolean;
-  isDragging?: boolean;
-  isDropTarget?: boolean;
-  onDragStart?: (event: DragEvent<HTMLElement>) => void;
-  onDragOver?: (event: DragEvent<HTMLElement>) => void;
-  onDrop?: (event: DragEvent<HTMLElement>) => void;
-  onDragEnd?: () => void;
-  onMoveKeyDown?: (event: KeyboardEvent<HTMLElement>) => void;
 };
 
-function Root({
-  children,
-  label,
-  stackOnNarrow,
-  draggable,
-  isDragging,
-  isDropTarget,
-  onDragStart,
-  onDragOver,
-  onDrop,
-  onDragEnd,
-  onMoveKeyDown
-}: RootProps) {
+function Root({ children, label, stackOnNarrow }: RootProps) {
   return (
     <article
       aria-label={label}
       className={cn(
-        "grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-2 rounded-cms border border-cms-track bg-cms-surface p-2 transition-opacity",
-        stackOnNarrow && "max-[520px]:grid-cols-1",
-        isDragging && "opacity-50",
-        isDropTarget && "border-cms-accent"
+        "grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-2 rounded-cms border border-cms-track bg-cms-surface p-2",
+        stackOnNarrow && "max-[520px]:grid-cols-1"
       )}
-      draggable={draggable}
-      onDragEnd={onDragEnd}
-      onDragOver={onDragOver}
-      onDragStart={onDragStart}
-      onDrop={onDrop}
-      onKeyDown={onMoveKeyDown}
-      tabIndex={draggable ? 0 : undefined}
     >
       {children}
     </article>
@@ -181,8 +152,8 @@ export function rejectedNoteId(inputId: string) {
 /**
  * Composable populated-asset tile: the square-left/details-right card the
  * single image, video, and file controls all share. Callers compose only
- * the pieces they need — `ImageCard` keeps `Caption` (alt text) and the
- * gallery keeps whole-card drag/keyboard via `Root`, while video/file use
+ * the pieces they need — `ImageCard` keeps `Caption` (alt text) and
+ * `Replace`/`Delete` also serve the gallery's image menu, while video/file use
  * `Icon` + `OpenLink` and no `Caption`.
  */
 export const AssetTile = {
