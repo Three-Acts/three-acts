@@ -2,6 +2,7 @@
 // can use. Controls only the record editor and settings screens render live
 // in "./editor", so their Base UI parts (NumberField, Switch) and the media
 // controls stay out of the initial bundle and load with the editor chunk.
+export { Avatar } from "./avatar";
 export { Button } from "./button";
 export { IconButton } from "./icon-button";
 export { BareIconButton } from "./bare-icon-button";
@@ -12,6 +13,7 @@ export { FormField } from "./form-field";
 export { Modal } from "./modal";
 export { PanelHeader } from "./panel-header";
 export { ScrollArea } from "./scroll-area";
+export { Skeleton } from "./skeleton";
 export { SplitButton, MenuButton, type SplitButtonOption, type MenuButtonOption } from "./split-button";
 export { FrameInput, Input, InputFrame } from "./input";
 export { Textarea } from "./textarea";

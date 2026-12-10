@@ -1,0 +1,16 @@
+import type { MouseEvent } from "react";
+
+export type Navigate = (href: string) => void;
+
+/**
+ * An `<a>`'s click handler that keeps a plain click inside the dashboard
+ * (history, no reload) and leaves modified clicks — new tab, new window — to
+ * the browser.
+ */
+export function linkClick(href: string, navigate: Navigate) {
+  return (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(href);
+  };
+}

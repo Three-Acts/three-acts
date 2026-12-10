@@ -75,3 +75,21 @@ export function normalizeDateTime(value: unknown): string {
 export function singularize(label: string) {
   return label.endsWith("s") ? label.slice(0, -1) : label;
 }
+
+/** A website address as people say it: "cedarhouse.example", without the scheme, path or www. */
+export function websiteHost(siteUrl: string): string {
+  try {
+    return new URL(siteUrl).host.replace(/^www\./, "");
+  } catch {
+    return siteUrl;
+  }
+}
+
+/** Up to two initials: the first letters of the first and last words. */
+export function initials(name: string): string {
+  const words = name.trim().split(/[\s@._-]+/).filter((word) => /\p{L}|\p{N}/u.test(word));
+  if (!words.length) return "?";
+  const first = Array.from(words[0])[0] ?? "";
+  const last = words.length > 1 ? Array.from(words[words.length - 1])[0] ?? "" : "";
+  return (first + last).toUpperCase();
+}

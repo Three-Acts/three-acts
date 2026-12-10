@@ -103,6 +103,7 @@
   --spacing-select-col: 2.25rem; /* table selection checkbox column (36px) */
   --spacing-col-min: 8.75rem; /* default table column minimum (140px) */
   --spacing-modal-max-h: 85vh;
+  --container-directory: 64.375rem; /* the workspace and site directory: three 338px cards and two 8px gaps (1030px) */
   --container-viewport: calc(100vw - 3rem); /* centred dialogs keep a 1.5rem gutter */
   --container-viewport-tight: calc(100vw - 1.75rem); /* toast stack gutter */
 

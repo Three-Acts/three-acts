@@ -36,6 +36,14 @@ const availableTabs: WorkspaceTab[] = [
   ...(collectionRegistry.some((collection) => collection.settingsView === "pages") ? (["page-settings"] as const) : [])
 ];
 
+/** The tab a link asked for (`#site-settings`), once; the hash is cleared so a reload opens the records. */
+function openingTab(): WorkspaceTab {
+  const requested = window.location.hash.slice(1);
+  if (!requested) return "cms";
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  return availableTabs.find((tab) => tab === requested) ?? "cms";
+}
+
 /** Below `lg` an open record lets the top bar and collection picker scroll away (only the record header stays pinned). */
 const NARROW_QUERY = "(max-width: 1023px)";
 function subscribeNarrow(onChange: () => void) {
@@ -100,7 +108,8 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   const settingsCollections = useCollections(selectSettingsCollections);
   const selectedRecordId = useRecordSession(selectSelectedId);
   const hasRecord = useRecordSession(selectHasRecord);
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>("cms");
+  // The dashboard's "Site settings" opens a site with `#site-settings`.
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(() => openingTab());
   const narrow = useNarrowViewport();
   // Editing on a small screen: the page scrolls as one, so chrome above the record header scrolls away.
   const scrollAway = narrow && activeTab === "cms" && Boolean(selectedRecordId);
