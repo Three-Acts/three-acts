@@ -1,5 +1,5 @@
-import { collectionRegistry, isPermanentRedirectCode, parseImageValue, parseSchemaMarkup, type CmsRecord, type CmsRecordValue } from "@three-acts/cms-schema";
-import type { Article, ArticleCategory, Author, Faq, ImageRef, PageSettings, RedirectRule, SiteSettings, Testimonial } from "./models";
+import { checkAnalyticsId, collectionRegistry, isAnalyticsProvider, isPermanentRedirectCode, parseImageValue, parseSchemaMarkup, type CmsRecord, type CmsRecordValue } from "@three-acts/cms-schema";
+import type { Article, ArticleCategory, Author, Faq, ImageRef, PageSettings, RedirectRule, SiteAnalytics, SiteSettings, Testimonial } from "./models";
 
 /**
  * Mappers from a public-content-route `CmsRecord` (its `values` are already
@@ -260,8 +260,22 @@ const SITE_SETTINGS_FIELD = fieldMap("site-settings", [
   "twitterHandle",
   "locale",
   "allowIndexing",
-  "schemaMarkup"
+  "schemaMarkup",
+  "analyticsProvider",
+  "analyticsId",
+  "analyticsConsent"
 ] as const);
+
+
+/** Tracking is on only with a known provider and an ID; anything else is off. */
+function readAnalytics(record: CmsRecord): SiteAnalytics | null {
+  const provider = readString(record.values[SITE_SETTINGS_FIELD.analyticsProvider]);
+  if (!isAnalyticsProvider(provider)) return null;
+  // An ID in the wrong shape turns analytics off rather than loading a script that records nothing.
+  const { id } = checkAnalyticsId(provider, readString(record.values[SITE_SETTINGS_FIELD.analyticsId]));
+  if (!id) return null;
+  return { provider, id, waitForConsent: readBoolean(record.values[SITE_SETTINGS_FIELD.analyticsConsent]) };
+}
 
 /** Site settings is a singleton with no publish-status-worthy identity of its own, so there's no `null` case. */
 export function toSiteSettings(record: CmsRecord): SiteSettings {
@@ -274,7 +288,8 @@ export function toSiteSettings(record: CmsRecord): SiteSettings {
     twitterHandle: readString(record.values[SITE_SETTINGS_FIELD.twitterHandle]),
     locale: readString(record.values[SITE_SETTINGS_FIELD.locale]),
     allowIndexing: readBoolean(record.values[SITE_SETTINGS_FIELD.allowIndexing]),
-    schemaMarkup: readSchemaMarkup(record.values[SITE_SETTINGS_FIELD.schemaMarkup])
+    schemaMarkup: readSchemaMarkup(record.values[SITE_SETTINGS_FIELD.schemaMarkup]),
+    analytics: readAnalytics(record)
   };
 }
 

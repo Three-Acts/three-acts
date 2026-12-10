@@ -5,6 +5,8 @@ export * from "./columns";
 export * from "./computed";
 export * from "./discounts";
 export * from "./people";
+export * from "./publishing";
+export * from "./analytics";
 export * from "./publish-model";
 export * from "./references";
 export * from "./images";

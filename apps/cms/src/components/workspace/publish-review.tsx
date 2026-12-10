@@ -24,7 +24,8 @@ type PublishReviewProps = {
   destination: PublishDestination;
   mode: "publish" | "deployment";
   onClose: () => void;
-  onConfirm: () => void;
+  /** With the number of queued items reviewed; 0 means a rebuild. */
+  onConfirm: (count: number) => void;
   open: boolean;
 };
 
@@ -133,7 +134,7 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
           </ScrollArea>
           <footer className="flex shrink-0 items-center justify-end gap-1.5 border-t border-cms-line px-3 py-2">
             <Button onClick={onClose}>Cancel</Button>
-            <Button disabled={!canConfirm} onClick={onConfirm} variant="primary">
+            <Button disabled={!canConfirm} onClick={() => onConfirm(mode === "deployment" ? 0 : count)} variant="primary">
               {confirmLabel}
             </Button>
           </footer>

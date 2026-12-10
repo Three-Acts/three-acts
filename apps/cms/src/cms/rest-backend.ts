@@ -18,9 +18,14 @@ import type {
   SaveRecordBody,
   SaveRecordOptions,
   SetPublishStatusBody,
+  SiteDeployStatus,
+  SiteDeployStatusQuery,
+  SiteDeployTrigger,
+  SiteDomainAction,
   SitePerson,
   SitePersonAction,
   SitePersonActionResult,
+  SitePublishing,
   UploadAssetBody
 } from "./types";
 import { readFileAsBase64 } from "../lib/read-file";
@@ -188,6 +193,28 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
       },
       personAction(personId: string, action: SitePersonAction) {
         return cmsRequest<SitePersonActionResult>(cmsApiPaths.personAction(personId, action), { method: "POST" });
+      }
+    },
+
+    publishing: {
+      get() {
+        return cmsRequest<SitePublishing>(cmsApiPaths.publishing());
+      },
+      addDomain(name: string) {
+        return cmsRequest<SitePublishing>(cmsApiPaths.domains(), jsonInit({ name }));
+      },
+      domainAction(name: string, action: SiteDomainAction) {
+        return cmsRequest<SitePublishing>(cmsApiPaths.domainAction(name, action), { method: "POST" });
+      },
+      removeDomain(name: string) {
+        return cmsRequest<SitePublishing>(cmsApiPaths.domain(name), { method: "DELETE" });
+      },
+      deploy() {
+        return cmsRequest<SiteDeployTrigger>(cmsApiPaths.deploy(), { method: "POST" });
+      },
+      deployStatus(query: SiteDeployStatusQuery) {
+        const params = new URLSearchParams(Object.entries(query).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+        return cmsRequest<SiteDeployStatus>(`${cmsApiPaths.deployStatus()}${params.size ? `?${params}` : ""}`);
       }
     }
   };

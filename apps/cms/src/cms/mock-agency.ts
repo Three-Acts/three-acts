@@ -1,4 +1,5 @@
 import type { AuthUser, Session } from "@three-acts/auth";
+import { MOCK_FAIL_KEY, withMockFailures } from "./mock-faults";
 import {
   acceptInvitation,
   agencySettingsView,
@@ -103,31 +104,7 @@ function toRequestError(error: unknown): unknown {
   return new ApiRequestError("api", error.code, error.message, error.status, error.field ? { field: error.field } : undefined);
 }
 
-/** Comma-separated client methods that fail like a dropped connection, so failure states can be tried in the browser. */
-export const MOCK_FAIL_KEY = "three-acts:mock-fail";
-
-function failingMethods(): Set<string> {
-  try {
-    return new Set((storage()?.getItem(MOCK_FAIL_KEY) ?? "").split(",").map((name) => name.trim()).filter(Boolean));
-  } catch {
-    return new Set();
-  }
-}
-
-function withMockFailures(client: AgencyClient): AgencyClient {
-  const wrapped = { ...client };
-  for (const name of Object.keys(client) as (keyof AgencyClient)[]) {
-    const method = client[name] as (...args: unknown[]) => Promise<unknown>;
-    (wrapped as Record<string, unknown>)[name] = async (...args: unknown[]) => {
-      if (failingMethods().has(name)) {
-        await new Promise((resolve) => setTimeout(resolve, LATENCY_MS));
-        throw new ApiRequestError("network", "network_error", "The CMS couldn't be reached.");
-      }
-      return method(...args);
-    };
-  }
-  return wrapped;
-}
+export { MOCK_FAIL_KEY };
 
 async function settle<T>(work: () => T, latency = LATENCY_MS): Promise<T> {
   if (latency) await new Promise((resolve) => setTimeout(resolve, latency));
@@ -205,7 +182,7 @@ export function createMockAgencyClient(currentPersonId: () => string | null): Ag
     : { invitationId: invitation.id, delivery: "email" };
   const now = () => new Date().toISOString();
 
-  return withMockFailures({
+  return withMockFailures<AgencyClient>({
     me: () => settle(() => meView(doc, actor())),
     settings: () => settle(() => agencySettingsView(doc, actor())),
     updateSettings: (patch) => settle(() => {

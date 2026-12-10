@@ -80,6 +80,38 @@ function authHeaders() {
   return { Authorization: `Bearer ${workspaceEnv("VERCEL_TOKEN")}` };
 }
 
+/** The site's Vercel project, or null until both its token and project id are set. */
+export function vercelProject(): { projectId: string } | null {
+  const projectId = workspaceEnv("VERCEL_PROJECT_ID");
+  return workspaceEnv("VERCEL_TOKEN") && projectId ? { projectId } : null;
+}
+
+/** Whether publishing can start a rebuild (a deploy hook is set). */
+export const deployHookConfigured = () => Boolean(workspaceEnv("VERCEL_DEPLOY_HOOK_URL"));
+
+export type VercelFailure = { status: number; code?: string; message?: string };
+
+/**
+ * A Vercel REST call with the site's token and team. Resolves the parsed JSON;
+ * rejects with a `VercelFailure` (status plus Vercel's own code and message)
+ * so callers can say what went wrong in their own words.
+ */
+export async function vercelRequest<T>(path: string, init: { method?: string; params?: Record<string, string | undefined>; body?: unknown } = {}): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(buildUrl(path, init.params ?? {}), {
+      method: init.method ?? "GET",
+      headers: { ...authHeaders(), ...(init.body === undefined ? {} : { "Content-Type": "application/json" }) },
+      body: init.body === undefined ? undefined : JSON.stringify(init.body)
+    });
+  } catch {
+    throw { status: 0, message: "Vercel couldn't be reached." } satisfies VercelFailure;
+  }
+  const payload = (await response.json().catch(() => ({}))) as { error?: { code?: string; message?: string } };
+  if (!response.ok) throw { status: response.status, code: payload.error?.code, message: payload.error?.message } satisfies VercelFailure;
+  return payload as T;
+}
+
 /** Normalize the several state field names Vercel uses across endpoints. */
 function normalizeState(raw: unknown): DeploymentState {
   const value = typeof raw === "string" ? raw.toUpperCase() : "";

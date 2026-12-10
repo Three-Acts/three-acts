@@ -102,6 +102,16 @@ export type SiteSettings = {
   locale: string;
   allowIndexing: boolean;
   schemaMarkup: unknown[];
+  /** Null when tracking is off (no provider, or no ID). */
+  analytics: SiteAnalytics | null;
+};
+
+export type SiteAnalytics = {
+  provider: "plausible" | "ga4" | "fathom";
+  /** The Plausible domain, GA4 measurement ID or Fathom site ID. */
+  id: string;
+  /** Load the script only after the visitor accepts cookies. */
+  waitForConsent: boolean;
 };
 
 export type PageSettings = {

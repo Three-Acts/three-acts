@@ -501,6 +501,24 @@ export async function uploadAsset(collectionId: string, fieldKey: string, body: 
   return { path: uploaded.path, url: uploaded.url, fileName: body.fileName, size: buffer.length };
 }
 
+/** What the live site holds: published pages (page settings) and every other published record, site settings aside. */
+export async function countPublishedContent(): Promise<{ records: number; pages: number }> {
+  const store = getDataStore();
+  let records = 0;
+  let pages = 0;
+  for (const collection of collectionRegistry) {
+    if (!hasPublishWorkflow(collection) || collection.settingsView === "site") continue;
+    // Live means what the site renders: published records, plus published
+    // records since re-queued or moved to draft (their live snapshot still serves).
+    const count = store.listLiveRecords
+      ? (await store.listLiveRecords(collection, { limit: 1 })).total
+      : await store.countRecords(collection, { publishStatus: "published" });
+    if (collection.settingsView === "pages") pages += count;
+    else records += count;
+  }
+  return { records, pages };
+}
+
 export async function publishQueued(collectionId?: string): Promise<{ published: number }> {
   const collections = collectionId ? [getCollectionOrThrow(collectionId)] : collectionRegistry;
   const store = getDataStore();
