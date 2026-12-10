@@ -781,7 +781,7 @@ export async function importUpdates(collectionId: string, matchField: string, ro
       continue;
     }
     // The URL identifies the page; an import never changes it.
-    const { [matchField]: _match, ...changes } = row;
+    const changes = Object.fromEntries(Object.entries(row).filter(([key]) => key !== matchField));
     const current = updates.get(record.id)?.values ?? record.values;
     const publishStatus = hasPublishWorkflow(collection) ? importUpdateStatus(record.publishStatus) : record.publishStatus;
     try {
