@@ -3,7 +3,8 @@
 // never writes: no PUT/POST/PATCH to /api/cms and the publish status of every
 // record is unchanged afterwards. Usage: browser_run_code_unsafe with this file.
 async page => {
-  const { cms: CMS, api: API } = Object.assign({ cms: 'http://localhost:5194', api: 'http://localhost:5195' }, page.cmsAuditEnv || {});
+  const env = Object.assign({ cms: 'http://localhost:5194', api: 'http://localhost:5195' }, page.cmsAuditEnv || {});
+  const API = env.api;
   const ctx = await page.context().browser().newContext({ viewport: { width: 1440, height: 1000 } });
   const p = await ctx.newPage();
   const results = [];
@@ -12,18 +13,7 @@ async page => {
     if (request.url().includes('/api/cms/') && ['PUT', 'POST', 'PATCH', 'DELETE'].includes(request.method())) writes.push(`${request.method()} ${request.url()}`);
   });
   try {
-    await p.goto(CMS);
-    const email = p.getByRole('textbox', { name: 'Email', exact: true });
-    // A cold dev server can take a while: wait for either the login form or the workspace.
-    await Promise.race([email.waitFor({ timeout: 60000 }), p.getByRole('grid').first().waitFor({ timeout: 60000 })]);
-    if (await email.isVisible().catch(() => false)) {
-      await email.fill('never-dirty@example.test');
-      await p.getByRole('textbox', { name: 'Password', exact: true }).fill('local');
-      await p.getByRole('button', { name: 'Log in', exact: true }).click();
-    }
-    await p.getByRole('grid').first().waitFor();
-    const token = await p.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token);
-    const headers = { Authorization: `Bearer ${token}` };
+    const { headers } = await env.signIn(p, { email: 'never-dirty@example.test', password: 'local' });
     const statusSnapshot = async collectionId => {
       const response = await p.request.get(`${API}/api/cms/collections/${collectionId}/records`, { headers });
       const body = await response.json();
@@ -31,8 +21,7 @@ async page => {
     };
     for (const [collectionLabel, collectionId] of [['Articles', 'articles'], ['FAQs', 'faqs'], ['Products', 'products']]) {
       const before = await statusSnapshot(collectionId);
-      await p.getByRole('button', { name: new RegExp(`^${collectionLabel}\\s+\\d+$`) }).first().click();
-      await p.getByRole('grid').first().waitFor();
+      await env.openCollection(p, collectionLabel);
       const ids = Object.keys(before);
       let opened = 0;
       for (let index = 0; index < ids.length; index++) {
@@ -41,7 +30,7 @@ async page => {
         if (index + 1 >= count) break;
         await rows.nth(index + 1).click();
         await p.waitForTimeout(250);
-        const backButton = p.getByRole('button', { name: /Back to/ }).first();
+        const backButton = p.getByRole('button', { name: 'Back to table', exact: true });
         await backButton.waitFor({ timeout: 5000 });
         opened++;
         await backButton.click();
