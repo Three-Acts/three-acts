@@ -138,7 +138,7 @@ async page => {
     check(afterBack.role === 'row' && !afterBack.body, 'Back from an untouched New record focuses a row, not <body>');
 
     // UXF-06: opening a redirect rule focuses its heading.
-    await page.getByRole('button', { name: 'Site', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
     await page.getByRole('button', { name: 'Redirects', exact: true }).click();
     const firstRule = page.locator('[role="row"][data-record-id]').first();
     await firstRule.waitFor();

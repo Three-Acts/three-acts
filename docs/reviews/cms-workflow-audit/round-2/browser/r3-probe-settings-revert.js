@@ -24,7 +24,7 @@ async page => {
     await p.getByRole('grid').first().waitFor();
     headers = { Authorization: `Bearer ${await p.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token)}` };
     site0 = (await api('GET', `${col('site-settings')}?limit=5`)).data.records[0];
-    await p.getByRole('button', { name: 'Site', exact: true }).click();
+    await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
     const region = p.getByRole('region', { name: 'Site settings' });
     const handle = p.getByRole('textbox', { name: 'Twitter handle', exact: true });
     await handle.waitFor();
@@ -49,7 +49,7 @@ async page => {
     check(!(finalServer === 'published' && /Queued/.test(finalHeader)), `the settings header matches the server after Revert from Queued (server ${finalServer}; header ${finalHeader})`);
     // Reload: what does the header say now?
     await p.reload(); await p.getByRole('grid').first().waitFor().catch(() => {});
-    await p.getByRole('button', { name: 'Site', exact: true }).click();
+    await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
     await handle.waitFor();
     note(`after reload: header ${JSON.stringify(await liveState())}`);
     return { log };

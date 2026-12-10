@@ -23,6 +23,7 @@ export { LIVE_MARKER_HINT, showsLiveMarker, statusDescriptions, statusGlyphs, st
 export { Logo } from "./logo";
 export { ToastProvider, useToast, type ToastEmphasis, type ToastOptions, type ToastTone } from "./toast";
 export { Tooltip, TooltipProvider } from "./tooltip";
+export { SegmentedControl, SegmentedControlItem } from "./segmented-control";
 export { MIN_VIEWPORT_WIDTH, useBelowMinimumViewport, ViewportBarrier } from "./viewport-barrier";
 export {
   buttonVariants,
@@ -44,6 +45,8 @@ export {
   popupClass,
   popupSurfaceClass,
   rowClass,
+  segmentActiveClass,
+  segmentItemClass,
   statusTextVariants,
   toneTextVariants,
   wellShadow,

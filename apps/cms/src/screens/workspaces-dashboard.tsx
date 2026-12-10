@@ -124,6 +124,15 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
     setQueryFor(workspaceSlug);
     setQuery("");
   }
+  // A site's switcher sends "New site" here as `#new-site`: open the dialog once
+  // the workspace has loaded, and drop the hash so a reload doesn't reopen it.
+  const canAddSiteHere = Boolean(workspaceSlug && directory.status === "ready" && directory.workspaces.find(({ slug }) => slug === workspaceSlug)?.capabilities.manageSites);
+  const showNewSite = newSite.show;
+  useEffect(() => {
+    if (window.location.hash !== "#new-site" || directory.status !== "ready") return;
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    if (canAddSiteHere) showNewSite();
+  }, [canAddSiteHere, directory.status, showNewSite]);
   // Each notice toasts once, even when React runs the effect twice in development.
   const shownNotice = useRef<DashboardNotice>(undefined);
   useEffect(() => {

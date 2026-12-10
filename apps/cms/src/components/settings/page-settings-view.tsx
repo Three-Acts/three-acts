@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { ExternalLink, FileText } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ExternalLink } from "lucide-react";
 import { useClientSiteOrigin } from "../../cms/backend-context";
 import type { CmsField, ImageField, PublishStatus } from "../../cms/types";
 import { applyTitleTemplate, parseSchemaMarkup } from "../../cms/types";
-import { hasPublishWorkflow, isEditable } from "../../lib/records";
+import { isEditable } from "../../lib/records";
 import { cn } from "@three-acts/utils";
 import { ConfirmDialog, focusRing, ScrollArea, useToast } from "../atoms";
 import { EditorSection, FieldControl } from "../editor";
@@ -43,7 +43,6 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
   // format errors (bad path, bad JSON) show as they're typed.
   const [showRequired, setShowRequired] = useState(false);
   const editable = isEditable(collection);
-  const publishable = hasPublishWorkflow(collection);
 
   function guard(action: () => void) {
     if (isDirty) {
@@ -129,14 +128,7 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
-      <PageList
-        isLoading={settings.isLoading}
-        onSelect={selectPage}
-        pages={pages}
-        selectedId={selectedId}
-        showStatus={publishable}
-        title={collection.label}
-      />
+      <PageList isLoading={settings.isLoading} onSelect={selectPage} pages={pages} selectedId={selectedId} />
 
       {draft ? (
         <section
@@ -177,12 +169,9 @@ export function PageSettingsView({ collection, onDirtyChange, onSaved }: Setting
         </section>
       ) : (
         <div className="grid min-w-0 flex-1 place-items-center p-8 text-center">
-          <div className="grid justify-items-center gap-2">
-            <FileText aria-hidden="true" className="text-cms-subtle" size={20} />
-            <p className="m-0 text-ui text-cms-subtle">
-              {settings.isLoading ? "Loading pages…" : pages.length === 0 ? "Add a page to edit its SEO settings." : "Select a page to edit its settings."}
-            </p>
-          </div>
+          <p className="m-0 text-ui text-cms-subtle">
+            {settings.isLoading ? "Loading pages…" : pages.length === 0 ? "Add a page to edit its SEO settings." : "Select a page to edit its settings."}
+          </p>
         </div>
       )}
 
@@ -282,29 +271,7 @@ function PageSettingsForm({
     <fieldset className="m-0 min-w-0 border-0 p-0" disabled={!editable}>
       <EditorSection level={3} title="Page">
         <SeoTextField {...bind("pageName")} error={nameError} hint="Only shown in the CMS." label={label("pageName", "Page name")} required />
-        <SeoTextField
-          {...bind("pagePath")}
-          error={pathError}
-          hint="The route on the live site these settings apply to."
-          label={label("pagePath", "Page path")}
-          mono
-          placeholder="/about"
-          required
-        />
-        {pagePath && !pathError && siteUrl !== "" ? (
-          <a
-            className={cn(
-              "-mt-2 mb-4 flex min-h-6 items-center gap-1.5 overflow-hidden rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle transition-colors hover:bg-cms-raised hover:text-cms-text last:mb-0",
-              focusRing
-            )}
-            href={canonicalFor(pagePath, siteUrl)}
-            rel="noreferrer"
-            target="_blank"
-          >
-            <ExternalLink aria-hidden="true" size={12} />
-            <span className="truncate">{canonicalFor(pagePath, siteUrl)}</span>
-          </a>
-        ) : null}
+        <PageUrlField error={pathError} path={pagePath} siteUrl={siteUrl} />
       </EditorSection>
 
       <EditorSection level={3} title="SEO">
@@ -330,7 +297,6 @@ function PageSettingsForm({
           error={canonicalError}
           hint="Leave empty to use this page’s own URL. Set it only when another URL is the primary copy."
           label={label("canonicalUrl", "Canonical URL")}
-          mono
           placeholder={pagePath ? canonicalFor(pagePath, siteUrl) : undefined}
         />
       </EditorSection>
@@ -340,7 +306,7 @@ function PageSettingsForm({
         <SeoTextField
           {...bind("ogTitle")}
           countValue={text(values, "ogTitle") || titleFallback}
-          hint={text(values, "ogTitle") ? undefined : "Leave empty to use the title tag."}
+          hint="Leave empty to use the meta title."
           label={label("ogTitle", "Open Graph title")}
           limit={TITLE_LIMIT}
           placeholder={titleFallback}
@@ -348,7 +314,7 @@ function PageSettingsForm({
         <SeoTextField
           {...bind("ogDescription")}
           countValue={text(values, "ogDescription")}
-          hint={text(values, "ogDescription") ? undefined : "Leave empty to use the meta description."}
+          hint="Leave empty to use the meta description."
           label={label("ogDescription", "Open Graph description")}
           limit={DESCRIPTION_LIMIT}
           multiline
@@ -362,13 +328,13 @@ function PageSettingsForm({
         <p className="-mt-1 mb-3 text-ui leading-5 text-cms-subtle">Overrides for how this page is listed in search results.</p>
         <SeoTextField
           {...bind("searchTitle")}
-          hint={text(values, "searchTitle") ? undefined : "Leave empty to use the title tag."}
+          hint="Leave empty to use the title tag."
           label={label("searchTitle", "Search title")}
           placeholder={titleFallback}
         />
         <SeoTextField
           {...bind("searchDescription")}
-          hint={text(values, "searchDescription") ? undefined : "Leave empty to use the meta description."}
+          hint="Leave empty to use the meta description."
           label={label("searchDescription", "Search description")}
           multiline
           placeholder={descriptionFallback}
@@ -387,5 +353,34 @@ function PageSettingsForm({
         <SchemaMarkupField {...bind("schemaMarkup")} />
       </EditorSection>
     </fieldset>
+  );
+}
+
+/**
+ * The page's address. The site's code sets the route, so it's a link to the
+ * live page rather than an input; a stored route that isn't valid still shows
+ * its error, since it blocks saving.
+ */
+function PageUrlField({ error, path, siteUrl }: { error: string | null; path: string; siteUrl: string | undefined }) {
+  const hintId = useId();
+  const errorId = useId();
+  const address = path && !error && siteUrl !== "" ? canonicalFor(path, siteUrl) : null;
+  const chipClass = "flex h-6 min-w-0 items-center gap-1.5 rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle";
+  return (
+    <div className="mb-4 grid gap-1.5 last:mb-0">
+      <span className="text-ui font-medium text-cms-text">URL</span>
+      <span className="-mt-1 text-ui leading-5 text-cms-subtle" id={hintId}>Set by the site’s code. Open it to see the live page.</span>
+      {address ? (
+        <a aria-describedby={hintId} className={cn(chipClass, "transition-colors hover:bg-cms-raised hover:text-cms-text", focusRing)} href={address} rel="noreferrer" target="_blank">
+          <ExternalLink aria-hidden="true" className="shrink-0" size={12} />
+          <span className="truncate">{address}</span>
+        </a>
+      ) : (
+        <span aria-describedby={error ? errorId : hintId} className={chipClass}>
+          <span className="truncate">{path || "No route yet"}</span>
+        </span>
+      )}
+      {error ? <span className="text-ui text-cms-danger" id={errorId}>{error}</span> : null}
+    </div>
   );
 }

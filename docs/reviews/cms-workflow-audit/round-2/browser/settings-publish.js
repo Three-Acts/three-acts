@@ -107,7 +107,7 @@ async page => {
     // --- Site settings: Save never queues (F12); ⌘S works with focus outside the panel (F13)
     const siteBefore = (await (await page.request.get(siteBase, { headers })).json()).data.records[0];
     siteOriginal = structuredClone(siteBefore);
-    await page.getByRole('button', { name: 'Site', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
     const handle = page.getByRole('textbox', { name: 'Twitter handle', exact: true });
     await handle.waitFor();
     await handle.fill(`${siteBefore.values.twitterHandle ?? ''}x`);

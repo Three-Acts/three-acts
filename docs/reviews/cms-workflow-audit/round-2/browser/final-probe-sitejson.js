@@ -17,7 +17,7 @@ async page => {
     await p.getByRole('grid').first().waitFor();
     headers = { Authorization: `Bearer ${await p.evaluate(() => JSON.parse(localStorage.getItem('three-acts:cms-session:v1')).session.token)}` };
     site0 = (await (await p.request.get(`${col('site-settings')}?limit=5`, { headers })).json()).data.records[0];
-    await p.getByRole('button', { name: 'Site', exact: true }).click();
+    await p.getByRole('navigation', { name: 'Site', exact: true }).getByRole('button', { name: 'Settings', exact: true }).click();
     const region = p.getByRole('region', { name: 'Site settings' });
     const schema = p.getByRole('textbox', { name: 'Sitewide schema markup', exact: true }).or(p.getByRole('textbox', { name: 'Schema markup', exact: true })).first();
     await schema.waitFor();
