@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Field } from "@base-ui/react/field";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 
 export type FormFieldProps = {
   children: ReactNode;

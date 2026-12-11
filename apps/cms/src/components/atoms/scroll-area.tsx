@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from "react";
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 
 type ScrollAreaProps = Omit<ComponentPropsWithRef<typeof BaseScrollArea.Root>, "className"> & {
   className?: string;

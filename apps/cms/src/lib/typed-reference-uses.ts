@@ -1,4 +1,4 @@
-import { parseMultipleValue, parseObjectValue, type ReferenceUse } from "@three-acts/cms-schema";
+import { parseMultipleValue, parseObjectValue, type ReferenceUse } from "@three-acts/authoring/cms";
 import type { CmsCollection, CmsField, CmsRecord, CmsRecordValue } from "../cms/types";
 
 function hasTarget(fields: readonly CmsField[], targetCollectionId: string): boolean {

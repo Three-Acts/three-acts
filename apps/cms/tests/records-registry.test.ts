@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { collectionRegistry } from "@three-acts/cms-schema";
+import { collectionRegistry } from "@three-acts/authoring/cms";
 import type { CmsCollection } from "../src/cms/types";
 import { createDefaultsFor, sourceDescription } from "../src/lib/records";
 

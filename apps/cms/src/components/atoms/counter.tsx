@@ -1,4 +1,4 @@
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 
 /**
  * A small accent count pill (Figma Counter), e.g. how many filters are applied.

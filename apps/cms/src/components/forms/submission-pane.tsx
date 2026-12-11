@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Copy, Download, FileText, Gauge, Mail, Trash2 } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { formatDateTime } from "../../lib/format";
 import { getRecordTitle } from "../../lib/records";
 import { useRecordSession, useWorkspaceActions, type RecordSessionView } from "../../workspace";

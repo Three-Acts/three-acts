@@ -1,5 +1,5 @@
 import { Menu } from "@base-ui/react/menu";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { LogOut } from "lucide-react";
 import { Avatar, focusRing, MenuItem, MenuPopup, MenuSeparator } from "../atoms";
 

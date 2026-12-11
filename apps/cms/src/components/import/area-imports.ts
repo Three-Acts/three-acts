@@ -1,4 +1,4 @@
-import { imageSrc, importedPastDate, isEmailAddress, normalizePagePath, redirectSourcePath, redirectStatusCode, slugify } from "@three-acts/cms-schema";
+import { imageSrc, importedPastDate, isEmailAddress, normalizePagePath, redirectSourcePath, redirectStatusCode, slugify } from "@three-acts/authoring/cms";
 import type { CmsCollectionSummary, CmsRecord, CmsRecordValue, SitePerson } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { formatCellMoney } from "../../lib/table-values";

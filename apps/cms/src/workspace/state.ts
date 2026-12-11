@@ -1,4 +1,4 @@
-import type { ReferenceUse } from "@three-acts/cms-schema";
+import type { ReferenceUse } from "@three-acts/authoring/cms";
 import type { CmsCollectionSummary, CmsRecord, CmsRecordValue } from "../cms/types";
 import { queryRecords, type RecordFieldFilter, type ReferenceLabelResolver, type RecordSort, type RecordStatusFilter } from "../lib/record-query";
 import type { CollectionGroup } from "../components/workspace/collection-sidebar";

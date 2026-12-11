@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { collectionRegistry, type SitePerson } from "@three-acts/cms-schema";
+import { collectionRegistry, type SitePerson } from "@three-acts/authoring/cms";
 import type { CmsCollectionSummary, CmsRecord } from "../src/cms/types.ts";
 import {
   attachmentName,
@@ -13,7 +13,7 @@ import {
 } from "../src/components/forms/submissions.ts";
 import { countPeople, deletePeopleCopy, emailAction, toPersonRecord, viewPeople } from "../src/components/people/people.ts";
 import { seedPeople } from "../src/cms/mock-people.ts";
-import { cloneSeedCollections } from "@three-acts/cms-schema/seed";
+import { cloneSeedCollections } from "@three-acts/authoring/cms/seed";
 
 const submissions = collectionRegistry.find(({ id }) => id === "form-submissions") as unknown as CmsCollectionSummary;
 

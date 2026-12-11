@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { getSchema, type JSONContent } from "@tiptap/core";
-import { seedCollections } from "@three-acts/cms-schema/seed";
-import { parseArticleBody, serializeArticleBody } from "@three-acts/content";
+import { seedCollections } from "@three-acts/authoring/cms/seed";
+import { parseArticleBody, serializeArticleBody } from "@three-acts/sdk/content";
 import { blocksToDoc, bodyToDoc, canonicalBody, docToBlocks, docToBody } from "../src/components/rich-text/convert";
 import { bodyExtensions } from "../src/components/rich-text/extensions";
 

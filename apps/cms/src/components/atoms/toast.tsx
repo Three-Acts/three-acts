@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import { CheckCircle2, Info, Loader2, TriangleAlert, X, XCircle } from "lucide-react";
 import { Toast } from "@base-ui/react/toast";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Button } from "./button";
 import { focusRing, popupSurfaceClass, type ButtonVariant } from "./styles";
 

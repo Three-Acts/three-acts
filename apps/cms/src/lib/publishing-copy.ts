@@ -1,4 +1,4 @@
-import type { SiteDomain, SitePublishing } from "@three-acts/cms-schema";
+import type { SiteDomain, SitePublishing } from "@three-acts/authoring/cms";
 import type { ToastOptions } from "../components/atoms/toast";
 import { formatDateTime } from "./format";
 

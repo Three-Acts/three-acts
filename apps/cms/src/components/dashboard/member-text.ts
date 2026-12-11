@@ -1,4 +1,4 @@
-import type { MembersView, MemberView, PersonSummary, WorkspaceRole } from "@three-acts/agency";
+import type { MembersView, MemberView, PersonSummary, WorkspaceRole } from "@three-acts/authoring/agency";
 import { joinNames, plural } from "./team-text";
 
 /**

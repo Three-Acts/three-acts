@@ -1,7 +1,7 @@
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 
 /** Inline Three Acts brand mark; currentColor keeps it legible in either theme. */
-export function Logo({ alt = "Three Acts CMS", className }: { alt?: string; className?: string }) {
+export function Logo({ alt = "Three Acts Source", className }: { alt?: string; className?: string }) {
   const decorative = alt === "";
 
   return (

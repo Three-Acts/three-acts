@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Popover } from "@base-ui/react/popover";
-import type { NotificationView } from "@three-acts/agency";
-import { cn } from "@three-acts/utils";
+import type { NotificationView } from "@three-acts/authoring/agency";
+import { cn } from "@three-acts/sdk/ui";
 import type { AgencyClient } from "../../cms/agency-client";
 import { workspacePath } from "../../cms/workspace-paths";
 import { Avatar, Button, iconButtonVariants, insetFocusRing, PopoverHeader, PopoverPopup, Skeleton, useToast } from "../atoms";

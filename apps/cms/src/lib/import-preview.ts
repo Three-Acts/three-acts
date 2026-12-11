@@ -1,4 +1,4 @@
-import { defaultValueForField, hasPublishWorkflow, isReadOnlyField, parseMultipleValue, validateFieldValue } from "@three-acts/cms-schema";
+import { defaultValueForField, hasPublishWorkflow, isReadOnlyField, parseMultipleValue, validateFieldValue } from "@three-acts/authoring/cms";
 import type { CmsCollection, CmsField, CmsRecord, CmsRecordValue } from "../cms/types";
 import type { CsvTable } from "./csv";
 

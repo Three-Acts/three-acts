@@ -1,7 +1,7 @@
 import { useCallback, useId, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { Menu } from "@base-ui/react/menu";
 import { Check, ChevronDown, ChevronsUpDown, ExternalLink, File as FileIcon, FileText, Hash, Layers, Link2, Loader2, Mail, Phone, RotateCcw, Upload, X, type LucideIcon } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import type { LinkField, LinkType, LinkValue } from "../../cms/types";
 import { normalizeLinkHref, parseLinkValue, resolveLinkValue, serializeLinkValue, validateLinkValue } from "../../cms/types";
 import { collectionItemChoices, linkTypeChoices, selectedCollectionItemKey } from "../../lib/link-choices";

@@ -1,4 +1,4 @@
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import type { ListColumnTone, PublishStatus } from "../../cms/types";
 import { LIVE_MARKER_HINT, showsLiveMarker, statusGlyphs, statusLabels, toneGlyphs } from "./status-meta";
 import { statusTextVariants, toneTextVariants } from "./styles";

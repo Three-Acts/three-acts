@@ -4,7 +4,7 @@ import { useClientSiteOrigin } from "../../cms/backend-context";
 import type { CmsField, ImageField, PublishStatus } from "../../cms/types";
 import { applyTitleTemplate, parseSchemaMarkup } from "../../cms/types";
 import { isEditable } from "../../lib/records";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { ConfirmDialog, focusRing, ScrollArea, useToast } from "../atoms";
 import { EditorSection, FieldControl } from "../editor";
 import { SettingsHeader } from "../editor/settings-header";

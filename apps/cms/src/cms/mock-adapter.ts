@@ -1,5 +1,5 @@
 import { collectionRegistry } from "./registry";
-import { cloneSeedCollections } from "@three-acts/cms-schema/seed";
+import { cloneSeedCollections } from "@three-acts/authoring/cms/seed";
 import { CmsError, MAX_ASSET_UPLOAD_BYTES, applyComputedFields, assertReferencesKept, canCreateRecords, createValidationCollector, hasPublishWorkflow, importUpdateStatus, isUniqueField, matchImportRows, resolveSavedStatus, isReadOnlyField, validateFieldValue, validateUniqueFieldValues, preserveReadOnlyChildren, resolveFieldPath, serializeImageGallery, serializeImageValue, validateReferences, withoutExistingUniqueValues } from "./types";
 import type {
   AssetUploadResult,
@@ -36,7 +36,7 @@ function matchesAccept(file: File, accept?: string): boolean {
 
 /**
  * The mock backend serves a fresh deep clone of the shared "Fynbos & Fire"
- * seed (`@three-acts/cms-schema/seed`), so the CMS, the API memory store and
+ * seed (`@three-acts/authoring/cms/seed`), so the CMS, the API memory store and
  * the web mock source all show the same realistic data. Edits live in memory
  * for the lifetime of the page.
  */

@@ -32,7 +32,7 @@ import { mergeRecordResponse } from "../lib/merge-record-response";
 import { canCreate, createDefaultsFor, hasPublishWorkflow, isEditable } from "../lib/records";
 import { invalidateReferenceLabels } from "../hooks/use-reference-labels";
 import { invalidateReferenceUses, isReferencedCollection, loadReferenceUses, recordReferenceUses, referencedValueFields, referenceUsesOf, reloadReferenceUses } from "../lib/reference-uses";
-import type { ReferenceUse } from "@three-acts/cms-schema";
+import type { ReferenceUse } from "@three-acts/authoring/cms";
 import { createAutosaveQueue, idleAutosave, type AutosaveQueue, type SaveOutcome } from "./autosave-queue";
 import { linkedSlugUpdate } from "./slug";
 import type { Store } from "./store";

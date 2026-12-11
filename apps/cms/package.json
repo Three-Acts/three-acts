@@ -16,12 +16,8 @@
     "@codemirror/language": "^6.13.1",
     "@lezer/highlight": "^1.2.5",
     "@tailwindcss/vite": "^4.3.1",
-    "@three-acts/agency": "*",
-    "@three-acts/auth": "*",
-    "@three-acts/cms-schema": "*",
-    "@three-acts/content": "*",
-    "@three-acts/ecommerce": "*",
-    "@three-acts/utils": "*",
+    "@three-acts/authoring": "file:../../vendor/three-acts-authoring-0.1.0.tgz",
+    "@three-acts/sdk": "file:../../vendor/three-acts-sdk-0.1.0.tgz",
     "@tiptap/core": "3.32.0",
     "@tiptap/extensions": "3.32.0",
     "@tiptap/pm": "3.32.0",
@@ -36,8 +32,10 @@
     "vite": "^8.1.0"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "@vercel/config": "^0.5.5"
+    "@vercel/config": "^0.5.5",
+    "tsx": "^4.21.0"
   }
 }

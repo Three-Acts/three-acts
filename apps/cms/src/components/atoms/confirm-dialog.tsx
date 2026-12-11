@@ -1,5 +1,5 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Button } from "./button";
 import { popupClass } from "./styles";
 

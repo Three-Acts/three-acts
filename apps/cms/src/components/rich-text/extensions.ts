@@ -2,7 +2,7 @@ import { Extension, Mark, Node, markInputRule, markPasteRule, mergeAttributes, w
 import { Plugin, PluginKey } from "@tiptap/pm/state";
 import { StarterKit } from "@tiptap/starter-kit";
 import { Placeholder } from "@tiptap/extensions";
-import { isSafeHref } from "@three-acts/content";
+import { isSafeHref } from "@three-acts/sdk/content";
 
 /*
  * The editor schema is exactly the body format: paragraphs with hard

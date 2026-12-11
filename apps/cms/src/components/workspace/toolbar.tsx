@@ -1,6 +1,6 @@
 import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from "react";
 import { CheckSquare, Download, Plus, Trash2, Upload, X } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Bar, Button, focusRing, Input, MenuButton } from "../atoms";
 
 /**

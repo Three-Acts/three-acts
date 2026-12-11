@@ -3,7 +3,7 @@ import { createContext, lazy, memo, Suspense, useCallback, useContext, useEffect
 import { ArrowLeft, Check, CircleAlert, CircleDot, Copy, Eye, Loader2, Lock, MoreHorizontal, PenLine, RotateCcw, Trash2 } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
 import { Tabs } from "@base-ui/react/tabs";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import type { CmsField, CmsRecordValue, ImageGalleryField, PublishStatus } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { canCreate, getRecordTitle, hasPublishWorkflow, isEditable } from "../../lib/records";

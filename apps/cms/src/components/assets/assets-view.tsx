@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { Copy, Download, ExternalLink, File, FileText, Film, ImageIcon, Link2, RefreshCw, Upload, X } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { useCmsBackend } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
 import { isCmsError } from "../../cms/types";

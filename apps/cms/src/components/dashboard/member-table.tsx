@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from "react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Avatar, eyebrowClass, Skeleton, StatusBadge } from "../atoms";
 
 /**

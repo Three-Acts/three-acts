@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { AuthUser } from "@three-acts/auth";
-import type { WorkspaceCapabilities } from "@three-acts/agency";
-import { ApiRequestError } from "@three-acts/utils";
+import type { AuthUser } from "@three-acts/sdk/auth";
+import type { WorkspaceCapabilities } from "@three-acts/authoring/agency";
+import { ApiRequestError } from "@three-acts/sdk";
 import { CmsBackendProvider } from "../cms/backend-context";
 import type { ResolvedCmsBackend } from "../cms/resolve-backend";
 import { WORKSPACES_PATH, sitePath, workspacePath, workspaceRoute } from "../cms/workspace-paths";
@@ -151,6 +151,7 @@ export function ClientWorkspaces({
     return (
       <CmsBackendProvider key={sitePath(workspace.slug, site.slug)} {...connection} site={site} workspace={workspace}>
         <CmsWorkspace
+          loadFeatures={connection.loadFeatures}
           onOpenWorkspace={() => {
             // Let the navigation guard commit its save or discard before unload.
             window.setTimeout(() => window.location.assign(workspacePath(workspace.slug)), 0);

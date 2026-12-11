@@ -1,5 +1,5 @@
 import { NumberField } from "@base-ui/react/number-field";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { inputVariants } from "./styles";
 
 type NumberInputProps = {

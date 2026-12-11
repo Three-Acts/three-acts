@@ -1,28 +1,22 @@
 {
-  "name": "three-acts",
+  "name": "three-acts-source",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "packageManager": "npm@11.12.1",
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "apps/cms"
   ],
   "scripts": {
-    "dev": "concurrently -c magenta,yellow npm:dev:cms npm:dev:api",
-    "dev:cms": "npm run dev -w @three-acts/cms",
-    "dev:api": "npm run dev -w @three-acts/api",
-    "build": "npm run build -w ./apps --if-present",
-    "build:cms": "npm run build -w @three-acts/cms",
-    "build:api": "npm run build -w @three-acts/api",
-    "lint": "npm run lint -w ./apps --if-present",
-    "test:browser": "node scripts/cms-browser-suite.mjs",
-    "test": "tsx --test \"packages/*/src/**/*.test.ts\" \"apps/*/tests/**/*.test.ts\" \"apps/api/api/**/*.test.ts\"",
-    "typecheck": "npm run typecheck -w ./apps --if-present"
+    "dev": "npm run dev -w @three-acts/cms",
+    "build": "npm run build -w @three-acts/cms",
+    "lint": "npm run lint -w @three-acts/cms",
+    "typecheck": "npm run typecheck -w @three-acts/cms",
+    "test": "tsx --test \"apps/cms/tests/**/*.test.ts\"",
+    "test:browser": "node scripts/cms-browser-suite.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
-    "concurrently": "^9.2.1",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
@@ -30,5 +24,8 @@
     "playwright-core": "1.64.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.3"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

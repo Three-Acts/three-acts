@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from "react";
-import { ApiRequestError } from "@three-acts/utils";
+import { ApiRequestError } from "@three-acts/sdk";
 import { useToast } from "../atoms";
 
 export const RETRY_COPY = "Check your connection and try again.";

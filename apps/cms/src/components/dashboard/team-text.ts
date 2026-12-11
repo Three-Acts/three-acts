@@ -1,4 +1,4 @@
-import type { InvitationView, TeammateView, TeamRole, TeamView } from "@three-acts/agency";
+import type { InvitationView, TeammateView, TeamRole, TeamView } from "@three-acts/authoring/agency";
 
 /**
  * The Team tab's wording, kept apart from the components so it can be

@@ -1,4 +1,4 @@
-import { ApiRequestError } from "@three-acts/utils";
+import { ApiRequestError } from "@three-acts/sdk";
 
 /**
  * Mock-only switches (sessionStorage), so failure states can be tried in the

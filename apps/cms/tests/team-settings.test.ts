@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import type { AgencySettingsView, TeamView } from "@three-acts/agency";
-import { ApiRequestError } from "@three-acts/utils";
+import type { AgencySettingsView, TeamView } from "@three-acts/authoring/agency";
+import { ApiRequestError } from "@three-acts/sdk";
 import { createMockAgencyClient, resetMockAgency } from "../src/cms/mock-agency.ts";
 import { invitationToken, workspaceRoute } from "../src/cms/workspace-paths.ts";
 import {

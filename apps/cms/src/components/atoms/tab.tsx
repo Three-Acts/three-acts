@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactElement, Ref } from "react";
 import { useRender } from "@base-ui/react/use-render";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { focusRing, forcedCurrentClass } from "./styles";
 
 /** Classes for a tab: the underline style carries the current page; the pill style follows Base UI's `data-active`. */

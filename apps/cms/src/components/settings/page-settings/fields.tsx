@@ -1,6 +1,6 @@
 import { Field } from "@base-ui/react/field";
 import { CircleAlert, CircleCheck } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { parseSchemaMarkup } from "../../../cms/types";
 import { Button, FormField, Input, Textarea } from "../../atoms";
 

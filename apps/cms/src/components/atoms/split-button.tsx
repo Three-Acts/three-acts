@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, ReactElement } from "react";
 import { ChevronDown } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { buttonVariants, type ButtonSize, type ButtonVariant } from "./styles";
 import { MenuItems, MenuPopup } from "./menu";
 import { Button } from "./button";

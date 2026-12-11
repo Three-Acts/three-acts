@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { collectionRegistry } from "@three-acts/cms-schema";
+import { collectionRegistry } from "@three-acts/authoring/cms";
 import { formatCellMoney, formatCellNumber, selectOptionLabel, sitePath } from "../src/lib/table-values.ts";
 import { assetObjectName } from "../src/components/atoms/file-utils.ts";
 import { registrySiteOrigin } from "../src/components/settings/page-settings/seo.ts";

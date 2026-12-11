@@ -1,7 +1,7 @@
-import { createSessionStore } from "@three-acts/auth";
+import { createSessionStore } from "@three-acts/sdk/auth";
 
 /**
- * The CMS's singleton client-side session store (see `@three-acts/auth`'s
+ * The CMS's singleton client-side session store (see `@three-acts/sdk/auth`'s
  * `createSessionStore`): persists the signed-in editor's session to
  * `localStorage` under a CMS-specific key so it never collides with the
  * storefront's own session store (`three-acts:session:v1`, shop-scoped) if

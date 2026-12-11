@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
-import type { ApiFetch } from "@three-acts/auth";
+import type { ApiFetch } from "@three-acts/sdk/auth";
 import { apiFetch as defaultApiFetch } from "../lib/api-client";
 import type { ClientSite, ClientWorkspace } from "./resolve-backend";
 import type { CmsBackend } from "./types";

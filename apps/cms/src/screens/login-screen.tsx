@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Form } from "@base-ui/react/form";
-import type { SignInCredentials } from "@three-acts/auth";
+import type { SignInCredentials } from "@three-acts/sdk/auth";
 import wordmark from "../assets/sign-in-wordmark.svg";
 import { Button, FormField, Input, Logo } from "../components/atoms";
 

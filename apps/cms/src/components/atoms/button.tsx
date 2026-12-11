@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactElement } from "react";
 import { Button as BaseButton } from "@base-ui/react/button";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Counter } from "./counter";
 import { buttonVariants, type ButtonSize, type ButtonVariant } from "./styles";
 

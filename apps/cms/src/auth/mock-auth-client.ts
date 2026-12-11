@@ -1,5 +1,5 @@
-import type { AuthClient, AuthUser, Session, SignInCredentials, SignUpInput } from "@three-acts/auth";
-import { canSignIn, findPerson } from "@three-acts/agency";
+import type { AuthClient, AuthUser, Session, SignInCredentials, SignUpInput } from "@three-acts/sdk/auth";
+import { canSignIn, findPerson } from "@three-acts/authoring/agency";
 import { mockAgencyDocument, mockSignIn } from "../cms/mock-agency";
 
 const STORAGE_KEY = "three-acts:mock-session";

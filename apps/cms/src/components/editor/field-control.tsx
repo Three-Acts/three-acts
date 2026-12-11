@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo, type ComponentProps } from "react";
 import { Calculator, Clock, ExternalLink, Lock, TriangleAlert } from "lucide-react";
-import type { ReferenceUse } from "@three-acts/cms-schema";
-import { cn } from "@three-acts/utils";
+import type { ReferenceUse } from "@three-acts/authoring/cms";
+import { cn } from "@three-acts/sdk/ui";
 import type {
   AssetField,
   CmsField,

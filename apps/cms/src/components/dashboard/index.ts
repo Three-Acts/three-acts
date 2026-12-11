@@ -6,7 +6,7 @@ export { PageHeader, WorkspaceCounts, type DirectoryView } from "./page-header";
 export { EmptyState } from "./empty-state";
 export { linkClick, type LeaveGuard, type Navigate } from "./navigation";
 export { NotificationsPopover } from "./notifications-popover";
-export { NewSiteDialog, NewWorkspaceDialog, RenameWorkspaceDialog } from "./workspace-dialogs";
+export { NewProjectDialog, NewSiteDialog, NewWorkspaceDialog, RenameProjectDialog, RenameWorkspaceDialog } from "./workspace-dialogs";
 export { CardMenu, type CardMenuItem } from "./card-menu";
 export { useActionToasts, refusalMessage, KEPT_COPY, RETRY_COPY } from "./action-toasts";
 export { MemberRow, MemberRowSkeleton, MemberTable } from "./member-table";

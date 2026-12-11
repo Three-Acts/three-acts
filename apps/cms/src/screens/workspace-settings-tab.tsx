@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Lock } from "lucide-react";
-import { checkLogo, type WorkspaceView } from "@three-acts/agency";
+import { checkLogo, type WorkspaceView } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { workspaceTabPath } from "../cms/workspace-paths";
 import { Avatar, Button, ConfirmDialog, FormField, Input } from "../components/atoms";

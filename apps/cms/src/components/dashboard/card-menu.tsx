@@ -1,6 +1,6 @@
 import { Menu } from "@base-ui/react/menu";
 import { MoreHorizontal } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { iconButtonVariants, MenuItems, MenuPopup, type MenuItemOption } from "../atoms";
 
 export type CardMenuItem = MenuItemOption;

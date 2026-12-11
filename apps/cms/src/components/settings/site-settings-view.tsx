@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AlertTriangle, Settings2 } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { useCmsBackend } from "../../cms/backend-context";
 import type { CmsField, ImageField } from "../../cms/types";
 import { parseSchemaMarkup } from "../../cms/types";
-import { checkAnalyticsId, isAnalyticsProvider } from "@three-acts/cms-schema";
+import { checkAnalyticsId, isAnalyticsProvider } from "@three-acts/authoring/cms";
 import { formatDateTime } from "../../lib/format";
 import { useSettingsRecord } from "../../hooks/use-settings-record";
 import { SettingsHeader } from "../editor/settings-header";

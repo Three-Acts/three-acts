@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import type { CmsCollection, CmsRecord, LinkField } from "@three-acts/cms-schema";
+import type { CmsCollection, CmsRecord, LinkField } from "@three-acts/authoring/cms";
 import { collectionItemChoices, linkTypeChoices, selectedCollectionItemKey } from "../src/lib/link-choices.ts";
 import { acceptsMediaFile, contentTypeForFileName, fileNameFromUrl, mediaFileOptions } from "../src/lib/media-files.ts";
 

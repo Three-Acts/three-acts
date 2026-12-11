@@ -1,4 +1,4 @@
-import type { NotificationView } from "@three-acts/agency";
+import type { NotificationView } from "@three-acts/authoring/agency";
 
 /** What happened, as one sentence: "Daniel Okoye published Journal in Cedar House". */
 export function notificationText({ aboutYou, actor, kind, site, workspace }: NotificationView): string {

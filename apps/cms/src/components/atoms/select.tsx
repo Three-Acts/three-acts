@@ -1,7 +1,7 @@
 import { Check, ChevronsUpDown } from "lucide-react";
 import { Fragment, useRef, type ReactNode } from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { inputVariants, popupClass } from "./styles";
 
 export type SelectOption = {

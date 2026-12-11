@@ -1,6 +1,6 @@
 import { Check, Minus } from "lucide-react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { focusRing } from "./styles";
 
 type CheckboxProps = {

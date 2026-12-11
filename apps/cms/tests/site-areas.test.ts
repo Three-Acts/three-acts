@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { collectionRegistry } from "@three-acts/cms-schema";
+import { collectionRegistry } from "@three-acts/authoring/cms";
 import type { CmsCollectionSummary } from "../src/cms/types.ts";
 import { SITE_AREAS, areaFromHash, areaGroups, collectionArea, landingCollection } from "../src/components/site/site-areas.ts";
 import type { CollectionGroup } from "../src/components/workspace/collection-sidebar.tsx";

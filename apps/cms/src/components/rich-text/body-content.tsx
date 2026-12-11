@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
-import { cn } from "@three-acts/utils";
-import { isSafeHref, parseArticleBody, type ArticleInline } from "@three-acts/content";
+import { cn } from "@three-acts/sdk/ui";
+import { isSafeHref, parseArticleBody, type ArticleInline } from "@three-acts/sdk/content";
 
 function renderInline(nodes: readonly ArticleInline[], keyPrefix: string): ReactNode[] {
   return nodes.map((node, index) => {
@@ -35,7 +35,7 @@ function renderInline(nodes: readonly ArticleInline[], keyPrefix: string): React
 type HeadingTag = "h2" | "h3" | "h4" | "h5" | "h6";
 
 /**
- * A stored body rendered through the shared AST (`@three-acts/content`) in
+ * A stored body rendered through the shared AST (`@three-acts/sdk/content`) in
  * the CMS theme — the same structure the site's `Prose` renders and the
  * same typography as the editor. HTML in the body is always text.
  * `headingLevel` is the outline level of the body's `##` headings, so the

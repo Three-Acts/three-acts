@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { AuthProvider } from "@three-acts/auth/react";
+import { AuthProvider } from "@three-acts/sdk/auth/react";
 import { App } from "./app";
 import { resolveCmsBackend } from "./cms/resolve-backend";
 import "./styles.css";

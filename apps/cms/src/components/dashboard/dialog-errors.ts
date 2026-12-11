@@ -1,4 +1,4 @@
-import { ApiRequestError } from "@three-acts/utils";
+import { ApiRequestError } from "@three-acts/sdk";
 
 export type FieldRefusal = { field: string; code: string; message: string };
 

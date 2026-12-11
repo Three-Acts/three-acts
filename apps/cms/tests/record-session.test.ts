@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CmsError } from "@three-acts/cms-schema";
+import { CmsError } from "@three-acts/authoring/cms";
 import type { CmsCollectionSummary, CmsDataAdapter, CmsRecord, CmsStorageAdapter } from "../src/cms/types";
 import { createWorkspaceController } from "../src/workspace/controller";
 import { selectIsDirty, selectLastSavedRecord } from "../src/workspace/state";

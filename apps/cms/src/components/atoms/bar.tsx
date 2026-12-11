@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactElement, ReactNode, Ref } from "react";
 import { useRender } from "@base-ui/react/use-render";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 
 export type BarProps = ComponentPropsWithoutRef<"div"> & {
   /** The 1px line: under the bar (headers, the default), over it (footers) or none. */

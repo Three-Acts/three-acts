@@ -1,4 +1,4 @@
-import { isSlug, NAME_MAX, SLUG_MAX } from "@three-acts/agency";
+import { isSlug, NAME_MAX, SLUG_MAX } from "@three-acts/authoring/agency";
 import { WORKSPACES_PATH } from "../../cms/workspace-paths";
 import { joinNames, plural } from "./team-text";
 

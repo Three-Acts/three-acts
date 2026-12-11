@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Menu } from "@base-ui/react/menu";
 import { Check } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { menuItemClass, MenuPopup } from "../atoms";
 
 export type RoleOption<T extends string> = {

@@ -1,5 +1,5 @@
 import { createContext, use, type ComponentPropsWithRef, type ReactNode } from "react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { eyebrowClass } from "./styles";
 
 export type SectionProps = Omit<ComponentPropsWithRef<"section">, "title"> & {

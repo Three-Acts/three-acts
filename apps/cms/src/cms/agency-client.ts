@@ -1,4 +1,4 @@
-import type { ApiFetch, Session } from "@three-acts/auth";
+import type { ApiFetch, Session } from "@three-acts/sdk/auth";
 import type {
   AgencySettingsView,
   InvitationPreview,
@@ -10,7 +10,7 @@ import type {
   TeamView,
   WorkspaceRole,
   WorkspaceView
-} from "@three-acts/agency";
+} from "@three-acts/authoring/agency";
 import { readFileAsBase64 } from "../lib/read-file";
 
 export type SettingsPatch = Partial<{ name: string; replyTo: string; teamDomains: string[]; clientsCanInvite: boolean }>;
@@ -19,7 +19,7 @@ export type WorkspacePatch = Partial<{ name: string; slug: string; logoUrl: stri
 export type AcceptInvitationInput = { name?: string; password: string };
 
 /**
- * People, roles, workspaces and settings. The REST client calls
+ * People, roles, workspaces, projects and settings. The REST client calls
  * `/api/cms/agency/*`; the mock runs the same commands in memory. The server
  * checks every permission again, so a view's capabilities only decide what
  * the CMS offers, never what it's allowed to do.
@@ -47,7 +47,9 @@ export interface AgencyClient {
   /** Checks and stores a new logo (square PNG or SVG), then points the workspace at it. */
   uploadWorkspaceLogo(key: string, file: File): Promise<WorkspaceView>;
   deleteWorkspace(key: string): Promise<void>;
-  createSite(key: string, input: { name: string; slug: string; siteUrl?: string }): Promise<WorkspaceView>;
+  createProject(key: string, input: { name: string; slug: string }): Promise<WorkspaceView>;
+  renameProject(key: string, projectKey: string, input: { name: string }): Promise<WorkspaceView>;
+  createSite(key: string, input: { name: string; slug: string; siteUrl?: string; projectKey?: string }): Promise<WorkspaceView>;
   removeSite(key: string, siteSlug: string): Promise<WorkspaceView>;
 
   members(key: string): Promise<MembersView>;
@@ -93,6 +95,8 @@ export function createRestAgencyClient(apiFetch: ApiFetch): AgencyClient {
     deleteWorkspace: async (key) => {
       await call("DELETE", `workspaces/${segment(key)}`);
     },
+    createProject: (key, input) => call("POST", `workspaces/${segment(key)}/projects`, input),
+    renameProject: (key, projectKey, input) => call("PATCH", `workspaces/${segment(key)}/projects/${segment(projectKey)}`, input),
     createSite: (key, input) => call("POST", `workspaces/${segment(key)}/sites`, input),
     removeSite: (key, siteSlug) => call("DELETE", `workspaces/${segment(key)}/sites/${segment(siteSlug)}`),
     members: (key) => call("GET", `workspaces/${segment(key)}/members`),

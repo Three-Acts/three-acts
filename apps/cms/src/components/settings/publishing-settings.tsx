@@ -1,8 +1,8 @@
 import { Fragment, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { CheckCircle2, Clock3, Copy, ExternalLink, Loader2, Plus, RefreshCw, Star, Trash2, TriangleAlert, XCircle } from "lucide-react";
-import { normalizeDomainName } from "@three-acts/cms-schema";
-import { cn } from "@three-acts/utils";
+import { normalizeDomainName } from "@three-acts/authoring/cms";
+import { cn } from "@three-acts/sdk/ui";
 import { useCmsBackend } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
 import type { SiteDomain, SiteDomainAction } from "../../cms/types";

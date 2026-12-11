@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactElement } from "react";
-import { shopConfig } from "@three-acts/ecommerce";
+import { shopConfig } from "@three-acts/authoring/commerce";
 import { Check, CircleAlert } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { discountStatus, discountStatusLabels, discountStatusTones, formatDiscountAmount, type CmsCollectionSummary, type CmsField, type CmsRecord, type ListColumn } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 import { getRecordTitle, sourceDescription } from "../../lib/records";

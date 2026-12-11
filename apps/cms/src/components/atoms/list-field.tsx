@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { CircleAlert, GripVertical, Plus, X } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { BareIconButton } from "./bare-icon-button";
 import { Button } from "./button";
 

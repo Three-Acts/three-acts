@@ -1,6 +1,6 @@
 import { Menu } from "@base-ui/react/menu";
 import { ArrowLeft, Check, Plus } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import type { ClientSite } from "../../cms/resolve-backend";
 import { Avatar, focusRing, MenuItem, menuItemClass, MenuPopup, MenuSeparator } from "../atoms";
 import { DashboardIcon } from "../dashboard/dashboard-icon";

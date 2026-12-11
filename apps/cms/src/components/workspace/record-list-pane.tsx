@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Plus } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
 import { singularize } from "../../lib/format";
 import { canCreate, getRecordTitle, hasPublishWorkflow } from "../../lib/records";

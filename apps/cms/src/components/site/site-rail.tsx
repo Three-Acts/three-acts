@@ -1,4 +1,4 @@
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { focusRing, forcedCurrentClass, Tooltip } from "../atoms";
 import { DashboardIcon, type DashboardIconName } from "../dashboard/dashboard-icon";
 

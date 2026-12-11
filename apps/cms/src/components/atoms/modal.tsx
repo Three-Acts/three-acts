@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
 import { Dialog } from "@base-ui/react/dialog";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { BareIconButton } from "./bare-icon-button";
 import { Bar } from "./bar";
 import { ScrollArea } from "./scroll-area";

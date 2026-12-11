@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link2 } from "lucide-react";
-import type { ReferenceUse } from "@three-acts/cms-schema";
-import { cn } from "@three-acts/utils";
+import type { ReferenceUse } from "@three-acts/authoring/cms";
+import { cn } from "@three-acts/sdk/ui";
 import { useCmsBackend } from "../../cms/backend-context";
 import { collectionRegistry } from "../../cms/registry";
 import { describeReferenceCount } from "../../lib/reference-uses";

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { seedCollections } from "@three-acts/cms-schema/seed";
+import { seedCollections } from "@three-acts/authoring/cms/seed";
 import { mockCmsBackend } from "../src/cms/mock-adapter.ts";
 
 // The mock adapter intentionally models browser latency through window.setTimeout.

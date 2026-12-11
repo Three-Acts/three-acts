@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { DragEvent, KeyboardEvent } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { Image as ImageIcon, Loader2, MoreHorizontal, Plus } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { parseImageGallery, parseImageValue } from "../../cms/types";
 import type { ImageGalleryField, ImageField, ImageValue } from "../../cms/types";
 import { AssetTile, rejectedNoteId } from "./asset-tile";

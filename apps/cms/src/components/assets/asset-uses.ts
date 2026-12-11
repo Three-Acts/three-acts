@@ -1,4 +1,4 @@
-import { collectionRegistry } from "@three-acts/cms-schema";
+import { collectionRegistry } from "@three-acts/authoring/cms";
 import type { CmsCollection, CmsRecord } from "../../cms/types";
 
 /** One field of one record that points at an asset. */

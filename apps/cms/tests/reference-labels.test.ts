@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { collectionRegistry, type CmsRecord } from "@three-acts/cms-schema";
+import { collectionRegistry, type CmsRecord } from "@three-acts/authoring/cms";
 import { buildReferenceLabelIndex, referenceColumns, resolveReferenceLabel } from "../src/lib/reference-labels.ts";
 
 const authors = collectionRegistry.find((collection) => collection.id === "authors")!;

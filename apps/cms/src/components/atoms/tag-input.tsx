@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { Input as BaseInput } from "@base-ui/react/input";
 import { X } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { addTags, parseTags, serializeTags } from "../../lib/tags";
 import { controlFrameClass, focusRing, inputVariants } from "./styles";
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link2 } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import type { PrimitiveField, ReferenceField } from "../../cms/types";
 import { Button, FormField, inputVariants, ReadOnlyHint, Select, type SelectOption } from "../atoms";
 import { ReferenceStatus } from "./reference-status";

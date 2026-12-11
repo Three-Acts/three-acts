@@ -1,5 +1,5 @@
 import { Lock, type LucideIcon } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Tooltip } from "./tooltip";
 
 type ReadOnlyHintProps = {

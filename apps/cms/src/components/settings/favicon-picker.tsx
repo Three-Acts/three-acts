@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { ImageIcon, Loader2 } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { imageSrc } from "../../cms/types";
 import type { CmsRecordValue, ImageField } from "../../cms/types";
 import { focusRing, FormField } from "../atoms";

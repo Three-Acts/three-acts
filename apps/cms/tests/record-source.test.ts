@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { collectionRegistry, isCmsError } from "@three-acts/cms-schema";
+import { collectionRegistry, isCmsError } from "@three-acts/authoring/cms";
 import { mockCmsBackend } from "../src/cms/mock-adapter.ts";
 import { createDefaultsFor } from "../src/lib/records.ts";
 

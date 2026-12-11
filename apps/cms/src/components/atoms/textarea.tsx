@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, TextareaHTMLAttributes } from "react";
 import { Field } from "@base-ui/react/field";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { inputVariants } from "./styles";
 
 export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {

@@ -1,4 +1,4 @@
-import { cn, cv } from "@three-acts/utils";
+import { cn, cv } from "@three-acts/sdk/ui";
 
 // The CMS design system in one file: shared class fragments and cv variants that
 // every atom composes from. Colors, type sizes, radii, and shadows are tokens in

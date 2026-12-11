@@ -1,7 +1,7 @@
 import { useRef, useState, type Ref } from "react";
 import type { DragEvent, ReactNode } from "react";
 import { Loader2, Upload } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Button } from "./button";
 import { matchesAccept } from "./file-utils";
 import { controlFrameClass } from "./styles";

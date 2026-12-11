@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { ReferenceUse } from "@three-acts/cms-schema";
+import type { ReferenceUse } from "@three-acts/authoring/cms";
 import { referenceLabelFor, subscribeReferenceLabels } from "../hooks/use-reference-labels";
 import { subscribeReferenceUses } from "../lib/reference-uses";
 import type { CmsBackend, CmsCollectionSummary, CmsRecord } from "../cms/types";

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import type { InvitationPreview } from "@three-acts/agency";
-import type { Session } from "@three-acts/auth";
-import { useAuth } from "@three-acts/auth/react";
+import type { InvitationPreview } from "@three-acts/authoring/agency";
+import type { Session } from "@three-acts/sdk/auth";
+import { useAuth } from "@three-acts/sdk/auth/react";
 import { TooltipProvider } from "./components/atoms";
 import type { ResolvedCmsBackend } from "./cms/resolve-backend";
 import { invitationToken, WORKSPACES_PATH } from "./cms/workspace-paths";

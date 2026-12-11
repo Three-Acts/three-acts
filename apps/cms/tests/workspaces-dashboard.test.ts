@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import type { NotificationView } from "@three-acts/agency";
-import { ApiRequestError } from "@three-acts/utils";
+import type { NotificationView } from "@three-acts/authoring/agency";
+import { ApiRequestError } from "@three-acts/sdk";
 import { MOCK_FAIL_KEY, createMockAgencyClient, resetMockAgency } from "../src/cms/mock-agency.ts";
 import { fieldRefusal } from "../src/components/dashboard/dialog-errors.ts";
 import { notificationText, relativeTime } from "../src/components/dashboard/notification-text.ts";

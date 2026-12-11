@@ -1,4 +1,4 @@
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 
 /** A placeholder bar while content loads. Size it with classes; it pulses only when motion is welcome. */
 export function Skeleton({ className }: { className?: string }) {

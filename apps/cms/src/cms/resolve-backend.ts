@@ -1,5 +1,7 @@
-import { createAuthClient } from "@three-acts/auth";
-import type { ApiFetch, AuthClient, Session } from "@three-acts/auth";
+import type { SiteView, WorkspaceView } from "@three-acts/authoring/agency";
+import { ApiRequestError, SITE_FEATURES, siteApiPaths, type SiteFeature, type SiteFeaturesResponse } from "@three-acts/sdk";
+import { createAuthClient } from "@three-acts/sdk/auth";
+import type { ApiFetch, AuthClient, Session } from "@three-acts/sdk/auth";
 import { apiFetch, createSiteApiFetch } from "../lib/api-client";
 import { mockAuthClient } from "../auth/mock-auth-client";
 import { sessionStore } from "../auth/session-store";
@@ -14,6 +16,7 @@ export type ClientSite = {
   name: string;
   siteUrl?: string;
   previewImageUrl?: string;
+  projectKey?: SiteView["projectKey"];
 };
 
 export type ClientWorkspace = {
@@ -23,6 +26,8 @@ export type ClientWorkspace = {
   slug: string;
   name: string;
   sites: ClientSite[];
+  /** Missing when the connected API predates project management. */
+  projects?: WorkspaceView["projects"];
 };
 
 type WorkspaceSummary = Omit<ClientWorkspace, "sites" | "key"> & {
@@ -35,7 +40,21 @@ type WorkspaceSummary = Omit<ClientWorkspace, "sites" | "key"> & {
 type WorkspaceConnection = {
   backend: CmsBackend;
   apiFetch: ApiFetch;
+  loadFeatures: (signal: AbortSignal) => Promise<readonly SiteFeature[]>;
 };
+
+async function loadSiteFeatures(api: ApiFetch, signal: AbortSignal): Promise<readonly SiteFeature[]> {
+  try {
+    const { features } = await api<SiteFeaturesResponse>(siteApiPaths.features(), { signal });
+    if (!Array.isArray(features)) throw new Error("The API returned invalid site capabilities.");
+    return SITE_FEATURES.filter((feature) => features.includes(feature));
+  } catch (error) {
+    // Older hosted deployments can return a platform 404 outside the API envelope.
+    if (error instanceof ApiRequestError && error.status === 404 &&
+      (error.code === "not_found" || error.kind === "unreadable")) return SITE_FEATURES;
+    throw error;
+  }
+}
 
 /**
  * Everything the CMS talks to. Both modes open the workspace dashboard:
@@ -52,10 +71,11 @@ export type ResolvedCmsBackend = {
   openSite: (workspace: ClientWorkspace, site: ClientSite, editorId: string) => WorkspaceConnection;
 };
 
-const toClientWorkspace = ({ key, slug, name, sites, siteUrl, previewImageUrl }: WorkspaceSummary): ClientWorkspace => ({
+const toClientWorkspace = ({ key, slug, name, sites, projects, siteUrl, previewImageUrl }: WorkspaceSummary): ClientWorkspace => ({
   key: key ?? slug,
   slug,
   name,
+  projects,
   // Older APIs expose the main site directly on each workspace.
   sites: sites ?? [{ slug: "main", name: "Main website", siteUrl, previewImageUrl }]
 });
@@ -76,7 +96,11 @@ export function resolveCmsBackend(): ResolvedCmsBackend {
       },
       openSite: (workspace, site, editorId) => {
         const siteFetch = createSiteApiFetch(workspace.key, site.slug, editorId);
-        return { apiFetch: siteFetch, backend: createRestCmsBackend({ apiFetch: siteFetch }) };
+        return {
+          apiFetch: siteFetch,
+          backend: createRestCmsBackend({ apiFetch: siteFetch }),
+          loadFeatures: (signal) => loadSiteFeatures(siteFetch, signal)
+        };
       }
     };
   }
@@ -92,6 +116,6 @@ export function resolveCmsBackend(): ResolvedCmsBackend {
     adoptSession: (session) => mockAuthClient.adopt(session),
     agency,
     listWorkspaces: async () => (await agency.workspaces()).map(toClientWorkspace),
-    openSite: () => ({ apiFetch, backend: lazyMockCmsBackend })
+    openSite: () => ({ apiFetch, backend: lazyMockCmsBackend, loadFeatures: async () => SITE_FEATURES })
   };
 }

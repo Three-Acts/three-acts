@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type ComponentPropsWithRef, type Ref } from "react";
 import { useRender } from "@base-ui/react/use-render";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Bar, ScrollArea, type BarProps } from "../atoms";
 
 /**

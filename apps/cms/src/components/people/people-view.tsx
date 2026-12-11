@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, Ban, CircleCheck, KeyRound, Mail, Send, Trash2 } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { useCmsBackend } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
 import type { CmsPeopleAdapter, CmsRecordValue, SitePerson, SitePersonAction, SitePersonImport } from "../../cms/types";

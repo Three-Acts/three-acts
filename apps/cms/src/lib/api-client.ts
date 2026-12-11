@@ -1,5 +1,5 @@
-import type { ApiFetch } from "@three-acts/auth";
-import { ApiRequestError, createApiClient } from "@three-acts/utils";
+import type { ApiFetch } from "@three-acts/sdk/auth";
+import { ApiRequestError, createApiClient } from "@three-acts/sdk";
 import { sessionStore } from "../auth/session-store";
 
 const baseUrl = import.meta.env?.VITE_API_URL;
@@ -7,8 +7,10 @@ const baseUrl = import.meta.env?.VITE_API_URL;
 export const apiFetch = createApiClient({ baseUrl, getAuthToken: () => sessionStore.getToken() }).apiFetch;
 
 export function createSiteApiFetch(workspace: string, site: string, editorId: string): ApiFetch {
-  const client = createApiClient({
+  return createApiClient({
     baseUrl,
+    workspace,
+    site,
     getAuthToken: () => {
       const session = sessionStore.getState();
       if (session?.user.id !== editorId) {
@@ -16,12 +18,5 @@ export function createSiteApiFetch(workspace: string, site: string, editorId: st
       }
       return session.token;
     }
-  });
-
-  return (path, init) => {
-    const headers = Object.fromEntries(new Headers(init?.headers));
-    headers["x-workspace"] = workspace;
-    headers["x-site"] = site;
-    return client.apiFetch(path, { ...init, headers });
-  };
+  }).apiFetch;
 }

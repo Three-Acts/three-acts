@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ComponentPropsWithRef, ReactNode } from "react";
 import { Search } from "lucide-react";
 import { Input as BaseInput } from "@base-ui/react/input";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { frameInputClass, inputFrameClass, inputVariants } from "./styles";
 
 type InputProps = Omit<ComponentPropsWithoutRef<typeof BaseInput>, "className"> & {

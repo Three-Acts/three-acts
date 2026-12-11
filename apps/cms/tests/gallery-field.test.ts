@@ -3,7 +3,7 @@ import { test } from "node:test";
 import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { ImageGalleryField, ImageValue } from "@three-acts/cms-schema";
+import type { ImageGalleryField, ImageValue } from "@three-acts/authoring/cms";
 
 // The root test run has no tsconfig, so TSX compiles to classic `React.createElement` calls.
 (globalThis as { React?: typeof React }).React = React;

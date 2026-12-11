@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Bar, focusRing, Logo, Tab } from "../atoms";
 import { linkClick, type Navigate } from "./navigation";
 

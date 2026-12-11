@@ -1,4 +1,4 @@
-import { cn, cv } from "@three-acts/utils";
+import { cn, cv } from "@three-acts/sdk/ui";
 import { initials } from "../../lib/format";
 
 const avatarVariants = cv({

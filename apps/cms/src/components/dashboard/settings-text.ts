@@ -1,5 +1,5 @@
-import type { AgencySettingsView } from "@three-acts/agency";
-import { isEmail, normalizeDomains } from "@three-acts/agency";
+import type { AgencySettingsView } from "@three-acts/authoring/agency";
+import { isEmail, normalizeDomains } from "@three-acts/authoring/agency";
 import { parseTags, serializeTags } from "../../lib/tags";
 import { joinNames, plural } from "./team-text";
 

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import type { SiteDomain, SitePublishing } from "@three-acts/cms-schema";
+import type { SiteDomain, SitePublishing } from "@three-acts/authoring/cms";
 import { areaFromHash, areaHash, settingsSectionFromHash } from "../src/components/site/site-areas.ts";
 import { domainNote, lastPublishText, publishToast, shortDate, siteHost } from "../src/lib/publishing-copy.ts";
 import { createMockPublishing } from "../src/cms/mock-publishing.ts";

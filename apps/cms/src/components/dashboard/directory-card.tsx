@@ -1,6 +1,6 @@
 import type { MouseEventHandler, ReactNode } from "react";
 import { Globe } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { websiteHost } from "../../lib/format";
 import { Avatar, iconButtonVariants, Skeleton, Tooltip } from "../atoms";
 import { DashboardIcon } from "./dashboard-icon";

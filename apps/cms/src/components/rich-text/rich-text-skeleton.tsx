@@ -1,4 +1,4 @@
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 
 const button = <span className="grid size-8 shrink-0 place-items-center"><span className="size-3.5 rounded-cms-sm bg-cms-raised" /></span>;
 const separator = <span className="mx-1 h-5 w-px bg-cms-line-strong" />;

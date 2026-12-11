@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { Form } from "@base-ui/react/form";
 import { Lock } from "lucide-react";
-import type { InvitationPreview } from "@three-acts/agency";
-import type { Session } from "@three-acts/auth";
-import { ApiRequestError } from "@three-acts/utils";
+import type { InvitationPreview } from "@three-acts/authoring/agency";
+import type { Session } from "@three-acts/sdk/auth";
+import { ApiRequestError } from "@three-acts/sdk";
 import { Button, FormField, Input, ToastProvider } from "../components/atoms";
 import { KEPT_COPY, RETRY_COPY, useActionToasts } from "../components/dashboard/action-toasts";
 import type { AgencyClient } from "../cms/agency-client";

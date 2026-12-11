@@ -1,14 +1,15 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Mail } from "lucide-react";
-import { cn } from "@three-acts/utils";
-import type { AuthUser } from "@three-acts/auth";
+import { cn } from "@three-acts/sdk/ui";
+import type { SiteFeature } from "@three-acts/sdk";
+import type { AuthUser } from "@three-acts/sdk/auth";
 import { collectionRegistry } from "../cms/registry";
 import type { CmsCollectionSummary } from "../cms/types";
 import { recordNoun, singularize } from "../lib/format";
 import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
 import { useCmsBackend } from "../cms/backend-context";
-import { ConfirmDialog, focusRing, NavItem, ToastProvider, useToast, ViewportBarrier } from "../components/atoms";
+import { Button, ConfirmDialog, focusRing, NavItem, ToastProvider, useToast, ViewportBarrier } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, Toolbar, RecordTable } from "../components/workspace";
 import { SiteRail } from "../components/site/site-rail";
 import { SiteTopBar } from "../components/site/site-top-bar";
@@ -38,10 +39,11 @@ import type { BulkIssue, CollectionsView, RecordListView, RecordSessionView } fr
 import { NavigationGuardProvider, useNavigationGuard } from "../workspace/navigation";
 import { SitePublishingProvider } from "../hooks/use-site-publishing";
 import type { WorkspaceNotice } from "../workspace/state";
+import { LoginLoadingScreen } from "./login-screen";
 
-// Areas come from the static registry so rail items don't pop in once the
-// collection summaries finish loading.
-const availableAreas = SITE_AREAS.filter(({ id }) => {
+// Site options are confirmed before mounting the editor. The base areas keep
+// their usual positions while collection summaries load.
+const registeredAreas = SITE_AREAS.filter(({ id }) => {
   if (id === "pages") return collectionRegistry.some((collection) => collection.settingsView === "pages");
   if (id === "assets") return collectionRegistry.some((collection) => collection.settingsView === "media");
   if (id === "settings") return collectionRegistry.some((collection) => collection.settingsView === "site");
@@ -50,8 +52,14 @@ const availableAreas = SITE_AREAS.filter(({ id }) => {
   return true;
 });
 
+const areaFeatures: Partial<Record<SiteArea, SiteFeature>> = {
+  ecommerce: "commerce",
+  forms: "forms",
+  people: "auth"
+};
+
 /** The area in the address (`#pages`), or the CMS. */
-function openingArea(): SiteArea {
+function openingArea(availableAreas: typeof registeredAreas): SiteArea {
   const requested = areaFromHash(window.location.hash);
   return availableAreas.find(({ id }) => id === requested)?.id ?? "cms";
 }
@@ -76,19 +84,52 @@ const settingsFallback = (
 export type SiteSwitcher = Omit<SiteSwitcherProps, "site" | "workspaceName" | "disabled">;
 
 type CmsWorkspaceProps = {
+  loadFeatures: (signal: AbortSignal) => Promise<readonly SiteFeature[]>;
   onSignOut: () => Promise<void>;
   onOpenWorkspace?: () => void;
   siteSwitcher?: SiteSwitcher;
   user: AuthUser;
 };
 
-export function CmsWorkspace(props: CmsWorkspaceProps) {
+export function CmsWorkspace({ loadFeatures, ...props }: CmsWorkspaceProps) {
+  const [features, setFeatures] = useState<readonly SiteFeature[] | null>();
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadFeatures(controller.signal).then(
+      (enabled) => {
+        if (!controller.signal.aborted) setFeatures(enabled);
+      },
+      () => {
+        if (!controller.signal.aborted) setFeatures(null);
+      }
+    );
+    return () => controller.abort();
+  }, [attempt, loadFeatures]);
+
+  if (features === undefined) return <LoginLoadingScreen label="Loading site capabilities…" />;
+  if (features === null) {
+    return (
+      <main className="grid min-h-dvh place-items-center bg-cms-bg p-6 text-cms-text">
+        <section aria-labelledby="site-load-error" className="flex max-w-95 flex-col items-start gap-3">
+          <h1 className="m-0 text-ui-lg font-semibold" id="site-load-error">Could not open this site</h1>
+          <p className="m-0 text-ui text-cms-muted" role="alert">The site's capabilities could not be loaded. Try again or return to your workspace.</p>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => { setFeatures(undefined); setAttempt((current) => current + 1); }} variant="primary">Try again</Button>
+            {props.onOpenWorkspace && <Button onClick={props.onOpenWorkspace}>Back to workspace</Button>}
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <ToastProvider>
       <ViewportBarrier>
         <WorkspaceProvider>
           <NavigationGuardProvider>
-            <WorkspaceScreen {...props} />
+            <WorkspaceScreen {...props} features={features} />
           </NavigationGuardProvider>
         </WorkspaceProvider>
       </ViewportBarrier>
@@ -112,7 +153,13 @@ function skipTo(event: { preventDefault: () => void }, selector: string) {
   document.querySelector<HTMLElement>(selector)?.focus();
 }
 
-function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: CmsWorkspaceProps) {
+type WorkspaceScreenProps = Omit<CmsWorkspaceProps, "loadFeatures"> & { features: readonly SiteFeature[] };
+
+function WorkspaceScreen({ features, onOpenWorkspace, onSignOut, siteSwitcher, user }: WorkspaceScreenProps) {
+  const availableAreas = registeredAreas.filter(({ id }) => {
+    const feature = areaFeatures[id];
+    return feature === undefined || features.includes(feature);
+  });
   const { actions, store, views } = useWorkspace();
   const { guard, isSettingsDirty, setSettingsDirty } = useNavigationGuard();
   const activeCollection = useCollections(selectActive);
@@ -120,7 +167,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   const selectedRecordId = useRecordSession(selectSelectedId);
   const hasRecord = useRecordSession(selectHasRecord);
   // The dashboard's "Site settings" opens a site with `#site-settings`.
-  const [area, setArea] = useState<SiteArea>(() => openingArea());
+  const [area, setArea] = useState<SiteArea>(() => openingArea(availableAreas));
   const [preview, setPreview] = useState<PreviewWidth | null>(null);
   const activeId = useCollections(selectActiveId);
   // The collection last open in each collection area, so the rail reopens it.
@@ -134,7 +181,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
     setFollowedId(activeId);
     const owner = collectionArea(activeId);
     if (owner) setLastOpen((current) => (current[owner] === activeId ? current : { ...current, [owner]: activeId }));
-    if (followedId !== "" && owner && isCollectionArea(area) && owner !== area) setArea(owner);
+    if (followedId !== "" && owner && isCollectionArea(area) && owner !== area && availableAreas.some(({ id }) => id === owner)) setArea(owner);
   }
   // Bumping the revision remounts a clean settings screen so it re-reads
   // records the publish pipeline just changed.
@@ -168,7 +215,7 @@ function WorkspaceScreen({ onOpenWorkspace, onSignOut, siteSwitcher, user }: Cms
   useEffect(() => showArea(area), [area]);
 
   function handleAreaChange(next: SiteArea) {
-    if (next === area) return;
+    if (next === area || !availableAreas.some(({ id }) => id === next)) return;
     guard(() => {
       // Opening a collection area lands on the collection last open there, or its first.
       const current = views.collections(store.get()).activeId;

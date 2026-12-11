@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { InvitationSent } from "@three-acts/agency";
+import type { InvitationSent } from "@three-acts/authoring/agency";
 import { copyText } from "../../lib/copy-text";
 import { useToast } from "../atoms";
 

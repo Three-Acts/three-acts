@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from "react";
 import { PencilLine, UserCircle } from "lucide-react";
-import type { WorkspaceRole } from "@three-acts/agency";
+import type { WorkspaceRole } from "@three-acts/authoring/agency";
 import { FormField, Input, Modal, Select } from "../atoms";
 import { DialogFooter, DialogForm } from "./dialog-form";
 import { useDialogForm } from "./use-dialog-form";

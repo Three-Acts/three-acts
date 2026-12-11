@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import bell from "../../assets/icons/bell.svg";
 import bell18 from "../../assets/icons/bell-18.svg";
 import caretUpDown from "../../assets/icons/caret-up-down.svg";

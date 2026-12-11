@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Copy, Globe, PencilLine, Plus, Settings2, Trash2, User, Users } from "lucide-react";
-import type { AuthUser } from "@three-acts/auth";
-import type { MeView, WorkspaceCapabilities } from "@three-acts/agency";
+import type { AuthUser } from "@three-acts/sdk/auth";
+import type { MeView, WorkspaceCapabilities } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { copyText } from "../lib/copy-text";
 import { websiteHost } from "../lib/format";
@@ -21,9 +21,11 @@ import {
   KEPT_COPY,
   MemberRowSkeleton,
   MemberTable,
+  NewProjectDialog,
   NewSiteDialog,
   NewWorkspaceDialog,
   NotificationsPopover,
+  RenameProjectDialog,
   RenameWorkspaceDialog,
   SettingsSkeleton,
   linkClick,
@@ -104,7 +106,9 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
   const [query, setQuery] = useState("");
   const [view, setView] = useState<DirectoryView>(storedView);
   const newWorkspace = useDialog();
-  const newSite = useDialog();
+  const newSite = useDialog<string>();
+  const newProject = useDialog();
+  const renameProject = useDialog<{ key: string; name: string }>();
   const inviteDialog = useDialog();
   const renameDialog = useDialog<DirectoryWorkspace>();
   const deleteDialog = useDialog<DirectoryWorkspace>();
@@ -290,15 +294,20 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       />
     );
   } else if (workspaceSlug) {
-    const sites = workspace ? [...workspace.sites].sort((a, b) => byName.compare(a.name, b.name)).filter((site) => matches(query, site.name, site.slug, site.siteUrl)) : [];
+    const sections = workspace ? siteSections(workspace, query) : [];
+    const legacyProjects = new Map(workspace?.projects?.filter(({ legacy }) => legacy).map((project) => [project.key, project]));
+    const showStandaloneHeading = Boolean(workspace?.projects?.some(({ legacy }) => !legacy));
     const canAddSite = Boolean(workspace?.capabilities.manageSites);
-    const hasSites = Boolean(workspace?.sites.length);
+    const canManageProjects = canAddSite && workspace?.projects !== undefined;
+    const hasSitesOrProjects = Boolean(workspace?.sites.length || workspace?.projects?.length);
+    const searchLabel = workspace?.projects === undefined ? "Find a site" : "Find a site or project";
     content = (
       <>
         <PageHeader
           actions={canAddSite || loading || workspace?.capabilities.invite ? (
             <>
               {workspace?.capabilities.invite ? <Button className="px-2" onClick={() => inviteDialog.show()}><User aria-hidden="true" size={13} />Invite</Button> : null}
+              {canManageProjects ? <Button className="px-2" onClick={() => newProject.show()}><Plus aria-hidden="true" size={13} />New project</Button> : null}
               {canAddSite || loading ? <Button disabled={loading} onClick={() => newSite.show()} className="px-2" variant="primary"><Plus aria-hidden="true" size={13} />New site</Button> : null}
             </>
           ) : null}
@@ -306,47 +315,74 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
           kind="directory"
           loading={loading}
           mark={{ name: workspace?.name, src: workspace?.logoUrl }}
-          search={(loading || hasSites) ? { label: "Find a site", placeholder: "Find a site", query, onQuery: setQuery, view, onView: chooseView } : undefined}
+          search={(loading || hasSitesOrProjects) ? { label: searchLabel, placeholder: searchLabel, query, onQuery: setQuery, view, onView: chooseView } : undefined}
           title={workspace?.name}
         />
         {loading ? skeletons : failed ? (
           <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Sites couldn’t load" />
-        ) : workspace && !hasSites ? (
+        ) : workspace && !hasSitesOrProjects ? (
           canAddSite
             ? <EmptyState action={<Button onClick={() => newSite.show()} variant="primary"><Plus aria-hidden="true" size={13} />New site</Button>} description="Each site keeps its own content, media and publishing. Add one, then invite the people who’ll edit it." icon="monitor" title="Add the first site" />
             : <EmptyState description={`Sites added to ${workspace.name} appear here. Ask your agency admin if you’re expecting one.`} icon="monitor" title="No sites yet" />
-        ) : workspace && !sites.length ? (
-          <EmptyState action={<Button onClick={() => setQuery("")}>Clear search</Button>} description={<>Nothing matches “{query.trim()}”. Check the spelling, or search by a website address.</>} icon="magnifying-glass" title="No matching sites" />
+        ) : workspace && !sections.length ? (
+          <EmptyState action={<Button onClick={() => setQuery("")}>Clear search</Button>} description={<>Nothing matches “{query.trim()}”. Search by name or website address.</>} icon="magnifying-glass" title="No results" />
         ) : workspace ? (
-          <ul aria-label={`Sites in ${workspace.name}`} className={listClass(view)}>
-            {sites.map((site) => {
-              const href = sitePath(workspace.slug, site.slug);
-              return (
-                <DirectoryCard
-                  detail={site.siteUrl ? websiteHost(site.siteUrl) : "CMS only"}
-                  href={href}
-                  key={site.slug}
-                  kind="site"
-                  menu={(
-                    <CardMenu
-                      items={[
-                        { label: "Open CMS", icon: <ArrowRight size={13} />, onSelect: () => window.location.assign(href) },
-                        { label: "Visit website", icon: <Globe size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && window.open(site.siteUrl, "_blank", "noopener") },
-                        { label: "Copy website address", icon: <Copy size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && void copyAddress(site.siteUrl) },
-                        { label: "Site settings", icon: <Settings2 size={13} />, onSelect: () => window.location.assign(`${href}#site-settings`) },
-                        ...(workspace.capabilities.manageSites ? [{ label: "Remove site…", icon: <Trash2 size={13} />, danger: true, onSelect: () => removeDialog.show(site) }] : [])
-                      ]}
-                      label={`${site.name} actions`}
-                    />
-                  )}
-                  name={site.name}
-                  previewImageUrl={site.previewImageUrl}
-                  siteUrl={site.siteUrl}
-                  view={view}
-                />
-              );
-            })}
-          </ul>
+          sections.map(({ project, sites }) => (
+            <section
+              aria-label={project?.name ?? (showStandaloneHeading ? "Standalone sites" : undefined)}
+              className="flex flex-col gap-3"
+              key={project ? `project:${project.key}` : "sites"}
+            >
+              {project ? (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="m-0 text-ui-lg font-semibold">{project.name}</h2>
+                  {canManageProjects ? (
+                    <Button aria-label={`Rename project ${project.name}`} className="px-2" onClick={() => renameProject.show(project)}>
+                      <PencilLine aria-hidden="true" size={13} />Rename
+                    </Button>
+                  ) : null}
+                </div>
+              ) : showStandaloneHeading ? <h2 className="m-0 text-ui-lg font-semibold">Standalone sites</h2> : null}
+              {sites.length === 0 && project ? (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-cms-lg border border-cms-line-strong bg-cms-surface px-3 py-2">
+                  <p className="m-0 text-ui text-cms-subtle">{query.trim() ? "No matching sites in this project." : "No sites in this project yet."}</p>
+                  {canAddSite && !project.legacy ? <Button aria-label={`Add site to ${project.name}`} onClick={() => newSite.show(project.key)}>Add site</Button> : null}
+                </div>
+              ) : (
+                <ul aria-label={`Sites in ${project?.name ?? workspace.name}`} className={listClass(view)}>
+                  {sites.map((site) => {
+                    const href = sitePath(workspace.slug, site.slug);
+                    const legacyProject = legacyProjects.get(site.projectKey ?? site.slug);
+                    return (
+                      <DirectoryCard
+                        detail={site.siteUrl ? websiteHost(site.siteUrl) : "CMS only"}
+                        href={href}
+                        key={site.slug}
+                        kind="site"
+                        menu={(
+                          <CardMenu
+                            items={[
+                              { label: "Open CMS", icon: <ArrowRight size={13} />, onSelect: () => window.location.assign(href) },
+                              { label: "Visit website", icon: <Globe size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && window.open(site.siteUrl, "_blank", "noopener") },
+                              { label: "Copy website address", icon: <Copy size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && void copyAddress(site.siteUrl) },
+                              { label: "Site settings", icon: <Settings2 size={13} />, onSelect: () => window.location.assign(`${href}#site-settings`) },
+                              ...(canManageProjects && legacyProject ? [{ label: "Rename project…", icon: <PencilLine size={13} />, onSelect: () => renameProject.show(legacyProject) }] : []),
+                              ...(workspace.capabilities.manageSites ? [{ label: "Remove site…", icon: <Trash2 size={13} />, danger: true, onSelect: () => removeDialog.show(site) }] : [])
+                            ]}
+                            label={`${site.name} actions`}
+                          />
+                        )}
+                        name={site.name}
+                        previewImageUrl={site.previewImageUrl}
+                        siteUrl={site.siteUrl}
+                        view={view}
+                      />
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          ))
         ) : null}
       </>
     );
@@ -426,6 +462,35 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
         onFailure={(entered, retry) => failure(`${entered} couldn’t be created`, retry, KEPT_COPY)}
         open={newWorkspace.open}
       />
+      {workspace?.capabilities.manageSites && workspace.projects !== undefined ? (
+        <>
+          <NewProjectDialog
+            create={async (input) => {
+              replace(await agency.createProject(workspace.key, input));
+              settled(`${input.name} couldn’t be created`);
+              toast.push({ tone: "success", title: `${input.name} created`, duration: 5000 });
+            }}
+            key={`new-project-${workspace.key}-${newProject.key}`}
+            onClose={newProject.hide}
+            onFailure={(name, retry) => failure(`${name} couldn’t be created`, retry, KEPT_COPY)}
+            open={newProject.open}
+          />
+          <RenameProjectDialog
+            current={renameProject.subject?.name ?? ""}
+            key={`rename-project-${workspace.key}-${renameProject.key}`}
+            onClose={renameProject.hide}
+            onFailure={(retry) => renameProject.subject && failure(`${renameProject.subject.name} couldn’t be renamed`, retry, KEPT_COPY)}
+            open={renameProject.open}
+            rename={async (name) => {
+              const project = renameProject.subject;
+              if (!project) return;
+              replace(await agency.renameProject(workspace.key, project.key, { name }));
+              settled(`${project.name} couldn’t be renamed`);
+              toast.push({ tone: "success", title: `Project renamed to ${name}`, duration: 5000 });
+            }}
+          />
+        </>
+      ) : null}
       {workspace ? (
         <NewSiteDialog
           create={async (input) => {
@@ -433,10 +498,12 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
             settled(`${input.name} couldn’t be created`);
             toast.push({ tone: "success", title: `${input.name} added`, description: "Open it to start adding content.", duration: 6000 });
           }}
-          key={`new-site-${newSite.key}`}
+          initialProjectKey={newSite.subject}
+          key={`new-site-${workspace.key}-${newSite.key}`}
           onClose={newSite.hide}
           onFailure={(entered, retry) => failure(`${entered} couldn’t be created`, retry, KEPT_COPY)}
           open={newSite.open}
+          projects={workspace.projects}
           workspace={workspace}
         />
       ) : null}
@@ -484,6 +551,31 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       />
     </div>
   );
+}
+
+type Project = NonNullable<ClientWorkspace["projects"]>[number];
+type SiteSection = { project?: Project; sites: ClientSite[] };
+
+function siteSections(workspace: ClientWorkspace, query: string): SiteSection[] {
+  const sites = [...workspace.sites].sort((a, b) => byName.compare(a.name, b.name));
+  const siteMatches = (site: ClientSite) => matches(query, site.name, site.slug, site.siteUrl);
+  const projects = (workspace.projects ?? []).filter(({ legacy }) => !legacy).sort((a, b) => byName.compare(a.name, b.name));
+  const byProject = new Map<string, ClientSite[]>(projects.map(({ key }) => [key, []]));
+  const withoutProject: ClientSite[] = [];
+  for (const site of sites) {
+    const assigned = byProject.get(site.projectKey ?? site.slug);
+    if (assigned) assigned.push(site);
+    else if (siteMatches(site)) withoutProject.push(site);
+  }
+
+  const sections: SiteSection[] = projects.flatMap((project) => {
+    const assigned = byProject.get(project.key) ?? [];
+    const projectMatches = matches(query, project.name, project.key);
+    const visible = projectMatches ? assigned : assigned.filter(siteMatches);
+    return projectMatches || visible.length > 0 ? [{ project, sites: visible }] : [];
+  });
+  if (withoutProject.length > 0) sections.push({ sites: withoutProject });
+  return sections;
 }
 
 function listClass(view: DirectoryView): string {

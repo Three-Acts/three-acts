@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mockCmsBackend } from "../src/cms/mock-adapter";
-import { cloneSeedCollections } from "@three-acts/cms-schema/seed";
-import { collectionRegistry, parseMultipleValue, parseObjectValue, type CmsField } from "@three-acts/cms-schema";
+import { cloneSeedCollections } from "@three-acts/authoring/cms/seed";
+import { collectionRegistry, parseMultipleValue, parseObjectValue, type CmsField } from "@three-acts/authoring/cms";
 
 Object.defineProperty(globalThis, "window", { configurable: true, value: { setTimeout: globalThis.setTimeout.bind(globalThis) } });
 

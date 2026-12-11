@@ -1,13 +1,16 @@
 name: CI
 
 on:
-  # Not `edited`: a title or description edit would add skipped runs that hide
-  # the real result (and count as passing for required checks). A PR moved onto
-  # another base keeps its checks; update its branch to check it against the new base.
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      api_ref:
+        description: Platform API branch, tag or SHA to use for the browser suite
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -19,6 +22,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -33,31 +38,45 @@ jobs:
     name: Browser suite
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    # No secrets: a file-backed API with open sign-in and the runner's own Chrome.
     env:
       CMS_URL: http://localhost:5194
       API_URL: http://localhost:5195
       CMS_AUDIT_OUT: ${{ github.workspace }}/output/browser-suite
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Three-Acts/three-acts-api
+          ref: ${{ inputs.api_ref || vars.THREE_ACTS_API_REF || 'main' }}
+          path: .integration-api
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .integration-api/platform/package-lock.json
       - run: npm ci
-      - name: Start the API and the CMS
+      - run: npm ci
+        working-directory: .integration-api/platform
+      - name: Start the platform API and Source
         run: |
           mkdir -p "$CMS_AUDIT_OUT"
-          cd apps/api
-          PORT=5195 CMS_DATA_BACKEND=file CMS_STORAGE_BACKEND=file CMS_DATA_DIR="$RUNNER_TEMP/cms-data" \
-            PUBLISH_TOKEN=local CMS_AUTH_MODE=open nohup npx tsx scripts/dev-server.ts > "$CMS_AUDIT_OUT/api.log" 2>&1 &
-          cd ../cms
-          VITE_CMS_BACKEND=rest API_ORIGIN="$API_URL" nohup npx vite --port 5194 --strictPort > "$CMS_AUDIT_OUT/cms.log" 2>&1 &
-          for attempt in $(seq 60); do
+          (
+            cd .integration-api/platform
+            PORT=5195 CMS_DATA_BACKEND=file CMS_STORAGE_BACKEND=file CMS_DATA_DIR="$RUNNER_TEMP/cms-data" \
+              PUBLISH_TOKEN=local CMS_AUTH_MODE=open nohup npm run dev
+          ) > "$CMS_AUDIT_OUT/api.log" 2>&1 &
+          VITE_CMS_BACKEND=rest API_ORIGIN="$API_URL" nohup npm run dev -w @three-acts/cms -- --port 5194 --strictPort > "$CMS_AUDIT_OUT/source.log" 2>&1 &
+          for ((attempt = 0; attempt < 60; attempt++)); do
             curl -sf "$API_URL/api/health" > /dev/null && curl -sf "$CMS_URL/" > /dev/null && exit 0
             sleep 2
           done
-          echo "The API or the CMS did not start" && exit 1
+          echo "The platform API or Source did not start"
+          exit 1
       - run: npm run test:browser
       - if: failure()
         uses: actions/upload-artifact@v4

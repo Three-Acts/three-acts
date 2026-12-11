@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { collectionRegistry } from "@three-acts/cms-schema";
+import { collectionRegistry } from "@three-acts/authoring/cms";
 import { groupEditorFields } from "../src/components/editor/field-groups.ts";
 
 describe("editor task grouping", () => {

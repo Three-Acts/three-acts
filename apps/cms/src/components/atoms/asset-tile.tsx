@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { ReactNode } from "react";
 import { ExternalLink, Play, RefreshCw, Trash2 } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Button } from "./button";
 import { matchesAccept } from "./file-utils";
 import { buttonVariants, fileLabelFocusRing, focusRing } from "./styles";

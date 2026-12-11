@@ -1,4 +1,4 @@
-import { ApiRequestError } from "@three-acts/utils";
+import { ApiRequestError } from "@three-acts/sdk";
 import { CmsError, cmsApiPaths, listRecordsQuery, MAX_DIRECT_ASSET_UPLOAD_BYTES } from "./types";
 import type {
   AssetUploadResult,
@@ -106,7 +106,7 @@ async function putAsset(target: Extract<PreparedAssetUpload, { mode: "direct" }>
 
 /**
  * Backend that talks to `apps/api/api/cms/*` (see `cmsApiPaths` in
- * `@three-acts/cms-schema`) through the injected `apiFetch`, which already
+ * `@three-acts/authoring/cms`) through the injected `apiFetch`, which already
  * attaches the bearer token, the timeout and the envelope parsing. Failures
  * arrive as `ApiRequestError` and are mapped onto `CmsError` codes here so the
  * workspace logic stays backend-agnostic.

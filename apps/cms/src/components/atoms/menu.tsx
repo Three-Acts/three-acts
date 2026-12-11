@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Fragment } from "react";
 import { Menu } from "@base-ui/react/menu";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { popupClass } from "./styles";
 
 /** One row of a menu (Figma Menu / Item): at least 30px, 6px by 8px, 8px gap, highlighted on hover and keyboard focus. */

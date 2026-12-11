@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { collectionRegistry, type CmsCollection } from "@three-acts/cms-schema";
+import { collectionRegistry, type CmsCollection } from "@three-acts/authoring/cms";
 import { parseCsv } from "../src/lib/csv.ts";
 import { autoMapColumns, previewImport } from "../src/lib/import-preview.ts";
 import {

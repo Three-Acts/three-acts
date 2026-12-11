@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Avatar, controlShadow, focusRing, Input, Skeleton, wellShadow } from "../atoms";
 import { DashboardIcon } from "./dashboard-icon";
 

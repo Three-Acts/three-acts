@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { Lock } from "lucide-react";
-import type { AgencySettingsView, MeView, PersonSummary } from "@three-acts/agency";
+import type { AgencySettingsView, MeView, PersonSummary } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { Avatar, Button, ConfirmDialog, FormField, Input, Modal, Select } from "../components/atoms";
 import { TagInput, Toggle } from "../components/atoms/editor";

@@ -1,1 +1,1 @@
-export { collectionRegistry } from "@three-acts/cms-schema";
+export { collectionRegistry } from "@three-acts/authoring/cms";

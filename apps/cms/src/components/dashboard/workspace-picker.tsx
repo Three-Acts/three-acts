@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Combobox } from "@base-ui/react/combobox";
 import { Check, X } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { controlFrameClass, focusRing, inputVariants, popupClass } from "../atoms";
 
 export type PickableWorkspace = { key: string; name: string };

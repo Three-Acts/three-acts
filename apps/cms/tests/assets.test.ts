@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { collectionRegistry } from "@three-acts/cms-schema";
+import { collectionRegistry } from "@three-acts/authoring/cms";
 import type { CmsCollection, CmsRecord } from "../src/cms/types.ts";
 import { assetMeta, detailsMeta, formatBytes, isAcceptedAssetFile, mediaTypeOf, toAsset, typeLabel, viewAssets } from "../src/components/assets/asset-files.ts";
 import { assetUseSources, describeUses, findAssetUses } from "../src/components/assets/asset-uses.ts";

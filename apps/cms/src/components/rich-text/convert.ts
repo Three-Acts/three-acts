@@ -9,10 +9,10 @@ import {
   type ArticleInline,
   type ArticleMarks,
   type ArticleTextRun
-} from "@three-acts/content";
+} from "@three-acts/sdk/content";
 
 /*
- * Exact conversion between the stored body format (`@three-acts/content`)
+ * Exact conversion between the stored body format (`@three-acts/sdk/content`)
  * and the editor's ProseMirror JSON, both through the shared AST. There is
  * no Markdown library in between: the editor schema is restricted to the
  * same nodes and marks the format has, so the mapping is one to one.

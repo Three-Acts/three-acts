@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Popover } from "@base-ui/react/popover";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import { Bar, type BarProps } from "./bar";
 import { popupClass } from "./styles";
 

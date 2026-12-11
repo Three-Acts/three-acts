@@ -3,7 +3,7 @@ import { Field } from "@base-ui/react/field";
 import { Popover } from "@base-ui/react/popover";
 import { NumberField } from "@base-ui/react/number-field";
 import { ChevronsUpDown, ExternalLink, File as FileIcon, Film, ImageIcon, Link2, Loader2, Lock } from "lucide-react";
-import { cn } from "@three-acts/utils";
+import { cn } from "@three-acts/sdk/ui";
 import {
   isReadOnlyField,
   parseFileValue,

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Copy, PencilLine, Plus, RefreshCw, Trash2, UserCircle } from "lucide-react";
-import type { InvitationView, MembersView, MemberView, WorkspaceRole } from "@three-acts/agency";
+import type { InvitationView, MembersView, MemberView, WorkspaceRole } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { copyText } from "../lib/copy-text";
 import { emailInitials } from "../lib/format";

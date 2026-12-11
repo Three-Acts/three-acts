@@ -1,4 +1,4 @@
-import { referencingFields, type ReferenceUse } from "@three-acts/cms-schema";
+import { referencingFields, type ReferenceUse } from "@three-acts/authoring/cms";
 import type { CmsDataAdapter } from "../cms/types";
 
 /**

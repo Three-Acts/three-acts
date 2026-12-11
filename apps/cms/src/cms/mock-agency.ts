@@ -1,4 +1,4 @@
-import type { AuthUser, Session } from "@three-acts/auth";
+import type { AuthUser, Session } from "@three-acts/sdk/auth";
 import { MOCK_FAIL_KEY, withMockFailures } from "./mock-faults";
 import {
   acceptInvitation,
@@ -8,6 +8,7 @@ import {
   canSignIn,
   changeMemberRole,
   checkLogo,
+  createProject,
   createSite,
   createWorkspace,
   deleteWorkspace,
@@ -25,6 +26,7 @@ import {
   removeMember,
   removeSite,
   removeTeammate,
+  renameProject,
   resendInvitation,
   revokeInvitation,
   teamView,
@@ -37,9 +39,9 @@ import {
   type Command,
   type Invitation,
   type InvitationSent
-} from "@three-acts/agency";
-import { sampleAgency } from "@three-acts/agency/sample";
-import { ApiRequestError } from "@three-acts/utils";
+} from "@three-acts/authoring/agency";
+import { sampleAgency } from "@three-acts/authoring/agency/sample";
+import { ApiRequestError } from "@three-acts/sdk";
 import { readFileAsDataUrl } from "../lib/read-file";
 import type { AgencyClient } from "./agency-client";
 
@@ -235,6 +237,14 @@ export function createMockAgencyClient(currentPersonId: () => string | null): Ag
     },
     deleteWorkspace: (key) => settle(() => {
       run(deleteWorkspace, { key });
+    }),
+    createProject: (key, input) => settle(() => {
+      run(createProject, { key, ...input });
+      return workspaceDetailView(doc, actor(), key);
+    }),
+    renameProject: (key, projectKey, input) => settle(() => {
+      run(renameProject, { key, projectKey, ...input });
+      return workspaceDetailView(doc, actor(), key);
     }),
     createSite: (key, input) => settle(() => {
       run(createSite, { key, ...input });
