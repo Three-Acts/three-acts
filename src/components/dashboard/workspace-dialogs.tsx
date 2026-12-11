@@ -1,0 +1,253 @@
+import { useId, useState, type FormEvent } from "react";
+import { slugify } from "@three-acts/authoring/agency";
+import { FormField, Input, Modal, Select } from "../atoms";
+import { DialogFooter, DialogForm } from "./dialog-form";
+import { useDialogForm } from "./use-dialog-form";
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SLUG_HINT = "Use lowercase letters, numbers and hyphens.";
+const NAME_FIELDS = ["name"] as const;
+const CREATION_FIELDS = ["name", "slug"] as const;
+const SITE_FIELDS = [...CREATION_FIELDS, "siteUrl", "projectKey"] as const;
+
+const names = {
+  workspace: {
+    name: "Workspace name",
+    nameExample: "e.g. Harbour & Co",
+    key: "Workspace address",
+    keyExample: "workspace-address",
+    keyDescription: "Lowercase letters, numbers and hyphens. Used in links to this workspace.",
+    taken: (slug: string) => `Another workspace already uses ${slug}. Choose a different address.`
+  },
+  project: {
+    name: "Project name",
+    nameExample: "e.g. Online store",
+    key: "Project key",
+    keyExample: "online-store",
+    keyDescription: "Lowercase letters, numbers and hyphens. The key stays the same if you rename the project.",
+    taken: (slug: string) => `This workspace already has a project with the key ${slug}. Choose a different key.`
+  }
+};
+
+type NamedEntity = keyof typeof names;
+
+type NewNamedDialogProps = {
+  create: (input: { name: string; slug: string }) => Promise<void>;
+  onClose: () => void;
+  onFailure: (name: string, retry: () => void) => void;
+  open: boolean;
+};
+
+/** Name a new client workspace; its address follows the name until edited. */
+export function NewWorkspaceDialog(props: NewNamedDialogProps) {
+  return <NewNamedDialog {...props} entity="workspace" />;
+}
+
+export function NewProjectDialog(props: NewNamedDialogProps) {
+  return <NewNamedDialog {...props} entity="project" />;
+}
+
+function NewNamedDialog({ create, entity, onClose, onFailure, open }: NewNamedDialogProps & { entity: NamedEntity }) {
+  const labels = names[entity];
+  const formId = useId();
+  const [name, setName] = useState("");
+  const [slug, setSlug] = useState("");
+  const [slugEdited, setSlugEdited] = useState(false);
+  const form = useDialogForm({
+    fields: CREATION_FIELDS,
+    submit: () => create({ name: name.trim(), slug }),
+    onDone: () => onClose(),
+    onFailure: (_error, retry) => onFailure(name.trim(), retry),
+    fieldMessage: (refusal) => refusal.code === "address_taken" ? labels.taken(slug) : refusal.message
+  });
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!SLUG.test(slug)) return form.setErrors({ slug: SLUG_HINT });
+    void form.run();
+  }
+
+  return (
+    <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Creating…" canSubmit={Boolean(name.trim() && slug)} formId={formId} onCancel={onClose} submitLabel={`Create ${entity}`} />} onClose={onClose} open={open} title={`New ${entity}`}>
+      <DialogForm busy={form.busy} busyLabel="Creating…" formId={formId} onSubmit={submit}>
+        <FormField className="mb-0" error={form.errors.name} label={labels.name} required>
+          <Input
+            autoFocus
+            disabled={form.busy}
+            onChange={(event) => {
+              setName(event.target.value);
+              if (!slugEdited) setSlug(slugify(event.target.value));
+              form.setErrors({});
+            }}
+            placeholder={labels.nameExample}
+            required
+            value={name}
+          />
+        </FormField>
+        <FormField className="mb-0" description={form.errors.slug ? undefined : labels.keyDescription} error={form.errors.slug} label={labels.key} required>
+          <Input
+            disabled={form.busy}
+            onChange={(event) => {
+              setSlug(event.target.value.toLowerCase());
+              setSlugEdited(true);
+              form.setErrors({});
+            }}
+            placeholder={labels.keyExample}
+            required
+            value={slug}
+          />
+        </FormField>
+      </DialogForm>
+    </Modal>
+  );
+}
+
+type RenameNamedDialogProps = {
+  current: string;
+  onClose: () => void;
+  onFailure: (retry: () => void) => void;
+  open: boolean;
+  rename: (name: string) => Promise<void>;
+};
+
+/** A workspace's display name. Its address stays; that changes in Workspace settings. */
+export function RenameWorkspaceDialog(props: RenameNamedDialogProps) {
+  return <RenameNamedDialog {...props} entity="workspace" />;
+}
+
+export function RenameProjectDialog(props: RenameNamedDialogProps) {
+  return <RenameNamedDialog {...props} entity="project" />;
+}
+
+function RenameNamedDialog({ current, entity, onClose, onFailure, open, rename }: RenameNamedDialogProps & { entity: NamedEntity }) {
+  const formId = useId();
+  const [name, setName] = useState(current);
+  const form = useDialogForm({ fields: NAME_FIELDS, submit: () => rename(name.trim()), onDone: () => onClose(), onFailure: (_error, retry) => onFailure(retry) });
+  const canSubmit = Boolean(name.trim()) && name.trim() !== current;
+
+  return (
+    <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Saving…" canSubmit={canSubmit} formId={formId} onCancel={onClose} submitLabel="Save" />} onClose={onClose} open={open} title={`Rename ${current}`}>
+      <DialogForm busy={form.busy} busyLabel="Saving…" formId={formId} onSubmit={(event) => { event.preventDefault(); void form.run(); }}>
+        <FormField className="mb-0" error={form.errors.name} label={names[entity].name} required>
+          <Input
+            autoFocus
+            disabled={form.busy}
+            onChange={(event) => {
+              setName(event.target.value);
+              form.setErrors({});
+            }}
+            // Renaming usually means replacing: start with the old name selected.
+            onFocus={(event) => event.currentTarget.select()}
+            required
+            value={name}
+          />
+        </FormField>
+      </DialogForm>
+    </Modal>
+  );
+}
+
+type ProjectChoice = { key: string; name: string; legacy: boolean };
+
+type NewSiteDialogProps = {
+  create: (input: { name: string; slug: string; siteUrl?: string; projectKey?: string }) => Promise<void>;
+  initialProjectKey?: string;
+  projects?: readonly ProjectChoice[];
+  onClose: () => void;
+  onFailure: (name: string, retry: () => void) => void;
+  open: boolean;
+  workspace: { name: string; slug: string };
+};
+
+/** Add a site to a client workspace. A site without a website yet reads “CMS only”. */
+export function NewSiteDialog({ create, initialProjectKey, onClose, onFailure, open, projects, workspace }: NewSiteDialogProps) {
+  const formId = useId();
+  const [name, setName] = useState("");
+  const [slug, setSlug] = useState("");
+  const [slugEdited, setSlugEdited] = useState(false);
+  const [siteUrl, setSiteUrl] = useState("");
+  const [project, setProject] = useState(initialProjectKey ?? "");
+  const projectOptions = (projects ?? []).filter(({ legacy }) => !legacy).map(({ key, name }) => ({ label: name, value: key }));
+  const projectKey = projectOptions.some(({ value }) => value === project) ? project : undefined;
+  const website = siteUrl.trim() && siteUrl.trim() !== "https://" ? siteUrl.trim() : undefined;
+  const form = useDialogForm({
+    fields: SITE_FIELDS,
+    submit: () => create({
+      name: name.trim(),
+      slug,
+      ...(website ? { siteUrl: website } : {}),
+      ...(projectKey ? { projectKey } : {})
+    }),
+    onDone: () => onClose(),
+    onFailure: (_error, retry) => onFailure(name.trim(), retry)
+  });
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!SLUG.test(slug)) return form.setErrors({ slug: SLUG_HINT });
+    if (website && !/^https:\/\/[^\s/]+\.[^\s/]+\/?$/.test(website) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(website)) {
+      return form.setErrors({ siteUrl: "Enter the full address, starting with https://" });
+    }
+    void form.run();
+  }
+
+  return (
+    <Modal className="w-110" footer={<DialogFooter busy={form.busy} busyLabel="Creating…" canSubmit={Boolean(name.trim() && slug)} formId={formId} onCancel={onClose} submitLabel="Create site" />} onClose={onClose} open={open} title={`New site in ${workspace.name}`}>
+      <DialogForm busy={form.busy} busyLabel="Creating…" formId={formId} onSubmit={submit}>
+        {projectOptions.length ? (
+          <FormField className="mb-0" error={form.errors.projectKey} label="Project">
+            <Select
+              disabled={form.busy}
+              onValueChange={(value) => {
+                setProject(value);
+                form.setErrors({});
+              }}
+              options={[{ label: "Standalone project", value: "" }, ...projectOptions]}
+              value={projectKey ?? ""}
+            />
+          </FormField>
+        ) : null}
+        <FormField className="mb-0" error={form.errors.name} label="Site name" required>
+          <Input
+            autoFocus
+            disabled={form.busy}
+            onChange={(event) => {
+              setName(event.target.value);
+              if (!slugEdited) setSlug(slugify(event.target.value));
+              form.setErrors({});
+            }}
+            placeholder="e.g. Spring launch"
+            required
+            value={name}
+          />
+        </FormField>
+        <FormField className="mb-0" description={form.errors.slug ? undefined : `Used in CMS links, like /workspaces/${workspace.slug}/${slug || "spring-launch"}.`} error={form.errors.slug} label="Site address" required>
+          <Input
+            disabled={form.busy}
+            onChange={(event) => {
+              setSlug(event.target.value.toLowerCase());
+              setSlugEdited(true);
+              form.setErrors({});
+            }}
+            placeholder="site-address"
+            required
+            value={slug}
+          />
+        </FormField>
+        <FormField className="mb-0" description={form.errors.siteUrl ? undefined : "Leave empty if the site isn’t live yet. Its card then reads “CMS only”."} error={form.errors.siteUrl} label="Website address">
+          <Input
+            disabled={form.busy}
+            inputMode="url"
+            onChange={(event) => {
+              setSiteUrl(event.target.value);
+              form.setErrors({});
+            }}
+            placeholder="https://"
+            type="url"
+            value={siteUrl}
+          />
+        </FormField>
+      </DialogForm>
+    </Modal>
+  );
+}
