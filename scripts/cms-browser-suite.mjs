@@ -38,6 +38,7 @@ const defaultSuite = [
   "editor-layout.js",
   "editor-parts.js",
   "switch-integrity.js",
+  "site-features.js",
   "reference-replace.js",
   "focus.js",
   "minimum-width.js",

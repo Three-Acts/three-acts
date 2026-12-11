@@ -1,34 +1,56 @@
 {
-  "name": "three-acts",
+  "name": "three-acts-source",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "packageManager": "npm@11.12.1",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
-    "dev": "concurrently -c magenta,yellow npm:dev:cms npm:dev:api",
-    "dev:cms": "npm run dev -w @three-acts/cms",
-    "dev:api": "npm run dev -w @three-acts/api",
-    "build": "npm run build -w ./apps --if-present",
-    "build:cms": "npm run build -w @three-acts/cms",
-    "build:api": "npm run build -w @three-acts/api",
-    "lint": "npm run lint -w ./apps --if-present",
-    "test:browser": "node scripts/cms-browser-suite.mjs",
-    "test": "tsx --test \"packages/*/src/**/*.test.ts\" \"apps/*/tests/**/*.test.ts\" \"apps/api/api/**/*.test.ts\"",
-    "typecheck": "npm run typecheck -w ./apps --if-present"
+    "dev": "vite --host 0.0.0.0 --port 5174",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4174",
+    "lint": "eslint src tests vite.config.ts vercel.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "test:browser": "node scripts/cms-browser-suite.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
-    "concurrently": "^9.2.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vercel/config": "^0.5.5",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "playwright-core": "1.64.1",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.3"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@lezer/highlight": "^1.2.5",
+    "@tailwindcss/vite": "^4.3.1",
+    "@three-acts/authoring": "file:.platform/releases/three-acts-authoring-0.2.0.tgz",
+    "@three-acts/sdk": "file:.platform/releases/three-acts-sdk-0.2.0.tgz",
+    "@tiptap/core": "3.32.0",
+    "@tiptap/extensions": "3.32.0",
+    "@tiptap/pm": "3.32.0",
+    "@tiptap/react": "3.32.0",
+    "@tiptap/starter-kit": "3.32.0",
+    "@uiw/react-codemirror": "^4.25.12",
+    "@vitejs/plugin-react": "^6.0.3",
+    "lucide-react": "^1.21.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.1",
+    "vite": "^8.1.0"
   }
 }
