@@ -67,3 +67,35 @@ export function lastPublishText(lastPublish: SitePublishing["lastPublish"]): str
   const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
   return `${formatDateTime(lastPublish.at)} · ${plural(lastPublish.records, "record")}, ${plural(lastPublish.pages, "page")}`;
 }
+
+type Settings = SitePublishing["domainSettings"];
+
+export function verificationStep(settings: Settings, origin: string) {
+  if (settings?.verificationOrigin === undefined || settings.verificationOrigin === origin) return;
+  return `Production publish requires verification for the new domain. Set this site’s PUBLISH_VERIFY_ORIGIN to ${origin}. ${settings.verificationOrigin ? `It currently uses ${settings.verificationOrigin}.` : "No valid origin is configured."}`;
+}
+
+export function primaryImpact(info: SitePublishing, domain: SiteDomain) {
+  const previous = info.domains.find((entry) => entry.primary);
+  const origin = "https://" + domain.name;
+  const settings = info.domainSettings;
+  return [
+    previous ? `${previous.name} will redirect to ${domain.name}.` : `${domain.name} will become the website address.`,
+    verificationStep(settings, origin),
+    settings?.verificationOrigin !== undefined && `Check that Web’s VITE_SITE_URL uses ${settings.canonicalOverride ?? origin} before rebuilding.`
+  ].filter(Boolean).join(" ");
+}
+
+export function removalImpact(settings: Settings, name: string) {
+  const origin = "https://" + name;
+  const dependent = [
+    settings?.verificationOrigin === origin && "PUBLISH_VERIFY_ORIGIN",
+    settings?.paymentReturnOrigin === origin && "PAYMENT_RETURN_ORIGIN",
+    settings?.canonicalOverride === origin && "PUBLISH_CANONICAL_ORIGIN"
+  ].filter(Boolean);
+  return [
+    dependent.length && `${dependent.join(" and ")} ${dependent.length === 1 ? "uses" : "use"} this address. Check the settings first.`,
+    settings?.siteUrl === origin && !settings.paymentReturnOrigin && "Checkout returns follow the workspace address.",
+    "Check any external callbacks before removing this domain."
+  ].filter(Boolean).join(" ");
+}

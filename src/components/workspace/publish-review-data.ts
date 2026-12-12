@@ -1,7 +1,9 @@
 import type { CmsCollectionSummary, CmsDataAdapter } from "../../cms/types";
+import { previousArticleSlugs } from "@three-acts/sdk/content";
 import { getRecordTitle, hasPublishWorkflow } from "../../lib/records";
 
 export type QueuedChange = {
+  addressChange?: { from: string; to: string; redirect: boolean };
   collection: CmsCollectionSummary;
   title: string;
   id: string;
@@ -36,7 +38,12 @@ export async function loadQueuedChanges(data: Pick<CmsDataAdapter, "listCollecti
       for (const record of page.records) {
         if (record.publishStatus !== "queued_to_publish") continue;
         if (rows.has(record.id)) throw changed;
+        const from = collection.id === "articles" ? String(record.liveValues?.slug ?? "").trim() : "";
+        const to = String(record.values.slug ?? "").trim();
         rows.set(record.id, {
+          ...(from && to && from !== to ? {
+            addressChange: { from: "/blog/" + from, to: "/blog/" + to, redirect: previousArticleSlugs(record.values.previousSlugs).includes(from) }
+          } : {}),
           collection,
           title: getRecordTitle(collection, record),
           id: record.id,

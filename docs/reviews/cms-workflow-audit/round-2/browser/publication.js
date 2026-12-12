@@ -39,10 +39,16 @@ async page => {
     if (target === 'staging' && revision === 'staging-v1') {
       return route.fulfill({ json: { ok: true, data: { triggered: true, state: 'pending', triggeredAt: new Date().toISOString(), revision } } });
     }
+    if (target === 'production' && deployed.length === 2) {
+      return route.fulfill({ json: { ok: true, data: { triggered: true, state: 'pending', triggeredAt: new Date().toISOString(), revision: 'production-v1' } } });
+    }
     return route.fulfill({ status: 503, json: { ok: false, error: { code: 'unavailable', message: 'Isolated test' } } });
   });
   await page.route('**/api/deploy-status?*', async route => {
     const params = new URL(route.request().url()).searchParams;
+    if (params.get('target') === 'production' && params.get('revision') === 'production-v1') {
+      return route.fulfill({ json: { ok: true, data: { state: 'ERROR', id: 'dpl_production' } } });
+    }
     if (params.get('target') !== 'staging' || params.get('revision') !== 'staging-v1') return route.abort();
     stagedStatus = (await stored()).publishStatus;
     await route.fulfill({ json: { ok: true, data: { state: 'READY', id: 'dpl_staging' } } });
@@ -117,6 +123,8 @@ async page => {
       !await retryReview.getByRole('checkbox', { name: 'Staging' }).isChecked(), 'retry preselects only the failed destination');
     const [retry] = await Promise.all([page.waitForResponse('**/api/deploy'), retryReview.getByRole('button', { name: 'Publish', exact: true }).click()]);
     check(retry.status() === 503 && deployed.join(',') === 'staging,production,production', 'the retry targets the failed build');
+    await env.toastButton(page, /Production/i, 'Check status').waitFor();
+    check(deployed.length === 3, 'an inconclusive response offers a status check without another build');
     const stillQueued = await stored();
     check(published.length === 2 && stillQueued.publishStatus === 'queued_to_publish' && stillQueued.values.description === 'Edited after promotion.' &&
       stillQueued.liveValues?.description === 'Publication fixture.', 'retry leaves the requeued edit and previous live snapshot intact');

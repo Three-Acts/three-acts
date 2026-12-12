@@ -8,6 +8,7 @@ import { cn } from "../../lib/class-names";
 import { BareIconButton, Button, Checkbox, Counter, focusRing, insetFocusRing, PopoverFooter, PopoverHeader, PopoverPopup, ScrollArea } from "../atoms";
 import { collectionArea } from "../site/site-areas";
 import { destinationUrl, loadQueuedChanges, type QueuedChange } from "./publish-review-data";
+import { LocalPublishReview, type LocalReviewActions } from "./local-publish-review";
 
 type QueueReview = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; changes: QueuedChange[] };
 
@@ -20,6 +21,7 @@ export type PublishDestination = {
 };
 
 type PublishReviewProps = {
+  localReview?: LocalReviewActions;
   destinations: PublishDestination[];
   initialTargets?: PublishTarget[];
   mode: "publish" | "deployment";
@@ -37,7 +39,7 @@ function changeSource({ collection }: QueuedChange) {
 }
 
 function QueuedChanges({ changes, onOpenRecord }: { changes: QueuedChange[]; onOpenRecord: PublishReviewProps["onOpenRecord"] }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(() => changes.some(({ addressChange }) => addressChange));
   const listId = useId();
   return (
     <section aria-label="Queued publication changes" className="border-t border-cms-line">
@@ -70,6 +72,12 @@ function QueuedChanges({ changes, onOpenRecord }: { changes: QueuedChange[]; onO
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate font-medium" title={title}>{title}</span>
                       <span className="truncate text-cms-muted">{label}</span>
+                      {change.addressChange ? (
+                        <span className={cn("mt-1", change.addressChange.redirect ? "text-cms-muted" : "text-cms-draft")}>
+                          {change.addressChange.redirect ? "Permanent redirect" : "Address change without redirect"}
+                          <span className="block break-all font-mono">{change.addressChange.from} → {change.addressChange.to}</span>
+                        </span>
+                      ) : null}
                     </span>
                     <CaretRightIcon aria-hidden="true" className="shrink-0 text-cms-subtle group-hover:text-cms-text" size={12} />
                   </button>
@@ -84,7 +92,15 @@ function QueuedChanges({ changes, onOpenRecord }: { changes: QueuedChange[]; onO
 }
 
 /** Every opening starts with a fresh saved queue and an explicit destination choice. */
-export function PublishReview({ destinations, initialTargets = ["staging"], mode, onClose, onConfirm, onOpenRecord, open }: PublishReviewProps) {
+export function PublishReview(props: PublishReviewProps) {
+  const { publishing } = useCmsBackend();
+  if (props.mode === "publish" && props.localReview && publishing?.localRelease) {
+    return <LocalPublishReview {...props.localReview} open={props.open} onClose={props.onClose} request={publishing.localRelease} />;
+  }
+  return <DestinationReview {...props} />;
+}
+
+function DestinationReview({ destinations, initialTargets = ["staging"], mode, onClose, onConfirm, onOpenRecord, open }: PublishReviewProps) {
   const { data } = useCmsBackend();
   const [review, setReview] = useState<QueueReview>({ state: "loading" });
   const [revision, setRevision] = useState(0);
