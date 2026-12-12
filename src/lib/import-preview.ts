@@ -1,7 +1,8 @@
-import { defaultValueForField, hasPublishWorkflow, isReadOnlyField, parseMultipleValue, validateFieldValue } from "@three-acts/authoring/cms";
+import { defaultValueForField, hasPublishWorkflow, isReadOnlyField, parseMultipleValue, uniqueFieldValue, validateFieldValue } from "@three-acts/authoring/cms";
 import { isCustomFormId } from "@three-acts/sdk/forms";
 import type { CmsCollection, CmsField, CmsRecord, CmsRecordValue } from "../cms/types";
 import type { CsvTable } from "./csv";
+import { transferValue, type ReferenceTransfer } from "./reference-transfer";
 import { parseSubmissionSnapshot } from "./form-submission";
 
 /** Map to column indexes, so even a CSV header named “Ignore” remains usable. */
@@ -26,6 +27,7 @@ function normalizeHeader(value: string): string {
  */
 /** Column names other tools export common fields under. */
 const FIELD_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  consent: ["legacyConsent"],
   inventory: ["stock", "quantity", "qty"],
   submittedAt: ["submitted", "received", "date", "created"],
   name: ["full name", "customer name", "contact name"],
@@ -185,6 +187,7 @@ function validateImportField(collection: CmsCollection, field: CmsField, value: 
  * target's title instead.
  */
 export type ImportPreviewOptions = {
+  transfer?: ReferenceTransfer;
   /** Rewrites a cell before it's checked, by field key (a status code column to 301/302). */
   transforms?: Readonly<Record<string, (raw: string) => string>>;
   /**
@@ -230,6 +233,10 @@ export function previewImport(
     for (const field of mappedFields) {
       const header = table.headers[Number(mapping[field.key])];
       const cell = source[header] ?? "";
+      if (collection.id === "form-submissions" && field.key === "consent" && !cell.trim()) {
+        row[field.key] = null;
+        continue;
+      }
       const transform = options.transforms?.[field.key];
       const raw = csvValue(field, transform && cell.trim() ? transform(cell) : cell);
       if (options.imageLinks && (field.type === "image" || field.type === "image-gallery") && typeof raw === "string" && /^https?:\/\//i.test(raw.trim())) {
@@ -239,10 +246,14 @@ export function previewImport(
         continue;
       }
       try {
-        row[field.key] = validateImportField(collection, field, raw, false);
+        const input = options.transfer && field.type === "reference"
+          ? transferValue(field, cell, options.transfer, references?.get(field.key))
+          : raw;
+        row[field.key] = validateImportField(collection, field, input, false);
       } catch (error) {
         row[field.key] = raw;
         issues.push({ row: rowNumber, field: field.label, message: error instanceof Error ? error.message : "Invalid value." });
+        if (options.transfer && field.type === "reference") continue;
       }
       const targets = references?.get(field.key);
       let referencedValues: string[] = [];
@@ -278,7 +289,7 @@ export function previewImport(
         if (!value) continue;
         const seen = uniqueValues.get(field.key) ?? new Map<string, number>();
         const priorRow = seen.get(value);
-        if (existing.some((record) => String(record.values[field.key] ?? "").trim() === value)) {
+        if (existing.some((record) => String(uniqueFieldValue(field, record.values[field.key]) ?? "").trim() === value)) {
           issues.push({ row: rowNumber, field: field.label, message: `${field.label} “${value}” is already used by an existing record. Each value must be unique.` });
         } else if (priorRow !== undefined) {
           issues.push({ row: rowNumber, field: field.label, message: `${field.label} duplicates row ${priorRow}. Each value must be unique.` });

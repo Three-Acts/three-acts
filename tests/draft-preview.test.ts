@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createApiClient } from "@three-acts/sdk";
+import type { ApiFetch } from "@three-acts/sdk/auth";
+import { previewLoader } from "../src/components/site/preview-loader";
 import { preparePreview, previewItems, previewPolicy, previewProblem, requestPreview } from "../src/components/site/preview-document";
 
 const target = { collectionId: "articles", recordId: "saved-row" };
@@ -91,7 +93,102 @@ test("the preview selector uses Source titles, keeps duplicate titles addressabl
   assert.deepEqual(items.map(item => item.label), ["Welcome", "Features", "Order confirmation", "Sign in", "From the coast", "From the coast"]);
   assert.deepEqual(items.slice(-2).map(item => item.path), ["/blog/story", "/blog/another-story"]);
   assert.deepEqual(items.slice(-2).map(item => item.publishStatus), ["draft", "not_published"]);
+  assert.deepEqual(items.slice(-2).map(item => item.position), ["1 of 2", "2 of 2"]);
+  assert.deepEqual(items.slice(-2).map(item => item.group), ["CMS items", "CMS items"]);
   assert.deepEqual(previewItems(page).map(item => item.label), ["Home", "Journal"]);
+});
+
+test("FAQ editions use native language names alongside the Source page, independent of SEO or unrelated slugs", () => {
+  const items = previewItems({ paths: ["/faq/fr", "/faq/de", "/faq", "/news/fr", "/faq/fr-CA-u-ca-gregory"] });
+  assert.deepEqual(items.map(item => item.label), ["FAQ", "FAQ · Deutsch", "FAQ · français", "FAQ · français canadien", "Fr"]);
+  assert.ok(items.every(item => item.group === "Static pages"));
+  assert.ok(items.every(item => item.publishStatus === undefined));
+  const renamed = previewItems({
+    paths: ["/faq", "/faq/fr", "/faq/de"],
+    pages: [
+      { path: "/faq", kind: "page", label: "Help centre", publishStatus: "published" },
+      { path: "/faq/de", kind: "page", label: "Hilfe", publishStatus: "draft" }
+    ]
+  });
+  assert.deepEqual(renamed.map(item => item.label), ["Help centre", "Help centre · français", "Hilfe"]);
+});
+
+test("preview groups by the actual collection identity, with readable labels and no URL text", () => {
+  const paths = ["/post", "/p", "/services", "/", "/category", "/another", "/system"];
+  const record = { kind: "cms" as const, publishStatus: "published" as const };
+  const items = previewItems({ paths, pages: [
+    { ...record, path: "/post", collectionId: "articles", collectionLabel: "Journal", label: "A trip" },
+    { ...record, path: "/p", collectionId: "shop", collectionLabel: "Catalogue", label: "Main" },
+    { path: "/services", label: "What we do", kind: "page", publishStatus: "draft" },
+    { ...record, path: "/category", collectionId: "sections", collectionLabel: "Journal", label: "A trip" },
+    { ...record, path: "/another", collectionId: "articles", collectionLabel: "Journal", label: "A trip" },
+    { path: "/system", label: "https://example.test/client", kind: "page", publishStatus: "published" }
+  ] });
+  assert.deepEqual(items.map(item => item.group), [
+    "Static pages", "Static pages", "Static pages", "Catalogue", "Journal · 1 of 2", "Journal · 1 of 2", "Journal · 2 of 2"
+  ]);
+  assert.equal(items.find(item => item.path === "/services")?.label, "What we do");
+  assert.equal(items.find(item => item.path === "/system")?.label, "Untitled");
+  assert.deepEqual(items.slice(-3).map(item => item.position), ["1 of 2", "2 of 2", undefined]);
+});
+
+const settle = () => new Promise<void>(resolve => setImmediate(resolve));
+
+test("page changes coalesce behind an active render, discard stale failures and preserve the most recent anchor", async () => {
+  const requests: { path: string; resolve: (result: unknown) => void; reject: (error: unknown) => void; signal: AbortSignal }[] = [];
+  const api = ((_url: string, init: RequestInit) => new Promise((resolve, reject) => {
+    const data = JSON.parse(String(init.body));
+    assert.equal(data.anchor, undefined);
+    requests.push({ path: data.path, signal: init.signal!, resolve, reject });
+  })) as ApiFetch;
+  const accepted: string[] = [];
+  const loader = previewLoader(api, (result, selection) => accepted.push(result.path + selection.anchor), assert.fail);
+  loader.load({ path: "/first" });
+  await settle();
+  loader.load({ path: "/skipped" });
+  loader.load({ path: "/blog", anchor: "#details" });
+  assert.equal(requests.length, 1);
+  requests[0].reject({ status: 404, code: "preview_page_missing" });
+  await settle();
+  assert.deepEqual(requests.map(item => item.path), ["/first", "/blog"]);
+  requests[1].resolve(page);
+  await settle();
+  assert.deepEqual(accepted, ["/blog#details"]);
+  loader.load({ path: "/blog" });
+  await settle();
+  loader.stop();
+  assert.ok(requests[2].signal.aborted);
+  requests[2].resolve(page);
+  await settle();
+  assert.equal(accepted.length, 1);
+});
+
+test("only explicit renderer contention gets a bounded retry. Losing access cancels queued choices", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const failures: unknown[] = [];
+  let calls = 0;
+  let failure = { status: 429, code: "preview_busy" };
+  const loader = previewLoader(async () => { calls++; throw failure; }, assert.fail, error => failures.push(error));
+  loader.load({ path: "/" });
+  await settle();
+  for (let i = 0; i < 4; i++) {
+    assert.equal(failures.length, 0);
+    t.mock.timers.tick(5000);
+    await settle();
+  }
+  assert.equal(calls, 5);
+  assert.deepEqual(failures, [failure]);
+  failure = { status: 500, code: "preview_busy" };
+  loader.load({ path: "/blog" });
+  await settle();
+  assert.equal(failures.length, 2);
+  failure = { status: 403, code: "forbidden" };
+  loader.load({ path: "/blog" });
+  await Promise.resolve();
+  loader.load({ path: "/" });
+  await settle();
+  assert.equal(failures.length, 3);
+  assert.equal(calls, 7);
 });
 
 test("preview rejects conflicting, unlisted or malformed page metadata", async () => {

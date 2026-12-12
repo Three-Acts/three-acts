@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { CaretDownIcon, CheckIcon, DotsThreeIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { Menu } from "@base-ui/react/menu";
 import { Popover } from "@base-ui/react/popover";
@@ -10,10 +10,12 @@ import { useSitePublishing } from "../../hooks/use-site-publishing";
 import { DashboardIcon } from "../dashboard/dashboard-icon";
 import { DashboardAccountMenu } from "../dashboard/dashboard-account-menu";
 import { PublishReview, type PublishDestination } from "../workspace/publish-review";
+import type { LocalReviewActions } from "../workspace/local-publish-review";
 import { SiteSwitcher, type SiteSwitcherProps } from "./site-switcher";
 import { PREVIEW_DEVICES, OTHER_PREVIEW_WIDTHS, type PreviewWidth } from "./preview-widths";
 
 type SiteTopBarProps = {
+  localReview?: LocalReviewActions;
   onSignOut: () => Promise<void>;
   onOpenRecord: (collectionId: string, recordId: string) => void;
   /** The brand mark goes back to the workspace's sites. */
@@ -49,12 +51,30 @@ function publishDestinations({ info, infoState }: Pick<ReturnType<typeof useSite
  * The top bar of a site. Edit: the workspace / site switcher on the left.
  * Preview: the device widths instead. Right: Preview, Publish and the account.
  */
-export function SiteTopBar({ onOpenRecord, onOpenWorkspace, onPreviewChange, onSignOut, pageControls, preparingPreview, preview, switcher, user }: SiteTopBarProps) {
+export function SiteTopBar({ localReview, onOpenRecord, onOpenWorkspace, onPreviewChange, onSignOut, pageControls, preparingPreview, preview, switcher, user }: SiteTopBarProps) {
   const { site, workspace } = useCmsConnection();
   const { closeReview, info, infoState, openReview, publish, rebuild, review, running } = useSitePublishing();
   const destinations = publishDestinations({ info, infoState });
   const publishTriggerId = useId();
   const isPublishing = running !== null;
+  const publishTrigger = useRef<HTMLButtonElement>(null);
+  const returnToPublish = useRef(false);
+  useEffect(() => {
+    if (!isPublishing) {
+      if (returnToPublish.current && document.activeElement === document.body) publishTrigger.current?.focus();
+      returnToPublish.current = false;
+      return;
+    }
+    // The disabled trigger cannot take focus as the panel closes. Respect intervening work.
+    returnToPublish.current = true;
+    const leave = () => { returnToPublish.current = false; };
+    document.addEventListener("pointerdown", leave);
+    document.addEventListener("keydown", leave);
+    return () => {
+      document.removeEventListener("pointerdown", leave);
+      document.removeEventListener("keydown", leave);
+    };
+  }, [isPublishing]);
 
   const brand = <Logo alt="" />;
 
@@ -105,6 +125,7 @@ export function SiteTopBar({ onOpenRecord, onOpenWorkspace, onPreviewChange, onS
               aria-label={isPublishing ? "Publishing site" : "Publish site"}
               className="group"
               disabled={running !== null}
+              ref={publishTrigger}
               render={<Popover.Trigger id={publishTriggerId} />}
             >
               {isPublishing ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={12} /> : null}
@@ -122,6 +143,7 @@ export function SiteTopBar({ onOpenRecord, onOpenWorkspace, onPreviewChange, onS
         ) : null}
       </Bar>
       <PublishReview
+        localReview={info?.localSchedule ? localReview : undefined}
         destinations={destinations}
         initialTargets={review.initialTargets}
         onOpenRecord={onOpenRecord}

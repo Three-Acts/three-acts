@@ -1,4 +1,5 @@
 import bridge from "./preview-bridge.js?raw";
+import { displayLocale } from "@three-acts/sdk/content";
 import { previewPolicy, type PreviewPage } from "./preview-document";
 
 function websiteUrl(page: PreviewPage, siteUrl?: string) {
@@ -15,9 +16,15 @@ function websiteUrl(page: PreviewPage, siteUrl?: string) {
 export function previewDocument(page: PreviewPage, channel: string, siteUrl?: string, anchor?: string): string {
   const nonce = crypto.randomUUID().replaceAll("-", "");
   const policy = previewPolicy(page, nonce);
-  const doc = document.implementation.createHTMLDocument("");
+  // Parse a whole inert document. Assigning innerHTML drops the html tag,
+  // losing both the page language and the site's distinct formatting locale.
+  const doc = new DOMParser().parseFromString(page.html, "text/html");
   const root = doc.documentElement;
-  root.innerHTML = page.html;
+  const language = displayLocale(root.getAttribute("lang") ?? undefined);
+  const siteLocale = displayLocale(root.getAttribute("data-site-locale") ?? undefined);
+  for (const name of root.getAttributeNames()) root.removeAttribute(name);
+  if (language) root.setAttribute("lang", language);
+  if (siteLocale) root.setAttribute("data-site-locale", siteLocale);
   const head = root.querySelector("head");
   if (!head || !root.querySelector("body")) throw new Error("The preview needs a complete page.");
 
