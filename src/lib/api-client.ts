@@ -7,7 +7,7 @@ const baseUrl = import.meta.env?.VITE_API_URL;
 export const apiFetch = createApiClient({ baseUrl, getAuthToken: () => sessionStore.getToken() }).apiFetch;
 
 export function createSiteApiFetch(workspace: string, site: string, editorId: string): ApiFetch {
-  return createApiClient({
+  const options = {
     baseUrl,
     workspace,
     site,
@@ -18,5 +18,9 @@ export function createSiteApiFetch(workspace: string, site: string, editorId: st
       }
       return session.token;
     }
-  }).apiFetch;
+  };
+  const standard = createApiClient(options).apiFetch;
+  // The API has a 30s budget for collecting the snapshot and building the page.
+  const preview = createApiClient({ ...options, timeoutMs: 40_000 }).apiFetch;
+  return (path, init) => (path === "/cms/preview" ? preview : standard)(path, init);
 }

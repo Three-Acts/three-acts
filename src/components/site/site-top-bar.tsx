@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { Check, ChevronDown, Loader2, MoreHorizontal } from "lucide-react";
 import { Menu } from "@base-ui/react/menu";
 import { Popover } from "@base-ui/react/popover";
@@ -19,6 +19,8 @@ type SiteTopBarProps = {
   onOpenWorkspace?: () => void;
   /** Null in edit mode; the width the site preview shows otherwise. */
   preview: PreviewWidth | null;
+  preparingPreview: boolean;
+  pageControls?: ReactNode;
   onPreviewChange: (preview: PreviewWidth | null) => void;
   switcher?: Omit<SiteSwitcherProps, "site" | "workspaceName" | "disabled">;
   user: AuthUser;
@@ -43,7 +45,7 @@ function publishDestination(info: ReturnType<typeof useSitePublishing>["info"], 
  * The top bar of a site. Edit: the workspace / site switcher on the left.
  * Preview: the device widths instead. Right: Preview, Publish and the account.
  */
-export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, preview, switcher, user }: SiteTopBarProps) {
+export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, pageControls, preparingPreview, preview, switcher, user }: SiteTopBarProps) {
   const { site, workspace } = useCmsConnection();
   const { closeReview, info, openReview, publish, rebuild, review, running } = useSitePublishing();
   const destination = publishDestination(
@@ -63,7 +65,7 @@ export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, previe
       triggerId={publishTriggerId}
     >
       <Bar
-        className="border-cms-line-strong bg-cms-bg"
+        className="relative border-cms-line-strong bg-cms-bg"
         leading={
           onOpenWorkspace && workspace ? (
             <Tooltip content={`${workspace.name} sites`}>
@@ -87,14 +89,15 @@ export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, previe
         }
         end={
           <>
-            <Tooltip content={preview ? "Back to editing" : "Preview the site"}>
+            <Tooltip content={preview ? "Back to editing" : preparingPreview ? "Saving edits…" : "Preview the site"}>
               <IconButton
-                aria-label="Preview"
+                aria-label={preview ? "Back to editing" : preparingPreview ? "Saving edits for preview" : "Preview"}
                 aria-pressed={preview !== null}
                 className={cn(!preview && "bg-transparent shadow-none hover:bg-cms-surface")}
+                disabled={preparingPreview}
                 onClick={() => onPreviewChange(preview ? null : PREVIEW_DEVICES[0])}
               >
-                <DashboardIcon name="play" />
+                {preparingPreview ? <Loader2 aria-hidden="true" className="animate-spin" size={13} /> : <DashboardIcon name="play" />}
               </IconButton>
             </Tooltip>
             <Button
@@ -110,7 +113,13 @@ export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, previe
             <DashboardAccountMenu email={user.email} name={user.name} onSignOut={onSignOut} />
           </>
         }
-      />
+      >
+        {pageControls ? (
+          <div className="absolute left-1/2 flex w-80 -translate-x-1/2 items-center justify-center gap-1.5">
+            {pageControls}
+          </div>
+        ) : null}
+      </Bar>
       <PublishReview
         destination={destination}
         mode={review.mode}

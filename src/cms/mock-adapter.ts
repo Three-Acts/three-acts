@@ -46,9 +46,8 @@ const records: Record<string, CmsRecord[]> = cloneSeedCollections();
 
 /**
  * Files the mock "stores" (uploads), and the deleted assets' files waiting for
- * the next live publish, as the API keeps them (collectDeletedFiles in
- * apps/api/api/_lib/cms/service.ts). Seeded assets link to an outside CDN, so
- * like outside links they're never queued.
+ * the next live publish, matching the API’s file collection lifecycle.
+ * Seeded assets use an external CDN and are never queued.
  */
 const MOCK_STORAGE = "/mock-storage/";
 const storedFiles = new Set<string>();

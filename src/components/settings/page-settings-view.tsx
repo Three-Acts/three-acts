@@ -37,9 +37,15 @@ const noop = () => {};
  * live search/social previews on the right, rendered through the sitewide
  * title template and default share image.
  */
-export function PageSettingsView({ collection, onDirtyChange, onSaved }: SettingsViewProps) {
+export function PageSettingsView({
+  collection, onDirtyChange, onSaved, onSelectionChange
+}: SettingsViewProps) {
   const settings = usePageSettings(collection, { onDirtyChange, onSaved });
   const { draft, isDirty, isSaving, pages, selectedId } = settings;
+  useEffect(() => {
+    onSelectionChange?.(selectedId);
+    return () => onSelectionChange?.(null);
+  }, [onSelectionChange, selectedId]);
   const toast = useToast();
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
   // Required-but-empty errors only appear once a save has been attempted;

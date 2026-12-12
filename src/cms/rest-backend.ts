@@ -105,7 +105,7 @@ async function putAsset(target: Extract<PreparedAssetUpload, { mode: "direct" }>
 }
 
 /**
- * Backend that talks to `apps/api/api/cms/*` (see `cmsApiPaths` in
+ * Backend that talks to the platform’s `/api/cms/*` endpoints (see `cmsApiPaths` in
  * `@three-acts/authoring/cms`) through the injected `apiFetch`, which already
  * attaches the bearer token, the timeout and the envelope parsing. Failures
  * arrive as `ApiRequestError` and are mapped onto `CmsError` codes here so the

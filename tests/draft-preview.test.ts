@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createApiClient } from "@three-acts/sdk";
+import { preparePreview, previewPolicy, previewProblem, requestPreview } from "../src/components/site/preview-document";
+
+const target = { collectionId: "articles", recordId: "saved-row" };
+const saved = {
+  selectedId: target.recordId, collection: { id: target.collectionId }, record: { id: target.recordId },
+  isDirty: false, isSaving: false, hasConflict: false, uploadingField: null
+};
+const page = {
+  path: "/blog", paths: ["/", "/blog"], html: "<h1>Saved content</h1>",
+  assetOrigin: "https://preview.example.test", mediaOrigin: "https://media.example.test"
+};
+
+test("preview waits for pending edits and reads the saved ID after the flush", async () => {
+  const order: string[] = [];
+  const result = await preparePreview(async () => {
+    order.push("save");
+    await Promise.resolve();
+    order.push("saved");
+    return true;
+  }, () => { order.push("read"); return saved; }, true);
+  assert.deepEqual(result, target);
+  assert.deepEqual(order, ["save", "saved", "read"]);
+  assert.equal(await preparePreview(async () => true, () => saved, false), undefined);
+  assert.equal(await preparePreview(async () => true, () => ({ ...saved, selectedId: null, record: null }), true), undefined);
+});
+
+test("a failed, paused, stale or still-busy editor cannot open a preview", async () => {
+  await assert.rejects(preparePreview(async () => false, () => saved, true));
+  await assert.rejects(preparePreview(async () => { throw new Error("offline"); }, () => saved, true));
+  for (const state of [{ hasConflict: true }, { isDirty: true }, { isSaving: true }, { uploadingField: "image" }, { selectedId: "new" }]) {
+    await assert.rejects(preparePreview(async () => true, () => ({ ...saved, ...state }), true));
+  }
+});
+
+test("preview uses the site's authenticated SDK client with only record identity and the requested path", async () => {
+  const requests: RequestInit[] = [];
+  const { apiFetch } = createApiClient({
+    workspace: "client", site: "campaign", getAuthToken: () => "editor-token",
+    fetch: async (url, init) => {
+      assert.equal(url, "/api/cms/preview");
+      requests.push(init!);
+      return Response.json({ ok: true, data: page });
+    }
+  });
+  const signal = new AbortController().signal;
+  for (const request of [
+    { target }, { target, path: "/blog" },
+    { target: { collectionId: "site-settings", recordId: "new-singleton" } },
+    { target: { collectionId: "page-settings", recordId: "page" } }
+  ]) {
+    assert.deepEqual(await requestPreview(apiFetch, request, signal), page);
+    const init = requests.at(-1)!;
+    const headers = new Headers(init.headers);
+    assert.equal(init.method, "POST");
+    assert.equal(init.cache, "no-store");
+    assert.equal(headers.get("X-Workspace"), "client");
+    assert.equal(headers.get("X-Site"), "campaign");
+    assert.equal(headers.get("Authorization"), "Bearer editor-token");
+    assert.equal(headers.get("Content-Type"), "application/json");
+    assert.deepEqual(JSON.parse(String(init.body)), request);
+  }
+});
+
+test("draft preview accepts only configured origins for assets and keeps active content disabled", () => {
+  const policy = previewPolicy(page);
+  assert.match(policy, /default-src 'none'/);
+  for (const directive of ["script-src", "frame-src", "object-src", "connect-src", "form-action"]) {
+    assert.ok(policy.includes(directive + " 'none'"));
+  }
+  assert.ok(policy.includes("img-src data: https://preview.example.test https://media.example.test"));
+  assert.ok(previewPolicy({ assetOrigin: "http://127.0.0.1:4111" }).includes("base-uri http://127.0.0.1:4111"));
+  for (const origin of ["http://preview.example.test", "https://u@preview.example.test", "https://preview.example.test/foo", "https://preview.example.test;"]) {
+    assert.throws(() => previewPolicy({ assetOrigin: origin }));
+  }
+  assert.throws(() => previewPolicy({ ...page, mediaOrigin: "http://localhost:3000" }));
+});
+
+test("preview errors are actionable and never display raw renderer diagnostics", () => {
+  for (const code of ["preview_failed", "preview_unconfigured", "preview_busy", "preview_page_missing", "timeout"]) {
+    const problem = previewProblem({ code, message: "Private renderer details" });
+    assert.ok(problem.title && problem.detail);
+    assert.doesNotMatch(JSON.stringify(problem), /Private renderer details/);
+    assert.equal(Boolean(problem.home), code === "preview_page_missing");
+  }
+});
