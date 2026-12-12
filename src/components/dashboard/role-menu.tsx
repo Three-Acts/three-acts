@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Menu } from "@base-ui/react/menu";
-import { Check } from "lucide-react";
+import { CheckIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { menuItemClass, MenuPopup } from "../atoms";
 
@@ -61,7 +61,7 @@ export function RoleMenu<T extends string>({ anchor, label, onClose, onSelect, o
                 <span className="text-ui text-cms-subtle">{option.description}</span>
               </span>
               <Menu.RadioItemIndicator className="mt-0.5 text-cms-accent">
-                <Check aria-hidden="true" size={13} />
+                <CheckIcon aria-hidden="true" size={13} />
               </Menu.RadioItemIndicator>
             </Menu.RadioItem>
           ))}

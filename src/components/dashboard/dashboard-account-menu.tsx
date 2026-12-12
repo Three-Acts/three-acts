@@ -1,6 +1,6 @@
 import { Menu } from "@base-ui/react/menu";
 import { cn } from "../../lib/class-names";
-import { LogOut } from "lucide-react";
+import { SignOutIcon } from "@phosphor-icons/react";
 import { Avatar, focusRing, MenuItem, MenuPopup, MenuSeparator } from "../atoms";
 
 type DashboardAccountMenuProps = {
@@ -23,7 +23,7 @@ export function DashboardAccountMenu({ email, name, onSignOut }: DashboardAccoun
           {email ? <p className="m-0 truncate text-cms-subtle">{email}</p> : null}
         </div>
         <MenuSeparator />
-        <MenuItem icon={<LogOut size={13} />} onClick={() => void onSignOut()}>
+        <MenuItem icon={<SignOutIcon aria-hidden="true" size={13} />} onClick={() => void onSignOut()}>
           Sign out
         </MenuItem>
       </MenuPopup>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Menu } from "@base-ui/react/menu";
-import { Link2, Plus } from "lucide-react";
+import { LinkSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { moveValue, parseMultipleValue, type CmsRecordValue, type ReferenceField } from "../../cms/types";
 import { singularize } from "../../lib/format";
 import { Button, FormField, ListField, ListFieldCell, ListFieldEmpty, ListFieldFooter, ListFieldRow, MenuItem, MenuPopup, menuLabelClass, useToast } from "../atoms";
@@ -103,7 +103,7 @@ export function MultiReferenceControl({ error, field, onChange, readOnly, value 
   const addMenu = (
     <Menu.Root>
       <Menu.Trigger disabled={full} ref={addRef} render={<Button variant="ghost" />}>
-        <Plus aria-hidden="true" size={13} /> {addLabel(loading || loadError ? undefined : collectionLabel, field.label)}
+        <PlusIcon aria-hidden="true" size={13} /> {addLabel(loading || loadError ? undefined : collectionLabel, field.label)}
       </Menu.Trigger>
       <MenuPopup align="start" className="max-h-72 w-72 overflow-y-auto">
         <Menu.Group>
@@ -113,7 +113,7 @@ export function MultiReferenceControl({ error, field, onChange, readOnly, value 
             : available.length === 0 ? <MenuItem disabled>{choices.length ? "Everything is already added" : "Nothing to add yet"}</MenuItem>
             : available.map((choice) => (
               <MenuItem
-                icon={<Link2 className="text-cms-connection" size={13} />}
+                icon={<LinkSimpleIcon aria-hidden="true" className="text-cms-connection" size={13} />}
                 key={choice.value}
                 onClick={() => {
                   const next = [...ids, choice.value];
@@ -161,7 +161,7 @@ export function MultiReferenceControl({ error, field, onChange, readOnly, value 
               tone="connection"
             >
               <ListFieldCell>
-                <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} />
+                <LinkSimpleIcon aria-hidden="true" className="shrink-0 text-cms-connection" size={13} />
                 {loading ? <span className="min-w-0 flex-1 truncate text-cms-subtle">Loading…</span>
                   : <span className="min-w-0 flex-1 truncate">{byId.get(id)?.label ?? id}</span>}
                 {choice?.status ? <ReferenceStatus live={choice.live} status={choice.status} />

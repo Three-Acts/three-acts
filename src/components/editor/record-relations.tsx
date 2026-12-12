@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link2 } from "lucide-react";
+import { LinkSimpleIcon } from "@phosphor-icons/react";
 import type { ReferenceUse } from "@three-acts/authoring/cms";
 import { cn } from "../../lib/class-names";
 import { useCmsBackend } from "../../cms/backend-context";
@@ -18,7 +18,7 @@ export function ReferenceUsesNote({ onOpen, uses }: { onOpen?: (use: ReferenceUs
   return (
     <div className="grid gap-3 text-ui text-cms-text" data-reference-uses="">
       <p className="m-0 flex items-start gap-2">
-        <Link2 aria-hidden="true" className="mt-0.5 shrink-0 text-cms-connection" size={13} />
+        <LinkSimpleIcon aria-hidden="true" className="mt-0.5 shrink-0 text-cms-connection" size={13} />
         <span className="min-w-0">Used by {describeReferenceCount([...uses])}.{onOpen ? " Open an item to manage its reference." : null}</span>
       </p>
       <ul aria-label="Items using this record" className="m-0 grid list-none gap-2 p-0">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { AlertTriangle, Settings2 } from "lucide-react";
+import { SlidersHorizontalIcon, WarningIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { useCmsBackend } from "../../cms/backend-context";
 import type { CmsField, ImageField } from "../../cms/types";
@@ -60,6 +60,7 @@ function showSection(section: SettingsSection) {
 export function SiteSettingsView({
   analyticsEnabled = true,
   collection,
+  initialRecordId,
   onDirtyChange,
   onSaved,
   onSelectionChange,
@@ -71,6 +72,7 @@ export function SiteSettingsView({
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
   const [activeSection, setActiveSection] = useState<SettingsSection>(() => {
+    if (initialRecordId) return "general";
     const requested = settingsSectionFromHash(window.location.hash);
     return requested === "redirects" && !redirectCollection ? "general" : requested;
   });
@@ -130,11 +132,13 @@ export function SiteSettingsView({
   useEffect(() => {
     let isMounted = true;
 
-    data
-      .listRecords(collection.id, { limit: 1 })
-      .then(({ records }) => {
+    const read = initialRecordId
+      ? data.getRecord(collection.id, initialRecordId)
+      : data.listRecords(collection.id, { limit: 1 }).then(({ records }) => records[0] ?? null);
+    read
+      .then((record) => {
         if (isMounted) {
-          load(records[0] ?? null);
+          load(record);
         }
       })
       .catch((error) => {
@@ -151,7 +155,7 @@ export function SiteSettingsView({
     return () => {
       isMounted = false;
     };
-  }, [collection.id, data, load, reportError]);
+  }, [collection.id, data, initialRecordId, load, reportError]);
 
   if (activeSection === "redirects" && redirectCollection) {
     return (
@@ -203,7 +207,7 @@ export function SiteSettingsView({
         <div className="grid flex-1 place-items-center p-8">
           <div className="grid max-w-sm justify-items-center gap-3 text-center">
             <span className="grid size-9 place-items-center rounded-cms-lg bg-cms-surface text-cms-muted shadow-cms-control">
-              <Settings2 size={16} aria-hidden="true" />
+              <SlidersHorizontalIcon size={16} aria-hidden="true" />
             </span>
             <div className="grid gap-1">
               <p className="m-0 text-ui-lg font-semibold text-cms-text">No site settings yet</p>
@@ -375,7 +379,7 @@ export function SiteSettingsView({
                     </span>
                   ) : (
                     <span className="inline-flex min-w-0 items-start gap-1.5 text-ui text-cms-danger" role="alert">
-                      <AlertTriangle aria-hidden="true" className="mt-0.5 shrink-0" size={12} />
+                      <WarningIcon aria-hidden="true" className="mt-0.5 shrink-0" size={12} />
                       {schemaResult.error}
                     </span>
                   )}

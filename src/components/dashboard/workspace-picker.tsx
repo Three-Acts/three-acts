@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Combobox } from "@base-ui/react/combobox";
-import { Check, X } from "lucide-react";
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { controlFrameClass, focusRing, inputVariants, popupClass } from "../atoms";
 
@@ -48,7 +48,7 @@ export function WorkspacePicker({ disabled, onChange, placeholder = "Find a work
                 aria-label={`Remove ${nameOf(key)}`}
                 className={cn("grid size-5 shrink-0 place-items-center rounded-cms-sm text-cms-muted transition-colors hover:bg-cms-action-hover hover:text-cms-text", focusRing)}
               >
-                <X aria-hidden="true" size={11} />
+                <XIcon aria-hidden="true" size={11} />
               </Combobox.ChipRemove>
             </Combobox.Chip>
           ))}
@@ -75,7 +75,7 @@ export function WorkspacePicker({ disabled, onChange, placeholder = "Find a work
                 >
                   <span className="min-w-0 flex-1 truncate">{nameOf(key)}</span>
                   <Combobox.ItemIndicator className="text-cms-accent">
-                    <Check aria-hidden="true" size={13} />
+                    <CheckIcon aria-hidden="true" size={13} />
                   </Combobox.ItemIndicator>
                 </Combobox.Item>
               )}

@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import type { SiteDomain, SitePublishing } from "@three-acts/authoring/cms";
+import type { SiteDomain } from "@three-acts/authoring/cms";
 import { areaFromHash, areaHash, settingsSectionFromHash } from "../src/components/site/site-areas.ts";
-import { domainNote, lastPublishText, publishToast, shortDate, siteHost } from "../src/lib/publishing-copy.ts";
+import { domainNote, lastPublishText, publishToast, shortDate } from "../src/lib/publishing-copy.ts";
 import { createMockPublishing } from "../src/cms/mock-publishing.ts";
 
 // The mock models latency through window.setTimeout.
@@ -21,46 +21,27 @@ const domain = (overrides: Partial<SiteDomain>): SiteDomain => ({
   ...overrides
 });
 
-const info = (domains: SiteDomain[], stagingUrl: string | null = "https://site.vercel.app"): SitePublishing => ({
-  connected: true,
-  rebuild: true,
-  stagingUrl,
-  status: "live",
-  lastPublish: null,
-  domains
-});
-
 describe("publish toasts", () => {
-  it("counts items in the words of each phase", () => {
-    assert.equal(publishToast({ kind: "publishing", count: 1 }).title, "Publishing 1 item…");
-    assert.equal(publishToast({ kind: "building", count: 6 }).description, "6 items are published. Visitors see them once the rebuild finishes.");
-    assert.equal(publishToast({ kind: "building", count: 1 }).description, "1 item is published. Visitors see them once the rebuild finishes.");
+  it("names only the destinations that finished", () => {
+    assert.equal(publishToast({ kind: "success", count: 1, targets: ["staging"] }).description, "1 item is live on Staging.");
+    assert.equal(publishToast({ kind: "success", count: 6, targets: ["production"] }).description, "6 items are live on Production.");
+    assert.equal(publishToast({ kind: "success", count: 0, targets: ["staging", "production"] }).description, "Staging and Production are up to date.");
   });
 
-  it("names the primary domain only when there is one", () => {
-    assert.equal(publishToast({ kind: "updated", count: 6, primary: "example.com" }).description, "6 items are live on example.com and staging.");
-    assert.equal(publishToast({ kind: "updated", count: 6, primary: null }).description, "6 items are live on staging.");
-  });
-
-  it("keeps failures tinted and says what wasn't touched", () => {
-    const refused = publishToast({ kind: "publish-refused", count: 2, reason: "A slug is already live on another item" });
-    assert.equal(refused.title, "Couldn’t publish 2 items");
-    assert.equal(refused.description, "A slug is already live on another item. Nothing was rebuilt.");
-    assert.equal(refused.emphasis, "tinted");
-    const failed = publishToast({ kind: "rebuild-failed", host: "example.com", liveSince: new Date().toISOString() });
-    assert.match(String(failed.description), /^example\.com still serves the [A-Z][a-z]{2} \d{1,2} build\. Nothing was lost\.$/);
+  it("distinguishes partial success and an unconfirmed build", () => {
+    const partial = publishToast({ kind: "failure", target: "production", completed: ["staging"], unconfirmed: false, reason: "The queue changed." });
+    assert.equal(partial.title, "Couldn’t update Production");
+    assert.equal(partial.description, "Staging updated. The queue changed.");
+    assert.equal(partial.emphasis, "tinted");
+    const stalled = publishToast({ kind: "failure", target: "staging", completed: [], unconfirmed: true, reason: "Check the site later." });
+    assert.equal(stalled.title, "Couldn’t confirm Staging");
+    assert.equal(stalled.tone, "warning");
   });
 
   it("dates builds from another year with the year", () => {
     const now = new Date("2026-12-09T12:00:00");
     assert.equal(shortDate("2026-12-08T16:12:00", now), "Dec 8");
     assert.equal(shortDate("2025-12-08T16:12:00", now), "Dec 8, 2025");
-  });
-
-  it("names the primary domain, else the staging host", () => {
-    assert.equal(siteHost(info([domain({ name: "www.example.com", redirectTo: "example.com" }), domain({ primary: true })])), "example.com");
-    assert.equal(siteHost(info([])), "site.vercel.app");
-    assert.equal(siteHost(null), "the site");
   });
 });
 

@@ -21,6 +21,7 @@ import type {
   PreparedAssetUpload,
   PublishBody,
   PublishStatus,
+  PublishTarget,
   SaveRecordBody,
   SaveRecordOptions,
   SetPublishStatusBody,
@@ -161,8 +162,8 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
         return cmsRequest<ImportUpdateResult>(cmsApiPaths.import(collectionId), jsonInit(body));
       },
 
-      publishQueued(collectionId?: string, reviewed?: PublishBody["reviewed"]) {
-        const body: PublishBody = { collectionId, reviewed };
+      publishQueued(collectionId?: string, reviewed?: PublishBody["reviewed"], target?: PublishTarget) {
+        const body: PublishBody = { collectionId, reviewed, target };
         return cmsRequest<{ published: number; revision?: string }>(cmsApiPaths.publish(), jsonInit(body));
       },
 
@@ -229,8 +230,8 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
       removeDomain(name: string) {
         return cmsRequest<SitePublishing>(cmsApiPaths.domain(name), { method: "DELETE" });
       },
-      deploy(revision?: string) {
-        return cmsRequest<SiteDeployTrigger>(cmsApiPaths.deploy(), revision ? jsonInit({ revision }) : { method: "POST" });
+      deploy(revision?: string, target?: PublishTarget) {
+        return cmsRequest<SiteDeployTrigger>(cmsApiPaths.deploy(), revision || target ? jsonInit({ revision, target }) : { method: "POST" });
       },
       deployStatus(query: SiteDeployStatusQuery) {
         const params = new URLSearchParams(Object.entries(query).filter((entry): entry is [string, string] => typeof entry[1] === "string"));

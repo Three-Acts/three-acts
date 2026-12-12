@@ -1,5 +1,5 @@
 import { Menu } from "@base-ui/react/menu";
-import { ArrowLeft, Check, Plus } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, PlusIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import type { ClientSite } from "../../cms/resolve-backend";
 import { Avatar, focusRing, MenuItem, menuItemClass, MenuPopup, MenuSeparator } from "../atoms";
@@ -56,7 +56,7 @@ export function SiteSwitcher({ autoFocus, disabled, onAllWorkspaces, onChange, o
                   <span className="truncate text-cms-subtle">{[workspaceName, address].filter(Boolean).join(" · ")}</span>
                 </span>
                 <Menu.RadioItemIndicator className="shrink-0 text-cms-accent">
-                  <Check aria-hidden="true" size={13} />
+                  <CheckIcon aria-hidden="true" size={13} />
                 </Menu.RadioItemIndicator>
               </Menu.RadioItem>
             );
@@ -64,12 +64,12 @@ export function SiteSwitcher({ autoFocus, disabled, onAllWorkspaces, onChange, o
         </Menu.RadioGroup>
         {onNewSite || onAllWorkspaces ? <MenuSeparator /> : null}
         {onNewSite ? (
-          <MenuItem icon={<Plus size={13} />} onClick={onNewSite}>
+          <MenuItem icon={<PlusIcon aria-hidden="true" size={13} />} onClick={onNewSite}>
             New site
           </MenuItem>
         ) : null}
         {onAllWorkspaces ? (
-          <MenuItem icon={<ArrowLeft size={13} />} onClick={onAllWorkspaces}>
+          <MenuItem icon={<ArrowLeftIcon aria-hidden="true" size={13} />} onClick={onAllWorkspaces}>
             All workspaces
           </MenuItem>
         ) : null}

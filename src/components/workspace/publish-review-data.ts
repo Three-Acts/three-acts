@@ -1,0 +1,52 @@
+import type { CmsCollectionSummary, CmsDataAdapter } from "../../cms/types";
+import { getRecordTitle, hasPublishWorkflow } from "../../lib/records";
+
+export type QueuedChange = {
+  collection: CmsCollectionSummary;
+  title: string;
+  id: string;
+  modifiedAt: string;
+};
+
+export function destinationUrl(value?: string): string | undefined {
+  if (!value) return;
+  try {
+    const url = new URL(value);
+    const local = url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    if ((url.protocol === "https:" || local) && !url.username && !url.password) return url.href;
+  } catch {
+    // Unconfigured or malformed links cannot be opened or selected.
+  }
+}
+
+/** Some adapters ignore status filters. Advance by actual rows read, including unqueued ones. */
+export async function loadQueuedChanges(data: Pick<CmsDataAdapter, "listCollections" | "listRecords">, signal: AbortSignal) {
+  const collections = await data.listCollections();
+  const queued = collections.filter((collection) => hasPublishWorkflow(collection) && collection.queuedCount > 0);
+  const changes = await Promise.all(queued.map(async (collection) => {
+    const rows = new Map<string, QueuedChange>();
+    const changed = new Error("The queue changed while it was loading. Try again.");
+    let offset = 0;
+    let total: number | undefined;
+    do {
+      signal.throwIfAborted();
+      const page = await data.listRecords(collection.id, { publishStatus: "queued_to_publish", offset, limit: 100 });
+      total ??= page.total;
+      if (total !== page.total || !page.records.length) throw changed;
+      for (const record of page.records) {
+        if (record.publishStatus !== "queued_to_publish") continue;
+        if (rows.has(record.id)) throw changed;
+        rows.set(record.id, {
+          collection,
+          title: getRecordTitle(collection, record),
+          id: record.id,
+          modifiedAt: record.modifiedAt
+        });
+      }
+      offset += page.records.length;
+    } while (offset < total && rows.size < collection.queuedCount);
+    if (rows.size !== collection.queuedCount) throw changed;
+    return [...rows.values()];
+  }));
+  return changes.flat().sort((a, b) => Date.parse(b.modifiedAt) - Date.parse(a.modifiedAt));
+}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createApiClient } from "@three-acts/sdk";
-import { preparePreview, previewPolicy, previewProblem, requestPreview } from "../src/components/site/preview-document";
+import { preparePreview, previewItems, previewPolicy, previewProblem, requestPreview } from "../src/components/site/preview-document";
 
 const target = { collectionId: "articles", recordId: "saved-row" };
 const saved = {
@@ -76,6 +76,30 @@ test("draft preview accepts only configured origins for assets and keeps active 
     assert.throws(() => previewPolicy({ assetOrigin: origin }));
   }
   assert.throws(() => previewPolicy({ ...page, mediaOrigin: "http://localhost:3000" }));
+});
+
+test("the preview selector uses Source titles, keeps duplicate titles addressable and has readable system page fallbacks", () => {
+  const items = previewItems({
+    paths: ["/blog/story", "/sign-in", "/blog", "/", "/blog/another-story", "/checkout/complete"],
+    pages: [
+      { path: "/", label: "Welcome", kind: "page", publishStatus: "published" },
+      { path: "/blog/story", label: "From the coast", kind: "cms", publishStatus: "draft" },
+      { path: "/blog", label: "Features", kind: "page", publishStatus: "queued_to_publish" },
+      { path: "/blog/another-story", label: "From the coast", kind: "cms", publishStatus: "not_published" }
+    ]
+  });
+  assert.deepEqual(items.map(item => item.label), ["Welcome", "Features", "Order confirmation", "Sign in", "From the coast", "From the coast"]);
+  assert.deepEqual(items.slice(-2).map(item => item.path), ["/blog/story", "/blog/another-story"]);
+  assert.deepEqual(items.slice(-2).map(item => item.publishStatus), ["draft", "not_published"]);
+  assert.deepEqual(previewItems(page).map(item => item.label), ["Home", "Journal"]);
+});
+
+test("preview rejects conflicting, unlisted or malformed page metadata", async () => {
+  const item = { path: "/", label: "Home", kind: "page", publishStatus: "published" };
+  for (const pages of [[item, item], [{ ...item, path: "/unknown" }], [{ ...item, publishStatus: "unknown" }], [{ ...item, label: " " }]]) {
+    const { apiFetch } = createApiClient({ fetch: async () => Response.json({ ok: true, data: { ...page, pages } }) });
+    await assert.rejects(requestPreview(apiFetch, {}, new AbortController().signal), /Invalid preview pages/);
+  }
 });
 
 test("preview errors are actionable and never display raw renderer diagnostics", () => {

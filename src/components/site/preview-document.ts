@@ -1,8 +1,30 @@
 import type { ApiFetch } from "@three-acts/sdk/auth";
+import type { PublishStatus } from "../../cms/types";
 
 export type PreviewTarget = { collectionId: string; recordId: string };
 export type PreviewRequest = { target?: PreviewTarget; path?: string };
-export type PreviewPage = { html: string; path: string; paths: string[]; assetOrigin: string; mediaOrigin?: string };
+export type PreviewItem = { path: string; label: string; kind: "page" | "cms"; publishStatus?: PublishStatus };
+export type PreviewPage = { html: string; path: string; paths: string[]; pages?: PreviewItem[]; assetOrigin: string; mediaOrigin?: string };
+
+// System routes (e.g. checkout) may have no editor record. Older renderers
+// also returned paths alone. Never expose a raw route or infer a status.
+const systemNames = new Map([
+  ["/", "Home"], ["/blog", "Journal"], ["/faq", "FAQ"], ["/licenses", "Licences"],
+  ["/account/password", "Reset password"], ["/checkout/complete", "Order confirmation"]
+]);
+
+function fallbackName(path: string) {
+  const words = path.split("/").filter(Boolean).at(-1)?.replace(/[-_.~]+/g, " ").trim();
+  return systemNames.get(path) ?? (words ? words[0].toUpperCase() + words.slice(1) : "Untitled page");
+}
+
+/** Paths are opaque option values. Display the same names as Pages and the record list. */
+export function previewItems({ paths, pages }: Pick<PreviewPage, "paths" | "pages">): PreviewItem[] {
+  const byPath = new Map(pages?.map(item => [item.path, item]));
+  return paths.map((path): PreviewItem => byPath.get(path) ?? { path, label: fallbackName(path), kind: "page" })
+    .sort((a, b) => Number(b.path === "/") - Number(a.path === "/") ||
+      Number(a.kind === "cms") - Number(b.kind === "cms") || a.label.localeCompare(b.label));
+}
 
 type PreviewSession = {
   selectedId: string | null;
@@ -52,6 +74,14 @@ export async function requestPreview(apiFetch: ApiFetch, request: PreviewRequest
       !Array.isArray(page.paths) || !page.paths.every(validPath) || !page.paths.includes(page.path) ||
       (request.path && page.path !== request.path)) {
     throw new Error("Invalid preview response.");
+  }
+  if (page.pages !== undefined) {
+    const available = new Set(page.paths);
+    if (!Array.isArray(page.pages) || !page.pages.every(item => item && available.delete(item.path) &&
+      (item.kind === "page" || item.kind === "cms") && typeof item.label === "string" && item.label.trim() &&
+      item.publishStatus && ["draft", "queued_to_publish", "published", "not_published"].includes(item.publishStatus))) {
+      throw new Error("Invalid preview pages.");
+    }
   }
   return page;
 }

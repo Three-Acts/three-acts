@@ -3,9 +3,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import { useToast } from "../components/atoms";
 import { useCmsBackend } from "../cms/backend-context";
-import { describeCmsError } from "../cms/errors";
-import type { SiteDeployStatus, SitePublishing } from "../cms/types";
-import { publishToast, siteHost, type PublishToast } from "../lib/publishing-copy";
+import { publishTargets } from "../cms/publish-targets";
+import type { PublishTarget, ReviewedRecord, SitePublishing } from "../cms/types";
+import { publishToast, type PublishToast } from "../lib/publishing-copy";
 
 type ReviewMode = "publish" | "deployment";
 type ToastAction = { label: string; onClick: () => void };
@@ -21,21 +21,16 @@ type SitePublishingValue = {
   /** What's running: a publish (queue, then rebuild) or a rebuild alone. */
   running: PublishRun | null;
   /** Publishes the saved queue (`count` items were reviewed), then rebuilds. With nothing queued it only rebuilds. */
-  publish: (count: number, records: Reviewed[]) => void;
-  rebuild: () => void;
+  publish: (count: number, records: ReviewedRecord[], targets: PublishTarget[]) => void;
+  rebuild: (targets?: PublishTarget[]) => void;
+  activeTarget: PublishTarget | null;
   /** The top bar's publish panel: open for a publish, or to retry a rebuild. */
-  review: { mode: ReviewMode; open: boolean };
+  review: { mode: ReviewMode; open: boolean; initialTargets?: PublishTarget[] };
   openReview: (mode: ReviewMode) => void;
   closeReview: () => void;
 };
 
 const SitePublishingContext = createContext<SitePublishingValue | null>(null);
-
-const BUILDING_POLL_MS = 2500;
-const MAX_POLLS = 80;
-const MAX_STATUS_FAILURES = 3;
-const TERMINAL_STATES = new Set(["READY", "ERROR", "CANCELED"]);
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 type ProviderProps = {
   children: ReactNode;
@@ -56,7 +51,8 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
   const [info, setInfoState] = useState<SitePublishing | null>(null);
   const [infoState, setInfoLoadState] = useState<"loading" | "ready" | "error">(backend.publishing ? "loading" : "ready");
   const [running, setRunning] = useState<PublishRun | null>(null);
-  const [review, setReview] = useState<{ mode: ReviewMode; open: boolean }>({ mode: "publish", open: false });
+  const [activeTarget, setActiveTarget] = useState<PublishTarget | null>(null);
+  const [review, setReview] = useState<SitePublishingValue["review"]>({ mode: "publish", open: false });
   const runningRef = useRef<PublishRun | null>(null);
   const infoRef = useRef<SitePublishing | null>(null);
   // Latest callbacks, so a run that outlives a render still calls the current ones.
@@ -108,23 +104,19 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
     return () => window.removeEventListener("beforeunload", protect);
   }, [running]);
 
-  // A failed rebuild's Try again starts the next run.
-  const rerun = useRef<(requested: PublishRun, reviewed: number) => Promise<void>>(async () => {});
-
-  const openReview = useCallback((mode: ReviewMode) => setReview({ mode, open: true }), []);
+  const openReview = useCallback((mode: ReviewMode, initialTargets?: PublishTarget[]) => {
+    setReview({ mode, open: true, initialTargets });
+    void refresh();
+  }, [refresh]);
   const closeReview = useCallback(() => setReview((current) => ({ ...current, open: false })), []);
 
   const run = useCallback(
-    async (requested: PublishRun, reviewed: number, records?: Reviewed[]) => {
+    async (targets: PublishTarget[], records?: ReviewedRecord[]) => {
       // State alone can't stop two clicks in the same frame.
-      if (runningRef.current) return;
-      // A publish always reads the saved queue again (it may have changed since
-      // the panel loaded); it's a rebuild only when nothing gets published.
-      let mode: PublishRun = requested === "publish" && reviewed > 0 ? "publish" : "rebuild";
+      if (runningRef.current || !targets.length) return;
+      const mode = records?.length ? "publish" : "rebuild";
       runningRef.current = mode;
       setRunning(mode);
-      const host = () => siteHost(infoRef.current);
-      const primary = () => infoRef.current?.domains.find((domain) => domain.primary)?.name ?? null;
 
       // One toast follows the run. Closing it mid-run is allowed: the result
       // then arrives as a new toast, since a closed toast can't be updated.
@@ -145,120 +137,41 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
         if (closed) open(state, actions);
         else toast.update(id, show(state, actions));
       };
-      open(mode === "publish" ? { kind: "publishing", count: reviewed } : { kind: "rebuilding", host: host() });
-      let published = 0;
-      let revision: string | undefined;
-
-      const failed = () => {
-        if (mode === "publish") {
-          finish({ kind: "publish-build-failed" }, [
-            {
-              label: "Retry rebuild",
-              onClick: () => {
-                toast.dismiss(id);
-                openReview("deployment");
-              }
-            }
-          ]);
-        } else {
-          finish({ kind: "rebuild-failed", host: host(), liveSince: infoRef.current?.lastPublish?.at ?? null }, [
-            {
-              label: "Try again",
-              onClick: () => {
-                toast.dismiss(id);
-                void rerun.current("rebuild", 0);
-              }
-            }
-          ]);
-        }
-        void refresh();
-      };
-
+      open({ kind: "starting", mode });
       try {
-        if (requested === "publish") {
-          try {
-            if (await callbacks.current.beforePublish?.() === false) {
-              throw new Error("Save or resolve the open record before publishing.");
-            }
-            ({ published, revision } = await backend.data.publishQueued(undefined, records));
-          } catch (error) {
-            finish({ kind: "publish-refused", count: reviewed, reason: describeCmsError(error) }, [
-              {
-                label: "Try again",
-                onClick: () => {
-                  toast.dismiss(id);
-                  openReview("publish");
-                }
-              }
-            ]);
-            return;
+        const result = await publishTargets({
+          backend, targets, reviewed: records, destinations: infoRef.current?.destinations,
+          beforePublish: () => callbacks.current.beforePublish?.() ?? Promise.resolve(),
+          onPublished: () => callbacks.current.onPublished?.(),
+          onProgress: (target, phase) => {
+            setActiveTarget(target);
+            progress({ kind: phase, target });
           }
-          if (published > 0) callbacks.current.onPublished?.();
-          mode = published > 0 ? "publish" : "rebuild";
-          runningRef.current = mode;
-          setRunning(mode);
-        }
-
-        const notSetUp: PublishToast = mode === "publish" ? { kind: "publish-not-set-up" } : { kind: "rebuild-not-set-up" };
-        if (!backend.publishing) {
-          finish(notSetUp);
-          return;
-        }
-        const trigger = await backend.publishing.deploy(revision);
-        if (!trigger.triggered) {
-          finish(notSetUp);
-          return;
-        }
-        progress(mode === "publish" ? { kind: "building", count: published } : { kind: "rebuilding", host: host() });
-        void refresh();
-
-        // Polls until the new build finishes. A status check that fails is tried
-        // again; only several in a row end the run as "couldn't confirm", since
-        // the build itself may still succeed.
-        let status: SiteDeployStatus = { state: "pending" };
-        let deploymentId: string | undefined;
-        let failures = 0;
-        for (let attempt = 0; attempt < MAX_POLLS && failures < MAX_STATUS_FAILURES; attempt += 1) {
-          await sleep(attempt === 0 ? 1200 : BUILDING_POLL_MS);
-          try {
-            status = await backend.publishing.deployStatus(
-              deploymentId ? { id: deploymentId, revision: trigger.revision } : { revision: trigger.revision, after: trigger.baselineDeploymentId, since: trigger.triggeredAt }
-            );
-            failures = 0;
-          } catch {
-            failures += 1;
-            status = { state: "unknown" };
-            continue;
-          }
-          if (status.state === "unconfigured") break;
-          if (!deploymentId && status.id) deploymentId = status.id;
-          if (deploymentId && TERMINAL_STATES.has(status.state)) break;
-        }
-        await refresh();
-
-        if (status.state === "READY") {
-          finish(mode === "publish" ? { kind: "updated", count: published, primary: primary() } : { kind: "rebuilt", primary: primary() });
-        } else if (status.state === "ERROR" || status.state === "CANCELED") {
-          failed();
+        });
+        if (result.ok) {
+          finish({ kind: "success", count: records?.length ?? 0, targets: result.completed });
         } else {
-          const url = primary() ? `https://${primary()}` : infoRef.current?.stagingUrl;
-          finish({ kind: "not-confirmed" }, url ? [{ label: "Open site", onClick: () => window.open(url, "_blank", "noopener") }] : undefined);
+          // Only retry the failed destination. A new review is required to
+          // continue to production after an unsuccessful staging build.
+          const { target, reason, retry, completed } = result;
+          const actions = retry ? [{
+            label: retry === "deployment" ? "Retry rebuild" : "Try again",
+            onClick: () => {
+              toast.dismiss(id);
+              openReview(retry, [target]);
+            }
+          }] : undefined;
+          finish({ kind: "failure", target, reason, completed, unconfirmed: retry === null }, actions);
         }
-      } catch {
-        // The rebuild couldn't be started (the content, if any, is published).
-        failed();
       } finally {
+        void refresh();
         runningRef.current = null;
+        setActiveTarget(null);
         setRunning(null);
       }
-
     },
     [backend, openReview, refresh, toast]
   );
-
-  useEffect(() => {
-    rerun.current = run;
-  }, [run]);
 
   const value = useMemo<SitePublishingValue>(
     () => ({
@@ -267,13 +180,14 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
       refresh,
       setInfo,
       running,
-      publish: (count, records) => void run("publish", count, records),
-      rebuild: () => void run("rebuild", 0),
+      activeTarget,
+      publish: (_count, records, targets) => void run(targets, records),
+      rebuild: (targets) => targets ? void run(targets) : openReview("deployment"),
       review,
       openReview,
       closeReview
     }),
-    [closeReview, info, infoState, openReview, refresh, review, run, running, setInfo]
+    [activeTarget, closeReview, info, infoState, openReview, refresh, review, run, running, setInfo]
   );
 
   return <SitePublishingContext.Provider value={value}>{children}</SitePublishingContext.Provider>;
@@ -284,5 +198,3 @@ export function useSitePublishing(): SitePublishingValue {
   if (!value) throw new Error("useSitePublishing must be used inside SitePublishingProvider");
   return value;
 }
-
-type Reviewed = { collectionId: string; id: string; modifiedAt: string };

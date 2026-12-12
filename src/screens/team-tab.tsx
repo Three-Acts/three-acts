@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Copy, Globe, PencilLine, Plus, RefreshCw, Trash2, UserCircle } from "lucide-react";
+import { ArrowsClockwiseIcon, CopyIcon, GlobeIcon, PencilLineIcon, PlusIcon, TrashIcon, UserCircleIcon } from "@phosphor-icons/react";
 import type { InvitationSent, InvitationView, MeView, TeammateView, TeamView } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { copyText } from "../lib/copy-text";
@@ -46,7 +46,7 @@ const roleOptions = (["admin", "editor"] as const).map((value) => ({
   value,
   label: teamRoleCopy[value].label,
   description: teamRoleCopy[value].description,
-  icon: value === "admin" ? <UserCircle size={13} /> : <PencilLine size={13} />
+  icon: value === "admin" ? <UserCircleIcon aria-hidden="true" size={13} /> : <PencilLineIcon aria-hidden="true" size={13} />
 }));
 
 function matches(query: string, ...terms: (string | undefined)[]) {
@@ -185,7 +185,7 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
   // The header's button is text only; the empty state's leads with a plus.
   const inviteButton = (where: "header" | "empty") => (
     <Button className="px-2" disabled={team.status === "loading"} onClick={() => invite.show()} variant="primary">
-      {where === "empty" ? <Plus aria-hidden="true" size={13} /> : null}Invite teammate
+      {where === "empty" ? <PlusIcon aria-hidden="true" size={13} /> : null}Invite teammate
     </Button>
   );
 
@@ -222,9 +222,9 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
                     actions={canChange ? (
                       <CardMenu
                         items={[
-                          { label: "Change role", icon: <UserCircle size={13} />, onSelect: () => setRoleFor(person) },
-                          ...(person.role === "editor" ? [{ label: "Workspace access…", icon: <Globe size={13} />, onSelect: () => access.show(person) }] : []),
-                          { label: "Remove from team…", icon: <Trash2 size={13} />, danger: true, onSelect: () => remove.show(person) }
+                          { label: "Change role", icon: <UserCircleIcon aria-hidden="true" size={13} />, onSelect: () => setRoleFor(person) },
+                          ...(person.role === "editor" ? [{ label: "Workspace access…", icon: <GlobeIcon aria-hidden="true" size={13} />, onSelect: () => access.show(person) }] : []),
+                          { label: "Remove from team…", icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => remove.show(person) }
                         ]}
                         label={`${person.name} actions`}
                       />
@@ -251,9 +251,9 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
                   actions={(
                     <CardMenu
                       items={[
-                        { label: "Resend invitation", icon: <RefreshCw size={13} />, onSelect: () => void resend(invitation) },
-                        { label: "Copy invitation link", icon: <Copy size={13} />, onSelect: () => void copyInvitationLink(invitation) },
-                        { label: "Revoke invitation…", icon: <Trash2 size={13} />, danger: true, onSelect: () => revoke.show(invitation) }
+                        { label: "Resend invitation", icon: <ArrowsClockwiseIcon aria-hidden="true" size={13} />, onSelect: () => void resend(invitation) },
+                        { label: "Copy invitation link", icon: <CopyIcon aria-hidden="true" size={13} />, onSelect: () => void copyInvitationLink(invitation) },
+                        { label: "Revoke invitation…", icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => revoke.show(invitation) }
                       ]}
                       label={`Invitation to ${invitation.email} actions`}
                     />

@@ -1,5 +1,5 @@
 import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from "react";
-import { CheckSquare, Download, Plus, Trash2, Upload, X } from "lucide-react";
+import { CheckSquareIcon, DownloadIcon, PlusIcon, TrashIcon, UploadIcon, XIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { Bar, Button, focusRing, Input, MenuButton } from "../atoms";
 
@@ -113,7 +113,7 @@ type ActionProps = Omit<ComponentPropsWithRef<typeof Button>, "children">;
 export function StartSelection(props: ActionProps) {
   return (
     <Button data-toolbar-action="select" {...props}>
-      <CheckSquare aria-hidden="true" size={13} />
+      <CheckSquareIcon aria-hidden="true" size={13} />
       <span className={compactLabelClass}>Select</span>
     </Button>
   );
@@ -122,7 +122,7 @@ export function StartSelection(props: ActionProps) {
 export function CancelSelection(props: ActionProps) {
   return (
     <Button data-toolbar-action="cancel-selection" {...props}>
-      <X size={13} />
+      <XIcon aria-hidden="true" size={13} />
       Cancel
     </Button>
   );
@@ -140,7 +140,7 @@ export function SearchChip({ onClear, query }: { onClear: () => void; query: str
         Search: <span className="text-cms-text">{query}</span>
       </span>
       <button aria-label={`Clear search “${query}”`} className={cn("grid size-6.5 shrink-0 place-items-center rounded-cms-sm text-cms-subtle hover:text-cms-text", focusRing)} onClick={onClear} type="button">
-        <X aria-hidden="true" size={12} />
+        <XIcon aria-hidden="true" size={12} />
       </button>
     </span>
   );
@@ -150,7 +150,7 @@ export function SearchChip({ onClear, query }: { onClear: () => void; query: str
 export function ExportView(props: ActionProps) {
   return (
     <Button {...props}>
-      <Download size={13} />
+      <DownloadIcon aria-hidden="true" size={13} />
       Export view
     </Button>
   );
@@ -159,7 +159,7 @@ export function ExportView(props: ActionProps) {
 export function ExportSelected(props: ActionProps) {
   return (
     <Button {...props}>
-      <Download size={13} />
+      <DownloadIcon aria-hidden="true" size={13} />
       Export
     </Button>
   );
@@ -168,7 +168,7 @@ export function ExportSelected(props: ActionProps) {
 export function DeleteSelected(props: ActionProps) {
   return (
     <Button variant="danger-subtle" {...props}>
-      <Trash2 size={13} />
+      <TrashIcon aria-hidden="true" size={13} />
       Delete
     </Button>
   );
@@ -225,7 +225,7 @@ export function BrowseActions({
 export function Import(props: ActionProps) {
   return (
     <Button {...props}>
-      <Upload size={13} />
+      <UploadIcon aria-hidden="true" size={13} />
       Import
     </Button>
   );
@@ -235,7 +235,7 @@ export function Import(props: ActionProps) {
 export function Create({ label, ...props }: ActionProps & { label: string }) {
   return (
     <Button data-toolbar-action="create" variant="primary" {...props}>
-      <Plus size={13} />
+      <PlusIcon aria-hidden="true" size={13} />
       New {label}
     </Button>
   );

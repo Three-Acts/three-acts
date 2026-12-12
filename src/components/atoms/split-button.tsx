@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef, ReactElement } from "react";
-import { ChevronDown } from "lucide-react";
+import { CaretDownIcon } from "@phosphor-icons/react";
 import { Menu } from "@base-ui/react/menu";
 import { cn } from "../../lib/class-names";
 import { buttonVariants, type ButtonSize, type ButtonVariant } from "./styles";
@@ -37,7 +37,7 @@ export function SplitButton({ disabled, label, onClick, options, primaryDisabled
           className={cn(buttonVariants({ variant: "primary" }), "w-8 pointer-coarse:w-10 rounded-l-none border-l border-cms-accent-press px-1 pointer-coarse:min-h-10")}
           disabled={disabled}
         >
-          <ChevronDown size={12} />
+          <CaretDownIcon aria-hidden="true" size={12} />
         </Menu.Trigger>
         <MenuPopup className="min-w-46">
           <MenuItems items={options} />
@@ -65,7 +65,7 @@ export function MenuButton({ align = "end", className, disabled, label, options,
     <Menu.Root>
       <Menu.Trigger {...triggerProps} className={cn(buttonVariants({ variant, size }), "gap-1.5 pointer-coarse:min-h-10", className)} disabled={disabled} render={render}>
         {label}
-        <ChevronDown size={13} />
+        <CaretDownIcon aria-hidden="true" size={13} />
       </Menu.Trigger>
       <MenuPopup align={align} className="min-w-46">
         <MenuItems items={options} />

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, Film, Image as ImageIcon } from "lucide-react";
+import { FileTextIcon, FilmStripIcon, ImageIcon } from "@phosphor-icons/react";
 import { getAssetMeta } from "./asset-meta";
 import { AssetTile, rejectedNoteId } from "./asset-tile";
 import { FileDropZone } from "./file-drop-zone";
@@ -49,10 +49,10 @@ function renderKindIcon(kind: AssetKind, size: number) {
   }
 
   if (kind === "video") {
-    return <Film aria-hidden="true" className="text-cms-muted" size={size} />;
+    return <FilmStripIcon aria-hidden="true" className="text-cms-muted" size={size} />;
   }
 
-  return <FileText aria-hidden="true" className="text-cms-muted" size={size} />;
+  return <FileTextIcon aria-hidden="true" className="text-cms-muted" size={size} />;
 }
 
 function kindNoun(kind: AssetKind): string {

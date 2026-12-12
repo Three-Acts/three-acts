@@ -7,7 +7,7 @@ import { Popover } from "@base-ui/react/popover";
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { Toolbar } from "@base-ui/react/toolbar";
-import { Bold, Code, Heading2, Heading3, Italic, Link2, List, ListOrdered, Pilcrow, Quote, Redo2, TriangleAlert, Undo2 } from "lucide-react";
+import { ArrowBendUpLeftIcon, ArrowBendUpRightIcon, CodeIcon, LinkSimpleIcon, ListBulletsIcon, ListNumbersIcon, ParagraphIcon, QuotesIcon, TextBIcon, TextHThreeIcon, TextHTwoIcon, TextItalicIcon, WarningIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { isSafeHref } from "@three-acts/sdk/content";
 import { Button, Tooltip, focusRing, inputVariants, PopoverPopup } from "../atoms";
@@ -284,7 +284,7 @@ function LinkForm({ editor, onDone }: { editor: Editor; onDone: () => void }) {
       />
       {/* role=alert announces a rejected link once; otherwise this is plain help text. */}
       {error ? (
-        <p className="m-0 flex items-start gap-1.5 text-ui text-cms-danger" id={messageId} role="alert"><TriangleAlert aria-hidden="true" className="mt-0.5 shrink-0" size={12} />{error}</p>
+        <p className="m-0 flex items-start gap-1.5 text-ui text-cms-danger" id={messageId} role="alert"><WarningIcon aria-hidden="true" className="mt-0.5 shrink-0" size={12} />{error}</p>
       ) : (
         <p className="m-0 text-ui text-cms-subtle" id={messageId}>A web address, mailto: or a site path like /shop/kettle. Enter applies, Esc cancels.</p>
       )}
@@ -335,7 +335,7 @@ function LinkPopover({ editor, open, onOpenChange, active, disabled }: LinkPopov
           onMouseDown={keepSelection}
           render={<Popover.Trigger />}
         >
-          <Link2 aria-hidden="true" size={15} />
+          <LinkSimpleIcon aria-hidden="true" size={15} />
         </Toolbar.Button>
       </ToolbarTooltip>
       {/* Below the selection; flips above it when there is no room, and keeps
@@ -373,21 +373,21 @@ const RichTextToolbar = memo(function RichTextToolbar({ editor, editorId, linkOp
   const run = (command: (chain: ReturnType<Editor["chain"]>) => ReturnType<Editor["chain"]>) => command(editor.chain().focus()).run();
 
   const blocks = [
-    { value: "paragraph", label: "Paragraph", shortcut: ["mod", "alt", "0"], icon: Pilcrow, enabled: state.canParagraph, action: () => run((chain) => chain.setParagraph()) },
-    { value: "h2", label: "Heading 2", shortcut: ["mod", "alt", "2"], icon: Heading2, enabled: state.canH2, action: () => run((chain) => chain.setHeading({ level: 2 })) },
-    { value: "h3", label: "Heading 3", shortcut: ["mod", "alt", "3"], icon: Heading3, enabled: state.canH3, action: () => run((chain) => chain.setHeading({ level: 3 })) }
+    { value: "paragraph", label: "Paragraph", shortcut: ["mod", "alt", "0"], icon: ParagraphIcon, enabled: state.canParagraph, action: () => run((chain) => chain.setParagraph()) },
+    { value: "h2", label: "Heading 2", shortcut: ["mod", "alt", "2"], icon: TextHTwoIcon, enabled: state.canH2, action: () => run((chain) => chain.setHeading({ level: 2 })) },
+    { value: "h3", label: "Heading 3", shortcut: ["mod", "alt", "3"], icon: TextHThreeIcon, enabled: state.canH3, action: () => run((chain) => chain.setHeading({ level: 3 })) }
   ] as const;
 
   const marks = [
-    { key: "bold", label: "Bold", shortcut: ["mod", "b"], icon: Bold, pressed: state.bold, action: () => run((chain) => chain.toggleBold()) },
-    { key: "italic", label: "Italic", shortcut: ["mod", "i"], icon: Italic, pressed: state.italic, action: () => run((chain) => chain.toggleItalic()) },
-    { key: "code", label: "Inline code", shortcut: ["mod", "e"], icon: Code, pressed: state.code, action: () => run((chain) => chain.toggleCode()) }
+    { key: "bold", label: "Bold", shortcut: ["mod", "b"], icon: TextBIcon, pressed: state.bold, action: () => run((chain) => chain.toggleBold()) },
+    { key: "italic", label: "Italic", shortcut: ["mod", "i"], icon: TextItalicIcon, pressed: state.italic, action: () => run((chain) => chain.toggleItalic()) },
+    { key: "code", label: "Inline code", shortcut: ["mod", "e"], icon: CodeIcon, pressed: state.code, action: () => run((chain) => chain.toggleCode()) }
   ] as const;
 
   const structures = [
-    { key: "bulletList", label: "Bulleted list", shortcut: ["mod", "shift", "8"], icon: List, pressed: state.bulletList, enabled: state.canBulletList, action: () => run((chain) => chain.toggleBulletList()) },
-    { key: "orderedList", label: "Numbered list", shortcut: ["mod", "shift", "7"], icon: ListOrdered, pressed: state.orderedList, enabled: state.canOrderedList, action: () => run((chain) => chain.toggleOrderedList()) },
-    { key: "blockquote", label: "Quote", shortcut: ["mod", "shift", "b"], icon: Quote, pressed: state.blockquote, enabled: state.canBlockquote, action: () => run((chain) => chain.toggleBlockquote()) }
+    { key: "bulletList", label: "Bulleted list", shortcut: ["mod", "shift", "8"], icon: ListBulletsIcon, pressed: state.bulletList, enabled: state.canBulletList, action: () => run((chain) => chain.toggleBulletList()) },
+    { key: "orderedList", label: "Numbered list", shortcut: ["mod", "shift", "7"], icon: ListNumbersIcon, pressed: state.orderedList, enabled: state.canOrderedList, action: () => run((chain) => chain.toggleOrderedList()) },
+    { key: "blockquote", label: "Quote", shortcut: ["mod", "shift", "b"], icon: QuotesIcon, pressed: state.blockquote, enabled: state.canBlockquote, action: () => run((chain) => chain.toggleBlockquote()) }
   ] as const;
 
   return (
@@ -458,12 +458,12 @@ const RichTextToolbar = memo(function RichTextToolbar({ editor, editorId, linkOp
       <Toolbar.Separator className="mx-1 h-5 w-px shrink-0 bg-cms-line-strong" />
       <ToolbarTooltip label="Undo" shortcut={shortcutLabel("mod", "z")}>
         <Toolbar.Button aria-keyshortcuts={ariaShortcut("mod", "z")} aria-label="Undo" className={toolbarButtonClass} disabled={!state.canUndo} focusableWhenDisabled onClick={() => run((chain) => chain.undo())} onMouseDown={keepSelection}>
-          <Undo2 aria-hidden="true" size={15} />
+          <ArrowBendUpLeftIcon aria-hidden="true" size={15} />
         </Toolbar.Button>
       </ToolbarTooltip>
       <ToolbarTooltip label="Redo" shortcut={shortcutLabel("mod", "shift", "z")}>
         <Toolbar.Button aria-keyshortcuts={ariaShortcut("mod", "shift", "z")} aria-label="Redo" className={toolbarButtonClass} disabled={!state.canRedo} focusableWhenDisabled onClick={() => run((chain) => chain.redo())} onMouseDown={keepSelection}>
-          <Redo2 aria-hidden="true" size={15} />
+          <ArrowBendUpRightIcon aria-hidden="true" size={15} />
         </Toolbar.Button>
       </ToolbarTooltip>
     </Toolbar.Root>
@@ -656,7 +656,7 @@ export default function RichTextEditor({ id, labelledBy, describedBy, value, onC
         id={noticeId}
         role="status"
       >
-        {notice ? <><TriangleAlert aria-hidden="true" className="mt-0.5 shrink-0 text-cms-danger" size={12} />{notice}</> : null}
+        {notice ? <><WarningIcon aria-hidden="true" className="mt-0.5 shrink-0 text-cms-danger" size={12} />{notice}</> : null}
       </p>
     </div>
   );

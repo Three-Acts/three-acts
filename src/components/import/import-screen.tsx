@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
-import { ArrowRight, Ban, ChevronLeft, ChevronRight, CircleAlert, FileText } from "lucide-react";
+import { ArrowRightIcon, CaretLeftIcon, CaretRightIcon, FileTextIcon, ProhibitIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import type { CmsCollectionSummary, CmsField, CmsRecord, CmsRecordValue } from "../../cms/types";
 import { useCmsBackend } from "../../cms/backend-context";
 import { readCsvRecords, tableFromRecords, type CsvRecords } from "../../lib/csv";
@@ -437,7 +437,7 @@ export function ImportScreen({
             <p className="m-0 text-ui text-cms-muted">{intro ?? `Choose a CSV, confirm its header row, map its columns to fields, and review the rows before creating new ${publishable ? "unpublished " : ""}records. Existing records are never updated.`}</p>
             <FileDropZone
               accept=".csv,text/csv"
-              icon={<FileText aria-hidden="true" className="text-cms-muted" size={16} />}
+              icon={<FileTextIcon aria-hidden="true" className="text-cms-muted" size={16} />}
               inputId={`${id}-file`}
               onFiles={(files) => handleFile(files[0])}
               onRejected={() => toasts.notify("file", { tone: "error", emphasis: "tinted", title: "That isn’t a CSV file", description: "Choose a .csv file exported from a spreadsheet or another CMS." })}
@@ -461,7 +461,7 @@ export function ImportScreen({
             <Button onClick={close}>Cancel</Button>
             <Button onClick={continueToMapping} variant="primary">
               Continue
-              <ArrowRight aria-hidden="true" size={13} />
+              <ArrowRightIcon aria-hidden="true" size={13} />
             </Button>
           </>
         )}
@@ -562,14 +562,14 @@ export function ImportScreen({
         value={String(current)}
       />
       <IconButton aria-label={`Previous ${one}`} disabled={current === 0} onClick={() => setRowIndex(current - 1)} size="sm">
-        <ChevronLeft size={14} />
+        <CaretLeftIcon aria-hidden="true" size={14} />
       </IconButton>
       <IconButton aria-label={`Next ${one}`} disabled={current >= rowCount - 1} onClick={() => setRowIndex(current + 1)} size="sm">
-        <ChevronRight size={14} />
+        <CaretRightIcon aria-hidden="true" size={14} />
       </IconButton>
       {problemRows.length && nextProblem !== undefined ? (
         <Button aria-label={`Show the next row with problems (${plural(problemRows.length, "row")})`} onClick={() => setRowIndex(nextProblem)} variant="ghost">
-          <CircleAlert aria-hidden="true" className="text-cms-danger" size={13} />
+          <WarningCircleIcon aria-hidden="true" className="text-cms-danger" size={13} />
           {plural(problemRows.length, "problem row")}
         </Button>
       ) : null}
@@ -617,7 +617,7 @@ export function ImportScreen({
                         disabled={isImporting}
                         onValueChange={(next) => setMapping((previous) => mapColumn(previous, column, next || null))}
                         options={[
-                          { label: "Don’t import", value: "", icon: <Ban aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /> },
+                          { label: "Don’t import", value: "", icon: <ProhibitIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /> },
                           ...fields.map((field) => {
                             const from = columnOf(field.key);
                             return {

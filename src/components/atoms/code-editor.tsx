@@ -4,6 +4,7 @@ import { json } from "@codemirror/lang-json";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { tags } from "@lezer/highlight";
 import { cn } from "../../lib/class-names";
+import { closeSvg } from "../../lib/phosphor-static";
 import { controlFrameClass } from "./styles";
 
 const jsonLanguage = json();
@@ -33,7 +34,7 @@ const editorTheme = EditorView.theme({
   ".cm-search label": { color: "var(--color-cms-muted)" },
   ".cm-search input[type=checkbox]": { accentColor: "var(--color-cms-accent)", verticalAlign: "middle" },
   ".cm-search [name=close]": { width: "24px", height: "24px", fontSize: "0", color: "var(--color-cms-muted)", display: "grid", placeItems: "center" },
-  ".cm-search [name=close]::before": { content: "''", display: "block", width: "12px", height: "12px", backgroundColor: "currentColor", maskImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m18 6-12 12M6 6l12 12'/%3E%3C/svg%3E\")", maskSize: "contain" }
+  ".cm-search [name=close]::before": { content: "''", display: "block", width: "12px", height: "12px", backgroundColor: "currentColor", maskImage: `url("data:image/svg+xml,${encodeURIComponent(closeSvg)}")`, maskSize: "contain" }
 }, { dark: true });
 
 // CodeEditor State=Read-only: the editor on the darker background; the gutter

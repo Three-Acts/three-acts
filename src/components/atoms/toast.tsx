@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
-import { CheckCircle2, Info, Loader2, TriangleAlert, X, XCircle } from "lucide-react";
+import { CheckCircleIcon, InfoIcon, SpinnerGapIcon, WarningIcon, XCircleIcon, XIcon } from "@phosphor-icons/react";
 import { Toast } from "@base-ui/react/toast";
 import { cn } from "../../lib/class-names";
 import { Button } from "./button";
@@ -51,11 +51,11 @@ type ToastApi = {
 };
 
 const toneStyles: Record<ToastTone, { icon: ReactNode; accent: string; tinted: string }> = {
-  loading: { icon: <Loader2 size={14} className="animate-spin" />, accent: "text-cms-pending", tinted: "border-cms-pending-line bg-cms-pending-surface" },
-  success: { icon: <CheckCircle2 size={14} />, accent: "text-cms-success", tinted: "border-cms-success-line bg-cms-success-surface" },
-  error: { icon: <XCircle size={14} />, accent: "text-cms-danger", tinted: "border-cms-danger-line bg-cms-danger-surface" },
-  warning: { icon: <TriangleAlert size={14} />, accent: "text-cms-draft", tinted: "border-cms-draft-line bg-cms-draft-surface" },
-  info: { icon: <Info size={14} />, accent: "text-cms-muted", tinted: "border-cms-pending-line bg-cms-pending-surface" }
+  loading: { icon: <SpinnerGapIcon aria-hidden="true" size={14} className="animate-spin" />, accent: "text-cms-pending", tinted: "border-cms-pending-line bg-cms-pending-surface" },
+  success: { icon: <CheckCircleIcon aria-hidden="true" size={14} />, accent: "text-cms-success", tinted: "border-cms-success-line bg-cms-success-surface" },
+  error: { icon: <XCircleIcon aria-hidden="true" size={14} />, accent: "text-cms-danger", tinted: "border-cms-danger-line bg-cms-danger-surface" },
+  warning: { icon: <WarningIcon aria-hidden="true" size={14} />, accent: "text-cms-draft", tinted: "border-cms-draft-line bg-cms-draft-surface" },
+  info: { icon: <InfoIcon aria-hidden="true" size={14} />, accent: "text-cms-muted", tinted: "border-cms-pending-line bg-cms-pending-surface" }
 };
 
 function toneOf(type: string | undefined): ToastTone {
@@ -139,7 +139,7 @@ function ToastList() {
           aria-label="Dismiss notification"
           className={cn("shrink-0 rounded-cms-sm p-0.5 text-cms-subtle transition-colors hover:bg-cms-raised hover:text-cms-text", focusRing)}
         >
-          <X size={13} />
+          <XIcon aria-hidden="true" size={13} />
         </Toast.Close>
       </Toast.Root>
     );

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { X } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react";
 import { Dialog } from "@base-ui/react/dialog";
 import { cn } from "../../lib/class-names";
 import { BareIconButton } from "./bare-icon-button";
@@ -40,7 +40,7 @@ export function Modal({ bodyClassName, children, className, footer, onClose, ope
           <Bar
             end={
               <BareIconButton aria-label="Close" onClick={onClose}>
-                <X size={15} />
+                <XIcon aria-hidden="true" size={15} />
               </BareIconButton>
             }
             render={<header />}

@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { ReactNode } from "react";
-import { ExternalLink, Play, RefreshCw, Trash2 } from "lucide-react";
+import { ArrowSquareOutIcon, ArrowsClockwiseIcon, PlayIcon, TrashIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { Button } from "./button";
 import { matchesAccept } from "./file-utils";
@@ -83,7 +83,7 @@ function Replace({ accept, describedBy, inputId, isUploading, object, onFile, on
     <label
       className={cn(buttonVariants({ variant: "normal" }), isUploading ? "cursor-not-allowed opacity-50" : "cursor-pointer", fileLabelFocusRing)}
     >
-      <RefreshCw aria-hidden="true" size={13} />
+      <ArrowsClockwiseIcon aria-hidden="true" size={13} />
       Replace
       <input
         accept={accept}
@@ -116,7 +116,7 @@ function Delete({ onClick, label = "Delete", object }: { onClick?: () => void; l
   }
   return (
     <Button aria-label={object ? `${label} ${object}` : undefined} onClick={onClick} variant="danger-subtle">
-      <Trash2 aria-hidden="true" size={13} />
+      <TrashIcon aria-hidden="true" size={13} />
       {label}
     </Button>
   );
@@ -138,14 +138,14 @@ function OpenLink({ asButton, href, label, children, play }: OpenLinkProps) {
   if (asButton) {
     return (
       <a aria-label={label} className={cn(buttonVariants({ variant: "normal" }), "w-fit", focusRing)} href={href} rel="noreferrer" target="_blank">
-        {play ? <Play aria-hidden="true" className="fill-current" size={11} /> : <ExternalLink aria-hidden="true" size={13} />}
+        {play ? <PlayIcon aria-hidden="true" size={11} weight="fill" /> : <ArrowSquareOutIcon aria-hidden="true" size={13} />}
         {children}
       </a>
     );
   }
   return (
     <a aria-label={label} className={cn("flex w-fit max-w-full items-center gap-1 rounded-cms text-ui font-medium text-cms-muted hover:text-cms-text", focusRing)} href={href} rel="noreferrer" target="_blank">
-      <ExternalLink aria-hidden="true" className="shrink-0" size={12} />
+      <ArrowSquareOutIcon aria-hidden="true" className="shrink-0" size={12} />
       <span className="truncate">{children}</span>
     </a>
   );

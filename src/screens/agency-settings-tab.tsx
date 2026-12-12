@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { Lock } from "lucide-react";
+import { LockIcon } from "@phosphor-icons/react";
 import type { AgencySettingsView, MeView, PersonSummary } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { Avatar, Button, ConfirmDialog, FormField, Input, Modal, Select } from "../components/atoms";
@@ -129,7 +129,7 @@ export default function AgencySettingsTab({ agency, me, onLeaveGuard }: AgencySe
     : dirty ? "Unsaved changes"
     : "";
   const locked = !canEdit || saving;
-  const lockIcon = canEdit ? undefined : <Lock aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />;
+  const lockIcon = canEdit ? undefined : <LockIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />;
   const isOwner = Boolean(ready?.saved.transferCandidates);
 
   return (

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
-import { Copy, Download, ExternalLink, File, FileText, Film, ImageIcon, Link2, RefreshCw, Upload, X } from "lucide-react";
+import { ArrowSquareOutIcon, ArrowsClockwiseIcon, CopyIcon, DownloadIcon, FileIcon, FileTextIcon, FilmStripIcon, ImageIcon, LinkSimpleIcon, UploadIcon, XIcon } from "@phosphor-icons/react";
 import { ApiRequestError } from "@three-acts/sdk";
 import { cn } from "../../lib/class-names";
 import { useCmsConnection } from "../../cms/backend-context";
@@ -395,7 +395,7 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
               <Toolbar.SelectionTitle count={selected.size} />
               <Toolbar.Actions>
                 <Button disabled={selectedAssets.length === 0} onClick={() => selectedAssets.forEach(download)}>
-                  <Download aria-hidden="true" size={13} />
+                  <DownloadIcon aria-hidden="true" size={13} />
                   Download
                 </Button>
                 <Toolbar.DeleteSelected disabled={selectedAssets.length === 0} onClick={() => setDeleting(selectedAssets)} />
@@ -413,7 +413,7 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
                 />
                 <Toolbar.StartSelection disabled={assets.length === 0} onClick={() => setSelected(new Set())} />
                 <Button onClick={chooseFiles} variant="primary">
-                  <Upload aria-hidden="true" size={13} />
+                  <UploadIcon aria-hidden="true" size={13} />
                   Upload
                 </Button>
               </Toolbar.Actions>
@@ -471,9 +471,9 @@ function download(asset: Asset) {
 
 function KindIcon({ kind, mediaType, size = 16 }: { kind: AssetKind; mediaType: string; size?: number }) {
   if (kind === "image") return <ImageIcon aria-hidden="true" size={size} />;
-  if (kind === "video") return <Film aria-hidden="true" size={size} />;
-  if (mediaType === "text/csv") return <File aria-hidden="true" size={size} />;
-  return <FileText aria-hidden="true" size={size} />;
+  if (kind === "video") return <FilmStripIcon aria-hidden="true" size={size} />;
+  if (mediaType === "text/csv") return <FileIcon aria-hidden="true" size={size} />;
+  return <FileTextIcon aria-hidden="true" size={size} />;
 }
 
 /** The file itself when it's an image that loads; its kind's icon otherwise. Sensitive images stay blurred. */
@@ -546,11 +546,11 @@ function DropZone({ onBrowse }: { onBrowse: () => void }) {
       {/* The whole zone browses; the button inside is its keyboard stop and bubbles here. */}
       <div className="grid flex-1 cursor-pointer place-items-center rounded-cms-lg border border-dashed border-cms-accent bg-cms-raised text-center" onClick={onBrowse}>
         <div className="grid justify-items-center gap-1">
-          <Upload aria-hidden="true" className="mb-1 text-cms-muted" size={16} />
+          <UploadIcon aria-hidden="true" className="mb-1 text-cms-muted" size={16} />
           <p className="m-0 text-ui font-medium text-cms-text">Drop files to upload to Assets</p>
           <p className="m-0 text-ui text-cms-subtle">or click to browse for a file</p>
           <Button className="mt-2" variant="ghost">
-            <Upload aria-hidden="true" size={13} />
+            <UploadIcon aria-hidden="true" size={13} />
             Browse files
           </Button>
         </div>
@@ -598,18 +598,18 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
                     .then(() => toast.push({ tone: "success", title: "Link copied", duration: 2500 }));
                 }}
               >
-                <Copy aria-hidden="true" size={13} />
+                <CopyIcon aria-hidden="true" size={13} />
               </BareIconButton>
             </Tooltip>
             <Tooltip content="Open in a new tab">
               {/* A link, not a button: it opens the file. Styled as the bare icon button beside it. */}
               <a aria-label="Open in a new tab" className={iconButtonVariants({ tone: "bare", size: "sm" })} href={asset.url} rel="noreferrer" target="_blank">
-                <ExternalLink aria-hidden="true" size={13} />
+                <ArrowSquareOutIcon aria-hidden="true" size={13} />
               </a>
             </Tooltip>
             <Tooltip content="Close">
               <BareIconButton aria-label="Close details" onClick={onClose}>
-                <X aria-hidden="true" size={13} />
+                <XIcon aria-hidden="true" size={13} />
               </BareIconButton>
             </Tooltip>
           </div>
@@ -658,7 +658,7 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
             <ul className="m-0 grid list-none gap-2 p-0 text-ui">
               {uses.map((use) => (
                 <li className="flex min-w-0 items-center gap-2" key={`${use.collectionId}/${use.recordId}/${use.fieldPath}`}>
-                  <Link2 aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />
+                  <LinkSimpleIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />
                   <span className="shrink-0 text-cms-muted">{use.collectionLabel}</span>
                   <span className="truncate text-cms-text">{use.recordTitle} · {use.fieldLabel}</span>
                 </li>
@@ -676,7 +676,7 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
         start={
           <div className="flex items-center gap-1.5">
             <Button onClick={() => replaceInput.current?.click()}>
-              <RefreshCw aria-hidden="true" size={13} />
+              <ArrowsClockwiseIcon aria-hidden="true" size={13} />
               Replace
             </Button>
             <input
@@ -692,7 +692,7 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
               type="file"
             />
             <Button onClick={() => download(asset)}>
-              <Download aria-hidden="true" size={13} />
+              <DownloadIcon aria-hidden="true" size={13} />
               Download
             </Button>
           </div>

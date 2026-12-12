@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Lock } from "lucide-react";
+import { LockIcon } from "@phosphor-icons/react";
 import { checkLogo, type WorkspaceView } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
 import { workspaceTabPath } from "../cms/workspace-paths";
@@ -197,7 +197,7 @@ export function WorkspaceSettingsTab({ agency, failed: directoryFailed, navigate
     : errorCount ? fieldsNeedFixing(errorCount)
     : dirty ? "Unsaved changes"
     : "";
-  const lockIcon = canEdit ? undefined : <Lock aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />;
+  const lockIcon = canEdit ? undefined : <LockIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />;
   const busy = saving || uploading;
 
   return (

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link2 } from "lucide-react";
+import { LinkSimpleIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import type { PrimitiveField, ReferenceField } from "../../cms/types";
 import { Button, FormField, inputVariants, ReadOnlyHint, Select, type SelectOption } from "../atoms";
@@ -26,7 +26,7 @@ export function ReferenceControl({ error, field, onChange, value, readOnly }: Re
     options: choices.map((choice) => choice.status ? {
       label: choice.label,
       value: choice.value,
-      icon: <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} />,
+      icon: <LinkSimpleIcon aria-hidden="true" className="shrink-0 text-cms-connection" size={13} />,
       trailing: <ReferenceStatus live={choice.live} status={choice.status} />
     } : { label: choice.label, value: choice.value })
   };
@@ -34,7 +34,7 @@ export function ReferenceControl({ error, field, onChange, value, readOnly }: Re
   const missing = Boolean(state && !state.error && value && !state.options.some((option) => option.value === value));
   const options: SelectOption[] = [
     // A link icon on the empty choice too: purple says this picks from another collection.
-    { label: loading ? "Loading choices…" : field.required ? `Select ${field.label.toLowerCase()}…` : "None", placeholder: true, value: "", icon: <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} /> },
+    { label: loading ? "Loading choices…" : field.required ? `Select ${field.label.toLowerCase()}…` : "None", placeholder: true, value: "", icon: <LinkSimpleIcon aria-hidden="true" className="shrink-0 text-cms-connection" size={13} /> },
     ...(state?.options ?? [])
   ];
 
@@ -63,7 +63,7 @@ export function ReferenceControl({ error, field, onChange, value, readOnly }: Re
     return (
       <FormField description={field.helpText} error={error} label={field.label}>
         <div className={cn(inputVariants({ tone: "display" }), "min-h-control gap-1.5", value && "border-cms-connection-line bg-cms-connection-surface text-cms-text")}>
-          {value ? <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} /> : null}
+          {value ? <LinkSimpleIcon aria-hidden="true" className="shrink-0 text-cms-connection" size={13} /> : null}
           <span className="min-w-0 flex-1 truncate">{label}</span>
           {selected && "trailing" in selected ? selected.trailing : null}
           <ReadOnlyHint />
@@ -82,7 +82,7 @@ export function ReferenceControl({ error, field, onChange, value, readOnly }: Re
           options={options}
           popupHeader={(
             <div className="flex min-w-0 items-center gap-1.5 text-ui font-medium text-cms-connection">
-              <Link2 aria-hidden="true" className="shrink-0" size={12} />
+              <LinkSimpleIcon aria-hidden="true" className="shrink-0" size={12} />
               <span className="truncate">{state?.collectionLabel ?? "Related collection"}</span>
               <span className="shrink-0 text-cms-connection/70">·</span>
               <span className="shrink-0 text-cms-connection/80">Reference target</span>

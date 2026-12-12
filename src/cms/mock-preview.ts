@@ -1,3 +1,5 @@
+import { imageSvg, menuSvg } from "../lib/phosphor-static";
+
 /**
  * The mock backend has no built site to frame, so its preview is a wireframe
  * of a home page with the site's name: the same placeholder blocks the design
@@ -5,7 +7,6 @@
  */
 export function mockPreviewDocument(siteName: string): string {
   const name = escapeHtml(siteName);
-  const image = `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 16 16" fill="none"><path d="M13.5 2.5h-11a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1Zm0 1v6.42l-1.63-1.63a1 1 0 0 0-1.41 0l-1.25 1.25-2.75-2.75a1 1 0 0 0-1.42 0L2.5 9.34V3.5h11Zm-11 7.25L5.75 7.5l5 5H2.5v-1.75Zm11 1.75h-1.34l-2.25-2.25L11.16 9l2.34 2.34v1.16ZM9 6.25a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0Z" fill="currentColor"/></svg>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -46,14 +47,14 @@ export function mockPreviewDocument(siteName: string): string {
 </style>
 </head>
 <body>
-  <header><strong>${name}</strong><nav><span>Work</span><span>Shop</span><span>Journal</span><span>Contact</span><span class="button primary">Get in touch</span></nav><span class="menu">☰</span></header>
+  <header><strong>${name}</strong><nav><span>Work</span><span>Shop</span><span>Journal</span><span>Contact</span><span class="button primary">Get in touch</span></nav><span class="menu">${menuSvg}</span></header>
   <main>
     <p class="eyebrow">Home</p>
     <h1>${name}</h1>
     <p class="lead">Placeholder copy where the page’s introduction sits.</p>
     <div class="actions"><span class="button primary">Primary action</span><span class="button">Secondary action</span></div>
-    <div class="block hero">${image}</div>
-    <div class="cards"><div class="block">${image}</div><div class="block">${image}</div><div class="block">${image}</div></div>
+    <div class="block hero">${imageSvg}</div>
+    <div class="cards"><div class="block">${imageSvg}</div><div class="block">${imageSvg}</div><div class="block">${imageSvg}</div></div>
   </main>
 </body>
 </html>`;

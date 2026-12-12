@@ -1,6 +1,6 @@
 import { useCallback, useId, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { Menu } from "@base-ui/react/menu";
-import { Check, ChevronDown, ChevronsUpDown, ExternalLink, File as FileIcon, FileText, Hash, Layers, Link2, Loader2, Mail, Phone, RotateCcw, Upload, X, type LucideIcon } from "lucide-react";
+import { ArrowCounterClockwiseIcon, ArrowSquareOutIcon, CaretDownIcon, CaretUpDownIcon, CheckIcon, EnvelopeIcon, FileIcon, FileTextIcon, HashIcon, LinkSimpleIcon, PhoneIcon, SpinnerGapIcon, StackIcon, UploadIcon, XIcon, type Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import type { LinkField, LinkType, LinkValue } from "../../cms/types";
 import { normalizeLinkHref, parseLinkValue, resolveLinkValue, serializeLinkValue, validateLinkValue } from "../../cms/types";
@@ -13,13 +13,13 @@ import { MenuItem, menuItemClass, menuLabelClass, MenuPopup, MenuSeparator } fro
 import { frameButtonClass, inputVariants } from "./styles";
 import { Tooltip } from "./tooltip";
 
-const LINK_TYPES: Record<LinkType, { label: string; Icon: LucideIcon }> = {
-  url: { label: "URL", Icon: Link2 },
-  page: { label: "Page", Icon: FileText },
-  collection: { label: "Collection item", Icon: Layers },
-  section: { label: "Page section", Icon: Hash },
-  email: { label: "Email", Icon: Mail },
-  phone: { label: "Phone", Icon: Phone },
+const LINK_TYPES: Record<LinkType, { label: string; Icon: PhosphorIcon }> = {
+  url: { label: "URL", Icon: LinkSimpleIcon },
+  page: { label: "Page", Icon: FileTextIcon },
+  collection: { label: "Collection item", Icon: StackIcon },
+  section: { label: "Page section", Icon: HashIcon },
+  email: { label: "Email", Icon: EnvelopeIcon },
+  phone: { label: "Phone", Icon: PhoneIcon },
   file: { label: "File", Icon: FileIcon }
 };
 
@@ -230,7 +230,7 @@ export function LinkControl({ error: externalError, field, value, onChange, onFi
       {newTab}
       {uploads && dragging ? (
         <div aria-hidden="true" className="pointer-events-none absolute -inset-px z-1 flex items-center justify-center gap-1.5 rounded-cms border border-dashed border-cms-accent bg-cms-raised text-ui font-medium text-cms-text">
-          <Upload size={13} />
+          <UploadIcon aria-hidden="true" size={13} />
           Drop to upload
         </div>
       ) : null}
@@ -296,7 +296,7 @@ function LinkTypeMenu({ choices, disabled, finalFocus, onChange, value }: {
       <Tooltip content={`Link type: ${label}`}>
         <Menu.Trigger aria-label={`Link type: ${label}`} className={cn(frameButtonClass, "rounded-l-cms-sm border-r border-cms-line-strong pl-2 pr-1.5")} disabled={disabled}>
           <Icon aria-hidden="true" size={13} />
-          <ChevronDown aria-hidden="true" className="text-cms-subtle" size={10} />
+          <CaretDownIcon aria-hidden="true" className="text-cms-subtle" size={10} />
         </Menu.Trigger>
       </Tooltip>
       <MenuPopup align="start" className="min-w-44" finalFocus={finalFocus}>
@@ -310,7 +310,7 @@ function LinkTypeMenu({ choices, disabled, finalFocus, onChange, value }: {
                   <option.Icon aria-hidden="true" className="shrink-0 text-cms-muted" size={13} />
                   <span className="flex-1">{option.label}</span>
                   <Menu.RadioItemIndicator className="shrink-0 text-cms-accent">
-                    <Check size={13} />
+                    <CheckIcon aria-hidden="true" size={13} />
                   </Menu.RadioItemIndicator>
                 </Menu.RadioItem>
               );
@@ -334,7 +334,7 @@ function NewTabToggle({ disabled, onChange, pressed }: { disabled?: boolean; onC
         onClick={() => onChange(!pressed)}
         type="button"
       >
-        <ExternalLink aria-hidden="true" size={13} />
+        <ArrowSquareOutIcon aria-hidden="true" size={13} />
       </button>
     </Tooltip>
   );
@@ -394,7 +394,7 @@ function FilePicker({ accept, current, describedBy, isUploading, loadFiles, onPi
       >
         {isUploading ? (
           <>
-            <Loader2 aria-hidden="true" className="shrink-0 animate-spin text-cms-muted" size={13} />
+            <SpinnerGapIcon aria-hidden="true" className="shrink-0 animate-spin text-cms-muted" size={13} />
             <span className="min-w-0 flex-1 truncate text-cms-muted">Uploading…</span>
           </>
         ) : current ? (
@@ -405,7 +405,7 @@ function FilePicker({ accept, current, describedBy, isUploading, loadFiles, onPi
         ) : (
           <span className="min-w-0 flex-1 truncate text-cms-subtle">Choose a file…</span>
         )}
-        <ChevronsUpDown aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} />
+        <CaretUpDownIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} />
       </Menu.Trigger>
       <MenuPopup align="start" className="w-(--anchor-width) min-w-64 max-w-[min(26rem,calc(100vw-1rem))]" collisionPadding={8}>
         <Menu.Group>
@@ -413,7 +413,7 @@ function FilePicker({ accept, current, describedBy, isUploading, loadFiles, onPi
           <div className="max-h-60 overflow-y-auto">
             {state.status === "loading" && listed.length === 0 ? (
               <p className="m-0 flex items-center gap-1.5 px-2 py-1.5 text-cms-subtle">
-                <Loader2 aria-hidden="true" className="animate-spin" size={12} />
+                <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={12} />
                 Loading files…
               </p>
             ) : null}
@@ -429,13 +429,13 @@ function FilePicker({ accept, current, describedBy, isUploading, loadFiles, onPi
             >
               {listed.map((file) => (
                 <Menu.RadioItem className={cn(menuItemClass, "items-start")} closeOnClick key={file.href} value={file.href}>
-                  <FileText aria-hidden="true" className="mt-0.5 shrink-0 text-cms-muted" size={13} />
+                  <FileTextIcon aria-hidden="true" className="mt-0.5 shrink-0 text-cms-muted" size={13} />
                   <span className="grid min-w-0 flex-1 gap-0.5">
                     <span className="truncate text-cms-text">{file.label}</span>
                     {fileMeta(file) ? <span className="truncate text-micro text-cms-subtle">{fileMeta(file)}</span> : null}
                   </span>
                   <Menu.RadioItemIndicator className="mt-0.5 shrink-0 text-cms-accent">
-                    <Check size={13} />
+                    <CheckIcon aria-hidden="true" size={13} />
                   </Menu.RadioItemIndicator>
                 </Menu.RadioItem>
               ))}
@@ -443,23 +443,23 @@ function FilePicker({ accept, current, describedBy, isUploading, loadFiles, onPi
           </div>
           {state.status === "error" ? (
             <Menu.Item className={menuItemClass} closeOnClick={false} onClick={load}>
-              <RotateCcw aria-hidden="true" className="shrink-0 text-cms-danger" size={13} />
+              <ArrowCounterClockwiseIcon aria-hidden="true" className="shrink-0 text-cms-danger" size={13} />
               <span className="text-cms-danger">Couldn't load files. Try again</span>
             </Menu.Item>
           ) : null}
         </Menu.Group>
         <MenuSeparator className="-mx-1" />
         {onUpload ? (
-          <MenuItem icon={<Upload size={13} />} onClick={onUpload}>
+          <MenuItem icon={<UploadIcon aria-hidden="true" size={13} />} onClick={onUpload}>
             Upload file…
           </MenuItem>
         ) : (
-          <MenuItem icon={<Link2 size={13} />} onClick={onUseUrl}>
+          <MenuItem icon={<LinkSimpleIcon aria-hidden="true" size={13} />} onClick={onUseUrl}>
             Link to a URL instead
           </MenuItem>
         )}
         {current ? (
-          <MenuItem icon={<X size={13} />} onClick={onRemove}>
+          <MenuItem icon={<XIcon aria-hidden="true" size={13} />} onClick={onRemove}>
             Remove file
           </MenuItem>
         ) : null}

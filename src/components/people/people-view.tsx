@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Ban, CircleCheck, KeyRound, Mail, Send, Trash2 } from "lucide-react";
+import { ArrowLeftIcon, CheckCircleIcon, EnvelopeIcon, KeyIcon, PaperPlaneTiltIcon, ProhibitIcon, TrashIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { useCmsBackend } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
@@ -401,12 +401,12 @@ function PersonDetail({
 
   const sends = emailAction(person);
   const more: SettingsHeaderMoreItem[] = [];
-  if (sends === "password-reset") more.push({ label: "Send password reset", icon: <KeyRound aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("password-reset") });
-  if (sends === "invite") more.push({ label: "Resend invite", icon: <Send aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("invite") });
+  if (sends === "password-reset") more.push({ label: "Send password reset", icon: <KeyIcon aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("password-reset") });
+  if (sends === "invite") more.push({ label: "Resend invite", icon: <PaperPlaneTiltIcon aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("invite") });
   more.push(
     person.status === "disabled"
-      ? { label: "Enable account", icon: <CircleCheck aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("enable") }
-      : { label: "Disable account", icon: <Ban aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("disable") }
+      ? { label: "Enable account", icon: <CheckCircleIcon aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("enable") }
+      : { label: "Disable account", icon: <ProhibitIcon aria-hidden="true" size={13} />, disabled: busy, onSelect: () => onAction("disable") }
   );
 
   return (
@@ -414,7 +414,7 @@ function PersonDetail({
       <SettingsHeader
         action={
           <a className={buttonVariants({ size: "sm", variant: "normal" })} href={`mailto:${person.email}`}>
-            <Mail aria-hidden="true" size={13} />
+            <EnvelopeIcon aria-hidden="true" size={13} />
             Email
           </a>
         }
@@ -422,7 +422,7 @@ function PersonDetail({
           <span className="xl:hidden">
             <Tooltip content="Back to people">
               <BareIconButton aria-label="Back to people" onClick={onBack}>
-                <ArrowLeft size={16} />
+                <ArrowLeftIcon aria-hidden="true" size={16} />
               </BareIconButton>
             </Tooltip>
           </span>
@@ -458,7 +458,7 @@ function PersonDetail({
         className="gap-3"
         end={
           <Button disabled={busy} onClick={onDelete} variant="danger-subtle">
-            <Trash2 aria-hidden="true" size={13} />
+            <TrashIcon aria-hidden="true" size={13} />
             Delete account
           </Button>
         }

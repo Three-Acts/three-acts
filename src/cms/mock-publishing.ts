@@ -59,7 +59,10 @@ export function createMockPublishing(countPublished: () => { records: number; pa
   ];
   const live = yesterdayAt(16, 12);
   // Newest first, like Vercel's list.
-  const deployments: MockDeployment[] = [{ id: "dpl_seed01", createdAt: live - 70_000, outcome: "READY", readyAt: live }];
+  const deployments: Record<"staging" | "production", MockDeployment[]> = {
+    staging: [{ id: "dpl_stage01", createdAt: live - 70_000, outcome: "READY", readyAt: live }],
+    production: [{ id: "dpl_seed01", createdAt: live - 70_000, outcome: "READY", readyAt: live }]
+  };
   let nextId = 2;
 
   function stateOf(deployment: MockDeployment, now = Date.now()): SiteDeployState {
@@ -69,7 +72,7 @@ export function createMockPublishing(countPublished: () => { records: number; pa
     return deployment.outcome;
   }
 
-  function statusOf(deployment: MockDeployment): SiteDeployStatus {
+  function statusOf(deployment: MockDeployment, url?: string): SiteDeployStatus {
     const state = stateOf(deployment);
     if (state === "READY" && !deployment.readyAt) deployment.readyAt = deployment.createdAt + BUILD_MS;
     // A stalled build stops reporting once it's building: the API can't say how it ended.
@@ -79,7 +82,7 @@ export function createMockPublishing(countPublished: () => { records: number; pa
     return {
       state,
       id: deployment.id,
-      url: STAGING_URL,
+      url,
       createdAt: new Date(deployment.createdAt).toISOString(),
       readyAt: state === "READY" && deployment.readyAt ? new Date(deployment.readyAt).toISOString() : undefined
     };
@@ -88,13 +91,18 @@ export function createMockPublishing(countPublished: () => { records: number; pa
   function snapshot(): SitePublishing {
     const now = Date.now();
     const primary = primaryDomain(domains.map(({ addedAt, name, redirect }) => ({ name, redirect, addedAt })));
-    const states = deployments.map((deployment) => ({ deployment, state: stateOf(deployment, now) }));
+    const primaryDomainConfig = domains.find((domain) => domain.name === primary && domain.configured && domain.verified && !domain.redirect);
+    const states = deployments.production.map((deployment) => ({ deployment, state: stateOf(deployment, now) }));
     const liveBuild = states.find(({ state }) => state === "READY");
     const readyAt = liveBuild ? (liveBuild.deployment.readyAt ?? liveBuild.deployment.createdAt + BUILD_MS) : null;
     return {
       connected: true,
       rebuild: mockDeployConfigured(),
       stagingUrl: STAGING_URL,
+      destinations: {
+        staging: mockDeployConfigured() ? STAGING_URL : null,
+        production: mockDeployConfigured() && primaryDomainConfig ? `https://${primaryDomainConfig.name}` : null
+      },
       status: stagingStatus(states.map(({ state }) => ({ state }))),
       lastPublish: readyAt ? { at: new Date(readyAt).toISOString(), ...countPublished() } : null,
       domains: domains.map((domain) => {
@@ -153,14 +161,14 @@ export function createMockPublishing(countPublished: () => { records: number; pa
       return delay(snapshot(), 400);
     },
 
-    async deploy() {
+    async deploy(_revision, target = "production") {
       const triggeredAt = new Date().toISOString();
       const scenario = mockSetting(MOCK_DEPLOY_KEY);
       if (!mockDeployConfigured()) {
         return delay({ triggered: false, state: "unconfigured" as const, triggeredAt, message: "Set VERCEL_DEPLOY_HOOK_URL to enable publishing." });
       }
-      const baselineDeploymentId = deployments[0]?.id;
-      deployments.unshift({
+      const baselineDeploymentId = deployments[target][0]?.id;
+      deployments[target].unshift({
         id: `dpl_mock${String(nextId++).padStart(2, "0")}`,
         createdAt: Date.now(),
         outcome: scenario === "error" ? "ERROR" : scenario === "stalled" ? "stalled" : "READY"
@@ -169,13 +177,15 @@ export function createMockPublishing(countPublished: () => { records: number; pa
     },
 
     async deployStatus(query) {
+      const target = query.target ?? "production";
+      const builds = deployments[target];
       const deployment = query.id
-        ? deployments.find(({ id }) => id === query.id)
-        : deployments.find(({ createdAt, id }) => id !== query.after && (!query.since || createdAt >= Date.parse(query.since)));
+        ? builds.find(({ id }) => id === query.id)
+        : builds.find(({ createdAt, id }) => id !== query.after && (!query.since || createdAt >= Date.parse(query.since)));
       if (!deployment) return delay<SiteDeployStatus>(query.id ? { state: "unknown", message: "No such deployment." } : { state: "pending", message: "Waiting for the new deployment to register." }, 200);
-      const status = statusOf(deployment);
-      const live = deployments.find((candidate) => stateOf(candidate) === "READY");
-      if (status.state === "READY" && live) onLive(live.createdAt);
+      const status = statusOf(deployment, snapshot().destinations?.[target] ?? undefined);
+      const live = builds.find((candidate) => stateOf(candidate) === "READY");
+      if (target === "production" && status.state === "READY" && live) onLive(live.createdAt);
       return delay(status, 200);
     }
   };

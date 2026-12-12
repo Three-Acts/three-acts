@@ -1,4 +1,4 @@
-import { Check, Minus } from "lucide-react";
+import { CheckIcon, MinusIcon } from "@phosphor-icons/react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { cn } from "../../lib/class-names";
 import { focusRing } from "./styles";
@@ -33,7 +33,7 @@ export function Checkbox({ ariaLabel, checked, className, disabled, indeterminat
       tabIndex={tabIndex}
     >
       <BaseCheckbox.Indicator className="flex">
-        {indeterminate ? <Minus size={11} strokeWidth={3} /> : <Check size={11} strokeWidth={3} />}
+        {indeterminate ? <MinusIcon aria-hidden="true" size={11} weight="bold" /> : <CheckIcon aria-hidden="true" size={11} weight="bold" />}
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>
   );

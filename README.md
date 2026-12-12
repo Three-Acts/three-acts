@@ -48,7 +48,15 @@ Use the platform API origin for REST mode. Source's environment contains public 
 
 ## Preview a draft
 
-Click the play icon while editing a record. Source waits for pending record saves. Save page or site settings first. The preview opens the selected record on the website, using the latest saved editorial data. The middle of the top bar contains a page picker for static and CMS pages and an icon to reload the preview. Changing the device width reuses the render. Click the play icon again to resume editing.
+Click the play icon while editing a record. Source waits for pending record saves. Save page or site settings first. The preview opens the selected record on the website, using the latest saved editorial data. Changing the device width reuses the render. Click the play icon again to resume editing.
+
+The page picker in the middle of the top bar uses **Page name** from Pages or the CMS record title. The meta title remains separate for search results and browser tabs. Purple identifies a CMS item. The pencil marks a draft, the clock a queued change, the check a published item and the slashed eye an unpublished item. Use the refresh button beside the picker to reload saved changes.
+
+## Publish changes
+
+Open **Publish** to review the destinations for the current website. Staging is checked by default when available. The links open the most recent builds. Production becomes available once a verified custom domain and its deployment settings are connected. Expand **Queued changes** to open an item in its editor. Uncheck both destinations to disable the Publish button.
+
+A staging build includes the reviewed queue and keeps it available for production. Draft-only edits remain in Preview. Selecting both waits for staging to succeed before publishing the same reviewed queue to production. Use the API’s separate staging project configuration and site migration to enable this flow. Source disables unavailable destinations on older backends.
 
 In REST mode, preview uses the authenticated API and a private renderer running the website's Web checkout. A missing renderer shows a setup message. The **Visit** action on a website card still opens the live address. Mock mode shows a labelled example wireframe.
 

@@ -4,7 +4,7 @@ import { DashboardIcon, type DashboardIconName } from "./dashboard-icon";
 type EmptyStateProps = {
   action?: ReactNode;
   description: ReactNode;
-  /** A dashboard icon by name, or any 16px glyph (e.g. a lucide icon). */
+  /** A dashboard icon by name, or a 16px Phosphor icon. */
   icon: DashboardIconName | ReactElement;
   title: string;
 };

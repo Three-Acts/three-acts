@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { Tabs } from "@base-ui/react/tabs";
-import { ArrowUpDown, Check, Filter } from "lucide-react";
+import { ArrowsDownUpIcon, CheckIcon, FunnelIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import type { PublishStatus } from "../../cms/types";
 import type { RecordSort, RecordStatusFilter } from "../../lib/record-query";
@@ -62,7 +62,7 @@ function OptionList<T extends string>({ label, name, onChange, options, value }:
               </span>
               {option.description ? <span className="text-ui text-cms-subtle">{option.description}</span> : null}
             </span>
-            <Check aria-hidden="true" className={cn("shrink-0 text-cms-accent", value === option.value ? "visible" : "invisible", option.description && "mt-0.5")} size={13} />
+            <CheckIcon aria-hidden="true" className={cn("shrink-0 text-cms-accent", value === option.value ? "visible" : "invisible", option.description && "mt-0.5")} size={13} />
           </span>
         </label>
       ))}
@@ -106,7 +106,7 @@ export function ViewOptions<TFilter extends string, TSort extends string>({ filt
         data-toolbar-action="view-options"
         render={<Button count={applied} />}
       >
-        {filter ? <Filter aria-hidden="true" size={13} /> : <ArrowUpDown aria-hidden="true" size={13} />}
+        {filter ? <FunnelIcon aria-hidden="true" size={13} /> : <ArrowsDownUpIcon aria-hidden="true" size={13} />}
         <span className={compactLabelClass}>{label}</span>
       </Popover.Trigger>
       <PopoverPopup collisionPadding={8}>

@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
-import { CircleAlert, GripVertical, Plus, X } from "lucide-react";
+import { DotsSixVerticalIcon, PlusIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { BareIconButton } from "./bare-icon-button";
 import { Button } from "./button";
@@ -111,7 +111,7 @@ export function ListFieldRow({ children, dragging, dropTarget, handleProps, onRe
       {handleProps ? (
         <div className="flex justify-end" role="cell">
           <BareIconButton {...handleProps} className="touch-none text-cms-muted">
-            <GripVertical aria-hidden="true" size={13} />
+            <DotsSixVerticalIcon aria-hidden="true" size={13} />
           </BareIconButton>
         </div>
       ) : null}
@@ -119,7 +119,7 @@ export function ListFieldRow({ children, dragging, dropTarget, handleProps, onRe
       {onRemove ? (
         <div className="flex justify-start" role="cell">
           <BareIconButton aria-label={removeLabel} className="text-cms-muted hover:text-cms-danger" disabled={removeDisabled} onClick={onRemove} ref={removeRef}>
-            <X aria-hidden="true" size={13} />
+            <XIcon aria-hidden="true" size={13} />
           </BareIconButton>
         </div>
       ) : null}
@@ -155,7 +155,7 @@ export function ListFieldCell({ children, className, editable, flush, invalid, s
       {children}
       {invalid ? (
         <span className="mr-2 inline-flex shrink-0 text-cms-danger" title={invalid}>
-          <CircleAlert aria-hidden="true" size={12} />
+          <WarningCircleIcon aria-hidden="true" size={12} />
           <span className="sr-only">{invalid}</span>
         </span>
       ) : null}
@@ -193,7 +193,7 @@ export function ListFieldFooter({ add, addAriaLabel, addDisabled, addLabel = "Ad
     <div className="flex items-center gap-2 py-1.5 pl-1 pr-3">
       {add ?? (
         <Button aria-label={addAriaLabel} disabled={addDisabled || full} onClick={onAdd} ref={addRef} variant="ghost">
-          <Plus aria-hidden="true" size={13} /> {addLabel}
+          <PlusIcon aria-hidden="true" size={13} /> {addLabel}
         </Button>
       )}
       <span className="ml-auto text-ui tabular-nums text-cms-subtle">

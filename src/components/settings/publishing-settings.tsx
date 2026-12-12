@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { CheckCircle2, Clock3, Copy, ExternalLink, Loader2, Plus, RefreshCw, Star, Trash2, TriangleAlert, XCircle } from "lucide-react";
+import { ArrowSquareOutIcon, ArrowsClockwiseIcon, CheckCircleIcon, ClockIcon, CopyIcon, PlusIcon, SpinnerGapIcon, StarIcon, TrashIcon, WarningIcon, XCircleIcon } from "@phosphor-icons/react";
 import { normalizeDomainName } from "@three-acts/authoring/cms";
 import { cn } from "../../lib/class-names";
 import { useCmsBackend } from "../../cms/backend-context";
@@ -8,6 +8,7 @@ import { describeCmsError } from "../../cms/errors";
 import type { SiteDomain, SiteDomainAction } from "../../cms/types";
 import { useSitePublishing } from "../../hooks/use-site-publishing";
 import { domainNote, lastPublishText } from "../../lib/publishing-copy";
+import { destinationUrl } from "../workspace/publish-review-data";
 import { CardMenu, type CardMenuItem } from "../dashboard/card-menu";
 import { Button, ConfirmDialog, eyebrowClass, IconButton, Input, ScrollArea, Tooltip, useToast } from "../atoms";
 import { EditorSection } from "../editor";
@@ -25,19 +26,36 @@ const toneClass: Record<Tone, string> = {
 };
 
 const toneIcon: Record<Tone, ReactNode> = {
-  success: <CheckCircle2 aria-hidden="true" size={13} />,
-  pending: <Clock3 aria-hidden="true" size={13} />,
-  warning: <TriangleAlert aria-hidden="true" size={13} />,
-  danger: <XCircle aria-hidden="true" size={13} />,
+  success: <CheckCircleIcon aria-hidden="true" size={13} />,
+  pending: <ClockIcon aria-hidden="true" size={13} />,
+  warning: <WarningIcon aria-hidden="true" size={13} />,
+  danger: <XCircleIcon aria-hidden="true" size={13} />,
   muted: null
 };
 
 function StatusText({ children, spinning = false, tone }: { children: ReactNode; spinning?: boolean; tone: Tone }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap", toneClass[tone])}>
-      {spinning ? <Loader2 aria-hidden="true" className="animate-spin" size={13} /> : toneIcon[tone]}
+      {spinning ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={13} /> : toneIcon[tone]}
       {children}
     </span>
+  );
+}
+
+function SiteAddress({ url }: { url: string }) {
+  return (
+    <Fact label="Address">
+      <a
+        className="flex h-6 w-full max-w-105 items-center gap-1.5 rounded-cms bg-cms-surface px-2 font-mono text-cms-muted hover:text-cms-text"
+        href={url}
+        rel="noreferrer"
+        target="_blank"
+      >
+        <ArrowSquareOutIcon aria-hidden="true" className="shrink-0" size={12} />
+        <span className="truncate">{url.replace(/\/$/, "")}</span>
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </Fact>
   );
 }
 
@@ -54,7 +72,7 @@ const domainStatus: Record<SiteDomain["status"], { label: string; tone: Tone }> 
  * applies to the Vercel project at once.
  */
 export function PublishingSettings() {
-  const { info, infoState, rebuild, refresh, running, setInfo } = useSitePublishing();
+  const { info, infoState, rebuild, refresh, running, activeTarget, setInfo } = useSitePublishing();
   const { publishing } = useCmsBackend();
   const toast = useToast();
   const [newDomain, setNewDomain] = useState("");
@@ -62,15 +80,18 @@ export function PublishingSettings() {
   const [busy, setBusy] = useState<{ name: string; action: SiteDomainAction | "remove" } | null>(null);
   const [removing, setRemoving] = useState<SiteDomain | null>(null);
 
-  const canRebuild = Boolean(info?.rebuild) && running === null;
+  const stageUrl = destinationUrl(info?.destinations?.staging ?? undefined);
+  const productionUrl = destinationUrl(info?.destinations?.production ?? undefined);
+  const hasDestination = Boolean(stageUrl || productionUrl);
+  const canRebuild = hasDestination && running === null;
   const header = (
     <SettingsHeader
       action={
-        <Tooltip content={info && !info.rebuild ? "Rebuild isn’t set up for this site yet." : "Rebuild the site with what’s published"}>
+        <Tooltip content={!hasDestination ? "Connect a publishing destination first." : "Choose where to rebuild"}>
           {/* The wrapper keeps the tooltip reachable while the button is disabled. */}
           <span className="inline-flex">
-            <Button disabled={!canRebuild} onClick={rebuild}>
-              <RefreshCw aria-hidden="true" className={cn(running === "rebuild" && "animate-spin")} size={13} />
+            <Button disabled={!canRebuild} onClick={() => rebuild()}>
+              <ArrowsClockwiseIcon aria-hidden="true" className={cn(running === "rebuild" && "animate-spin")} size={13} />
               Rebuild site
             </Button>
           </span>
@@ -159,18 +180,18 @@ export function PublishingSettings() {
   function menuItems(domain: SiteDomain): CardMenuItem[] {
     const items: CardMenuItem[] = [];
     if (!domain.primary) {
-      items.push({ label: "Set as primary domain", icon: <Star size={13} />, disabled: domain.status !== "valid", onSelect: () => void runAction(domain, "primary") });
+      items.push({ label: "Set as primary domain", icon: <StarIcon aria-hidden="true" size={13} />, disabled: domain.status !== "valid", onSelect: () => void runAction(domain, "primary") });
     }
     if (domain.status === "valid") {
-      items.push({ label: "Open in a new tab", icon: <ExternalLink size={13} />, onSelect: () => window.open(`https://${domain.name}`, "_blank", "noopener") });
+      items.push({ label: "Open in a new tab", icon: <ArrowSquareOutIcon aria-hidden="true" size={13} />, onSelect: () => window.open(domain.primary && productionUrl ? productionUrl : `https://${domain.name}`, "_blank", "noopener") });
     } else {
-      items.push({ label: "Check DNS again", icon: <RefreshCw size={13} />, onSelect: () => void runAction(domain, "verify") });
+      items.push({ label: "Check DNS again", icon: <ArrowsClockwiseIcon aria-hidden="true" size={13} />, onSelect: () => void runAction(domain, "verify") });
     }
-    items.push({ label: "Remove domain", icon: <Trash2 size={13} />, danger: true, onSelect: () => setRemoving(domain) });
+    items.push({ label: "Remove domain", icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => setRemoving(domain) });
     return items;
   }
 
-  const stagingStatus = running ? "building" : info.status;
+  const productionStatus = activeTarget === "production" ? "building" : info.status;
   const needsDns = info.domains.filter((domain) => domain.records.length > 0);
   const redirectsHere = removing ? info.domains.filter(({ redirectTo }) => redirectTo === removing.name).map(({ name }) => name) : [];
 
@@ -178,54 +199,46 @@ export function PublishingSettings() {
     <Frame header={header}>
       <ScrollArea className="min-h-0 flex-1">
         <EditorSection title="Staging">
-          <p className="m-0 mb-4 text-ui text-cms-muted">Every publish goes here first. Vercel gives the site this address, so it can’t be changed.</p>
+          <p className="m-0 mb-4 text-ui text-cms-muted">Publish to Staging to share changes for review. They stay in the queue until you publish to Production.</p>
           <FactList>
-            <Fact label="Address">
-              {info.stagingUrl ? (
-                <a
-                  className="flex h-6 w-full max-w-105 items-center gap-1.5 rounded-cms bg-cms-surface px-2 font-mono text-cms-muted hover:text-cms-text"
-                  href={info.stagingUrl}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <ExternalLink aria-hidden="true" className="shrink-0" size={12} />
-                  <span className="truncate">{info.stagingUrl}</span>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              ) : (
-                <span className="text-cms-subtle">Not connected to Vercel yet. Ask your agency to finish setup.</span>
-              )}
-            </Fact>
-            <Fact label="Status">
-              {stagingStatus === "building" ? (
-                <StatusText tone="pending">Rebuilding</StatusText>
-              ) : stagingStatus === "failed" ? (
-                <StatusText tone="warning">{info.lastPublish ? "Live · last rebuild failed" : "The last build failed"}</StatusText>
-              ) : stagingStatus === "live" ? (
-                <StatusText tone="success">Live</StatusText>
-              ) : (
-                <StatusText tone="muted">{info.connected ? "No verified publication" : "Not connected"}</StatusText>
-              )}
-            </Fact>
-            <Fact label="Last published">
-              <span className="tabular-nums">{info.connected && !info.lastPublish ? "Unconfirmed" : lastPublishText(info.lastPublish)}</span>
-            </Fact>
+            {stageUrl ? <SiteAddress url={stageUrl} /> : <Fact label="Address">Staging isn’t connected yet.</Fact>}
+            {activeTarget === "staging" ? <Fact label="Status"><StatusText spinning tone="pending">Rebuilding</StatusText></Fact> : null}
           </FactList>
         </EditorSection>
 
-        {info.managesDomains === false ? (
-          <EditorSection title="Production"><p>Contact a workspace administrator to change domains.</p></EditorSection>
-        ) : (
         <EditorSection title="Production">
-          <p className="m-0 mb-4 text-ui text-cms-muted">
-            Add a domain you own to publish the site at your own address. It’s added to Vercel for you, and every publish updates it too.
-          </p>
-          {!info.connected ? (
+          {productionUrl ? (
+            <FactList>
+              <SiteAddress url={productionUrl} />
+              <Fact label="Status">
+                {productionStatus === "building" ? (
+                  <StatusText tone="pending">Rebuilding</StatusText>
+                ) : productionStatus === "failed" ? (
+                  <StatusText tone="warning">{info.lastPublish ? "Live · last rebuild failed" : "The last build failed"}</StatusText>
+                ) : productionStatus === "live" ? (
+                  <StatusText tone="success">Live</StatusText>
+                ) : (
+                  <StatusText tone="muted">{info.connected ? "No verified publication" : "Not connected"}</StatusText>
+                )}
+              </Fact>
+              <Fact label="Last published">
+                <span className="tabular-nums">{info.connected && !info.lastPublish ? "Unconfirmed" : lastPublishText(info.lastPublish)}</span>
+              </Fact>
+            </FactList>
+          ) : (
+            <p className="m-0 text-ui text-cms-muted">Verify a custom domain and connect publishing to enable Production.</p>
+          )}
+        </EditorSection>
+
+        <EditorSection title="Custom domains">
+          {info.managesDomains === false ? (
+            <p className="m-0 text-ui text-cms-muted">Contact a workspace administrator to change domains.</p>
+          ) : !info.connected ? (
             <p className="m-0 text-ui text-cms-subtle">Domains can be added once the site is connected to a Vercel project. Ask your agency to finish setup.</p>
           ) : (
             <div className="grid gap-3">
               {info.domains.length === 0 ? (
-                <p className="m-0 text-ui text-cms-muted">No custom domain yet, so the site is only on its staging address.</p>
+                <p className="m-0 text-ui text-cms-muted">No custom domain connected yet.</p>
               ) : (
                 <ul aria-label="Domains" className="m-0 list-none divide-y divide-cms-line overflow-hidden rounded-cms-lg border border-cms-line-strong p-0">
                   {info.domains.map((domain) => {
@@ -267,14 +280,13 @@ export function PublishingSettings() {
                   value={newDomain}
                 />
                 <Button disabled={adding} type="submit">
-                  {adding ? <Loader2 aria-hidden="true" className="animate-spin" size={13} /> : <Plus aria-hidden="true" size={13} />}
+                  {adding ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={13} /> : <PlusIcon aria-hidden="true" size={13} />}
                   {adding ? "Adding…" : "Add domain"}
                 </Button>
               </form>
             </div>
           )}
         </EditorSection>
-        )}
       </ScrollArea>
 
       <ConfirmDialog
@@ -324,7 +336,7 @@ function DnsRecords({ domain, showName }: { domain: SiteDomain; showName: boolea
                   void navigator.clipboard?.writeText(record.value).then(() => toast.push({ tone: "success", title: "Value copied", duration: 2500 }));
                 }}
               >
-                <Copy aria-hidden="true" size={13} />
+                <CopyIcon aria-hidden="true" size={13} />
               </IconButton>
             </Tooltip>
           </div>
