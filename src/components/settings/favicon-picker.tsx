@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ImageIcon, Loader2 } from "lucide-react";
+import { ImageIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { imageSrc } from "../../cms/types";
 import type { CmsRecordValue, ImageField } from "../../cms/types";
@@ -36,7 +36,7 @@ export function FaviconPicker({ field, onUpload, uploading, value }: FaviconPick
         type="button"
       >
         {uploading ? (
-          <Loader2 aria-hidden="true" className="animate-spin" size={16} />
+          <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={16} />
         ) : showImage ? (
           <img alt="" className="size-8 object-contain" onError={() => setFailedSrc(src)} src={src} />
         ) : (

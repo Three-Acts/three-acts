@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, File, Trash2, Upload } from "lucide-react";
+import { DownloadIcon, FileIcon, TrashIcon, UploadIcon } from "@phosphor-icons/react";
 import { type PrivateAsset, type PrivateAssetPage } from "@three-acts/sdk/cms";
 import { type PrivateMediaClient, savePrivateDownload } from "../../cms/private-media-client";
 import { sessionStore } from "../../auth/session-store";
@@ -105,7 +105,7 @@ export function PrivateAssetsView({ client }: { client: PrivateMediaClient }) {
         <Toolbar.Title />
         <Toolbar.Actions>
           <Button disabled={disabled} onClick={() => fileInput.current?.click()} variant="primary">
-            <Upload aria-hidden="true" size={13} />
+            <UploadIcon aria-hidden="true" size={13} />
             Upload file
           </Button>
         </Toolbar.Actions>
@@ -136,17 +136,17 @@ export function PrivateAssetsView({ client }: { client: PrivateMediaClient }) {
           <ul className="m-0 list-none p-0" aria-label="Private files on this site">
             {page.assets.map((asset) => (
               <li className="flex flex-wrap items-center gap-2 border-b border-cms-line px-4 py-3" key={asset.id}>
-                <File aria-hidden="true" className="shrink-0 text-cms-muted" size={16} />
+                <FileIcon aria-hidden="true" className="shrink-0 text-cms-muted" size={16} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-ui text-cms-text" title={asset.name}>{asset.name}</div>
                   <div className="text-ui text-cms-muted">{formatBytes(asset.size)}</div>
                 </div>
                 <Button aria-label={`Download ${asset.name}`} disabled={disabled} onClick={() => download(asset.id)}>
-                  <Download aria-hidden="true" size={13} />
+                  <DownloadIcon aria-hidden="true" size={13} />
                   Download
                 </Button>
                 <Button aria-label={`Delete ${asset.name}`} disabled={disabled} onClick={() => setFileToDelete(asset)} variant="danger-subtle">
-                  <Trash2 aria-hidden="true" size={13} />
+                  <TrashIcon aria-hidden="true" size={13} />
                   Delete
                 </Button>
               </li>

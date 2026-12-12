@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Copy, Globe, PencilLine, Plus, Settings2, Trash2, User, Users } from "lucide-react";
+import { ArrowRightIcon, CopyIcon, GlobeIcon, PencilLineIcon, PlusIcon, SlidersHorizontalIcon, TrashIcon, UserIcon, UsersIcon } from "@phosphor-icons/react";
 import type { AuthUser } from "@three-acts/sdk/auth";
 import type { MeView, WorkspaceCapabilities } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
@@ -308,9 +308,9 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
         <PageHeader
           actions={canAddSite || loading || workspace?.capabilities.invite ? (
             <>
-              {workspace?.capabilities.invite ? <Button className="px-2" onClick={() => inviteDialog.show()}><User aria-hidden="true" size={13} />Invite</Button> : null}
-              {canManageProjects ? <Button className="px-2" onClick={() => newProject.show()}><Plus aria-hidden="true" size={13} />New project</Button> : null}
-              {canAddSite || loading ? <Button disabled={loading} onClick={() => newSite.show()} className="px-2" variant="primary"><Plus aria-hidden="true" size={13} />New site</Button> : null}
+              {workspace?.capabilities.invite ? <Button className="px-2" onClick={() => inviteDialog.show()}><UserIcon aria-hidden="true" size={13} />Invite</Button> : null}
+              {canManageProjects ? <Button className="px-2" onClick={() => newProject.show()}><PlusIcon aria-hidden="true" size={13} />New project</Button> : null}
+              {canAddSite || loading ? <Button disabled={loading} onClick={() => newSite.show()} className="px-2" variant="primary"><PlusIcon aria-hidden="true" size={13} />New site</Button> : null}
             </>
           ) : null}
           description={workspace ? <WorkspaceCounts members={workspace.memberCount} sites={workspace.sites.length} /> : undefined}
@@ -324,7 +324,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
           <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Sites couldn’t load" />
         ) : workspace && !hasSitesOrProjects ? (
           canAddSite
-            ? <EmptyState action={<Button onClick={() => newSite.show()} variant="primary"><Plus aria-hidden="true" size={13} />New site</Button>} description="Each site keeps its own content, media and publishing. Add one, then invite the people who’ll edit it." icon="monitor" title="Add the first site" />
+            ? <EmptyState action={<Button onClick={() => newSite.show()} variant="primary"><PlusIcon aria-hidden="true" size={13} />New site</Button>} description="Each site keeps its own content, media and publishing. Add one, then invite the people who’ll edit it." icon="monitor" title="Add the first site" />
             : <EmptyState description={`Sites added to ${workspace.name} appear here. Ask your agency admin if you’re expecting one.`} icon="monitor" title="No sites yet" />
         ) : workspace && !sections.length ? (
           <EmptyState action={<Button onClick={() => setQuery("")}>Clear search</Button>} description={<>Nothing matches “{query.trim()}”. Search by name or website address.</>} icon="magnifying-glass" title="No results" />
@@ -340,7 +340,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
                   <h2 className="m-0 text-ui-lg font-semibold">{project.name}</h2>
                   {canManageProjects ? (
                     <Button aria-label={`Rename project ${project.name}`} className="px-2" onClick={() => renameProject.show(project)}>
-                      <PencilLine aria-hidden="true" size={13} />Rename
+                      <PencilLineIcon aria-hidden="true" size={13} />Rename
                     </Button>
                   ) : null}
                 </div>
@@ -364,13 +364,13 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
                         menu={(
                           <CardMenu
                             items={[
-                              { label: "Open CMS", icon: <ArrowRight size={13} />, onSelect: () => window.location.assign(href) },
-                              { label: "Visit website", icon: <Globe size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && window.open(site.siteUrl, "_blank", "noopener") },
-                              { label: "Copy website address", icon: <Copy size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && void copyAddress(site.siteUrl) },
-                              { label: "Site settings", icon: <Settings2 size={13} />, onSelect: () => window.location.assign(`${href}#site-settings`) },
-                              ...(canAddSite ? [{ label: "Manage capabilities…", icon: <Settings2 size={13} />, onSelect: () => featureDialog.show({ workspaceKey: workspace.key, site }) }] : []),
-                              ...(canManageProjects && legacyProject ? [{ label: "Rename project…", icon: <PencilLine size={13} />, onSelect: () => renameProject.show(legacyProject) }] : []),
-                              ...(workspace.capabilities.manageSites ? [{ label: "Remove site…", icon: <Trash2 size={13} />, danger: true, onSelect: () => removeDialog.show(site) }] : [])
+                              { label: "Open CMS", icon: <ArrowRightIcon aria-hidden="true" size={13} />, onSelect: () => window.location.assign(href) },
+                              { label: "Visit website", icon: <GlobeIcon aria-hidden="true" size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && window.open(site.siteUrl, "_blank", "noopener") },
+                              { label: "Copy website address", icon: <CopyIcon aria-hidden="true" size={13} />, disabled: !site.siteUrl, onSelect: () => site.siteUrl && void copyAddress(site.siteUrl) },
+                              { label: "Site settings", icon: <SlidersHorizontalIcon aria-hidden="true" size={13} />, onSelect: () => window.location.assign(`${href}#site-settings`) },
+                              ...(canAddSite ? [{ label: "Manage capabilities…", icon: <SlidersHorizontalIcon aria-hidden="true" size={13} />, onSelect: () => featureDialog.show({ workspaceKey: workspace.key, site }) }] : []),
+                              ...(canManageProjects && legacyProject ? [{ label: "Rename project…", icon: <PencilLineIcon aria-hidden="true" size={13} />, onSelect: () => renameProject.show(legacyProject) }] : []),
+                              ...(workspace.capabilities.manageSites ? [{ label: "Remove site…", icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => removeDialog.show(site) }] : [])
                             ]}
                             label={`${site.name} actions`}
                           />
@@ -396,7 +396,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       <>
         <PageHeader
           actions={canCreateWorkspace || (loading && !me) ? (
-            <Button disabled={loading} onClick={() => newWorkspace.show()} className="px-2" variant="primary"><Plus aria-hidden="true" size={13} />New workspace</Button>
+            <Button disabled={loading} onClick={() => newWorkspace.show()} className="px-2" variant="primary"><PlusIcon aria-hidden="true" size={13} />New workspace</Button>
           ) : null}
           kind="directory"
           loading={loading}
@@ -407,7 +407,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
           <EmptyState action={<Button onClick={onRetry}>Try again</Button>} description="Check your connection and try again. Nothing you’ve saved is affected." icon="warning-circle" title="Workspaces couldn’t load" />
         ) : empty ? (
           canCreateWorkspace
-            ? <EmptyState action={<Button onClick={() => newWorkspace.show()} variant="primary"><Plus aria-hidden="true" size={13} />New workspace</Button>} description="A workspace groups one client’s websites and the people who edit them." icon="folder-simple-plus" title="Create your first client workspace" />
+            ? <EmptyState action={<Button onClick={() => newWorkspace.show()} variant="primary"><PlusIcon aria-hidden="true" size={13} />New workspace</Button>} description="A workspace groups one client’s websites and the people who edit them." icon="folder-simple-plus" title="Create your first client workspace" />
             : <EmptyState description="Ask your agency admin to add you. Workspaces you’re added to appear here." icon="lock" title="You’re not in a client workspace yet" />
         ) : !shown.length ? (
           <EmptyState action={<Button onClick={() => setQuery("")}>Clear search</Button>} description={<>Nothing matches “{query.trim()}”. Check the spelling, or search by a site name or website address.</>} icon="magnifying-glass" title="No matching workspaces" />
@@ -416,12 +416,12 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
             {shown.map((item) => {
               const href = workspacePath(item.slug);
               const items = [
-                { label: "Open workspace", icon: <ArrowRight size={13} />, onSelect: () => navigate(href) },
-                ...(item.capabilities.editSettings ? [{ label: "Rename", icon: <PencilLine size={13} />, onSelect: () => renameDialog.show(item) }] : []),
+                { label: "Open workspace", icon: <ArrowRightIcon aria-hidden="true" size={13} />, onSelect: () => navigate(href) },
+                ...(item.capabilities.editSettings ? [{ label: "Rename", icon: <PencilLineIcon aria-hidden="true" size={13} />, onSelect: () => renameDialog.show(item) }] : []),
                 // Members and Settings open for everyone who can open the workspace; editors see them read-only.
-                { label: "Members", icon: <Users size={13} />, onSelect: () => navigate(workspaceTabPath(item.slug, "members")) },
-                { label: "Workspace settings", icon: <Settings2 size={13} />, onSelect: () => navigate(workspaceTabPath(item.slug, "settings")) },
-                ...(item.capabilities.delete ? [{ label: "Delete workspace…", icon: <Trash2 size={13} />, danger: true, onSelect: () => deleteDialog.show(item) }] : [])
+                { label: "Members", icon: <UsersIcon aria-hidden="true" size={13} />, onSelect: () => navigate(workspaceTabPath(item.slug, "members")) },
+                { label: "Workspace settings", icon: <SlidersHorizontalIcon aria-hidden="true" size={13} />, onSelect: () => navigate(workspaceTabPath(item.slug, "settings")) },
+                ...(item.capabilities.delete ? [{ label: "Delete workspace…", icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => deleteDialog.show(item) }] : [])
               ];
               return (
                 <DirectoryCard

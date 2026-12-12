@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Clock3, RefreshCw } from "lucide-react";
+import { ArrowsClockwiseIcon, ClockIcon } from "@phosphor-icons/react";
 import { ApiRequestError, siteApiPaths, type RecoveryAttempt, type RecoveryQueueResponse } from "@three-acts/sdk";
 import { useCmsConnection } from "../../cms/backend-context";
 import { Bar, Button, Modal } from "../atoms";
@@ -66,7 +66,7 @@ export function PaymentRecovery() {
   if (!result || (result !== "error" && !result.available)) return null;
   const refreshButton = (
     <Button disabled={refreshing} onClick={refresh}>
-      <RefreshCw aria-hidden="true" size={13} />
+      <ArrowsClockwiseIcon aria-hidden="true" size={13} />
       {refreshing ? "Refreshing…" : "Refresh"}
     </Button>
   );
@@ -81,7 +81,7 @@ export function PaymentRecovery() {
         end={<Button onClick={() => { setOpen(true); refresh(); }}>Review payments</Button>}
         start={
           <div className="flex items-center gap-2 text-ui">
-            <Clock3 aria-hidden="true" size={14} />
+            <ClockIcon aria-hidden="true" size={14} />
             <span>{openCount} open {openCount === "1" ? "payment" : "payments"}</span>
             {flagged && <span className="text-cms-danger">Needs attention</span>}
           </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { Globe } from "lucide-react";
+import { GlobeIcon } from "@phosphor-icons/react";
 import { eyebrowClass } from "../../atoms";
 import { breadcrumbUrl, clip, DESCRIPTION_LIMIT, hostOf, TITLE_LIMIT } from "./seo";
 
@@ -34,7 +34,7 @@ export function SearchResultPreview({ description, faviconSrc, siteName, title, 
           <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-cms-raised">
             {faviconSrc && failedFavicon !== faviconSrc ? (
               <img alt="" className="size-4 object-contain" onError={() => setFailedFavicon(faviconSrc)} src={faviconSrc} />
-            ) : <Globe aria-hidden="true" className="text-cms-subtle" size={12} />}
+            ) : <GlobeIcon aria-hidden="true" className="text-cms-subtle" size={12} />}
           </span>
           <span className="grid min-w-0">
             <span className="truncate text-ui text-cms-text">{siteName || hostOf(url)}</span>

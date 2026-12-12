@@ -1,5 +1,5 @@
 import { Popover } from "@base-ui/react/popover";
-import { Download, Lock, X } from "lucide-react";
+import { DownloadIcon, LockIcon, XIcon } from "@phosphor-icons/react";
 import type { ImageValue } from "../../cms/types";
 import { AssetTile } from "./asset-tile";
 import { BareIconButton } from "./bare-icon-button";
@@ -28,7 +28,7 @@ export function ImageDetails({ image, naturalSize, readOnly, onAltChange }: Imag
         label={<>Alt text<span className="sr-only"> for {fileNameFromImage(image)}</span></>}
       >
         {readOnly ? (
-          <Input className="text-cms-muted" readOnly trailing={<Lock aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />} value={image.alt ?? ""} />
+          <Input className="text-cms-muted" readOnly trailing={<LockIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />} value={image.alt ?? ""} />
         ) : (
           <Input data-asset-alt-text onChange={(event) => onAltChange?.(event.target.value)} placeholder="Describe the image" value={image.alt ?? ""} />
         )}
@@ -61,7 +61,7 @@ export function ImageMenuPopup({ accept, image, isUploading, naturalSize, object
   const fileName = fileNameFromImage(image);
   const download = (
     <a aria-label={`Download ${object}`} className={buttonVariants({ variant: "normal" })} download={fileName} href={image.src} rel="noreferrer" target="_blank">
-      <Download aria-hidden="true" size={13} />
+      <DownloadIcon aria-hidden="true" size={13} />
       Download
     </a>
   );
@@ -73,7 +73,7 @@ export function ImageMenuPopup({ accept, image, isUploading, naturalSize, object
       <PopoverHeader
         end={
           <Popover.Close aria-label="Close" render={<BareIconButton />}>
-            <X aria-hidden="true" size={14} />
+            <XIcon aria-hidden="true" size={14} />
           </Popover.Close>
         }
         title={fileName}

@@ -1,4 +1,4 @@
-import { Check, ChevronsUpDown } from "lucide-react";
+import { CaretUpDownIcon, CheckIcon } from "@phosphor-icons/react";
 import { Fragment, useRef, type ReactNode } from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "../../lib/class-names";
@@ -118,7 +118,7 @@ export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValu
           }}
         </BaseSelect.Value>
         <BaseSelect.Icon className="shrink-0 text-cms-subtle">
-          <ChevronsUpDown size={13} />
+          <CaretUpDownIcon size={13} />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
@@ -157,7 +157,7 @@ export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValu
                     {option.trailing}
                   </span>
                   <BaseSelect.ItemIndicator className={cn("shrink-0 text-cms-accent", option.description && "mt-0.5")}>
-                    <Check size={13} />
+                    <CheckIcon size={13} />
                   </BaseSelect.ItemIndicator>
                 </BaseSelect.Item>
               ));

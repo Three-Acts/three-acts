@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from "react";
-import { Check, ChevronDown, Loader2, MoreHorizontal } from "lucide-react";
+import { CaretDownIcon, CheckIcon, DotsThreeIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { Menu } from "@base-ui/react/menu";
 import { Popover } from "@base-ui/react/popover";
 import type { AuthUser } from "@three-acts/sdk/auth";
@@ -97,7 +97,7 @@ export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, pageCo
                 disabled={preparingPreview}
                 onClick={() => onPreviewChange(preview ? null : PREVIEW_DEVICES[0])}
               >
-                {preparingPreview ? <Loader2 aria-hidden="true" className="animate-spin" size={13} /> : <DashboardIcon name="play" />}
+                {preparingPreview ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={13} /> : <DashboardIcon name="play" />}
               </IconButton>
             </Tooltip>
             <Button
@@ -106,9 +106,9 @@ export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, pageCo
               disabled={running !== null}
               render={<Popover.Trigger id={publishTriggerId} />}
             >
-              {isPublishing ? <Loader2 aria-hidden="true" className="animate-spin" size={12} /> : null}
+              {isPublishing ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={12} /> : null}
               {isPublishing ? "Publishing…" : "Publish"}
-              <ChevronDown aria-hidden="true" className="transition-transform group-data-popup-open:rotate-180" size={13} />
+              <CaretDownIcon aria-hidden="true" className="transition-transform group-data-popup-open:rotate-180" size={13} />
             </Button>
             <DashboardAccountMenu email={user.email} name={user.name} onSignOut={onSignOut} />
           </>
@@ -147,7 +147,7 @@ function DeviceWidths({ onChange, value }: { onChange: (width: PreviewWidth) => 
         <Menu.Root>
           <Tooltip content="Other widths">
             <Menu.Trigger aria-label="Other widths" className={cn(segmentItemClass, !device && segmentActiveClass, "data-popup-open:text-cms-text")}>
-              <MoreHorizontal aria-hidden="true" size={14} />
+              <DotsThreeIcon aria-hidden="true" size={14} />
             </Menu.Trigger>
           </Tooltip>
           <MenuPopup align="start" className="min-w-36" sideOffset={6}>
@@ -155,7 +155,7 @@ function DeviceWidths({ onChange, value }: { onChange: (width: PreviewWidth) => 
               {OTHER_PREVIEW_WIDTHS.map((width) => (
                 <Menu.RadioItem className={cn(menuItemClass, "justify-between gap-3")} closeOnClick key={width} value={width}>
                   {width} px
-                  <Menu.RadioItemIndicator className="text-cms-accent"><Check aria-hidden="true" size={13} /></Menu.RadioItemIndicator>
+                  <Menu.RadioItemIndicator className="text-cms-accent"><CheckIcon aria-hidden="true" size={13} /></Menu.RadioItemIndicator>
                 </Menu.RadioItem>
               ))}
             </Menu.RadioGroup>

@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from "react";
-import { PencilLine, UserCircle } from "lucide-react";
+import { PencilLineIcon, UserCircleIcon } from "@phosphor-icons/react";
 import type { WorkspaceRole } from "@three-acts/authoring/agency";
 import { FormField, Input, Modal, Select } from "../atoms";
 import { DialogFooter, DialogForm } from "./dialog-form";
@@ -12,7 +12,7 @@ const roleOptions = (["editor", "admin"] as const).map((value) => ({
   value,
   label: workspaceRoleCopy[value].label,
   description: workspaceRoleCopy[value].option,
-  icon: value === "admin" ? <UserCircle aria-hidden="true" size={13} /> : <PencilLine aria-hidden="true" size={13} />
+  icon: value === "admin" ? <UserCircleIcon aria-hidden="true" size={13} /> : <PencilLineIcon aria-hidden="true" size={13} />
 }));
 
 type InviteMemberDialogProps = {

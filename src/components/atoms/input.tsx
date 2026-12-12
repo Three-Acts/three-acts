@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ComponentPropsWithRef, ReactNode } from "react";
-import { Search } from "lucide-react";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { Input as BaseInput } from "@base-ui/react/input";
 import { cn } from "../../lib/class-names";
 import { frameInputClass, inputFrameClass, inputVariants } from "./styles";
@@ -29,7 +29,7 @@ type InputProps = Omit<ComponentPropsWithoutRef<typeof BaseInput>, "className"> 
  * still reads as one control.
  */
 export function Input({ className, frameClassName, invalid, leading, mono, trailing, ...props }: InputProps) {
-  const start = leading ?? (props.type === "search" ? <Search aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /> : null);
+  const start = leading ?? (props.type === "search" ? <MagnifyingGlassIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /> : null);
 
   if (!start && !trailing) {
     return <BaseInput aria-invalid={invalid || undefined} className={cn(inputVariants(), "h-control-sm", mono && "font-mono tabular-nums", className)} {...props} />;

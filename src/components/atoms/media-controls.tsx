@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, Film } from "lucide-react";
+import { FileTextIcon, FilmStripIcon } from "@phosphor-icons/react";
 import { parseFileValue, parseVideoValue } from "../../cms/types";
 import type { FileField, VideoField } from "../../cms/types";
 import { AssetTile, rejectedNoteId } from "./asset-tile";
@@ -31,7 +31,7 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
       <div className="grid gap-1.5">
         <FileDropZone
           accept={field.accept}
-          icon={<Film aria-hidden="true" className="text-cms-muted" size={16} />}
+          icon={<FilmStripIcon aria-hidden="true" className="text-cms-muted" size={16} />}
           describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           inputId={inputId}
           isUploading={isUploading}
@@ -61,7 +61,7 @@ export function VideoControl({ field, value, inputId, isUploading, onFile, onCle
       <AssetTile.Root label={fileName}>
         <AssetTile.Preview>
           <AssetTile.Icon>
-            <Film aria-hidden="true" className="text-cms-muted" size={22} />
+            <FilmStripIcon aria-hidden="true" className="text-cms-muted" size={22} />
           </AssetTile.Icon>
         </AssetTile.Preview>
 
@@ -124,7 +124,7 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
       <div className="grid gap-1.5">
         <FileDropZone
           accept={field.accept}
-          icon={<FileText aria-hidden="true" className="text-cms-muted" size={16} />}
+          icon={<FileTextIcon aria-hidden="true" className="text-cms-muted" size={16} />}
           describedBy={hasRejectedFile ? rejectedNoteId(inputId) : undefined}
           inputId={inputId}
           isUploading={isUploading}
@@ -154,7 +154,7 @@ export function FileControl({ field, value, inputId, isUploading, onFile, onClea
       <AssetTile.Root label={fileName}>
         <AssetTile.Preview>
           <AssetTile.Icon>
-            <FileText aria-hidden="true" className="text-cms-muted" size={22} />
+            <FileTextIcon aria-hidden="true" className="text-cms-muted" size={22} />
           </AssetTile.Icon>
         </AssetTile.Preview>
 

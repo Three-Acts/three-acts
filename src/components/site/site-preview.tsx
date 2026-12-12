@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { AlertCircle, Loader2, RefreshCw } from "lucide-react";
+import { ArrowsClockwiseIcon, SpinnerGapIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { useCmsConnection } from "../../cms/backend-context";
 import { Button, IconButton, Select, Tooltip } from "../atoms";
 import { previewDocument, previewProblem, requestPreview, type PreviewRequest, type PreviewTarget } from "./preview-document";
@@ -60,7 +60,7 @@ export function SitePreview({ renderTopBar, target, width }: {
       />
       <Tooltip content="Refresh preview">
         <IconButton aria-label="Refresh preview" onClick={() => loadPage(request)}>
-          <RefreshCw aria-hidden="true" size={13} />
+          <ArrowsClockwiseIcon aria-hidden="true" size={13} />
         </IconButton>
       </Tooltip>
     </>
@@ -81,13 +81,13 @@ export function SitePreview({ renderTopBar, target, width }: {
           />
         ) : result.state === "loading" ? (
           <p className="m-0 flex items-center gap-2 self-center text-cms-muted" role="status">
-            <Loader2 aria-hidden="true" className="animate-spin" size={14} />
+            <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={14} />
             {isMock ? "Loading example…" : "Rendering saved drafts…"}
           </p>
         ) : (
           <section className="flex max-w-95 flex-col items-start gap-3 self-center p-4">
             <div role="alert">
-              <h2 className="m-0 flex items-center gap-2 font-medium"><AlertCircle aria-hidden="true" size={15} />{result.problem.title}</h2>
+              <h2 className="m-0 flex items-center gap-2 font-medium"><WarningCircleIcon aria-hidden="true" size={15} />{result.problem.title}</h2>
               <p className="m-0 mt-2 text-cms-muted">{result.problem.detail}</p>
             </div>
             <div className="flex gap-2">

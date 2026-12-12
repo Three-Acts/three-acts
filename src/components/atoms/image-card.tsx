@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Field } from "@base-ui/react/field";
-import { Image as ImageIcon } from "lucide-react";
+import { ImageIcon } from "@phosphor-icons/react";
 import type { ImageValue } from "../../cms/types";
 import { AssetTile } from "./asset-tile";
 import { fileNameFromImage, formatFileSize } from "./file-utils";

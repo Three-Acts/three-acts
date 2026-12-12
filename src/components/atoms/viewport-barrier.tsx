@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useSyncExternalStore, type ReactNode } from "react";
-import { Monitor } from "lucide-react";
+import { MonitorIcon } from "@phosphor-icons/react";
 import { popupSurfaceClass } from "./styles";
 
 /**
@@ -34,7 +34,7 @@ export function ViewportBarrier({ children }: { children: ReactNode }) {
         // Above toasts (z-100) too: nothing underneath can be used at this size.
         <div className="fixed inset-0 z-110 grid place-items-center bg-cms-bg/80 p-6 backdrop-blur-[2px]" data-viewport-barrier="">
           <div aria-describedby="viewport-barrier-text" aria-labelledby="viewport-barrier-title" aria-modal="true" className={`${popupSurfaceClass} grid max-w-80 justify-items-center gap-2 px-6 py-5 text-center`} role="alertdialog">
-            <Monitor aria-hidden="true" className="mb-1 text-cms-muted" size={20} />
+            <MonitorIcon aria-hidden="true" className="mb-1 text-cms-muted" size={20} />
             <h2 className="m-0 text-ui-lg font-semibold text-cms-text" id="viewport-barrier-title">
               This window is too small for the CMS
             </h2>

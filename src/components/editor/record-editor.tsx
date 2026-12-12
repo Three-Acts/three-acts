@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, lazy, memo, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode, type RefObject } from "react";
-import { ArrowLeft, Check, CircleAlert, CircleDot, Copy, Eye, Loader2, Lock, MoreHorizontal, PenLine, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowCounterClockwiseIcon, ArrowLeftIcon, CheckIcon, CopyIcon, DotsThreeIcon, EyeIcon, LockIcon, PencilLineIcon, RadioButtonIcon, SpinnerGapIcon, TrashIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { Menu } from "@base-ui/react/menu";
 import { Tabs } from "@base-ui/react/tabs";
 import { cn } from "../../lib/class-names";
@@ -493,7 +493,7 @@ export function Back() {
   return (
     <Tooltip content="Back to table">
       <BareIconButton aria-label="Back to table" onClick={actions.back}>
-        <ArrowLeft size={16} />
+        <ArrowLeftIcon aria-hidden="true" size={16} />
       </BareIconButton>
     </Tooltip>
   );
@@ -549,10 +549,10 @@ export function SaveState() {
 
 /** One 12px glyph per save state, in its status hue (Figma SettingsHeader › Save state). */
 function SaveStateIcon({ kind }: { kind: ReturnType<typeof selectSaveState>["kind"] }) {
-  if (kind === "saved") return <Check aria-hidden="true" className="shrink-0 text-cms-success" size={12} />;
-  if (kind === "saving" || kind === "uploading") return <Loader2 aria-hidden="true" className="shrink-0 text-cms-pending motion-safe:animate-spin" size={12} />;
-  if (kind === "unsaved") return <CircleDot aria-hidden="true" className="shrink-0 text-cms-draft" size={12} />;
-  return <CircleAlert aria-hidden="true" className={cn("shrink-0", kind === "missing" ? "text-cms-draft" : "text-cms-danger")} size={12} />;
+  if (kind === "saved") return <CheckIcon aria-hidden="true" className="shrink-0 text-cms-success" size={12} />;
+  if (kind === "saving" || kind === "uploading") return <SpinnerGapIcon aria-hidden="true" className="shrink-0 text-cms-pending motion-safe:animate-spin" size={12} />;
+  if (kind === "unsaved") return <RadioButtonIcon aria-hidden="true" className="shrink-0 text-cms-draft" size={12} />;
+  return <WarningCircleIcon aria-hidden="true" className={cn("shrink-0", kind === "missing" ? "text-cms-draft" : "text-cms-danger")} size={12} />;
 }
 
 const selectLiveState = (view: RecordSessionView) => {
@@ -645,7 +645,7 @@ export function PublishActions() {
     <div className="contents" data-publish-actions="">
     <Menu.Root>
       <Menu.Trigger aria-label="More publish options" className={cn(buttonVariants({ variant: "normal" }), "px-1.5")} disabled={disabled}>
-        <MoreHorizontal aria-hidden="true" size={15} />
+        <DotsThreeIcon aria-hidden="true" size={15} />
       </Menu.Trigger>
       <MenuPopup className="min-w-46">
         <MenuItems items={options} />
@@ -668,7 +668,7 @@ export function SaveButton() {
   if (!editable) {
     return (
       <Tooltip content={READ_ONLY_HINT} side="left">
-        <span className="inline-flex items-center gap-1.5 text-ui text-cms-muted"><Lock aria-hidden="true" size={12} />Read-only<span className="sr-only">{READ_ONLY_HINT}</span></span>
+        <span className="inline-flex items-center gap-1.5 text-ui text-cms-muted"><LockIcon aria-hidden="true" size={12} />Read-only<span className="sr-only">{READ_ONLY_HINT}</span></span>
       </Tooltip>
     );
   }
@@ -957,8 +957,8 @@ export function Content({ children }: { children?: ReactNode }) {
   return (
     <Tabs.Root className="flex min-h-0 flex-1 flex-col" onValueChange={(value) => setView(String(value))} value={view}>
       <Bar className="gap-1" render={<Tabs.List aria-label="Editor view" />}>
-        <Tab render={<Tabs.Tab value="write" />} variant="pill"><PenLine aria-hidden="true" size={13} />Write</Tab>
-        <Tab render={<Tabs.Tab value="preview" />} variant="pill"><Eye aria-hidden="true" size={13} />Preview</Tab>
+        <Tab render={<Tabs.Tab value="write" />} variant="pill"><PencilLineIcon aria-hidden="true" size={13} />Write</Tab>
+        <Tab render={<Tabs.Tab value="preview" />} variant="pill"><EyeIcon aria-hidden="true" size={13} />Preview</Tab>
       </Bar>
       <Tabs.Panel className={tabPanelClass} value="write"><Layout.Body>{body}</Layout.Body></Tabs.Panel>
       <Tabs.Panel className={tabPanelClass} tabIndex={-1} value="preview"><Layout.Body><Preview /></Layout.Body></Tabs.Panel>
@@ -971,7 +971,7 @@ export function Duplicate() {
   const collection = useEditor(selectCollection);
   const busy = useEditor(selectBusy);
   if (!collection || !isEditable(collection) || !canCreate(collection)) return null;
-  return <Button disabled={busy} onClick={actions.duplicate}><Copy aria-hidden="true" size={13} />Duplicate</Button>;
+  return <Button disabled={busy} onClick={actions.duplicate}><CopyIcon aria-hidden="true" size={13} />Duplicate</Button>;
 }
 
 /** Explicit-save sessions only: an autosaved record has nothing to discard. */
@@ -983,7 +983,7 @@ export function Discard() {
   const isDirty = useEditor(selectIsDirty);
   const busy = useEditor(selectBusy);
   if (!editable || autosaves || !isDirty || !actions.discard) return null;
-  return <Button disabled={busy} onClick={() => confirm("discard")}><RotateCcw aria-hidden="true" size={13} />Discard changes</Button>;
+  return <Button disabled={busy} onClick={() => confirm("discard")}><ArrowCounterClockwiseIcon aria-hidden="true" size={13} />Discard changes</Button>;
 }
 
 export function Delete() {
@@ -991,7 +991,7 @@ export function Delete() {
   const busy = useEditor(selectBusy);
   const deletable = useEditor(selectCanDelete);
   if (!deletable) return null;
-  return <Button className="ml-auto" variant="danger-subtle" disabled={busy} onClick={() => confirm("delete")}><Trash2 aria-hidden="true" size={13} />Delete</Button>;
+  return <Button className="ml-auto" variant="danger-subtle" disabled={busy} onClick={() => confirm("delete")}><TrashIcon aria-hidden="true" size={13} />Delete</Button>;
 }
 
 const selectLoadError = (view: RecordSessionView) => view.loadError;
@@ -1009,7 +1009,7 @@ export function Loading() {
       <Layout.Header>
         <Tooltip content="Back to table">
           <BareIconButton aria-label="Back to table" onClick={() => guard(() => session.select(null))}>
-            <ArrowLeft size={15} />
+            <ArrowLeftIcon aria-hidden="true" size={15} />
           </BareIconButton>
         </Tooltip>
       </Layout.Header>

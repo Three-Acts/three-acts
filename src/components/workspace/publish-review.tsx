@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AlertCircle, Check, Globe2, Loader2, X } from "lucide-react";
+import { CheckIcon, GlobeIcon, SpinnerGapIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react";
 import { Popover } from "@base-ui/react/popover";
 import { useCmsBackend } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
@@ -71,7 +71,7 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
       <PopoverHeader
         end={
           <BareIconButton aria-label="Close publication options" onClick={onClose}>
-            <X aria-hidden="true" size={14} />
+            <XIcon aria-hidden="true" size={14} />
           </BareIconButton>
         }
         title={mode === "deployment" ? "Retry site rebuild" : "Publish site"}
@@ -81,12 +81,12 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
           <section aria-label="Publish destination" className="grid gap-1.5">
             <h3 className="m-0 text-ui font-medium text-cms-subtle">Destination</h3>
             <div className="flex items-center gap-2.5 rounded-cms border border-cms-line-strong bg-cms-bg px-2.5 py-2" data-destination-id={destination.id}>
-              <Globe2 aria-hidden="true" className="shrink-0 text-cms-muted" size={15} />
+              <GlobeIcon aria-hidden="true" className="shrink-0 text-cms-muted" size={15} />
               <div className="min-w-0 flex-1">
                 <p className="m-0 font-medium text-cms-text">{destination.label}</p>
                 <p className="m-0 mt-0.5 break-words text-cms-subtle">{destination.url ?? destination.description}</p>
               </div>
-              <Check aria-hidden="true" className="shrink-0 text-cms-accent" size={14} />
+              <CheckIcon aria-hidden="true" className="shrink-0 text-cms-accent" size={14} />
               <span className="sr-only">Current destination</span>
             </div>
           </section>
@@ -100,10 +100,10 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
           ) : null}
           {mode === "publish" ? (
             review.state === "loading" ? (
-              <p className="m-0 flex items-center gap-2 py-2 text-cms-muted" role="status"><Loader2 aria-hidden="true" className="animate-spin" size={13} />Checking the publish queue…</p>
+              <p className="m-0 flex items-center gap-2 py-2 text-cms-muted" role="status"><SpinnerGapIcon aria-hidden="true" className="animate-spin" size={13} />Checking the publish queue…</p>
             ) : review.state === "error" ? (
               <div className="grid gap-2 rounded-cms border border-cms-danger-line bg-cms-danger-surface p-2.5">
-                <p className="m-0 flex items-start gap-2 text-cms-danger" role="alert"><AlertCircle aria-hidden="true" className="shrink-0" size={13} />{review.message}</p>
+                <p className="m-0 flex items-start gap-2 text-cms-danger" role="alert"><WarningCircleIcon aria-hidden="true" className="shrink-0" size={13} />{review.message}</p>
                 <Button className="justify-self-start" onClick={() => { setReview({ state: "loading" }); setRevision((current) => current + 1); }}>Try again</Button>
               </div>
             ) : count > 0 ? (

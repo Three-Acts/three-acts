@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ImageOff } from "lucide-react";
+import { ImageBrokenIcon } from "@phosphor-icons/react";
 import { parseImageGallery, parseImageValue, type CmsCollectionSummary, type CmsRecord, type CmsRecordValue } from "../../cms/types";
 import { BodyContent } from "../rich-text/body-content";
 import "../rich-text/prose.css";
@@ -41,7 +41,7 @@ export function RecordPreview({ collection, record }: { collection: CmsCollectio
         </header>
         {image?.src ? (
           failedImage === image.src ? (
-            <div className="mb-7 flex min-h-32 items-center justify-center gap-2 rounded-cms border border-cms-line text-ui text-cms-muted"><ImageOff aria-hidden="true" size={18} />The image is unavailable in this preview.</div>
+            <div className="mb-7 flex min-h-32 items-center justify-center gap-2 rounded-cms border border-cms-line text-ui text-cms-muted"><ImageBrokenIcon aria-hidden="true" size={18} />The image is unavailable in this preview.</div>
           ) : <img alt={image.alt || ""} className="mb-7 max-h-96 w-full rounded-cms object-cover" onError={() => setFailedImage(image.src)} src={image.src} />
         ) : null}
         <BodyContent body={String(values[preview.body] ?? "")} empty={<p>Add body text to see the preview.</p>} headingLevel={4} />

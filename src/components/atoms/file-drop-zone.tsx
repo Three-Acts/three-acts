@@ -1,6 +1,6 @@
 import { useRef, useState, type Ref } from "react";
 import type { DragEvent, ReactNode } from "react";
-import { Loader2, Upload } from "lucide-react";
+import { SpinnerGapIcon, UploadIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { Button } from "./button";
 import { matchesAccept } from "./file-utils";
@@ -110,7 +110,7 @@ export function FileDropZone({
     >
       {isUploading ? (
         <>
-          <Loader2 aria-hidden="true" className="animate-spin text-cms-muted" size={20} />
+          <SpinnerGapIcon aria-hidden="true" className="animate-spin text-cms-muted" size={20} />
           <span className="text-ui font-medium text-cms-text">{uploadingLabel}</span>
         </>
       ) : (
@@ -121,7 +121,7 @@ export function FileDropZone({
             {subtitle ? <span className="text-ui text-cms-subtle">{subtitle}</span> : null}
           </span>
           <Button aria-describedby={describedBy} disabled={disabled} onClick={() => inputRef.current?.click()} ref={browseButtonRef} variant="ghost">
-            <Upload aria-hidden="true" size={13} />
+            <UploadIcon aria-hidden="true" size={13} />
             Browse files
           </Button>
         </>

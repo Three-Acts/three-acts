@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Copy, Download, FileText, Gauge, Mail, Trash2 } from "lucide-react";
+import { ArrowLeftIcon, CopyIcon, DownloadIcon, EnvelopeIcon, FileTextIcon, GaugeIcon, TrashIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { formatDateTime } from "../../lib/format";
 import { parseSubmissionSnapshot } from "../../lib/form-submission";
@@ -69,7 +69,7 @@ export function SubmissionPane() {
         action={
           email ? (
             <a className={buttonVariants({ size: "sm", variant: "normal" })} href={replyHref(email, formName)}>
-              <Mail aria-hidden="true" size={13} />
+              <EnvelopeIcon aria-hidden="true" size={13} />
               Reply
             </a>
           ) : null
@@ -78,14 +78,14 @@ export function SubmissionPane() {
           <span className="xl:hidden">
             <Tooltip content="Back to submissions">
               <BareIconButton aria-label="Back to submissions" onClick={() => guard(() => session.select(null))}>
-                <ArrowLeft size={16} />
+                <ArrowLeftIcon aria-hidden="true" size={16} />
               </BareIconButton>
             </Tooltip>
           </span>
         }
         more={[
-          ...(email ? [{ label: "Copy email address", icon: <Copy aria-hidden="true" size={13} />, onSelect: () => void copyEmail() }] : []),
-          { label: "Export as CSV", icon: <Download aria-hidden="true" size={13} />, onSelect: () => list.exportRecords([record]) }
+          ...(email ? [{ label: "Copy email address", icon: <CopyIcon aria-hidden="true" size={13} />, onSelect: () => void copyEmail() }] : []),
+          { label: "Export as CSV", icon: <DownloadIcon aria-hidden="true" size={13} />, onSelect: () => list.exportRecords([record]) }
         ]}
         title={sender}
       />
@@ -134,7 +134,7 @@ export function SubmissionPane() {
             {values.score !== undefined && values.score !== null && values.score !== "" ? (
               <DetailRow label="Lead score">
                 <span className="inline-flex items-center gap-1.5 text-cms-accent tabular-nums">
-                  <Gauge aria-hidden="true" size={13} />
+                  <GaugeIcon aria-hidden="true" size={13} />
                   {String(values.score)}
                 </span>
               </DetailRow>
@@ -147,7 +147,7 @@ export function SubmissionPane() {
         className="gap-3"
         end={
           <Button onClick={() => setConfirmingDelete(true)} variant="danger-subtle">
-            <Trash2 aria-hidden="true" size={13} />
+            <TrashIcon aria-hidden="true" size={13} />
             Delete
           </Button>
         }
@@ -180,9 +180,9 @@ function AttachmentChip({ url }: { url: string }) {
       rel="noreferrer"
       target="_blank"
     >
-      <FileText aria-hidden="true" className="shrink-0 text-cms-muted" size={14} />
+      <FileTextIcon aria-hidden="true" className="shrink-0 text-cms-muted" size={14} />
       <span className="min-w-0 truncate">{name}</span>
-      <Download aria-hidden="true" className="shrink-0 text-cms-muted" size={14} />
+      <DownloadIcon aria-hidden="true" className="shrink-0 text-cms-muted" size={14} />
       <span className="sr-only">(download)</span>
     </a>
   );

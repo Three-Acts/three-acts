@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { Input as BaseInput } from "@base-ui/react/input";
-import { X } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { addTags, parseTags, serializeTags } from "../../lib/tags";
 import { controlFrameClass, focusRing, inputVariants } from "./styles";
@@ -123,7 +123,7 @@ export function TagInput({ disabled, value, onChange, placeholder = "Add a tag",
                 }}
                 type="button"
               >
-                <X aria-hidden="true" size={11} />
+                <XIcon aria-hidden="true" size={11} />
               </button>
             </li>
           ))}

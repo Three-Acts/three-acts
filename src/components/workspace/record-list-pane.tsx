@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Plus } from "lucide-react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
 import { singularize } from "../../lib/format";
@@ -37,7 +37,7 @@ export function RecordListPane({ collection, onCreate, onSelectRecord, records, 
           canCreate(collection) ? (
             <Tooltip content={newLabel}>
               <BareIconButton aria-label={newLabel} onClick={onCreate}>
-                <Plus size={15} />
+                <PlusIcon aria-hidden="true" size={15} />
               </BareIconButton>
             </Tooltip>
           ) : null

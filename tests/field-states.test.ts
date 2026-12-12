@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as React from "react";
+import { LockIcon } from "@phosphor-icons/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReferenceField } from "../src/cms/types";
 
@@ -52,7 +53,7 @@ test("a read-only reference stays purple at full strength with a lock, not a dis
     React.createElement(ReferenceControl, { field: client, onChange() {}, readOnly: true, value: "cedar-house" })
   }));
   assert.match(html, /border-cms-connection-line bg-cms-connection-surface text-cms-text/);
-  assert.match(html, /lucide-lock/);
+  assert.ok(html.includes(renderToStaticMarkup(React.createElement(LockIcon, { "aria-hidden": "true", size: 12 }))));
   // The lock says why, as every read-only value's does.
   assert.match(html, /<span class="sr-only">Set by the site<\/span>/);
   assert.doesNotMatch(html, /role="combobox"|disabled=""/);

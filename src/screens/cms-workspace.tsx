@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Mail } from "lucide-react";
+import { EnvelopeIcon } from "@phosphor-icons/react";
 import { cn } from "../lib/class-names";
 import type { SiteFeature } from "@three-acts/sdk";
 import type { AuthUser } from "@three-acts/sdk/auth";
@@ -777,7 +777,7 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
         collection={collection}
         empty={
           isForms
-            ? { icon: <Mail aria-hidden="true" size={16} />, title: "No submissions yet", description: noSubmissionsDescription(collection) }
+            ? { icon: <EnvelopeIcon aria-hidden="true" size={16} />, title: "No submissions yet", description: noSubmissionsDescription(collection) }
             : undefined
         }
         focusRecordId={focusRecordId}

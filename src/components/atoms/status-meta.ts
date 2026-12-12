@@ -1,4 +1,4 @@
-import { CircleCheck, CircleDot, CircleMinus, CircleX, Clock, EyeOff, PencilLine, type LucideIcon } from "lucide-react";
+import { CheckCircleIcon, ClockIcon, EyeSlashIcon, MinusCircleIcon, PencilLineIcon, RadioButtonIcon, XCircleIcon, type Icon as PhosphorIcon } from "@phosphor-icons/react";
 import type { ListColumnTone, PublishStatus } from "../../cms/types";
 
 /**
@@ -30,11 +30,11 @@ export const statusDescriptions: Record<PublishStatus, string> = {
  * Shape as well as colour: check, pencil, clock and slashed eye stay distinct
  * without colour and in forced-colors mode, where fills and borders flatten.
  */
-export const statusGlyphs: Record<PublishStatus, LucideIcon> = {
-  published: CircleCheck,
-  draft: PencilLine,
-  queued_to_publish: Clock,
-  not_published: EyeOff
+export const statusGlyphs: Record<PublishStatus, PhosphorIcon> = {
+  published: CheckCircleIcon,
+  draft: PencilLineIcon,
+  queued_to_publish: ClockIcon,
+  not_published: EyeSlashIcon
 };
 
 export const LIVE_MARKER_HINT = "A published version is on the site. These changes aren't live until published.";
@@ -57,10 +57,10 @@ export function statusSummary(status: PublishStatus, hasLiveVersion?: boolean): 
  * The same shape-and-colour language for states outside the publish
  * workflow (an order's fulfilment or payment status), keyed by tone.
  */
-export const toneGlyphs: Record<ListColumnTone, LucideIcon> = {
-  success: CircleCheck,
-  pending: Clock,
-  attention: CircleDot,
-  danger: CircleX,
-  neutral: CircleMinus
+export const toneGlyphs: Record<ListColumnTone, PhosphorIcon> = {
+  success: CheckCircleIcon,
+  pending: ClockIcon,
+  attention: RadioButtonIcon,
+  danger: XCircleIcon,
+  neutral: MinusCircleIcon
 };

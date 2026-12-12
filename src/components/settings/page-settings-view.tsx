@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
-import { ExternalLink, Upload } from "lucide-react";
+import { ArrowSquareOutIcon, UploadIcon } from "@phosphor-icons/react";
 import { useClientSiteOrigin } from "../../cms/backend-context";
 import type { CmsField, ImageField, PublishStatus } from "../../cms/types";
 import { applyTitleTemplate, parseSchemaMarkup } from "../../cms/types";
@@ -179,7 +179,7 @@ export function PageSettingsView({
               The URL is a read-only field in the form, not a chip here. */}
           <SettingsHeader
             editor={{ collection, onSave: handleSave, settings }}
-            more={editable ? [{ label: "Import page settings", icon: <Upload aria-hidden="true" className="size-4" />, onSelect: () => guard(() => { if (isDirty) void settings.discard(); setIsImportOpen(true); }) }] : undefined}
+            more={editable ? [{ label: "Import page settings", icon: <UploadIcon aria-hidden="true" className="size-4" />, onSelect: () => guard(() => { if (isDirty) void settings.discard(); setIsImportOpen(true); }) }] : undefined}
             title={pageName || "Untitled page"}
           />
 
@@ -409,7 +409,7 @@ function PageUrlField({ error, path, siteUrl }: { error: string | null; path: st
       <span className="-mt-1 text-ui leading-5 text-cms-subtle" id={hintId}>Set by the site’s code. Open it to see the live page.</span>
       {address ? (
         <a aria-describedby={hintId} className={cn(chipClass, "transition-colors hover:bg-cms-raised hover:text-cms-text", focusRing)} href={address} rel="noreferrer" target="_blank">
-          <ExternalLink aria-hidden="true" className="shrink-0" size={12} />
+          <ArrowSquareOutIcon aria-hidden="true" className="shrink-0" size={12} />
           <span className="truncate">{address}</span>
         </a>
       ) : (

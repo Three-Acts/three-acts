@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Field } from "@base-ui/react/field";
 import { Popover } from "@base-ui/react/popover";
 import { NumberField } from "@base-ui/react/number-field";
-import { ChevronsUpDown, ExternalLink, File as FileIcon, Film, ImageIcon, Link2, Loader2, Lock } from "lucide-react";
+import { ArrowSquareOutIcon, CaretUpDownIcon, FileIcon, FilmStripIcon, ImageIcon, LinkSimpleIcon, LockIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import {
   isReadOnlyField,
@@ -55,7 +55,7 @@ function ReferenceValue({ field, value }: { field: CmsField; value: string }) {
   const label = resolved.kind === "label" ? resolved.label : resolved.kind === "missing" ? `${value} (unavailable)` : value;
   return (
     <>
-      <Link2 aria-hidden="true" className="shrink-0 text-cms-connection" size={13} />
+      <LinkSimpleIcon aria-hidden="true" className="shrink-0 text-cms-connection" size={13} />
       <span className="truncate">{label}</span>
     </>
   );
@@ -84,20 +84,20 @@ export function CellValue({ field, readOnly, value }: { field: CmsField; readOnl
   }
   if (field.type === "video" || field.type === "file" || field.type === "asset") {
     const media = field.type === "video" ? parseVideoValue(value) : field.type === "file" ? parseFileValue(value) : isEmpty(value) ? null : { src: String(value) };
-    const Icon = field.type === "video" ? Film : FileIcon;
+    const Icon = field.type === "video" ? FilmStripIcon : FileIcon;
     if (!media) return <><span className={placeholderTile}><Icon aria-hidden="true" size={12} /></span><span className={empty}>{field.type === "video" ? "Add video" : "Add file"}</span></>;
     return <><span className={iconTile}><Icon aria-hidden="true" size={12} /></span><span className={cn("truncate", tone)}>{fileNameFromMedia(media)}</span></>;
   }
 
   if (isReadOnlyField(field) && isEmpty(value)) return <span className={empty}>—</span>;
   if (field.type === "reference" || (field.type === "text" && field.reference)) {
-    if (isEmpty(value)) return <><span className={cn("flex-1", empty)}>Choose…</span><ChevronsUpDown aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /></>;
+    if (isEmpty(value)) return <><span className={cn("flex-1", empty)}>Choose…</span><CaretUpDownIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={13} /></>;
     return <ReferenceValue field={field} value={String(value)} />;
   }
   if (field.type === "link") {
     return (
       <>
-        <ExternalLink aria-hidden="true" className="shrink-0 text-cms-muted" size={12} />
+        <ArrowSquareOutIcon aria-hidden="true" className="shrink-0 text-cms-muted" size={12} />
         {isEmpty(value) ? <span className={empty}>Add link</span> : <span className={cn("truncate", tone)}>{linkLabel(value ?? "", field)}</span>}
       </>
     );
@@ -163,7 +163,7 @@ export function ListCell({ field, invalid, label, onChange, onImageFile, onKeepF
   if (uploading) {
     return (
       <ListFieldCell>
-        <Loader2 aria-hidden="true" className="shrink-0 animate-spin text-cms-muted" size={13} />
+        <SpinnerGapIcon aria-hidden="true" className="shrink-0 animate-spin text-cms-muted" size={13} />
         <span className="truncate text-cms-muted" role="status">Uploading…</span>
       </ListFieldCell>
     );
@@ -173,7 +173,7 @@ export function ListCell({ field, invalid, label, onChange, onImageFile, onKeepF
     return (
       <ListFieldCell>
         <span className="flex min-w-0 flex-1 items-center gap-1.5"><CellValue field={field} readOnly value={value} /></span>
-        <Lock aria-label="Set by the site" className="shrink-0 text-cms-subtle" size={12} />
+        <LockIcon aria-hidden="true" aria-label="Set by the site" className="shrink-0 text-cms-subtle" size={12} />
       </ListFieldCell>
     );
   }

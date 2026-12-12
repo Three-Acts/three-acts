@@ -1,5 +1,5 @@
 import type { MouseEventHandler, ReactNode } from "react";
-import { Globe } from "lucide-react";
+import { GlobeIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { websiteHost } from "../../lib/format";
 import { Avatar, iconButtonVariants, Skeleton, Tooltip } from "../atoms";
@@ -51,7 +51,7 @@ export function DirectoryCard(props: DirectoryCardProps) {
       {visit ? (
         <Tooltip content={`Visit ${websiteHost(visit)}`}>
           <a aria-label={`Visit ${websiteHost(visit)}`} className={iconButtonVariants({ tone: "bare", size: "sm" })} href={visit} rel="noreferrer" target="_blank">
-            <Globe aria-hidden="true" size={14} />
+            <GlobeIcon aria-hidden="true" size={14} />
           </a>
         </Tooltip>
       ) : null}

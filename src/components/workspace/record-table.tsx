@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactElement } from "react";
 import { shopConfig } from "@three-acts/authoring/commerce";
-import { Check, CircleAlert } from "lucide-react";
+import { CheckIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { discountStatus, discountStatusLabels, discountStatusTones, formatDiscountAmount, type CmsCollectionSummary, type CmsField, type CmsRecord, type ListColumn } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
@@ -198,7 +198,7 @@ export function RecordTable({
                       selected ? "border-cms-accent bg-cms-accent text-cms-accent-ink" : "border-cms-track text-transparent"
                     )}
                   >
-                    <Check size={11} strokeWidth={3} />
+                    <CheckIcon aria-hidden="true" size={11} weight="bold" />
                   </span>
                 </span>
               ) : null}
@@ -333,7 +333,7 @@ function ReferenceCell({ loading, resolved }: { loading: boolean; resolved: Retu
   return (
     <Tooltip content={`No record named "${resolved.value}" exists in the related collection. The saved value is kept.`}>
       <span className="inline-flex max-w-full items-center gap-1.5 align-middle italic text-cms-subtle">
-        <CircleAlert aria-hidden="true" className="shrink-0 text-cms-draft" size={12} />
+        <WarningCircleIcon aria-hidden="true" className="shrink-0 text-cms-draft" size={12} />
         <span className="truncate">{resolved.value}</span>
         <span className="sr-only">(missing reference)</span>
       </span>

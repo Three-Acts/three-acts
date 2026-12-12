@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Form } from "@base-ui/react/form";
-import { Lock } from "lucide-react";
+import { LockIcon } from "@phosphor-icons/react";
 import type { InvitationPreview } from "@three-acts/authoring/agency";
 import type { Session } from "@three-acts/sdk/auth";
 import { ApiRequestError } from "@three-acts/sdk";
@@ -202,7 +202,7 @@ function AcceptForm({
             autoComplete="username"
             className="text-cms-muted"
             readOnly
-            trailing={<Lock aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />}
+            trailing={<LockIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />}
             value={preview.email}
           />
         </FormField>

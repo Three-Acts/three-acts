@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { CheckCircle2, Clock3, Copy, ExternalLink, Loader2, Plus, RefreshCw, Star, Trash2, TriangleAlert, XCircle } from "lucide-react";
+import { ArrowSquareOutIcon, ArrowsClockwiseIcon, CheckCircleIcon, ClockIcon, CopyIcon, PlusIcon, SpinnerGapIcon, StarIcon, TrashIcon, WarningIcon, XCircleIcon } from "@phosphor-icons/react";
 import { normalizeDomainName } from "@three-acts/authoring/cms";
 import { cn } from "../../lib/class-names";
 import { useCmsBackend } from "../../cms/backend-context";
@@ -25,17 +25,17 @@ const toneClass: Record<Tone, string> = {
 };
 
 const toneIcon: Record<Tone, ReactNode> = {
-  success: <CheckCircle2 aria-hidden="true" size={13} />,
-  pending: <Clock3 aria-hidden="true" size={13} />,
-  warning: <TriangleAlert aria-hidden="true" size={13} />,
-  danger: <XCircle aria-hidden="true" size={13} />,
+  success: <CheckCircleIcon aria-hidden="true" size={13} />,
+  pending: <ClockIcon aria-hidden="true" size={13} />,
+  warning: <WarningIcon aria-hidden="true" size={13} />,
+  danger: <XCircleIcon aria-hidden="true" size={13} />,
   muted: null
 };
 
 function StatusText({ children, spinning = false, tone }: { children: ReactNode; spinning?: boolean; tone: Tone }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap", toneClass[tone])}>
-      {spinning ? <Loader2 aria-hidden="true" className="animate-spin" size={13} /> : toneIcon[tone]}
+      {spinning ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={13} /> : toneIcon[tone]}
       {children}
     </span>
   );
@@ -70,7 +70,7 @@ export function PublishingSettings() {
           {/* The wrapper keeps the tooltip reachable while the button is disabled. */}
           <span className="inline-flex">
             <Button disabled={!canRebuild} onClick={rebuild}>
-              <RefreshCw aria-hidden="true" className={cn(running === "rebuild" && "animate-spin")} size={13} />
+              <ArrowsClockwiseIcon aria-hidden="true" className={cn(running === "rebuild" && "animate-spin")} size={13} />
               Rebuild site
             </Button>
           </span>
@@ -159,14 +159,14 @@ export function PublishingSettings() {
   function menuItems(domain: SiteDomain): CardMenuItem[] {
     const items: CardMenuItem[] = [];
     if (!domain.primary) {
-      items.push({ label: "Set as primary domain", icon: <Star size={13} />, disabled: domain.status !== "valid", onSelect: () => void runAction(domain, "primary") });
+      items.push({ label: "Set as primary domain", icon: <StarIcon size={13} />, disabled: domain.status !== "valid", onSelect: () => void runAction(domain, "primary") });
     }
     if (domain.status === "valid") {
-      items.push({ label: "Open in a new tab", icon: <ExternalLink size={13} />, onSelect: () => window.open(`https://${domain.name}`, "_blank", "noopener") });
+      items.push({ label: "Open in a new tab", icon: <ArrowSquareOutIcon size={13} />, onSelect: () => window.open(`https://${domain.name}`, "_blank", "noopener") });
     } else {
-      items.push({ label: "Check DNS again", icon: <RefreshCw size={13} />, onSelect: () => void runAction(domain, "verify") });
+      items.push({ label: "Check DNS again", icon: <ArrowsClockwiseIcon size={13} />, onSelect: () => void runAction(domain, "verify") });
     }
-    items.push({ label: "Remove domain", icon: <Trash2 size={13} />, danger: true, onSelect: () => setRemoving(domain) });
+    items.push({ label: "Remove domain", icon: <TrashIcon size={13} />, danger: true, onSelect: () => setRemoving(domain) });
     return items;
   }
 
@@ -188,7 +188,7 @@ export function PublishingSettings() {
                   rel="noreferrer"
                   target="_blank"
                 >
-                  <ExternalLink aria-hidden="true" className="shrink-0" size={12} />
+                  <ArrowSquareOutIcon aria-hidden="true" className="shrink-0" size={12} />
                   <span className="truncate">{info.stagingUrl}</span>
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
@@ -267,7 +267,7 @@ export function PublishingSettings() {
                   value={newDomain}
                 />
                 <Button disabled={adding} type="submit">
-                  {adding ? <Loader2 aria-hidden="true" className="animate-spin" size={13} /> : <Plus aria-hidden="true" size={13} />}
+                  {adding ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={13} /> : <PlusIcon aria-hidden="true" size={13} />}
                   {adding ? "Adding…" : "Add domain"}
                 </Button>
               </form>
@@ -324,7 +324,7 @@ function DnsRecords({ domain, showName }: { domain: SiteDomain; showName: boolea
                   void navigator.clipboard?.writeText(record.value).then(() => toast.push({ tone: "success", title: "Value copied", duration: 2500 }));
                 }}
               >
-                <Copy aria-hidden="true" size={13} />
+                <CopyIcon aria-hidden="true" size={13} />
               </IconButton>
             </Tooltip>
           </div>

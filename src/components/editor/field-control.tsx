@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, type ComponentProps } from "react";
-import { Calculator, Clock, ExternalLink, Lock, TriangleAlert } from "lucide-react";
+import { ArrowSquareOutIcon, CalculatorIcon, ClockIcon, LockIcon, WarningIcon } from "@phosphor-icons/react";
 import type { ReferenceUse } from "@three-acts/authoring/cms";
 import { cn } from "../../lib/class-names";
 import type {
@@ -40,7 +40,7 @@ function slugUrlPrefix(field: SlugField, siteOrigin: string | undefined) {
 function SlugPreview({ prefix, slug }: { prefix: string; slug: string }) {
   return (
     <div className="flex min-h-6 items-center gap-1.5 overflow-hidden rounded-cms bg-cms-surface px-2 font-mono text-ui text-cms-subtle">
-      <ExternalLink size={12} aria-hidden="true" />
+      <ArrowSquareOutIcon size={12} aria-hidden="true" />
       {/* Prefix and slug are one URL, so they must not be split by a gap. */}
       <span className="truncate">
         {prefix}
@@ -374,7 +374,7 @@ export function FieldControl(props: FieldControlProps) {
     const shown = value || (isSyntheticRecordId ? recordId : "");
     const hint = readOnlyHint(field, fields);
     const computed = isComputedField(field);
-    const HintIcon = computed ? Calculator : Lock;
+    const HintIcon = computed ? CalculatorIcon : LockIcon;
     const slugPrefix = field.type === "slug" && shown ? slugUrlPrefix(field as SlugField, siteOrigin) : undefined;
 
     return (
@@ -455,7 +455,7 @@ export function FieldControl(props: FieldControlProps) {
     const lockedByReferences = Boolean(references?.length);
     const helpId = `${uploadId}-help`;
     const referenceUsesId = `${uploadId}-reference-uses`;
-    const slugLabel = lockedByReferences ? <>{field.label}<Lock aria-hidden="true" className="text-cms-subtle" size={12} /></> : field.label;
+    const slugLabel = lockedByReferences ? <>{field.label}<LockIcon aria-hidden="true" className="text-cms-subtle" size={12} /></> : field.label;
 
     return (
       <FormField descriptionId={field.helpText ? helpId : undefined} error={error} description={field.helpText} label={slugLabel} required={field.required}>
@@ -471,7 +471,7 @@ export function FieldControl(props: FieldControlProps) {
         {liveSlugChanged ? (
           // Static text (it names the live URL, not the one being typed) so it is announced once.
           <div className="flex items-start gap-2 rounded-cms border border-cms-line-strong bg-cms-raised px-2.5 py-2 text-ui text-cms-text" role="status">
-            <TriangleAlert aria-hidden="true" className="mt-0.5 shrink-0 text-cms-draft" size={13} />
+            <WarningIcon aria-hidden="true" className="mt-0.5 shrink-0 text-cms-draft" size={13} />
             <p className="m-0 min-w-0">
               This is live at <span className="break-all font-mono text-cms-muted">{urlPrefix ?? ""}{liveSlug}</span>. Publishing a new slug changes the live URL, and existing links to the old one will break. After publishing, add a redirect from the old path under Site → Redirects.
             </p>
@@ -497,7 +497,7 @@ export function FieldControl(props: FieldControlProps) {
             value={toDateTimeLocal(String(value ?? ""))}
           />
           {/* Firefox keeps its own calendar button, so it shows that instead. */}
-          <Clock aria-hidden="true" className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-cms-text supports-[-moz-appearance:none]:hidden" size={13} />
+          <ClockIcon aria-hidden="true" className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-cms-text supports-[-moz-appearance:none]:hidden" size={13} />
         </div>
       </FormField>
     );

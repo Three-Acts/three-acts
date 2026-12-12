@@ -1,5 +1,5 @@
 import { Field } from "@base-ui/react/field";
-import { CircleAlert, CircleCheck } from "lucide-react";
+import { CheckCircleIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { cn } from "../../../lib/class-names";
 import { parseSchemaMarkup } from "../../../cms/types";
 import { Button, FormField, Input, Textarea } from "../../atoms";
@@ -90,12 +90,12 @@ export function SchemaMarkupField({ onChange, value }: { onChange: (value: strin
             "Optional. Added to this page’s structured data alongside the sitewide markup."
           ) : result.ok ? (
             <>
-              <CircleCheck aria-hidden="true" className="mt-0.5 shrink-0" size={12} />
+              <CheckCircleIcon aria-hidden="true" className="mt-0.5 shrink-0" size={12} />
               Valid JSON-LD · {result.value.length} object{result.value.length === 1 ? "" : "s"}
             </>
           ) : (
             <>
-              <CircleAlert aria-hidden="true" className="mt-0.5 shrink-0" size={12} />
+              <WarningCircleIcon aria-hidden="true" className="mt-0.5 shrink-0" size={12} />
               {result.error}
             </>
           )}

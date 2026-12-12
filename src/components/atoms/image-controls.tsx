@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { DragEvent, KeyboardEvent } from "react";
 import { Popover } from "@base-ui/react/popover";
-import { Image as ImageIcon, Loader2, MoreHorizontal, Plus } from "lucide-react";
+import { DotsThreeIcon, ImageIcon, PlusIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
 import { parseImageGallery, parseImageValue } from "../../cms/types";
 import type { ImageGalleryField, ImageField, ImageValue } from "../../cms/types";
@@ -408,7 +408,7 @@ export function ImageGalleryControl({
           })}
           {Array.from({ length: uploadingTiles }, (_, index) => (
             <li className={cn(tileClass, "grid place-items-center border-cms-line bg-cms-bg")} key={`uploading-${index}`}>
-              <Loader2 aria-hidden="true" className="animate-spin text-cms-text" size={16} />
+              <SpinnerGapIcon aria-hidden="true" className="animate-spin text-cms-text" size={16} />
               <span className="sr-only">Uploading image</span>
             </li>
           ))}
@@ -431,7 +431,7 @@ export function ImageGalleryControl({
                   onClick={() => addInputRef.current?.click()}
                   type="button"
                 >
-                  <Plus aria-hidden="true" size={16} />
+                  <PlusIcon aria-hidden="true" size={16} />
                   {isFileOver ? "Drop to add" : "Add images"}
                 </button>
               )}
@@ -556,7 +556,7 @@ function GalleryTile({
         )}
         {isReplacing ? (
           <span className="absolute inset-0 grid place-items-center bg-cms-bg/80">
-            <Loader2 aria-hidden="true" className="animate-spin text-cms-text" size={16} />
+            <SpinnerGapIcon aria-hidden="true" className="animate-spin text-cms-text" size={16} />
             <span className="sr-only">Uploading replacement</span>
           </span>
         ) : null}
@@ -567,7 +567,7 @@ function GalleryTile({
               <IconButton className="absolute right-1.5 top-1.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-has-[:focus-visible]:opacity-100 data-popup-open:bg-cms-elevated data-popup-open:opacity-100 pointer-coarse:opacity-100" />
             }
           >
-            <MoreHorizontal aria-hidden="true" size={14} />
+            <DotsThreeIcon aria-hidden="true" size={14} />
           </Popover.Trigger>
           <ImageMenuPopup
             accept={accept}
