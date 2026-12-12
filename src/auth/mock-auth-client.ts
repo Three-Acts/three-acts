@@ -73,6 +73,9 @@ export function createMockAuthClient(): MockAuthClient {
   return {
     signIn,
     signUp,
+    async resetPassword() {
+      throw new Error("Shopper password links are available on the connected website.");
+    },
     signOut,
     restore,
     adopt: set,

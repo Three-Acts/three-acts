@@ -7,6 +7,8 @@ export type SettingsViewProps = {
   redirectCollection?: CmsCollectionSummary;
   /** Lets the workspace guard navigation away from unsaved edits. */
   onDirtyChange: (dirty: boolean) => void;
+  /** Identifies the saved settings record in a draft preview. */
+  onSelectionChange?: (id: string | null) => void;
   /** Called after a save/status change so the workspace can refresh summaries (queued counts). */
   onSaved: () => void;
 };

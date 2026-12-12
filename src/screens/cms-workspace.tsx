@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Mail } from "lucide-react";
 import { cn } from "../lib/class-names";
 import type { SiteFeature } from "@three-acts/sdk";
@@ -16,6 +16,7 @@ import { CollectionSidebar, RecordListPane, Toolbar, RecordTable } from "../comp
 import { SiteRail } from "../components/site/site-rail";
 import { SiteTopBar } from "../components/site/site-top-bar";
 import { SitePreview } from "../components/site/site-preview";
+import { preparePreview, type PreviewTarget } from "../components/site/preview-document";
 import type { SiteSwitcherProps } from "../components/site/site-switcher";
 import type { PreviewWidth } from "../components/site/preview-widths";
 import { areaFromHash, areaGroups, areaHash, collectionArea, FORM_SUBMISSIONS_ID, isCollectionArea, landingCollection, SITE_AREAS, type CollectionArea, type SiteArea } from "../components/site/site-areas";
@@ -29,6 +30,7 @@ const CollectionImport = lazy(() => import("../components/import/collection-impo
 const EditorPane = lazy(() => import("./editor-pane"));
 const AssetsView = lazy(() => import("../components/assets/assets-view").then((module) => ({ default: module.AssetsView })));
 const SubmissionPane = lazy(() => import("../components/forms/submission-pane").then((module) => ({ default: module.SubmissionPane })));
+const PaymentRecovery = lazy(() => import("../components/finance/payment-recovery").then((module) => ({ default: module.PaymentRecovery })));
 const PeopleView = lazy(() => import("../components/people/people-view").then((module) => ({ default: module.PeopleView })));
 
 const editorFallback = (
@@ -157,7 +159,7 @@ function skipTo(event: { preventDefault: () => void }, selector: string) {
 
 type WorkspaceScreenProps = Omit<CmsWorkspaceProps, "loadFeatures"> & { features: CmsSiteFeatures };
 
-function WorkspaceScreen({ features: { features, managesShopAccounts, managesAnalytics }, onOpenWorkspace, onSignOut, siteSwitcher, user }: WorkspaceScreenProps) {
+function WorkspaceScreen({ features: { features, managesShopAccounts, managesAnalytics, operations }, onOpenWorkspace, onSignOut, siteSwitcher, user }: WorkspaceScreenProps) {
   const availableAreas = registeredAreas.filter(({ id }) => {
     if (id === "people" && managesShopAccounts === false) return false;
     const feature = areaFeatures[id];
@@ -171,7 +173,11 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
   const hasRecord = useRecordSession(selectHasRecord);
   // The dashboard's "Site settings" opens a site with `#site-settings`.
   const [area, setArea] = useState<SiteArea>(() => openingArea(availableAreas));
-  const [preview, setPreview] = useState<PreviewWidth | null>(null);
+  const [preview, setPreview] = useState<{ width: PreviewWidth; target?: PreviewTarget } | null>(null);
+  const [selectedSettingsId, setSelectedSettingsId] = useState<string | null>(null);
+  const [preparingPreview, setPreparingPreview] = useState(false);
+  const previewRequest = useRef<AbortController | null>(null);
+  const toast = useToast();
   const activeId = useCollections(selectActiveId);
   // The collection last open in each collection area, so the rail reopens it.
   const [lastOpen, setLastOpen] = useState<Partial<Record<CollectionArea, string>>>({});
@@ -217,6 +223,46 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
 
   useEffect(() => showArea(area), [area]);
 
+  useEffect(() => () => previewRequest.current?.abort(), [activeId, area, isSettingsDirty, selectedSettingsId]);
+
+  async function changePreview(width: PreviewWidth | null) {
+    if (!width || preview) {
+      setPreview(width ? { ...preview, width } : null);
+      return;
+    }
+    if (previewRequest.current) return;
+    if (isSettingsDirty) {
+      toast.push({ tone: "error", title: "Save your settings before previewing", description: "The preview uses saved drafts." });
+      return;
+    }
+    const controller = new AbortController();
+    previewRequest.current = controller;
+    setPreparingPreview(true);
+    try {
+      const target = await preparePreview(
+        actions.session.flush,
+        () => views.session(store.get()),
+        Boolean(collectionView && activeCollection && hasPublishWorkflow(activeCollection))
+      );
+      if (controller.signal.aborted) return;
+      const settingsTarget = (area === "pages" || area === "settings") && selectedSettingsId && settingsCollection
+        ? { collectionId: settingsCollection.id, recordId: selectedSettingsId }
+        : undefined;
+      setPreview({ width, target: settingsTarget ?? target });
+    } catch {
+      if (!controller.signal.aborted) {
+        toast.push({
+          tone: "error", emphasis: "tinted", title: "Couldn’t open the preview",
+          description: "Save or resolve the open record, then try again. Your editor is still open.",
+          duration: 8000
+        });
+      }
+    } finally {
+      previewRequest.current = null;
+      setPreparingPreview(false);
+    }
+  }
+
   function handleAreaChange(next: SiteArea) {
     if (next === area || !availableAreas.some(({ id }) => id === next)) return;
     guard(() => {
@@ -241,6 +287,21 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
     onNewSite: siteSwitcher.onNewSite && (() => guard(() => siteSwitcher.onNewSite?.())),
     onAllWorkspaces: siteSwitcher.onAllWorkspaces && (() => guard(() => siteSwitcher.onAllWorkspaces?.()))
   };
+
+  function renderTopBar(pageControls?: ReactNode) {
+    return (
+      <SiteTopBar
+        onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined}
+        onPreviewChange={(width) => void changePreview(width)}
+        onSignOut={handleSignOutRequest}
+        pageControls={pageControls}
+        preparingPreview={preparingPreview}
+        preview={preview?.width ?? null}
+        switcher={guardedSwitcher}
+        user={user}
+      />
+    );
+  }
 
   return (
     <SitePublishingProvider beforePublish={handleBeforePublish} onPublished={handlePublished}>
@@ -273,16 +334,8 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
       <ErrorToasts />
       <NoticeToasts />
       <BulkIssueToast />
-      <SiteTopBar
-        onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined}
-        onPreviewChange={setPreview}
-        onSignOut={handleSignOutRequest}
-        preview={preview}
-        switcher={guardedSwitcher}
-        user={user}
-      />
-      {preview ? <SitePreview width={preview} /> : null}
-      {/* Hidden rather than unmounted in preview, so unsaved edits survive a look at the site. */}
+      {preview ? <SitePreview renderTopBar={renderTopBar} target={preview.target} width={preview.width} /> : renderTopBar()}
+      {/* Keep the editor mounted to preserve selection, scroll and undo state. */}
       <div className="flex min-h-0 flex-1" hidden={preview !== null}>
         <SiteRail active={area} items={availableAreas} onSelect={handleAreaChange} />
         {collectionView ? <Sidebar area={area} /> : null}
@@ -309,6 +362,7 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
                 key={`${settingsCollection.id}-${settingsRevision}`}
                 onDirtyChange={setSettingsDirty}
                 onSaved={actions.collections.refresh}
+                onSelectionChange={setSelectedSettingsId}
               />
             ) : (
               <SiteSettingsView
@@ -317,6 +371,7 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
                 key={`${settingsCollection.id}-${settingsRevision}`}
                 onDirtyChange={setSettingsDirty}
                 onSaved={actions.collections.refresh}
+                onSelectionChange={setSelectedSettingsId}
                 redirectCollection={redirectRulesCollection}
               />
             )}
@@ -337,6 +392,9 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
                 selectedRecordId ? "hidden w-72 shrink-0 xl:flex" : "min-w-0 flex-1"
               )}
             >
+              {operations === true && activeCollection.id === "orders" && !selectedRecordId ? (
+                <Suspense fallback={null}><PaymentRecovery /></Suspense>
+              ) : null}
               {selectedRecordId ? <ListPane collection={activeCollection} /> : <CollectionView collection={activeCollection} />}
             </section>
 

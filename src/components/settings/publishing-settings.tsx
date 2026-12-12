@@ -204,15 +204,18 @@ export function PublishingSettings() {
               ) : stagingStatus === "live" ? (
                 <StatusText tone="success">Live</StatusText>
               ) : (
-                <StatusText tone="muted">{info.connected ? "Not published yet" : "Not connected"}</StatusText>
+                <StatusText tone="muted">{info.connected ? "No verified publication" : "Not connected"}</StatusText>
               )}
             </Fact>
             <Fact label="Last published">
-              <span className="tabular-nums">{lastPublishText(info.lastPublish)}</span>
+              <span className="tabular-nums">{info.connected && !info.lastPublish ? "Unconfirmed" : lastPublishText(info.lastPublish)}</span>
             </Fact>
           </FactList>
         </EditorSection>
 
+        {info.managesDomains === false ? (
+          <EditorSection title="Production"><p>Contact a workspace administrator to change domains.</p></EditorSection>
+        ) : (
         <EditorSection title="Production">
           <p className="m-0 mb-4 text-ui text-cms-muted">
             Add a domain you own to publish the site at your own address. It’s added to Vercel for you, and every publish updates it too.
@@ -271,6 +274,7 @@ export function PublishingSettings() {
             </div>
           )}
         </EditorSection>
+        )}
       </ScrollArea>
 
       <ConfirmDialog

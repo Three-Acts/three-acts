@@ -50,7 +50,7 @@ export function mockDeployConfigured(): boolean {
 /**
  * `onLive` runs whenever a lookup reports READY, with the time the live
  * deployment (the newest READY one, which the domains serve) was made: the
- * API collects deleted assets' files then (apps/api/api/deploy-status.ts).
+ * API collects deleted assets' files when deployment is confirmed.
  */
 export function createMockPublishing(countPublished: () => { records: number; pages: number }, onLive: (createdAt: number) => void = () => {}): CmsPublishingAdapter {
   const domains: MockDomain[] = [

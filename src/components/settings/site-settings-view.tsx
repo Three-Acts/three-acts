@@ -62,6 +62,7 @@ export function SiteSettingsView({
   collection,
   onDirtyChange,
   onSaved,
+  onSelectionChange,
   redirectCollection
 }: SettingsViewProps & { analyticsEnabled?: boolean }) {
   const { data } = useCmsBackend();
@@ -77,6 +78,11 @@ export function SiteSettingsView({
   const [pendingSection, setPendingSection] = useState<SettingsSection | null>(null);
   // Each provider's ID while the provider is switched, so a GA4 ID never ends up under Plausible.
   const idByProvider = useRef<Record<string, string>>({});
+
+  useEffect(() => {
+    onSelectionChange?.(lastSaved?.id ?? null);
+    return () => onSelectionChange?.(null);
+  }, [lastSaved?.id, onSelectionChange]);
 
   // General's hook remains mounted while another section is visible. Aggregate
   // its draft with the nested editor instead of letting two hooks overwrite the

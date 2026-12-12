@@ -105,7 +105,7 @@ async function putAsset(target: Extract<PreparedAssetUpload, { mode: "direct" }>
 }
 
 /**
- * Backend that talks to `apps/api/api/cms/*` (see `cmsApiPaths` in
+ * Backend that talks to the platform’s `/api/cms/*` endpoints (see `cmsApiPaths` in
  * `@three-acts/authoring/cms`) through the injected `apiFetch`, which already
  * attaches the bearer token, the timeout and the envelope parsing. Failures
  * arrive as `ApiRequestError` and are mapped onto `CmsError` codes here so the
@@ -161,9 +161,9 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
         return cmsRequest<ImportUpdateResult>(cmsApiPaths.import(collectionId), jsonInit(body));
       },
 
-      publishQueued(collectionId?: string) {
-        const body: PublishBody = { collectionId };
-        return cmsRequest<{ published: number }>(cmsApiPaths.publish(), jsonInit(body));
+      publishQueued(collectionId?: string, reviewed?: PublishBody["reviewed"]) {
+        const body: PublishBody = { collectionId, reviewed };
+        return cmsRequest<{ published: number; revision?: string }>(cmsApiPaths.publish(), jsonInit(body));
       },
 
       setPublishStatus(collectionId: string, recordIds: string[], status: Exclude<PublishStatus, "published">) {
@@ -229,8 +229,8 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
       removeDomain(name: string) {
         return cmsRequest<SitePublishing>(cmsApiPaths.domain(name), { method: "DELETE" });
       },
-      deploy() {
-        return cmsRequest<SiteDeployTrigger>(cmsApiPaths.deploy(), { method: "POST" });
+      deploy(revision?: string) {
+        return cmsRequest<SiteDeployTrigger>(cmsApiPaths.deploy(), revision ? jsonInit({ revision }) : { method: "POST" });
       },
       deployStatus(query: SiteDeployStatusQuery) {
         const params = new URLSearchParams(Object.entries(query).filter((entry): entry is [string, string] => typeof entry[1] === "string"));

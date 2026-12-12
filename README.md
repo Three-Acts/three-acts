@@ -46,6 +46,14 @@ npm run dev
 
 Use the platform API origin for REST mode. Source's environment contains public settings only. Keep database, storage, mail and deployment credentials in the API environment.
 
+## Preview a draft
+
+Click the play icon while editing a record. Source waits for pending record saves. Save page or site settings first. The preview opens the selected record on the website, using the latest saved editorial data. The middle of the top bar contains a page picker for static and CMS pages and an icon to reload the preview. Changing the device width reuses the render. Click the play icon again to resume editing.
+
+In REST mode, preview uses the authenticated API and a private renderer running the website's Web checkout. A missing renderer shows a setup message. The **Visit** action on a website card still opens the live address. Mock mode shows a labelled example wireframe.
+
+Configure a unique server secret on the API and renderer, then run `npm run preview:drafts` from the website checkout. The Source application needs only its usual API connection. [Renderer setup](https://github.com/Three-Acts/three-acts-web/blob/main/docs/draft-preview.md) · [API settings](https://github.com/Three-Acts/three-acts-api/blob/main/docs/cms/saved-preview.md)
+
 ## Verify
 
 ```sh
@@ -80,7 +88,9 @@ npm run test:browser -- article-workflow
 
 The second command runs one matching script. The runner uses `CMS_URL` at `http://localhost:5194` and `API_URL` at `http://localhost:5195` by default. Screenshots and failure frames go to `output/browser-suite/`.
 
-CI runs the full browser suite against `three-acts-api` on `main` by default. Set the Source repository variable `THREE_ACTS_API_REF` to pin a compatible API revision, or use the workflow's manual `api_ref` input to verify an API candidate.
+With the Web renderer connected to the disposable API, `npm run test:browser -- draft-preview` also checks the editor-to-website workflow, sandbox, toolbar layout and public isolation.
+
+CI runs the standard browser suite against `three-acts-api` on `main` by default. Set the Source repository variable `THREE_ACTS_API_REF` to pin a compatible API revision, or use the workflow's manual `api_ref` input to verify an API candidate.
 
 ## Deploy the app
 

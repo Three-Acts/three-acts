@@ -1,0 +1,86 @@
+// Opt-in. Run against a disposable API, Source and the Web draft renderer.
+async page => {
+  const env = page.cmsAuditEnv;
+  const ctx = await page.context().browser().newContext({ viewport: { width: 1440, height: 950 } });
+  const p = await ctx.newPage();
+  const slug = 'preview-' + Date.now();
+  const title = 'A weekend in the Cape Winelands';
+  const results = [];
+  const check = (ok, label) => {
+    if (!ok) throw new Error(label);
+    results.push('PASS ' + label);
+  };
+  const requests = [];
+  p.on('request', request => {
+    if (request.url().endsWith('/api/cms/preview')) requests.push(request.postDataJSON());
+    if (request.url().endsWith('/api/cms/publish')) requests.push('publish');
+  });
+  const button = name => p.getByRole('button', { name, exact: true });
+  const frame = p.frameLocator('iframe');
+  const articles = env.api + '/api/cms/collections/articles/records';
+  let headers;
+  try {
+    ({ headers } = await env.signIn(p));
+    await env.openCollection(p, 'Articles');
+    await button('New Article').click();
+    const field = name => p.getByRole('textbox', { name, exact: true });
+    await field('Title').fill('First version');
+    await field('Slug').fill(slug);
+    await field('Excerpt').fill('From the mountain passes of Stellenbosch to the orchards of Franschhoek, a few favourite stops along the way.');
+    await p.locator('[contenteditable="true"]').first().fill('We took the old road out of town before sunrise. By the time we reached the pass, the first light had reached the vineyards.');
+    await field('Title').fill(title);
+    const response = p.waitForResponse(res => res.url().endsWith('/api/cms/preview'), { timeout: 25000 });
+    await button('Preview').click();
+    const first = await response;
+    if (!first.ok()) throw new Error('Preview returned ' + first.status() + ' ' + (await first.json()).error?.code);
+    const data = (await first.json()).data;
+    check(data.path === '/blog/' + slug, 'opens the newly saved article on its own Web route');
+    await frame.locator('h1').filter({ hasText: title }).waitFor({ timeout: 7000 });
+    check(await frame.locator('style').count() > 0, 'renders website styles and the latest title');
+    check(await frame.locator('script, iframe, a[href]').count() === 0 && await p.locator('iframe').getAttribute('sandbox') === '', 'renders a read-only sandbox');
+    const header = p.locator('header').first();
+    const picker = header.getByRole('combobox', { name: 'Preview page' });
+    const refresh = header.getByRole('button', { name: 'Refresh preview' });
+    const checkBar = async () => {
+      const [bar, select, icon, canvas] = await Promise.all([header, picker, refresh, p.locator('iframe')].map(item => item.boundingBox()));
+      check(bar.height === 40 && canvas.y === bar.y + bar.height, 'preview starts immediately below the 40px top bar');
+      check(Math.abs((select.x + icon.x + icon.width) / 2 - bar.width / 2) < 1 && select.y === icon.y, 'page picker and refresh share the centre of the top bar');
+    };
+    await checkBar();
+    await p.screenshot({ path: env.out + '/draft-desktop.png' });
+    await p.getByLabel('Tablet, 768 px', { exact: true }).first().click();
+    await p.locator('iframe[title$="768 px"]').waitFor();
+    await checkBar();
+    await p.screenshot({ path: env.out + '/draft-tablet.png' });
+    await p.getByLabel('Mobile, 390 px', { exact: true }).first().click({ timeout: 4000 });
+    await p.locator('iframe[title$="390 px"]').waitFor();
+    check(requests.length === 1, 'resizes without rebuilding the preview');
+    await checkBar();
+    await p.screenshot({ path: env.out + '/draft-mobile.png' });
+    await p.setViewportSize({ width: 1024, height: 800 });
+    await checkBar();
+    await p.getByRole('combobox', { name: 'Preview page' }).click({ timeout: 5000 });
+    await p.getByRole('option', { name: '/blog', exact: true }).click({ timeout: 5000 });
+    await frame.locator('body').filter({ hasText: title }).waitFor({ timeout: 25000 });
+    check(requests.at(-1).path === '/blog' && requests.at(-1).target?.recordId === requests[0].target.recordId,
+      'the page picker shows the same unpublished article on the journal index');
+    await button('Refresh preview').click();
+    await frame.locator('body').filter({ hasText: title }).waitFor({ timeout: 25000 });
+    check(requests.length === 3, 'refresh requests a fresh snapshot');
+    await button('Back to editing').click();
+    check(await field('Title').inputValue() === title, 'keeps the editor open with the saved value');
+    await field('Title').fill('After the harvest');
+    await button('Preview').click();
+    await frame.locator('h1').filter({ hasText: 'After the harvest' }).waitFor({ timeout: 25000 });
+    check(requests.length === 4, 'rebuilds with new edits after returning from preview');
+    const publicResult = await p.request.get(env.api + '/api/content/collections/articles/records');
+    check(publicResult.ok() && !(await publicResult.text()).includes(slug) && !requests.includes('publish'), 'does not publish or expose the private draft');
+    return { results: results.join('\n') };
+  } finally {
+    if (headers) {
+      const rows = (await (await p.request.get(articles, { headers })).json()).data?.records ?? [];
+      for (const row of rows.filter(r => r.values.slug === slug)) await p.request.delete(articles + '/' + row.id, { headers });
+    }
+    await ctx.close();
+  }
+}
