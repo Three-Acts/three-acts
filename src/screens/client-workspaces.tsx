@@ -2,9 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AuthUser } from "@three-acts/sdk/auth";
 import type { WorkspaceCapabilities } from "@three-acts/authoring/agency";
 import { ApiRequestError } from "@three-acts/sdk";
+import { editorGeneration, isEditorLocked } from "../auth/editor-lock";
 import { CmsBackendProvider } from "../cms/backend-context";
+import { listenForAccessChecks, suspendManagement, useDashboardAgency } from "../cms/dashboard-access";
 import type { ResolvedCmsBackend } from "../cms/resolve-backend";
-import { WORKSPACES_PATH, sitePath, workspacePath, workspaceRoute } from "../cms/workspace-paths";
+import { WORKSPACES_PATH, sitePath, workspacePath, workspaceRoute, workspaceTabPath } from "../cms/workspace-paths";
 import { ToastProvider } from "../components/atoms";
 import type { LeaveGuard, Navigate } from "../components/dashboard";
 import { CmsWorkspace } from "./cms-workspace";
@@ -20,7 +22,7 @@ const OPEN_ONLY: WorkspaceCapabilities = { open: true, manageSites: false, manag
 async function loadDirectory(cms: ResolvedCmsBackend, signal: AbortSignal): Promise<WorkspaceDirectory> {
   const [me, workspaces] = await Promise.allSettled([cms.agency.me(), cms.agency.workspaces()]);
   const storeOff = [me, workspaces].some(
-    (result) => result.status === "rejected" && result.reason instanceof ApiRequestError && result.reason.code === "agency_unavailable"
+    (result) => result.status === "rejected" && result.reason instanceof ApiRequestError && result.reason.status === 404 && result.reason.code === "agency_unavailable"
   );
   if (storeOff) {
     try {
@@ -35,36 +37,79 @@ async function loadDirectory(cms: ResolvedCmsBackend, signal: AbortSignal): Prom
   return { status: "ready", me: known, workspaces: workspaces.value };
 }
 
+/** Opening a site is scoped by immutable key, slug and user. Background
+ * directory reads must not replace the connection beneath a dirty draft. */
+function useSiteConnection(
+  cms: ResolvedCmsBackend,
+  editorId: string,
+  key: string | undefined,
+  slug: string | undefined,
+  updateWorkspaces: (change: (current: DirectoryWorkspace[]) => DirectoryWorkspace[]) => void
+) {
+  const connection = useMemo(() => key && slug ? cms.openSite({ key }, { slug }, editorId) : null, [key, slug, cms, editorId]);
+  const onSiteAddress = useCallback((origin: string | null) => {
+    updateWorkspaces((items) => items.map((entry) => entry.key === key ? {
+      ...entry, sites: entry.sites.map((item) => item.slug === slug ? { ...item, siteUrl: origin ?? undefined } : item)
+    } : entry));
+  }, [key, slug, updateWorkspaces]);
+  return { connection, onSiteAddress };
+}
+
 export function ClientWorkspaces({
   cms,
   initialNotice,
+  onScopeChange,
   onSignOut,
   user
 }: {
   cms: ResolvedCmsBackend;
   /** A toast to show once the dashboard opens, e.g. after accepting an invitation. */
   initialNotice?: DashboardNotice;
+  onScopeChange?: (scope: { key: string; site?: string } | undefined) => void;
   onSignOut: () => Promise<void>;
   user: AuthUser;
 }) {
   const [directory, setDirectory] = useState<WorkspaceDirectory>({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
+  const [refreshFailed, setRefreshFailed] = useState(false);
+  const request = useRef<AbortController | null>(null);
+  const refused = useRef(false);
   const [route, setRoute] = useState(() => workspaceRoute(window.location.pathname));
   const [notice, setNotice] = useState<DashboardNotice | undefined>(initialNotice);
   const [restoreFocus, setRestoreFocus] = useState(false);
 
-  useEffect(() => {
+  const refresh = useCallback(() => {
+    if (isEditorLocked()) return;
+    request.current?.abort();
     const controller = new AbortController();
-    void loadDirectory(cms, controller.signal).then(
-      (loaded) => {
-        if (!controller.signal.aborted) setDirectory(loaded);
-      },
-      () => {
-        if (!controller.signal.aborted) setDirectory({ status: "error" });
-      }
-    );
-    return () => controller.abort();
-  }, [attempt, cms]);
+    const generation = editorGeneration();
+    request.current = controller;
+    void loadDirectory(cms, controller.signal).then((loaded) => {
+      if (controller.signal.aborted || generation !== editorGeneration() || isEditorLocked()) return;
+      const suspend = refused.current;
+      if (loaded.status === "ready") refused.current = false;
+      setRefreshFailed(loaded.status === "error");
+      setDirectory((current) => {
+        if (current.status !== "ready" || loaded.status === "ready") return loaded;
+        return suspend ? suspendManagement(current) : current;
+      });
+    });
+  }, [cms]);
+
+  const refreshAfterRefusal = useCallback(() => {
+    if (refused.current || isEditorLocked()) return;
+    refused.current = true;
+    refresh();
+  }, [refresh]);
+  const agency = useDashboardAgency(cms.agency, refreshAfterRefusal);
+
+  useEffect(() => {
+    refresh();
+    const stop = listenForAccessChecks(refresh, refreshAfterRefusal);
+    return () => {
+      request.current?.abort();
+      stop();
+    };
+  }, [refresh, refreshAfterRefusal]);
 
   // A tab with unsaved changes (Settings) holds every move inside the dashboard until the person decides.
   const leaveGuard = useRef<LeaveGuard | null>(null);
@@ -107,15 +152,23 @@ export function ClientWorkspaces({
 
   const workspaces = directory.status === "ready" ? directory.workspaces : undefined;
   const workspaceSlug = route.type === "workspace" || route.type === "editor" ? route.workspaceSlug : undefined;
-  const workspace = workspaceSlug ? workspaces?.find(({ slug }) => slug === workspaceSlug) : undefined;
+  // After the first lookup, bind the open route to its immutable workspace.
+  // A rename elsewhere must not hand a draft to whoever now holds the slug.
+  const [bound, setBound] = useState<{ slug: string; key: string }>();
+  const workspace = workspaceSlug ? workspaces?.find((entry) =>
+    bound?.slug === workspaceSlug ? entry.key === bound.key : entry.slug === workspaceSlug) : undefined;
+  if (workspace && bound?.slug !== workspace.slug) setBound({ slug: workspace.slug, key: workspace.key });
+  if (!workspaceSlug && bound) setBound(undefined);
   const site = route.type === "editor" ? workspace?.sites.find(({ slug }) => slug === route.siteSlug) : undefined;
+  const key = workspace?.key;
+  const siteSlug = site?.slug;
 
   // An address that doesn't lead anywhere (deleted, renamed, no access) falls
   // back to the nearest page that exists. The route changes while rendering,
   // so the missing page never paints; the address bar follows in the effect.
   const [fallbackAddress, setFallbackAddress] = useState<{ href: string }>();
   const me = directory.me;
-  const fallback: { href: string; notice: DashboardNotice } | undefined = !workspaces ? undefined
+  const fallback: { href: string; notice: DashboardNotice } | undefined = !workspaces || isEditorLocked() ? undefined
     : route.type === "invalid" || (workspaceSlug && !workspace) ? { href: WORKSPACES_PATH, notice: "workspace-unavailable" }
     : (route.type === "team" && !me?.capabilities.viewTeam) || (route.type === "settings" && !me?.capabilities.viewSettings) ? { href: WORKSPACES_PATH, notice: "page-unavailable" }
     : route.type === "editor" && workspace && !site ? { href: workspacePath(workspace.slug), notice: "site-unavailable" }
@@ -124,14 +177,16 @@ export function ClientWorkspaces({
     setRoute(workspaceRoute(fallback.href));
     setNotice(fallback.notice);
     setFallbackAddress({ href: fallback.href });
+  } else if (workspace && workspace.slug !== workspaceSlug && !isEditorLocked() && (route.type === "workspace" || route.type === "editor")) {
+    setRoute({ ...route, workspaceSlug: workspace.slug });
+    const href = route.type === "editor" ? sitePath(workspace.slug, route.siteSlug) : workspaceTabPath(workspace.slug, route.tab);
+    setFallbackAddress({ href });
   }
   useEffect(() => {
     if (!fallbackAddress) return;
     window.history.replaceState(null, "", fallbackAddress.href);
     shownPath.current = fallbackAddress.href;
   }, [fallbackAddress]);
-
-  const connection = useMemo(() => workspace && site ? cms.openSite(workspace, site, user.id) : null, [workspace, site, cms, user.id]);
 
   function selectSite(slug: string, siteSlug: string): void {
     // Keep the browser's Back entry for the workspace. The editor already
@@ -145,11 +200,15 @@ export function ClientWorkspaces({
   const updateWorkspaces = useCallback((change: (current: DirectoryWorkspace[]) => DirectoryWorkspace[]) => {
     setDirectory((current) => current.status === "ready" ? { ...current, workspaces: change(current.workspaces) } : current);
   }, []);
+  const { connection, onSiteAddress } = useSiteConnection(cms, user.id, key, siteSlug, updateWorkspaces);
   const noticeShown = useCallback(() => setNotice(undefined), []);
+  useEffect(() => {
+    onScopeChange?.(key ? { key, site: siteSlug } : undefined);
+  }, [key, siteSlug, onScopeChange]);
 
   if (connection && workspace && site) {
     return (
-      <CmsBackendProvider key={sitePath(workspace.slug, site.slug)} {...connection} site={site} workspace={workspace}>
+      <CmsBackendProvider key={sitePath(workspace.key, site.slug)} {...connection} site={site} workspace={workspace} onSiteAddress={onSiteAddress}>
         <CmsWorkspace
           loadFeatures={connection.loadFeatures}
           onOpenWorkspace={() => {
@@ -173,16 +232,17 @@ export function ClientWorkspaces({
   return (
     <ToastProvider>
       <WorkspacesDashboard
-        agency={cms.agency}
+        agency={agency}
         directory={directory}
         navigate={navigate}
         notice={notice}
         onLeaveGuard={setLeaveGuard}
         onNoticeShown={noticeShown}
         onRetry={() => {
-          setDirectory((current) => ({ status: "loading", me: current.me }));
-          setAttempt((count) => count + 1);
+          setDirectory((current) => current.status === "ready" ? current : { status: "loading", me: current.me });
+          refresh();
         }}
+        refreshFailed={refreshFailed && directory.status === "ready"}
         onSignOut={onSignOut}
         updateWorkspaces={updateWorkspaces}
         tab={route.type === "team" || route.type === "settings" ? route.type : undefined}

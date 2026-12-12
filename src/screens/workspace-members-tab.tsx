@@ -1,9 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowsClockwiseIcon, CopyIcon, PencilLineIcon, PlusIcon, TrashIcon, UserCircleIcon } from "@phosphor-icons/react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { PencilLineIcon, PlusIcon, TrashIcon, UserCircleIcon } from "@phosphor-icons/react";
 import type { InvitationView, MembersView, MemberView, WorkspaceRole } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
-import { copyText } from "../lib/copy-text";
-import { emailInitials } from "../lib/format";
 import { Button, ConfirmDialog } from "../components/atoms";
 import {
   CardMenu,
@@ -32,11 +30,11 @@ import {
   type RoleMenuAnchor,
   type RoleOption
 } from "../components/dashboard";
-import { relativeTime } from "../components/dashboard/notification-text";
+import { InvitationRow } from "../components/dashboard/invitation-row";
+import { useMemberFocus } from "../components/dashboard/use-member-focus";
+import { useMemberList } from "../components/dashboard/use-member-list";
 import { WORKSPACES_PATH } from "../cms/workspace-paths";
 import type { DirectoryWorkspace } from "./workspaces-dashboard";
-
-type MembersState = { status: "loading" } | { status: "error" } | { status: "ready"; view: MembersView };
 
 type WorkspaceMembersTabProps = {
   agency: AgencyClient;
@@ -57,32 +55,21 @@ function matches(query: string, ...terms: (string | undefined)[]) {
  * admins invite, change roles and remove people; editors only look.
  */
 export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace }: WorkspaceMembersTabProps) {
-  const { toast, settled, failed } = useActionToasts();
-  const invitationToasts = useInvitationToasts();
-  const [state, setState] = useState<MembersState>({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
+  const { key, name: workspaceName, capabilities } = workspace;
+  const { manageMembers: manage, invite: canInvite } = capabilities;
+  const { toast, settled, failed } = useActionToasts(`${manage}:${canInvite}`);
+  const invitationToasts = useInvitationToasts(agency, canInvite);
+  const read = useCallback(() => agency.members(key), [agency, key]);
+  const { state, update: setState, reload } = useMemberList(read, capabilities);
   const [query, setQuery] = useState("");
-  const invite = useDialog();
-  const remove = useDialog<MemberView>();
-  const revoke = useDialog<InvitationView>();
+  const invite = useDialog(canInvite);
+  const remove = useDialog<MemberView>(manage);
+  const revoke = useDialog<InvitationView>(canInvite);
   const [roleFor, setRoleFor] = useState<MemberView>();
   const rows = useRef(new Map<string, { row?: HTMLDivElement | null; role?: HTMLDivElement | null }>());
-  const { key, name: workspaceName } = workspace;
-  const manage = workspace.capabilities.manageMembers;
-  const canInvite = workspace.capabilities.invite;
+  if (!manage && roleFor) setRoleFor(undefined);
 
-  useEffect(() => {
-    let current = true;
-    agency.members(key).then(
-      (view) => current && setState({ status: "ready", view }),
-      () => current && setState({ status: "error" })
-    );
-    return () => {
-      current = false;
-    };
-  }, [agency, attempt, key]);
-
-  const view = state.status === "ready" ? state.view : undefined;
+  const view = useMemo(() => state.status !== "ready" ? undefined : canInvite ? state.view : { ...state.view, invitations: undefined }, [canInvite, state]);
 
   /** The picker opens under the row's role cell. */
   const roleAnchor = useMemo<RoleMenuAnchor | null>(() => {
@@ -119,14 +106,6 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
     onMemberCount(next.members.length);
   }
 
-  async function reload() {
-    try {
-      show(await agency.members(key));
-    } catch {
-      // The change went through; the table catches up on the next visit.
-    }
-  }
-
   async function changeRole(member: MemberView, role: WorkspaceRole) {
     const title = `${member.name}’s role couldn’t be changed`;
     try {
@@ -157,21 +136,9 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
       const sent = await agency.resendInvitation(invitation.id);
       settled(title);
       invitationToasts.resent(invitation.email, sent);
-      void reload();
+      reload();
     } catch (error) {
       failed(title, error, () => void resend(invitation));
-    }
-  }
-
-  async function copyInvitationLink(invitation: InvitationView) {
-    const title = "The invitation link couldn’t be copied";
-    try {
-      const link = await agency.invitationLink(invitation.id);
-      settled(title);
-      if (await copyText(link)) toast.push({ tone: "success", title: "Invitation link copied", description: `Only ${invitation.email} can use it.`, duration: 4000 });
-      else toast.push({ tone: "error", emphasis: "tinted", title, description: `Select and copy it: ${link}` });
-    } catch (error) {
-      failed(title, error, () => void copyInvitationLink(invitation));
     }
   }
 
@@ -179,6 +146,7 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
     const title = `The invitation to ${invitation.email} couldn’t be revoked`;
     try {
       await agency.revokeInvitation(invitation.id);
+      invitationToasts.dismissLink(invitation.id);
       settled(title);
       setState((current) => current.status === "ready"
         ? { status: "ready", view: { ...current.view, invitations: current.view.invitations?.filter(({ id }) => id !== invitation.id) } }
@@ -195,9 +163,15 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
   const nothingMatches = Boolean(view && !empty && !members.length && !invitations.length);
   const note = view ? agencyAdminsNote(view) : undefined;
 
+  const inviteNote = manage ? "Ask the agency team to invite people." : "Ask a workspace admin to invite people.";
+  const focus = useMemberFocus([
+    ...members.filter((member) => manage && !member.isYou).map((person) => person.id),
+    ...invitations.map((invitation) => invitation.id)
+  ], canInvite);
+
   // The header's button is text only; the empty state's leads with a plus.
   const inviteButton = (where: "header" | "empty") => (
-    <Button className="px-2" disabled={state.status === "loading"} onClick={() => invite.show()} variant="primary">
+    <Button className="px-2" disabled={state.status === "loading"} onClick={() => invite.show()} ref={where === "header" ? focus.invite : undefined} variant="primary">
       {where === "empty" ? <PlusIcon aria-hidden="true" size={13} /> : null}Invite
     </Button>
   );
@@ -210,15 +184,14 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
         kind="tab"
         mark={{ name: workspaceName, src: workspace.logoUrl }}
         search={state.status === "error" || empty ? undefined : { label: "Find a person", placeholder: "Find a person", query, onQuery: setQuery, disabled: state.status === "loading" }}
+        status={canInvite ? undefined : inviteNote}
         title="Members"
+        titleRef={focus.heading}
       />
 
       {state.status === "error" ? (
         <EmptyState
-          action={<Button onClick={() => {
-            setState({ status: "loading" });
-            setAttempt((count) => count + 1);
-          }}>Try again</Button>}
+          action={<Button onClick={reload}>Try again</Button>}
           description="Check your connection and try again. Nothing you’ve saved is affected."
           icon="warning-circle"
           title="Members couldn’t load"
@@ -226,9 +199,9 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
       ) : view && empty ? (
         <EmptyState
           action={canInvite ? inviteButton("empty") : undefined}
-          description={noMembersCopy(view)}
+          description={canInvite ? noMembersCopy(view) : note ?? inviteNote}
           icon="users-three-20"
-          title="Invite the client’s team"
+          title={canInvite ? "Invite the client’s team" : "No members yet"}
         />
       ) : nothingMatches ? (
         <EmptyState action={<Button onClick={() => setQuery("")}>Clear search</Button>} description={<>Nothing matches “{query.trim()}”. Search by a name or an email address.</>} icon="magnifying-glass" title="No matching people" />
@@ -249,6 +222,7 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
                         { label: `Remove from ${workspaceName}…`, icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => remove.show(member) }
                       ]}
                       label={`${member.name} actions`}
+                      triggerRef={focus.trigger(member.id)}
                     />
                   ) : null}
                   detail={lastActiveLabel(member.lastActiveAt)}
@@ -268,24 +242,14 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
                 />
               ))}
               {invitations.map((invitation) => (
-                <MemberRow
-                  actions={(
-                    <CardMenu
-                      items={[
-                        { label: "Resend invitation", icon: <ArrowsClockwiseIcon aria-hidden="true" size={13} />, onSelect: () => void resend(invitation) },
-                        { label: "Copy invitation link", icon: <CopyIcon aria-hidden="true" size={13} />, onSelect: () => void copyInvitationLink(invitation) },
-                        { label: "Revoke invitation…", icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => revoke.show(invitation) }
-                      ]}
-                      label={`Invitation to ${invitation.email} actions`}
-                    />
-                  )}
-                  avatar={emailInitials(invitation.email)}
+                <InvitationRow
                   detail="—"
+                  invitation={invitation}
                   key={invitation.id}
-                  name={invitation.email}
-                  role={roleLabel(invitation.role)}
-                  secondary={invitation.invitedBy ? `Invited by ${invitation.invitedBy.name} · ${relativeTime(invitation.sentAt)}` : `Invited ${relativeTime(invitation.sentAt).toLowerCase()}`}
-                  status={invitation.expired ? { tone: "attention", label: "Expired" } : { tone: "pending", label: "Invited" }}
+                  onCopy={invitationToasts.copyLink}
+                  onResend={resend}
+                  onRevoke={revoke.show}
+                  triggerRef={focus.trigger(invitation.id)}
                 />
               ))}
             </>
@@ -293,15 +257,17 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
         </MemberTable>
       )}
 
-      <RoleMenu
-        anchor={roleAnchor}
-        label={roleFor ? `${roleFor.name}’s role` : "Role"}
-        onClose={() => setRoleFor(undefined)}
-        onSelect={(role) => roleFor && void changeRole(roleFor, role)}
-        open={Boolean(roleFor)}
-        options={roleOptions}
-        value={roleFor?.role}
-      />
+      {manage ? (
+        <RoleMenu
+          anchor={roleAnchor}
+          label={roleFor ? `${roleFor.name}’s role` : "Role"}
+          onClose={() => setRoleFor(undefined)}
+          onSelect={(role) => roleFor && void changeRole(roleFor, role)}
+          open={Boolean(roleFor)}
+          options={roleOptions}
+          value={roleFor?.role}
+        />
+      ) : null}
 
       {canInvite ? (
         <InviteMemberDialog
@@ -309,7 +275,7 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
             const sent = await agency.inviteMember(key, input);
             settled("Invitation couldn’t be sent");
             invitationToasts.sent(input.email, sent, { title: `Invitation sent to ${input.email}`, description: memberInvitationSentCopy(workspaceName, input.role) });
-            void reload();
+            reload();
           }}
           key={`invite-${invite.key}`}
           onClose={invite.hide}
@@ -318,22 +284,26 @@ export function WorkspaceMembersTab({ agency, navigate, onMemberCount, workspace
           workspaceName={workspaceName}
         />
       ) : null}
-      <ConfirmDialog
-        confirmLabel={`Remove from ${workspaceName}`}
-        description={removeMemberCopy(workspace.sites.length)}
-        onConfirm={() => remove.subject && void removeMember(remove.subject)}
-        onOpenChange={(open) => !open && remove.hide()}
-        open={remove.open}
-        title={`Remove ${remove.subject?.name ?? "them"} from ${workspaceName}?`}
-      />
-      <ConfirmDialog
-        confirmLabel="Revoke invitation"
-        description="The link in their email stops working. You can invite them again later."
-        onConfirm={() => revoke.subject && void revokeInvitation(revoke.subject)}
-        onOpenChange={(open) => !open && revoke.hide()}
-        open={revoke.open}
-        title={`Revoke the invitation to ${revoke.subject?.email ?? "them"}?`}
-      />
+      {manage ? (
+        <ConfirmDialog
+          confirmLabel={`Remove from ${workspaceName}`}
+          description={removeMemberCopy(workspace.sites.length)}
+          onConfirm={() => remove.subject && void removeMember(remove.subject)}
+          onOpenChange={(open) => !open && remove.hide()}
+          open={remove.open}
+          title={`Remove ${remove.subject?.name ?? "them"} from ${workspaceName}?`}
+        />
+      ) : null}
+      {canInvite ? (
+        <ConfirmDialog
+          confirmLabel="Revoke invitation"
+          description="The link in their email stops working. You can invite them again later."
+          onConfirm={() => revoke.subject && void revokeInvitation(revoke.subject)}
+          onOpenChange={(open) => !open && revoke.hide()}
+          open={revoke.open}
+          title={`Revoke the invitation to ${revoke.subject?.email ?? "them"}?`}
+        />
+      ) : null}
     </>
   );
 }

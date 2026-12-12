@@ -7,7 +7,7 @@ import { ApiRequestError } from "@three-acts/sdk";
 import { Button, FormField, Input, ToastProvider } from "../components/atoms";
 import { KEPT_COPY, RETRY_COPY, useActionToasts } from "../components/dashboard/action-toasts";
 import type { AgencyClient } from "../cms/agency-client";
-import { AuthLayout, invalidFieldRing, LoginLoadingScreen } from "./login-screen";
+import { AuthLayout, invalidFieldRing, LoginLoadingScreen, RecoveryRequest } from "./login-screen";
 
 const MIN_PASSWORD = 8;
 const FAILED_TITLE = "Couldn’t accept the invitation";
@@ -151,6 +151,8 @@ function AcceptForm({
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [busy, setBusy] = useState(false);
   const { failure, settled } = useActionToasts();
+  const [recover, setRecover] = useState(false);
+  if (recover) return <RecoveryRequest email={preview.email} invitation onBack={() => setRecover(false)} />;
 
   async function accept() {
     setBusy(true);
@@ -217,6 +219,9 @@ function AcceptForm({
             value={password}
           />
         </FormField>
+        {!isNew && <Button className="-mt-2 mb-2 justify-self-end" disabled={busy} onClick={() => { setPassword(""); setRecover(true); }} variant="ghost">
+          Forgot password?
+        </Button>}
         <Button className="mt-2 w-full" disabled={busy} size="md" type="submit" variant="primary">
           {busy ? "Joining…" : isNew ? "Create account and join" : "Sign in and join"}
         </Button>

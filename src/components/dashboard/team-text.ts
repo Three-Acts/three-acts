@@ -7,6 +7,19 @@ import type { InvitationView, TeammateView, TeamRole, TeamView } from "@three-ac
 
 export const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
+/** Only usable links are pending. Expired and blocked invitations need action. */
+export function invitationSummary(invitations: InvitationView[] = []): string[] {
+  const blocked = invitations.filter((item) => item.blocked).length;
+  const expired = invitations.filter((item) => !item.blocked && item.expired).length;
+  const pending = invitations.length - blocked - expired;
+  const count = (value: number) => plural(value, "invitation", "invitations");
+  return [
+    ...(pending ? [`${count(pending)} pending`] : []),
+    ...(blocked ? [`${count(blocked)} blocked`] : []),
+    ...(expired ? [`${count(expired)} expired`] : [])
+  ];
+}
+
 export const teamRoleCopy: Record<Exclude<TeamRole, "owner">, { label: string; description: string; invite: string }> = {
   admin: { label: "Admin", description: "Creates workspaces and manages the team.", invite: "Admins open every workspace, create workspaces and manage the team." },
   editor: { label: "Editor", description: "Works in the workspaces they’re added to.", invite: "Editors open only the workspaces you choose." }
@@ -20,10 +33,8 @@ export function roleLabel(role: string): string {
 export function teamSummary(agencyName: string, view: TeamView | undefined): string {
   if (!view) return agencyName;
   const people = view.people.length;
-  const pending = view.invitations?.length ?? 0;
-  if (people === 1 && !pending) return `${agencyName} · Just you`;
-  const parts = [plural(people, "person", "people")];
-  if (pending) parts.push(`${plural(pending, "invitation", "invitations")} pending`);
+  if (people === 1 && !view.invitations?.length) return `${agencyName} · Just you`;
+  const parts = [plural(people, "person", "people"), ...invitationSummary(view.invitations)];
   return `${agencyName} · ${parts.join(", ")}`;
 }
 

@@ -36,9 +36,10 @@ describe("area import copy", () => {
   it("words each area's toast from what was imported and skipped", () => {
     assert.deepEqual(redirectImport.notice(58, 3), {
       title: "Imported 58 redirects",
-      description: "3 were skipped because their From path already redirects. They go live with the next publish."
+      description: "3 were skipped because their From path already redirects. Rebuild the website to apply imported rules."
     });
-    assert.deepEqual(redirectImport.notice(1, 0), { title: "Imported 1 redirect", description: "They go live with the next publish." });
+    assert.deepEqual(redirectImport.notice(1, 0), { title: "Imported 1 redirect", description: "Rebuild the website to apply imported rules." });
+    assert.equal(redirectImport.notice(0, 1).description, "1 was skipped because its From path already redirects.");
     assert.deepEqual(productImport("ZAR").notice(24, 2), { title: "Imported 24 products", description: "They’re drafts until published. 2 new categories were created." });
     assert.deepEqual(productImport("ZAR").notice(1, 0), { title: "Imported 1 product", description: "It’s a draft until published." });
     assert.deepEqual(submissionImport("Contact").notice(86), { title: "Imported 86 submissions into Contact", description: "They keep their original dates. No notification emails were sent." });
@@ -131,7 +132,8 @@ describe("area import data", () => {
       { title: "", currency: "ZAR", slug: "product" }
     ]);
     const setup = productImport("ZAR");
-    assert.equal(setup.fieldCopy.price.help, "In the store’s currency (ZAR).");
+    assert.equal(setup.fieldCopy.price.help, "In ZAR, with up to two decimal places.");
+    assert.match(setup.fieldCopy.inventory.help, /Blank stock imports as 0.*Enter available units/);
     assert.equal(setup.fieldCopy.images.display("https://cdn.example/products/eth%201.jpg?w=800"), "eth 1.jpg");
     assert.equal(imageFileName("not a url"), "not a url");
   });
@@ -146,6 +148,15 @@ describe("area import data", () => {
 });
 
 describe("mock imports", () => {
+  it("keeps page paths immutable and rejects invented settings when no website is connected", async () => {
+    const { records } = await data.listRecords("page-settings");
+    const page = records[0];
+    const values = { ...page.values, pagePath: "/not-in-this-build" };
+    await assert.rejects(data.createRecord("page-settings", values), { code: "unavailable" });
+    await assert.rejects(data.importRecords("page-settings", [values]), { code: "validation" });
+    await assert.rejects(data.saveRecord("page-settings", { ...page, values }), { code: "validation" });
+  });
+
   it("updates pages by URL as drafts and counts the rows that match none", async () => {
     const { records } = await data.listRecords("page-settings");
     const about = records.find((record) => record.values.pagePath === "/about")!;

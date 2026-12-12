@@ -33,6 +33,18 @@ test("Source sends project mutations and optional site association through the w
   ]);
 });
 
+test("project sharing is an abortable read on the requested workspace and project", async () => {
+  const controller = new AbortController();
+  const agency = createRestAgencyClient(async <T>(path: `/${string}`, init?: RequestInit) => {
+    assert.equal(path, "/cms/agency/workspaces/cedar-house/projects/retail/sharing");
+    assert.equal(init?.method ?? "GET", "GET");
+    assert.equal(init?.signal, controller.signal);
+    assert.equal(init?.body, undefined);
+    return null as T;
+  });
+  assert.equal(await agency.projectSharing?.("cedar-house", "retail", controller.signal), null);
+});
+
 test("Source preserves the workspace response from a pre-project API", async () => {
   const legacy = { key: "cedar-house", name: "Cedar House", sites: [{ slug: "main", name: "Main" }] };
   const fetch: ApiFetch = async <T>(path: `/${string}`): Promise<T> =>
