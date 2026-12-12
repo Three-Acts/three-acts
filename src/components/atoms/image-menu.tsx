@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { DownloadIcon, LockIcon, XIcon } from "@phosphor-icons/react";
 import type { ImageValue } from "../../cms/types";
@@ -12,17 +13,18 @@ import { buttonVariants } from "./styles";
 type ImageDetailsProps = {
   image: ImageValue;
   naturalSize?: NaturalSize | null;
+  showAltText?: boolean;
   readOnly?: boolean;
   onAltChange?: (alt: string) => void;
 };
 
 /** The menu's body (Figma GalleryField / Details): the meta line, then the alt text field. */
-export function ImageDetails({ image, naturalSize, readOnly, onAltChange }: ImageDetailsProps) {
+export function ImageDetails({ image, naturalSize, readOnly, onAltChange, showAltText = true }: ImageDetailsProps) {
   const meta = imageMetaLine(image, naturalSize);
   return (
     <div className="grid gap-3 px-3 pb-3 pt-2">
       {meta ? <p className="m-0 text-ui text-cms-subtle">{meta}</p> : null}
-      <FormField
+      {showAltText ? <FormField
         description="Describes the image for screen readers."
         // The file name keeps every image's alt field uniquely named.
         label={<>Alt text<span className="sr-only"> for {fileNameFromImage(image)}</span></>}
@@ -32,7 +34,7 @@ export function ImageDetails({ image, naturalSize, readOnly, onAltChange }: Imag
         ) : (
           <Input data-asset-alt-text onChange={(event) => onAltChange?.(event.target.value)} placeholder="Describe the image" value={image.alt ?? ""} />
         )}
-      </FormField>
+      </FormField> : null}
     </div>
   );
 }
@@ -40,6 +42,7 @@ export function ImageDetails({ image, naturalSize, readOnly, onAltChange }: Imag
 type ImageMenuPopupProps = ImageDetailsProps & {
   accept?: string;
   isUploading?: boolean;
+  libraryPicker?: ReactNode;
   /** What Replace, Download and Delete act on, e.g. "image 2 of 5". */
   object: string;
   /** Per-image replace; omitted in read-only mode. */
@@ -57,7 +60,7 @@ type ImageMenuPopupProps = ImageDetailsProps & {
  * `ImageDetails`, and Replace, Download and Delete. Read-only keeps Download.
  * Render it inside a `Popover.Root` whose trigger is the image's menu button.
  */
-export function ImageMenuPopup({ accept, image, isUploading, naturalSize, object, onAltChange, onDelete, onRejected, onReplace, readOnly, rejectedNoteId, replaceInputId }: ImageMenuPopupProps) {
+export function ImageMenuPopup({ accept, image, isUploading, libraryPicker, naturalSize, object, onAltChange, onDelete, onRejected, onReplace, readOnly, rejectedNoteId, replaceInputId, showAltText }: ImageMenuPopupProps) {
   const fileName = fileNameFromImage(image);
   const download = (
     <a aria-label={`Download ${object}`} className={buttonVariants({ variant: "normal" })} download={fileName} href={image.src} rel="noreferrer" target="_blank">
@@ -78,7 +81,8 @@ export function ImageMenuPopup({ accept, image, isUploading, naturalSize, object
         }
         title={fileName}
       />
-      <ImageDetails image={image} naturalSize={naturalSize} onAltChange={onAltChange} readOnly={readOnly} />
+      <ImageDetails image={image} naturalSize={naturalSize} onAltChange={onAltChange} readOnly={readOnly} showAltText={showAltText} />
+      {!readOnly && libraryPicker ? <div className="px-2 pb-2">{libraryPicker}</div> : null}
       <PopoverFooter
         end={canDelete ? <AssetTile.Delete object={object} onClick={onDelete} /> : readOnly ? download : null}
         start={

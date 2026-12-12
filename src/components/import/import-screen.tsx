@@ -4,6 +4,9 @@ import { ArrowRightIcon, CaretLeftIcon, CaretRightIcon, FileTextIcon, ProhibitIc
 import type { CmsCollectionSummary, CmsField, CmsRecord, CmsRecordValue } from "../../cms/types";
 import { useCmsBackend } from "../../cms/backend-context";
 import { readCsvRecords, tableFromRecords, type CsvRecords } from "../../lib/csv";
+import { readSubmissionBackup } from "../../lib/submission-backup";
+import { supportsTransfer, transferLabel, type ReferenceTransfer } from "../../lib/reference-transfer";
+import { ReferenceTransferPanel } from "./reference-transfer";
 import {
   autoMapColumns,
   clearMapping,
@@ -37,10 +40,20 @@ export type ImportFieldCopy = {
 /** A value every row gets that isn't mapped from the file, shown read-only in the row preview (People's Status). */
 export type ImportFixedField = { label: string; type: string; help?: string; value: string };
 
+export type SubmissionReview = {
+  file: string;
+  backup: boolean;
+  hasHeader: boolean;
+  mapping: ImportMapping;
+  skipped: number[];
+};
+
 type ImportScreenProps = {
   collection: CmsCollectionSummary;
   /** Creates the records; rejects with the reason when the import is refused. */
-  onImport: (rows: Array<Record<string, CmsRecordValue>>) => Promise<void>;
+  onImport: (rows: Array<Record<string, CmsRecordValue>>, review?: SubmissionReview) => Promise<void>;
+  /** Submission restore only. null preserves all original form IDs. */
+  restoreForm?: string | null;
   /** Leaves the import (Cancel, the back arrow) for the collection. */
   onClose: () => void;
   /** Defaults to "Import into <collection>". */
@@ -163,6 +176,7 @@ function importTarget(collection: CmsCollectionSummary, fieldKeys: readonly stri
 export function ImportScreen({
   collection: source,
   onImport,
+  restoreForm,
   onClose,
   title: titleProp,
   intro,
@@ -179,9 +193,13 @@ export function ImportScreen({
   checkRow,
   imageLinks
 }: ImportScreenProps) {
-  const collection = useMemo(() => importTarget(source, fieldKeys, fieldCopy), [source, fieldKeys, fieldCopy]);
+  const [backup, setBackup] = useState(false);
+  const originalFile = useRef("");
+  const collection = useMemo(() => importTarget(source, backup ? undefined : fieldKeys, fieldCopy), [backup, source, fieldKeys, fieldCopy]);
   const title = titleProp ?? `Import into ${source.label}`;
-  const options = useMemo<ImportPreviewOptions>(() => ({ transforms, createReferences, checkRow, imageLinks }), [checkRow, createReferences, imageLinks, transforms]);
+  const [transfer, setTransfer] = useState<ReferenceTransfer>();
+  const [referenceAttempt, setReferenceAttempt] = useState(0);
+  const options = useMemo<ImportPreviewOptions>(() => ({ transforms, createReferences, checkRow, imageLinks, transfer }), [checkRow, createReferences, imageLinks, transforms, transfer]);
   const id = useId();
   const [step, setStep] = useState<Step>("choose");
   const [records, setRecords] = useState<CsvRecords | null>(null);
@@ -246,9 +264,9 @@ export function ImportScreen({
         }
       })))
       .then((entries) => { if (current) setReferenceIndexes(new Map(entries.filter((entry) => entry !== null))); })
-      .catch(() => undefined);
+      .catch(() => { if (current) setReferenceIndexes(new Map()); });
     return () => { current = false; };
-  }, [data, fields]);
+  }, [data, fields, referenceAttempt]);
 
   // The screen's messages belong to it: leaving dismisses them.
   useEffect(() => () => clearAll(), [clearAll]);
@@ -336,19 +354,30 @@ export function ImportScreen({
     };
     reader.onload = () => {
       if (fileRead.current !== readId) return;
-      const parsed = readCsvRecords(String(reader.result ?? ""));
+      const text = String(reader.result ?? "");
+      const parsed = readCsvRecords(text);
+      let decoded: CsvRecords | null = null;
+      try {
+        decoded = readSubmissionBackup(parsed, source, restoreForm);
+      } catch (error) {
+        toasts.notify("file", { tone: "error", emphasis: "tinted", title: "Can’t restore this backup", description: error instanceof Error ? error.message : "Choose the original backup file." });
+        return;
+      }
       if (!parsed.records.some((cells) => cells.some((cell) => cell.trim()))) {
         toasts.notify("file", { tone: "error", emphasis: "tinted", title: "That file has no columns", description: `“${file.name}” is empty. Choose a CSV with a row of values.` });
         return;
       }
       toasts.clear("file", "problems", "failed", "untitled", "extra-cells");
-      setRecords(parsed);
+      originalFile.current = restoreForm === undefined ? "" : text;
+      setBackup(Boolean(decoded));
+      setTransfer(undefined);
+      setRecords(decoded ?? parsed);
       // Start from the likelier answer; the editor confirms it on the next step.
-      setHeaderChoice(guessHeaderRow(parsed.records, collection).isHeader ? "yes" : "no");
-      setMapping({});
+      setHeaderChoice(decoded || guessHeaderRow(parsed.records, collection).isHeader ? "yes" : "no");
+      setMapping(decoded ? autoMapColumns(decoded.records[0], source) : {});
       setSkipped(new Set());
       setRowIndex(0);
-      setStep("header");
+      setStep(decoded ? "map" : "header");
     };
     reader.readAsText(file);
   }
@@ -389,14 +418,16 @@ export function ImportScreen({
     setIsImporting(true);
     toasts.clear("failed", "problems");
     try {
-      await onImport(preview.rows);
+      await onImport(preview.rows, restoreForm === undefined ? undefined : {
+        file: originalFile.current, backup, hasHeader, mapping, skipped: [...skipped].sort((a, b) => a - b)
+      });
     } catch (error) {
       toasts.notify("failed", {
         tone: "error",
         emphasis: "tinted",
         title: "Import failed",
         description: error instanceof Error ? error.message : "Check the mapped values and try again.",
-        actions: [{ label: "Try again", onClick: () => void handleImport() }]
+        actions: restoreForm === undefined && !transfer ? [{ label: "Try again", onClick: () => void handleImport() }] : undefined
       });
     } finally {
       importInFlight.current = false;
@@ -591,17 +622,43 @@ export function ImportScreen({
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,30rem)_minmax(0,1fr)] text-ui">
         <section aria-labelledby={`${id}-mapping`} className="flex min-h-0 flex-col border-r border-cms-line">
           <Bar
-            end={<Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} variant="ghost">Clear all</Button>}
+            end={backup ? replaceFile : <Button disabled={isImporting || mappedCount === 0} onClick={() => setMapping(clearMapping(collection))} variant="ghost">Clear all</Button>}
             render={<header />}
-            start={<h3 className="m-0 text-ui font-semibold" id={`${id}-mapping`}>Field mapping</h3>}
+            start={<h3 className="m-0 text-ui font-semibold" id={`${id}-mapping`}>{backup ? "Backup fields" : "Field mapping"}</h3>}
           />
           <ScrollArea className="flex min-h-0 flex-1 flex-col" viewportClassName="min-h-0 flex-1">
+            {supportsTransfer(fields) ? (
+              <ReferenceTransferPanel
+                disabled={isImporting}
+                fields={fields}
+                indexes={referenceIndexes}
+                mapping={mapping}
+                onChange={setTransfer}
+                onRetry={() => setReferenceAttempt((attempt) => attempt + 1)}
+                table={withoutSkippedRows(table, skipped)}
+                transfer={transfer}
+              />
+            ) : null}
+            {backup ? (
+              <div className="grid gap-2 border-b border-cms-line bg-cms-surface p-3">
+                <p className="m-0 font-medium text-cms-text">Three Acts submission backup</p>
+                <p className="m-0 text-cms-muted">Original fields and forms are matched automatically. Review the restored values and skip any rows you want to leave out.</p>
+                <p className="m-0 text-cms-subtle" role="status">{importCount} of {rowCount} selected · {skipped.size} skipped</p>
+              </div>
+            ) : null}
             <ul aria-label="Columns" className="m-0 list-none p-0">
               {table.headers.map((name, column) => {
                 const fieldKey = fieldForColumn(mapping, column);
                 const sample = table.rows[current]?.[name] ?? "";
                 const fieldLabel = fields.find((field) => field.key === fieldKey)?.label;
                 const issue = fieldLabel ? rowIssues.find((item) => item.field === fieldLabel) : undefined;
+                if (backup) return (
+                  <li className="flex items-center gap-2 border-b border-cms-line px-3 py-2" key={name}>
+                    <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", issue ? "bg-cms-danger" : "bg-cms-success")} />
+                    <span className="min-w-0 flex-1 truncate text-cms-text">{fieldLabel ?? name}</span>
+                    <span className={issue ? "text-cms-danger" : "text-cms-subtle"}>{issue ? "Check value" : name}</span>
+                  </li>
+                );
                 return (
                   <li className="grid gap-1.5 border-b border-cms-line px-3 py-2.5" key={name}>
                     <span className="flex min-w-0 items-center gap-1.5">
@@ -652,17 +709,22 @@ export function ImportScreen({
             <dl className={cn("m-0", isSkipped && "opacity-50")}>
               {fields.map((field) => {
                 const mapped = mappedKeys.has(field.key);
-                const raw = displayValue(shownRow?.[field.key]);
+                const raw = source.id === "form-submissions" && field.key === "consent" && shownRow?.[field.key] === null
+                  ? "Unconfirmed" : displayValue(shownRow?.[field.key]);
                 const display = fieldCopy?.[field.key]?.display;
-                const value = display && raw ? display(raw) : raw;
                 const issue = rowIssues.find((item) => item.field === field.label);
+                // Show the failing CSV value exactly. Currency formatting can hide a fractional cent.
+                const invalidPrice = field.type === "number" && field.commerce === "selling-price" && typeof shownRow?.[field.key] === "string";
+                const value = transfer && field.type === "reference" && !issue
+                  ? transferLabel(field, raw, referenceIndexes?.get(field.key))
+                  : display && raw && !invalidPrice ? display(raw) : raw;
                 const isMatchField = match?.field === field.key;
                 const matchedRecord = isMatchField ? matchedRecords?.[current] : undefined;
                 // A value a create-references field will add as a new target ("New category").
                 const isNewReference = Boolean(mapped && raw && createReferences?.includes(field.key) && referenceIndexes?.get(field.key) && !referenceIndexes.get(field.key)?.has(raw));
                 const typeText = isMatchField && mapped
                   ? matchedRecord ? `Matches ${match.normalize(matchedRecord.values[field.key])}` : "Matches nothing"
-                  : `${fieldCopy?.[field.key]?.type ?? typeLabel(field)}${mapped ? ` · from ${columnOf(field.key)}` : ""}`;
+                  : `${fieldCopy?.[field.key]?.type ?? typeLabel(field)}${mapped && !backup ? ` · from ${columnOf(field.key)}` : ""}`;
                 return (
                   <div className="grid gap-1 p-3" key={field.key}>
                     <dt className="flex flex-wrap items-baseline gap-x-1.5">

@@ -30,8 +30,8 @@ export const redirectImport = {
   notice: (imported: number, skipped: number) => ({
     title: `Imported ${plural(imported, "redirect", "redirects")}`,
     description: skipped
-      ? `${skipped} ${skipped === 1 ? "was" : "were"} skipped because ${skipped === 1 ? "its" : "their"} From path already redirects. They go live with the next publish.`
-      : "They go live with the next publish."
+      ? `${skipped} ${skipped === 1 ? "was" : "were"} skipped because ${skipped === 1 ? "its" : "their"} From path already redirects.${imported ? " Rebuild the website to apply imported rules." : ""}`
+      : "Rebuild the website to apply imported rules."
   })
 };
 
@@ -58,8 +58,8 @@ export function productImport(currency: string) {
     fieldCopy: {
       title: { label: "Name" },
       sku: { help: "" },
-      price: { type: "Money", help: `In the store’s currency (${currency}).`, display: (value: string) => formatCellMoney(value, currency) },
-      inventory: { label: "Stock", help: "Leave empty to sell without tracking stock." },
+      price: { type: "Money", help: `In ${currency}, with up to two decimal places.`, display: (value: string) => formatCellMoney(value, currency) },
+      inventory: { label: "Stock", help: "Blank stock imports as 0. Enter available units before selling or choose Pre-order in the draft." },
       category: { help: "Matched by name. Categories that don’t exist yet are created." },
       images: { label: "Image", type: "Image", help: "Downloaded into Assets when the import runs.", display: imageFileName },
       description: { type: "Long text", help: "Shown on the product page." }
@@ -117,7 +117,7 @@ export function submissionImport(formName?: string, formId?: string) {
     fieldKeys: [
       "submittedBy", "email", ...(all || custom ? ["form"] : []),
       "message", "company", "submittedAt", "phone",
-      ...(all ? ["consent", "score", "attachment"] : []), "customFields"
+      "consent", "replyConsent", "marketingConsent", "formRevision", "score", "attachment", "customFields"
     ],
     fieldCopy: {
       submittedBy: { label: "Name" },
@@ -125,6 +125,7 @@ export function submissionImport(formName?: string, formId?: string) {
       message: { type: "Long text", help: "What the visitor wrote." },
       company: { help: "Optional on the form." },
       phone: { help: "Optional on the form." },
+      consent: { label: "Legacy consent", help: "Empty means consent was not recorded." },
       customFields: { type: "Answer snapshot", help: "Use the Configured answers column from the original export." },
       submittedAt: { label: "Received", type: "Date", help: "Kept as the original date. Empty uses the time of the import.", display: (value: string) => formatDateTime(value) }
     } satisfies Record<string, ImportFieldCopy>,

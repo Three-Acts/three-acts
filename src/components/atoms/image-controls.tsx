@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { DragEvent, KeyboardEvent } from "react";
+import type { DragEvent, KeyboardEvent, ReactNode } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { DotsThreeIcon, ImageIcon, PlusIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
@@ -136,6 +136,7 @@ type ImageGalleryControlProps = {
   value: string;
   /** Base id; the add input and per-item replace inputs derive theirs from it. */
   inputIdBase: string;
+  libraryPicker?: (index: number | undefined, beforePick: () => void) => ReactNode;
   isUploading: boolean;
   onAddFiles: (files: File[]) => void;
   onReplaceItem: (index: number, file: File) => void;
@@ -206,6 +207,7 @@ export function ImageGalleryControl({
   field,
   value,
   inputIdBase,
+  libraryPicker,
   isUploading,
   onAddFiles,
   onReplaceItem,
@@ -233,6 +235,14 @@ export function ImageGalleryControl({
   const rejectedId = rejectedNoteId(inputIdBase);
   const addInputId = `${inputIdBase}-add`;
   const keyOccurrences = new Map<string, number>();
+
+  function picker(index?: number) {
+    if (readOnly || (index === undefined && atMax)) return null;
+    return libraryPicker?.(index, () => {
+      setHasRejectedFile(false);
+      requestFocus({ kind: "tile", index: index ?? items.length });
+    });
+  }
 
   function addFiles(files: File[], restoreFocus: boolean) {
     const valid = files.filter((file) => matchesAccept(file, field.accept));
@@ -326,6 +336,7 @@ export function ImageGalleryControl({
           title="Drag your images here"
         />
         <AssetTile.RejectedNote id={rejectedId} visible={hasRejectedFile} />
+        {picker()}
       </div>
     );
   }
@@ -366,6 +377,7 @@ export function ImageGalleryControl({
                 isReplacing={isUploading && busy.replacing === index}
                 isUploading={isUploading}
                 key={`${image.src}#${occurrence}`}
+                libraryPicker={picker(index)}
                 onAltChange={(alt) => onAltChange(index, alt)}
                 onDelete={() => {
                   requestFocus({ kind: "tile", index });
@@ -457,6 +469,7 @@ export function ImageGalleryControl({
         )}
       </div>
       <AssetTile.RejectedNote id={rejectedId} visible={hasRejectedFile} />
+      {picker()}
     </div>
   );
 }
@@ -470,6 +483,7 @@ type GalleryTileProps = {
   isDragging: boolean;
   isDropTarget: boolean;
   isReplacing: boolean;
+  libraryPicker?: ReactNode;
   isUploading: boolean;
   onAltChange: (alt: string) => void;
   onDelete: () => void;
@@ -495,6 +509,7 @@ function GalleryTile({
   isDragging,
   isDropTarget,
   isReplacing,
+  libraryPicker,
   isUploading,
   onAltChange,
   onDelete,
@@ -573,6 +588,7 @@ function GalleryTile({
             accept={accept}
             image={image}
             isUploading={isUploading}
+            libraryPicker={libraryPicker}
             naturalSize={naturalSize}
             object={`image ${index + 1} of ${count}`}
             onAltChange={onAltChange}

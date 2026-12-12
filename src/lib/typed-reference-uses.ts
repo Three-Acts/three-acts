@@ -1,43 +1,22 @@
-import { parseMultipleValue, parseObjectValue, type ReferenceUse } from "@three-acts/authoring/cms";
-import type { CmsCollection, CmsDataAdapter, CmsField, CmsRecord, CmsRecordValue } from "../cms/types";
+import { typedReferenceDetails, typedReferenceSources, type ReferenceUse } from "@three-acts/authoring/cms";
+import type { CmsCollection, CmsDataAdapter, CmsRecord } from "../cms/types";
 
-function hasTarget(fields: readonly CmsField[], targetCollectionId: string): boolean {
-  return fields.some((field) => field.type === "reference" ? field.collectionId === targetCollectionId : field.type === "object" && hasTarget(field.fields, targetCollectionId));
-}
+export { typedReferenceSources };
 
-/** Registry collections that can contain a typed ID reference to this collection. */
-export function typedReferenceSources(registry: readonly CmsCollection[], targetCollectionId: string): CmsCollection[] {
-  return registry.filter((collection) => hasTarget(collection.fields, targetCollectionId));
-}
-
-function pointsAt(fields: readonly CmsField[], values: Record<string, CmsRecordValue>, targetCollectionId: string, recordId: string): boolean {
-  return fields.some((field) => {
-    if (field.type !== "object" && field.type !== "reference") return false;
+/** The Relations summary shows each referring record once. The delete review checks
+ * every field and fails closed if a legacy object cannot be read. */
+export function typedReferenceUses(collection: CmsCollection, records: readonly CmsRecord[], targetCollectionId: string, recordId: string): ReferenceUse[] {
+  const targets = new Set([recordId]);
+  return records.flatMap((record) => {
     try {
-      const raw = values[field.key];
-      const items = field.cardinality === "multiple" ? parseMultipleValue(raw) : [raw];
-      return items.some((item) => {
-        if (field.type === "reference") return field.collectionId === targetCollectionId && item === recordId;
-        const object = parseObjectValue(item);
-        return object ? pointsAt(field.fields, object.values, targetCollectionId, recordId) : false;
-      });
+      const details = typedReferenceDetails(collection, [record], targetCollectionId, targets);
+      if (details.length === 0) return [];
+      return [{ ...details[0], fieldLabel: details.map((use) => use.fieldLabel).join(", ") }];
     } catch {
-      // Unreadable legacy structured data cannot establish a reference.
-      return false;
+      // An unreadable item must not hide other rows in this non-destructive overview.
+      return [];
     }
   });
-}
-
-/** Incoming typed references, including nested/multiple fields and live snapshots. */
-export function typedReferenceUses(collection: CmsCollection, records: readonly CmsRecord[], targetCollectionId: string, recordId: string): ReferenceUse[] {
-  return records
-    .filter((record) => pointsAt(collection.fields, record.values, targetCollectionId, recordId) || Boolean(record.liveValues && pointsAt(collection.fields, record.liveValues, targetCollectionId, recordId)))
-    .map((record) => ({
-      collectionId: collection.id,
-      collectionLabel: collection.label,
-      id: record.id,
-      title: String((collection.titleField ? record.values[collection.titleField] : "") || "Untitled")
-    }));
 }
 
 /** One incoming item may point at a record through several fields/snapshots. */

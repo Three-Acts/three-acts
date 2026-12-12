@@ -33,7 +33,9 @@ export function ReferenceUsesNote({ onOpen, uses }: { onOpen?: (use: ReferenceUs
                 <span className="break-words">{use.title}</span>
               </button>
             ) : <span className="break-words text-cms-muted">{use.title}</span>}
-            <span className="text-cms-subtle">{use.collectionLabel}</span>
+            <span className="text-cms-subtle">
+              {use.collectionLabel}{"fieldLabel" in use && typeof use.fieldLabel === "string" ? ` · ${use.fieldLabel}` : ""}
+            </span>
           </li>
         ))}
       </ul>

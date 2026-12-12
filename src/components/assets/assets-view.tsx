@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
-import { ArrowSquareOutIcon, ArrowsClockwiseIcon, CopyIcon, DownloadIcon, FileIcon, FileTextIcon, FilmStripIcon, ImageIcon, LinkSimpleIcon, UploadIcon, XIcon } from "@phosphor-icons/react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type DragEvent, type ReactNode } from "react";
+import { ArrowSquareOutIcon, ArrowsClockwiseIcon, CopyIcon, DownloadIcon, FileIcon, FileTextIcon, FilmStripIcon, ImageIcon, UploadIcon, XIcon } from "@phosphor-icons/react";
 import { ApiRequestError } from "@three-acts/sdk";
 import { cn } from "../../lib/class-names";
 import { useCmsConnection } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
 import { createPrivateMediaClient } from "../../cms/private-media-client";
-import { isCmsError } from "../../cms/types";
+import { assetFileUrls, isCmsError } from "../../cms/types";
 import type { CmsCollectionSummary, CmsRecord } from "../../cms/types";
-import { getImageDimensions } from "../../lib/image-dimensions";
+import { assetEdits, type AssetEdit } from "./asset-edits";
+import { prepareLibraryFile } from "./asset-uploads";
 import { Bar, BareIconButton, Button, Checkbox, ConfirmDialog, DetailList, DetailRow, focusRing, FormField, iconButtonVariants, Input, NavItem, ScrollArea, Section, Select, Tooltip, useToast } from "../atoms";
 import { Toggle } from "../atoms/editor";
 import * as SitePanel from "../site/site-panel";
@@ -30,6 +31,7 @@ import {
   type AssetKind,
   type AssetSort
 } from "./asset-files";
+import { AssetUsage, type OpenAssetUse } from "./asset-usage";
 import { describeUses } from "./asset-uses";
 import { PrivateAssetsView } from "./private-assets-view";
 import { useAssetUses } from "./use-asset-uses";
@@ -62,45 +64,59 @@ function describeUploadError(error: unknown): string {
 const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
 /** A file on its way in: a card in the grid until it's an asset, or until a failed one is retried or let go. */
-type PendingUpload = { key: string; file: File; failed: boolean };
+type PendingUpload = {
+  key: string;
+  file: File;
+  failed: boolean;
+  create: () => Promise<CmsRecord>;
+  retry?: { label: string; onClick: () => void };
+};
 
 /**
  * The site's files: the Assets panel (kinds with counts), the grid with
  * search, filter and sort, Select for bulk download and delete, uploads by
  * button or drop, and the open asset's details beside the grid.
  */
-export function AssetsView({ collection }: { collection: CmsCollectionSummary }) {
+export function AssetsView({ collection, onOpenRecord }: { collection: CmsCollectionSummary; onOpenRecord: OpenAssetUse }) {
   const { apiFetch, backend } = useCmsConnection();
-  const { data, storage } = backend;
+  const { data } = backend;
+  const edits = useMemo(() => assetEdits(data, collection.id), [data, collection.id]);
+  const changes = useSyncExternalStore(edits.subscribe, edits.snapshot, edits.snapshot);
   const toast = useToast();
   const privateClient = useMemo(() => backend.name === "rest" ? createPrivateMediaClient(apiFetch) : null, [apiFetch, backend.name]);
   const [showPrivate, setShowPrivate] = useState(false);
   const [privateAvailable, setPrivateAvailable] = useState(false);
   const [records, setRecords] = useState<CmsRecord[] | null>(null);
+  const [loadError, setLoadError] = useState<string>();
+  const [attempt, setAttempt] = useState(0);
   const [kind, setKind] = useState<AssetKind | "all">("all");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<AssetFilter>("all");
   const [sort, setSort] = useState<AssetSort>("uploaded-desc");
   const [openId, setOpenId] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string> | null>(null);
+  const selectionNotice = useRef<string | null>(null);
+  const selectionVersion = useRef(0);
   const [pending, setPending] = useState<PendingUpload[]>([]);
   const [dragging, setDragging] = useState(false);
   const [deleting, setDeleting] = useState<Asset[] | null>(null);
+  const [removing, setRemoving] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const dragDepth = useRef(0);
 
-  const load = useCallback(() => {
-    data.listRecords(collection.id)
-      .then(({ records: loaded }) => setRecords(loaded))
-      .catch((error: unknown) => {
-        setRecords([]);
-        toast.push({ tone: "error", title: "Assets didn’t load", description: describeCmsError(error), actions: [{ label: "Try again", onClick: () => load() }] });
-      });
-  }, [collection.id, data, toast]);
-
   useEffect(() => {
-    load();
-  }, [load]);
+    let active = true;
+    data.listRecords(collection.id)
+      .then(({ records: loaded }) => {
+        if (!active) return;
+        edits.refresh(loaded);
+        setRecords(loaded);
+      })
+      .catch((error: unknown) => {
+        if (active) setLoadError(describeCmsError(error));
+      });
+    return () => { active = false; };
+  }, [attempt, collection.id, data, edits]);
 
   useEffect(() => {
     if (!privateClient) return;
@@ -116,7 +132,7 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
     return () => controller.abort();
   }, [privateClient]);
 
-  const assets = useMemo(() => (records ?? []).map(toAsset), [records]);
+  const assets = useMemo(() => (records ?? []).map((record) => toAsset(changes.get(record.id)?.record ?? record)), [records, changes]);
   const counts = useMemo(() => {
     const byKind = { all: assets.length, image: 0, video: 0, document: 0 };
     for (const asset of assets) byKind[asset.kind] += 1;
@@ -124,7 +140,9 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
   }, [assets]);
   const shown = useMemo(() => viewAssets(assets, { filter, kind, query, sort }), [assets, filter, kind, query, sort]);
   const total = counts[kind];
-  const open = assets.find((asset) => asset.id === openId) ?? null;
+  const pendingEdit = openId ? changes.get(openId) : undefined;
+  const open = assets.find((asset) => asset.id === openId)
+    ?? (pendingEdit && pendingEdit.status !== "saved" ? toAsset(pendingEdit.record) : null);
   const title = KINDS.find((entry) => entry.id === kind)?.title ?? "All assets";
   // Files on their way in follow the view too: the panel's kind and the search. A filter hides them (they have no alt text or flags yet).
   const shownPending = pending.filter(({ file }) =>
@@ -133,30 +151,7 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
     && (!query.trim() || file.name.toLowerCase().includes(query.trim().toLowerCase()))
   );
 
-  function replaceRecord(next: CmsRecord) {
-    setRecords((current) => current?.map((record) => (record.id === next.id ? next : record)) ?? current);
-  }
-
   // --- Uploads -------------------------------------------------------------
-
-  async function uploadOne(file: File): Promise<CmsRecord> {
-    const [result, dimensions] = await Promise.all([
-      storage.uploadAsset(collection.id, "file", file),
-      file.type.startsWith("image/") ? getImageDimensions(file) : Promise.resolve(null)
-    ]);
-    return data.createRecord(collection.id, {
-      assetName: file.name,
-      altText: "",
-      license: "owned",
-      sensitive: false,
-      file: result.url,
-      fileType: mediaTypeOf(file.type, file.name),
-      fileSize: result.size,
-      width: dimensions?.width ?? 0,
-      height: dimensions?.height ?? 0,
-      uploadedAt: new Date().toISOString()
-    });
-  }
 
   async function upload(files: File[]) {
     const refused = files.filter((file) => !isAcceptedAssetFile(file));
@@ -167,8 +162,13 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
     }
     if (accepted.length === 0) return;
 
-    const batch = accepted.map((file, index) => ({ key: `${Date.now()}-${index}-${file.name}`, file, failed: false }));
-    setPending((current) => [...batch, ...current.filter(({ failed }) => !failed)]);
+    await send(accepted.map((file) => ({
+      key: crypto.randomUUID(), file, failed: false, create: prepareLibraryFile(backend, collection.id, file).create
+    })));
+  }
+
+  async function send(batch: PendingUpload[]) {
+    setPending((current) => [...batch, ...current]);
     const progress = (done: number) => ({
       tone: "loading" as const,
       title: `Uploading ${plural(batch.length, "file")}…`,
@@ -180,8 +180,8 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
 
     await Promise.all(batch.map(async (item) => {
       try {
-        const record = await uploadOne(item.file);
-        setRecords((current) => [record, ...(current ?? [])]);
+        const record = await item.create();
+        setRecords((current) => [record, ...(current ?? []).filter(({ id }) => id !== record.id)]);
         setPending((current) => current.filter(({ key }) => key !== item.key));
       } catch (error) {
         failures.push({ upload: item, error });
@@ -199,18 +199,24 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
     const uploaded = batch.length - failures.length;
     const failedKeys = new Set(failures.map(({ upload: item }) => item.key));
     const letGo = () => setPending((current) => current.filter(({ key }) => !failedKeys.has(key)));
+    let retried = false;
+    const retry = {
+      label: failures.length === 1 ? "Try again" : `Retry ${plural(failures.length, "file")}`,
+      onClick: () => {
+        if (retried) return;
+        retried = true;
+        toast.dismiss(toastId);
+        void send(failures.map(({ upload: item }) => ({ ...item, key: crypto.randomUUID(), failed: false })));
+      }
+    };
+    // Keep a keyboard path next to the file, independent of toast focus.
+    setPending((current) => current.map((item) => failedKeys.has(item.key) ? { ...item, retry } : item));
     toast.update(toastId, {
       tone: "error",
       emphasis: "tinted",
       title: failures.length === 1 ? `${failures[0].upload.file.name} didn’t upload` : `${plural(failures.length, "file")} didn’t upload`,
       description: `${describeUploadError(failures[0].error)}${uploaded > 0 ? ` The other ${plural(uploaded, "file")} ${uploaded === 1 ? "is" : "are"} uploaded.` : ""}`,
-      actions: [{
-        label: "Try again",
-        onClick: () => {
-          letGo();
-          void upload(failures.map(({ upload: item }) => item.file));
-        }
-      }],
+      actions: [retry],
       onClose: letGo
     });
   }
@@ -238,63 +244,43 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
       event.preventDefault();
       dragDepth.current = 0;
       setDragging(false);
+      if (records === null) return;
       void upload([...event.dataTransfer.files]);
     }
   };
 
   // --- Details, selection, delete --------------------------------------------
 
-  async function save(asset: Asset, values: Partial<CmsRecord["values"]>) {
-    try {
-      const saved = await data.saveRecord(collection.id, { ...asset.record, values: { ...asset.record.values, ...values } }, { expectedModifiedAt: asset.record.modifiedAt });
-      replaceRecord(saved);
-    } catch (error) {
-      toast.push({ tone: "error", emphasis: "tinted", title: `${asset.name} wasn’t saved`, description: describeCmsError(error), actions: [{ label: "Reload", onClick: () => load() }] });
-    }
-  }
-
   /**
    * A new file for an existing asset: the library entry takes the new file and
    * its facts. Fields point at a file by its address, so places that use the
    * asset keep the old file until someone picks this one again.
    */
-  async function replace(asset: Asset, file: File, usedIn: number) {
+  function replace(asset: Asset, file: File, usedIn: number) {
     if (!isAcceptedAssetFile(file)) {
       toast.push({ tone: "warning", emphasis: "tinted", title: "That file type isn’t accepted here.", description: `${file.name} wasn’t uploaded. Use ${ACCEPTED_ASSET_SUMMARY}.`, duration: 8000 });
       return;
     }
-    const toastId = toast.push({ tone: "loading", title: `Replacing ${asset.name}…`, description: "You can keep working." });
-    try {
-      const [result, dimensions] = await Promise.all([
-        storage.uploadAsset(collection.id, "file", file),
-        file.type.startsWith("image/") ? getImageDimensions(file) : Promise.resolve(null)
-      ]);
-      const saved = await data.saveRecord(collection.id, {
-        ...asset.record,
-        values: {
-          ...asset.record.values,
-          assetName: file.name,
-          file: result.url,
-          fileType: mediaTypeOf(file.type, file.name),
-          fileSize: result.size,
-          width: dimensions?.width ?? 0,
-          height: dimensions?.height ?? 0,
-          uploadedAt: new Date().toISOString()
-        }
-      }, { expectedModifiedAt: asset.record.modifiedAt });
-      replaceRecord(saved);
-      toast.update(toastId, {
+    void edits.save(asset.record, {}, {
+      prepare: prepareLibraryFile(backend, collection.id, file).prepare,
+      onSaved: () => toast.push({
         tone: "success",
         title: `Replaced with ${file.name}`,
         description: usedIn > 0 ? `The ${plural(usedIn, "place")} that ${usedIn === 1 ? "uses" : "use"} the old file keep it until you pick this one.` : undefined,
         duration: usedIn > 0 ? 8000 : 4000
-      });
-    } catch (error) {
-      toast.update(toastId, { tone: "error", emphasis: "tinted", title: `${asset.name} wasn’t replaced`, description: describeUploadError(error), actions: [{ label: "Try again", onClick: () => void replace(asset, file, usedIn) }] });
-    }
+      })
+    });
+  }
+
+  function clearSelectionNotice() {
+    selectionVersion.current += 1;
+    if (selectionNotice.current) toast.dismiss(selectionNotice.current);
+    selectionNotice.current = null;
   }
 
   function toggleSelected(id: string) {
+    if (removing) return;
+    clearSelectionNotice();
     setSelected((current) => {
       const next = new Set(current ?? []);
       if (next.has(id)) next.delete(id);
@@ -304,35 +290,72 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
   }
 
   async function confirmDelete(targets: Asset[]) {
+    if (removing) return;
+    clearSelectionNotice();
+    const version = selectionVersion.current;
+    setRemoving(true);
     const results = await Promise.allSettled(targets.map((asset) => data.deleteRecord(collection.id, asset.id)));
     const deleted = new Set(targets.filter((_, index) => results[index].status === "fulfilled").map(({ id }) => id));
+    edits.forget(deleted);
     setRecords((current) => current?.filter(({ id }) => !deleted.has(id)) ?? current);
-    if (openId && deleted.has(openId)) setOpenId(null);
-    setSelected(null);
-    const failed = targets.length - deleted.size;
-    if (failed === 0) {
+    setOpenId((current) => current && deleted.has(current) ? null : current);
+    const failed = targets.filter(({ id }) => !deleted.has(id));
+    setSelected((current) => current !== selected ? current : current && failed.length
+      ? new Set(failed.map(({ id }) => id))
+      : null);
+    setRemoving(false);
+    if (!failed.length) {
       toast.push({
         tone: "success",
         title: deleted.size === 1 ? `Deleted ${targets[0].name}` : `Deleted ${plural(deleted.size, "asset")}`,
         // The API keeps the stored files until the next publish is live (collectDeletedFiles).
-        description: deleted.size === 1 ? "Its stored file is deleted at the next publish." : "Their stored files are deleted at the next publish.",
+        description: "Unused files are removed after the next publish goes live.",
         duration: 4000
       });
     } else {
       const firstError = results.find((result): result is PromiseRejectedResult => result.status === "rejected")?.reason;
-      toast.push({ tone: "error", emphasis: "tinted", title: `${plural(failed, "asset")} weren’t deleted`, description: describeCmsError(firstError) });
+      const stillSelected = selected && selectionVersion.current === version;
+      const notice = toast.push({
+        tone: "error",
+        emphasis: "tinted",
+        title: failed.length === 1 ? `${failed[0].name} wasn’t deleted` : `${plural(failed.length, "asset")} weren’t deleted`,
+        description: `${stillSelected ? "Still selected. " : ""}${describeCmsError(firstError)}`
+      });
+      if (stillSelected) selectionNotice.current = notice;
     }
   }
 
   const selectedAssets = selected ? shown.filter(({ id }) => selected.has(id)) : [];
+  const unresolved = [...changes.values()].find(({ status, record }) => (status === "failed" || status === "conflict") && (selected || record.id !== openId));
+  const busy = (id: string) => changes.has(id) && changes.get(id)?.status !== "saved";
+  const selectedPending = selectedAssets.some(({ id }) => busy(id));
+
+  async function discard(id: string) {
+    if (await edits.discard(id) !== "removed") return;
+    setRecords((current) => current?.filter((record) => record.id !== id) ?? current);
+    setOpenId((current) => current === id ? null : current);
+    toast.push({ tone: "info", title: "This asset was removed from the library", duration: 5000 });
+  }
+
+  function switchKind(next: AssetKind | "all" | "private") {
+    if (next === kind && !showPrivate) return;
+    clearSelectionNotice();
+    if (selectedAssets.length) selectionNotice.current = toast.push({ tone: "info", title: "Selection cleared", duration: 3500 });
+    setSelected(selected && next !== "private" ? new Set() : null);
+    setOpenId(null);
+    setShowPrivate(next === "private");
+    if (next !== "private") setKind(next);
+  }
 
   let body: ReactNode;
-  if (records === null) {
+  if (loadError) {
+    body = <CenteredMessage action={<Button onClick={() => { setLoadError(undefined); setAttempt((value) => value + 1); }}>Try again</Button>} description={loadError} title="Assets didn’t load" />;
+  } else if (records === null) {
     body = <CenteredMessage title="Loading assets…" />;
   } else if (dragging) {
     body = <DropZone onBrowse={chooseFiles} />;
   } else if (assets.length === 0 && pending.length === 0) {
-    body = <CenteredMessage description="Upload images, video and documents here, then pick them in any field on the site." title="No assets yet" />;
+    body = <CenteredMessage description="Upload images, videos and documents here to reuse them in compatible fields on this site." title="No assets yet" />;
   } else if (shown.length === 0 && shownPending.length === 0) {
     body = query.trim()
       ? (
@@ -376,14 +399,11 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
       <SitePanel.Root title="Assets">
         <SitePanel.List>
           {KINDS.map((entry) => (
-            <NavItem active={!showPrivate && kind === entry.id} count={records ? counts[entry.id] : undefined} key={entry.id} onSelect={() => {
-              setShowPrivate(false);
-              setKind(entry.id);
-            }}>
+            <NavItem active={!showPrivate && kind === entry.id} count={records ? counts[entry.id] : undefined} key={entry.id} onSelect={() => switchKind(entry.id)}>
               {entry.label}
             </NavItem>
           ))}
-          {privateAvailable ? <NavItem active={showPrivate} onSelect={() => setShowPrivate(true)}>Private files</NavItem> : null}
+          {privateAvailable ? <NavItem active={showPrivate} onSelect={() => switchKind("private")}>Private files</NavItem> : null}
         </SitePanel.List>
       </SitePanel.Root>
 
@@ -392,14 +412,14 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
         <Toolbar.Root kind="assets" title={title}>
           {selected ? (
             <>
-              <Toolbar.SelectionTitle count={selected.size} />
+              <Toolbar.SelectionTitle count={selectedAssets.length} />
               <Toolbar.Actions>
                 <Button disabled={selectedAssets.length === 0} onClick={() => selectedAssets.forEach(download)}>
                   <DownloadIcon aria-hidden="true" size={13} />
                   Download
                 </Button>
-                <Toolbar.DeleteSelected disabled={selectedAssets.length === 0} onClick={() => setDeleting(selectedAssets)} />
-                <Toolbar.CancelSelection onClick={() => setSelected(null)} />
+                <Toolbar.DeleteSelected disabled={removing || !selectedAssets.length || selectedPending} onClick={() => setDeleting(selectedAssets)} />
+                <Toolbar.CancelSelection onClick={() => { clearSelectionNotice(); setSelected(null); }} />
               </Toolbar.Actions>
             </>
           ) : (
@@ -411,8 +431,8 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
                   filter={{ label: "Show", options: filterOptions, value: filter, defaultValue: "all", onChange: setFilter }}
                   sort={{ label: "Sort by", options: sortOptions, value: sort, defaultValue: "uploaded-desc", onChange: setSort }}
                 />
-                <Toolbar.StartSelection disabled={assets.length === 0} onClick={() => setSelected(new Set())} />
-                <Button onClick={chooseFiles} variant="primary">
+                <Toolbar.StartSelection disabled={shown.length === 0 || removing} onClick={() => setSelected(new Set())} />
+                <Button disabled={records === null} onClick={chooseFiles} variant="primary">
                   <UploadIcon aria-hidden="true" size={13} />
                   Upload
                 </Button>
@@ -420,6 +440,12 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
             </>
           )}
         </Toolbar.Root>
+        {unresolved && !selected ? (
+          <div className="flex items-center justify-between gap-2 border-b border-cms-line px-4 py-2 text-ui">
+            <span className="truncate text-cms-danger" role="alert">Unsaved changes to {toAsset(unresolved.record).name}</span>
+            <Button onClick={() => setOpenId(unresolved.record.id)}>Review changes</Button>
+          </div>
+        ) : null}
         <input
           accept={ACCEPTED_ASSET_TYPES}
           className="sr-only"
@@ -439,13 +465,28 @@ export function AssetsView({ collection }: { collection: CmsCollectionSummary })
           {records === null
             ? null
             : selected
-              ? <span className="text-ui tabular-nums text-cms-muted" role="status">{selected.size} of {shown.length} selected</span>
+              ? <span className="truncate text-ui tabular-nums text-cms-muted" role="status">
+                  {removing ? "Deleting…" : `${selectedAssets.length} of ${shown.length} selected`}
+                  {selectedPending ? " · Finish saving these files before deleting." : null}
+                </span>
               : <RecordResultCount count={shown.length} noun="asset" total={total} />}
         </footer>
       </section>
 
       {open && !selected ? (
-        <AssetDetails asset={open} key={open.id} onClose={() => setOpenId(null)} onDelete={() => setDeleting([open])} onReplace={(file, usedIn) => void replace(open, file, usedIn)} onSave={(values) => void save(open, values)} />
+        <AssetDetails
+          asset={open}
+          edit={changes.get(open.id)}
+          key={open.id}
+          onClose={() => setOpenId(null)}
+          onDelete={() => setDeleting([open])}
+          onDiscard={() => void discard(open.id)}
+          onOpenRecord={onOpenRecord}
+          onReplace={(file, usedIn) => replace(open, file, usedIn)}
+          onRetry={() => void edits.retry(open.id)}
+          onSave={(values) => void edits.save(open.record, values)}
+          removing={removing}
+        />
       ) : null}
 
       {deleting ? (
@@ -517,7 +558,9 @@ function PendingCard({ item }: { item: PendingUpload }) {
     <li>
       <div className={cn(cardClass, item.failed ? "border-cms-danger" : "border-cms-line-strong")}>
         <div className="grid h-28 place-items-center border-b border-cms-line bg-cms-raised text-cms-subtle">
-          <KindIcon kind={kind} mediaType={item.file.type} />
+          {item.retry
+            ? <Button aria-label={`${item.retry.label} · ${item.file.name}`} onClick={item.retry.onClick}>{item.retry.label}</Button>
+            : <KindIcon kind={kind} mediaType={item.file.type} />}
         </div>
         <span className="grid min-w-0 gap-0.5 px-3 py-2">
           <span className="truncate text-ui text-cms-muted">{item.file.name}</span>
@@ -568,12 +611,26 @@ const licenseOptions = [
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
-function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: Asset; onClose: () => void; onDelete: () => void; onReplace: (file: File, usedIn: number) => void; onSave: (values: Partial<CmsRecord["values"]>) => void }) {
+type AssetDetailsProps = {
+  asset: Asset;
+  edit?: AssetEdit;
+  removing: boolean;
+  onClose: () => void;
+  onDelete: () => void;
+  onDiscard: () => void;
+  onOpenRecord: OpenAssetUse;
+  onReplace: (file: File, usedIn: number) => void;
+  onRetry: () => void;
+  onSave: (values: CmsRecord["values"]) => void;
+};
+
+function AssetDetails({ asset, onOpenRecord, edit, removing, onClose, onDelete, onDiscard, onReplace, onRetry, onSave }: AssetDetailsProps) {
   const toast = useToast();
   const replaceInput = useRef<HTMLInputElement>(null);
-  const [alt, setAlt] = useState(asset.alt);
-  const lookup = useAssetUses(asset.url ? [asset.url] : []);
-  const uses = lookup?.uses ?? [];
+  const [alt, setAlt] = useState<string | null>(null);
+  const locked = removing || edit?.status === "reloading";
+  const { lookup, retry } = useAssetUses(assetFileUrls(asset.record.values));
+  const uses = lookup?.uses.filter(use => use.assetUrl === asset.url) ?? [];
   const facts: Array<[string, string]> = [
     ["Type", typeLabel(asset)],
     ...(asset.width > 0 && asset.height > 0 ? [["Dimensions", `${asset.width} × ${asset.height}`] as [string, string]] : []),
@@ -582,7 +639,8 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
   ];
 
   function saveAlt() {
-    if (alt !== asset.alt) onSave({ altText: alt });
+    if (alt !== null && alt !== asset.alt) onSave({ altText: alt });
+    setAlt(null);
   }
 
   return (
@@ -615,9 +673,27 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
           </div>
         }
         render={<header />}
-        start={<h2 className="m-0 text-ui font-medium text-cms-text">Asset</h2>}
+        start={
+          <div className="flex min-w-0 items-baseline gap-2">
+            <h2 className="m-0 text-ui font-medium text-cms-text">Asset</h2>
+            <span className="truncate text-micro text-cms-subtle" role="status">
+              {edit?.status === "saving" ? edit.replacing ? "Replacing…" : "Saving…" : edit?.status === "reloading" ? "Reloading…" : edit?.status === "saved" ? "Saved" : ""}
+            </span>
+          </div>
+        }
       />
       <ScrollArea className="min-h-0 flex-1" viewportClassName="p-3">
+        {edit?.message ? (
+          <div className="mb-3 grid gap-2 rounded-cms border border-cms-danger-line bg-cms-danger-surface p-2">
+            <p className="m-0 text-ui leading-5 text-cms-text" role="alert">
+              {edit.status === "conflict" ? null : edit.replacing ? "Couldn’t confirm the replacement. " : "Couldn’t confirm the save. "}{edit.message}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {edit.status === "failed" ? <Button onClick={onRetry}>Try again</Button> : null}
+              <Button onClick={onDiscard} variant="ghost">Discard and reload</Button>
+            </div>
+          </div>
+        ) : null}
         <Thumbnail asset={asset} className="aspect-4/3 rounded-cms-lg" key={asset.url} />
         <div className="mb-4 mt-3 grid gap-0.5">
           <p className="m-0 break-all text-ui font-medium text-cms-text">{asset.name}</p>
@@ -626,21 +702,22 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
         {asset.kind === "image" ? (
           <FormField description="Describe the image for screen readers." label="Alt text">
             <Input
+              disabled={locked}
               onBlur={saveAlt}
               onKeyDown={(event) => {
                 if (event.key === "Enter") saveAlt();
               }}
               onValueChange={setAlt}
               placeholder="What the image shows"
-              value={alt}
+              value={alt ?? asset.alt}
             />
           </FormField>
         ) : null}
         <FormField label="License">
-          <Select onValueChange={(license) => onSave({ license })} options={licenseOptions} value={asset.license || "unknown"} />
+          <Select disabled={locked} onValueChange={(license) => onSave({ license })} options={licenseOptions} value={asset.license || "unknown"} />
         </FormField>
         <FormField description="Blurred until someone clicks it." inline label="Sensitive">
-          <Toggle checked={asset.sensitive} onChange={(sensitive) => onSave({ sensitive })} />
+          <Toggle checked={asset.sensitive} disabled={locked} onChange={(sensitive) => onSave({ sensitive })} />
         </FormField>
 
         <Section className="mt-4" inset={false} level={3} title="File">
@@ -653,29 +730,15 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
           </DetailList>
         </Section>
 
-        <Section className="mt-4" inset={false} level={3} title={lookup === null ? "Used in…" : uses.length > 0 ? `Used in ${plural(uses.length, "place")}` : lookup.complete ? "Not used yet" : "Where used"}>
-          {uses.length > 0 ? (
-            <ul className="m-0 grid list-none gap-2 p-0 text-ui">
-              {uses.map((use) => (
-                <li className="flex min-w-0 items-center gap-2" key={`${use.collectionId}/${use.recordId}/${use.fieldPath}`}>
-                  <LinkSimpleIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />
-                  <span className="shrink-0 text-cms-muted">{use.collectionLabel}</span>
-                  <span className="truncate text-cms-text">{use.recordTitle} · {use.fieldLabel}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {lookup === null ? <p className="m-0 text-ui text-cms-subtle">Checking pages and records…</p> : null}
-          {lookup && !lookup.complete ? <p className="m-0 text-ui text-cms-subtle" role="status">Some asset uses couldn’t be checked.</p> : null}
-        </Section>
+        <AssetUsage asset={asset} lookup={lookup} onOpen={onOpenRecord} retry={retry} />
       </ScrollArea>
       <Bar
         edge="top"
-        end={<Toolbar.DeleteSelected onClick={onDelete} />}
+        end={<Toolbar.DeleteSelected disabled={locked || (edit && edit.status !== "saved")} onClick={onDelete} />}
         render={<footer />}
         start={
           <div className="flex items-center gap-1.5">
-            <Button onClick={() => replaceInput.current?.click()}>
+            <Button disabled={locked || edit?.replacing || Boolean(edit?.message)} onClick={() => replaceInput.current?.click()}>
               <ArrowsClockwiseIcon aria-hidden="true" size={13} />
               Replace
             </Button>
@@ -703,29 +766,40 @@ function AssetDetails({ asset, onClose, onDelete, onReplace, onSave }: { asset: 
 }
 
 function DeleteAssets({ assets, onClose, onConfirm }: { assets: Asset[]; onClose: () => void; onConfirm: () => void }) {
-  const lookup = useAssetUses(assets.map(({ url }) => url));
+  const { lookup, retry } = useAssetUses(assets.flatMap(asset => assetFileUrls(asset.record.values)));
   const uses = lookup?.uses ?? [];
   const many = assets.length > 1;
-  const them = many ? "them" : "it";
-  const stored = many ? "the stored files are" : "the stored file is";
-  const users = new Set(uses.map(({ collectionId, recordId }) => `${collectionId}/${recordId}`)).size;
-  // The assets leave the library at once; their stored files go once the next publish is live.
-  const usageStatus = lookup === null
-    ? "Still checking where the files are used. "
-    : lookup.complete ? "" : "Some uses could not be checked. ";
-  const what = users > 0
-    ? `${describeUses(uses)} ${users === 1 ? "uses" : "use"} ${them}. The live site keeps showing ${them} until the next publish; after that ${users === 1 ? `the ${describeUses(uses).replace(/^One /, "").toLowerCase()} shows` : "those pages show"} a missing file and ${stored} deleted. `
-    : `${stored.charAt(0).toUpperCase()}${stored.slice(1)} deleted at the next publish. `;
+  const message = lookup === null
+    ? "Checking current and previous files…"
+    : !lookup.complete
+      ? "Some uses couldn’t be checked. Check again before deleting."
+      : uses.length
+        ? `Still in use by ${describeUses(uses).toLowerCase()}. Remove those references first.${uses.some(use => use.live) ? " Publish the updated live records." : ""}${many ? " To delete other assets, cancel and deselect the ones in use." : ""}`
+        : "Unused files, including earlier versions, are removed after the next publish goes live. This can’t be undone.";
   return (
     <ConfirmDialog
+      confirmDisabled={!lookup?.complete || uses.length > 0}
       confirmLabel={many ? `Delete ${plural(assets.length, "asset")}` : "Delete asset"}
-      description={`${usageStatus}${what}This can’t be undone.`}
+      description={message}
       onConfirm={onConfirm}
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose();
       }}
       open
       title={many ? `Delete ${plural(assets.length, "asset")}?` : `Delete ${assets[0].name}?`}
-    />
+    >
+      {lookup && !lookup.complete ? <Button className="mb-3" onClick={retry}>Check again</Button> : null}
+      {many ? (
+        <ul aria-label="Selected assets" className="mb-4 grid max-h-[32dvh] list-none gap-1 overflow-y-auto rounded-cms border border-cms-line bg-cms-surface p-2 text-ui">
+          {assets.map((asset) => (
+            <li className="flex items-baseline justify-between gap-2" key={asset.id}>
+              <span className="min-w-0 wrap-anywhere">{asset.name}</span>
+              {assetFileUrls(asset.record.values).some((url) => uses.some((use) => use.assetUrl === url))
+                ? <span className="shrink-0 text-micro text-cms-draft">In use</span> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </ConfirmDialog>
   );
 }
