@@ -1,4 +1,4 @@
-import type { CmsCollectionSummary, CmsRecord, ListColumnTone, SitePerson, SitePersonSignInMethod, SitePersonSource, SitePersonStatus } from "../../cms/types";
+import type { CmsCollectionSummary, CmsPeopleAdapter, CmsRecord, ListColumnTone, SitePerson, SitePersonSignInMethod, SitePersonSource, SitePersonStatus } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
 
 export type PeopleFilter = "all" | SitePersonStatus;
@@ -95,6 +95,14 @@ export function viewPeople(people: readonly SitePerson[], { filter, query, sort 
   });
 }
 
+/** Recheck authority on the People route and export only the original IDs still in scope. */
+export async function refreshPeopleExport(adapter: Pick<CmsPeopleAdapter, "listPeople">, ids: string[], view: Parameters<typeof viewPeople>[1]) {
+  const wanted = new Set(ids);
+  const people = await adapter.listPeople();
+  const matches = viewPeople(people, view).filter(({ id }) => wanted.has(id));
+  return { people, records: matches.length === wanted.size ? matches : null };
+}
+
 export function countPeople(people: readonly SitePerson[]): Record<PeopleFilter, number> {
   const counts: Record<PeopleFilter, number> = { all: people.length, active: 0, invited: 0, disabled: 0 };
   for (const person of people) counts[person.status] += 1;
@@ -111,10 +119,10 @@ export function emailAction(person: SitePerson): "password-reset" | "invite" | n
 export function deletePeopleCopy(people: readonly SitePerson[]): { title: string; description: string; confirmLabel: string } {
   const one = people.length === 1;
   return {
-    title: one ? "Delete this person?" : `Delete ${people.length} people?`,
+    title: one ? "Delete this login?" : `Delete ${people.length} logins?`,
     description: one
-      ? "They won’t be able to sign in any more, and their profile is removed. Records other areas keep, such as orders or form submissions, stay where they are."
-      : "They won’t be able to sign in any more, and their profiles are removed. Records other areas keep, such as orders or form submissions, stay where they are.",
+      ? `This removes sign-in access for ${people[0].email}. The customer profile, form submissions and orders stay on file.`
+      : "This removes sign-in access for the selected accounts. Customer profiles, form submissions and orders stay on file.",
     confirmLabel: one ? "Delete account" : `Delete ${people.length} accounts`
   };
 }

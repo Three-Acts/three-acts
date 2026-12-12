@@ -10,10 +10,12 @@ import { BareIconButton, Button, ConfirmDialog, DetailList, DetailRow, ScrollAre
 import { buttonVariants, focusRing } from "../atoms/styles";
 import * as Layout from "../editor/record-editor-layout";
 import { SettingsHeader } from "../editor/settings-header";
-import { attachmentName, consentText, deleteSubmissionDescription, emailHref, formLabel, replyHref, submissionSourceNote } from "./submissions";
+import { BriefDownload } from "./brief-download";
+import { attachmentName, canExportRecords, consentText, deleteSubmissionDescription, emailHref, formLabel, replyHref, submissionSourceNote } from "./submissions";
 
 const selectRecord = (view: RecordSessionView) => view.record;
 const selectCollection = (view: RecordSessionView) => view.collection;
+const selectError = (view: RecordSessionView) => view.loadError;
 
 /**
  * A form submission, read like a message: what they wrote, who sent it, the
@@ -24,7 +26,8 @@ const selectCollection = (view: RecordSessionView) => view.collection;
 export function SubmissionPane() {
   const record = useRecordSession(selectRecord);
   const collection = useRecordSession(selectCollection);
-  const { list, session } = useWorkspaceActions();
+  const loadError = useRecordSession(selectError);
+  const { collections, list, session } = useWorkspaceActions();
   const { guard } = useNavigationGuard();
   const toast = useToast();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -38,6 +41,15 @@ export function SubmissionPane() {
   }, [recordId]);
 
   if (!record || !collection) {
+    if (loadError) return (
+      <section className="m-auto grid justify-items-center gap-3 p-8 text-ui text-cms-text">
+        <p role="alert">{loadError}</p>
+        <div className="flex gap-2">
+          <Button onClick={() => session.select(null)}>Back to submissions</Button>
+          <Button onClick={() => session.retryLoad()}>Retry</Button>
+        </div>
+      </section>
+    );
     return (
       <section aria-busy="true" className="grid min-w-0 flex-1 place-items-center bg-cms-bg p-8 text-center">
         <p className="m-0 text-ui text-cms-subtle" role="status">Loading submission…</p>
@@ -46,20 +58,24 @@ export function SubmissionPane() {
   }
 
   const values = record.values;
-  const sender = getRecordTitle(collection, record);
+  const manager = canExportRecords(collection);
+  const newsletter = values.form === "newsletter";
+  const anonymousSignup = newsletter && (values.submittedBy === "Newsletter subscriber" || values.submittedBy === "Newsletter signup request");
+  const sender = anonymousSignup ? "Newsletter signup request" : getRecordTitle(collection, record);
   const email = String(values.email ?? "");
   const configured = parseSubmissionSnapshot(values.customFields);
   const formName = configured?.formLabel ?? formLabel(collection, values.form);
   const message = String(values.message ?? "").trim();
   const attachment = String(values.attachment ?? "");
+  const briefName = String(values.briefName ?? "");
   const received = String(values.submittedAt || record.createdAt);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      toast.push({ tone: "success", title: "Email address copied" });
+      toast.push({ tone: "success", title: "Email address copied", duration: 3000 });
     } catch {
-      toast.push({ tone: "error", title: "Couldn’t copy the email address", description: email });
+      toast.push({ tone: "error", title: "Couldn’t copy the email address", description: "Select the address and copy it manually.", duration: 5000 });
     }
   };
 
@@ -85,12 +101,13 @@ export function SubmissionPane() {
         }
         more={[
           ...(email ? [{ label: "Copy email address", icon: <CopyIcon aria-hidden="true" size={13} />, onSelect: () => void copyEmail() }] : []),
-          { label: "Export as CSV", icon: <DownloadIcon aria-hidden="true" size={13} />, onSelect: () => list.exportRecords([record]) }
+          ...(manager ? [{ label: "Export as CSV", icon: <DownloadIcon aria-hidden="true" size={13} />, onSelect: () => list.exportRecords([record]) }] : [])
         ]}
         title={sender}
       />
 
       <ScrollArea className="min-h-0 flex-1">
+        {values.unread === "yes" ? <UnreadNotice key={record.id} recordId={record.id} /> : null}
         {message ? (
           <Section title="Message">
             <p className="m-0 whitespace-pre-wrap rounded-cms border border-cms-line bg-cms-surface px-4 py-3 text-ui leading-6 text-cms-text">{message}</p>
@@ -99,7 +116,7 @@ export function SubmissionPane() {
 
         <Section title="Sender">
           <DetailList>
-            <DetailRow label="Name">{sender}</DetailRow>
+            {!anonymousSignup ? <DetailRow label="Name">{sender}</DetailRow> : null}
             <DetailRow label="Email">
               {email ? (
                 <a className={cn("rounded-cms-sm text-cms-text underline underline-offset-2 hover:text-cms-accent", focusRing)} href={emailHref(email)}>
@@ -117,19 +134,29 @@ export function SubmissionPane() {
           <DetailList>
             {values.company ? <DetailRow label="Company">{String(values.company)}</DetailRow> : null}
             {values.phone ? <DetailRow label="Phone">{String(values.phone)}</DetailRow> : null}
-            <DetailRow label="Consent">{consentText(values.consent)}</DetailRow>
+            <DetailRow label="May store details to reply">{consentText(values.replyConsent)}</DetailRow>
+            <DetailRow label="Marketing emails">
+              {newsletter && values.marketingConsent === "yes" ? "Yes — product updates and release news" : consentText(values.marketingConsent)}
+            </DetailRow>
             {configured?.fields.map(({ key, label, value, optionLabel }) => (
               <DetailRow key={key} label={label}>
                 <span className="whitespace-pre-wrap wrap-anywhere">{optionLabel ?? (typeof value === "boolean" ? (value ? "Yes" : "No") : value)}</span>
               </DetailRow>
             ))}
             {attachment ? <DetailRow label="Attachment"><AttachmentChip url={attachment} /></DetailRow> : null}
+            {briefName ? (
+              <DetailRow label="Project brief">
+                <BriefDownload key={record.id} recordId={record.id} name={briefName} onDenied={() => void collections.refresh()} />
+              </DetailRow>
+            ) : null}
           </DetailList>
         </Section>
 
         <Section title="Submission">
           <DetailList>
             <DetailRow label="Form">{formName || "—"}</DetailRow>
+            {newsletter ? <DetailRow label="Request status">Signup requested · Enrolment unconfirmed</DetailRow> : null}
+            <DetailRow label="Form revision"><span className="wrap-anywhere">{String(values.formRevision || "Unconfirmed")}</span></DetailRow>
             <DetailRow label="Submission ID"><code className="font-mono text-ui">{String(values.submissionId || record.id)}</code></DetailRow>
             {values.score !== undefined && values.score !== null && values.score !== "" ? (
               <DetailRow label="Lead score">
@@ -145,27 +172,55 @@ export function SubmissionPane() {
 
       <Layout.Footer
         className="gap-3"
-        end={
+        end={manager ? (
           <Button onClick={() => setConfirmingDelete(true)} variant="danger-subtle">
             <TrashIcon aria-hidden="true" size={13} />
             Delete
           </Button>
-        }
+        ) : null}
         start={<p className="m-0 min-w-0 truncate text-ui text-cms-subtle">{submissionSourceNote(formName)}</p>}
       />
 
       <ConfirmDialog
         confirmLabel="Delete submission"
-        description={deleteSubmissionDescription(sender, Boolean(attachment))}
+        description={deleteSubmissionDescription(sender, Boolean(attachment || briefName))}
         onConfirm={() => {
           setConfirmingDelete(false);
           void list.deleteRecords([record.id]);
         }}
         onOpenChange={setConfirmingDelete}
-        open={confirmingDelete}
+        open={manager && confirmingDelete}
         title="Delete this submission?"
       />
     </Layout.Root>
+  );
+}
+
+function UnreadNotice({ recordId }: { recordId: string }) {
+  const { list } = useWorkspaceActions();
+  const [status, setStatus] = useState<"idle" | "saving" | "failed">("idle");
+  const button = useRef<HTMLButtonElement>(null);
+  async function markRead() {
+    if (status === "saving") return;
+    const heading = button.current?.closest("#record-editor")?.querySelector<HTMLElement>("[data-record-heading]");
+    setStatus("saving");
+    try {
+      await list.markSubmissionRead(recordId);
+      if (heading?.isConnected && (document.activeElement === button.current || document.activeElement === document.body)) {
+        heading.focus({ preventScroll: true });
+      }
+    } catch {
+      setStatus("failed");
+    }
+  }
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cms-line px-4 py-2 text-ui text-cms-muted">
+      <span>Unread for everyone</span>
+      {status === "failed" ? <span role="alert">Couldn’t mark as read.</span> : null}
+      <Button ref={button} aria-disabled={status === "saving"} onClick={() => void markRead()}>
+        {status === "saving" ? "Saving…" : status === "failed" ? "Retry" : "Mark as read"}
+      </Button>
+    </div>
   );
 }
 

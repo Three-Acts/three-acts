@@ -47,9 +47,13 @@ export function recordCountLabel(collection: CmsCollectionSummary, shown: number
   return shown === total ? `${total} ${noun}` : `${shown} of ${total} ${noun}`;
 }
 
-/** "No — not opted in to marketing" — the consent a submission came with, said plainly. */
+/** Historical checkbox values have no proven purpose. */
 export function consentText(value: CmsRecordValue | undefined): string {
-  return value === true ? "Yes — opted in to marketing" : "No — not opted in to marketing";
+  return value === "yes" ? "Yes" : value === "no" ? "No" : "Unconfirmed";
+}
+
+export function canExportRecords(collection: CmsCollectionSummary): boolean {
+  return collection.id !== "form-submissions" || collection.submissionAccess === "manage";
 }
 
 /** The footer note: which form it came from, and that it's read-only. */

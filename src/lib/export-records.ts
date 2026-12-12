@@ -1,11 +1,14 @@
 import type { CmsCollection, CmsRecord, CmsRecordValue } from "../cms/types";
 import { toCsv } from "./csv";
+import { submissionBackup, submissionCell } from "./submission-backup";
 import { hasPublishWorkflow } from "./records";
 
 export function recordsToCsv(collection: CmsCollection, records: CmsRecord[]): string {
-  const fieldKeys = collection.fields.map((field) => field.key);
+  const forms = collection.id === "form-submissions";
+  const fieldKeys = collection.fields.map((field) => field.key).filter((key) => !forms || key !== "briefName");
   const publishable = hasPublishWorkflow(collection);
-  const headers = ["id", ...(publishable ? ["publishStatus"] : []), "createdAt", "modifiedAt", ...fieldKeys];
+  const headers = ["id", ...(publishable ? ["publishStatus"] : []), "createdAt", "modifiedAt",
+    ...fieldKeys.map((key) => forms && key === "consent" ? "legacyConsent" : key)];
   // Pass raw values (not pre-stringified) so escapeCsvCell can tell a
   // genuinely numeric cell apart from a string that merely looks like one.
   const rows: CmsRecordValue[][] = records.map((record) => [
@@ -13,7 +16,7 @@ export function recordsToCsv(collection: CmsCollection, records: CmsRecord[]): s
     ...(publishable ? [record.publishStatus] : []),
     record.createdAt,
     record.modifiedAt,
-    ...fieldKeys.map((key) => record.values[key])
+    ...fieldKeys.map((key) => forms ? submissionCell(key, record.values[key]) : record.values[key])
   ]);
 
   return toCsv(headers, rows);
@@ -41,8 +44,8 @@ function exportTimestamp(): string {
 }
 
 /** Downloads the records as CSV and returns the file's name. */
-export function exportRecords(collection: CmsCollection, records: CmsRecord[]): string {
-  const fileName = `${collection.id}-${exportTimestamp()}.csv`;
-  downloadCsv(fileName, recordsToCsv(collection, records));
+export function exportRecords(collection: CmsCollection, records: CmsRecord[], format?: "backup"): string {
+  const fileName = `${collection.id}-${format === "backup" ? "backup-" : ""}${exportTimestamp()}.csv`;
+  downloadCsv(fileName, format === "backup" ? submissionBackup(collection, records) : recordsToCsv(collection, records));
   return fileName;
 }

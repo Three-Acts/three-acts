@@ -1,9 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { collectionRegistry } from "@three-acts/authoring/cms";
-import type { CmsCollectionSummary } from "../src/cms/types.ts";
-import { SITE_AREAS, areaFromHash, areaGroups, collectionArea, landingCollection } from "../src/components/site/site-areas.ts";
+import type { CmsCollectionSummary, CmsDataAdapter, CmsStorageAdapter } from "../src/cms/types.ts";
+import { SITE_AREAS, areaFromHash, areaGroups, collectionArea, landingCollection, recordDestination } from "../src/components/site/site-areas.ts";
 import type { CollectionGroup } from "../src/components/workspace/collection-sidebar.tsx";
+import { createWorkspaceController } from "../src/workspace/controller.ts";
 
 // The registry's record collections, grouped as the workspace store groups them.
 const groups: CollectionGroup[] = [];
@@ -15,6 +16,47 @@ for (const collection of collectionRegistry.filter((entry) => !entry.settingsVie
 }
 
 describe("site areas", () => {
+  it("keeps initial registry failures available for retry and leaves confirmed collections in place on later errors", async () => {
+    let offline = true;
+    const items = collectionRegistry.filter(({ id }) => id === "media-library" || id === "articles")
+      .map(collection => ({ ...collection, count: 0, queuedCount: 0 }));
+    const data = {
+      async listCollections() {
+        if (offline) throw new Error("Offline");
+        return items;
+      }
+    } as CmsDataAdapter;
+    const { actions, store, views } = createWorkspaceController({ data, storage: {} as CmsStorageAdapter });
+    actions.collections.load();
+    await new Promise<void>(resolve => setImmediate(resolve));
+    assert.equal(store.get().collections.isLoading, false);
+    assert.equal(store.get().collections.loadError, "Offline");
+    assert.equal(store.get().error, null);
+    await actions.collections.refresh();
+    assert.equal(store.get().collections.loadError, "Offline");
+    offline = false;
+    await actions.collections.refresh();
+    assert.equal(store.get().collections.loadError, undefined);
+    assert.equal(store.get().collections.activeId, "articles");
+    assert.equal(views.collections(store.get()).settingsCollections[0]?.id, "media-library");
+    offline = true;
+    await actions.collections.refresh();
+    assert.equal(store.get().collections.loadError, undefined);
+    assert.equal(store.get().collections.activeId, "articles");
+    assert.equal(store.get().error, "Offline");
+  });
+
+  it("opens a redirect separately from the site singleton and skips non-editable references", () => {
+    const target = (id: string) => recordDestination(collectionRegistry.find(collection => collection.id === id)!, "chosen");
+    assert.deepEqual(target("redirect-rules"), { area: "settings", entry: { redirectId: "chosen" } });
+    assert.deepEqual(target("site-settings"), { area: "settings", entry: { recordId: "chosen" } });
+    assert.deepEqual(target("page-settings"), { area: "pages", entry: { recordId: "chosen" } });
+    assert.deepEqual(target("articles"), { area: "cms" });
+    assert.deepEqual(target("products"), { area: "ecommerce" });
+    assert.equal(target("form-submissions"), null);
+    assert.equal(target("media-library"), null);
+  });
+
   it("lists each record collection in at most one panel", () => {
     const ids = (area: "cms" | "ecommerce" | "forms") => areaGroups(area, groups).flatMap(({ collections }) => collections.map(({ id }) => id));
     const [cms, ecommerce, forms] = [ids("cms"), ids("ecommerce"), ids("forms")];

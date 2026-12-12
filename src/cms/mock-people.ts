@@ -1,4 +1,4 @@
-import { applyPersonAction, CmsError, importedPastDate, personImportProblem } from "./types";
+import { applyPersonAction, CmsError, customerDataReview, importedPastDate, personImportProblem, reviewCustomer } from "./types";
 import type { CmsPeopleAdapter, CmsRecord, CmsRecordValue, SitePerson, SitePersonSignInMethod, SitePersonSource } from "./types";
 
 /**
@@ -56,10 +56,10 @@ function delay<T>(value: T, ms = 180): Promise<T> {
 const clone = (person: SitePerson): SitePerson => ({ ...person });
 
 /** People over the mock's own customers, read when the list is first asked for. */
-export function createMockPeople(customers: () => readonly CmsRecord[]): CmsPeopleAdapter {
+export function createMockPeople(records: Record<string, CmsRecord[]>): CmsPeopleAdapter {
   let people: SitePerson[] | null = null;
   let nextImport = 0;
-  const all = () => (people ??= seedPeople(customers()));
+  const all = () => (people ??= seedPeople(records.customers));
   const find = (personId: string) => {
     const person = all().find(({ id }) => id === personId);
     if (!person) throw new CmsError("not_found", "That person no longer has an account.");
@@ -69,6 +69,15 @@ export function createMockPeople(customers: () => readonly CmsRecord[]): CmsPeop
   return {
     listPeople: () => delay(all().map(clone), 420),
     getPerson: (personId) => delay(clone(find(personId))),
+    async reviewCustomerData(query) {
+      const customer = reviewCustomer(query, records.customers);
+      const orders = records.orders?.filter(({ values }) => {
+        if (values.shopCustomerId || values.paymentAttemptId || values.shopOwnershipRequired) return values.shopCustomerId === customer.id;
+        return text(values.customerEmail).trim().toLowerCase() === query.email.trim().toLowerCase();
+      });
+      const accounts = all().map(({ id, customerId, email, status }) => ({ id, customerId, email, disabled: status === "disabled" }));
+      return delay(customerDataReview(customer, accounts, records["form-submissions"] ?? null, orders ?? null));
+    },
     async deletePerson(personId) {
       find(personId);
       people = all().filter(({ id }) => id !== personId);
@@ -99,8 +108,19 @@ export function createMockPeople(customers: () => readonly CmsRecord[]): CmsPeop
           continue;
         }
         taken.add(email);
+        const id = `per_imp${(nextImport += 1).toString(36)}`;
+        const createdAt = joinedDates[index] ?? new Date().toISOString();
+        const existing = records.customers.find((customer) => text(customer.values.email).trim().toLowerCase() === email);
+        const customerId = existing?.id ?? `customer-${id}`;
+        if (!existing) {
+          records.customers.push({
+            id: customerId, createdAt, modifiedAt: createdAt, publishStatus: "published",
+            values: { name: row.name.trim(), email, phone: row.phone?.trim() ?? "" }
+          });
+        }
         added.push({
-          id: `per_imp${(nextImport += 1).toString(36)}`,
+          id,
+          customerId,
           name: row.name.trim(),
           email,
           ...(row.phone?.trim() ? { phone: row.phone.trim() } : {}),
@@ -109,7 +129,7 @@ export function createMockPeople(customers: () => readonly CmsRecord[]): CmsPeop
           emailVerified: null,
           lastSignedInAt: null,
           source: "imported",
-          createdAt: joinedDates[index] ?? new Date().toISOString()
+          createdAt
         });
       }
       people = [...added, ...all()];
