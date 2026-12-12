@@ -4,25 +4,30 @@ import { cn } from "../lib/class-names";
 import type { SiteFeature } from "@three-acts/sdk";
 import type { AuthUser } from "@three-acts/sdk/auth";
 import { collectionRegistry } from "../cms/registry";
+import { useCollectionAccess, useSiteAccess } from "../hooks/use-site-access";
+import { isEditorLocked } from "../auth/editor-lock";
 import type { CmsSiteFeatures } from "../cms/resolve-backend";
 import type { CmsCollectionSummary } from "../cms/types";
 import { recordNoun, singularize } from "../lib/format";
 import { canDeleteEditorRecord } from "../lib/order-editor";
 import { canCreate, hasPublishWorkflow } from "../lib/records";
 import { describeDeleteImpact, isReferencedCollection, loadReferenceUses, recordReferenceUses } from "../lib/reference-uses";
-import { useCmsBackend } from "../cms/backend-context";
+import { DeleteRecordsDialog } from "../components/editor/delete-records-dialog";
+import { useCmsBackend, useCmsConnection } from "../cms/backend-context";
+import { journalWarning } from "../lib/journal-warning";
 import { Button, ConfirmDialog, focusRing, NavItem, ToastProvider, useToast, ViewportBarrier } from "../components/atoms";
 import { CollectionSidebar, RecordListPane, Toolbar, RecordTable } from "../components/workspace";
+import { CollectionLoadState } from "../components/workspace/collection-load-state";
 import { SiteRail } from "../components/site/site-rail";
 import { SiteTopBar } from "../components/site/site-top-bar";
 import { SitePreview } from "../components/site/site-preview";
 import { preparePreview, type PreviewTarget } from "../components/site/preview-document";
 import type { SiteSwitcherProps } from "../components/site/site-switcher";
 import type { PreviewWidth } from "../components/site/preview-widths";
-import { areaFromHash, areaGroups, areaHash, collectionArea, FORM_SUBMISSIONS_ID, isCollectionArea, landingCollection, SITE_AREAS, type CollectionArea, type SiteArea } from "../components/site/site-areas";
+import { areaFromHash, areaGroups, areaHash, collectionArea, FORM_SUBMISSIONS_ID, isCollectionArea, landingCollection, recordDestination, SITE_AREAS, type CollectionArea, type SiteArea } from "../components/site/site-areas";
 import * as SitePanel from "../components/site/site-panel";
 import { RecordResultCount, RecordViewOptions } from "../components/workspace/record-filters";
-import { countByForm, formFilter, formOptions, noSubmissionsDescription, recordCountLabel, submissionsTitle } from "../components/forms/submissions";
+import { canExportRecords, countByForm, formFilter, formOptions, noSubmissionsDescription, recordCountLabel, submissionsTitle } from "../components/forms/submissions";
 // Not needed for the first paint: settings screens and the CSV import dialog load on demand.
 const SiteSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.SiteSettingsView })));
 const PageSettingsView = lazy(() => import("../components/settings").then((module) => ({ default: module.PageSettingsView })));
@@ -30,6 +35,7 @@ const CollectionImport = lazy(() => import("../components/import/collection-impo
 const EditorPane = lazy(() => import("./editor-pane"));
 const AssetsView = lazy(() => import("../components/assets/assets-view").then((module) => ({ default: module.AssetsView })));
 const SubmissionPane = lazy(() => import("../components/forms/submission-pane").then((module) => ({ default: module.SubmissionPane })));
+const FormBuilder = lazy(() => import("../components/forms/form-builder"));
 const PaymentRecovery = lazy(() => import("../components/finance/payment-recovery").then((module) => ({ default: module.PaymentRecovery })));
 const PeopleView = lazy(() => import("../components/people/people-view").then((module) => ({ default: module.PeopleView })));
 
@@ -69,8 +75,10 @@ function openingArea(availableAreas: typeof registeredAreas): SiteArea {
 }
 
 /** Keeps the area in the address without adding history entries, so a reload reopens it. */
-function showArea(area: SiteArea) {
-  const hash = areaHash(area, window.location.hash);
+function showArea(area: SiteArea, submissionId: string | null) {
+  const hash = area === "forms"
+    ? (submissionId && /^[a-f0-9-]{36}$/i.test(submissionId) ? `#forms/${submissionId}` : "#forms")
+    : areaHash(area, window.location.hash);
   window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash);
 }
 
@@ -96,21 +104,7 @@ type CmsWorkspaceProps = {
 };
 
 export function CmsWorkspace({ loadFeatures, ...props }: CmsWorkspaceProps) {
-  const [features, setFeatures] = useState<CmsSiteFeatures | null>();
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void loadFeatures(controller.signal).then(
-      (enabled) => {
-        if (!controller.signal.aborted) setFeatures(enabled);
-      },
-      () => {
-        if (!controller.signal.aborted) setFeatures(null);
-      }
-    );
-    return () => controller.abort();
-  }, [attempt, loadFeatures]);
+  const { features, revision, refreshFailed, retry } = useSiteAccess(loadFeatures);
 
   if (features === undefined) return <LoginLoadingScreen label="Loading site capabilities…" />;
   if (features === null) {
@@ -120,7 +114,7 @@ export function CmsWorkspace({ loadFeatures, ...props }: CmsWorkspaceProps) {
           <h1 className="m-0 text-ui-lg font-semibold" id="site-load-error">Could not open this site</h1>
           <p className="m-0 text-ui text-cms-muted" role="alert">The site's capabilities could not be loaded. Try again or return to your workspace.</p>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => { setFeatures(undefined); setAttempt((current) => current + 1); }} variant="primary">Try again</Button>
+            <Button onClick={retry} variant="primary">Try again</Button>
             {props.onOpenWorkspace && <Button onClick={props.onOpenWorkspace}>Back to workspace</Button>}
           </div>
         </section>
@@ -133,7 +127,7 @@ export function CmsWorkspace({ loadFeatures, ...props }: CmsWorkspaceProps) {
       <ViewportBarrier>
         <WorkspaceProvider>
           <NavigationGuardProvider>
-            <WorkspaceScreen {...props} features={features} />
+            <WorkspaceScreen {...props} features={features} revision={revision} retryAccess={refreshFailed ? retry : undefined} />
           </NavigationGuardProvider>
         </WorkspaceProvider>
       </ViewportBarrier>
@@ -142,6 +136,8 @@ export function CmsWorkspace({ loadFeatures, ...props }: CmsWorkspaceProps) {
 }
 
 const selectActive = (view: CollectionsView) => view.active;
+const selectInboxAvailable = (view: CollectionsView) => view.items.some(({ id }) => id === FORM_SUBMISSIONS_ID);
+const selectInboxUnread = (view: CollectionsView) => Boolean(view.items.find(({ id }) => id === FORM_SUBMISSIONS_ID)?.unreadSubmissions);
 const selectSettingsCollections = (view: CollectionsView) => view.settingsCollections;
 const selectSelectedId = (view: RecordSessionView) => view.selectedId;
 const selectHasRecord = (view: RecordSessionView) => view.record !== null;
@@ -157,14 +153,20 @@ function skipTo(event: { preventDefault: () => void }, selector: string) {
   document.querySelector<HTMLElement>(selector)?.focus();
 }
 
-type WorkspaceScreenProps = Omit<CmsWorkspaceProps, "loadFeatures"> & { features: CmsSiteFeatures };
+type WorkspaceScreenProps = Omit<CmsWorkspaceProps, "loadFeatures"> & { features: CmsSiteFeatures; revision: number; retryAccess?: () => void };
 
-function WorkspaceScreen({ features: { features, managesShopAccounts, managesAnalytics, operations }, onOpenWorkspace, onSignOut, siteSwitcher, user }: WorkspaceScreenProps) {
+function WorkspaceScreen({ features: { features, managesShopAccounts, managesAnalytics, operations }, onOpenWorkspace, onSignOut, revision, retryAccess, siteSwitcher, user }: WorkspaceScreenProps) {
+  const inboxAvailable = useCollections(selectInboxAvailable);
+  const inboxUnread = useCollections(selectInboxUnread);
+  const inboxSuspended = useWorkspaceState((state) => state.collections.inboxSuspended);
+  const registryError = useWorkspaceState((state) => state.collections.loadError);
+  const loadingCollections = useCollections(selectCollectionsLoading);
   const availableAreas = registeredAreas.filter(({ id }) => {
-    if (id === "people" && managesShopAccounts === false) return false;
+    if (id === "forms" && !inboxAvailable) return false;
+    if (id === "people" && (operations === false || managesShopAccounts === false)) return false;
     const feature = areaFeatures[id];
     return feature === undefined || features.includes(feature);
-  });
+  }).map((item) => item.id === "forms" && inboxUnread ? { ...item, badge: true } : item);
   const { actions, store, views } = useWorkspace();
   const { guard, isSettingsDirty, setSettingsDirty } = useNavigationGuard();
   const activeCollection = useCollections(selectActive);
@@ -172,13 +174,76 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
   const selectedRecordId = useRecordSession(selectSelectedId);
   const hasRecord = useRecordSession(selectHasRecord);
   // The dashboard's "Site settings" opens a site with `#site-settings`.
-  const [area, setArea] = useState<SiteArea>(() => openingArea(availableAreas));
+  const [area, setArea] = useState<SiteArea>(() =>
+    features.includes("forms") && areaFromHash(window.location.hash) === "forms" ? "forms" : openingArea(availableAreas)
+  );
+  const requestedSubmission = useRef(/^#forms\/([a-f0-9-]{36})$/i.exec(window.location.hash)?.[1]);
   const [preview, setPreview] = useState<{ width: PreviewWidth; target?: PreviewTarget } | null>(null);
   const [selectedSettingsId, setSelectedSettingsId] = useState<string | null>(null);
   const [preparingPreview, setPreparingPreview] = useState(false);
   const previewRequest = useRef<AbortController | null>(null);
   const toast = useToast();
   const activeId = useCollections(selectActiveId);
+  useCollectionAccess(operations, revision, loadingCollections);
+
+  const siteSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "site");
+  const redirectRulesCollection = settingsCollections.find((collection) => collection.settingsView === "redirects");
+  const mediaCollection = settingsCollections.find((collection) => collection.settingsView === "media");
+  const pageSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "pages");
+  const settingsCollection = area === "settings" ? siteSettingsCollection : area === "pages" ? pageSettingsCollection : area === "assets" ? mediaCollection : undefined;
+  const collectionView = isCollectionArea(area);
+  const [retrying, setRetrying] = useState(false);
+  const missingSection = !collectionView && !settingsCollection;
+  const registryStatus = area === "people" ? undefined
+    : loadingCollections || retrying ? "checking"
+    : registryError || missingSection ? "failed" : undefined;
+  const collectionStatus = inboxSuspended ?? registryStatus;
+  const peopleAvailable = availableAreas.some(({ id }) => id === "people");
+  if (area === "people" && !peopleAvailable) setArea("cms");
+  if (area === "forms" && !registryStatus && !inboxAvailable) setArea("cms");
+  const previousArea = useRef(area);
+  const accessNotice = useRef<string | undefined>(undefined);
+  const retryFocused = useRef(false);
+  const accessRetry = useRef<HTMLButtonElement>(null);
+  const restoreRetryFocus = useRef(false);
+  useEffect(() => {
+    if (collectionStatus || !restoreRetryFocus.current || isEditorLocked()) return;
+    restoreRetryFocus.current = false;
+    const frame = requestAnimationFrame(() => {
+      if (document.activeElement === document.body) {
+        document.querySelector<HTMLElement>('nav[aria-label="Site"] [aria-current="page"]')?.focus();
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [collectionStatus]);
+  useEffect(() => {
+    if (peopleAvailable && accessNotice.current) {
+      toast.dismiss(accessNotice.current);
+      accessNotice.current = undefined;
+    }
+    const leftPeople = previousArea.current === "people" && !peopleAvailable;
+    previousArea.current = area;
+    const recovered = !retryAccess && retryFocused.current;
+    if (recovered) retryFocused.current = false;
+    if ((!leftPeople && !recovered) || isEditorLocked()) return;
+    const frame = requestAnimationFrame(() => {
+      if (document.activeElement === document.body) (accessRetry.current ?? document.querySelector<HTMLElement>('nav[aria-label="Site"] [aria-current="page"]'))?.focus();
+      if (leftPeople && !retryAccess) accessNotice.current = toast.push({
+        tone: "info", title: "People is no longer available", description: "Ask a site administrator about access.", duration: 8000
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [area, peopleAvailable, retryAccess, toast]);
+  useEffect(() => {
+    if (!requestedSubmission.current || loadingCollections || registryError) return;
+    if (!inboxAvailable) {
+      requestedSubmission.current = undefined;
+      toast.push({ tone: "error", title: "This inbox isn’t available", description: "Ask a site administrator about access." });
+    } else if (activeId === FORM_SUBMISSIONS_ID && area === "forms") {
+      actions.session.select(requestedSubmission.current);
+      requestedSubmission.current = undefined;
+    }
+  }, [actions, activeId, area, inboxAvailable, loadingCollections, registryError, toast]);
   // The collection last open in each collection area, so the rail reopens it.
   const [lastOpen, setLastOpen] = useState<Partial<Record<CollectionArea, string>>>({});
   // The rail follows the open collection: a reference into another area's
@@ -194,13 +259,7 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
   }
   // A fresh settings screen reads newly published values or opens the exact
   // page chosen in the queue, even when another page was already open.
-  const [settingsEntry, setSettingsEntry] = useState<{ revision: number; recordId?: string }>({ revision: 0 });
-  const siteSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "site");
-  const redirectRulesCollection = settingsCollections.find((collection) => collection.settingsView === "redirects");
-  const mediaCollection = settingsCollections.find((collection) => collection.settingsView === "media");
-  const pageSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "pages");
-  const settingsCollection = area === "settings" ? siteSettingsCollection : area === "pages" ? pageSettingsCollection : area === "assets" ? mediaCollection : undefined;
-  const collectionView = isCollectionArea(area);
+  const [settingsEntry, setSettingsEntry] = useState<{ revision: number; recordId?: string; redirectId?: string }>({ revision: 0 });
 
   // The publish pipeline flips queued records to published server-side, so
   // both the record list and the collection summaries (queued counts, the
@@ -221,7 +280,11 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
     if (target) actions.collections.select(target);
   }, [actions, activeId, area, lastOpen, store, views]);
 
-  useEffect(() => showArea(area), [area]);
+  const openSubmission = activeId === FORM_SUBMISSIONS_ID && inboxAvailable ? selectedRecordId : null;
+  useEffect(() => {
+    if (area === "forms" && requestedSubmission.current) return;
+    showArea(area, openSubmission);
+  }, [area, openSubmission]);
 
   useEffect(() => () => previewRequest.current?.abort(), [activeId, area, isSettingsDirty, selectedSettingsId]);
 
@@ -277,18 +340,18 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
     });
   }
 
-  function openQueuedRecord(collectionId: string, recordId: string) {
+  function openWorkspaceRecord(collectionId: string, recordId: string) {
     const collection = views.collections(store.get()).items.find(({ id }) => id === collectionId);
-    const target = collection?.settingsView === "pages" ? "pages" : collection?.settingsView === "site" ? "settings" : collectionArea(collectionId);
-    if (!collection || !hasPublishWorkflow(collection) || !target || !availableAreas.some(({ id }) => id === target)) {
-      toast.push({ tone: "error", title: "This item is no longer available", description: "Reopen Publish to see the latest changes." });
+    const target = collection && recordDestination(collection, recordId);
+    if (!target || (target.area === "settings" && !siteSettingsCollection) || !availableAreas.some(({ id }) => id === target.area)) {
+      toast.push({ tone: "error", title: "This item is no longer available", description: "Refresh the workspace to check the latest records." });
       return;
     }
     guard(() => {
       setPreview(null);
-      setArea(target);
-      if (target === "pages" || target === "settings") {
-        setSettingsEntry(({ revision }) => ({ revision: revision + 1, recordId }));
+      setArea(target.area);
+      if ("entry" in target) {
+        setSettingsEntry(({ revision }) => ({ revision: revision + 1, ...target.entry }));
         return;
       }
       actions.collections.select(collectionId);
@@ -315,7 +378,14 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
   function renderTopBar(pageControls?: ReactNode) {
     return (
       <SiteTopBar
-        onOpenRecord={openQueuedRecord}
+        localReview={{
+          flush: async () => {
+            if (isSettingsDirty) throw new Error("Save your settings before staging the local release.");
+            return handleBeforePublish();
+          },
+          onPublished: handlePublished
+        }}
+        onOpenRecord={openWorkspaceRecord}
         onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined}
         onPreviewChange={(width) => void changePreview(width)}
         onSignOut={handleSignOutRequest}
@@ -359,28 +429,44 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
       <ErrorToasts />
       <NoticeToasts />
       <BulkIssueToast />
+      {retryAccess && (
+        <div className="flex shrink-0 items-center justify-center gap-3 border-b border-cms-line bg-cms-surface px-3 py-1.5">
+          <span role="alert">We couldn’t verify your access. Admin tools are hidden until we can check again.</span>
+          <Button onClick={retryAccess} onFocus={() => { retryFocused.current = true; }} ref={accessRetry}>Try again</Button>
+        </div>
+      )}
       {preview ? <SitePreview renderTopBar={renderTopBar} target={preview.target} width={preview.width} /> : renderTopBar()}
       {/* Keep the editor mounted to preserve selection, scroll and undo state. */}
       <div className="flex min-h-0 flex-1" hidden={preview !== null}>
         <SiteRail active={area} items={availableAreas} onSelect={handleAreaChange} />
-        {collectionView ? <Sidebar area={area} /> : null}
+        {collectionView && !collectionStatus ? <Sidebar area={area} /> : null}
 
-        {area === "people" ? (
+        {collectionStatus ? (
+          <main className="grid flex-1 place-items-center p-8 text-center">
+            <CollectionLoadState
+              description={inboxSuspended ? "Submissions stay hidden until we can confirm your access." : registryError || "This site didn’t return the requested collection. Retry or choose another section."}
+              loading={collectionStatus === "checking"}
+              onRetry={() => {
+                restoreRetryFocus.current = true;
+                setRetrying(true);
+                void actions.collections.refresh().finally(() => setRetrying(false));
+              }}
+              status={inboxSuspended ? "Checking access…" : "Loading collections…"}
+              title={inboxSuspended ? "We couldn’t check your inbox access" : registryError ? "We couldn’t load collections" : "This section isn’t available"}
+            />
+          </main>
+        ) : area === "people" ? (
           <main className="relative flex min-h-0 min-w-0 flex-1">
             <Suspense fallback={settingsFallback}>
               <PeopleView />
             </Suspense>
-          </main>
-        ) : !collectionView && !settingsCollection ? (
-          <main className="grid flex-1 place-items-center p-8 text-center" role="status">
-            <p className="m-0 text-ui text-cms-subtle">Loading settings…</p>
           </main>
         ) : settingsCollection ? (
           // Pages and Settings bring their own panel (the page list, the settings sections).
           <main className="relative flex min-h-0 min-w-0 flex-1">
             <Suspense fallback={settingsFallback}>
             {area === "assets" ? (
-              <AssetsView collection={settingsCollection} key={settingsCollection.id} />
+              <AssetsView collection={settingsCollection} key={settingsCollection.id} onOpenRecord={openWorkspaceRecord} />
             ) : area === "pages" ? (
               <PageSettingsView
                 collection={settingsCollection}
@@ -395,6 +481,7 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
                 analyticsEnabled={managesAnalytics !== false}
                 collection={settingsCollection}
                 initialRecordId={settingsEntry.recordId}
+                initialRedirectId={settingsEntry.redirectId}
                 key={`${settingsCollection.id}-${settingsEntry.revision}`}
                 onDirtyChange={setSettingsDirty}
                 onSaved={actions.collections.refresh}
@@ -422,7 +509,7 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
               {operations === true && activeCollection.id === "orders" && !selectedRecordId ? (
                 <Suspense fallback={null}><PaymentRecovery /></Suspense>
               ) : null}
-              {selectedRecordId ? <ListPane collection={activeCollection} /> : <CollectionView collection={activeCollection} />}
+              {selectedRecordId ? <ListPane collection={activeCollection} /> : <CollectionView collection={activeCollection} key={activeCollection.id} />}
             </section>
 
             {selectedRecordId ? (
@@ -473,17 +560,40 @@ const selectNotice = (state: { notice: WorkspaceNotice | null }) => state.notice
 /** Confirms completed actions once ("Deleted “…”", "Exported 2 articles"), then clears. */
 function NoticeToasts() {
   const toast = useToast();
+  const { store } = useWorkspace();
+  const workspace = useCmsConnection().workspace?.slug;
   const { clearNotice } = useWorkspaceActions();
   const notice = useWorkspaceState(selectNotice);
+  const inboxOpen = useCollections(selectActiveId) === FORM_SUBMISSIONS_ID;
+  const inboxAvailable = useCollections(selectInboxAvailable);
+  const inboxNotices = useRef(new Set<string>());
+
+  useEffect(() => {
+    if (inboxAvailable) return;
+    const ids = [...inboxNotices.current];
+    inboxNotices.current.clear();
+    if (ids.length) window.setTimeout(() => ids.forEach((id) => toast.dismiss(id)), 0);
+  }, [inboxAvailable, toast]);
 
   useEffect(() => {
     if (!notice) return;
     const message = notice;
     window.setTimeout(() => {
-      toast.push({ tone: "success", ...(typeof message === "string" ? { title: message } : message), duration: 4000 });
+      if (typeof message !== "string" && "inboxAccessChanged" in message) {
+        toast.push({ tone: "info", title: "Inbox access changed", description: "Ask a site administrator if you need access to Forms.", duration: 8000 });
+      } else if (typeof message !== "string" && "journalRebuildFailures" in message) {
+        toast.push(journalWarning(workspace, message.journalRebuildFailures, "withdraw"));
+      } else {
+        if (inboxOpen && !store.get().collections.items.some(({ id }) => id === FORM_SUBMISSIONS_ID)) return;
+        const id: string = toast.push({
+          tone: "success", ...(typeof message === "string" ? { title: message } : message), duration: 4000,
+          onClose: () => inboxNotices.current.delete(id)
+        });
+        if (inboxOpen) inboxNotices.current.add(id);
+      }
     }, 0);
     clearNotice();
-  }, [clearNotice, notice, toast]);
+  }, [clearNotice, inboxOpen, notice, store, toast, workspace]);
 
   return null;
 }
@@ -494,8 +604,8 @@ const selectBulkIssue = (view: RecordListView) => view.bulkIssue;
  * A refused bulk status change, as a persistent error toast (bottom right, over
  * the table rather than pushing it down): which items failed and why — each
  * name opens the item, where its refused fields can be completed — and the
- * option to go ahead with the others. It stays until dismissed; dismissing it,
- * or starting another bulk change, clears the issue.
+ * option to go ahead with the others. It expires when the selection changes
+ * or the editor dismisses it or starts another bulk change.
  */
 function BulkIssueToast() {
   const toast = useToast();
@@ -530,8 +640,9 @@ function BulkIssueToast() {
       title: issue.records.length ? `${verbs.cant} ${issue.records.length} of ${total}. Nothing was changed.` : `${verbs.cant} the selected items.`,
       description: issue.records.length ? undefined : `${issue.message} Nothing was changed.`,
       content: issue.records.length ? <RefusedRecords onOpen={openRecord} records={issue.records} /> : undefined,
-      actions: issue.otherIds.length ? [{ label: verbs.others(issue.otherIds.length), onClick: () => void list.updateStatus(issue.status, issue.otherIds) }] : undefined,
+      actions: issue.otherIds.length ? [{ label: verbs.others(issue.otherIds.length), onClick: () => void list.retryBulkIssue(issue) }] : undefined,
       onClose: () => {
+        if (latest.current !== issue) return;
         toastId.current = null;
         // Closed from the keyboard inside the toast: carry on from the toolbar's
         // bulk menu (or Select once selection mode has ended), not from <body>.
@@ -611,11 +722,16 @@ const selectListView = (view: RecordListView) => view;
 function FormsSidebar() {
   const { guard } = useNavigationGuard();
   const { list, session } = useWorkspaceActions();
+  const selectedRecordId = useRecordSession(selectSelectedId);
   const { collection, fieldFilter, isLoading, records } = useRecordList(selectListView);
   const ready = collection?.id === FORM_SUBMISSIONS_ID && !isLoading;
   const counts = countByForm(records);
+  const unread = ready ? records.filter((record) => record.values.unread === "yes") : [];
+  const unreadCounts = countByForm(unread);
+  const badge = (count = 0) => count ? <span className="ml-2 rounded-cms-sm bg-cms-raised px-1 font-medium tabular-nums text-cms-text">{count} unread</span> : null;
   const open = (value: string | null) => {
-    if ((fieldFilter?.value ?? null) === value) return;
+    // On wide screens the same form is also the way back to its full table.
+    if ((fieldFilter?.value ?? null) === value && !selectedRecordId) return;
     guard(() => {
       session.select(null);
       list.setFieldFilter(formFilter(value));
@@ -625,11 +741,11 @@ function FormsSidebar() {
     <SitePanel.Root title="Form submissions">
       <SitePanel.List>
         <NavItem active={!fieldFilter} count={ready ? records.length : undefined} onSelect={() => open(null)}>
-          All submissions
+          All submissions{badge(unread.length)}
         </NavItem>
         {formOptions(collection).map((form) => (
           <NavItem active={fieldFilter?.value === form.value} count={ready ? (counts.get(form.value) ?? 0) : undefined} key={form.value} onSelect={() => open(form.value)}>
-            {form.label}
+            {form.label}{badge(unreadCounts.get(form.value))}
           </NavItem>
         ))}
       </SitePanel.List>
@@ -670,13 +786,17 @@ function ListPane({ collection }: { collection: CmsCollectionSummary }) {
 /** The full table: toolbar, filters, rows, count, and the bulk confirmations. */
 function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
   const { guard } = useNavigationGuard();
-  const { list, session } = useWorkspaceActions();
-  const { bulkIssue, fieldFilter, filteredRecords, isLoading, records, search, selectedIds, selectedRecords, selectionMode, sort, status } = useRecordList(selectListView);
+  const { collections, list, session } = useWorkspaceActions();
+  const { articlePage, bulkIssue, fieldFilter, filteredRecords, isLoading, records, search, selectedIds, selectedRecords, selectionMode, sort, status } = useRecordList(selectListView);
   // In Forms the panel narrows the table to one form: counts are out of that form's submissions.
   const scopedTotal = fieldFilter ? records.filter((record) => String(record.values[fieldFilter.key] ?? "") === fieldFilter.value).length : records.length;
   const isForms = collection.id === FORM_SUBMISSIONS_ID;
-  const [pendingUnpublish, setPendingUnpublish] = useState<{ ids: string[]; selected: number; impact: string | null } | null>(null);
-  const [pendingDelete, setPendingDelete] = useState<{ ids: string[]; live: number; impact: string | null } | null>(null);
+  const canExport = canExportRecords(collection);
+  const [backup, setBackup] = useState(false);
+  const [pendingUnpublish, setPendingUnpublish] = useState<{ ids: string[]; selected: number; impact: string | null; reviewed?: typeof selectedRecords } | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{ ids: string[]; live: number; impact: string | null; reviewed?: typeof selectedRecords } | null>(null);
+  const reviewed = articlePage ? selectedRecords : undefined;
+  const review = (proceed: () => void) => list.reviewSelection(selectedRecords, proceed);
   const { data } = useCmsBackend();
   // Deleting a record others point at (an author) is announced with the count: load who points where.
   useEffect(() => {
@@ -725,22 +845,27 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
         {selectionMode ? (
           <>
             <Toolbar.SelectionTitle count={selectedRecords.length} />
-            <Toolbar.SearchChip onClear={() => list.setSearch("")} query={search} />
+            {!articlePage ? <Toolbar.SearchChip onClear={() => list.setSearch("")} query={search} /> : null}
             <Toolbar.Actions>
-              {selectedRecords.length > 0 ? (
+              {articlePage ? <>
+                <Toolbar.Search className="max-xl:min-w-24" onChange={list.setSearch} value={search} />
+                <RecordViewOptions onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} />
+              </> : null}
+              {canExport && selectedRecords.length > 0 && !(articlePage && (articlePage.error || isLoading)) ? (
                 <>
                   <Toolbar.ExportSelected onClick={() => list.exportRecords(selectedRecords)} />
                   {selectedRecords.every((record) => canDeleteEditorRecord(collection.id, record)) ? <Toolbar.DeleteSelected
-                    onClick={() => {
+                    onClick={() => review(() => {
                       const uses = selectedRecords.flatMap((record) => recordReferenceUses(data, collection.id, record) ?? []);
                       // A record using two of the selected items is one record that loses references.
                       const distinct = uses.filter((use, index) => uses.findIndex((other) => other.collectionId === use.collectionId && other.id === use.id) === index);
                       setPendingDelete({
+                        reviewed,
                         ids: selectedRecords.map((record) => record.id),
                         live: selectedRecords.filter((record) => Boolean(record.liveValues)).length,
                         impact: describeDeleteImpact(collection.id, distinct)
                       });
-                    }}
+                    })}
                   /> : null}
                   {publishable ? (
                     <Toolbar.UpdateItems
@@ -751,16 +876,17 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
                           disabled: !selectedRecords.some((record) => Boolean(record.liveValues)),
                           label: "Unpublish",
                           // Only live items change; the dialog says how many.
-                          onSelect: () => {
+                          onSelect: () => review(() => {
                             const liveRecords = selectedRecords.filter((record) => Boolean(record.liveValues));
                             const uses = liveRecords.flatMap((record) => recordReferenceUses(data, collection.id, record) ?? []);
                             const distinct = uses.filter((use, index) => uses.findIndex((other) => other.collectionId === use.collectionId && other.id === use.id) === index);
                             setPendingUnpublish({
+                              reviewed,
                               ids: liveRecords.map((record) => record.id),
                               selected: selectedRecords.length,
                               impact: describeDeleteImpact(collection.id, distinct)
                             });
-                          }
+                          })
                         }
                       ]}
                     />
@@ -782,26 +908,31 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
             <Toolbar.BrowseActions
               // Importing creates new records, so it follows the same permission as New ….
               create={canCreate(collection) ? { label: singularize(collection.label), onClick: () => guard(() => void session.create()) } : null}
-              onExport={() => list.exportRecords(filteredRecords)}
+              onExport={canExport ? () => list.exportRecords(filteredRecords) : undefined}
+              onBackup={isForms && canExport ? () => setBackup(true) : undefined}
               // Forms may restore a backup for one form or for the whole submissions collection.
-              onImport={canCreate(collection) || (collection.importable && isForms) ? () => list.setImportOpen(true) : null}
+              onImport={canCreate(collection) || (collection.importable && isForms && canExport) ? () => list.setImportOpen(true) : null}
               onSearch={list.setSearch}
-              onSelect={() => {
+              onSelect={canExport ? () => {
                 pendingFocus.current = "rows";
                 list.toggleSelectionMode();
-              }}
+              } : undefined}
               search={search}
               searchPlaceholder={isForms ? "Search submissions…" : undefined}
             >
               <RecordViewOptions onSortChange={list.setSort} onStatusChange={list.setStatus} publishable={publishable} sort={sort} status={status} />
+              {isForms && collection.submissionAccess === "manage" && collection.formBuilder && (!fieldFilter || fieldFilter.value === collection.formBuilder) ? (
+                <Suspense fallback={null}><FormBuilder id={collection.formBuilder} /></Suspense>
+              ) : null}
             </Toolbar.BrowseActions>
           </>
         )}
       </Toolbar.Root>
       {/* The footer shows the count; this keeps search and filter results announced without repeating it on screen. */}
-      <RecordResultCount className="sr-only" count={filteredRecords.length} noun={isForms ? "submission" : undefined} total={scopedTotal} />
+      {!articlePage ? <RecordResultCount className="sr-only" count={filteredRecords.length} noun={isForms ? "submission" : undefined} total={scopedTotal} /> : null}
       <RecordTable
         collection={collection}
+        page={articlePage && { ...articlePage, load: list.loadPage }}
         empty={
           isForms
             ? { icon: <EnvelopeIcon aria-hidden="true" size={16} />, title: "No submissions yet", description: noSubmissionsDescription(collection) }
@@ -818,38 +949,46 @@ function RecordsView({ collection }: { collection: CmsCollectionSummary }) {
         selectedIds={selectedIds}
         selectionMode={selectionMode}
       />
-      <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3 text-ui tabular-nums text-cms-subtle">
+      {!articlePage ? <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3 text-ui tabular-nums text-cms-subtle">
         {recordCountLabel(collection, filteredRecords.length, scopedTotal)}
-      </footer>
+      </footer> : null}
 
       <ConfirmDialog
         confirmLabel="Unpublish"
         description={unpublishDescription(pendingUnpublish)}
         onConfirm={() => {
-          if (pendingUnpublish?.ids.length) void list.updateStatus("not_published", pendingUnpublish.ids);
+          if (pendingUnpublish?.ids.length && pendingUnpublish.reviewed === reviewed) void list.updateStatus("not_published", pendingUnpublish.ids);
         }}
         onOpenChange={(open) => {
           if (!open) setPendingUnpublish(null);
         }}
-        open={pendingUnpublish !== null}
+        open={pendingUnpublish !== null && pendingUnpublish.reviewed === reviewed}
         title={`Unpublish ${pendingUnpublish?.ids.length ?? 0} live item${pendingUnpublish?.ids.length === 1 ? "" : "s"}?`}
       />
-      <ConfirmDialog
-        confirmLabel="Delete"
+      {isForms && canExport ? <ConfirmDialog
+        open={backup}
+        title={`Back up ${filteredRecords.length} ${filteredRecords.length === 1 ? "submission" : "submissions"}?`}
+        description="Only submissions in this view are included. Private PDF briefs are excluded and cannot be restored."
+        confirmLabel="Download backup"
+        confirmVariant="primary"
+        onOpenChange={setBackup}
+        onConfirm={() => list.exportRecords(filteredRecords, "backup")}
+      /> : null}
+      {canExport && pendingDelete && pendingDelete.reviewed === reviewed ? <DeleteRecordsDialog
+        collectionId={collection.id}
+        ids={pendingDelete.ids}
         description={deleteDescription(pendingDelete)}
-        onConfirm={() => {
-          if (pendingDelete) {
-            pendingFocus.current = "select";
-            list.toggleSelectionMode();
-            void list.deleteRecords(pendingDelete.ids);
-          }
-        }}
-        onOpenChange={(open) => {
-          if (!open) setPendingDelete(null);
-        }}
-        open={pendingDelete !== null}
+        onDelete={(groups) => review(() => {
+          pendingFocus.current = "select";
+          void list.deleteRecords(pendingDelete.ids, groups);
+        })}
+        onOpen={(use) => guard(() => {
+          collections.select(use.collectionId);
+          session.select(use.id, use.field);
+        })}
+        onClose={() => setPendingDelete(null)}
         title={`Delete ${deleteCount} ${recordNoun(collection, deleteCount)}?`}
-      />
+      /> : null}
     </div>
   );
 }

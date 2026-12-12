@@ -25,6 +25,7 @@ import { ImageMenuPopup } from "../atoms/image-menu";
 import { focusRing } from "../atoms/styles";
 import { useReferenceLabel } from "../../hooks/use-reference-labels";
 import { cellKind } from "./list-field-model";
+import { LibraryPicker } from "./library-picker";
 
 function isEmpty(value: CmsRecordValue | undefined): boolean {
   return value === "" || value === null || value === undefined;
@@ -282,6 +283,9 @@ function ImageCell({ field, invalid, label, onChange, onFile, onKeepFocus, readO
     />
   );
 
+  const picker = readOnly ? null : (
+    <LibraryPicker compact field={field} label={label} onChange={(next) => { onKeepFocus?.(); onChange(next); }} value={String(value ?? "")} />
+  );
   if (!image) {
     if (readOnly) return <ListFieldCell><span className={empty}>—</span></ListFieldCell>;
     return (
@@ -290,6 +294,7 @@ function ImageCell({ field, invalid, label, onChange, onFile, onKeepFocus, readO
           <CellValue field={field} value={value} />
         </button>
         {input}
+        {picker}
       </ListFieldCell>
     );
   }
@@ -313,8 +318,10 @@ function ImageCell({ field, invalid, label, onChange, onFile, onKeepFocus, readO
           onReplace={readOnly ? undefined : (file) => { onKeepFocus?.(); onFile?.(file); }}
           readOnly={readOnly}
           replaceInputId={`${inputId}-replace`}
+          showAltText={field.altText !== false}
         />
       </Popover.Root>
+      {picker}
     </ListFieldCell>
   );
 }

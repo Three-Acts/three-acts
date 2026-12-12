@@ -11,6 +11,7 @@ const { CmsBackendProvider } = await import("../src/cms/backend-context");
 const { mockCmsBackend } = await import("../src/cms/mock-adapter");
 const { choosePrompt, mediaMetaLine } = await import("../src/components/atoms/file-utils");
 const { Select } = await import("../src/components/atoms/select");
+const { Checkbox } = await import("../src/components/atoms/checkbox");
 const { NumberInput } = await import("../src/components/atoms/number-input");
 const { TagInput } = await import("../src/components/atoms/tag-input");
 const { FileDropZone } = await import("../src/components/atoms/file-drop-zone");
@@ -23,6 +24,15 @@ test("a file card's meta line is the type, then the size (FileCard Detail)", () 
   assert.equal(mediaMetaLine("download", 761, "application/pdf"), "PDF · 761 B");
   assert.equal(mediaMetaLine("logo.svg", undefined, undefined, "150 × 150"), "SVG · 150 × 150");
   assert.equal(mediaMetaLine("notes"), "");
+});
+
+test("checkboxes retain the keyboard stop unless disabled or deliberately skipped", () => {
+  const control = (props: { disabled?: boolean; tabIndex?: number }) =>
+    renderToStaticMarkup(React.createElement(Checkbox, { checked: false, onChange() {}, ...props })).split(">")[0];
+  assert.match(control({}), /tabindex="0"/i);
+  assert.match(control({ tabIndex: -1 }), /tabindex="-1"/i);
+  assert.match(control({ disabled: true }), /aria-disabled="true"/);
+  assert.doesNotMatch(control({ disabled: true, tabIndex: 0 }), /tabindex="0"/i);
 });
 
 test("a number is a plain input: no stepper buttons", () => {

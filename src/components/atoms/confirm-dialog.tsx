@@ -1,4 +1,5 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog";
+import type { ReactNode } from "react";
 import { cn } from "../../lib/class-names";
 import { Button } from "./button";
 import { popupClass } from "./styles";
@@ -6,10 +7,14 @@ import { popupClass } from "./styles";
 type ConfirmDialogProps = {
   /** The way back out, e.g. "Keep editing". */
   cancelLabel?: string;
+  children?: ReactNode;
+  confirmDisabled?: boolean;
   confirmLabel?: string;
   /** `primary` for a confirmation that isn't destructive, e.g. changing an address. */
   confirmVariant?: "danger" | "primary";
   description: string;
+  /** Use a nearby control if the completed action removes the trigger. */
+  finalFocus?: () => HTMLElement | true;
   onConfirm: () => void;
   onOpenChange: (open: boolean) => void;
   open: boolean;
@@ -25,22 +30,25 @@ type ConfirmDialogProps = {
  * weight belongs at the point of no return. A confirmation that loses nothing
  * (changing an address) passes `confirmVariant="primary"`.
  */
-export function ConfirmDialog({ cancelLabel = "Cancel", confirmLabel = "Delete", confirmVariant = "danger", description, onConfirm, onOpenChange, open, title }: ConfirmDialogProps) {
+export function ConfirmDialog({ cancelLabel = "Cancel", children, confirmDisabled, confirmLabel = "Delete", confirmVariant = "danger", description, finalFocus, onConfirm, onOpenChange, open, title }: ConfirmDialogProps) {
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
         <AlertDialog.Backdrop className="cms-backdrop-motion fixed inset-0 z-50 bg-cms-scrim/70" />
         <AlertDialog.Popup
+          finalFocus={finalFocus}
           className={cn(
             popupClass,
-            "fixed left-1/2 top-1/2 z-50 w-95 max-w-viewport -translate-x-1/2 -translate-y-1/2 bg-cms-bg p-4"
+            "fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-95 max-w-viewport -translate-x-1/2 -translate-y-1/2 overflow-y-auto wrap-anywhere bg-cms-bg p-4"
           )}
         >
           <AlertDialog.Title className="m-0 text-ui-lg font-semibold">{title}</AlertDialog.Title>
           <AlertDialog.Description className="mb-4 mt-2 text-ui leading-5 text-cms-muted">{description}</AlertDialog.Description>
+          {children}
           <div className="flex justify-end gap-1.5">
             <AlertDialog.Close render={<Button />}>{cancelLabel}</AlertDialog.Close>
             <Button
+              disabled={confirmDisabled}
               onClick={() => {
                 onConfirm();
                 onOpenChange(false);

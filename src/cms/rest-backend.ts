@@ -8,6 +8,8 @@ import type {
   CmsRecord,
   CmsRecordValue,
   CreateRecordBody,
+  CustomerDataReview,
+  CustomerReviewQuery,
   ImportPeopleBody,
   ImportPeopleResult,
   ImportRecordsBody,
@@ -15,13 +17,17 @@ import type {
   ImportUpdateResult,
   InvitePeopleBody,
   InvitePeopleResult,
+  JournalRebuildFailure,
+  JournalWriteResult,
   ListRecordsOptions,
   ListRecordsResult,
+  LocalReleaseStatus,
   PrepareAssetUploadBody,
   PreparedAssetUpload,
   PublishBody,
   PublishStatus,
   PublishTarget,
+  ReportJournalFailures,
   SaveRecordBody,
   SaveRecordOptions,
   SetPublishStatusBody,
@@ -121,10 +127,24 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
     }
   }
 
+  async function journalWrite<T extends object>(collection: string, path: `/${string}`, init: RequestInit, report?: ReportJournalFailures) {
+    if (!report || !["articles", "authors", "article-categories"].includes(collection)) return cmsRequest<T>(path, init);
+    const result = await cmsRequest<JournalWriteResult<T>>(`${path}?journalDelivery=1`, init);
+    if ("committed" in result) {
+      report(result.journalRebuildFailures);
+      return result.committed;
+    }
+    return result;
+  }
+
   return {
     name: "rest",
 
     data: {
+      markSubmissionRead(recordId: string) {
+        return cmsRequest<CmsRecord>(cmsApiPaths.record("form-submissions", recordId), jsonInit({ action: "mark-read" }));
+      },
+
       listCollections() {
         return cmsRequest<CmsCollectionSummary[]>(cmsApiPaths.collections());
       },
@@ -145,15 +165,16 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
 
       saveRecord(collectionId: string, record: CmsRecord, saveOptions?: SaveRecordOptions) {
         const body: SaveRecordBody = { record, expectedModifiedAt: saveOptions?.expectedModifiedAt };
-        return cmsRequest<CmsRecord>(cmsApiPaths.record(collectionId, record.id), jsonInit(body, "PUT"));
+        return journalWrite<CmsRecord>(collectionId, cmsApiPaths.record(collectionId, record.id), jsonInit(body, "PUT"),
+          record.publishStatus === "not_published" ? saveOptions?.onJournalRebuildFailure : undefined);
       },
 
-      async deleteRecord(collectionId: string, recordId: string) {
-        await cmsRequest<{ deleted: true }>(cmsApiPaths.record(collectionId, recordId), { method: "DELETE" });
+      async deleteRecord(collectionId: string, recordId: string, report?: ReportJournalFailures) {
+        await journalWrite<{ deleted: true }>(collectionId, cmsApiPaths.record(collectionId, recordId), { method: "DELETE" }, report);
       },
 
       importRecords(collectionId: string, rows: Array<Record<string, CmsRecordValue>>, options?: ImportRecordsOptions) {
-        const body: ImportRecordsBody = { rows, ...(options?.onExisting ? { onExisting: options.onExisting } : {}), ...(options?.downloadImages ? { downloadImages: true } : {}) };
+        const body: ImportRecordsBody = { rows, ...options };
         return cmsRequest<CmsRecord[]>(cmsApiPaths.import(collectionId), jsonInit(body));
       },
 
@@ -164,12 +185,12 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
 
       publishQueued(collectionId?: string, reviewed?: PublishBody["reviewed"], target?: PublishTarget) {
         const body: PublishBody = { collectionId, reviewed, target };
-        return cmsRequest<{ published: number; revision?: string }>(cmsApiPaths.publish(), jsonInit(body));
+        return cmsRequest<{ published: number; revision?: string; journalRebuildFailures?: JournalRebuildFailure[] }>(cmsApiPaths.publish(), jsonInit(body));
       },
 
-      setPublishStatus(collectionId: string, recordIds: string[], status: Exclude<PublishStatus, "published">) {
+      setPublishStatus(collectionId: string, recordIds: string[], status: Exclude<PublishStatus, "published">, report?: ReportJournalFailures) {
         const body: SetPublishStatusBody = { recordIds, publishStatus: status };
-        return cmsRequest<CmsRecord[]>(cmsApiPaths.status(collectionId), jsonInit(body));
+        return journalWrite<CmsRecord[]>(collectionId, cmsApiPaths.status(collectionId), jsonInit(body), status === "not_published" ? report : undefined);
       }
     },
 
@@ -204,6 +225,9 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
       async deletePerson(personId: string) {
         await cmsRequest<{ deleted: true }>(cmsApiPaths.person(personId), { method: "DELETE" });
       },
+      reviewCustomerData(query: CustomerReviewQuery) {
+        return cmsRequest<CustomerDataReview>(cmsApiPaths.reviewCustomerData(), jsonInit(query));
+      },
       personAction(personId: string, action: SitePersonAction) {
         return cmsRequest<SitePersonActionResult>(cmsApiPaths.personAction(personId, action), { method: "POST" });
       },
@@ -218,6 +242,9 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
     },
 
     publishing: {
+      localRelease(command) {
+        return cmsRequest<LocalReleaseStatus>(cmsApiPaths.localRelease(), command ? jsonInit(command) : undefined);
+      },
       get() {
         return cmsRequest<SitePublishing>(cmsApiPaths.publishing());
       },
@@ -229,6 +256,13 @@ export function createRestCmsBackend(options: RestCmsBackendOptions): CmsBackend
       },
       removeDomain(name: string) {
         return cmsRequest<SitePublishing>(cmsApiPaths.domain(name), { method: "DELETE" });
+      },
+      reconcileAddress(name: string) {
+        return cmsRequest<SitePublishing>(`${cmsApiPaths.domain(name)}/reconcile`, { method: "POST" });
+      },
+      prepareDeploy(target: PublishTarget, revision?: string) {
+        const params = new URLSearchParams({ target, ...(revision ? { revision } : {}) });
+        return cmsRequest<Pick<SiteDeployTrigger, "triggeredAt" | "revision">>(`${cmsApiPaths.deploy()}?${params}`, { cache: "no-store" });
       },
       deploy(revision?: string, target?: PublishTarget) {
         return cmsRequest<SiteDeployTrigger>(cmsApiPaths.deploy(), revision || target ? jsonInit({ revision, target }) : { method: "POST" });

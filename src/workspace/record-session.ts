@@ -34,7 +34,9 @@ import { invalidateReferenceLabels } from "../hooks/use-reference-labels";
 import { invalidateReferenceUses, isReferencedCollection, loadReferenceUses, recordReferenceUses, referencedValueFields, referenceUsesOf, reloadReferenceUses } from "../lib/reference-uses";
 import type { ReferenceUse } from "@three-acts/authoring/cms";
 import { createAutosaveQueue, idleAutosave, type AutosaveQueue, type SaveOutcome } from "./autosave-queue";
+import { editorGeneration, isEditorLocked } from "../auth/editor-lock";
 import { linkedSlugUpdate } from "./slug";
+import { inboxRefused, removeInbox } from "./collections";
 import type { Store } from "./store";
 import {
   initialSessionState,
@@ -63,9 +65,11 @@ export type WorkspaceDeps = {
   refreshCollections: () => Promise<void>;
 };
 
+export type EditorFocusIntent = "title" | "heading" | { field: string };
+
 export type RecordSessionActions = {
   /** Opens a record (or closes with null) without any dirty guard — callers guard. */
-  select: (recordId: string | null) => void;
+  select: (recordId: string | null, field?: string) => void;
   /**
    * On start: removes the New record a reload or a closed tab left behind in
    * this browser, if it is still exactly as created (never edited, never live).
@@ -100,7 +104,7 @@ export type RecordSessionActions = {
   /** Shows a bulk status refusal on the target record after its editor loads. */
   setPendingStatusIssue: (recordId: string, issue: StatusIssue) => void;
   /** Where the editor should put focus when it mounts (set by create/duplicate/open). Peek, then consume once applied (StrictMode re-runs effects). */
-  peekFocusIntent: () => "title" | "heading" | null;
+  peekFocusIntent: () => EditorFocusIntent | null;
   consumeFocusIntent: () => void;
   /** The table row to focus when the table comes back (the record just left, or its neighbour after a delete). */
   peekReturnFocus: () => string | null;
@@ -246,6 +250,8 @@ export function fieldsOfError(collection: CmsCollectionSummary, error: unknown):
   });
 }
 
+const interruptedSave = "Your session ended before this draft was saved. Try saving again to keep your changes.";
+
 function outcomeOf(error: unknown): SaveOutcome {
   if (isCmsError(error) && error.code === "conflict") return "conflict";
   if (isCmsError(error) && error.code === "validation") return "invalid";
@@ -262,6 +268,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
   }
 
   let viewGeneration = 0;
+  let editGeneration = editorGeneration();
   let createInFlight = false;
   let savesInFlight = 0;
   let queue: { key: string; instance: AutosaveQueue } | null = null;
@@ -301,7 +308,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     });
   }
   /** Focus to place when the opened record's editor mounts. */
-  let focusIntent: { generation: number; target: "title" | "heading" } | null = null;
+  let focusIntent: { generation: number; target: EditorFocusIntent } | null = null;
   /** Row to focus when the table returns. */
   let returnFocusId: string | null = null;
   /** Uploads in progress, each tied to the session (generation) that started it. */
@@ -342,7 +349,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
           // The queue cleared its failure because nothing is left to save (the
           // failing edit was undone): the old message is no longer true.
           const settled = snapshot.failures === 0 && (snapshot.phase === "idle" || snapshot.phase === "scheduled");
-          const stale = settled && (session.saveIssueKind === "invalid" || session.saveIssueKind === "failed") && !selectIsDirty(store.get());
+          const stale = settled && (session.saveIssueKind === "invalid" || session.saveIssueKind === "failed" || session.saveIssueKind === "session") && !selectIsDirty(store.get());
           return stale ? { autosave: snapshot, saveIssue: null, saveIssueKind: null, fieldErrors: NO_FIELD_ERRORS } : { autosave: snapshot };
         });
       }
@@ -540,6 +547,10 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     if (!collection || !draftRecord) return "saved";
     // A queued save or status change never lands on a session opened since it was queued.
     if (options.expect && !isCurrentTarget(options.expect)) return "saved";
+    if (isEditorLocked() || editGeneration !== editorGeneration()) {
+      setSession({ saveIssue: interruptedSave, saveIssueKind: "session" });
+      return "invalid"; // No automatic replay after authentication.
+    }
     const target: Target = options.expect ?? { collectionId: collection.id, recordId: draftRecord.id, generation: viewGeneration };
 
     const collectionId = collection.id;
@@ -556,7 +567,10 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     }));
 
     try {
-      const request = data.saveRecord(collectionId, recordToSave, { expectedModifiedAt: lastSavedRecord?.modifiedAt });
+      const request = data.saveRecord(collectionId, recordToSave, {
+        expectedModifiedAt: lastSavedRecord?.modifiedAt,
+        onJournalRebuildFailure: (journalRebuildFailures) => deps.setNotice({ journalRebuildFailures })
+      });
       trackSave(target, request);
       const savedRecord = await request;
       // Only a change to a title or value field can change a reference label elsewhere.
@@ -597,17 +611,18 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
             setSession({ referenceUses: references as ReferenceUse[] });
             void reloadReferenceUses(data, collection.id);
           }
+          const interrupted = isCmsError(error) && error.code === "unauthorized";
           setSession({
-            saveIssue: describeCmsError(error),
+            saveIssue: interrupted ? interruptedSave : describeCmsError(error),
             hasConflict: conflict,
-            saveIssueKind: outcome === "conflict" ? "conflict" : outcome === "invalid" ? "invalid" : isCmsError(error) && error.code === "not_found" ? "missing" : "failed",
+            saveIssueKind: interrupted ? "session" : outcome === "conflict" ? "conflict" : outcome === "invalid" ? "invalid" : isCmsError(error) && error.code === "not_found" ? "missing" : "failed",
             // A refused save (duplicate slug, bad value) is fixed in a field, not retried.
             fieldErrors: outcome === "invalid" ? fieldsOfError(collection, error) : NO_FIELD_ERRORS
           });
           if (isCmsError(error) && error.code === "not_found") getQueue()?.pause();
         }
       }
-      return outcomeOf(error);
+      return isCmsError(error) && error.code === "unauthorized" ? "invalid" : outcomeOf(error);
     } finally {
       savesInFlight -= 1;
       if (savesInFlight === 0) setSession({ isSaving: false });
@@ -618,7 +633,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
    * Switches the session to another record (or none). In-flight saves and
    * uploads keep their global busy flags; everything record-specific resets.
    */
-  function openSession(recordId: string | null, record: CmsRecord | null = null, focus: "title" | "heading" | null = null) {
+  function openSession(recordId: string | null, record: CmsRecord | null = null, focus: EditorFocusIntent | null = null) {
     const leaving = store.get().session.selectedId;
     const abandoned = untouchedNew;
     if (abandoned && abandoned.recordId !== recordId) {
@@ -638,6 +653,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
       returnFocusId = abandoned?.recordId !== leaving ? leaving : (selectors.filteredRecords(store.get()).find((record) => record.id !== leaving)?.id ?? null);
     }
     viewGeneration += 1;
+    editGeneration = editorGeneration();
     focusIntent = recordId && focus ? { generation: viewGeneration, target: focus } : null;
     disposeQueue();
     setSession((session) => ({
@@ -688,10 +704,10 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
       if (!sameUses(store.get().session.referenceUses, uses)) setSession({ referenceUses: uses });
     },
 
-    select(recordId) {
+    select(recordId, field) {
       // Clear stale cached drafts before a new selection. Confirmed navigation
       // discards first; every re-open then reads authoritative data.
-      openSession(recordId, null, "heading");
+      openSession(recordId, null, field ? { field } : "heading");
     },
 
     load(collectionId, recordId) {
@@ -724,13 +740,14 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
       setSession({ loadError: null });
       read()
         .then((record) => {
-          if (active && record) {
+          if (active && record && meta.isCurrentRecord(collectionId, recordId)) {
             const statusIssue = pendingStatusIssues.get(record.id) ?? null;
             pendingStatusIssues.delete(record.id);
             setSession({ draft: record, lastSaved: record, statusIssue });
           }
         })
         .catch((error) => {
+          if (active && inboxRefused(collectionId, error)) return store.set(removeInbox);
           if (active) setSession({ loadError: describeCmsError(error) });
         });
       return () => {
@@ -773,6 +790,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     },
 
     updateValue(fieldKey, value) {
+      if (!isEditorLocked()) editGeneration = editorGeneration();
       const state = store.get();
       if (!state.session.draft) return;
       setUntouchedNew(null);
@@ -798,6 +816,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     },
 
     async save() {
+      if (!isEditorLocked()) editGeneration = editorGeneration();
       await actions.settleUploads();
       const instance = getQueue();
       if (!instance) return true;
@@ -810,12 +829,19 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
       // Explicit-save collections never save behind the editor's back; their
       // navigation guard asks to discard instead.
       if (!meta.autosaves()) return !selectIsDirty(store.get());
+      // Blur fires on the way to Retry. Entering the queue here would flip
+      // its label to Saving and remove the button before the click lands.
+      if (editGeneration !== editorGeneration() && selectIsDirty(store.get())) {
+        if (!store.get().session.saveIssue) setSession({ saveIssue: interruptedSave, saveIssueKind: "session" });
+        return false;
+      }
       const instance = getQueue();
       if (!instance) return true;
       return instance.flush();
     },
 
     async retry() {
+      if (!isEditorLocked()) editGeneration = editorGeneration();
       const instance = getQueue();
       if (!instance) return true;
       return instance.retry();
@@ -861,6 +887,9 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     },
 
     async changeStatus(status) {
+      // A newly chosen action is explicit. A status action already queued when
+      // the session ended still carries the prior generation.
+      if (!isEditorLocked() && !selectIsDirty(store.get())) editGeneration = editorGeneration();
       const instance = getQueue();
       const expect = currentTarget();
       if (!instance || !expect) return false;
@@ -905,6 +934,7 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
     },
 
     async revertToLive() {
+      if (!isEditorLocked()) editGeneration = editorGeneration();
       const instance = getQueue();
       const draftRecord = selectDraftRecord(store.get());
       if (!instance || !draftRecord?.liveValues) return false;
@@ -1017,10 +1047,13 @@ export function createRecordSession(deps: WorkspaceDeps, list: { replaceRecord: 
 
         // Copies are new drafts with distinct unique identifiers; never re-use
         // a live slug or an operational unique field from the original item.
+        // A page alone cannot prove that a copy slug is free.
+        const existing = state.list.articlePage ? (await data.listRecords(collectionId)).records : state.list.records;
+        if (generation !== viewGeneration || !meta.isCurrentCollection(collectionId)) return;
         for (const field of collection.fields) {
           if (field.type === "slug" && field.unique !== false) {
             const base = String(values[field.key] || "item") + "-copy";
-            const used = new Set(state.list.records.map((record) => String(record.values[field.key] || "")));
+            const used = new Set(existing.map((record) => String(record.values[field.key] || "")));
             let candidate = base;
             let suffix = 2;
             while (used.has(candidate)) candidate = `${base}-${suffix++}`;

@@ -75,7 +75,8 @@ async page => {
       const saveHold = new Promise(resolve => { releaseSave = resolve; releases.push(resolve); });
       let saveIntercepted;
       const saveStarted = new Promise(resolve => { saveIntercepted = resolve; });
-      const savePattern = `**/api/cms/collections/articles/records/${a.id}`;
+      // A draft PUT can include journal delivery options in its query.
+      const savePattern = url => url.pathname === `/api/cms/collections/articles/records/${a.id}`;
       let aPuts = 0;
       const saveHandler = async route => {
         try {
@@ -138,7 +139,7 @@ async page => {
       let refreshIntercepted;
       const refreshStarted = new Promise(resolve => { refreshIntercepted = resolve; });
       let interceptRefresh = false;
-      const refreshPattern = `**/api/cms/collections/articles/records/${b.id}`;
+      const refreshPattern = url => url.pathname === `/api/cms/collections/articles/records/${b.id}`;
       const refreshHandler = async route => {
         try {
           if (!interceptRefresh || route.request().method() !== 'GET') return await route.continue();
@@ -171,7 +172,7 @@ async page => {
       await confirmPublish.click();
       await refreshStarted;
       await page.getByRole('textbox', { name: 'Title', exact: true }).fill('Typed during publication refresh');
-      const refreshed = page.waitForResponse(response => response.url().endsWith(`/records/${b.id}`) && response.request().method() === 'GET');
+      const refreshed = page.waitForResponse(response => refreshPattern(new URL(response.url())) && response.request().method() === 'GET');
       releaseRefresh();
       await refreshed;
       await page.waitForTimeout(100);

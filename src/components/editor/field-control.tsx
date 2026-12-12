@@ -1,6 +1,6 @@
-import { lazy, Suspense, useMemo, type ComponentProps } from "react";
+import { lazy, Suspense, type ComponentProps } from "react";
 import { ArrowSquareOutIcon, CalculatorIcon, ClockIcon, LockIcon, WarningIcon } from "@phosphor-icons/react";
-import type { ReferenceUse } from "@three-acts/authoring/cms";
+import { validateFieldValue, type ReferenceUse } from "@three-acts/authoring/cms";
 import { cn } from "../../lib/class-names";
 import type {
   AssetField,
@@ -20,8 +20,9 @@ import { choosePrompt } from "../atoms/file-utils";
 import { AssetControl, FileControl, ImageControl, ImageGalleryControl, NumberInput, TagInput, Toggle, VideoControl } from "../atoms/editor";
 import { formatDateTime, fromDateTimeLocal, toDateTimeLocal } from "../../lib/format";
 import { LinkControl } from "../atoms/link-control";
-import { useClientSiteOrigin, useCmsBackend } from "../../cms/backend-context";
-import { listMediaFiles } from "../../lib/media-files";
+import { useClientSiteOrigin, useCmsBackend, useOptionalCmsBackend } from "../../cms/backend-context";
+import { mediaFileLoader, type ReusableMediaField } from "../../lib/media-files";
+import { LibraryPicker } from "./library-picker";
 import { RichTextSkeleton } from "../rich-text/rich-text-skeleton";
 import { ReferenceControl } from "./reference-control";
 import { StructuredControl } from "./structured-control";
@@ -56,7 +57,7 @@ const RichTextEditor = lazy(() => import("../rich-text/rich-text-editor"));
 /** The link control with the Media Library's files for its File picker. */
 function LinkFieldControl(props: Omit<ComponentProps<typeof LinkControl>, "loadFiles">) {
   const { data } = useCmsBackend();
-  const loadFiles = useMemo(() => () => listMediaFiles(data), [data]);
+  const loadFiles = mediaFileLoader(data);
   return <LinkControl {...props} loadFiles={loadFiles} />;
 }
 
@@ -76,6 +77,7 @@ export type FieldControlProps = {
   value: CmsRecordValue;
   /** This field's value in the live snapshot; omitted when the record has no live version. */
   liveValue?: CmsRecordValue;
+  inventoryHelp?: string;
   /** The record's id: control ids and legacy synthetic record ID displays. */
   recordId: string;
   uploadingField: string | null;
@@ -168,6 +170,7 @@ export function FieldControl(props: FieldControlProps) {
   const { error, field, fields, liveValue, onAssetUpload, onGalleryUpload, onGalleryItemUpload, onUpdateValue, readOnly, recordId, references, slugFromTitle, uploadingField, value: storedValue } = props;
   const value = storedValue ?? "";
   const siteOrigin = useClientSiteOrigin();
+  const data = useOptionalCmsBackend()?.data;
   // Non-Base UI controls (uploads and CodeMirror) need explicit associations.
   const uploadId = `${recordId}-${field.key}`;
   // A field can be read-only either because the whole collection is
@@ -182,6 +185,24 @@ export function FieldControl(props: FieldControlProps) {
 
   if (field.type === "link") {
     return <LinkFieldControl error={error} field={field} inputId={uploadId} isUploading={uploadingField === field.key} onChange={(next) => onUpdateValue(field.key, next)} onFile={(file) => onAssetUpload(field, file)} readOnly={fieldReadOnly} value={String(value)} />;
+  }
+
+  function libraryPicker(mediaField: ReusableMediaField, index?: number, beforePick?: () => void) {
+    if (fieldReadOnly || props.collectionId === "media-library") return null;
+    return (
+      <LibraryPicker
+        disabled={uploadingField === mediaField.key}
+        field={mediaField}
+        index={index}
+        label={index === undefined ? mediaField.label : `${mediaField.label}, image ${index + 1}`}
+        onChange={next => {
+          if (next === value) return;
+          beforePick?.();
+          onUpdateValue(mediaField.key, next);
+        }}
+        value={String(value)}
+      />
+    );
   }
 
   if (field.type === "image" || field.type === "image-gallery") {
@@ -203,6 +224,7 @@ export function FieldControl(props: FieldControlProps) {
           <ImageGalleryControl
             field={galleryField}
             inputIdBase={uploadId}
+            libraryPicker={(index, beforePick) => libraryPicker(galleryField, index, beforePick)}
             isUploading={uploadingField === field.key}
             onAddFiles={(files) => onGalleryUpload(galleryField, files)}
             onAltChange={(index, alt) => {
@@ -239,6 +261,7 @@ export function FieldControl(props: FieldControlProps) {
             value={String(value ?? "")}
           />
         )}
+        {!isGallery && libraryPicker(field)}
       </FormField>
     );
   }
@@ -279,6 +302,7 @@ export function FieldControl(props: FieldControlProps) {
             value={String(value ?? "")}
           />
         )}
+        {libraryPicker(field)}
       </FormField>
     );
   }
@@ -291,11 +315,13 @@ export function FieldControl(props: FieldControlProps) {
           inputId={uploadId}
           isUploading={uploadingField === field.key}
           label={field.label}
+          loadFiles={data ? mediaFileLoader(data) : undefined}
           onClear={() => onUpdateValue(field.key, "")}
           onFile={(file) => onAssetUpload(field, file)}
           readOnly={fieldReadOnly}
           value={String(value)}
         />
+        {libraryPicker(field)}
       </FormField>
     );
   }
@@ -426,8 +452,16 @@ export function FieldControl(props: FieldControlProps) {
   }
 
   if (field.type === "number") {
+    let problem = error;
+    if (field.commerce && !problem) {
+      try {
+        validateFieldValue(field, storedValue, false);
+      } catch (reason) {
+        problem = reason instanceof Error ? reason.message : "Check this number.";
+      }
+    }
     return (
-      <FormField error={error} description={field.helpText} label={field.label} required={field.required}>
+      <FormField error={problem} description={props.inventoryHelp ?? field.helpText} label={field.label} required={field.required}>
         <NumberInput onValueChange={(next) => onUpdateValue(field.key, next)} required={field.required} value={toNumberValue(value)} />
       </FormField>
     );
@@ -468,12 +502,12 @@ export function FieldControl(props: FieldControlProps) {
         />
         {slugFromTitle && String(value) !== "" ? <p className="m-0 text-ui text-cms-subtle">Generated from the title — edit to override.</p> : null}
         {lockedByReferences ? <p className="m-0 text-ui text-cms-subtle" id={referenceUsesId}>This slug is in use. Manage its references in Relations below.</p> : null}
-        {liveSlugChanged ? (
+        {liveSlugChanged && !(props.collectionId === "articles" && fields?.some(({ key }) => key === "previousSlugs")) ? (
           // Static text (it names the live URL, not the one being typed) so it is announced once.
           <div className="flex items-start gap-2 rounded-cms border border-cms-line-strong bg-cms-raised px-2.5 py-2 text-ui text-cms-text" role="status">
             <WarningIcon aria-hidden="true" className="mt-0.5 shrink-0 text-cms-draft" size={13} />
             <p className="m-0 min-w-0">
-              This is live at <span className="break-all font-mono text-cms-muted">{urlPrefix ?? ""}{liveSlug}</span>. Publishing a new slug changes the live URL, and existing links to the old one will break. After publishing, add a redirect from the old path under Site → Redirects.
+              This is live at <span className="break-all font-mono text-cms-muted">{urlPrefix ?? ""}{liveSlug}</span>. Existing links may break when the slug changes. Set up a redirect under Site → Redirects before rebuilding.
             </p>
           </div>
         ) : null}

@@ -193,6 +193,7 @@ export function Separator({ className, ...props }: ComponentPropsWithRef<"span">
 export function BrowseActions({
   children,
   create,
+  onBackup,
   onExport,
   onImport,
   onSearch,
@@ -202,6 +203,7 @@ export function BrowseActions({
 }: {
   children?: ReactNode;
   create?: { label: string; onClick: () => void } | null;
+  onBackup?: () => void;
   onExport?: () => void;
   onImport?: (() => void) | null;
   onSearch: (value: string) => void;
@@ -216,7 +218,12 @@ export function BrowseActions({
       {children}
       {onSelect ? <StartSelection onClick={onSelect} /> : null}
       {onImport ? <Import onClick={onImport} /> : null}
-      {onExport ? <ExportView onClick={onExport} /> : null}
+      {onExport && onBackup ? (
+        <MenuButton label="Export view" options={[
+          { label: "Spreadsheet CSV", onSelect: onExport },
+          { label: "Download backup…", onSelect: onBackup }
+        ]} />
+      ) : onExport ? <ExportView onClick={onExport} /> : null}
       {create ? <Create label={create.label} onClick={create.onClick} /> : null}
     </Actions>
   );

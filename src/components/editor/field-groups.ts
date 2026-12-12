@@ -7,7 +7,7 @@ const PUBLISHING_KEYS = new Set(["author", "category", "tags", "publishedAt", "r
 const TASK_TITLES = ["Content", "Media", "Publishing", "Search and sharing"];
 
 function taskTitle(field: CmsField): string {
-  if (/^(seo|meta|og|search|canonical|schema)/.test(field.key)) return TASK_TITLES[3];
+  if (/^(seo|meta|og|search|canonical|schema)/.test(field.key) || field.key === "previousSlugs") return TASK_TITLES[3];
   if (MEDIA_TYPES.has(field.type)) return TASK_TITLES[1];
   return PUBLISHING_KEYS.has(field.key) ? TASK_TITLES[2] : TASK_TITLES[0];
 }

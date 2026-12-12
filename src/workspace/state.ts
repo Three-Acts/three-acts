@@ -1,13 +1,14 @@
 import type { ReferenceUse } from "@three-acts/authoring/cms";
-import type { CmsCollectionSummary, CmsRecord, CmsRecordValue } from "../cms/types";
+import type { CmsCollectionSummary, CmsRecord, CmsRecordValue, JournalRebuildFailure } from "../cms/types";
 import { queryRecords, type RecordFieldFilter, type ReferenceLabelResolver, type RecordSort, type RecordStatusFilter } from "../lib/record-query";
 import type { CollectionGroup } from "../components/workspace/collection-sidebar";
 import { memoizeOne } from "./store";
 import type { AutosaveSnapshot } from "./autosave-queue";
+import type { ArticlePage } from "./article-pages";
 import { idleAutosave } from "./autosave-queue";
 
-/** A confirmation toast: a title, or a title with a second line (e.g. where an export went). */
-export type WorkspaceNotice = string | { title: string; description: string };
+/** Confirm completed actions, or direct editors to recover a partial journal withdrawal. */
+export type WorkspaceNotice = string | { title: string; description: string } | { journalRebuildFailures: JournalRebuildFailure[] } | { inboxAccessChanged: true };
 
 /** Collection registry summaries (counts, queued counts) and which one is open. */
 
@@ -23,10 +24,15 @@ export type CollectionsState = {
   items: CmsCollectionSummary[];
   activeId: string;
   isLoading: boolean;
+  /** The initial registry read failed. Keep its retry available until a confirmed read. */
+  loadError?: string;
+  /** The inbox was open when the session locked. No visitor data is retained. */
+  inboxSuspended?: "checking" | "failed";
 };
 
 /** The active collection's record list: query, multi-selection and bulk UI. */
 export type RecordListState = {
+  articlePage?: ArticlePage;
   records: CmsRecord[];
   isLoading: boolean;
   search: string;
@@ -85,7 +91,7 @@ export type RecordSessionState = {
   hasConflict: boolean;
   statusIssue: StatusIssue | null;
   /** What kind of save problem `saveIssue` is: a refusal (fix a field; no retry), a failure (retried), or a conflict. */
-  saveIssueKind: "invalid" | "failed" | "conflict" | "missing" | null;
+  saveIssueKind: "invalid" | "failed" | "conflict" | "missing" | "session" | null;
   /** Fields a refused plain save named (e.g. a duplicate slug), shown inline; each drops out once edited. */
   fieldErrors: readonly FieldError[];
   uploadingField: string | null;
@@ -223,6 +229,7 @@ export function createSelectors(resolveReference?: ReferenceLabelResolver) {
     of: { activeCollection, groups, settingsCollections },
     activeCollection: (state: WorkspaceState) => activeCollection(state.collections.items, state.collections.activeId),
     filteredRecords: (state: WorkspaceState) => {
+      if (state.list.articlePage) return state.list.records;
       const { records, search, status, sort, fieldFilter, labelsVersion } = state.list;
       return filteredRecords(activeCollection(state.collections.items, state.collections.activeId), records, search, status, sort, fieldFilter, labelsVersion);
     },
@@ -230,6 +237,7 @@ export function createSelectors(resolveReference?: ReferenceLabelResolver) {
     settingsCollections: (state: WorkspaceState) => settingsCollections(state.collections.items),
     /** Ticked records that are still visible under the current query. */
     selectedRecords(this: void, state: WorkspaceState) {
+      if (state.list.articlePage) return selectedRecords(state.list.articlePage.checked, state.list.selectedIds);
       const { records, search, status, sort, fieldFilter, selectedIds, labelsVersion } = state.list;
       const visible = filteredRecords(activeCollection(state.collections.items, state.collections.activeId), records, search, status, sort, fieldFilter, labelsVersion);
       return selectedRecords(visible, selectedIds);
