@@ -29,6 +29,7 @@ const CollectionImport = lazy(() => import("../components/import/collection-impo
 const EditorPane = lazy(() => import("./editor-pane"));
 const AssetsView = lazy(() => import("../components/assets/assets-view").then((module) => ({ default: module.AssetsView })));
 const SubmissionPane = lazy(() => import("../components/forms/submission-pane").then((module) => ({ default: module.SubmissionPane })));
+const PaymentRecovery = lazy(() => import("../components/finance/payment-recovery").then((module) => ({ default: module.PaymentRecovery })));
 const PeopleView = lazy(() => import("../components/people/people-view").then((module) => ({ default: module.PeopleView })));
 
 const editorFallback = (
@@ -157,7 +158,7 @@ function skipTo(event: { preventDefault: () => void }, selector: string) {
 
 type WorkspaceScreenProps = Omit<CmsWorkspaceProps, "loadFeatures"> & { features: CmsSiteFeatures };
 
-function WorkspaceScreen({ features: { features, managesShopAccounts, managesAnalytics }, onOpenWorkspace, onSignOut, siteSwitcher, user }: WorkspaceScreenProps) {
+function WorkspaceScreen({ features: { features, managesShopAccounts, managesAnalytics, operations }, onOpenWorkspace, onSignOut, siteSwitcher, user }: WorkspaceScreenProps) {
   const availableAreas = registeredAreas.filter(({ id }) => {
     if (id === "people" && managesShopAccounts === false) return false;
     const feature = areaFeatures[id];
@@ -337,6 +338,9 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
                 selectedRecordId ? "hidden w-72 shrink-0 xl:flex" : "min-w-0 flex-1"
               )}
             >
+              {operations === true && activeCollection.id === "orders" && !selectedRecordId ? (
+                <Suspense fallback={null}><PaymentRecovery /></Suspense>
+              ) : null}
               {selectedRecordId ? <ListPane collection={activeCollection} /> : <CollectionView collection={activeCollection} />}
             </section>
 

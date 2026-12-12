@@ -21,7 +21,7 @@ type SitePublishingValue = {
   /** What's running: a publish (queue, then rebuild) or a rebuild alone. */
   running: PublishRun | null;
   /** Publishes the saved queue (`count` items were reviewed), then rebuilds. With nothing queued it only rebuilds. */
-  publish: (count: number) => void;
+  publish: (count: number, records: Reviewed[]) => void;
   rebuild: () => void;
   /** The top bar's publish panel: open for a publish, or to retry a rebuild. */
   review: { mode: ReviewMode; open: boolean };
@@ -115,7 +115,7 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
   const closeReview = useCallback(() => setReview((current) => ({ ...current, open: false })), []);
 
   const run = useCallback(
-    async (requested: PublishRun, reviewed: number) => {
+    async (requested: PublishRun, reviewed: number, records?: Reviewed[]) => {
       // State alone can't stop two clicks in the same frame.
       if (runningRef.current) return;
       // A publish always reads the saved queue again (it may have changed since
@@ -147,6 +147,7 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
       };
       open(mode === "publish" ? { kind: "publishing", count: reviewed } : { kind: "rebuilding", host: host() });
       let published = 0;
+      let revision: string | undefined;
 
       const failed = () => {
         if (mode === "publish") {
@@ -175,11 +176,11 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
 
       try {
         if (requested === "publish") {
-          // The open record's pending edits are saved first, so the queue is read
-          // with them (best effort: a failed save stays reported in the editor).
-          await callbacks.current.beforePublish?.().catch(() => {});
           try {
-            ({ published } = await backend.data.publishQueued());
+            if (await callbacks.current.beforePublish?.() === false) {
+              throw new Error("Save or resolve the open record before publishing.");
+            }
+            ({ published, revision } = await backend.data.publishQueued(undefined, records));
           } catch (error) {
             finish({ kind: "publish-refused", count: reviewed, reason: describeCmsError(error) }, [
               {
@@ -203,7 +204,7 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
           finish(notSetUp);
           return;
         }
-        const trigger = await backend.publishing.deploy();
+        const trigger = await backend.publishing.deploy(revision);
         if (!trigger.triggered) {
           finish(notSetUp);
           return;
@@ -221,7 +222,7 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
           await sleep(attempt === 0 ? 1200 : BUILDING_POLL_MS);
           try {
             status = await backend.publishing.deployStatus(
-              deploymentId ? { id: deploymentId } : { after: trigger.baselineDeploymentId, since: trigger.triggeredAt }
+              deploymentId ? { id: deploymentId, revision: trigger.revision } : { revision: trigger.revision, after: trigger.baselineDeploymentId, since: trigger.triggeredAt }
             );
             failures = 0;
           } catch {
@@ -266,7 +267,7 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
       refresh,
       setInfo,
       running,
-      publish: (count) => void run("publish", count),
+      publish: (count, records) => void run("publish", count, records),
       rebuild: () => void run("rebuild", 0),
       review,
       openReview,
@@ -283,3 +284,5 @@ export function useSitePublishing(): SitePublishingValue {
   if (!value) throw new Error("useSitePublishing must be used inside SitePublishingProvider");
   return value;
 }
+
+type Reviewed = { collectionId: string; id: string; modifiedAt: string };

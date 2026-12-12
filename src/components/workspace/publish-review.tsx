@@ -24,7 +24,7 @@ type PublishReviewProps = {
   mode: "publish" | "deployment";
   onClose: () => void;
   /** With the number of queued items reviewed; 0 means a rebuild. */
-  onConfirm: (count: number) => void;
+  onConfirm: (count: number, records: { collectionId: string; id: string; modifiedAt: string }[]) => void;
   open: boolean;
 };
 
@@ -135,7 +135,7 @@ export function PublishReview({ destination, mode, onClose, onConfirm, open }: P
         end={
           <>
             <Button onClick={onClose}>Cancel</Button>
-            <Button disabled={!canConfirm} onClick={() => onConfirm(mode === "deployment" ? 0 : count)} variant="primary">
+            <Button disabled={!canConfirm} onClick={() => onConfirm(mode === "deployment" ? 0 : count, groups.flatMap(({ collection, records }) => records.map(({ id, modifiedAt }) => ({ collectionId: collection.id, id, modifiedAt }))))} variant="primary">
               {confirmLabel}
             </Button>
           </>

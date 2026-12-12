@@ -1,7 +1,7 @@
 {
-  "release": "v0.2.0",
+  "release": "v0.3.0",
   "artifacts": {
-    "three-acts-sdk-0.2.0.tgz": "d0110b5e75c3aee523617768acb715d3057730461323830b2c9eb7e6b5e46fdf",
-    "three-acts-authoring-0.2.0.tgz": "06356a5228a04de9883ae2f71f5edbb61ad9068fb8d09e24e5cff980d2b1584c"
+    "three-acts-sdk-0.3.0.tgz": "d32cc3cf5526c884c85956963a90560229055b9e3c71f0711861b2831c91f4c3",
+    "three-acts-authoring-0.3.0.tgz": "9c17243ef5ff77b466d025d7e98f2f994814f9fda8cb407dae707865ea5f8e7d"
   }
 }

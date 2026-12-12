@@ -47,7 +47,7 @@ export type CmsSiteFeatures = Omit<SiteFeaturesResponse, "features"> & { feature
 
 async function loadSiteFeatures(api: ApiFetch, signal: AbortSignal): Promise<CmsSiteFeatures> {
   try {
-    const { features, managesShopAccounts, managesAnalytics } = await api<SiteFeaturesResponse>(siteApiPaths.features(), { signal });
+    const { features, managesShopAccounts, managesAnalytics, operations } = await api<SiteFeaturesResponse>(siteApiPaths.features(), { signal });
     if (!Array.isArray(features)) throw new Error("The API returned invalid site capabilities.");
     if (managesShopAccounts !== undefined && typeof managesShopAccounts !== "boolean") {
       throw new Error("The API returned an invalid account management capability.");
@@ -55,7 +55,7 @@ async function loadSiteFeatures(api: ApiFetch, signal: AbortSignal): Promise<Cms
     if (managesAnalytics !== undefined && typeof managesAnalytics !== "boolean") {
       throw new Error("The API returned an invalid analytics management capability.");
     }
-    return { features: SITE_FEATURES.filter((feature) => features.includes(feature)), managesShopAccounts, managesAnalytics };
+    return { features: SITE_FEATURES.filter((feature) => features.includes(feature)), managesShopAccounts, managesAnalytics, operations };
   } catch (error) {
     // Older hosted deployments can return a platform 404 outside the API envelope.
     if (error instanceof ApiRequestError && error.status === 404 &&

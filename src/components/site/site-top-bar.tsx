@@ -115,10 +115,10 @@ export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, previe
         destination={destination}
         mode={review.mode}
         onClose={closeReview}
-        onConfirm={(count) => {
+        onConfirm={(count, records) => {
           closeReview();
           if (review.mode === "deployment") rebuild();
-          else publish(count);
+          else publish(count, records);
         }}
         open={review.open}
       />
