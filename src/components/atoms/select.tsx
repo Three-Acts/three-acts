@@ -2,6 +2,7 @@ import { CaretUpDownIcon, CheckIcon } from "@phosphor-icons/react";
 import { Fragment, useRef, type ReactNode } from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "../../lib/class-names";
+import { ScrollArea } from "./scroll-area";
 import { inputVariants, popupClass } from "./styles";
 
 export type SelectOption = {
@@ -67,6 +68,44 @@ export function Select({ ariaLabel, autoFocus, bare, className, compactPopup, di
   const triggerRef = useRef<HTMLButtonElement>(null);
   const actionsRef = useRef<BaseSelect.Root.Actions>(null);
   const described = options.some((option) => option.description);
+  const optionRows = groupRuns(options).map((run) => {
+    const items = run.items.map(({ option, index }) => (
+      <BaseSelect.Item
+        className={cn(
+          "flex cursor-default justify-between gap-2 rounded-cms-sm px-2 outline-none data-highlighted:bg-cms-raised",
+          compactPopup && "data-selected:bg-cms-raised",
+          option.description ? "items-start py-2" : "items-center py-1.5",
+          compactPopup && !option.description && "h-control-sm py-0"
+        )}
+        // Index-qualified: callers can't always guarantee unique, non-empty
+        // values (an ignore sentinel, a blank header), so `value` alone
+        // can't be trusted as a React key.
+        key={`${index}-${option.value}`}
+        disabled={option.hidden}
+        hidden={option.hidden}
+        style={option.hidden ? { display: "none" } : undefined}
+        label={option.label}
+        value={option.value}
+      >
+        <span className="flex min-w-0 flex-1 items-start justify-between gap-2">
+          <span className="grid min-w-0 gap-0.5">
+            <BaseSelect.ItemText className="inline-flex min-w-0 items-center gap-1.5">{option.icon}<span title={compactPopup ? option.label : undefined} className={cn("truncate", option.labelClassName)}>{option.label}</span></BaseSelect.ItemText>
+            {option.description ? <span className="text-ui text-cms-subtle">{option.description}</span> : null}
+          </span>
+          {option.trailing}
+        </span>
+        {!compactPopup ? <BaseSelect.ItemIndicator className={cn("shrink-0 text-cms-accent", option.description && "mt-0.5")}>
+          <CheckIcon aria-hidden="true" size={13} />
+        </BaseSelect.ItemIndicator> : null}
+      </BaseSelect.Item>
+    ));
+    return run.group === undefined ? <Fragment key={`run-${run.items[0]?.index}`}>{items}</Fragment> : (
+      <BaseSelect.Group className="not-first:mt-1 not-first:border-t not-first:border-cms-line not-first:pt-1" key={`group-${run.items[0]?.index}`}>
+        <BaseSelect.GroupLabel className="px-2 pb-1 pt-1.5 text-micro font-medium uppercase tracking-label text-cms-subtle">{run.group}</BaseSelect.GroupLabel>
+        {items}
+      </BaseSelect.Group>
+    );
+  });
 
   return (
     <BaseSelect.Root
@@ -130,53 +169,21 @@ export function Select({ ariaLabel, autoFocus, bare, className, compactPopup, di
           <BaseSelect.Popup
             className={cn(
               popupClass,
-              "max-h-(--available-height) min-w-(--anchor-width) overflow-auto p-1 text-field",
+              "min-w-(--anchor-width) p-1 text-field",
+              compactPopup ? "max-h-[min(18rem,var(--available-height))] w-(--anchor-width) overflow-hidden overscroll-contain px-1 py-0.75" : "max-h-(--available-height) overflow-auto",
               // Described options need room for their second line.
               described && "w-max max-w-[min(22rem,calc(100vw-2rem))]",
-              // Ten 28px rows plus the border and vertical padding. Scroll padding
-              // leaves the highlighted row clear of the rounded menu edge.
-              compactPopup && "max-h-[min(18rem,var(--available-height))] w-(--anchor-width) overscroll-contain scroll-py-0.75 py-0.75"
             )}
           >
             {popupHeader ? <div className="sticky top-0 z-1 border-b border-cms-line bg-cms-surface px-2 py-1.5">{popupHeader}</div> : null}
-            {groupRuns(options).map((run) => {
-              const items = run.items.map(({ option, index }) => (
-                <BaseSelect.Item
-                  className={cn(
-                    "flex cursor-default justify-between gap-2 rounded-cms-sm px-2 outline-none data-highlighted:bg-cms-raised",
-                    option.description ? "items-start py-2" : "items-center py-1.5",
-                    compactPopup && "grid grid-cols-[minmax(0,1fr)_13px]",
-                    compactPopup && !option.description && "h-control-sm py-0"
-                  )}
-                  // Index-qualified: callers can't always guarantee unique, non-empty
-                  // values (an ignore sentinel, a blank header), so `value` alone
-                  // can't be trusted as a React key.
-                  key={`${index}-${option.value}`}
-                  disabled={option.hidden}
-                  hidden={option.hidden}
-                  style={option.hidden ? { display: "none" } : undefined}
-                  label={option.label}
-                  value={option.value}
-                >
-                  <span className="flex min-w-0 flex-1 items-start justify-between gap-2">
-                    <span className="grid min-w-0 gap-0.5">
-                      <BaseSelect.ItemText className="inline-flex min-w-0 items-center gap-1.5">{option.icon}<span title={compactPopup ? option.label : undefined} className={cn("truncate", option.labelClassName)}>{option.label}</span></BaseSelect.ItemText>
-                      {option.description ? <span className="text-ui text-cms-subtle">{option.description}</span> : null}
-                    </span>
-                    {option.trailing}
-                  </span>
-                  <BaseSelect.ItemIndicator className={cn("shrink-0 text-cms-accent", option.description && "mt-0.5")}>
-                    <CheckIcon aria-hidden="true" size={13} />
-                  </BaseSelect.ItemIndicator>
-                </BaseSelect.Item>
-              ));
-              return run.group === undefined ? <Fragment key={`run-${run.items[0]?.index}`}>{items}</Fragment> : (
-                <BaseSelect.Group className="not-first:mt-1 not-first:border-t not-first:border-cms-line not-first:pt-1" key={`group-${run.items[0]?.index}`}>
-                  <BaseSelect.GroupLabel className="px-2 pb-1 pt-1.5 text-micro font-medium uppercase tracking-label text-cms-subtle">{run.group}</BaseSelect.GroupLabel>
-                  {items}
-                </BaseSelect.Group>
-              );
-            })}
+            {compactPopup ? (
+              <ScrollArea
+                className="w-full max-h-[calc(min(18rem,var(--available-height))-0.5rem)]"
+                viewportClassName="max-h-[calc(min(18rem,var(--available-height))-0.5rem)] overscroll-contain scroll-py-0.75 py-0.75"
+              >
+                {optionRows}
+              </ScrollArea>
+            ) : optionRows}
           </BaseSelect.Popup>
         </BaseSelect.Positioner>
       </BaseSelect.Portal>
