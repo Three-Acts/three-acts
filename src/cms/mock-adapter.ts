@@ -12,6 +12,8 @@ import type {
   ImportRecordsOptions,
   ListRecordsOptions,
   PublishStatus,
+  PublishTarget,
+  ReviewedRecord,
   SaveRecordOptions,
   SelectField
 } from "./types";
@@ -331,7 +333,7 @@ const backend = {
       return delay({ records: saved, unmatched }, 120);
     },
 
-    async publishQueued(collectionId?: string) {
+    async publishQueued(collectionId?: string, reviewed?: ReviewedRecord[], target?: PublishTarget) {
       const targets = collectionId ? [getCollection(collectionId)] : collectionRegistry;
       const normalizedByCollection = new Map<string, Map<string, Record<string, CmsRecordValue>>>();
       // Validate every queued record before promoting any of them, so a bad
@@ -349,6 +351,19 @@ const backend = {
         normalizedByCollection.set(collection.id, normalizedById);
       }
 
+      // The staging snapshot must never consume the production queue or
+      // release any assets that a live build might still need.
+      const queued = targets.filter(hasPublishWorkflow).flatMap(({ id }) =>
+        (records[id] ?? []).filter((row) => row.publishStatus === "queued_to_publish").map((row) => ({ collectionId: id, ...row }))
+      );
+      if (reviewed) {
+        const key = ({ collectionId, id, modifiedAt }: ReviewedRecord) => JSON.stringify([collectionId, id, modifiedAt]);
+        const expected = new Set(reviewed.map(key));
+        if (expected.size !== reviewed.length || reviewed.length !== queued.length || queued.some((row) => !expected.has(key(row)))) {
+          throw new CmsError("conflict", "The queue changed. Review it again before publishing.");
+        }
+      }
+      if (target === "staging") return delay({ published: queued.length }, 200);
       let published = 0;
 
       for (const collection of targets) {

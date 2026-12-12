@@ -76,5 +76,18 @@ export function cmsHelpers(env) {
     return toast(page, match).getByRole("button", { name, exact: true, includeHidden: true });
   }
 
-  return { signIn, openSection, openCollection, toast, toastButton };
+  // CI uses disposable file data with no hosting account. These addresses
+  // exercise destination selection while the individual tests intercept deploy.
+  async function stubPublishing(page, { production = true } = {}) {
+    const stagingUrl = "https://preview-fixture.vercel.app";
+    await page.route("**/api/cms/publishing", (route) => route.fulfill({
+      json: { ok: true, data: {
+        connected: true, rebuild: true, stagingUrl, status: "none", lastPublish: null,
+        domains: production ? [{ name: "shop.example.test", primary: true, status: "valid", redirectTo: null, records: [] }] : [],
+        destinations: { staging: stagingUrl, production: production ? "https://shop.example.test" : null }
+      } }
+    }));
+  }
+
+  return { signIn, openSection, openCollection, toast, toastButton, stubPublishing };
 }

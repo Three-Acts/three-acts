@@ -15,6 +15,7 @@ import { PREVIEW_DEVICES, OTHER_PREVIEW_WIDTHS, type PreviewWidth } from "./prev
 
 type SiteTopBarProps = {
   onSignOut: () => Promise<void>;
+  onOpenRecord: (collectionId: string, recordId: string) => void;
   /** The brand mark goes back to the workspace's sites. */
   onOpenWorkspace?: () => void;
   /** Null in edit mode; the width the site preview shows otherwise. */
@@ -26,34 +27,34 @@ type SiteTopBarProps = {
   user: AuthUser;
 };
 
-const currentDestination: PublishDestination = {
-  id: "current-site",
-  label: "Current site",
-  description: "Publish to the current website."
-};
-
-/** "Staging and example.com" once the site has a primary domain; staging alone before. */
-function publishDestination(info: ReturnType<typeof useSitePublishing>["info"], fallback: PublishDestination): PublishDestination {
-  if (!info?.connected) return fallback;
-  const primary = info.domains.find((domain) => domain.primary)?.name;
-  return primary
-    ? { id: `${fallback.id}/production`, label: `Staging and ${primary}`, description: "Updates the staging address and every custom domain." }
-    : { id: `${fallback.id}/staging`, label: "Staging", description: "Updates the staging address. Add a domain in Settings › Publishing to go live at your own address." };
+function publishDestinations({ info, infoState }: Pick<ReturnType<typeof useSitePublishing>, "info" | "infoState">): PublishDestination[] {
+  const waiting = infoState === "loading" ? "Checking addresses…" : infoState === "error" ? "Unable to check addresses" : undefined;
+  const staging = info?.destinations?.staging;
+  const production = info?.destinations?.production;
+  const primary = info?.domains.find((domain) => domain.primary && !domain.redirectTo);
+  return [
+    {
+      id: "staging", label: "Staging", url: staging ?? undefined,
+      disabledReason: staging ? undefined : waiting ?? "Staging isn’t connected"
+    },
+    {
+      id: "production", label: "Production", url: production ?? undefined,
+      disabledReason: production ? undefined : waiting ?? (!primary ? "Connect a custom domain" :
+        primary.status === "valid" ? "Production publishing isn’t connected" : "Verify your custom domain")
+    }
+  ];
 }
 
 /**
  * The top bar of a site. Edit: the workspace / site switcher on the left.
  * Preview: the device widths instead. Right: Preview, Publish and the account.
  */
-export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, pageControls, preparingPreview, preview, switcher, user }: SiteTopBarProps) {
+export function SiteTopBar({ onOpenRecord, onOpenWorkspace, onPreviewChange, onSignOut, pageControls, preparingPreview, preview, switcher, user }: SiteTopBarProps) {
   const { site, workspace } = useCmsConnection();
-  const { closeReview, info, openReview, publish, rebuild, review, running } = useSitePublishing();
-  const destination = publishDestination(
-    info,
-    workspace && site ? { id: `${workspace.key}/${site.slug}`, label: site.name, description: workspace.name, url: site.siteUrl } : currentDestination
-  );
+  const { closeReview, info, infoState, openReview, publish, rebuild, review, running } = useSitePublishing();
+  const destinations = publishDestinations({ info, infoState });
   const publishTriggerId = useId();
-  const isPublishing = running === "publish";
+  const isPublishing = running !== null;
 
   const brand = <Logo alt="" />;
 
@@ -121,13 +122,15 @@ export function SiteTopBar({ onOpenWorkspace, onPreviewChange, onSignOut, pageCo
         ) : null}
       </Bar>
       <PublishReview
-        destination={destination}
+        destinations={destinations}
+        initialTargets={review.initialTargets}
+        onOpenRecord={onOpenRecord}
         mode={review.mode}
         onClose={closeReview}
-        onConfirm={(count, records) => {
+        onConfirm={(count, records, targets) => {
           closeReview();
-          if (review.mode === "deployment") rebuild();
-          else publish(count, records);
+          if (review.mode === "deployment") rebuild(targets);
+          else publish(count, records, targets);
         }}
         open={review.open}
       />

@@ -11,6 +11,7 @@ function sortPages(records: CmsRecord[]): CmsRecord[] {
 }
 
 type UsePageSettingsOptions = {
+  initialRecordId?: string;
   onDirtyChange: (dirty: boolean) => void;
   onSaved: () => void;
 };
@@ -21,7 +22,7 @@ type UsePageSettingsOptions = {
  * Editing the selected page (draft, dirty tracking, saves, conflicts,
  * uploads) is the shared `useSettingsRecord`.
  */
-export function usePageSettings(collection: CmsCollectionSummary, { onDirtyChange, onSaved }: UsePageSettingsOptions) {
+export function usePageSettings(collection: CmsCollectionSummary, { initialRecordId, onDirtyChange, onSaved }: UsePageSettingsOptions) {
   const { data } = useCmsBackend();
   const record = useSettingsRecord({ collection, onDirtyChange, onSaved });
   const { lastSaved, load, reportError } = record;
@@ -47,7 +48,9 @@ export function usePageSettings(collection: CmsCollectionSummary, { onDirtyChang
 
         const sorted = sortPages(records);
         setPages(sorted);
-        load(sorted[0] ?? null);
+        const selected = initialRecordId ? sorted.find(({ id }) => id === initialRecordId) : sorted[0];
+        load(selected ?? null);
+        if (initialRecordId && !selected) reportError(new Error("Reopen Publish to see the latest changes."), "This page is no longer available");
       })
       .catch((error: unknown) => {
         if (isMounted) {
@@ -63,7 +66,7 @@ export function usePageSettings(collection: CmsCollectionSummary, { onDirtyChang
     return () => {
       isMounted = false;
     };
-  }, [collection.id, data, load, reportError]);
+  }, [collection.id, data, initialRecordId, load, reportError]);
 
   // The list shows the selected page as last saved, so saves and reloads
   // (status pill, name, path) appear without refetching.

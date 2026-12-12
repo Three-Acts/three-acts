@@ -192,9 +192,9 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
     if (owner) setLastOpen((current) => (current[owner] === activeId ? current : { ...current, [owner]: activeId }));
     if (followedId !== "" && owner && isCollectionArea(area) && owner !== area && availableAreas.some(({ id }) => id === owner)) setArea(owner);
   }
-  // Bumping the revision remounts a clean settings screen so it re-reads
-  // records the publish pipeline just changed.
-  const [settingsRevision, setSettingsRevision] = useState(0);
+  // A fresh settings screen reads newly published values or opens the exact
+  // page chosen in the queue, even when another page was already open.
+  const [settingsEntry, setSettingsEntry] = useState<{ revision: number; recordId?: string }>({ revision: 0 });
   const siteSettingsCollection = settingsCollections.find((collection) => collection.settingsView === "site");
   const redirectRulesCollection = settingsCollections.find((collection) => collection.settingsView === "redirects");
   const mediaCollection = settingsCollections.find((collection) => collection.settingsView === "media");
@@ -210,7 +210,7 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
   const handlePublished = useCallback(() => {
     void actions.list.refresh();
     void actions.collections.refresh();
-    if (!isSettingsDirty) setSettingsRevision((revision) => revision + 1);
+    if (!isSettingsDirty) setSettingsEntry(({ revision }) => ({ revision: revision + 1 }));
   }, [actions, isSettingsDirty]);
 
   // A link to an area (`#ecommerce`) lands on one of its collections once they load.
@@ -272,7 +272,31 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
         const target = landingCollection(next, views.collections(store.get()).groups, lastOpen[next]);
         if (target) actions.collections.select(target);
       }
+      if (next === "pages" || next === "settings") setSettingsEntry(({ revision }) => ({ revision }));
       setArea(next);
+    });
+  }
+
+  function openQueuedRecord(collectionId: string, recordId: string) {
+    const collection = views.collections(store.get()).items.find(({ id }) => id === collectionId);
+    const target = collection?.settingsView === "pages" ? "pages" : collection?.settingsView === "site" ? "settings" : collectionArea(collectionId);
+    if (!collection || !hasPublishWorkflow(collection) || !target || !availableAreas.some(({ id }) => id === target)) {
+      toast.push({ tone: "error", title: "This item is no longer available", description: "Reopen Publish to see the latest changes." });
+      return;
+    }
+    guard(() => {
+      setPreview(null);
+      setArea(target);
+      if (target === "pages" || target === "settings") {
+        setSettingsEntry(({ revision }) => ({ revision: revision + 1, recordId }));
+        return;
+      }
+      actions.collections.select(collectionId);
+      // Selecting the current collection preserves its filters. Clear them
+      // so the item is visible in the list beside the editor as well.
+      actions.list.resetView();
+      actions.list.setFieldFilter(null);
+      actions.session.select(recordId);
     });
   }
 
@@ -291,6 +315,7 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
   function renderTopBar(pageControls?: ReactNode) {
     return (
       <SiteTopBar
+        onOpenRecord={openQueuedRecord}
         onOpenWorkspace={onOpenWorkspace ? () => guard(onOpenWorkspace) : undefined}
         onPreviewChange={(width) => void changePreview(width)}
         onSignOut={handleSignOutRequest}
@@ -359,7 +384,8 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
             ) : area === "pages" ? (
               <PageSettingsView
                 collection={settingsCollection}
-                key={`${settingsCollection.id}-${settingsRevision}`}
+                initialRecordId={settingsEntry.recordId}
+                key={`${settingsCollection.id}-${settingsEntry.revision}`}
                 onDirtyChange={setSettingsDirty}
                 onSaved={actions.collections.refresh}
                 onSelectionChange={setSelectedSettingsId}
@@ -368,7 +394,8 @@ function WorkspaceScreen({ features: { features, managesShopAccounts, managesAna
               <SiteSettingsView
                 analyticsEnabled={managesAnalytics !== false}
                 collection={settingsCollection}
-                key={`${settingsCollection.id}-${settingsRevision}`}
+                initialRecordId={settingsEntry.recordId}
+                key={`${settingsCollection.id}-${settingsEntry.revision}`}
                 onDirtyChange={setSettingsDirty}
                 onSaved={actions.collections.refresh}
                 onSelectionChange={setSelectedSettingsId}

@@ -29,6 +29,7 @@ async page => {
   };
   page.on('dialog', dialog => dialog.type() === 'beforeunload' ? dialog.accept() : dialog.dismiss());
   try {
+    await env.stubPublishing(page);
     const { headers } = await env.signIn(page, { email: env.email, password: env.password });
     const base = `${env.api}/api/cms/collections/articles/records`;
     const categoriesBase = `${env.api}/api/cms/collections/article-categories/records`;
@@ -58,8 +59,7 @@ async page => {
       const a = await make('A');
       const b = await make('B');
       // Since 1fac884 a publish refreshes the open record only when it published
-      // something, and with nothing queued the panel offers "Rebuild site", which
-      // never refreshes. One queued fixture (a complete article category) keeps the
+      // something. Rebuilding alone never refreshes. One queued fixture keeps the
       // run a publish whatever the shared store's queue holds; the publish itself
       // is still simulated, so nothing goes live, and the fixture is deleted after.
       const category = await (await page.request.post(categoriesBase, { headers, data: { values: { name: `Async review queue ${Date.now()}`, slug: `async-review-queue-${Date.now()}` } } })).json();
@@ -162,8 +162,11 @@ async page => {
       await page.getByRole('button', { name: 'Publish site', exact: true }).click();
       const publishPanel = page.getByRole('dialog', { name: 'Publish site', exact: true });
       await publishPanel.waitFor();
-      const confirmPublish = publishPanel.getByRole('button', { name: /^Publish \d+ items?$/ });
-      await confirmPublish.waitFor();
+      await publishPanel.getByRole('button', { name: /^Queued changes/ }).waitFor();
+      // Only the production path consumes the queue and refreshes the editor.
+      await publishPanel.getByRole('checkbox', { name: 'Staging' }).uncheck();
+      await publishPanel.getByRole('checkbox', { name: 'Production' }).check();
+      const confirmPublish = publishPanel.getByRole('button', { name: 'Publish', exact: true });
       interceptRefresh = true;
       await confirmPublish.click();
       await refreshStarted;

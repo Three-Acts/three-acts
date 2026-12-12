@@ -60,6 +60,7 @@ function showSection(section: SettingsSection) {
 export function SiteSettingsView({
   analyticsEnabled = true,
   collection,
+  initialRecordId,
   onDirtyChange,
   onSaved,
   onSelectionChange,
@@ -71,6 +72,7 @@ export function SiteSettingsView({
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
   const [activeSection, setActiveSection] = useState<SettingsSection>(() => {
+    if (initialRecordId) return "general";
     const requested = settingsSectionFromHash(window.location.hash);
     return requested === "redirects" && !redirectCollection ? "general" : requested;
   });
@@ -130,11 +132,13 @@ export function SiteSettingsView({
   useEffect(() => {
     let isMounted = true;
 
-    data
-      .listRecords(collection.id, { limit: 1 })
-      .then(({ records }) => {
+    const read = initialRecordId
+      ? data.getRecord(collection.id, initialRecordId)
+      : data.listRecords(collection.id, { limit: 1 }).then(({ records }) => records[0] ?? null);
+    read
+      .then((record) => {
         if (isMounted) {
-          load(records[0] ?? null);
+          load(record);
         }
       })
       .catch((error) => {
@@ -151,7 +155,7 @@ export function SiteSettingsView({
     return () => {
       isMounted = false;
     };
-  }, [collection.id, data, load, reportError]);
+  }, [collection.id, data, initialRecordId, load, reportError]);
 
   if (activeSection === "redirects" && redirectCollection) {
     return (

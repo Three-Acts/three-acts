@@ -38,9 +38,9 @@ const noop = () => {};
  * title template and default share image.
  */
 export function PageSettingsView({
-  collection, onDirtyChange, onSaved, onSelectionChange
+  collection, initialRecordId, onDirtyChange, onSaved, onSelectionChange
 }: SettingsViewProps) {
-  const settings = usePageSettings(collection, { onDirtyChange, onSaved });
+  const settings = usePageSettings(collection, { initialRecordId, onDirtyChange, onSaved });
   const { draft, isDirty, isSaving, pages, selectedId } = settings;
   useEffect(() => {
     onSelectionChange?.(selectedId);
