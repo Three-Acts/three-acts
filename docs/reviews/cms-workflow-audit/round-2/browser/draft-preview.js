@@ -37,7 +37,14 @@ async page => {
     check(data.path === '/blog/' + slug, 'opens the newly saved article on its own Web route');
     await frame.locator('h1').filter({ hasText: title }).waitFor({ timeout: 7000 });
     check(await frame.locator('style').count() > 0, 'renders website styles and the latest title');
-    check(await frame.locator('script, iframe, a[href]').count() === 0 && await p.locator('iframe').getAttribute('sandbox') === '', 'renders a read-only sandbox');
+    check(await p.locator('iframe').getAttribute('sandbox') === 'allow-scripts' &&
+      await frame.locator('iframe,script[src]').count() === 0 &&
+      await frame.locator('script').evaluateAll(nodes => nodes.every(node => node.nonce.length === 32)) &&
+      !await frame.locator('html').evaluate(el => el.inert), 'only trusted runtime scripts run in an opaque interactive sandbox');
+    if (data.runtime) {
+      await frame.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached', timeout: 8000 });
+      check(true, 'website components hydrate using the private build');
+    }
     const header = p.locator('header').first();
     const picker = header.getByRole('combobox', { name: 'Preview page' });
     const refresh = header.getByRole('button', { name: 'Refresh preview' });
@@ -86,17 +93,46 @@ async page => {
     await frame.locator('body').filter({ hasText: title }).waitFor({ timeout: 25000 });
     check(requests.at(-1).path === '/blog' && requests.at(-1).target?.recordId === requests[0].target.recordId,
       'the page picker shows the same unpublished article on the journal index');
+    await frame.getByRole('link').filter({ hasText: title }).first().click();
+    await frame.locator('h1').filter({ hasText: title }).waitFor({ timeout: 25000 });
+    check(requests.length === 3 && requests.at(-1).path === '/blog/' + slug &&
+      requests.at(-1).target?.recordId === requests[0].target.recordId && (await picker.innerText()).trim() === title,
+      'a website link opens the private article and keeps the picker and draft target in sync');
     await button('Refresh preview').click();
     await frame.locator('body').filter({ hasText: title }).waitFor({ timeout: 25000 });
-    check(requests.length === 3, 'refresh requests a fresh snapshot');
+    check(requests.length === 4, 'refresh requests a fresh snapshot');
     await button('Back to editing').click();
     check(await field('Title').inputValue() === title, 'keeps the editor open with the saved value');
     await field('Title').fill('After the harvest');
     await button('Preview').click();
     await frame.locator('h1').filter({ hasText: 'After the harvest' }).waitFor({ timeout: 25000 });
-    check(requests.length === 4, 'rebuilds with new edits after returning from preview');
+    check(requests.length === 5, 'rebuilds with new edits after returning from preview');
     const publicResult = await p.request.get(env.api + '/api/content/collections/articles/records');
     check(publicResult.ok() && !(await publicResult.text()).includes(slug) && !requests.includes('publish'), 'does not publish or expose the private draft');
+    // Exercise a custom compiled page module independently of the template's Astro islands.
+    const entry = '/_astro/size-slider.js';
+    const moduleText = `const slider = document.querySelector('input');
+      slider.addEventListener('input', () => { document.querySelector('output').textContent = slider.value; });`;
+    await p.route('**/api/cms/preview', route => route.fulfill({ json: { ok: true, data: {
+      assetOrigin: data.assetOrigin, path: '/', paths: ['/'],
+      html: '<head><script type="module" src="' + entry + '"></script></head>' +
+        '<body><details><summary>Sizes</summary><input type="range" value="40"><output></output></details></body>',
+      runtime: { modules: { [entry]: btoa(moduleText) }, scripts: [] }
+    } } }), { times: 1 });
+    await button('Refresh preview').click();
+    await frame.locator('summary').click();
+    await frame.getByRole('slider').press('ArrowRight');
+    check(await frame.locator('output').innerText() === '41', 'custom page modules bind to parsed controls inside a working accordion');
+    // The editor's frame policy also applies to navigation requested by website code.
+    const blocked = p.evaluate(() => new Promise(resolve => {
+      document.addEventListener('securitypolicyviolation', event => {
+        if (event.effectiveDirective === 'frame-src') resolve(event.blockedURI);
+      });
+      setTimeout(() => resolve(''), 3000);
+    }));
+    const destination = new URL('/preview-navigation-test', p.url()).href;
+    await frame.locator('body').evaluate((_, url) => window.location.assign(url), destination);
+    check(await blocked === destination, 'the parent blocks the frame from navigating directly to a served page');
     return { results: results.join('\n') };
   } finally {
     if (headers) {

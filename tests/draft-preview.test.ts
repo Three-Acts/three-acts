@@ -110,3 +110,30 @@ test("preview errors are actionable and never display raw renderer diagnostics",
     assert.equal(Boolean(problem.home), code === "preview_page_missing");
   }
 });
+
+test("interactive preview permits only nonce-authorized scripts and local bundle URLs while keeping network writes disabled", () => {
+  const nonce = "0123456789abcdef0123456789abcdef";
+  const policy = previewPolicy(page, nonce);
+  assert.ok(policy.includes("script-src 'nonce-" + nonce + "' blob:;"));
+  for (const directive of ["frame-src", "object-src", "connect-src", "form-action"]) {
+    assert.ok(policy.includes(directive + " 'none'"));
+  }
+  assert.throws(() => previewPolicy(page, nonce + "' https:"));
+});
+
+test("preview accepts private compiled modules but rejects malformed runtime descriptors", async () => {
+  const source = Buffer.from("export const name = 'Shop'").toString("base64");
+  const modules = { "/_astro/site.ABC.js": source };
+  const runtime = { modules, scripts: [] };
+  async function request(value: unknown) {
+    const { apiFetch } = createApiClient({ fetch: async () => Response.json({ ok: true, data: { ...page, runtime: value } }) });
+    return requestPreview(apiFetch, {}, new AbortController().signal);
+  }
+  assert.deepEqual((await request(runtime)).runtime, runtime);
+  for (const value of [
+    null, {}, { modules: [], scripts: [] }, { modules, scripts: [null] },
+    { modules, scripts: ["</script>"] }, { modules: { "/_astro/app.js": "not base64" }, scripts: [] },
+    { modules: { "https://other.example.test/public.js": source }, scripts: [] },
+    { modules: { "/_astro/../private.js": source }, scripts: [] }
+  ]) await assert.rejects(request(value), /Invalid preview runtime/);
+});

@@ -1,11 +1,12 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowsClockwiseIcon, DatabaseIcon, FileIcon, SpinnerGapIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { useCmsConnection } from "../../cms/backend-context";
 import { Button, IconButton, Select, statusGlyphs, statusLabels, Tooltip, type SelectOption } from "../atoms";
-import { previewDocument, previewItems, previewProblem, requestPreview, type PreviewItem, type PreviewRequest, type PreviewTarget } from "./preview-document";
+import { previewDocument } from "./preview-frame";
+import { previewItems, previewProblem, requestPreview, type PreviewItem, type PreviewRequest, type PreviewTarget } from "./preview-document";
 import type { PreviewWidth } from "./preview-widths";
 
-type Frame = { document: string; path: string; items: PreviewItem[] };
+type Frame = { channel?: string; document: string; path: string; items: PreviewItem[] };
 type Result = { state: "loading" } | { state: "ready"; frame: Frame } | { state: "error"; problem: ReturnType<typeof previewProblem> };
 
 function pageOption({ path, label, kind, publishStatus }: PreviewItem): SelectOption {
@@ -37,7 +38,9 @@ export function SitePreview({ renderTopBar, target, width }: {
   const { apiFetch, backend, site } = useCmsConnection();
   const siteName = site?.name ?? "Site";
   const isMock = backend.name === "mock";
-  const [request, setRequest] = useState<PreviewRequest>(() => ({ target }));
+  const siteUrl = site?.siteUrl;
+  const iframe = useRef<HTMLIFrameElement>(null);
+  const [request, setRequest] = useState<PreviewRequest & { anchor?: string }>(() => ({ target }));
   const [result, setResult] = useState<Result>({ state: "loading" });
 
   useEffect(() => {
@@ -52,14 +55,35 @@ export function SitePreview({ renderTopBar, target, width }: {
         if (!signal.aborted) setResult({ state: "ready", frame: { document: mockPreviewDocument(siteName), path: "/", items: [] } });
         return;
       }
-      const page = await requestPreview(apiFetch, request, signal);
-      if (!signal.aborted) setResult({ state: "ready", frame: { document: previewDocument(page), path: page.path, items: previewItems(page) } });
+      const { anchor, ...selection } = request;
+      const page = await requestPreview(apiFetch, selection, signal);
+      if (signal.aborted) return;
+      const channel = crypto.randomUUID();
+      setResult({
+        state: "ready",
+        frame: { channel, document: previewDocument(page, channel, siteUrl, anchor), path: page.path, items: previewItems(page) }
+      });
     }
     void load().catch((error: unknown) => {
       if (!signal.aborted) setResult({ state: "error", problem: previewProblem(error) });
     });
     return () => controller.abort();
-  }, [apiFetch, isMock, request, siteName]);
+  }, [apiFetch, isMock, request, siteName, siteUrl]);
+
+  useEffect(() => {
+    if (result.state !== "ready" || !result.frame.channel) return;
+    const { channel, items } = result.frame;
+    function navigate(event: MessageEvent) {
+      if (!iframe.current || event.source !== iframe.current.contentWindow || event.origin !== "null") return;
+      const link = event.data;
+      if (link?.type !== "three-acts:preview-link" || link.channel !== channel ||
+          !items.some(item => item.path === link.path) || typeof link.hash !== "string") return;
+      setResult({ state: "loading" });
+      setRequest({ target, path: link.path, anchor: link.hash });
+    }
+    window.addEventListener("message", navigate);
+    return () => window.removeEventListener("message", navigate);
+  }, [result, target]);
 
   function loadPage(next: PreviewRequest) {
     setResult({ state: "loading" });
@@ -95,7 +119,8 @@ export function SitePreview({ renderTopBar, target, width }: {
           <iframe
             className="h-full shrink-0 border-x border-cms-line-strong bg-cms-surface"
             referrerPolicy="no-referrer"
-            sandbox=""
+            ref={iframe}
+            sandbox={isMock ? "" : "allow-scripts"}
             srcDoc={result.frame.document}
             style={{ width: width.width }}
             title={`${siteName} at ${width.width} px`}
