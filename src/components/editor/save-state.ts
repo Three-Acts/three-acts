@@ -11,7 +11,7 @@ export type SaveStateInput = {
   saveIssue: string | null;
   hasConflict: boolean;
   /** A refused save (e.g. a duplicate slug) is fixed in a field, not retried. */
-  saveIssueKind?: "invalid" | "failed" | "conflict" | "missing" | null;
+  saveIssueKind?: RecordSessionView["saveIssueKind"];
 };
 
 export type SaveStateKind = "uploading" | "saving" | "missing" | "conflict" | "invalid" | "failed" | "unsaved" | "saved";
@@ -123,9 +123,9 @@ export function describeStatusIssue(
  * Why a save failed and what happens to the edits, under the save state's
  * own label ("Couldn't save", "Not saved — changed elsewhere") as the toast title.
  */
-export function describeSaveIssue(kind: "invalid" | "failed" | "conflict" | "missing" | null | undefined, message: string, autosaves: boolean): string {
+export function describeSaveIssue(kind: SaveStateInput["saveIssueKind"], message: string, autosaves: boolean): string {
   const sentence = message.trim().replace(/[.!?]+$/, "");
-  if (!autosaves) return message;
+  if (!autosaves || kind === "session") return message;
   if (kind === "missing") return "This item was deleted elsewhere. Your edits are still here; save them as a new item.";
   if (kind === "conflict") return `${sentence}. Autosave is paused until you reload.`;
   if (kind === "invalid") return `${sentence}. Your edit is kept here; change the highlighted field to save it.`;

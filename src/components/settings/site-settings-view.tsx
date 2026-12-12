@@ -5,7 +5,7 @@ import { cn } from "../../lib/class-names";
 import { useCmsBackend } from "../../cms/backend-context";
 import type { CmsField, ImageField } from "../../cms/types";
 import { parseSchemaMarkup } from "../../cms/types";
-import { checkAnalyticsId, isAnalyticsProvider } from "@three-acts/authoring/cms";
+import { checkAnalyticsId, isAnalyticsProvider, validateFieldValue } from "@three-acts/authoring/cms";
 import { formatDateTime } from "../../lib/format";
 import { useSettingsRecord } from "../../hooks/use-settings-record";
 import { SettingsHeader } from "../editor/settings-header";
@@ -27,7 +27,7 @@ type FieldGroup = { title: string; keys: string[] };
  */
 const RECORD_PAGES: Record<"general" | "analytics", FieldGroup[]> = {
   general: [
-    { title: "General", keys: ["siteName", "locale"] },
+    { title: "General", keys: ["siteName", "locale", "faqLanguages"] },
     { title: "Brand", keys: ["favicon"] }
   ],
   analytics: [
@@ -61,17 +61,20 @@ export function SiteSettingsView({
   analyticsEnabled = true,
   collection,
   initialRecordId,
+  initialRedirectId,
   onDirtyChange,
   onSaved,
   onSelectionChange,
   redirectCollection
-}: SettingsViewProps & { analyticsEnabled?: boolean }) {
+}: SettingsViewProps & { analyticsEnabled?: boolean; initialRedirectId?: string }) {
   const { data } = useCmsBackend();
   const settingsRecord = useSettingsRecord({ collection, onDirtyChange: ignoreDirtyChange, onSaved });
   const { draft, isDirty, lastSaved, load, reportError, save, updateValue, uploadAsset, uploadGallery, uploadGalleryItem, uploadingField } = settingsRecord;
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
+  const [redirectId, setRedirectId] = useState(initialRedirectId);
   const [activeSection, setActiveSection] = useState<SettingsSection>(() => {
+    if (initialRedirectId && redirectCollection) return "redirects";
     if (initialRecordId) return "general";
     const requested = settingsSectionFromHash(window.location.hash);
     return requested === "redirects" && !redirectCollection ? "general" : requested;
@@ -96,6 +99,8 @@ export function SiteSettingsView({
 
   function handleSectionChange(section: SettingsSection) {
     if (section === activeSection) return;
+    // Returning to Redirects from the sidebar should show the list.
+    setRedirectId(undefined);
     // General and Analytics & SEO edit one draft, so moving between them keeps it;
     // leaving that draft (or the redirect editor) for another page asks first.
     const keepsDraft = isRecordPage(activeSection) && isRecordPage(section);
@@ -160,7 +165,7 @@ export function SiteSettingsView({
   if (activeSection === "redirects" && redirectCollection) {
     return (
       <SiteSettingsLayout {...layoutProps}>
-        <RedirectSettingsView collection={redirectCollection} onDirtyChange={setNestedDirty} onSaved={onSaved} />
+        <RedirectSettingsView collection={redirectCollection} initialRecordId={redirectId} onDirtyChange={setNestedDirty} onSaved={onSaved} />
       </SiteSettingsLayout>
     );
   }
@@ -226,6 +231,16 @@ export function SiteSettingsView({
   }
 
   const fieldsByKey = new Map(collection.fields.map((field) => [field.key, field] as const));
+  const languageErrors = new Map<string, string>();
+  for (const key of ["locale", "faqLanguages"]) {
+    const field = fieldsByKey.get(key);
+    if (!field) continue;
+    try {
+      validateFieldValue(field, draft.values[key], false);
+    } catch (error) {
+      languageErrors.set(key, error instanceof Error ? error.message : "Check this language code.");
+    }
+  }
   const page = isRecordPage(activeSection) ? activeSection : "general";
   const groupedKeys = new Set([...Object.values(RECORD_PAGES).flat().flatMap((group) => group.keys), SCHEMA_KEY, ...HIDDEN_KEYS]);
   const otherFields = page === "general" ? collection.fields.filter((field) => !groupedKeys.has(field.key)) : [];
@@ -279,6 +294,7 @@ export function SiteSettingsView({
       // The wrapper lets a blocked save find the field; it takes over the field's spacing (the field is its last child).
       <div className="mb-4 last:mb-0" data-settings-field={field.key} key={field.key}>
         <FieldControl
+          error={languageErrors.get(field.key)}
           field={field}
           onAssetUpload={uploadAsset}
           onGalleryItemUpload={uploadGalleryItem}
@@ -303,8 +319,8 @@ export function SiteSettingsView({
   // The API rejects invalid JSON-LD on every save, so block it here: the
   // header names the reason, and Save / Queue / ⌘S take the editor to the field
   // (on Analytics & SEO, where it lives). A provider with no ID is blocked the same way.
-  const showOnAnalytics = (key: string, control: string) => () => {
-    setActiveSection("analytics");
+  const showField = (section: "general" | "analytics", key: string, control: string) => () => {
+    setActiveSection(section);
     // After the switch renders the field.
     window.setTimeout(() => {
       const target = document.querySelector<HTMLElement>(`[data-settings-field="${key}"] ${control}`);
@@ -312,16 +328,19 @@ export function SiteSettingsView({
       target?.focus({ preventScroll: true });
     }, 0);
   };
-  const saveBlock = !schemaResult.ok
+  const [languageIssue] = languageErrors;
+  const saveBlock = languageIssue
+    ? { title: "Check language settings", reason: languageIssue[1], show: showField("general", languageIssue[0], "input") }
+    : !schemaResult.ok
     ? {
         reason: "Fix the structured data before saving: it must be valid JSON-LD.",
-        show: showOnAnalytics(SCHEMA_KEY, "textarea")
+        show: showField("analytics", SCHEMA_KEY, "textarea")
       }
     : analyticsId && analyticsIdCopy && !analyticsId.id
       ? {
           title: analyticsId.problem ? `Check the ${analyticsIdCopy.noun}` : `Add the ${analyticsIdCopy.noun}`,
           reason: analyticsId.problem ?? `Analytics needs the ${analyticsIdCopy.noun} to send page views. Add it, or set Provider to None.`,
-          show: showOnAnalytics(ANALYTICS_KEYS.id, "input")
+          show: showField("analytics", ANALYTICS_KEYS.id, "input")
         }
       : null;
 

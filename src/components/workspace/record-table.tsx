@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactElement } from "react";
 import { shopConfig } from "@three-acts/authoring/commerce";
-import { CheckIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon, CheckIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { articlePageSize, type ArticlePage } from "../../workspace/article-pages";
 import { cn } from "../../lib/class-names";
 import { discountStatus, discountStatusLabels, discountStatusTones, formatDiscountAmount, type CmsCollectionSummary, type CmsField, type CmsRecord, type ListColumn } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
@@ -10,10 +11,11 @@ import { useReferenceLabels, type ReferenceLabels } from "../../hooks/use-refere
 import { resolveReferenceLabel } from "../../lib/reference-labels";
 import { EmptyState } from "../dashboard/empty-state";
 import type { DashboardIconName } from "../dashboard/dashboard-icon";
-import { Button, Checkbox, columnHeaderClass, insetFocusRing, ScrollArea, StatusBadge, Tooltip } from "../atoms";
+import { Button, Checkbox, columnHeaderClass, IconButton, insetFocusRing, ScrollArea, StatusBadge, Tooltip } from "../atoms";
 
 type RecordTableProps = {
   collection: CmsCollectionSummary;
+  page?: ArticlePage & { load: (offset: number) => void };
   /**
    * Focus this record's row once it is in the table (e.g. on Back to table),
    * making it the grid's tab stop and scrolling it into view. Applied once per
@@ -45,7 +47,67 @@ type RecordTableProps = {
  */
 const rowFocusClass = cn("scroll-mt-8 focus-visible:bg-cms-surface focus-visible:text-cms-text", insetFocusRing);
 
-export function RecordTable({
+type Move = (offset: number, edge: "first" | "last") => void;
+
+export function RecordTable(props: RecordTableProps) {
+  if (props.page) return <ArticleTable {...props} page={props.page} />;
+  return <RecordGrid {...props} />;
+}
+
+function ArticleTable(props: RecordTableProps & { page: NonNullable<RecordTableProps["page"]> }) {
+  const { collection, isLoading, page, records, selectionMode } = props;
+  const { error, offset, total } = page;
+  const table = useRef<HTMLDivElement>(null);
+  const destination = useRef<"first" | "last" | null>(null);
+  const move: Move = (next, edge) => {
+    destination.current = edge;
+    // A stable focus target while the old row and controls are replaced.
+    table.current?.focus({ preventScroll: true });
+    page.load(next);
+  };
+  useEffect(() => {
+    if (isLoading || !destination.current) return;
+    const edge = destination.current;
+    destination.current = null;
+    if (document.activeElement !== table.current) return;
+    const rows = table.current?.querySelectorAll<HTMLElement>("[data-record-id]");
+    const target = error ? table.current?.querySelector<HTMLElement>("button") : rows?.[edge === "first" ? 0 : rows.length - 1];
+    target?.focus();
+  }, [error, isLoading, records]);
+  const count = total > articlePageSize ? `${offset + 1}–${offset + records.length} of ${total}` : String(total);
+  const elsewhere = props.selectedIds.size - records.filter((row) => props.selectedIds.has(row.id)).length;
+  const returnRow = props.focusRecordId && !records.some((row) => row.id === props.focusRecordId) ? records[0]?.id : props.focusRecordId;
+  return (
+    <>
+      <div className="flex min-h-0 flex-1 flex-col outline-none" ref={table} tabIndex={-1}>
+        {error ? (
+          <div className="grid flex-1 place-content-center justify-items-center gap-2 p-8 text-center text-ui text-cms-muted">
+            <p className="m-0" role="alert">Couldn’t load articles. {error}</p>
+            <Button onClick={() => move(offset, "first")}>Retry</Button>
+          </div>
+        ) : <RecordGrid {...props} move={move} focusRecordId={returnRow} />}
+      </div>
+      <footer data-toast-footer="" className="flex min-h-9 shrink-0 items-center gap-2 border-t border-cms-line px-3 text-ui tabular-nums text-cms-subtle">
+        <span className="mr-auto" role="status">
+          {isLoading || error ? null : total === collection.count
+            ? `${count} ${total === 1 ? "article" : "articles"}`
+            : `${count} ${total === 1 ? "match" : "matches"} · ${collection.count} total`}
+        </span>
+        {selectionMode && !error && !isLoading && total > articlePageSize ? (
+          <span>{elsewhere ? `${elsewhere} selected on other pages · ` : ""}Checkbox selects this page</span>
+        ) : null}
+        <IconButton aria-label="Previous page" disabled={isLoading || offset === 0} onClick={() => move(offset - articlePageSize, "first")}>
+          <CaretLeftIcon aria-hidden="true" size={13} />
+        </IconButton>
+        <IconButton aria-label="Next page" disabled={isLoading || offset + articlePageSize >= total} onClick={() => move(offset + articlePageSize, "first")}>
+          <CaretRightIcon aria-hidden="true" size={13} />
+        </IconButton>
+      </footer>
+    </>
+  );
+}
+
+function RecordGrid({
   collection,
   empty,
   focusRecordId,
@@ -55,10 +117,12 @@ export function RecordTable({
   onSelectRecord,
   onToggleSelectAll,
   onToggleSelected,
+  move,
+  page,
   records,
   selectedIds,
   selectionMode
-}: RecordTableProps) {
+}: RecordTableProps & { move?: Move }) {
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const appliedFocusIdRef = useRef<string | null>(null);
@@ -85,14 +149,14 @@ export function RecordTable({
     const row = Array.from(gridRef.current?.querySelectorAll<HTMLElement>("[data-record-id]") ?? []).find(
       (candidate) => candidate.dataset.recordId === focusRecordId
     );
-    if (row) {
+    if (row && (!page || !document.activeElement?.matches('input[type="search"]'))) {
       row.focus({ preventScroll: true });
       row.scrollIntoView({ block: "center" });
     }
-  }, [focusRecordId, isLoading, records]);
+  }, [focusRecordId, isLoading, page, records]);
 
   if (isLoading) {
-    return <div className="flex-1 p-4 text-ui text-cms-subtle">Loading records…</div>;
+    return <div className="flex-1 p-4 text-ui text-cms-subtle" role={page ? "status" : undefined}>Loading records…</div>;
   }
 
   if (records.length === 0) {
@@ -124,7 +188,7 @@ export function RecordTable({
       <div
         aria-describedby={instructionsId}
         aria-label={`${collection.label} table`}
-        aria-rowcount={records.length + 1}
+        aria-rowcount={(page?.total ?? records.length) + 1}
         className="records-grid min-w-full lg:min-w-245"
         data-selection-mode={selectionMode || undefined}
         ref={gridRef}
@@ -132,12 +196,13 @@ export function RecordTable({
       >
         <div
           className={cn(columnHeaderClass, "sticky top-0 z-10 grid bg-cms-bg")}
+          aria-rowindex={page ? 1 : undefined}
           role="row"
           style={{ gridTemplateColumns }}
         >
           {selectionMode ? (
             <div className="flex items-center justify-center" role="columnheader">
-              <Checkbox ariaLabel="Select all" checked={allSelected} indeterminate={someSelected && !allSelected} onChange={onToggleSelectAll} />
+              <Checkbox ariaLabel={page ? "Select this page" : "Select all"} checked={allSelected} indeterminate={someSelected && !allSelected} onChange={onToggleSelectAll} />
             </div>
           ) : null}
           {columns.map((column) => (
@@ -146,7 +211,7 @@ export function RecordTable({
             </div>
           ))}
         </div>
-        {records.map((record) => {
+        {records.map((record, index) => {
           const selected = selectedIds.has(record.id);
 
           function activate() {
@@ -160,6 +225,7 @@ export function RecordTable({
           return (
             <div
               aria-selected={selectionMode ? selected : undefined}
+              aria-rowindex={page ? page.offset + index + 2 : undefined}
               className={cn(
                 "grid min-h-10 w-full cursor-pointer items-center border-b border-cms-line text-left text-ui text-cms-muted transition-colors",
                 "hover:bg-cms-surface hover:text-cms-text",
@@ -174,7 +240,13 @@ export function RecordTable({
                 if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
                   event.preventDefault();
                   const rows = Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLElement>("[data-record-id]") ?? []);
-                  const index = rows.indexOf(event.currentTarget);
+                  if (page && move) {
+                    const last = Math.floor((page.total - 1) / articlePageSize) * articlePageSize;
+                    if (event.key === "Home" && page.offset > 0) return move(0, "first");
+                    if (event.key === "End" && page.offset < last) return move(last, "last");
+                    if (event.key === "ArrowDown" && index === rows.length - 1 && page.offset < last) return move(page.offset + articlePageSize, "first");
+                    if (event.key === "ArrowUp" && index === 0 && page.offset > 0) return move(page.offset - articlePageSize, "last");
+                  }
                   const next = event.key === "Home" ? 0 : event.key === "End" ? rows.length - 1 : Math.max(0, Math.min(rows.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)));
                   rows[next]?.focus();
                 }
@@ -301,6 +373,9 @@ function renderColumnValue(collection: CmsCollectionSummary, record: CmsRecord, 
   if (key === collection.titleField) {
     // The title is the handle you scan the table by, so it gets full contrast.
     const title = getRecordTitle(collection, record);
+    if (collection.id === "form-submissions" && record.values.unread === "yes") {
+      return <span className="font-semibold text-cms-text"><span className="mr-2 rounded-cms-sm bg-cms-raised px-1 text-ui">Unread</span>{title}</span>;
+    }
     const isPlaceholder = !value;
     return <span className={cn("font-medium", isPlaceholder ? "text-cms-subtle italic" : "text-cms-text")}>{isPlaceholder || valueType !== "path" ? title : sitePath(title)}</span>;
   }

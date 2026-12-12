@@ -1,6 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { MonitorIcon } from "@phosphor-icons/react";
+import { isEditorLocked } from "../../auth/editor-lock";
 import { popupSurfaceClass } from "./styles";
 
 /**
@@ -25,15 +27,70 @@ export function useBelowMinimumViewport(): boolean {
 /** Wraps a screen; below {@link MIN_VIEWPORT_WIDTH} its content becomes inert under a translucent barrier. */
 export function ViewportBarrier({ children }: { children: ReactNode }) {
   const tooSmall = useBelowMinimumViewport();
+  const screen = useRef<HTMLDivElement>(null);
+  const warning = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const content = screen.current;
+    const dialog = warning.current;
+    if (!tooSmall || !content || !dialog) return;
+    let previous: HTMLElement | undefined;
+    const cover = () => {
+      if (isEditorLocked() || dialog.open) return;
+      const active = document.activeElement;
+      if (!previous && active instanceof HTMLElement && active !== document.body && !dialog.contains(active)) previous = active;
+      // Native modality covers menus and toasts portalled outside the editor.
+      dialog.showModal();
+      content.inert = true;
+    };
+    const release = () => dialog.close();
+    const blockShortcuts = (event: KeyboardEvent) => {
+      if (!dialog.open || isEditorLocked()) return;
+      if (event.key === "Tab" || event.key === "Escape" || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    };
+    cover();
+    window.addEventListener("keydown", blockShortcuts, true);
+    window.addEventListener("editor-session-locked", release);
+    window.addEventListener("editor-session-restored", cover);
+    return () => {
+      window.removeEventListener("keydown", blockShortcuts, true);
+      window.removeEventListener("editor-session-locked", release);
+      window.removeEventListener("editor-session-restored", cover);
+      content.inert = false;
+      dialog.close();
+      if (isEditorLocked()) return;
+      if (previous?.isConnected && !previous.closest("[inert], [hidden], [aria-hidden=true]") && !previous.matches(":disabled")) {
+        previous.focus({ preventScroll: true });
+        if (document.activeElement === previous) return;
+      }
+      const fallback = content.querySelector<HTMLElement>("[data-record-heading]") ?? content.querySelector<HTMLElement>("h1") ?? content.querySelector<HTMLElement>("main");
+      if (fallback) {
+        if (!fallback.hasAttribute("tabindex")) fallback.tabIndex = -1;
+        fallback.focus();
+      }
+    };
+  }, [tooSmall]);
+
   return (
     <>
-      <div className="contents" inert={tooSmall}>
+      <div className="contents" ref={screen}>
         {children}
       </div>
-      {tooSmall ? (
-        // Above toasts (z-100) too: nothing underneath can be used at this size.
-        <div className="fixed inset-0 z-110 grid place-items-center bg-cms-bg/80 p-6 backdrop-blur-[2px]" data-viewport-barrier="">
-          <div aria-describedby="viewport-barrier-text" aria-labelledby="viewport-barrier-title" aria-modal="true" className={`${popupSurfaceClass} grid max-w-80 justify-items-center gap-2 px-6 py-5 text-center`} role="alertdialog">
+      {tooSmall ? createPortal(
+        <dialog
+          aria-describedby="viewport-barrier-text"
+          aria-labelledby="viewport-barrier-title"
+          aria-modal="true"
+          className={`${popupSurfaceClass} m-auto max-w-80 px-6 py-5 text-center text-cms-text backdrop:bg-cms-bg/80 backdrop:backdrop-blur-[2px]`}
+          data-viewport-barrier=""
+          onCancel={(event) => event.preventDefault()}
+          ref={warning}
+          role="alertdialog"
+        >
+          <div className="grid justify-items-center gap-2">
             <MonitorIcon aria-hidden="true" className="mb-1 text-cms-muted" size={20} />
             <h2 className="m-0 text-ui-lg font-semibold text-cms-text" id="viewport-barrier-title">
               This window is too small for the CMS
@@ -42,7 +99,8 @@ export function ViewportBarrier({ children }: { children: ReactNode }) {
               Make it at least {MIN_VIEWPORT_WIDTH.toLocaleString("en-US")} px wide to keep editing. Nothing is lost while it’s covered.
             </p>
           </div>
-        </div>
+        </dialog>,
+        document.body
       ) : null}
     </>
   );

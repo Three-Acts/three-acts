@@ -1,12 +1,13 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeftIcon, CheckCircleIcon, EnvelopeIcon, KeyIcon, PaperPlaneTiltIcon, ProhibitIcon, TrashIcon } from "@phosphor-icons/react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ArrowLeftIcon, CheckCircleIcon, ClipboardTextIcon, EnvelopeIcon, KeyIcon, PaperPlaneTiltIcon, ProhibitIcon, TrashIcon, XIcon } from "@phosphor-icons/react";
 import { cn } from "../../lib/class-names";
-import { useCmsBackend } from "../../cms/backend-context";
+import { useCmsConnection } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
-import type { CmsPeopleAdapter, CmsRecordValue, SitePerson, SitePersonAction, SitePersonImport } from "../../cms/types";
+import { isCmsError, type CmsPeopleAdapter, type CmsRecordValue, type CustomerReviewQuery, type SitePerson, type SitePersonAction, type SitePersonImport } from "../../cms/types";
+import { CustomerReviewDialog } from "./customer-review-dialog";
 import { exportRecords } from "../../lib/export-records";
 import { formatDateTime } from "../../lib/format";
-import { BareIconButton, Button, ConfirmDialog, DetailList, DetailRow, NavItem, ScrollArea, Section, StatusBadge, Tooltip, useToast } from "../atoms";
+import { BareIconButton, Button, ConfirmDialog, DetailList, DetailRow, NavItem, ScrollArea, Section, StatusBadge, Tooltip, useToast, type ToastOptions } from "../atoms";
 import { buttonVariants } from "../atoms/styles";
 import * as Layout from "../editor/record-editor-layout";
 import { SettingsHeader, type SettingsHeaderMoreItem } from "../editor/settings-header";
@@ -24,6 +25,7 @@ import {
   peopleFilters,
   personStatusLabels,
   personStatusTones,
+  refreshPeopleExport,
   signInLabels,
   sourceLabels,
   toPersonRecord,
@@ -48,7 +50,7 @@ const noop = () => {};
  * account and delete it, but never see or set a password.
  */
 export function PeopleView() {
-  const { people: adapter } = useCmsBackend();
+  const { backend: { people: adapter }, site, workspace } = useCmsConnection();
   if (!adapter) {
     return (
       <div className="grid flex-1 place-items-center p-8 text-center">
@@ -56,11 +58,28 @@ export function PeopleView() {
       </div>
     );
   }
-  return <People adapter={adapter} />;
+  return <PeopleAccess adapter={adapter} key={`${workspace?.key}/${site?.slug}`} site={site?.name ?? "This site"} />;
 }
 
-function People({ adapter }: { adapter: CmsPeopleAdapter }) {
+type PeopleProps = { adapter: CmsPeopleAdapter; site: string };
+
+/** Drop all local records, selections, review and import state as soon as access is refused. */
+function PeopleAccess(props: PeopleProps) {
+  const [refused, setRefused] = useState(false);
+  const deny = useCallback(() => setRefused(true), []);
+  if (!refused) return <People {...props} onDenied={deny} />;
+  return (
+    <section className="m-auto grid justify-items-center gap-2">
+      <p className="m-0 text-ui text-cms-muted" role="alert">You no longer have access to People.</p>
+      <Button autoFocus onClick={() => setRefused(false)}>Check access again</Button>
+    </section>
+  );
+}
+
+function People({ adapter, site, onDenied }: PeopleProps & { onDenied: () => void }) {
   const toast = useToast();
+  const active = useRef(false);
+  const notices = useRef(new Map<string, boolean>());
   const [people, setPeople] = useState<SitePerson[] | null>(null);
   const importExisting = useMemo(() => peopleImport.existingFrom(people ?? []), [people]);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -70,9 +89,40 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string> | null>(null);
   const [deleting, setDeleting] = useState<SitePerson[] | null>(null);
+  const [removedLogin, setRemovedLogin] = useState<CustomerReviewQuery | null>(null);
+  const [review, setReview] = useState<CustomerReviewQuery | "lookup" | null>(null);
+  const reviewButton = useRef<HTMLButtonElement>(null);
   const [focusId, setFocusId] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
   const [isImportOpen, setIsImportOpen] = useState(false);
+
+  useLayoutEffect(() => {
+    const ids = notices.current;
+    active.current = true;
+    return () => {
+      active.current = false;
+      ids.forEach((_, id) => toast.dismiss(id));
+      ids.clear();
+    };
+  }, [toast]);
+
+  const refused = useCallback((error: unknown) => {
+    if (!isCmsError(error) || (error.code !== "forbidden" && error.code !== "unauthorized")) return false;
+    onDenied();
+    return true;
+  }, [onDenied]);
+
+  const notify = (options: ToastOptions, dismissOnReview = false) => {
+    const id = toast.push({ ...options, onClose: () => { notices.current.delete(id); } });
+    notices.current.set(id, dismissOnReview);
+    return id;
+  };
+
+  const startReview = (target: CustomerReviewQuery | "lookup") => {
+    // A stale Undo could re-enable sign-in while the operator is deciding what to retain.
+    notices.current.forEach((dismiss, id) => { if (dismiss) toast.dismiss(id); });
+    setReview(target);
+  };
 
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -82,13 +132,13 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
         if (!cancelled) setPeople(list);
       },
       (error: unknown) => {
-        if (!cancelled) setLoadError(describeCmsError(error));
+        if (!cancelled && !refused(error)) setLoadError(describeCmsError(error));
       }
     );
     return () => {
       cancelled = true;
     };
-  }, [adapter, attempt]);
+  }, [adapter, attempt, refused]);
   const retry = () => {
     setLoadError(null);
     setAttempt((count) => count + 1);
@@ -104,26 +154,29 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
   const replace = (next: SitePerson) => setPeople((current) => current?.map((person) => (person.id === next.id ? next : person)) ?? current);
 
   async function act(person: SitePerson, action: SitePersonAction) {
+    if (!active.current) return;
     const sends = action === "password-reset" || action === "invite";
-    const pending = sends ? toast.push({ tone: "loading", title: action === "invite" ? "Sending an invite…" : "Sending a password reset…", description: person.email }) : null;
+    const pending = sends ? notify({ tone: "loading", title: action === "invite" ? "Sending an invite…" : "Sending a password reset…", description: person.email }) : null;
     setBusy(true);
     try {
       const result = await adapter.personAction(person.id, action);
+      if (!active.current) return;
       replace(result.person);
       const done = actionToast(result.person, action, result.delivery);
       if (pending) toast.update(pending, done);
       else
-        toast.push({
+        notify({
           ...done,
           actions:
             action === "disable"
               ? [{ label: "Undo", onClick: () => void act(result.person, "enable") }]
               : undefined
-        });
+        }, true);
     } catch (error) {
+      if (!active.current || refused(error)) return;
       const failed = { tone: "error" as const, title: failedTitle(action, person), description: describeCmsError(error) };
       if (pending) toast.update(pending, failed);
-      else toast.push(failed);
+      else notify(failed);
     } finally {
       setBusy(false);
     }
@@ -137,12 +190,16 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
       email: cell(row.email),
       ...(cell(row.phone) ? { phone: cell(row.phone) } : {}),
       ...(cell(row.joinedAt) ? { joinedAt: cell(row.joinedAt) } : {})
-    })));
+    }))).catch((error: unknown) => {
+      if (active.current) refused(error);
+      throw error;
+    });
+    if (!active.current) return;
     setPeople((current) => [...result.people, ...(current ?? [])]);
     setIsImportOpen(false);
     const ids = result.people.map(({ id }) => id);
     const notice = peopleImport.notice(ids.length, result.skipped);
-    const toastId = toast.push({
+    const toastId = notify({
       tone: "success",
       ...notice,
       actions: ids.length ? [{ label: "Send invites", onClick: () => void sendInvites(toastId, ids) }] : undefined
@@ -150,13 +207,16 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
   }
 
   async function sendInvites(toastId: string, ids: string[]) {
+    if (!active.current) return;
     toast.update(toastId, { tone: "loading", title: ids.length === 1 ? "Sending an invite…" : `Sending ${ids.length} invites…` });
     try {
       const { sent, delivery } = await adapter.invitePeople(ids);
+      if (!active.current) return;
       toast.update(toastId, delivery === "none"
         ? { tone: "warning", title: "Email isn’t set up for this site", description: "No invites were sent. Ask whoever runs the site to connect an email provider." }
         : { tone: "success", title: sent === 1 ? "Sent 1 invite" : `Sent ${sent} invites`, description: "Each person gets a link to set up their account.", duration: 6000 });
     } catch (error) {
+      if (!active.current || refused(error)) return;
       toast.update(toastId, {
         tone: "error",
         title: "Couldn’t send the invites",
@@ -168,8 +228,10 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
 
   async function remove(targets: SitePerson[]) {
     setDeleting(null);
+    setRemovedLogin(null);
     setBusy(true);
     const results = await Promise.allSettled(targets.map((person) => adapter.deletePerson(person.id)));
+    if (!active.current || results.some((result) => result.status === "rejected" && refused(result.reason))) return;
     setBusy(false);
     const removed = new Set(targets.filter((_, index) => results[index].status === "fulfilled").map(({ id }) => id));
     // The row to land on afterwards: the next one still in view.
@@ -186,10 +248,14 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
     setFocusId(neighbour?.id);
     const failed = targets.length - removed.size;
     if (failed === 0) {
-      toast.push({ tone: "success", title: targets.length === 1 ? `Deleted “${targets[0].name}”` : `Deleted ${targets.length} accounts` });
+      if (targets.length === 1 && adapter.reviewCustomerData) {
+        const { email, customerId } = targets[0];
+        setRemovedLogin({ email, customerId });
+      }
+      notify({ tone: "success", title: targets.length === 1 ? `Deleted the login for ${targets[0].name}` : `Deleted ${targets.length} accounts` }, true);
     } else {
       const reason = results.find((result): result is PromiseRejectedResult => result.status === "rejected")?.reason;
-      toast.push({
+      notify({
         tone: "error",
         title: failed === targets.length ? (targets.length === 1 ? `Couldn’t delete “${targets[0].name}”` : `Couldn’t delete ${failed} accounts`) : `Deleted ${removed.size}, couldn’t delete ${failed}`,
         description: describeCmsError(reason)
@@ -197,10 +263,27 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
     }
   }
 
-  const exportView = (list: SitePerson[]) => {
-    const fileName = exportRecords(PEOPLE_COLLECTION, list.map(toPersonRecord));
-    toast.push({ tone: "success", title: `Exported ${list.length} ${list.length === 1 ? "person" : "people"}`, description: `${fileName} is in your downloads.` });
-  };
+  async function exportView(list: SitePerson[]) {
+    if (busy) return;
+    setBusy(true);
+    const pending = notify({ tone: "loading", title: "Checking export access…" });
+    try {
+      const { people: fresh, records } = await refreshPeopleExport(adapter, list.map(({ id }) => id), { filter, query, sort });
+      if (!active.current) return;
+      setPeople(fresh);
+      if (!records) {
+        toast.update(pending, { tone: "warning", title: "People changed", description: "Check the refreshed list before exporting again." });
+        return;
+      }
+      const fileName = exportRecords(PEOPLE_COLLECTION, records.map(toPersonRecord));
+      toast.update(pending, { tone: "success", title: `Exported ${records.length} ${records.length === 1 ? "person" : "people"}`, description: `${fileName} is in your downloads.`, duration: 6000 });
+    } catch (error) {
+      if (!active.current || refused(error)) return;
+      toast.update(pending, { tone: "error", title: "Couldn’t export people", description: describeCmsError(error) });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   const close = () => {
     setFocusId(openId ?? undefined);
@@ -271,6 +354,14 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
             </NavItem>
           ))}
         </SitePanel.List>
+        {adapter.reviewCustomerData && people && !loadError ? (
+          <SitePanel.Group>
+            <Button className="w-full justify-start" disabled={busy} onClick={() => startReview("lookup")} ref={reviewButton} variant="ghost">
+              <ClipboardTextIcon aria-hidden="true" size={14} />
+              Review customer data
+            </Button>
+          </SitePanel.Group>
+        ) : null}
       </SitePanel.Root>
 
       {isImportOpen ? (
@@ -307,7 +398,7 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
                     <Toolbar.Actions>
                       {selectedPeople.length > 0 ? (
                         <>
-                          <Toolbar.ExportSelected onClick={() => exportView(selectedPeople)} />
+                          <Toolbar.ExportSelected disabled={busy} onClick={() => void exportView(selectedPeople)} />
                           <Toolbar.DeleteSelected disabled={busy} onClick={() => setDeleting(selectedPeople)} />
                         </>
                       ) : null}
@@ -318,7 +409,7 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
                   <>
                     <Toolbar.Title>{title}</Toolbar.Title>
                     <Toolbar.BrowseActions
-                      onExport={() => exportView(shown)}
+                      onExport={people && !loadError ? () => void exportView(shown) : undefined}
                       onImport={() => {
                         setOpenId(null);
                         setIsImportOpen(true);
@@ -333,6 +424,17 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
                   </>
                 )}
               </Toolbar.Root>
+              {removedLogin ? (
+                <div className="flex items-center gap-2 border-b border-cms-line bg-cms-surface px-3 py-2">
+                  <span className="min-w-0 flex-1 break-words text-ui text-cms-muted" role="status">
+                    Login deleted. Records for {removedLogin.email} stay on file.
+                  </span>
+                  <Button autoFocus={!shown.length} disabled={busy} onClick={() => startReview(removedLogin)}>Review records</Button>
+                  <BareIconButton aria-label="Dismiss review prompt" onClick={() => { setRemovedLogin(null); reviewButton.current?.focus(); }}>
+                    <XIcon aria-hidden="true" size={14} />
+                  </BareIconButton>
+                </div>
+              ) : null}
               {body}
               <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3">
                 {people === null ? null : selected ? (
@@ -352,12 +454,22 @@ function People({ adapter }: { adapter: CmsPeopleAdapter }) {
             onAction={(action) => void act(open, action)}
             onBack={close}
             onDelete={() => setDeleting([open])}
+            onReview={open.status === "disabled" && adapter.reviewCustomerData ? () => startReview({ email: open.email, customerId: open.customerId }) : undefined}
             person={open}
           />
         ) : null}
       </div>
       )}
 
+      {review && adapter.reviewCustomerData ? (
+        <CustomerReviewDialog
+          initial={review === "lookup" ? null : review}
+          onClose={() => setReview(null)}
+          onDenied={onDenied}
+          read={adapter.reviewCustomerData}
+          site={site}
+        />
+      ) : null}
       {deleting ? (
         <ConfirmDialog
           {...deletePeopleCopy(deleting)}
@@ -386,12 +498,14 @@ function PersonDetail({
   onAction,
   onBack,
   onDelete,
+  onReview,
   person
 }: {
   busy: boolean;
   onAction: (action: SitePersonAction) => void;
   onBack: () => void;
   onDelete: () => void;
+  onReview?: () => void;
   person: SitePerson;
 }) {
   const rootRef = useRef<HTMLElement>(null);
@@ -462,7 +576,9 @@ function PersonDetail({
             Delete account
           </Button>
         }
-        start={<p className="m-0 min-w-0 truncate text-ui text-cms-subtle">Editors can send a password reset but never see or set a password.</p>}
+        start={onReview ? (
+          <Button disabled={busy} onClick={onReview}><ClipboardTextIcon aria-hidden="true" size={13} />Review customer data</Button>
+        ) : <p className="m-0 min-w-0 truncate text-ui text-cms-subtle">Editors can send a password reset but never see or set a password.</p>}
       />
     </Layout.Root>
   );

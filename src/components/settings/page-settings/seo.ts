@@ -1,6 +1,6 @@
 import { collectionRegistry } from "../../../cms/registry";
-import type { CmsCollection, CmsRecord, CmsRecordValue } from "../../../cms/types";
-import { parseImageValue } from "../../../cms/types";
+import type { CmsCollection, CmsRecord, CmsRecordValue, PageRouteManifest } from "../../../cms/types";
+import { applyTitleTemplate, parseImageValue } from "../../../cms/types";
 
 /** Where search engines start truncating, roughly. Hints only — never enforced. */
 export const TITLE_LIMIT = 60;
@@ -10,6 +10,7 @@ export const DESCRIPTION_LIMIT = 160;
 export type SiteDefaults = {
   siteName: string;
   titleTemplate: string;
+  canonicalOrigin?: string;
   defaultMetaDescription: string;
   /** Resolved image URL (not the stored `ImageValue` JSON). */
   defaultOgImage: string;
@@ -66,18 +67,23 @@ export function readSiteDefaults(record: CmsRecord | null): SiteDefaults {
 
   return {
     siteName: text(record.values, "siteName"),
-    // Title templates are intentionally not exposed in the settings UI; keep
-    // the legacy field ignored so page titles remain the page's own title.
-    titleTemplate: "",
+    titleTemplate: text(record.values, "titleTemplate"),
     defaultMetaDescription: text(record.values, "defaultMetaDescription"),
     defaultOgImage: imageSrc(record.values.defaultOgImage),
     favicon: imageSrc(record.values.favicon)
   };
 }
 
-/** A canonical value may be a path; previews always show it as a full URL. */
-export function absoluteUrl(urlOrPath: string, siteUrl?: string): string {
-  return urlOrPath.startsWith("/") ? canonicalFor(urlOrPath, siteUrl) : urlOrPath;
+/** Match Web's canonical and og:url resolution. A live link still uses the serving host. */
+export function previewUrl(urlOrPath: string, siteUrl?: string, canonicalOrigin?: string): string {
+  const base = canonicalOrigin ?? siteUrl ?? SITE_URL;
+  if (!base || !urlOrPath.startsWith("/")) return urlOrPath;
+  try {
+    return new URL(urlOrPath, base).href;
+  } catch {
+    // Keep an unfinished canonical visible while the editor types.
+    return urlOrPath;
+  }
 }
 
 export function canonicalFor(path: string, siteUrl = SITE_URL): string {
@@ -101,11 +107,6 @@ export function hostOf(url: string): string {
   } catch {
     return url;
   }
-}
-
-/** Mirrors how search results clip long titles and snippets. */
-export function clip(value: string, limit: number): string {
-  return value.length > limit ? `${value.slice(0, limit - 1).trimEnd()}…` : value;
 }
 
 /** Inline validation for the page path; `null` when it's fine. */
@@ -149,14 +150,17 @@ export function validateCanonicalUrl(url: string): string | null {
   return /^https?:\/\/[^\s]+$/i.test(url) ? null : "Use a full URL (https://…) or a path starting with “/”.";
 }
 
-/** First free `/new-page`, `/new-page-2`, … so a created page never collides on the unique path. */
-export function suggestPagePath(existingPaths: string[]): string {
-  const taken = new Set(existingPaths);
-  let candidate = "/new-page";
+export type PageRoute = PageRouteManifest["routes"][number];
 
-  for (let index = 2; taken.has(candidate); index += 1) {
-    candidate = `/new-page-${index}`;
-  }
-
-  return candidate;
+/** Match staticPageMeta then resolveSeo. A page name belongs to the CMS alone. */
+export function pagePreview(values: CmsRecord["values"], template: string, route?: PageRoute) {
+  const title = text(values, "metaTitle") || route?.title || "";
+  const description = text(values, "metaDescription") || route?.description || "";
+  return {
+    title,
+    renderedTitle: title ? applyTitleTemplate(template, title) : "",
+    description,
+    socialTitle: text(values, "ogTitle") || title,
+    socialDescription: text(values, "ogDescription") || description
+  };
 }

@@ -9,9 +9,9 @@ function loadMockBackend(): Promise<CmsBackend> {
   return loaded;
 }
 
-// One entry per adapter method; the `Record<keyof …>` type makes a method
-// added to the contract a compile error here until it is forwarded.
-function forward<TAdapter extends object>(pick: (backend: CmsBackend) => TAdapter, methods: Record<keyof TAdapter, true>): TAdapter {
+// Preserve optional methods. Publishing and inbox controls use the presence
+// of a method to decide whether this backend supports the action.
+function forward<TAdapter extends object>(pick: (backend: CmsBackend) => TAdapter, methods: { [K in keyof TAdapter]: true }): TAdapter {
   return Object.fromEntries(
     Object.keys(methods).map((method) => [method, async (...args: unknown[]) => {
       const adapter = pick(await loadMockBackend());
@@ -37,7 +37,7 @@ export const lazyMockCmsBackend: CmsBackend = {
   }),
   storage: forward<CmsStorageAdapter>((backend) => backend.storage, { uploadAsset: true }),
   // The mock always has people; `!` keeps the forwarder's shape.
-  people: forward<CmsPeopleAdapter>((backend) => backend.people!, { listPeople: true, getPerson: true, deletePerson: true, personAction: true, importPeople: true, invitePeople: true }),
+  people: forward<CmsPeopleAdapter>((backend) => backend.people!, { listPeople: true, getPerson: true, deletePerson: true, reviewCustomerData: true, personAction: true, importPeople: true, invitePeople: true }),
   publishing: forward<CmsPublishingAdapter>((backend) => backend.publishing!, {
     get: true,
     addDomain: true,

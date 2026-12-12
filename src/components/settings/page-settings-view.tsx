@@ -1,27 +1,28 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
-import { ArrowSquareOutIcon, UploadIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, PlusIcon, UploadIcon } from "@phosphor-icons/react";
 import { useClientSiteOrigin } from "../../cms/backend-context";
 import type { CmsField, ImageField, PublishStatus } from "../../cms/types";
-import { applyTitleTemplate, parseSchemaMarkup } from "../../cms/types";
-import { isEditable } from "../../lib/records";
+import { parseSchemaMarkup } from "../../cms/types";
+import { canCreate, isEditable } from "../../lib/records";
 import { cn } from "../../lib/class-names";
-import { ConfirmDialog, focusRing, ScrollArea, useToast } from "../atoms";
+import { Button, ConfirmDialog, focusRing, ScrollArea, useToast } from "../atoms";
 import { EditorSection, FieldControl } from "../editor";
 import { SettingsHeader } from "../editor/settings-header";
 import { SchemaMarkupField, SeoTextField } from "./page-settings/fields";
 import { PageList } from "./page-settings/page-list";
 import { SearchResultPreview, SocialCardPreview } from "./page-settings/previews";
 import {
-  absoluteUrl,
   canonicalFor,
   DESCRIPTION_LIMIT,
   imageSrc,
+  pagePreview,
+  previewUrl,
   text,
   TITLE_LIMIT,
   validateCanonicalUrl,
   validatePagePath
 } from "./page-settings/seo";
-import type { SiteDefaults } from "./page-settings/seo";
+import type { PageRoute, SiteDefaults } from "./page-settings/seo";
 import { usePageSettings } from "./page-settings/use-page-settings";
 import type { SettingsViewProps } from "./index";
 import { pageSettingsImport } from "../import/area-imports";
@@ -34,8 +35,7 @@ const noop = () => {};
 /**
  * Per-page SEO for the site's static routes (Webflow's "Page settings"): a
  * page list on the left, the selected page's settings in the middle, and
- * live search/social previews on the right, rendered through the sitewide
- * title template and default share image.
+ * previews beside the fields that supply the published head.
  */
 export function PageSettingsView({
   collection, initialRecordId, onDirtyChange, onSaved, onSelectionChange
@@ -69,20 +69,22 @@ export function PageSettingsView({
     }
   }
 
-  function selectPage(pageId: string) {
-    if (pageId === selectedId) {
+  function selectPage(pageId: string | null, path?: string) {
+    if (pageId === selectedId && (path ?? null) === settings.selectedPath) {
       return;
     }
 
     guard(() => {
+      setCreatedId(null);
       setShowRequired(false);
-      settings.selectPage(pageId);
+      settings.selectPage(pageId, path);
     });
   }
 
   const values = draft?.values ?? {};
   const pageName = text(values, "pageName");
   const pagePath = text(values, "pagePath");
+  const route = settings.manifest?.routes.find(({ path }) => path === pagePath);
   const otherPaths = pages.filter((page) => page.id !== draft?.id).map((page) => text(page.values, "pagePath"));
   const nameError = showRequired && !pageName.trim() ? "A page name is required." : null;
   const rawPathError = validatePagePath(pagePath, otherPaths);
@@ -98,6 +100,10 @@ export function PageSettingsView({
 
   // The "check this page" toast: one at a time, closed once the page is valid or another page opens.
   const formRef = useRef<HTMLDivElement>(null);
+  const [createdId, setCreatedId] = useState<string | null>(null);
+  useEffect(() => {
+    if (createdId && selectedId === createdId) formRef.current?.querySelector<HTMLInputElement>("input")?.focus();
+  }, [createdId, selectedId]);
   const blockedToast = useRef<string | null>(null);
   const isBlocked = blockingErrors.length > 0;
   useEffect(() => {
@@ -145,7 +151,7 @@ export function PageSettingsView({
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
-      <PageList isLoading={settings.isLoading} onSelect={(pageId) => (isImportOpen ? undefined : selectPage(pageId))} pages={pages} selectedId={selectedId} />
+      <PageList disabled={isImportOpen} onSelect={selectPage} settings={settings} />
 
       {isImportOpen ? (
         <Suspense fallback={<div className="flex-1" />}>
@@ -197,6 +203,9 @@ export function PageSettingsView({
                   onUpload={settings.uploadAsset}
                   pathError={pathError}
                   record={draft}
+                  route={route}
+                  retired={Boolean(settings.manifest && !route)}
+                  stale={settings.routeStatus === "failed"}
                   site={settings.site}
                   uploadingField={settings.uploadingField}
                 />
@@ -204,10 +213,20 @@ export function PageSettingsView({
             </ScrollArea>
           </div>
         </section>
+      ) : settings.selectedRoute ? (
+        <NewPageSettings
+          editable={editable && canCreate(collection)}
+          onAdd={async () => setCreatedId((await settings.createPage()) ?? null)}
+          route={settings.selectedRoute}
+          settings={settings}
+        />
       ) : (
-        <div className="grid min-w-0 flex-1 place-items-center p-8 text-center">
+        <div className="grid min-w-0 flex-1 place-items-center p-8 text-center" role="status">
           <p className="m-0 text-ui text-cms-subtle">
-            {settings.isLoading ? "Loading pages…" : pages.length === 0 ? "Add a page to edit its SEO settings." : "Select a page to edit its settings."}
+            {settings.isLoading ? "Loading pages…" : settings.pagesFailed ? "Retry loading Pages to see your settings." :
+              settings.selectedPath ? `${settings.selectedPath} is no longer in this build. Select another route.` :
+              settings.missing.length ? "Select a route to preview its default search settings." :
+              pages.length === 0 ? "No page settings yet. Routes come from the website’s code." : "Select a page to edit its settings."}
           </p>
         </div>
       )}
@@ -228,6 +247,53 @@ export function PageSettingsView({
   );
 }
 
+function NewPageSettings({ editable, onAdd, route, settings }: {
+  editable: boolean;
+  onAdd: () => void;
+  route: PageRoute;
+  settings: ReturnType<typeof usePageSettings>;
+}) {
+  const siteUrl = useClientSiteOrigin();
+  const { adding, addError, routeStatus, site } = settings;
+  const preview = pagePreview({}, site.titleTemplate, route);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const retry = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [route.path]);
+  useEffect(() => {
+    if (addError) retry.current?.focus();
+  }, [addError]);
+  return (
+    <ScrollArea className="min-w-0 flex-1">
+      <section aria-label="Website defaults" className="grid max-w-160 gap-4 p-6">
+        <div className="grid gap-1.5">
+          <h2 className={cn("m-0 break-all rounded-cms text-ui-lg font-semibold text-cms-text", focusRing)} ref={heading} tabIndex={-1}>{route.path}</h2>
+          <p className="m-0 text-ui leading-5 text-cms-muted">
+            This page uses the website’s defaults. Add settings to edit how it appears in search and when shared.
+          </p>
+        </div>
+        <SearchResultPreview description={preview.description} faviconSrc={site.favicon} siteName={site.siteName} title={preview.renderedTitle} url={previewUrl(route.path, siteUrl, site.canonicalOrigin)} />
+        {editable ? (
+          <div className="grid justify-items-start gap-2">
+            <p className="m-0 text-ui leading-5 text-cms-subtle">The address stays the same. Changes take effect after publishing.</p>
+            <Button className="h-auto min-h-control-sm max-w-full py-1.5" disabled={adding || addError || routeStatus !== "ready"} onClick={onAdd} variant="primary">
+              <PlusIcon aria-hidden="true" className="shrink-0" size={14} />
+              <span className="min-w-0 break-all">{adding ? "Adding settings…" : `Add search settings for ${route.path}`}</span>
+            </Button>
+            {addError || routeStatus === "failed" ? (
+              <div className="grid justify-items-start gap-2 text-ui text-cms-text" role="alert">
+                {addError ? "Couldn’t confirm these settings. Check the latest routes before trying again." : "The last build is shown. Check the live routes to continue."}
+                <Button onClick={settings.refreshRoutes} ref={retry} variant="primary">Check live routes</Button>
+              </div>
+            ) : null}
+          </div>
+        ) : <p className="text-ui text-cms-subtle">Ask an editor with access to add these settings.</p>}
+      </section>
+    </ScrollArea>
+  );
+}
+
 type PageSettingsFormProps = {
   canonicalError: string | null;
   editable: boolean;
@@ -237,6 +303,9 @@ type PageSettingsFormProps = {
   onUpload: ReturnType<typeof usePageSettings>["uploadAsset"];
   pathError: string | null;
   record: NonNullable<ReturnType<typeof usePageSettings>["draft"]>;
+  retired: boolean;
+  route?: PageRoute;
+  stale: boolean;
   site: SiteDefaults;
   uploadingField: string | null;
 };
@@ -250,23 +319,17 @@ function PageSettingsForm({
   onUpload,
   pathError,
   record,
+  retired,
+  route,
+  stale,
   site,
   uploadingField
 }: PageSettingsFormProps) {
   const siteUrl = useClientSiteOrigin();
   const values = record.values;
-  const pageName = text(values, "pageName");
   const pagePath = text(values, "pagePath");
-  const metaTitle = text(values, "metaTitle");
-  const metaDescription = text(values, "metaDescription");
-  const titleFallback = metaTitle || pageName;
-  const descriptionFallback = metaDescription || site.defaultMetaDescription;
-  const renderedTitle = applyTitleTemplate(site.titleTemplate, titleFallback);
-  const pageUrl = absoluteUrl(text(values, "canonicalUrl") || pagePath || "/", siteUrl);
-  const searchTitle = text(values, "searchTitle") || renderedTitle;
-  const searchDescription = text(values, "searchDescription") || descriptionFallback;
-  const socialTitle = text(values, "ogTitle") || titleFallback;
-  const socialDescription = text(values, "ogDescription") || descriptionFallback;
+  const { title: titleFallback, description: descriptionFallback, renderedTitle, socialTitle, socialDescription } = pagePreview(values, site.titleTemplate, route);
+  const pageUrl = previewUrl(text(values, "canonicalUrl") || pagePath || "/", siteUrl, site.canonicalOrigin);
   const socialImage = imageSrc(text(values, "ogImage")) || site.defaultOgImage;
 
   // Labels and help come from the registry when it defines the field; the
@@ -307,42 +370,53 @@ function PageSettingsForm({
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0" disabled={!editable}>
       <EditorSection level={3} title="Page">
+        {retired ? <p className="mt-0 mb-4 text-ui leading-5 text-cms-muted">This route was missing from the last checked build. Its settings are preserved here. Publishing them won’t create a website page.</p> : null}
         <SeoTextField {...bind("pageName")} error={nameError} hint="Only shown in the CMS." label={label("pageName", "Page name")} required />
-        <PageUrlField error={pathError} path={pagePath} siteUrl={siteUrl} />
+        <PageUrlField error={pathError} path={pagePath} siteUrl={retired ? "" : siteUrl} />
       </EditorSection>
 
       <EditorSection level={3} title="SEO">
         <SeoTextField
           {...bind("metaTitle")}
           countValue={renderedTitle}
-          hint={site.titleTemplate ? `Shown as “${renderedTitle}”. The count includes the site title template.` : "The title tag for browser tabs and search results."}
+          hint={site.titleTemplate.includes("%s") ? "The character count includes the site title template." : "The title tag for browser tabs and search results."}
           label={label("metaTitle", "Title tag")}
           limit={TITLE_LIMIT}
-          placeholder={pageName}
+          placeholder={route?.title}
         />
         <SeoTextField
           {...bind("metaDescription")}
-          countValue={metaDescription}
-          hint={metaDescription || !site.defaultMetaDescription ? "The snippet under the title in search results." : "Leave empty to use the site’s default description."}
+          countValue={descriptionFallback}
+          hint={route ? "Leave empty to use this page’s default description." : "Summarise this page in a sentence or two."}
           label={label("metaDescription", "Meta description")}
           limit={DESCRIPTION_LIMIT}
           multiline
-          placeholder={site.defaultMetaDescription || "Summarize this page in a sentence or two."}
+          placeholder={route?.description}
         />
         <SeoTextField
           {...bind("canonicalUrl")}
           error={canonicalError}
-          hint="Leave empty to use this page’s own URL. Set it only when another URL is the primary copy."
+          hint={site.canonicalOrigin && site.canonicalOrigin !== siteUrl
+            ? `This site uses ${site.canonicalOrigin} for search and sharing. Leave empty to keep this page’s path.`
+            : "Leave empty to use this page’s own URL. Set it only when another URL is the primary copy."}
           label={label("canonicalUrl", "Canonical URL")}
-          placeholder={pagePath ? canonicalFor(pagePath, siteUrl) : undefined}
+          placeholder={pagePath ? previewUrl(pagePath, siteUrl, site.canonicalOrigin) : undefined}
         />
+        {!retired && renderedTitle && descriptionFallback ? (
+          <SearchResultPreview description={descriptionFallback} faviconSrc={site.favicon} siteName={site.siteName} title={renderedTitle} url={pageUrl} />
+        ) : null}
+        {!retired && (stale || !route) ? (
+          <p className="mb-0 mt-2 text-ui leading-5 text-cms-subtle">
+            {route ? "Preview uses the last checked build." : "Website defaults are unavailable. Only values entered here can be previewed."}
+          </p>
+        ) : null}
       </EditorSection>
 
       <EditorSection level={3} title="Open Graph">
         <p className="-mt-1 mb-3 text-ui leading-5 text-cms-subtle">How this page looks when it’s shared on social platforms and in messages.</p>
         <SeoTextField
           {...bind("ogTitle")}
-          countValue={text(values, "ogTitle") || titleFallback}
+          countValue={socialTitle}
           hint="Leave empty to use the meta title."
           label={label("ogTitle", "Open Graph title")}
           limit={TITLE_LIMIT}
@@ -350,7 +424,7 @@ function PageSettingsForm({
         />
         <SeoTextField
           {...bind("ogDescription")}
-          countValue={text(values, "ogDescription")}
+          countValue={socialDescription}
           hint="Leave empty to use the meta description."
           label={label("ogDescription", "Open Graph description")}
           limit={DESCRIPTION_LIMIT}
@@ -359,31 +433,6 @@ function PageSettingsForm({
         />
         {renderImage(imageField("ogImage", "Open Graph image", siteImageHint))}
         <SocialCardPreview description={socialDescription} imageSrc={socialImage} title={socialTitle} url={pageUrl} />
-      </EditorSection>
-
-      <EditorSection level={3} title="Search">
-        <p className="-mt-1 mb-3 text-ui leading-5 text-cms-subtle">Overrides for how this page is listed in search results.</p>
-        <SeoTextField
-          {...bind("searchTitle")}
-          hint="Leave empty to use the title tag."
-          label={label("searchTitle", "Search title")}
-          placeholder={titleFallback}
-        />
-        <SeoTextField
-          {...bind("searchDescription")}
-          hint="Leave empty to use the meta description."
-          label={label("searchDescription", "Search description")}
-          multiline
-          placeholder={descriptionFallback}
-        />
-        {renderImage(imageField("searchImage", "Search image", "Leave empty to use the Open Graph image."))}
-        <SearchResultPreview
-          description={searchDescription}
-          faviconSrc={site.favicon}
-          siteName={site.siteName}
-          title={searchTitle}
-          url={pageUrl}
-        />
       </EditorSection>
 
       <EditorSection level={3} title="Schema markup">
@@ -406,7 +455,7 @@ function PageUrlField({ error, path, siteUrl }: { error: string | null; path: st
   return (
     <div className="mb-4 grid gap-1.5 last:mb-0">
       <span className="text-ui font-medium text-cms-text">URL</span>
-      <span className="-mt-1 text-ui leading-5 text-cms-subtle" id={hintId}>Set by the site’s code. Open it to see the live page.</span>
+      <span className="-mt-1 text-ui leading-5 text-cms-subtle" id={hintId}>Set by the site’s code.{address ? " Open it to see the live page." : ""}</span>
       {address ? (
         <a aria-describedby={hintId} className={cn(chipClass, "transition-colors hover:bg-cms-raised hover:text-cms-text", focusRing)} href={address} rel="noreferrer" target="_blank">
           <ArrowSquareOutIcon aria-hidden="true" className="shrink-0" size={12} />

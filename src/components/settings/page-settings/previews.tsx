@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { GlobeIcon } from "@phosphor-icons/react";
 import { eyebrowClass } from "../../atoms";
-import { breadcrumbUrl, clip, DESCRIPTION_LIMIT, hostOf, TITLE_LIMIT } from "./seo";
+import { breadcrumbUrl, hostOf } from "./seo";
 
 // Previews are approximations drawn in the workspace palette rather than
 // pixel copies of Google or a social network: they exist to show truncation,
@@ -29,7 +29,7 @@ export function SearchResultPreview({ description, faviconSrc, siteName, title, 
   const [failedFavicon, setFailedFavicon] = useState<string | null>(null);
   return (
     <PreviewFrame label="Search result preview">
-      <div className="grid gap-1.5 rounded-cms-lg border border-cms-line-strong bg-cms-surface p-3">
+      <div className="grid min-w-0 gap-1.5 break-words rounded-cms-lg border border-cms-line-strong bg-cms-surface p-3">
         <div className="flex min-w-0 items-center gap-2">
           <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-cms-raised">
             {faviconSrc && failedFavicon !== faviconSrc ? (
@@ -41,11 +41,12 @@ export function SearchResultPreview({ description, faviconSrc, siteName, title, 
             <span className="truncate text-micro text-cms-subtle">{breadcrumbUrl(url)}</span>
           </span>
         </div>
-        <p className="m-0 text-field font-medium text-cms-pending">{clip(title, TITLE_LIMIT) || "Untitled page"}</p>
+        <p className="m-0 min-w-0 truncate text-field font-medium text-cms-pending">{title || "Untitled page"}</p>
         <p className="m-0 line-clamp-3 text-ui leading-5 text-cms-muted">
-          {description ? clip(description, DESCRIPTION_LIMIT) : <span className="text-cms-subtle">No description — search engines will pick text from the page.</span>}
+          {description || <span className="text-cms-subtle">No description supplied.</span>}
         </p>
       </div>
+      <p className="m-0 text-ui leading-4 text-cms-subtle">Search engines may choose a different title or snippet.</p>
     </PreviewFrame>
   );
 }

@@ -46,11 +46,19 @@ npm run dev
 
 Use the platform API origin for REST mode. Source's environment contains public settings only. Keep database, storage, mail and deployment credentials in the API environment.
 
+### Try paged Articles
+
+Use the local REST editor with a file or memory API fixture. Open a website, add `?pagedArticles=1` to its editor URL before the hash and reload. Remove the option to return to the ordinary list. This pilot is available in the development server only.
+
+The Articles table loads 15 rows at a time. Search and status filters cover the collection. Arrow keys cross page boundaries, and Home and End reach the first and last matches. The header checkbox selects the current page. Selections carry across pages until you change the search, status or sort. **Export view** includes all matching articles.
+
 ## Preview a draft
 
 Click the play icon while editing a record. Source waits for pending record saves. Save page or site settings first. The preview opens the selected record on the website, using the latest saved editorial data. Internal links open the corresponding draft and update the page picker. In-page links and native controls work locally. A renderer with the optional client runtime also enables compiled website components, such as a product quantity stepper. Changing the device width reuses the render. Click the play icon again to resume editing.
 
 The page picker in the middle of the top bar uses **Page name** from Pages or the CMS record title. The meta title remains separate for search results and browser tabs. Purple identifies a CMS item. The pencil marks a draft, the clock a queued change, the check a published item and the slashed eye an unpublished item. Use the refresh button beside the picker to reload saved changes.
+
+Static pages appear first, followed by the site's collections. The picker stays available while a page loads. If you change your mind mid-build, only your latest choice is displayed. Retry keeps that selection. Changing devices leaves it in place.
 
 ## Publish changes
 
@@ -73,13 +81,13 @@ npm test
 npm run build
 ```
 
-The browser suite creates, changes and removes editor fixtures. Run it against the platform API with a fresh file data directory and local open sign-in.
+The browser suite creates, changes and removes editor fixtures. Run it against the platform API with a fresh file data directory and local open sign-in. The disposable suite editor needs administrator access for the publishing and permissions checks.
 
 From the API root, after installing dependencies, run the API in one terminal.
 
 ```sh
 PORT=5195 THREE_ACTS_SKIP_LOCAL_ENV=1 PLATFORM_FEATURES=auth,commerce,forms,analytics CMS_DATA_BACKEND=file CMS_STORAGE_BACKEND=file CMS_DATA_DIR="$(mktemp -d)" \
-  PUBLISH_TOKEN=local CMS_AUTH_MODE=open npm run dev
+  PUBLISH_TOKEN=local CMS_AUTH_MODE=open CMS_ADMINS=suite@example.test npm run dev
 ```
 
 From the Source root, start the REST editor in another terminal.
@@ -100,7 +108,7 @@ The second command runs one matching script. The runner uses `CMS_URL` at `http:
 
 With the Web renderer connected to the disposable API, `npm run test:browser -- draft-preview` also checks the editor-to-website workflow, sandbox, toolbar layout and public isolation.
 
-CI runs the standard browser suite against `three-acts-api` on `main` by default. Set the Source repository variable `THREE_ACTS_API_REF` to pin a compatible API revision, or use the workflow's manual `api_ref` input to verify an API candidate.
+CI runs the browser suite against the API commit that built Authoring. The SDK release script records that commit as `apiRevision` in `platform-release.json`. Set the Source repository variable `THREE_ACTS_API_REF` to override it, or use the workflow's manual `api_ref` input to verify another API candidate.
 
 ## Deploy the app
 

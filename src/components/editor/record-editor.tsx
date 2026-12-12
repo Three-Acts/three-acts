@@ -6,17 +6,20 @@ import { Tabs } from "@base-ui/react/tabs";
 import { cn } from "../../lib/class-names";
 import type { CmsField, CmsRecordValue, ImageGalleryField, PublishStatus } from "../../cms/types";
 import { formatDateTime } from "../../lib/format";
+import { inventoryGuidance } from "../../lib/product-inventory";
 import { canCreate, getRecordTitle, hasPublishWorkflow, isEditable } from "../../lib/records";
-import { canDeleteEditorRecord, orderEditorFields } from "../../lib/order-editor";
+import { canDeleteEditorRecord, orderEditorFields, orderRefundSummary } from "../../lib/order-editor";
 import { BareIconButton, Bar, Button, buttonVariants, ConfirmDialog, DetailList, DetailRow, focusRing, MenuItems, MenuPopup, showsLiveMarker, SplitButton, StatusPill, Tab, Tooltip, useToast, type ToastOptions } from "../atoms";
 import { WorkspaceContext } from "../../workspace/controller";
 import type { RecordSessionView } from "../../workspace/controller";
 import { useNavigationGuard, useOptionalNavigationGuard } from "../../workspace/navigation";
-import type { UploadableField } from "../../workspace/record-session";
+import type { EditorFocusIntent, UploadableField } from "../../workspace/record-session";
+import { DeleteRecordsDialog } from "./delete-records-dialog";
 import { useStoreSelector, type Store } from "../../workspace/store";
 import { useRecordSession, useWorkspaceActions } from "../../workspace/hooks";
 import { EditorSection } from "./editor-section";
 import { FieldControl } from "./field-control";
+import { ArticleRedirect } from "./article-redirect";
 import { groupEditorFields } from "./field-groups";
 import { describeSaveIssue, planPublishActions, saveStateOf, statusIssueParts, type PublishActionKind } from "./save-state";
 import { isSlugLinked } from "../../workspace/slug";
@@ -78,9 +81,9 @@ export type EditorActions = {
   delete: () => void;
   dismissStatusIssue?: () => void;
   /** Opens a record that points at this one (e.g. an article using this author's slug). */
-  openReference?: (use: { collectionId: string; id: string }) => void;
+  openReference?: (use: { collectionId: string; id: string; field?: string }) => void;
   /** Where to put focus when the editor mounts (New/Duplicate → Title, open → heading). */
-  peekFocusIntent?: () => "title" | "heading" | null;
+  peekFocusIntent?: () => EditorFocusIntent | null;
   consumeFocusIntent?: () => void;
 };
 
@@ -132,7 +135,7 @@ function useWorkspaceSource(): EditorSource | null {
         openReference: (use) =>
           guard(() => {
             actions.collections.select(use.collectionId);
-            session.select(use.id);
+            session.select(use.id, use.field);
           }),
         delete: () => {
           const view = views.session(store.get());
@@ -194,6 +197,11 @@ const selectProviderOrderStatus = (view: RecordSessionView) => {
   if (selectCanDelete(view)) return undefined;
   return String((view.lastSaved ?? view.record)?.values.status ?? "");
 };
+const selectRefundSummary = (view: RecordSessionView) => view.collection?.id === "orders"
+  ? orderRefundSummary(view.lastSaved ?? view.record)
+  : undefined;
+const selectDelivery = (view: RecordSessionView) =>
+  view.collection?.id === "orders" && Boolean((view.lastSaved ?? view.record)?.values.billingName);
 const selectTitle = (view: RecordSessionView) => (view.collection && view.record ? getRecordTitle(view.collection, view.record) : "");
 // Autosave sessions serialise every save, so only uploads block actions there;
 // explicit-save sessions also wait for the save in flight.
@@ -249,6 +257,7 @@ function useEditorUiController(rootRef: RefObject<HTMLElement | null>) {
   const hasLive = useEditor(selectHasLive);
   const collectionId = useEditor(selectCollectionId);
   const referenceUses = useEditor(selectReferenceUses);
+  const recordId = useEditor(selectRecordId);
   const [confirmation, setConfirmation] = useState<{ kind: ConfirmKind; open: boolean }>({ kind: "delete", open: false });
   const [view, setView] = useState("write");
   const [issueProgress, setIssueProgress] = useState<{
@@ -347,7 +356,17 @@ function useEditorUiController(rootRef: RefObject<HTMLElement | null>) {
     }),
     [currentIssueProgress, fieldErrors, rootRef, statusIssue, view]
   );
-  const dialog = (
+  const dialog = confirmation.open && confirmation.kind === "delete" && actions.openReference && collectionId && recordId ? (
+    <DeleteRecordsDialog
+      collectionId={collectionId}
+      description={active.description}
+      ids={[recordId]}
+      onClose={() => setConfirmation({ kind: "delete", open: false })}
+      onDelete={actions.delete}
+      onOpen={actions.openReference}
+      title={active.title}
+    />
+  ) : (
     <ConfirmDialog
       confirmLabel={active.label}
       description={active.description}
@@ -396,6 +415,14 @@ function RootContent({ children, className, onBlur, ref: consumerRef, ...props }
       const root = rootRef.current;
       if (!root) return;
       source.actions.consumeFocusIntent?.();
+      if (typeof intent === "object") {
+        const field = root.querySelector<HTMLElement>(`[data-reference-field="${CSS.escape(intent.field.split(".")[0])}"]`);
+        if (field) {
+          field.scrollIntoView({ block: "center" });
+          (field.querySelector<HTMLElement>('button:not([disabled]), [role="combobox"]:not([disabled])') ?? field).focus({ preventScroll: true });
+          return;
+        }
+      }
       if (intent === "title") {
         const view = source.view(source.store.get());
         const titleLabel = view.collection?.fields.find((field) => field.key === view.collection?.titleField)?.label;
@@ -658,6 +685,9 @@ export function PublishActions() {
 /** Explicit Save for sessions that do not autosave; a read-only notice for site-created records. */
 export function SaveButton() {
   const { actions } = useEditorSource();
+  // A pending or completed save should not drop keyboard focus to the document.
+  // Once focus leaves, the inactive button is natively disabled and skipped again.
+  const [focused, setFocused] = useState(false);
   const editable = useEditor(selectEditable);
   const publishable = useEditor(selectPublishable);
   const autosaves = useEditor(selectAutosaves);
@@ -675,7 +705,14 @@ export function SaveButton() {
   if (autosaves) return null;
   return (
     <Tooltip content="Save changes (⌘S / Ctrl+S)">
-      <Button disabled={busy || hasConflict || !isDirty} onClick={actions.save} variant={publishable ? "normal" : "primary"}>
+      <Button
+        disabled={busy || hasConflict || !isDirty}
+        focusableWhenDisabled={focused}
+        onBlur={() => setFocused(false)}
+        onClick={actions.save}
+        onFocus={() => setFocused(true)}
+        variant={publishable ? "normal" : "primary"}
+      >
         {isSaving ? "Saving…" : "Save"}
       </Button>
     </Tooltip>
@@ -827,11 +864,14 @@ export function Fields() {
   const collection = useEditor(selectCollection);
   const hasRecord = useEditor(selectHasRecord);
   const savedOrderStatus = useEditor(selectProviderOrderStatus);
+  const refundSummary = useEditor(selectRefundSummary);
+  const delivery = useEditor(selectDelivery);
   const issue = useEditor(selectStatusIssue);
   const fieldErrors = useEditor(selectFieldErrors);
   const editorFields = useMemo(
-    () => collection ? orderEditorFields(collection.id, collection.fields, savedOrderStatus) : [],
-    [collection, savedOrderStatus]
+    () => collection ? orderEditorFields(collection.id, collection.fields, savedOrderStatus, refundSummary, delivery)
+      .filter(({ key }) => collection.id !== "articles" || key !== "previousSlugs") : [],
+    [collection, savedOrderStatus, refundSummary, delivery]
   );
   if (!collection || !hasRecord) return null;
   const editable = isEditable(collection);
@@ -859,6 +899,8 @@ function FieldSlot({ editable, error, field, fields }: { editable: boolean; erro
   const collectionId = useEditor(selectCollectionId);
   const value = useEditor(useCallback((view: RecordSessionView) => view.record?.values[key], [key]));
   const liveValue = useEditor(useCallback((view: RecordSessionView) => view.record?.liveValues?.[key], [key]));
+  const inventoryHelp = useEditor(useCallback((view: RecordSessionView) =>
+    key === "inventory" && view.collection?.id === "products" && view.record ? inventoryGuidance(view.record, view.lastSaved) : undefined, [key]));
   const uploading = useEditor(useCallback((view: RecordSessionView) => (view.uploadingField === key ? key : null), [key]));
   const slugFromTitle = useEditor(
     useCallback(
@@ -871,7 +913,7 @@ function FieldSlot({ editable, error, field, fields }: { editable: boolean; erro
     useCallback((view: RecordSessionView) => (field.type === "slug" && view.collection && referencedValueFields(view.collection.id).includes(key) && view.referenceUses?.length ? view.referenceUses : null), [field.type, key])
   );
   if (!recordId) return null;
-  return (
+  const control = (
     <MemoFieldControl
       collectionId={collectionId ?? undefined}
       error={error}
@@ -882,6 +924,7 @@ function FieldSlot({ editable, error, field, fields }: { editable: boolean; erro
       onGalleryUpload={actions.uploadGallery}
       onUpdateValue={actions.updateValue}
       liveValue={liveValue}
+      inventoryHelp={inventoryHelp}
       readOnly={!editable}
       recordId={recordId}
       references={references ?? undefined}
@@ -890,6 +933,20 @@ function FieldSlot({ editable, error, field, fields }: { editable: boolean; erro
       value={value}
     />
   );
+  if (editable && !field.readOnly && !references?.length && collectionId === "articles" && key === "slug" && fields.some((item) => item.key === "previousSlugs")) {
+    return <>{control}<ArticleRedirectSlot /></>;
+  }
+  return field.type === "reference" || field.type === "object"
+    ? <div className="min-w-0" data-reference-field={field.key} tabIndex={-1}>{control}</div>
+    : control;
+}
+
+function ArticleRedirectSlot() {
+  const { actions } = useEditorSource();
+  const history = useEditor((view) => view.record?.values.previousSlugs);
+  const current = useEditor((view) => view.record?.liveValues?.slug);
+  const next = useEditor((view) => view.record?.values.slug);
+  return <ArticleRedirect current={current} next={next} history={history} onChange={(value) => actions.updateValue("previousSlugs", value)} />;
 }
 
 /** System metadata: publish status, timestamps, id. */

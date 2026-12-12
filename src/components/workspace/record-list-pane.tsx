@@ -68,6 +68,7 @@ export function RecordListPane({ collection, onCreate, onSelectRecord, records, 
                 type="button"
               >
                 <span className="min-w-0 flex-1 truncate">{getRecordTitle(collection, record)}</span>
+                {collection.id === "form-submissions" && record.values.unread === "yes" ? <span className="font-medium text-cms-text">Unread</span> : null}
                 {publishable ? (
                   // One line-height tall, so the glyph centres on the title's first line.
                   <span className="flex h-[1.375em] shrink-0 items-center">

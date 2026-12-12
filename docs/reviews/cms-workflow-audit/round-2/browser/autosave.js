@@ -27,15 +27,18 @@ async page => {
   const releases = [];
   let headers;
   // PUT bookkeeping per record id: count and maximum concurrency.
+  // Journal delivery options in the query do not change which article was saved.
+  const articlePath = id => `/api/cms/collections/articles/records/${id}`;
+  const putId = request => request.method() === 'PUT' && new URL(request.url()).pathname.match(/^\/api\/cms\/collections\/articles\/records\/([^/]+)$/)?.[1];
   const puts = new Map();
   const track = id => { if (!puts.has(id)) puts.set(id, { count: 0, inFlight: 0, max: 0 }); return puts.get(id); };
   page.on('request', request => {
-    const match = request.method() === 'PUT' && request.url().match(/\/records\/([^/?]+)$/);
-    if (!match) return;
-    const entry = track(match[1]);
+    const id = putId(request);
+    if (!id) return;
+    const entry = track(id);
     entry.count += 1; entry.inFlight += 1; entry.max = Math.max(entry.max, entry.inFlight);
   });
-  const settle = request => { const match = request.method() === 'PUT' && request.url().match(/\/records\/([^/?]+)$/); if (match) track(match[1]).inFlight -= 1; };
+  const settle = request => { const id = putId(request); if (id) track(id).inFlight -= 1; };
   page.on('requestfinished', settle);
   page.on('requestfailed', settle);
   const server = async id => (await (await page.request.get(`${base}/${id}`, { headers })).json()).data;
@@ -65,7 +68,11 @@ async page => {
     check(await page.getByRole('button', { name: 'Save', exact: true }).count() === 0, 'publish-workflow record has no explicit Save button (autosave)');
     await page.waitForTimeout(1500);
     check(!puts.has(a.id), 'opening a record writes nothing');
-    await typeInto(excerpt(), ' typed');
+    // The initial "Saved" can still be visible before the debounce fires.
+    await Promise.all([
+      page.waitForResponse(response => putId(response.request()) === a.id),
+      typeInto(excerpt(), ' typed')
+    ]);
     await statusIs('Saved');
     await page.waitForTimeout(1300);
     check(track(a.id).count === 1, `a burst of 6 keystrokes is one coalesced save (${track(a.id).count} PUT)`);
@@ -81,7 +88,7 @@ async page => {
     const startedPromise = new Promise(resolve => { started = resolve; });
     const hold = new Promise(resolve => { release = resolve; releases.push(resolve); });
     let holdNext = true;
-    const holdPattern = `**/api/cms/collections/articles/records/${a.id}`;
+    const holdPattern = url => url.pathname === articlePath(a.id);
     const holdHandler = async route => {
       if (route.request().method() !== 'PUT' || !holdNext) return route.continue();
       holdNext = false;
@@ -107,7 +114,7 @@ async page => {
     await page.unroute(holdPattern, holdHandler);
 
     // 3. Failure: Couldn't save + Retry, edits kept, backoff instead of hammering.
-    const failPattern = `**/api/cms/collections/articles/records/${a.id}`;
+    const failPattern = url => url.pathname === articlePath(a.id);
     const failHandler = route => (route.request().method() === 'PUT' ? route.abort('internetdisconnected') : route.continue());
     await page.route(failPattern, failHandler); routes.push([failPattern, failHandler]);
     const beforeFail = track(a.id).count;
@@ -163,7 +170,7 @@ async page => {
     let startedBack;
     const startedBackPromise = new Promise(resolve => { startedBack = resolve; });
     const holdBack = new Promise(resolve => { releaseBack = resolve; releases.push(resolve); });
-    const backPattern = `**/api/cms/collections/articles/records/${b.id}`;
+    const backPattern = url => url.pathname === articlePath(b.id);
     const backHandler = async route => {
       if (route.request().method() !== 'PUT') return route.continue();
       const response = await route.fetch();
@@ -192,7 +199,7 @@ async page => {
     // 6. Failure + navigation: guard instead of silently dropping.
     await env.openCollection(page, 'Articles');
     await page.getByRole('gridcell', { name: 'Autosave B', exact: true }).click();
-    const downPattern = `**/api/cms/collections/articles/records/${b.id}`;
+    const downPattern = url => url.pathname === articlePath(b.id);
     const downHandler = route => (route.request().method() === 'PUT' ? route.abort('failed') : route.continue());
     await page.route(downPattern, downHandler); routes.push([downPattern, downHandler]);
     await typeInto(excerpt(), ' unsaved');

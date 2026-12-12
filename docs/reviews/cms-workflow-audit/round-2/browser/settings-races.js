@@ -23,56 +23,57 @@ async page => {
   try {
     const { headers } = await env.signIn(page, { email: env.email, password: env.password });
     const base = `${env.api}/api/cms/collections/page-settings/records`;
-    // Fixtures a killed run left behind would duplicate the page names this script clicks.
-    const leftovers = (await (await page.request.get(base, { headers })).json()).data.records
-      .filter(record => /^Async page [AB]\b/.test(record.values.pageName ?? '') && String(record.values.pagePath ?? '').startsWith('/async-review-'));
-    for (const record of leftovers) await page.request.delete(`${base}/${record.id}`, { headers });
-    const createdIds = [];
+    // Use actual template routes on the disposable CI site. Changelog is unpublished.
+    // About is edited locally only. Restore the Changelog fixture after the race.
+    const pages = (await (await page.request.get(base, { headers })).json()).data.records;
+    const a = pages.find(record => record.values.pagePath === '/changelog' && record.publishStatus === 'not_published');
+    if (!a || a.values.pageName !== 'Changelog') throw new Error('Expected the disposable Changelog seed.');
     const routes = [];
     const releases = [];
-    const make = async suffix => {
-      const response = await page.request.post(base, { headers, data: { values: { pageName: `Async page ${suffix}`, pagePath: `/async-review-${suffix.toLowerCase()}-${Date.now()}` } } });
-      const body = await response.json();
-      if (!body.ok) throw new Error(JSON.stringify(body));
-      createdIds.push(body.data.id);
-      return body.data;
-    };
-    const a = await make('A');
-    const b = await make('B');
     // The Pages panel lists pages by name. Page A's entry is whichever copy of A the panel
     // last held, so it is matched with or without the late save's name.
     const pageButton = name => page.getByRole('navigation', { name: 'Pages', exact: true }).getByRole('button', { name, exact: true });
-    const pageA = () => page.getByRole('navigation', { name: 'Pages', exact: true }).getByRole('button', { name: /^Async page A( saved)?$/ });
+    const pageA = () => page.getByRole('navigation', { name: 'Pages', exact: true }).getByRole('button', { name: /^Changelog( saved)?$/ });
     // The dirty-page guard; named, so an error toast (also an alertdialog) never matches it.
     const dialog = page.getByRole('alertdialog', { name: 'Discard unsaved changes?', exact: true });
     try {
       await env.openSection(page, 'Pages');
-      await pageButton('Async page A').click();
-      await page.getByRole('region', { name: 'Async page A settings', exact: true }).waitFor();
+      await pageButton('Changelog').click();
+      await page.getByRole('region', { name: 'Changelog settings', exact: true }).waitFor();
       let releaseSave;
       const saveHold = new Promise(resolve => { releaseSave = resolve; releases.push(resolve); });
       let saveIntercepted;
       const saveStarted = new Promise(resolve => { saveIntercepted = resolve; });
       const savePattern = `**/api/cms/collections/page-settings/records/${a.id}`;
+      let saveRequests = 0;
       const saveHandler = async route => {
         if (route.request().method() !== 'PUT') return route.continue();
+        saveRequests++;
         const response = await route.fetch();
         saveIntercepted();
         await saveHold;
         await route.fulfill({ response }).catch(() => {});
       };
       await page.route(savePattern, saveHandler); routes.push([savePattern, saveHandler]);
-      await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('Async page A saved');
-      await page.getByRole('button', { name: 'Save', exact: true }).click();
+      await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('Changelog saved');
+      await page.getByRole('button', { name: 'Save', exact: true }).dblclick();
       await saveStarted;
-      await pageButton('Async page B').click();
+      const pending = page.getByRole('button', { name: 'Saving…', exact: true });
+      check(await pending.isDisabled() && await pending.evaluate(button => document.activeElement === button), 'pending Save stays focused and disabled');
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Space');
+      await page.keyboard.press('Control+s');
+      await page.keyboard.press('Tab');
+      check(await pending.evaluate(button => button.disabled && document.activeElement !== button), 'Tab leaves Save natively disabled');
+      check(saveRequests === 1, 'double click and keyboard activation send only one save');
+      await pageButton('About').click();
       await dialog.getByRole('button', { name: 'Discard', exact: true }).click();
-      await page.getByRole('region', { name: 'Async page B settings', exact: true }).waitFor();
-      await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('Async page B unsaved');
+      await page.getByRole('region', { name: 'About settings', exact: true }).waitFor();
+      await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('About unsaved');
       const saved = page.waitForResponse(response => response.url().endsWith(`/records/${a.id}`) && response.request().method() === 'PUT');
       releaseSave(); await saved;
       await page.waitForTimeout(100);
-      check(await page.getByRole('textbox', { name: 'Page name', exact: true }).inputValue() === 'Async page B unsaved', 'late page A save preserves page B values');
+      check(await page.getByRole('textbox', { name: 'Page name', exact: true }).inputValue() === 'About unsaved', 'late page A save preserves page B values');
       await pageA().click();
       await dialog.waitFor();
       check(await dialog.count() === 1, 'late page A save preserves B dirty navigation guard');
@@ -82,7 +83,7 @@ async page => {
 
       await pageA().click();
       await dialog.getByRole('button', { name: 'Discard', exact: true }).click();
-      await page.getByRole('region', { name: /^Async page A( saved)? settings$/ }).waitFor();
+      await page.getByRole('region', { name: /^Changelog( saved)? settings$/ }).waitFor();
       const currentA = (await (await page.request.get(`${base}/${a.id}`, { headers })).json()).data;
       const changed = await (await page.request.put(`${base}/${a.id}`, { headers, data: { expectedModifiedAt: currentA.modifiedAt, record: { ...currentA, values: { ...currentA.values, metaTitle: 'Concurrent saved title' } } } })).json();
       check(changed.ok, 'concurrent local page update succeeds');
@@ -106,13 +107,13 @@ async page => {
       // The recovery action asks for confirmation (it replaces unsaved edits): accept it.
       await page.getByRole('alertdialog', { name: 'Reload the latest version?', exact: true }).getByRole('button', { name: 'Reload latest', exact: true }).click();
       await reloadStarted;
-      await pageButton('Async page B').click();
+      await pageButton('About').click();
       await dialog.getByRole('button', { name: 'Discard', exact: true }).click();
-      await page.getByRole('region', { name: 'Async page B settings', exact: true }).waitFor();
-      await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('Async page B during reload');
+      await page.getByRole('region', { name: 'About settings', exact: true }).waitFor();
+      await page.getByRole('textbox', { name: 'Page name', exact: true }).fill('About during reload');
       const reloaded = page.waitForResponse(response => response.url().endsWith(`/records/${a.id}`) && response.request().method() === 'GET');
       releaseReload(); await reloaded; await page.waitForTimeout(100);
-      check(await page.getByRole('textbox', { name: 'Page name', exact: true }).inputValue() === 'Async page B during reload', 'late page A reload cannot replace page B edits');
+      check(await page.getByRole('textbox', { name: 'Page name', exact: true }).inputValue() === 'About during reload', 'late page A reload cannot replace page B edits');
       await pageA().click();
       await dialog.waitFor();
       check(await dialog.count() === 1, 'late page A reload keeps B dirty navigation guard');
@@ -122,7 +123,9 @@ async page => {
     } finally {
       for (const release of releases) release();
       for (const [pattern, handler] of routes) await page.unroute(pattern, handler).catch(() => {});
-      for (const id of createdIds) await page.request.delete(`${base}/${id}`, { headers }).catch(() => {});
+      const latest = (await (await page.request.get(`${base}/${a.id}`, { headers })).json()).data;
+      const restored = await page.request.put(`${base}/${a.id}`, { headers, data: { expectedModifiedAt: latest.modifiedAt, record: a } });
+      if (!restored.ok()) throw new Error('Could not restore the Changelog seed.');
     }
   } finally {
     await ctx.close();

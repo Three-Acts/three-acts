@@ -1,5 +1,9 @@
+import { assetAddress, assetFileUrls, assetUseSources, findAssetUses, trackAssetReplacement } from "./types";
 import { collectionRegistry } from "./registry";
-import { cloneSeedCollections } from "@three-acts/authoring/cms/seed";
+import { validateRouteChanges } from "./types";
+import { assertTypedDeleteAllowed, withTypedReferenceLock } from "@three-acts/authoring/cms";
+import { cloneSeedCollections, seedBrand } from "@three-acts/authoring/cms/seed";
+import { discountCodeKey, validateStockAvailability } from "./types";
 import { isCustomFormId } from "@three-acts/sdk/forms";
 import { CmsError, MAX_ASSET_UPLOAD_BYTES, applyComputedFields, assertReferencesKept, canCreateRecords, createValidationCollector, hasPublishWorkflow, importUpdateStatus, isUniqueField, matchImportRows, resolveSavedStatus, isReadOnlyField, validateFieldValue, validateUniqueFieldValues, preserveReadOnlyChildren, resolveFieldPath, serializeImageGallery, serializeImageValue, validateReferences, withoutExistingUniqueValues } from "./types";
 import type {
@@ -19,6 +23,7 @@ import type {
 } from "./types";
 import { normalizeDateTime } from "../lib/format";
 import { parseSubmissionSnapshot } from "../lib/form-submission";
+import { restoreDigest } from "../lib/restore-operation";
 import { createMockPeople } from "./mock-people";
 import { createMockPublishing, mockDeployConfigured } from "./mock-publishing";
 import { withMockFailures } from "./mock-faults";
@@ -46,6 +51,11 @@ function matchesAccept(file: File, accept?: string): boolean {
  */
 const records: Record<string, CmsRecord[]> = cloneSeedCollections();
 
+function checkRoutes(collectionId: string, rows: CmsRecord[]) {
+  validateRouteChanges(collectionId, rows, records.articles ?? [], records["redirect-rules"] ?? [], "https://" + seedBrand.domain);
+}
+const restores = new Map<string, { input: string; ids: string[] }>();
+
 /**
  * Files the mock "stores" (uploads), and the deleted assets' files waiting for
  * the next live publish, matching the API’s file collection lifecycle.
@@ -57,14 +67,18 @@ const storedFiles = new Set<string>();
 const fileDeletions = new Map<string, { requestedAt: number; publishedAt?: number }>();
 
 function libraryUses(url: string): boolean {
-  return (records["media-library"] ?? []).some(({ values }) => values.file === url);
+  return (records["media-library"] ?? []).some(({ values }) => assetFileUrls(values).some(file => assetAddress(file) === assetAddress(url)));
 }
 
-/** A file queued again moves to the new time and waits for the next publish: it was in use until then. */
+function contentUses(urls: string[]): boolean {
+  return assetUseSources(collectionRegistry).some(collection => findAssetUses(collection, records[collection.id] ?? [], urls).length > 0);
+}
+
 function queueAssetFile(asset: CmsRecord | undefined) {
-  const url = asset?.values.file;
-  if (typeof url !== "string" || !url.startsWith(MOCK_STORAGE) || libraryUses(url)) return;
-  fileDeletions.set(url, { requestedAt: Date.now() });
+  if (!asset) return;
+  for (const url of assetFileUrls(asset.values)) {
+    if (url.startsWith(MOCK_STORAGE) && !libraryUses(url)) fileDeletions.set(url.split(/[?#]/)[0], { requestedAt: Date.now() });
+  }
 }
 
 function markFileDeletionsPublished(publishedAt: number) {
@@ -75,7 +89,7 @@ function markFileDeletionsPublished(publishedAt: number) {
 function collectDeletedFiles(liveSince: number) {
   for (const [url, { publishedAt }] of fileDeletions) {
     if (publishedAt === undefined || publishedAt > liveSince) continue;
-    if (!libraryUses(url)) storedFiles.delete(url);
+    if (!libraryUses(url) && !contentUses([url])) storedFiles.delete(url);
     fileDeletions.delete(url);
   }
 }
@@ -105,6 +119,7 @@ const backend = {
           const collectionRecords = records[collection.id] ?? [];
           return {
             ...collection,
+            ...(collection.id === "form-submissions" ? { submissionAccess: "manage" as const } : {}),
             count: collectionRecords.length,
             // Only collections with a publish workflow can carry queued records —
             // mirrors the same check in publishQueued.
@@ -152,6 +167,9 @@ const backend = {
       }
 
       const stored = collectionRecords[index];
+      if (collectionId === "page-settings" && stored.values.pagePath !== record.values.pagePath) {
+        throw new CmsError("validation", "The website sets this page’s path.");
+      }
 
       if (options?.expectedModifiedAt !== undefined && options.expectedModifiedAt !== stored.modifiedAt) {
         throw new CmsError("conflict", `${collection.label} record ${record.id} was changed elsewhere.`);
@@ -171,6 +189,7 @@ const backend = {
           values[field.key] = stored.values[field.key];
         }
       }
+      if (collectionId === "media-library") trackAssetReplacement(stored.values, values);
       applyComputedFields(collection, values, stored.values, stored.liveValues);
 
       const nextRecord: CmsRecord = {
@@ -182,12 +201,14 @@ const backend = {
 
       validateUniqueFieldValues(collection, [nextRecord], collectionRecords);
       await assertReferencesKept(collection, stored.values, values, (referencing) => records[referencing.id] ?? []);
+      checkRoutes(collectionId, [nextRecord]);
       collectionRecords[index] = nextRecord;
       records[collectionId] = collectionRecords;
       return delay(cloneRecord(nextRecord), 220);
     },
 
     async createRecord(collectionId: string, values?: Partial<Record<string, CmsRecordValue>>) {
+      if (collectionId === "page-settings") throw new CmsError("unavailable", "Connect to a live website to add page settings.");
       const collection = assertCreatable(getCollection(collectionId));
       assertSingletonCapacity(collection, 1);
       const record = createEmptyRecord(collection);
@@ -203,15 +224,20 @@ const backend = {
       await assertValidFormats(collection, record.values);
 
       validateUniqueFieldValues(collection, [record], records[collectionId] ?? []);
+      checkRoutes(collectionId, [record]);
       records[collectionId] = [record, ...(records[collectionId] ?? [])];
       return delay(cloneRecord(record), 160);
     },
 
     async deleteRecord(collectionId: string, recordId: string) {
       getCollection(collectionId);
+      await assertTypedDeleteAllowed(collectionRegistry, collectionId, recordId, (source) => records[source.id] ?? []);
       // Intentionally does NOT call assertWritable: readonly collections still
       // allow delete ("view, export, delete only" — see CollectionMode in types.ts).
       const deleted = (records[collectionId] ?? []).find((item) => item.id === recordId);
+      if (collectionId === "media-library" && deleted && contentUses(assetFileUrls(deleted.values))) {
+        throw new CmsError("validation", "This asset or a previous file is still in use. Update the affected records and publish any live changes before deleting it.");
+      }
       records[collectionId] = (records[collectionId] ?? []).filter((item) => item.id !== recordId);
       // An asset leaves the library at once; its file waits for the next live publish.
       if (collectionId === "media-library") queueAssetFile(deleted);
@@ -219,9 +245,26 @@ const backend = {
     },
 
     async importRecords(collectionId: string, rows: Array<Record<string, CmsRecordValue>>, options?: ImportRecordsOptions) {
+      if (collectionId === "page-settings") throw new CmsError("validation", "Import updates by page URL.");
       // Form submissions are site-created but `importable`: a backup can be restored.
       const target = getCollection(collectionId);
       const collection = target.importable ? target : assertCreatable(target);
+      const restore = options?.restore;
+      if (restore && (collection.id !== "form-submissions" || !restore.id || restore.count < 1 || restore.count > 1000 ||
+          rows.length !== (restore.checkOnly ? 0 : restore.count))) throw new CmsError("validation", "Invalid submission restore.");
+      const input = restore && !restore.checkOnly ? await restoreDigest(rows) : "";
+      const replay = () => {
+        if (!restore) return null;
+        const previous = restores.get(restore.id);
+        const ids = new Set(previous?.ids ?? []);
+        const found = (records[collectionId] ?? []).filter(({ id }) => ids.has(id));
+        if (restore.checkOnly) return found;
+        if (!previous) return null;
+        if (found.length !== restore.count || previous.input !== input) throw new CmsError("conflict", "Check the previous import before starting another.");
+        return found;
+      };
+      const previous = replay();
+      if (previous) return delay(previous.map(cloneRecord));
       const imported = await Promise.all(rows.map(async (row) => {
         const base = createEmptyRecord(collection, generateId(collection.id));
         const values = { ...base.values };
@@ -263,6 +306,8 @@ const backend = {
         }
 
         await assertValidFormats(validationCollection, values, !hasPublishWorkflow(collection));
+        // Generic checkbox validation defaults null to false. Legacy consent may be unknown.
+        if (collection.id === "form-submissions" && row.consent == null) values.consent = null;
 
         return { ...base, createdAt, values };
       }));
@@ -270,6 +315,7 @@ const backend = {
       const kept = options?.onExisting === "skip" ? withoutExistingUniqueValues(collection, imported, records[collectionId] ?? []).kept : imported;
       assertSingletonCapacity(collection, kept.length);
       validateUniqueFieldValues(collection, kept, records[collectionId] ?? []);
+      checkRoutes(collectionId, kept);
       if (options?.downloadImages) {
         // The mock can't fetch, so the "downloaded" copy is the link itself, added to Assets like an upload.
         const keptIndexes = new Set(kept.map((record) => imported.indexOf(record)));
@@ -286,6 +332,9 @@ const backend = {
           }
         }
       }
+      const racing = replay();
+      if (racing) return delay(racing.map(cloneRecord));
+      if (restore) restores.set(restore.id, { input, ids: kept.map(({ id }) => id) });
       records[collectionId] = [...kept, ...(records[collectionId] ?? [])];
       return delay(kept.map(cloneRecord), 260);
     },
@@ -300,7 +349,7 @@ const backend = {
         throw new CmsError("validation", `${collection.label} can’t match rows by ${match.label}: it isn’t unique.`);
       }
       const current = records[collectionId] ?? [];
-      const matches = matchImportRows(current, matchField, rows);
+      const matches = matchImportRows(current, matchField, rows, match.type === "text" && match.commerce === "discount-code" ? discountCodeKey : undefined);
       // Every row is checked before any record changes, as on the server.
       const updates = new Map<string, Record<string, CmsRecordValue>>();
       let unmatched = 0;
@@ -324,6 +373,7 @@ const backend = {
         updates.set(record.id, values);
       }
       validateUniqueFieldValues(collection, [...updates].map(([id, values]) => ({ id, values })), current);
+      checkRoutes(collectionId, current.filter(({ id }) => updates.has(id)).map((row) => ({ ...row, values: updates.get(row.id)! })));
       const saved: CmsRecord[] = [];
       for (const [id, values] of updates) {
         const stored = current.find((record) => record.id === id)!;
@@ -363,6 +413,7 @@ const backend = {
           throw new CmsError("conflict", "The queue changed. Review it again before publishing.");
         }
       }
+      checkRoutes("articles", queued.filter((row) => row.collectionId === "articles"));
       if (target === "staging") return delay({ published: queued.length }, 200);
       let published = 0;
 
@@ -430,6 +481,7 @@ const backend = {
 
       if (status === "queued_to_publish") {
         validateUniqueFieldValues(collection, (records[collectionId] ?? []).filter((record) => idSet.has(record.id)), records[collectionId] ?? []);
+        if (collectionId === "articles") checkRoutes(collectionId, (records.articles ?? []).filter((record) => idSet.has(record.id)).map((row) => ({ ...row, publishStatus: status })));
       }
 
       records[collectionId] = (records[collectionId] ?? []).map((record) => {
@@ -452,7 +504,7 @@ const backend = {
     }
   },
 
-  people: createMockPeople(() => records.customers ?? []),
+  people: createMockPeople(records),
 
   publishing: createMockPublishing(countPublished, collectDeletedFiles),
 
@@ -493,13 +545,26 @@ const backend = {
   }
 };
 
+// Wrap the public methods once. Import updates call the internal save in the same lock.
+function guardReferences<A extends unknown[], T>(change: (id: string, ...args: A) => Promise<T>) {
+  return async (id: string, ...args: A) =>
+    withTypedReferenceLock(records, collectionRegistry, getCollection(id), () => change(id, ...args));
+}
+
 /**
  * The mock backend. Every method can be made to fail like a dropped
  * connection from sessionStorage (`three-acts:mock-fail`, see mock-faults).
  */
 export const mockCmsBackend: CmsBackend = {
   ...backend,
-  data: withMockFailures(backend.data),
+  data: withMockFailures({
+    ...backend.data,
+    createRecord: guardReferences(backend.data.createRecord),
+    saveRecord: guardReferences(backend.data.saveRecord),
+    deleteRecord: guardReferences(backend.data.deleteRecord),
+    importRecords: guardReferences(backend.data.importRecords),
+    importUpdates: guardReferences(backend.data.importUpdates)
+  }),
   people: withMockFailures(backend.people, "people."),
   publishing: withMockFailures(backend.publishing, "publishing.")
 };
@@ -576,6 +641,7 @@ async function assertValidFormats(collection: CmsCollection, values: Record<stri
   for (const field of collection.fields) {
     values[field.key] = issues.attempt(() => validateFieldValue(field, preserveReadOnlyChildren(field, values[field.key], values[field.key]), enforceRequired), values[field.key]);
   }
+  if (enforceRequired) issues.attempt(() => validateStockAvailability(collection, values), undefined);
   issues.throwIfAny();
   await validateReferences(collection.fields, values, async (targetCollectionId, id) => (records[targetCollectionId] ?? []).some(record => record.id === id));
 }

@@ -6,6 +6,7 @@ import { createWorkspaceController } from "../src/workspace/controller";
 import { selectIsDirty, selectLastSavedRecord } from "../src/workspace/state";
 import { fieldOfError } from "../src/workspace/record-session";
 import { saveStateOf } from "../src/components/editor/save-state";
+import { setEditorLocked } from "../src/auth/editor-lock";
 
 const flushMicrotasks = async () => {
   for (let index = 0; index < 20; index++) await Promise.resolve();
@@ -108,6 +109,51 @@ async function openRecord(options: { validationDetails?: boolean } = {}) {
   assert.equal(controller.views.session(controller.store.get()).record?.id, "r1");
   return { ...backend, controller, session: controller.actions.session };
 }
+
+test("a clean record can still change status after authentication", async () => {
+  const { session, control } = await openRecord();
+  setEditorLocked(true);
+  setEditorLocked(false);
+  assert.equal(await session.changeStatus("not_published"), true);
+  assert.equal(control.saves.length, 1);
+});
+
+test("a pending 401 keeps the draft dirty until the editor retries after authentication", async (t) => {
+  t.after(() => setEditorLocked(false));
+  const { data, controller, session, control } = await openRecord();
+  const hold = deferred();
+  const save = data.saveRecord;
+  let attempts = 0;
+  data.saveRecord = async (...args) => {
+    attempts++;
+    if (attempts > 1) return save(...args);
+    await hold.promise;
+    throw new CmsError("unauthorized", "Sign in again.", { status: 401 });
+  };
+  session.updateValue("title", "Before expiry");
+  const pending = session.save();
+  await flushMicrotasks();
+  assert.equal(attempts, 1);
+  session.updateValue("title", "Still working");
+  setEditorLocked(true);
+  hold.resolve();
+  assert.equal(await pending, false);
+  assert.equal(await session.flush(), false);
+  setEditorLocked(false);
+  const beforeBlur = controller.store.get().session.autosave;
+  assert.equal(await session.flush(), false);
+  assert.equal(controller.store.get().session.autosave, beforeBlur, "blurring a field must keep Retry mounted");
+  const view = controller.views.session(controller.store.get());
+  assert.equal(view.record?.values.title, "Still working");
+  assert.equal(view.isDirty, true);
+  assert.equal(view.saveIssueKind, "session");
+  assert.equal(view.autosave.retryInMs, null);
+  assert.equal(attempts, 1);
+  assert.equal(await session.retry(), true);
+  assert.equal(control.saves.length, 1);
+  assert.equal(attempts, 2);
+  assert.equal(selectIsDirty(controller.store.get()), false);
+});
 
 test("a refresh read that resolves after an autosave never regresses the saved baseline", async () => {
   const { controller, control, session } = await openRecord();

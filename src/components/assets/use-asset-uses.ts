@@ -5,27 +5,32 @@ import { loadAssetUses, type AssetUseLookup } from "./asset-uses";
 
 const selectCollections = (view: CollectionsView) => view.items;
 
-/**
- * Looks for asset uses in the collections already loaded for the selected site.
- * Null means the lookup is pending. Incomplete lookups still show confirmed uses.
- */
-export function useAssetUses(urls: string[]): AssetUseLookup | null {
+/** Only return results for this site and these versions. Preserve confirmed uses on a partial read. */
+export function useAssetUses(urls: string[]) {
   const { data } = useCmsBackend();
   const collections = useCollections(selectCollections);
-  const key = [...new Set(urls.filter(Boolean))].sort().join("\n");
-  const [result, setResult] = useState<{ key: string; collections: typeof collections; lookup: AssetUseLookup } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const key = JSON.stringify([...new Set(urls.filter(Boolean))].sort());
+  const [result, setResult] = useState<{
+    key: string;
+    data: typeof data;
+    collections: typeof collections;
+    attempt: number;
+    lookup: AssetUseLookup;
+  } | null>(null);
 
   useEffect(() => {
-    if (!key) return;
+    if (key === "[]") return;
     let active = true;
-    void loadAssetUses(data, collections, key.split("\n")).then((lookup) => {
-      if (active) setResult({ key, collections, lookup });
+    void loadAssetUses(data, collections, JSON.parse(key)).then((lookup) => {
+      if (active) setResult({ key, data, collections, attempt, lookup });
     });
     return () => {
       active = false;
     };
-  }, [collections, data, key]);
+  }, [collections, data, key, attempt]);
 
-  if (!key) return { uses: [], complete: true };
-  return result?.key === key && result.collections === collections ? result.lookup : null;
+  const ready = result?.key === key && result.collections === collections && result.data === data && result.attempt === attempt;
+  const lookup = key === "[]" ? { uses: [], complete: true } : ready ? result.lookup : null;
+  return { lookup, retry: () => setAttempt(current => current + 1) };
 }

@@ -47,6 +47,8 @@ async page => {
     await env.openSection(p, 'Settings');
     const general = p.getByRole('region', { name: 'General', exact: true });
     const heading = general.getByRole('heading', { level: 1, name: 'General', exact: true });
+    // The loading header has the same heading. Measure the editor with its actions.
+    await general.getByRole('button', { name: 'Save', exact: true }).waitFor();
     await heading.waitFor();
     const header = await heading.evaluate(el => Math.round(el.closest('header').getBoundingClientRect().height));
     check(header === 40, `1024px: the settings header is one 40px row (${header})`);

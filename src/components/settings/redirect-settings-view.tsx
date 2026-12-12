@@ -12,23 +12,26 @@ import { fieldsOfError } from "../../workspace/record-session";
 import { ImportScreen } from "../import";
 import { redirectImport } from "../import/area-imports";
 import * as Toolbar from "../workspace/toolbar";
+import { CollectionLoadState } from "../workspace/collection-load-state";
 import { RecordTable } from "../workspace/record-table";
 import type { SettingsViewProps } from "./index";
 
-type Props = Pick<SettingsViewProps, "onDirtyChange" | "onSaved"> & {
+type Props = Pick<SettingsViewProps, "initialRecordId" | "onDirtyChange" | "onSaved"> & {
   collection: CmsCollectionSummary;
   downloadName: string;
   newLabel: string;
   title: string;
 };
 
-export function CollectionSettingsView({ collection, downloadName, newLabel, onDirtyChange, onSaved, title }: Props) {
+export function CollectionSettingsView({ collection, downloadName, initialRecordId, newLabel, onDirtyChange, onSaved, title }: Props) {
   const { data, storage } = useCmsBackend();
   const [records, setRecords] = useState<CmsRecord[]>([]);
   const [draft, setDraft] = useState<CmsRecord | null>(null);
   const [saved, setSaved] = useState<CmsRecord | null>(null);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
   const [uploadingField, setUploadingField] = useState<string | null>(null);
   const [isImportOpen, setIsImportOpen] = useState(false);
@@ -42,7 +45,7 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
   const [focusRecordId, setFocusRecordId] = useState<string | null>(null);
   const savingRef = useRef(false);
   const toast = useToast();
-  // List-level failures (load, create, delete): one persistent toast at a time, never a strip above the table.
+  // Create and delete failures leave the loaded table in place with a persistent toast.
   const listErrorToast = useRef<string | null>(null);
 
   // Base UI's toast manager flushes synchronously; every call is deferred out of React's update.
@@ -87,17 +90,23 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
   }, [records, search]);
   const selectedRecords = filteredRecords.filter((record) => selectedIds.has(record.id));
 
-  const onLoadFailed = useEffectEvent((cause: unknown) => {
-    showListError(`Couldn't load ${title.toLowerCase()}`, describeCmsError(cause), { label: "Try again", run: () => void refresh() });
+  // Consume a link from Assets on the first successful load, including a retry.
+  const requestedId = useRef(initialRecordId);
+  const onLoaded = useEffectEvent((next: CmsRecord[]) => {
+    setRecords(next);
+    const id = requestedId.current;
+    requestedId.current = undefined;
+    if (id) selectRecord(id, next);
+    else if (attempt && next[0]) setFocusRecordId(next[0].id);
   });
   useEffect(() => {
     let mounted = true;
     data.listRecords(collection.id)
-      .then(({ records: next }) => mounted && setRecords(next))
-      .catch((cause) => { if (mounted) onLoadFailed(cause); })
+      .then(({ records: next }) => mounted && onLoaded(next))
+      .catch((cause) => { if (mounted) setLoadError(describeCmsError(cause) || "Try again shortly."); })
       .finally(() => mounted && setIsLoading(false));
     return () => { mounted = false; };
-  }, [collection.id, data]);
+  }, [attempt, collection.id, data]);
 
   useEffect(() => {
     if (draft || !focusRecordId || isLoading) return;
@@ -142,24 +151,16 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
   // Opening a rule lands on the editor's heading, like a record in the workspace.
   const focusIntent = useRef<"heading" | "title" | null>(null);
 
-  function selectRecord(id: string) {
-    const record = records.find((item) => item.id === id) ?? null;
-    focusIntent.current = record ? "heading" : null;
+  function selectRecord(id: string, available = records) {
+    const record = available.find((item) => item.id === id);
+    if (!record) {
+      showListError("Redirect unavailable", "It may have been deleted. Check the redirect list.");
+      return;
+    }
+    focusIntent.current = "heading";
     setDraft(record);
     setSaved(record);
     resetFeedback();
-  }
-
-  async function refresh() {
-    setIsLoading(true);
-    clearListError();
-    try {
-      const { records: next } = await data.listRecords(collection.id);
-      setRecords(next);
-    } catch (cause) {
-      showListError(`Couldn't load ${title.toLowerCase()}`, describeCmsError(cause), { label: "Try again", run: () => void refresh() });
-    }
-    finally { setIsLoading(false); }
   }
 
   async function createRecord() {
@@ -341,6 +342,24 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
   );
   const toggleSelectionMode = () => { setSelectionMode((current) => !current); setSelectedIds(new Set()); };
 
+  if (isLoading || loadError) {
+    return (
+      <section aria-label={title} className="grid flex-1 place-items-center p-8 text-center">
+        <CollectionLoadState
+          description={loadError ?? ""}
+          loading={isLoading}
+          onRetry={() => {
+            setLoadError(null);
+            setIsLoading(true);
+            setAttempt(current => current + 1);
+          }}
+          status={`Loading ${title.toLowerCase()}…`}
+          title={`We couldn’t load ${title.toLowerCase()}`}
+        />
+      </section>
+    );
+  }
+
   return (
     <>
       {draft ? (
@@ -424,6 +443,7 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
           />
           <footer className="flex h-7 shrink-0 items-center border-t border-cms-line px-3 text-ui tabular-nums text-cms-subtle">
             {filteredRecords.length === records.length ? `${records.length} records` : `${filteredRecords.length} of ${records.length} records`}
+            {collection.id === "redirect-rules" ? <span className="ml-auto">Changes go live on the next rebuild.</span> : null}
           </footer>
         </section>
       )}
@@ -433,6 +453,6 @@ export function CollectionSettingsView({ collection, downloadName, newLabel, onD
   );
 }
 
-export function RedirectSettingsView(props: Pick<Props, "collection" | "onDirtyChange" | "onSaved">) {
+export function RedirectSettingsView(props: Pick<Props, "collection" | "initialRecordId" | "onDirtyChange" | "onSaved">) {
   return <CollectionSettingsView {...props} downloadName="redirect-rules.csv" newLabel="redirect" title="Redirects" />;
 }

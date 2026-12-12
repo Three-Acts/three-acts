@@ -51,10 +51,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Read the API version used to build Authoring
+        id: platform
+        run: |
+          revision=$(jq -er '.apiRevision | select(test("^[0-9a-f]{40}$"))' platform-release.json)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: Three-Acts/three-acts-api
-          ref: ${{ inputs.api_ref || vars.THREE_ACTS_API_REF || 'main' }}
+          ref: ${{ inputs.api_ref || vars.THREE_ACTS_API_REF || steps.platform.outputs.revision }}
           path: .integration-api
           persist-credentials: false
       - name: Resolve the API root
@@ -87,7 +92,7 @@ jobs:
           (
             cd "$PLATFORM_API_DIR"
             PORT=5195 THREE_ACTS_SKIP_LOCAL_ENV=1 PLATFORM_FEATURES=auth,commerce,forms,analytics CMS_DATA_BACKEND=file CMS_STORAGE_BACKEND=file CMS_DATA_DIR="$RUNNER_TEMP/cms-data" \
-              PUBLISH_TOKEN=local CMS_AUTH_MODE=open nohup npm run dev
+              PUBLISH_TOKEN=local CMS_AUTH_MODE=open CMS_ADMINS=suite@example.test nohup npm run dev
           ) > "$CMS_AUDIT_OUT/api.log" 2>&1 &
           VITE_CMS_BACKEND=rest API_ORIGIN="$API_URL" nohup npm run dev -- --port 5194 --strictPort > "$CMS_AUDIT_OUT/source.log" 2>&1 &
           for ((attempt = 0; attempt < 60; attempt++)); do

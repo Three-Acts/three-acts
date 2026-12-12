@@ -55,6 +55,9 @@ async function loadSiteFeatures(api: ApiFetch, signal: AbortSignal): Promise<Cms
     if (managesAnalytics !== undefined && typeof managesAnalytics !== "boolean") {
       throw new Error("The API returned an invalid analytics management capability.");
     }
+    if (operations !== undefined && typeof operations !== "boolean") {
+      throw new Error("The API returned an invalid operations capability.");
+    }
     return { features: SITE_FEATURES.filter((feature) => features.includes(feature)), managesShopAccounts, managesAnalytics, operations };
   } catch (error) {
     // Older hosted deployments can return a platform 404 outside the API envelope.
@@ -76,7 +79,7 @@ export type ResolvedCmsBackend = {
   adoptSession: (session: Session) => void;
   agency: AgencyClient;
   listWorkspaces: (signal: AbortSignal) => Promise<ClientWorkspace[]>;
-  openSite: (workspace: ClientWorkspace, site: ClientSite, editorId: string) => WorkspaceConnection;
+  openSite: (workspace: Pick<ClientWorkspace, "key">, site: Pick<ClientSite, "slug">, editorId: string) => WorkspaceConnection;
 };
 
 const toClientWorkspace = ({ key, slug, name, sites, projects, siteUrl, previewImageUrl }: WorkspaceSummary): ClientWorkspace => ({

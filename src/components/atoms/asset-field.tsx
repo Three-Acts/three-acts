@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { MediaFileOption } from "../../lib/media-files";
 import { FileTextIcon, FilmStripIcon, ImageIcon } from "@phosphor-icons/react";
 import { getAssetMeta } from "./asset-meta";
 import { AssetTile, rejectedNoteId } from "./asset-tile";
@@ -74,6 +75,7 @@ type AssetControlProps = {
   isUploading: boolean;
   /** The field's label, so Replace and Delete name their object ("Delete attachment file"). */
   label?: string;
+  loadFiles?: () => Promise<MediaFileOption[]>;
   onClear: () => void;
   onFile: (file: File) => void;
   value: string;
@@ -81,7 +83,21 @@ type AssetControlProps = {
 };
 
 /** Webflow-style asset picker: a drop zone when empty, a preview card with actions once a file is set. */
-export function AssetControl({ accept, inputId, isUploading, label, onClear, onFile, value, readOnly }: AssetControlProps) {
+export function AssetControl({ accept, inputId, isUploading, label, loadFiles, onClear, onFile, value, readOnly }: AssetControlProps) {
+  const uploaded = getAssetMeta(value);
+  const [linked, setLinked] = useState<{ load: typeof loadFiles; file: MediaFileOption }>();
+  useEffect(() => {
+    if (!loadFiles || !value || uploaded) return;
+    let active = true;
+    void loadFiles().then((files) => {
+      const file = files.find((option) => option.href === value);
+      if (active) setLinked(file ? { load: loadFiles, file } : undefined);
+    }).catch(() => {
+      // Missing library access must never prevent opening the saved URL.
+      if (active) setLinked(undefined);
+    });
+    return () => { active = false; };
+  }, [loadFiles, uploaded, value]);
   const [hasRejectedFile, setHasRejectedFile] = useState(false);
   const [mediaFailed, setMediaFailed] = useState(false);
   const [naturalSize, setNaturalSize] = useState<{ width: number; height: number } | null>(null);
@@ -133,13 +149,13 @@ export function AssetControl({ accept, inputId, isUploading, label, onClear, onF
   }
 
   const kind = kindFromUrl(value, accept);
-  const meta = getAssetMeta(value);
+  const meta = uploaded ?? (linked && linked.load === loadFiles && linked.file.href === value ? linked.file : undefined);
   const fileName = fileNameFromMedia({ src: value, fileName: meta?.fileName });
   const dimensionLabel = kind === "image" && naturalSize ? `${naturalSize.width} × ${naturalSize.height}` : null;
   const detailLabel = mediaMetaLine(fileName, meta?.size, undefined, dimensionLabel);
 
   return (
-    <div className="grid gap-1.5">
+    <div className="grid min-w-0 self-start gap-1.5">
       <AssetTile.Root label={fileName}>
         <AssetTile.Preview>
           {kind === "image" && !mediaFailed ? (
@@ -168,7 +184,7 @@ export function AssetControl({ accept, inputId, isUploading, label, onClear, onF
           )}
         </AssetTile.Preview>
         <AssetTile.Details>
-          <div className="min-w-0 px-0.5">
+          <div className="min-w-0 px-0.5" title={fileName}>
             <AssetTile.Title>{fileName}</AssetTile.Title>
             {detailLabel ? <AssetTile.Meta>{detailLabel}</AssetTile.Meta> : null}
           </div>

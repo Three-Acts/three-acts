@@ -48,24 +48,26 @@ async page => {
     const header = p.locator('header').first();
     const picker = header.getByRole('combobox', { name: 'Preview page' });
     const refresh = header.getByRole('button', { name: 'Refresh preview' });
-    const checkBar = async () => {
+    const checkBar = async expectedWidth => {
       const [bar, select, icon, canvas] = await Promise.all([header, picker, refresh, p.locator('iframe')].map(item => item.boundingBox()));
+      const innerWidth = await frame.locator('html').evaluate(() => window.innerWidth);
+      check(canvas.width === expectedWidth && innerWidth === expectedWidth, 'website media queries see the selected ' + expectedWidth + 'px viewport');
       check(bar.height === 40 && canvas.y === bar.y + bar.height, 'preview starts immediately below the 40px top bar');
       check(Math.abs((select.x + icon.x + icon.width) / 2 - bar.width / 2) < 1 && select.y === icon.y, 'page picker and refresh share the centre of the top bar');
     };
-    await checkBar();
+    await checkBar(1280);
     await p.screenshot({ path: env.out + '/draft-desktop.png' });
     await p.getByLabel('Tablet, 768 px', { exact: true }).first().click();
     await p.locator('iframe[title$="768 px"]').waitFor();
-    await checkBar();
+    await checkBar(768);
     await p.screenshot({ path: env.out + '/draft-tablet.png' });
     await p.getByLabel('Mobile, 390 px', { exact: true }).first().click({ timeout: 4000 });
     await p.locator('iframe[title$="390 px"]').waitFor();
     check(requests.length === 1, 'resizes without rebuilding the preview');
-    await checkBar();
+    await checkBar(390);
     await p.screenshot({ path: env.out + '/draft-mobile.png' });
     await p.setViewportSize({ width: 1024, height: 800 });
-    await checkBar();
+    await checkBar(390);
     check((await picker.innerText()).trim() === title, 'picker shows the working record title instead of the route');
     check(await picker.getByRole('img', { name: 'CMS item' }).count() === 1 &&
       await picker.getByRole('img', { name: 'Unpublished' }).count() === 1, 'the new CMS item and its unpublished state use separate accessible icons');

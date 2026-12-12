@@ -1,5 +1,5 @@
 import { CaretUpDownIcon, CheckIcon } from "@phosphor-icons/react";
-import { Fragment, useRef, type ReactNode } from "react";
+import { Fragment, useRef, type ReactNode, type RefObject } from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "../../lib/class-names";
 import { ScrollArea } from "./scroll-area";
@@ -26,6 +26,7 @@ export type SelectOption = {
 type SelectProps = {
   /** Accessible name when no surrounding `FormField` label names the trigger. */
   ariaLabel?: string;
+  triggerRef?: RefObject<HTMLButtonElement | null>;
   autoFocus?: boolean;
   /**
    * Borderless trigger for use inside `inputFrameClass` beside adornments
@@ -64,8 +65,9 @@ function groupRuns(options: SelectOption[]) {
 }
 
 // Base UI Select associates itself with a surrounding Field label automatically.
-export function Select({ ariaLabel, autoFocus, bare, className, compactPopup, disabled, onValueChange, options, popupHeader, renderValue, size = "md", value }: SelectProps) {
-  const triggerRef = useRef<HTMLButtonElement>(null);
+export function Select({ ariaLabel, autoFocus, bare, className, compactPopup, disabled, onValueChange, options, popupHeader, renderValue, size = "md", triggerRef: externalRef, value }: SelectProps) {
+  const internalRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = externalRef ?? internalRef;
   const actionsRef = useRef<BaseSelect.Root.Actions>(null);
   const described = options.some((option) => option.description);
   const optionRows = groupRuns(options).map((run) => {
@@ -73,7 +75,7 @@ export function Select({ ariaLabel, autoFocus, bare, className, compactPopup, di
       <BaseSelect.Item
         className={cn(
           "flex cursor-default justify-between gap-2 rounded-cms-sm px-2 outline-none data-highlighted:bg-cms-raised",
-          compactPopup && "data-selected:bg-cms-raised",
+          compactPopup && "data-selected:bg-cms-raised focus-visible:outline-solid focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-cms-pending",
           option.description ? "items-start py-2" : "items-center py-1.5",
           compactPopup && !option.description && "h-control-sm py-0"
         )}
@@ -101,7 +103,13 @@ export function Select({ ariaLabel, autoFocus, bare, className, compactPopup, di
     ));
     return run.group === undefined ? <Fragment key={`run-${run.items[0]?.index}`}>{items}</Fragment> : (
       <BaseSelect.Group className="not-first:mt-1 not-first:border-t not-first:border-cms-line not-first:pt-1" key={`group-${run.items[0]?.index}`}>
-        <BaseSelect.GroupLabel className="px-2 pb-1 pt-1.5 text-micro font-medium uppercase tracking-label text-cms-subtle">{run.group}</BaseSelect.GroupLabel>
+        <BaseSelect.GroupLabel
+          className={cn("px-2 pb-1 pt-1.5 text-micro font-medium uppercase tracking-label text-cms-subtle",
+            compactPopup && "sticky top-0 z-1 truncate bg-cms-surface")}
+          title={compactPopup ? run.group : undefined}
+        >
+          {run.group}
+        </BaseSelect.GroupLabel>
         {items}
       </BaseSelect.Group>
     );
@@ -179,7 +187,12 @@ export function Select({ ariaLabel, autoFocus, bare, className, compactPopup, di
             {compactPopup ? (
               <ScrollArea
                 className="w-full max-h-[calc(min(18rem,var(--available-height))-0.5rem)]"
-                viewportClassName="max-h-[calc(min(18rem,var(--available-height))-0.5rem)] overscroll-contain scroll-py-0.75 py-0.75"
+                viewportClassName={cn(
+                  "max-h-[calc(min(18rem,var(--available-height))-0.5rem)] overscroll-contain scroll-py-0.75 pr-2",
+                  // Leave the sticky heading and a small gutter clear when
+                  // keyboard navigation scrolls the focused option into view.
+                  options.some(option => option.group) && "scroll-pt-7"
+                )}
               >
                 {optionRows}
               </ScrollArea>

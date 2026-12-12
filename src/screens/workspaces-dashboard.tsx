@@ -9,6 +9,7 @@ import type { ClientSite, ClientWorkspace } from "../cms/resolve-backend";
 import { SETTINGS_PATH, TEAM_PATH, WORKSPACES_PATH, sitePath, workspacePath, workspaceTabPath, type WorkspaceTab } from "../cms/workspace-paths";
 import { Button, ConfirmDialog } from "../components/atoms";
 import { SiteFeaturesDialog } from "../components/dashboard/site-features-dialog";
+import { ProjectSharing } from "../components/dashboard/project-sharing";
 import {
   CardMenu,
   DashboardAccountMenu,
@@ -75,6 +76,7 @@ type DashboardProps = {
   notice?: DashboardNotice;
   onNoticeShown: () => void;
   onRetry: () => void;
+  refreshFailed?: boolean;
   onSignOut: () => Promise<void>;
   /** Applies a change the API confirmed to the loaded directory. */
   updateWorkspaces: (change: (workspaces: DirectoryWorkspace[]) => DirectoryWorkspace[]) => void;
@@ -99,25 +101,42 @@ function matches(query: string, ...terms: (string | undefined)[]): boolean {
 }
 
 /** The workspaces dashboard and, inside a client workspace, its sites. */
-export function WorkspacesDashboard({ agency, directory, navigate, notice, onLeaveGuard, onNoticeShown, onRetry, onSignOut, tab, updateWorkspaces, user, workspaceSlug, workspaceTab }: DashboardProps) {
-  const { toast, settled, failure, failed: actionFailed } = useActionToasts();
-  const invitationToasts = useInvitationToasts();
+export function WorkspacesDashboard({ agency, directory, navigate, notice, onLeaveGuard, onNoticeShown, onRetry, onSignOut, refreshFailed, tab, updateWorkspaces, user, workspaceSlug, workspaceTab }: DashboardProps) {
   const me = directory.me;
+  const workspaces = useMemo(
+    () => directory.status === "ready" ? [...directory.workspaces].sort((a, b) => byName.compare(a.name, b.name)) : [],
+    [directory]
+  );
+  const workspace = workspaceSlug ? workspaces.find(({ slug }) => slug === workspaceSlug) : undefined;
+  const canCreateWorkspace = Boolean(me?.capabilities.manageWorkspaces);
+  const canAddSiteHere = Boolean(workspace?.capabilities.manageSites);
+  const retryScope = JSON.stringify([canCreateWorkspace, workspace?.key, workspaces.map(({ key, capabilities }) => [key, capabilities])]);
+  const { toast, settled, failure, failed: actionFailed } = useActionToasts(retryScope);
+  const invitationToasts = useInvitationToasts(agency, Boolean(workspace?.capabilities.invite));
   const [unread, setUnread] = useState(me?.unreadNotifications ?? 0);
   const [query, setQuery] = useState("");
   const [view, setView] = useState<DirectoryView>(storedView);
-  const newWorkspace = useDialog();
-  const newSite = useDialog<string>();
-  const newProject = useDialog();
-  const renameProject = useDialog<{ key: string; name: string }>();
-  const inviteDialog = useDialog();
+  const newWorkspace = useDialog(canCreateWorkspace);
+  const newSite = useDialog<string>(canAddSiteHere);
+  const newProject = useDialog(canAddSiteHere);
+  const renameProject = useDialog<{ key: string; name: string }>(canAddSiteHere);
+  const inviteDialog = useDialog(Boolean(workspace?.capabilities.invite));
   const renameDialog = useDialog<DirectoryWorkspace>();
   const deleteDialog = useDialog<DirectoryWorkspace>();
-  const removeDialog = useDialog<ClientSite>();
-  const featureDialog = useDialog<{ workspaceKey: string; site: ClientSite }>();
-  const renaming = renameDialog.subject;
-  const deleting = deleteDialog.subject;
+  const removeDialog = useDialog<ClientSite>(canAddSiteHere);
+  const featureDialog = useDialog<{ workspaceKey: string; site: ClientSite }>(canAddSiteHere);
+  const renaming = workspaces.find(({ key }) => key === renameDialog.subject?.key);
+  const deleting = workspaces.find(({ key }) => key === deleteDialog.subject?.key);
+  if (renameDialog.open && !renaming?.capabilities.editSettings) renameDialog.hide();
+  if (deleteDialog.open && !deleting?.capabilities.delete) deleteDialog.hide();
   const removing = removeDialog.subject;
+
+  const retryFocused = useRef(false);
+  useEffect(() => {
+    if (refreshFailed || !retryFocused.current) return;
+    retryFocused.current = false;
+    if (document.activeElement === document.body) document.querySelector<HTMLElement>("main h1")?.focus();
+  }, [refreshFailed]);
 
   // Fresh data from the server resets the unread count; opening another workspace clears the search.
   const [unreadFrom, setUnreadFrom] = useState(me);
@@ -132,7 +151,6 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
   }
   // A site's switcher sends "New site" here as `#new-site`: open the dialog once
   // the workspace has loaded, and drop the hash so a reload doesn't reopen it.
-  const canAddSiteHere = Boolean(workspaceSlug && directory.status === "ready" && directory.workspaces.find(({ slug }) => slug === workspaceSlug)?.capabilities.manageSites);
   const showNewSite = newSite.show;
   useEffect(() => {
     if (window.location.hash !== "#new-site" || directory.status !== "ready") return;
@@ -167,14 +185,8 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
     }
   }
 
-  const workspaces = useMemo(
-    () => directory.status === "ready" ? [...directory.workspaces].sort((a, b) => byName.compare(a.name, b.name)) : [],
-    [directory]
-  );
-  const workspace = workspaceSlug ? workspaces.find(({ slug }) => slug === workspaceSlug) : undefined;
   const loading = directory.status === "loading";
   const failed = directory.status === "error";
-  const canCreateWorkspace = Boolean(me?.capabilities.manageWorkspaces);
 
   const replace = (next: DirectoryWorkspace) => updateWorkspaces((current) => current.map((item) => item.key === next.key ? { ...item, ...next } : item));
 
@@ -189,8 +201,8 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
         navigate(WORKSPACES_PATH, { replace: true });
       }
       toast.push({ tone: "success", title: `${target.name} deleted`, duration: 5000 });
-    } catch {
-      failure(`${target.name} couldn’t be deleted`, () => void deleteWorkspace(target));
+    } catch (error) {
+      actionFailed(`${target.name} couldn’t be deleted`, error, () => void deleteWorkspace(target));
     }
   }
 
@@ -199,8 +211,8 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       replace(await agency.removeSite(target.key, site.slug));
       settled(`${site.name} couldn’t be removed`);
       toast.push({ tone: "success", title: `${site.name} removed`, duration: 5000 });
-    } catch {
-      failure(`${site.name} couldn’t be removed`, () => void removeSite(target, site));
+    } catch (error) {
+      actionFailed(`${site.name} couldn’t be removed`, error, () => void removeSite(target, site));
     }
   }
 
@@ -268,7 +280,7 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
         agency={agency}
         key={workspace.key}
         navigate={navigate}
-        onMemberCount={(memberCount) => replace({ ...workspace, memberCount })}
+        onMemberCount={(memberCount) => updateWorkspaces((current) => current.map((item) => item.key === workspace.key ? { ...item, memberCount } : item))}
         workspace={workspace}
       />
     ) : (
@@ -339,9 +351,14 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="m-0 text-ui-lg font-semibold">{project.name}</h2>
                   {canManageProjects ? (
-                    <Button aria-label={`Rename project ${project.name}`} className="px-2" onClick={() => renameProject.show(project)}>
-                      <PencilLineIcon aria-hidden="true" size={13} />Rename
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      {project.sharing && agency.projectSharing ? (
+                        <ProjectSharing key={workspace.key} load={agency.projectSharing} project={project} workspace={workspace} />
+                      ) : null}
+                      <Button aria-label={`Rename project ${project.name}`} className="px-2" onClick={() => renameProject.show(project)}>
+                        <PencilLineIcon aria-hidden="true" size={13} />Rename
+                      </Button>
+                    </div>
                   ) : null}
                 </div>
               ) : showStandaloneHeading ? <h2 className="m-0 text-ui-lg font-semibold">Standalone sites</h2> : null}
@@ -449,7 +466,15 @@ export function WorkspacesDashboard({ agency, directory, navigate, notice, onLea
       {topBar}
       <main className="min-h-0 flex-1 overflow-y-auto">
         {/* Content-box sizing: the 1030px cap excludes the padding, and auto width keeps it inside narrow screens. */}
-        <div className="mx-auto flex max-w-directory flex-col gap-6 px-6 py-12 box-content">{content}</div>
+        <div className="mx-auto flex max-w-directory flex-col gap-6 px-6 py-12 box-content">
+          {refreshFailed ? (
+            <div className="flex items-center gap-3 text-ui text-cms-muted" role="alert">
+              We couldn’t check your current access.
+              <Button data-access-retry="" onClick={onRetry} onFocus={() => { retryFocused.current = true; }}>Try again</Button>
+            </div>
+          ) : null}
+          {content}
+        </div>
       </main>
 
       <NewWorkspaceDialog

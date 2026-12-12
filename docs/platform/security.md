@@ -20,6 +20,28 @@ Send the immutable workspace key in `X-Workspace` and the site slug in `X-Site`.
 
 Use a per-request server SDK client and carry only the current request's session. Store provider credentials, service keys, session-signing secrets and deployment hooks in the API environment. Keep credentials, tokens, personal information and storage links out of analytics and diagnostics. [HTTP contract](https://github.com/Three-Acts/three-acts-api/blob/main/docs/http-contract.md) · [Session implementation](https://github.com/Three-Acts/three-acts-api/blob/main/src/services/auth/sessions.ts)
 
+## Form submission access
+
+Grant site access first. Enabling the site's forms accepts public enquiries. Private inbox access is separate.
+
+| Team member | What they can do in Forms |
+| --- | --- |
+| Copy editor | Edit site content. The inbox and submission counts stay hidden. |
+| Responder | Read submissions and their briefs, copy the email address, reply, and mark messages read for the whole team. |
+| Site administrator | All responder actions plus CSV export, backup, restore and deletion, including attached briefs. |
+
+Agency owners and administrators, and workspace administrators, manage submissions by role. For environment-managed sites list the operators in `CMS_ADMINS`. Add responders to the site's comma-separated `FORM_RESPONDERS` email list. Use the normal site prefix for both settings, for example `WORKSPACE_STUDIO__SITE_LAUNCH_FORM_RESPONDERS`. A responder must retain workspace membership. Scope applies to local workspaces too. The standalone local development identity and mock fixtures can manage submissions.
+
+The API checks current permissions for direct links and before each built-in export. Source refreshes the inbox on return to the window and after permission refusals. Any authorised reader can still copy information they see. Downloaded files cannot be revoked. Private PDF briefs are excluded from backups.
+
+### Optional unread queue and responder alerts
+
+After applying the form permissions migration, configure `FORM_INBOX` on the API for the selected site. For example, `{"contact":true,"inquiry":"reply@example.org"}` adds new contact and inquiry submissions to the shared unread queue. Only inquiry sends an email, using the existing email provider and trusted `CMS_ORIGIN`. Pick a current responder or administrator in that workspace. The alert includes only a sign-in link to the submission. The first committed insert makes at most one delivery attempt. A failed delivery leaves the submission in the queue. Restores and retries do not send alerts. Remove the setting to stop adding new alerts.
+
+### Permission wording and requests
+
+Built-in forms send `formRevision` with a boolean checkbox choice. `contact-v1` and `inquiry-v1` cover storing details to reply. `newsletter-v1` covers optional product and release news. A newsletter submission is a signup request. Neither the receipt nor the `newsletter_signup_requested` event confirms enrolment. The exported `replyConsent` and `marketingConsent` columns distinguish `yes`, `no` and `unconfirmed`. Historical checkboxes have no confirmed purpose. Never infer marketing permission from a signup request, a legacy flag, a configured answer or a lead score. Only a recorded marketing choice of `yes` can qualify for that use. There is no automated campaign enrolment in this flow.
+
 ## Approved project sharing
 
 ### Published editorial collections

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Form } from "@base-ui/react/form";
-import type { SignInCredentials } from "@three-acts/sdk/auth";
+import { authApiPaths, type SignInCredentials } from "@three-acts/sdk/auth";
+import { apiFetch } from "../lib/api-client";
 import wordmark from "../assets/sign-in-wordmark.svg";
 import { Button, FormField, Input, Logo } from "../components/atoms";
 
@@ -23,26 +24,32 @@ export function LoginLoadingScreen({ label = "Loading your session…" }: { labe
 export function LoginScreen({
   error,
   isLoading,
+  resume = false,
   onSignIn
 }: {
   error?: string | null;
   isLoading: boolean;
+  resume?: boolean;
   onSignIn: (credentials: SignInCredentials) => void | Promise<void>;
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [recover, setRecover] = useState(false);
+  if (recover) return <RecoveryRequest email={email} onBack={(address) => { setEmail(address); setRecover(false); }} />;
 
   return (
     <AuthLayout labelledBy="sign-in-heading">
-      <h2 className="m-0 text-ui-lg font-semibold" id="sign-in-heading">Welcome back</h2>
+      <h2 className="m-0 text-ui-lg font-semibold" id="sign-in-heading">{resume ? "Sign in to continue editing" : "Welcome back"}</h2>
       <p className="mb-6 mt-1.5 text-ui text-cms-muted">
-        Sign in with the email address and password provided by your workspace administrator.
+        {resume ? "Your session ended. Use the same account to return to your changes. Signing in as another editor discards them." :
+          "Sign in with the email address and password provided by your workspace administrator."}
       </p>
       {/* Base UI validates required fields and focuses the first error on submit. */}
       <Form className="grid" onFormSubmit={() => void onSignIn({ email, password })}>
         <FormField label="Email" messages={{ valueMissing: "Enter your email address.", typeMismatch: "Enter a full email address, like name@studio.com." }} required>
           <Input
             autoComplete="email"
+            autoFocus
             className={invalidFieldRing}
             onChange={(event) => setEmail(event.target.value)}
             required
@@ -60,6 +67,9 @@ export function LoginScreen({
             value={password}
           />
         </FormField>
+        <Button className="-mt-2 mb-2 justify-self-end" disabled={isLoading} onClick={() => { setPassword(""); setRecover(true); }} variant="ghost">
+          Forgot password?
+        </Button>
         <Button className="mt-2 w-full" disabled={isLoading} size="md" type="submit" variant="primary">
           {isLoading ? "Signing in…" : "Log in"}
         </Button>
@@ -69,6 +79,49 @@ export function LoginScreen({
           {error}
         </p>
       ) : null}
+    </AuthLayout>
+  );
+}
+
+export function RecoveryRequest({ email, onBack, invitation = false }: { email: string; onBack: (address: string) => void; invitation?: boolean }) {
+  const [address, setAddress] = useState(email);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+  async function request() {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await apiFetch(authApiPaths.requestEditorReset(), { method: "POST", body: JSON.stringify({ email: address }) });
+      setSent(true);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Couldn’t request a link. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <AuthLayout labelledBy="recovery-heading">
+      <h2 className="m-0 text-ui-lg font-semibold" id="recovery-heading">{sent ? "Check your email" : "Reset your editor password"}</h2>
+      <p className="mb-6 mt-1.5 text-ui text-cms-muted" role="status">
+        {sent ? "If this email has an editor password, you’ll receive a link that works once for one hour. Check your spam folder or contact your administrator if it doesn’t arrive." :
+          "Request a link to choose a new password. Keep this tab open so you can return here afterwards."}
+        {invitation && " You’ll still need to accept this invitation."}
+      </p>
+      {!sent && (
+        <Form className="grid" onFormSubmit={() => void request()}>
+          <FormField label="Editor email" messages={{ valueMissing: "Enter your email address.", typeMismatch: "Enter a valid email address." }} required>
+            <Input autoComplete="email" autoFocus className={invalidFieldRing} onChange={(event) => setAddress(event.target.value)}
+              readOnly={invitation || busy} required type="email" value={address} />
+          </FormField>
+          <Button disabled={busy} size="md" type="submit" variant="primary">{busy ? "Requesting link…" : "Email me a reset link"}</Button>
+        </Form>
+      )}
+      {error && <p className="mt-3 text-ui text-cms-danger" role="alert">{error}</p>}
+      <Button autoFocus={sent} key={sent ? "done" : "back"} className="mt-3 w-full" disabled={busy} onClick={() => onBack(address)}>
+        Back to {invitation ? "invitation" : "sign-in"}
+      </Button>
     </AuthLayout>
   );
 }

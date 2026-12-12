@@ -11,7 +11,7 @@ import {
   replyHref,
   submissionsTitle
 } from "../src/components/forms/submissions.ts";
-import { countPeople, deletePeopleCopy, emailAction, toPersonRecord, viewPeople } from "../src/components/people/people.ts";
+import { countPeople, deletePeopleCopy, emailAction, refreshPeopleExport, toPersonRecord, viewPeople } from "../src/components/people/people.ts";
 import { seedPeople } from "../src/cms/mock-people.ts";
 import { cloneSeedCollections } from "@three-acts/authoring/cms/seed";
 
@@ -83,7 +83,27 @@ describe("people", () => {
     assert.equal(row.values.signIn, "—");
     assert.equal(row.values.lastSignedIn, "Never");
     assert.equal(deletePeopleCopy([list[0]]).confirmLabel, "Delete account");
-    assert.equal(deletePeopleCopy(list).title, "Delete 4 people?");
+    assert.equal(deletePeopleCopy(list).title, "Delete 4 logins?");
+    assert.match(deletePeopleCopy([list[0]]).description, /customer profile, form submissions and orders stay on file/);
+    assert.match(deletePeopleCopy(list).description, /Customer profiles, form submissions and orders stay on file/);
+  });
+
+  it("checks authority for every export and refuses to widen a selection or fall back to stale data", async () => {
+    const view = { filter: "active", query: "", sort: "name-asc" } as const;
+    const requested = ["a"];
+    const fresh = { ...list[0], name: "Updated name" };
+    let calls = 0;
+    const adapter = {
+      async listPeople() {
+        if (++calls === 1) return [list[1], fresh];
+        if (calls === 2) return [list[1], { ...fresh, status: "disabled" as const }];
+        throw Object.assign(new Error("Access revoked"), { code: "forbidden" });
+      }
+    };
+    assert.deepEqual((await refreshPeopleExport(adapter, requested, view)).records, [fresh]);
+    assert.equal((await refreshPeopleExport(adapter, requested, view)).records, null);
+    await assert.rejects(refreshPeopleExport(adapter, requested, view), { code: "forbidden" });
+    assert.equal(calls, 3);
   });
 
   it("seeds the mock's people from the shop's customers", () => {

@@ -11,6 +11,7 @@ type CmsBackendConnection = {
   apiFetch: ApiFetch;
   site?: ClientSite;
   workspace?: ClientWorkspace;
+  onSiteAddress?: (origin: string | null) => void;
 };
 
 const CmsBackendContext = createContext<CmsBackendConnection | null>(null);
@@ -19,16 +20,22 @@ export function CmsBackendProvider({
   apiFetch = defaultApiFetch,
   backend,
   children,
+  onSiteAddress,
   site,
   workspace
 }: Omit<CmsBackendConnection, "apiFetch"> & { apiFetch?: ApiFetch; children: ReactNode }) {
-  return <CmsBackendContext.Provider value={{ backend, apiFetch, site, workspace }}>{children}</CmsBackendContext.Provider>;
+  return <CmsBackendContext.Provider value={{ backend, apiFetch, site, workspace, onSiteAddress }}>{children}</CmsBackendContext.Provider>;
 }
 
 export function useCmsConnection(): CmsBackendConnection {
   const connection = useContext(CmsBackendContext);
   if (!connection) throw new Error("CMS connection requires CmsBackendProvider.");
   return connection;
+}
+
+/** Standalone controls can still upload when no site library is mounted. */
+export function useOptionalCmsBackend(): CmsBackend | undefined {
+  return useContext(CmsBackendContext)?.backend;
 }
 
 export function useCmsBackend(): CmsBackend {

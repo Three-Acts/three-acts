@@ -15,6 +15,7 @@ export const config: VercelConfig = {
     // The agency's Team and Settings tabs, and where invitation links land.
     routes.rewrite("/team", "/"),
     routes.rewrite("/settings", "/"),
+    routes.rewrite("/editor-password", "/"),
     routes.rewrite("/invitations", "/")
   ]
 };

@@ -18,6 +18,7 @@ export function PrivateAssetsView({ client }: { client: PrivateMediaClient }) {
   const [fileToDelete, setFileToDelete] = useState<PrivateAsset | null>(null);
   const lifetime = useRef<AbortController>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const downloadTrigger = useRef<HTMLButtonElement | null>(null);
 
   function replacePage(result: PrivateAssetPage) {
     if (!result.available) throw new Error("Private files are unavailable for this website.");
@@ -68,7 +69,17 @@ export function PrivateAssetsView({ client }: { client: PrivateMediaClient }) {
     });
   }
 
-  function download(id: string) {
+  useEffect(() => {
+    if (busy) return;
+    const trigger = downloadTrigger.current;
+    downloadTrigger.current = null;
+    // Disabling a focused native button sends focus back to the document.
+    // Leave a deliberate move to another control alone.
+    if (trigger?.isConnected && document.activeElement === document.body) trigger.focus({ preventScroll: true });
+  }, [busy]);
+
+  function download(id: string, trigger: HTMLButtonElement) {
+    if (document.activeElement === trigger) downloadTrigger.current = trigger;
     const token = sessionStore.getToken();
     void perform(async (signal) => {
       const file = await client.getDownload(id, signal);
@@ -118,7 +129,9 @@ export function PrivateAssetsView({ client }: { client: PrivateMediaClient }) {
       }} />
 
       <div className="border-b border-cms-line px-4 py-3 text-ui text-cms-muted">
-        Editors with access to this site can download these files. Maximum 3 MiB per file.
+        {page && (page.downloadAccess === "editors"
+          ? "Signed-in editors with access to this site can download these files."
+          : "Only site administrators can download these files.")} Maximum 3 MiB per file.
       </div>
 
       {problem ? (
@@ -141,7 +154,7 @@ export function PrivateAssetsView({ client }: { client: PrivateMediaClient }) {
                   <div className="truncate text-ui text-cms-text" title={asset.name}>{asset.name}</div>
                   <div className="text-ui text-cms-muted">{formatBytes(asset.size)}</div>
                 </div>
-                <Button aria-label={`Download ${asset.name}`} disabled={disabled} onClick={() => download(asset.id)}>
+                <Button aria-label={`Download ${asset.name}`} disabled={disabled} onClick={(event) => download(asset.id, event.currentTarget)}>
                   <DownloadIcon aria-hidden="true" size={13} />
                   Download
                 </Button>

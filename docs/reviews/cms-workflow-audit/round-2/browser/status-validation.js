@@ -48,7 +48,7 @@ async page => {
     if (!created.ok) throw new Error(JSON.stringify(created));
     fixtureId = created.data.id;
     page.on('request', request => {
-      if (request.method() === 'PUT' && request.url().endsWith(`/records/${fixtureId}`) && (request.postData() || '').includes('"publishStatus":"queued_to_publish"')) queueAttempts.push(Date.now());
+      if (request.method() === 'PUT' && new URL(request.url()).pathname === `/api/cms/collections/articles/records/${fixtureId}` && (request.postData() || '').includes('"publishStatus":"queued_to_publish"')) queueAttempts.push(Date.now());
     });
     await page.reload();
     await page.getByRole('gridcell', { name: title, exact: true }).click();

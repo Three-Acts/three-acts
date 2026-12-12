@@ -5,6 +5,8 @@ import { Counter } from "./counter";
 import { buttonVariants, type ButtonSize, type ButtonVariant } from "./styles";
 
 type ButtonProps = ComponentPropsWithRef<"button"> & {
+  /** Let Base UI preserve existing focus while still blocking activation. */
+  focusableWhenDisabled?: boolean;
   /** A Counter after the label (Figma Show count), e.g. filters applied. Hidden at 0; say it in the label too. */
   count?: number;
   /** Compose the button with a Base UI part, e.g. `<Toolbar.Button />`. */

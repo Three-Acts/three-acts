@@ -1,4 +1,5 @@
-import type { CmsCollectionSummary } from "../../cms/types";
+import type { CmsCollection, CmsCollectionSummary } from "../../cms/types";
+import { hasPublishWorkflow } from "../../lib/records";
 import type { CollectionGroup } from "../workspace/collection-sidebar";
 import type { SiteRailItem } from "./site-rail";
 
@@ -41,6 +42,22 @@ export function collectionArea(collectionId: string): CollectionArea | null {
   if (collectionId === FORM_SUBMISSIONS_ID) return "forms";
   if (OUTSIDE_PANELS.has(collectionId)) return null;
   return "cms";
+}
+
+type RecordDestination =
+  | { area: CollectionArea }
+  | { area: "settings" | "pages"; entry: { recordId: string } | { redirectId: string } };
+
+/** Assets and the publish review link into editors. A redirect ID belongs to the nested list, never the site singleton. */
+export function recordDestination(collection: CmsCollection, recordId: string): RecordDestination | null {
+  if (collection.settingsView === "redirects" && collection.mode === "data") {
+    return { area: "settings", entry: { redirectId: recordId } };
+  }
+  if (!hasPublishWorkflow(collection)) return null;
+  if (collection.settingsView === "pages") return { area: "pages", entry: { recordId } };
+  if (collection.settingsView === "site") return { area: "settings", entry: { recordId } };
+  const area = collectionArea(collection.id);
+  return area && { area };
 }
 
 /** The panel's groups for a collection area, from the registry's groups (settings collections are already left out). */

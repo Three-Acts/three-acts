@@ -47,25 +47,27 @@ const field = "mb-0 w-140 max-w-full";
  */
 export default function AgencySettingsTab({ agency, me, onLeaveGuard }: AgencySettingsTabProps) {
   const formId = useId();
-  const { toast, settled, failed } = useActionToasts();
+  const { toast, settled, failed } = useActionToasts(JSON.stringify(me.capabilities));
   const [state, setState] = useState<SettingsState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [errors, setErrors] = useState<SettingsErrors>({});
   const [saving, setSaving] = useState(false);
   const [leaving, setLeaving] = useState<() => void>();
-  const transfer = useDialog();
+  const transfer = useDialog(me.capabilities.transferOwnership);
   const canEdit = me.capabilities.editSettings;
 
   useEffect(() => {
     let current = true;
     agency.settings().then(
-      (saved) => current && setState({ status: "ready", saved, draft: settingsDraft(saved) }),
-      () => current && setState({ status: "error" })
+      (saved) => current && setState((previous) => previous.status === "ready"
+        ? { ...previous, saved: { ...previous.saved, owner: saved.owner, transferCandidates: saved.transferCandidates } }
+        : { status: "ready", saved, draft: settingsDraft(saved) }),
+      () => current && setState((previous) => previous.status === "ready" ? previous : { status: "error" })
     );
     return () => {
       current = false;
     };
-  }, [agency, attempt]);
+  }, [agency, attempt, me.capabilities.transferOwnership]);
 
   const ready = state.status === "ready" ? state : undefined;
   const changed = ready ? changedFields(ready.draft, ready.saved) : [];
@@ -98,7 +100,7 @@ export default function AgencySettingsTab({ agency, me, onLeaveGuard }: AgencySe
   }
 
   async function save() {
-    if (!ready) return;
+    if (!ready || !canEdit) return;
     const found = validateSettings(ready.draft);
     setErrors(found);
     if (Object.keys(found).length) return;
@@ -130,7 +132,7 @@ export default function AgencySettingsTab({ agency, me, onLeaveGuard }: AgencySe
     : "";
   const locked = !canEdit || saving;
   const lockIcon = canEdit ? undefined : <LockIcon aria-hidden="true" className="shrink-0 text-cms-subtle" size={12} />;
-  const isOwner = Boolean(ready?.saved.transferCandidates);
+  const isOwner = me.capabilities.transferOwnership && Boolean(ready?.saved.transferCandidates);
 
   return (
     <>
@@ -213,7 +215,7 @@ export default function AgencySettingsTab({ agency, me, onLeaveGuard }: AgencySe
         </form>
       )}
 
-      {ready?.saved.transferCandidates ? (
+      {isOwner && ready?.saved.transferCandidates ? (
         <TransferOwnershipDialog
           agencyName={ready.saved.name}
           candidates={ready.saved.transferCandidates}

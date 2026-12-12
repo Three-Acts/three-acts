@@ -5,7 +5,8 @@ import { describeCmsError } from "../../cms/errors";
 import { invalidateReferenceLabels } from "../../hooks/use-reference-labels";
 import { ImportFailedError, type ListImportOptions } from "../../workspace/record-list";
 import { ImportScreen } from "./import-screen";
-import { planCategories, productImport, productRows, storeCurrency, submissionImport, submissionRows } from "./area-imports";
+import { planCategories, productImport, productRows, storeCurrency } from "./area-imports";
+import { SubmissionImport } from "./submission-import";
 
 type Rows = Array<Record<string, CmsRecordValue>>;
 
@@ -25,26 +26,17 @@ const CATEGORIES = "product-categories";
  * form's submissions (into that form, keeping their dates).
  */
 export function CollectionImport({ collection, form, importRecords, onClose }: CollectionImportProps) {
+  // A new article has no previously published addresses to reclaim.
+  const fieldKeys = useMemo(() => collection.id === "articles"
+    ? collection.fields.map(({ key }) => key).filter((key) => key !== "previousSlugs")
+    : undefined, [collection]);
   if (collection.id === "products") return <ProductImport collection={collection} importRecords={importRecords} onClose={onClose} />;
 
   if (collection.id === "form-submissions" && collection.importable) {
-    const setup = submissionImport(form?.label, form?.value);
-    return (
-      <ImportScreen
-        checkRow={setup.checkRow}
-        collection={collection}
-        fieldCopy={setup.fieldCopy}
-        fieldKeys={setup.fieldKeys}
-        intro={setup.intro}
-        noun={setup.noun}
-        onClose={onClose}
-        onImport={(rows) => importRecords(form ? submissionRows(rows, form.value) : rows, { notice: setup.notice })}
-        title={setup.title}
-      />
-    );
+    return <SubmissionImport collection={collection} form={form} importRecords={importRecords} key={form?.value ?? "all"} onClose={onClose} />;
   }
 
-  return <ImportScreen collection={collection} onClose={onClose} onImport={(rows) => importRecords(rows)} />;
+  return <ImportScreen collection={collection} fieldKeys={fieldKeys} onClose={onClose} onImport={(rows) => importRecords(rows)} />;
 }
 
 /**

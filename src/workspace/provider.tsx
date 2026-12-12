@@ -1,5 +1,6 @@
 import { useEffect, useMemo, type ReactNode } from "react";
 import { useCmsConnection } from "../cms/backend-context";
+import { lockInbox } from "./collections";
 import { selectIsDirty } from "./state";
 import { useStoreSelector } from "./store";
 import { createWorkspaceController, WorkspaceContext, type WorkspaceController } from "./controller";
@@ -15,10 +16,21 @@ import { createWorkspaceController, WorkspaceContext, type WorkspaceController }
 export function WorkspaceProvider({ children, controller: injected }: { children: ReactNode; controller?: WorkspaceController }) {
   const { backend, site, workspace } = useCmsConnection();
   const draftScope = workspace && site && site.slug !== "main" ? `${workspace.key}:${site.slug}` : workspace?.key;
-  const controller = useMemo(() => injected ?? createWorkspaceController(backend, draftScope), [backend, injected, draftScope]);
+  const controller = useMemo(() => injected ?? createWorkspaceController(backend, draftScope, {
+    pagedArticles: import.meta.env?.DEV && backend.name === "rest" && new URLSearchParams(window.location.search).get("pagedArticles") === "1"
+  }), [backend, injected, draftScope]);
   const { store, actions } = controller;
 
   useEffect(() => controller.connect(), [controller]);
+
+  useEffect(() => {
+    const onLock = () => {
+      if (store.get().collections.activeId === "form-submissions") actions.session.reset();
+      store.set(lockInbox);
+    };
+    window.addEventListener("editor-session-locked", onLock);
+    return () => window.removeEventListener("editor-session-locked", onLock);
+  }, [actions, store]);
 
   useEffect(() => actions.collections.load(), [actions]);
 

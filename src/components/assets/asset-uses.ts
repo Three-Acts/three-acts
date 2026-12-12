@@ -1,86 +1,6 @@
-import { parseMultipleValue, parseObjectValue, type CmsCollection, type CmsDataAdapter, type CmsField, type CmsRecord } from "../../cms/types";
+import { assetUseSources, findAssetUses, type AssetUse, type CmsCollection, type CmsDataAdapter } from "../../cms/types";
 
-/** One field of one record that points at an asset. */
-export type AssetUse = {
-  assetUrl: string;
-  collectionId: string;
-  collectionLabel: string;
-  recordId: string;
-  recordTitle: string;
-  fieldPath: string;
-  fieldLabel: string;
-};
-
-/** Field types that can hold a file's address. Rich-text links can refer to files too. */
-const FILE_FIELD_TYPES = new Set(["image", "image-gallery", "asset", "file", "video", "link", "richText"]);
-
-function canUseAsset(field: CmsField): boolean {
-  if (field.type === "object") return field.fields.some(canUseAsset);
-  return FILE_FIELD_TYPES.has(field.type) || (field.type === "textarea" && field.format === "rich-text");
-}
-
-/** Collections whose records can point at an asset (the library itself excluded). */
-export function assetUseSources(registry: readonly CmsCollection[]): CmsCollection[] {
-  return registry.filter((collection) => collection.id !== "media-library" && collection.fields.some(canUseAsset));
-}
-
-type AssetFieldUse = Pick<AssetUse, "assetUrl" | "fieldPath" | "fieldLabel">;
-
-function collectFieldUses(
-  fields: readonly CmsField[],
-  values: CmsRecord["values"],
-  urls: readonly string[],
-  uses: Map<string, AssetFieldUse>,
-  parentPath = "",
-  parentLabel = ""
-): void {
-  for (const field of fields.filter(canUseAsset)) {
-    const fieldPath = parentPath ? `${parentPath}.${field.key}` : field.key;
-    const fieldLabel = parentLabel ? `${parentLabel} › ${field.label}` : field.label;
-    const value = values[field.key];
-    if (field.type === "object") {
-      try {
-        const rows = field.cardinality === "multiple" ? parseMultipleValue(value) : [value];
-        for (const row of rows) {
-          try {
-            const item = parseObjectValue(row);
-            if (item) collectFieldUses(field.fields, item.values, urls, uses, fieldPath, fieldLabel);
-          } catch {
-            // Continue scanning readable siblings of an old malformed item.
-          }
-        }
-        continue;
-      } catch {
-        // Retain any recognizable file address in a malformed legacy value.
-      }
-    }
-    if (typeof value !== "string") continue;
-    for (const assetUrl of urls) {
-      if (value.includes(assetUrl)) {
-        uses.set(`${fieldPath}\0${assetUrl}`, { assetUrl, fieldPath, fieldLabel });
-      }
-    }
-  }
-}
-
-/** Finds uses in both working and live values, once per record, field and file. */
-export function findAssetUses(collection: CmsCollection, records: readonly CmsRecord[], urls: readonly string[]): AssetUse[] {
-  const wanted = urls.filter(Boolean);
-  if (wanted.length === 0) return [];
-  return records.flatMap((record) => {
-    const title = collection.titleField ? record.values[collection.titleField] : undefined;
-    const fields = new Map<string, AssetFieldUse>();
-    collectFieldUses(collection.fields, record.values, wanted, fields);
-    if (record.liveValues) collectFieldUses(collection.fields, record.liveValues, wanted, fields);
-    return [...fields.values()].map((field) => ({
-      ...field,
-      collectionId: collection.id,
-      collectionLabel: collection.label,
-      recordId: record.id,
-      recordTitle: (typeof title === "string" && title) || "Untitled"
-    }));
-  });
-}
+export { assetUseSources, findAssetUses, type AssetUse };
 
 export type AssetUseLookup = { uses: AssetUse[]; complete: boolean };
 
@@ -90,12 +10,12 @@ export async function loadAssetUses(
   urls: readonly string[]
 ): Promise<AssetUseLookup> {
   const groups = await Promise.allSettled(assetUseSources(registry).map(async (collection) => {
-    const { records } = await data.listRecords(collection.id);
-    return findAssetUses(collection, records, urls);
+    const { records, total } = await data.listRecords(collection.id);
+    return { uses: findAssetUses(collection, records, urls), complete: records.length >= total };
   }));
   return {
-    uses: groups.flatMap((group) => group.status === "fulfilled" ? group.value : []),
-    complete: groups.every((group) => group.status === "fulfilled")
+    uses: groups.flatMap((group) => group.status === "fulfilled" ? group.value.uses : []),
+    complete: groups.every((group) => group.status === "fulfilled" && group.value.complete)
   };
 }
 

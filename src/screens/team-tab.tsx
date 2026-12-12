@@ -1,9 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowsClockwiseIcon, CopyIcon, GlobeIcon, PencilLineIcon, PlusIcon, TrashIcon, UserCircleIcon } from "@phosphor-icons/react";
-import type { InvitationSent, InvitationView, MeView, TeammateView, TeamView } from "@three-acts/authoring/agency";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { GlobeIcon, PencilLineIcon, PlusIcon, TrashIcon, UserCircleIcon } from "@phosphor-icons/react";
+import type { InvitationSent, InvitationView, MeView, TeammateView } from "@three-acts/authoring/agency";
 import type { AgencyClient } from "../cms/agency-client";
-import { copyText } from "../lib/copy-text";
-import { emailInitials } from "../lib/format";
 import { Button, ConfirmDialog } from "../components/atoms";
 import {
   CardMenu,
@@ -31,9 +29,9 @@ import {
   type AccessWorkspace,
   type RoleMenuAnchor
 } from "../components/dashboard";
-import { relativeTime } from "../components/dashboard/notification-text";
-
-type TeamState = { status: "loading" } | { status: "error" } | { status: "ready"; view: TeamView };
+import { InvitationRow } from "../components/dashboard/invitation-row";
+import { useMemberFocus } from "../components/dashboard/use-member-focus";
+import { useMemberList } from "../components/dashboard/use-member-list";
 
 type TeamTabProps = {
   agency: AgencyClient;
@@ -60,31 +58,21 @@ function matches(query: string, ...terms: (string | undefined)[]) {
  * invite, change roles and access, and remove people; editors only look.
  */
 export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
-  const { toast, settled, failed } = useActionToasts();
-  const invitationToasts = useInvitationToasts();
-  const [team, setTeam] = useState<TeamState>({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
+  const manage = me.capabilities.manageTeam;
+  const { toast, settled, failed } = useActionToasts(String(manage));
+  const invitationToasts = useInvitationToasts(agency, manage);
+  const read = useCallback(() => agency.team(), [agency]);
+  const { state: team, update: setTeam, reload } = useMemberList(read, me);
   const [query, setQuery] = useState("");
-  const invite = useDialog();
-  const access = useDialog<TeammateView>();
-  const remove = useDialog<TeammateView>();
-  const revoke = useDialog<InvitationView>();
+  const invite = useDialog(manage);
+  const access = useDialog<TeammateView>(manage);
+  const remove = useDialog<TeammateView>(manage);
+  const revoke = useDialog<InvitationView>(manage);
   const [roleFor, setRoleFor] = useState<TeammateView>();
   const rows = useRef(new Map<string, { row?: HTMLDivElement | null; role?: HTMLDivElement | null }>());
-  const manage = me.capabilities.manageTeam;
+  if (!manage && roleFor) setRoleFor(undefined);
 
-  useEffect(() => {
-    let current = true;
-    agency.team().then(
-      (view) => current && setTeam({ status: "ready", view }),
-      () => current && setTeam({ status: "error" })
-    );
-    return () => {
-      current = false;
-    };
-  }, [agency, attempt]);
-
-  const view = team.status === "ready" ? team.view : undefined;
+  const view = team.status !== "ready" ? undefined : manage ? team.view : { ...team.view, invitations: undefined };
   const workspaceNames = useMemo(() => new Map(workspaces.map(({ key, name }) => [key, name])), [workspaces]);
 
   /** The picker opens under the role column of the row, aligned with its role. */
@@ -100,14 +88,6 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
       contextElement: rows.current.get(roleFor.id)?.row ?? undefined
     };
   }, [roleFor]);
-
-  async function reload() {
-    try {
-      setTeam({ status: "ready", view: await agency.team() });
-    } catch {
-      // The change went through; the table catches up on the next visit.
-    }
-  }
 
   async function changeRole(person: TeammateView, role: "admin" | "editor") {
     const title = `${person.name}’s role couldn’t be changed`;
@@ -141,21 +121,9 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
       const sent = await agency.resendInvitation(invitation.id);
       settled(title);
       invitationToasts.resent(invitation.email, sent);
-      void reload();
+      reload();
     } catch (error) {
       failed(title, error, () => void resend(invitation));
-    }
-  }
-
-  async function copyInvitationLink(invitation: InvitationView) {
-    const title = "The invitation link couldn’t be copied";
-    try {
-      const link = await agency.invitationLink(invitation.id);
-      settled(title);
-      if (await copyText(link)) toast.push({ tone: "success", title: "Invitation link copied", description: `Only ${invitation.email} can use it.`, duration: 4000 });
-      else toast.push({ tone: "error", emphasis: "tinted", title, description: `Select and copy it: ${link}` });
-    } catch (error) {
-      failed(title, error, () => void copyInvitationLink(invitation));
     }
   }
 
@@ -163,6 +131,7 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
     const title = `The invitation to ${invitation.email} couldn’t be revoked`;
     try {
       await agency.revokeInvitation(invitation.id);
+      invitationToasts.dismissLink(invitation.id);
       settled(title);
       setTeam((current) => current.status === "ready"
         ? { status: "ready", view: { ...current.view, invitations: current.view.invitations?.filter(({ id }) => id !== invitation.id) } }
@@ -182,9 +151,14 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
   const justYou = Boolean(view && view.people.length === 1 && !view.invitations?.length);
   const nothingMatches = Boolean(view && !people.length && !invitations.length);
 
+  const focus = useMemberFocus([
+    ...people.filter((person) => manage && !person.isYou && person.role !== "owner").map((person) => person.id),
+    ...invitations.map((invitation) => invitation.id)
+  ], manage);
+
   // The header's button is text only; the empty state's leads with a plus.
   const inviteButton = (where: "header" | "empty") => (
-    <Button className="px-2" disabled={team.status === "loading"} onClick={() => invite.show()} variant="primary">
+    <Button className="px-2" disabled={team.status === "loading"} onClick={() => invite.show()} ref={where === "header" ? focus.invite : undefined} variant="primary">
       {where === "empty" ? <PlusIcon aria-hidden="true" size={13} /> : null}Invite teammate
     </Button>
   );
@@ -196,15 +170,14 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
         description={teamSummary(view?.agencyName ?? me.agency.name, view)}
         kind="tab"
         search={team.status === "error" || justYou ? undefined : { label: "Find a person", placeholder: "Find a person", query, onQuery: setQuery, disabled: team.status === "loading" }}
+        status={manage ? undefined : "Ask an agency admin to invite people."}
         title="Team"
+        titleRef={focus.heading}
       />
 
       {team.status === "error" ? (
         <EmptyState
-          action={<Button onClick={() => {
-            setTeam({ status: "loading" });
-            setAttempt((count) => count + 1);
-          }}>Try again</Button>}
+          action={<Button onClick={reload}>Try again</Button>}
           description="Check your connection and try again. Nothing you’ve saved is affected."
           icon="warning-circle"
           title="The team couldn’t load"
@@ -227,6 +200,7 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
                           { label: "Remove from team…", icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => remove.show(person) }
                         ]}
                         label={`${person.name} actions`}
+                        triggerRef={focus.trigger(person.id)}
                       />
                     ) : null}
                     detail={teammateWorkspaces(person)}
@@ -247,24 +221,14 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
                 );
               })}
               {invitations.map((invitation) => (
-                <MemberRow
-                  actions={(
-                    <CardMenu
-                      items={[
-                        { label: "Resend invitation", icon: <ArrowsClockwiseIcon aria-hidden="true" size={13} />, onSelect: () => void resend(invitation) },
-                        { label: "Copy invitation link", icon: <CopyIcon aria-hidden="true" size={13} />, onSelect: () => void copyInvitationLink(invitation) },
-                        { label: "Revoke invitation…", icon: <TrashIcon aria-hidden="true" size={13} />, danger: true, onSelect: () => revoke.show(invitation) }
-                      ]}
-                      label={`Invitation to ${invitation.email} actions`}
-                    />
-                  )}
-                  avatar={emailInitials(invitation.email)}
+                <InvitationRow
                   detail={invitationWorkspaces(invitation)}
+                  invitation={invitation}
                   key={invitation.id}
-                  name={invitation.email}
-                  role={roleLabel(invitation.role)}
-                  secondary={invitation.invitedBy ? `Invited by ${invitation.invitedBy.name} · ${relativeTime(invitation.sentAt)}` : `Invited ${relativeTime(invitation.sentAt).toLowerCase()}`}
-                  status={invitation.expired ? { tone: "attention", label: "Expired" } : { tone: "pending", label: "Invited" }}
+                  onCopy={invitationToasts.copyLink}
+                  onResend={resend}
+                  onRevoke={revoke.show}
+                  triggerRef={focus.trigger(invitation.id)}
                 />
               ))}
             </>
@@ -281,24 +245,26 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
         />
       ) : null}
 
-      <RoleMenu
-        anchor={roleAnchor}
-        label={roleFor ? `${roleFor.name}’s role` : "Role"}
-        onClose={() => setRoleFor(undefined)}
-        onSelect={(role) => roleFor && void changeRole(roleFor, role)}
-        open={Boolean(roleFor)}
-        options={roleOptions}
-        value={roleFor?.role === "owner" ? undefined : roleFor?.role}
-      />
+      {manage ? (
+        <RoleMenu
+          anchor={roleAnchor}
+          label={roleFor ? `${roleFor.name}’s role` : "Role"}
+          onClose={() => setRoleFor(undefined)}
+          onSelect={(role) => roleFor && void changeRole(roleFor, role)}
+          open={Boolean(roleFor)}
+          options={roleOptions}
+          value={roleFor?.role === "owner" ? undefined : roleFor?.role}
+        />
+      ) : null}
 
-      {view ? (
+      {manage && view ? (
         <InviteTeammateDialog
           agencyName={view.agencyName}
           invite={async (input) => {
             const sent = await agency.inviteTeammate(input);
             settled(`${input.email} couldn’t be invited`);
             sentToast(input.email, input.role, input.workspaceKeys, sent);
-            void reload();
+            reload();
           }}
           key={`invite-${invite.key}`}
           onClose={invite.hide}
@@ -326,22 +292,26 @@ export function TeamTab({ agency, me, workspaces }: TeamTabProps) {
           workspaces={workspaces}
         />
       ) : null}
-      <ConfirmDialog
-        confirmLabel="Remove from team"
-        description={remove.subject ? removeTeammateCopy(remove.subject) : ""}
-        onConfirm={() => remove.subject && void removeTeammate(remove.subject)}
-        onOpenChange={(open) => !open && remove.hide()}
-        open={remove.open}
-        title={`Remove ${remove.subject?.name ?? "them"} from the team?`}
-      />
-      <ConfirmDialog
-        confirmLabel="Revoke invitation"
-        description="Their link stops working straight away. You can invite them again later."
-        onConfirm={() => revoke.subject && void revokeInvitation(revoke.subject)}
-        onOpenChange={(open) => !open && revoke.hide()}
-        open={revoke.open}
-        title={`Revoke the invitation to ${revoke.subject?.email ?? "them"}?`}
-      />
+      {manage ? (
+        <ConfirmDialog
+          confirmLabel="Remove from team"
+          description={remove.subject ? removeTeammateCopy(remove.subject) : ""}
+          onConfirm={() => remove.subject && void removeTeammate(remove.subject)}
+          onOpenChange={(open) => !open && remove.hide()}
+          open={remove.open}
+          title={`Remove ${remove.subject?.name ?? "them"} from the team?`}
+        />
+      ) : null}
+      {manage ? (
+        <ConfirmDialog
+          confirmLabel="Revoke invitation"
+          description="Their link stops working straight away. You can invite them again later."
+          onConfirm={() => revoke.subject && void revokeInvitation(revoke.subject)}
+          onOpenChange={(open) => !open && revoke.hide()}
+          open={revoke.open}
+          title={`Revoke the invitation to ${revoke.subject?.email ?? "them"}?`}
+        />
+      ) : null}
     </>
   );
 }

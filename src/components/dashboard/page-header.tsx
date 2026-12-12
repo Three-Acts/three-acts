@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { cn } from "../../lib/class-names";
 import { Avatar, controlShadow, focusRing, Input, Skeleton, wellShadow } from "../atoms";
 import { DashboardIcon } from "./dashboard-icon";
@@ -25,6 +25,7 @@ type PageHeaderProps = {
   status?: string;
   /** The heading. A skeleton while a workspace's name is unknown. */
   title?: string;
+  titleRef?: Ref<HTMLHeadingElement>;
 };
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
@@ -44,14 +45,14 @@ export function WorkspaceCounts({ members, sites }: { members?: number; sites: n
  * directory, and each tab (Team, Members, Settings). Page-level, so no edge and
  * no bar padding.
  */
-export function PageHeader({ actions, description, kind, loading, mark, search, status, title }: PageHeaderProps) {
+export function PageHeader({ actions, description, kind, loading, mark, search, status, title, titleRef }: PageHeaderProps) {
   const searchDisabled = loading || search?.disabled;
   return (
     <div className={cn("flex min-h-10 flex-wrap items-center justify-between gap-y-3", kind === "directory" ? "gap-x-6" : "gap-x-4")}>
       <div className="flex min-w-0 items-center gap-3">
         {mark ? mark.name ? <Avatar name={mark.name} shape="workspace" size="lg" src={mark.src} /> : <Skeleton className="size-10 shrink-0 rounded-cms" /> : null}
         <div className="flex min-w-0 flex-col gap-0.5">
-          {title ? <h1 className="m-0 truncate text-title font-semibold text-cms-text">{title}</h1> : <Skeleton className="my-1 h-3.5 w-40" />}
+          {title ? <h1 className="m-0 truncate text-title font-semibold text-cms-text" ref={titleRef} tabIndex={-1}>{title}</h1> : <Skeleton className="my-1 h-3.5 w-40" />}
           {title && description ? <p className="m-0 truncate text-ui text-cms-muted">{description}</p> : null}
         </div>
       </div>

@@ -2,10 +2,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useToast } from "../components/atoms";
-import { useCmsBackend } from "../cms/backend-context";
+import { useCmsConnection } from "../cms/backend-context";
+import { checkDeployment, deploymentChecks, expiredCheck, type DeploymentCheck } from "../cms/deployment-checks";
 import { publishTargets } from "../cms/publish-targets";
 import type { PublishTarget, ReviewedRecord, SitePublishing } from "../cms/types";
 import { publishToast, type PublishToast } from "../lib/publishing-copy";
+import { journalWarning } from "../lib/journal-warning";
 
 type ReviewMode = "publish" | "deployment";
 type ToastAction = { label: string; onClick: () => void };
@@ -15,7 +17,10 @@ type SitePublishingValue = {
   /** The Vercel project behind the site; null while loading, when it couldn't be read, or on a backend that can't publish. */
   info: SitePublishing | null;
   infoState: "loading" | "ready" | "error";
-  refresh: () => Promise<void>;
+  refresh: (reportError?: boolean) => Promise<void>;
+  pendingCheck: (target: PublishTarget) => DeploymentCheck | undefined;
+  checkStatus: (target: PublishTarget) => Promise<void>;
+  checking: PublishTarget | null;
   /** Domain changes answer with the new setup. */
   setInfo: (info: SitePublishing) => void;
   /** What's running: a publish (queue, then rebuild) or a rebuild alone. */
@@ -46,7 +51,18 @@ type ProviderProps = {
  * the progress sits over the page instead of in it.
  */
 export function SitePublishingProvider({ beforePublish, children, onPublished }: ProviderProps) {
-  const backend = useCmsBackend();
+  const { backend, workspace, site } = useCmsConnection();
+  const scope = `${backend.name}:${workspace?.key ?? "default"}/${site?.slug ?? "main"}`;
+  const checks = useMemo(() => {
+    try {
+      return deploymentChecks(scope, window.localStorage);
+    } catch {
+      return deploymentChecks(scope);
+    }
+  }, [scope]);
+  const [checking, setChecking] = useState<PublishTarget | null>(null);
+  const checkingRef = useRef(false);
+  const request = useRef(0);
   const toast = useToast();
   const [info, setInfoState] = useState<SitePublishing | null>(null);
   const [infoState, setInfoLoadState] = useState<"loading" | "ready" | "error">(backend.publishing ? "loading" : "ready");
@@ -62,20 +78,63 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
   });
 
   const setInfo = useCallback((next: SitePublishing) => {
+    request.current++;
     infoRef.current = next;
     setInfoState(next);
     setInfoLoadState("ready");
   }, []);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (reportError = false) => {
     if (!backend.publishing) return;
+    const version = ++request.current;
     try {
-      setInfo(await backend.publishing.get());
+      const next = await backend.publishing.get();
+      if (request.current === version) setInfo(next);
     } catch {
+      if (request.current !== version) return;
       // Keep what's shown; only a first load with nothing to show is an error.
       if (!infoRef.current) setInfoLoadState("error");
+      else if (reportError) toast.push({ tone: "warning", title: "Couldn’t refresh publishing", description: "Check your connection and try again." });
     }
-  }, [backend, setInfo]);
+  }, [backend, setInfo, toast]);
+
+  const pendingCheck = useCallback((target: PublishTarget) => {
+    const address = info?.destinations?.[target];
+    return address ? checks.read(target, address) : undefined;
+  }, [checks, info]);
+
+  const checkStatus = useCallback(async (target: PublishTarget) => {
+    if (!backend.publishing || checkingRef.current || runningRef.current) return;
+    const address = infoRef.current?.destinations?.[target];
+    const check = address && checks.read(target, address);
+    if (!check) return;
+    checkingRef.current = true;
+    setChecking(target);
+    const name = target === "staging" ? "Staging" : "Production";
+    try {
+      if (expiredCheck(check)) {
+        checks.update(check, true);
+        return;
+      }
+      const current = await backend.publishing.get();
+      if (current.destinations?.[target] !== address) {
+        toast.push({ tone: "warning", title: `${name} has changed`, description: "Check the original destination at your host." });
+        return;
+      }
+      const result = await checkDeployment(backend.publishing, check, checks);
+      if (result === "superseded") return;
+      const detail = [check.id, check.revision && `Revision ${check.revision.slice(0, 12)}`].filter(Boolean).join(" · ");
+      if (result === "ready") toast.push({ tone: "success", title: `${name} build confirmed`, description: detail, duration: 8000 });
+      else if (result === "failed") toast.push({ tone: "error", title: `${name} build failed or was canceled`, description: detail });
+      else toast.push({ tone: "warning", title: `${name} still unconfirmed`, description: "Check the existing build again in a few minutes." });
+    } catch {
+      toast.push({ tone: "warning", title: `Couldn’t check ${name}`, description: "The build reference is saved. Try again when connected." });
+    } finally {
+      checkingRef.current = false;
+      setChecking(null);
+      void refresh();
+    }
+  }, [backend, checks, refresh, toast]);
 
   useEffect(() => {
     if (!backend.publishing) return;
@@ -140,9 +199,10 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
       open({ kind: "starting", mode });
       try {
         const result = await publishTargets({
-          backend, targets, reviewed: records, destinations: infoRef.current?.destinations,
+          backend, checks, targets, reviewed: records, destinations: infoRef.current?.destinations,
           beforePublish: () => callbacks.current.beforePublish?.() ?? Promise.resolve(),
           onPublished: () => callbacks.current.onPublished?.(),
+          onJournalRebuildFailure: (sites) => toast.push(journalWarning(workspace?.slug, sites, "publish")),
           onProgress: (target, phase) => {
             setActiveTarget(target);
             progress({ kind: phase, target });
@@ -160,7 +220,7 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
               toast.dismiss(id);
               openReview(retry, [target]);
             }
-          }] : undefined;
+          }] : [{ label: "Check status", onClick: () => { toast.dismiss(id); void checkStatus(target); } }];
           finish({ kind: "failure", target, reason, completed, unconfirmed: retry === null }, actions);
         }
       } finally {
@@ -170,13 +230,16 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
         setRunning(null);
       }
     },
-    [backend, openReview, refresh, toast]
+    [backend, checkStatus, checks, openReview, refresh, toast, workspace?.slug]
   );
 
   const value = useMemo<SitePublishingValue>(
     () => ({
       info,
       infoState,
+      pendingCheck,
+      checkStatus,
+      checking,
       refresh,
       setInfo,
       running,
@@ -187,7 +250,7 @@ export function SitePublishingProvider({ beforePublish, children, onPublished }:
       openReview,
       closeReview
     }),
-    [activeTarget, closeReview, info, infoState, openReview, refresh, review, run, running, setInfo]
+    [activeTarget, checking, checkStatus, closeReview, info, infoState, openReview, pendingCheck, refresh, review, run, running, setInfo]
   );
 
   return <SitePublishingContext.Provider value={value}>{children}</SitePublishingContext.Provider>;

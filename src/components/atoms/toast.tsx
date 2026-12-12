@@ -90,7 +90,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <Toast.Provider timeout={0} limit={4}>
       {children}
       <Toast.Portal>
-        <Toast.Viewport className="pointer-events-none fixed bottom-3.5 right-3.5 z-100 flex w-80 max-w-viewport-tight flex-col-reverse gap-2">
+        <Toast.Viewport className="pointer-events-none fixed bottom-3.5 right-3.5 z-100 flex w-80 max-w-viewport-tight flex-col-reverse gap-2 [body:has([data-toast-footer])_&]:bottom-12">
           <ToastList />
         </Toast.Viewport>
       </Toast.Portal>

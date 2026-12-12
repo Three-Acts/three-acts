@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCmsBackend } from "../../../cms/backend-context";
-import type { CmsCollectionSummary, CmsRecord, CmsRecordValue, ImportUpdateResult } from "../../../cms/types";
+import type { CmsCollectionSummary, CmsRecord, CmsRecordValue, ImportUpdateResult, PageRouteManifest } from "../../../cms/types";
 import { useSettingsRecord } from "../../../hooks/use-settings-record";
-import { readSiteDefaults, suggestPagePath, text } from "./seo";
+import { readSiteDefaults, text } from "./seo";
 import type { SiteDefaults } from "./seo";
 
 /** Static pages sort by path, so "/" leads and nested paths sit under their parent. */
@@ -28,6 +28,15 @@ export function usePageSettings(collection: CmsCollectionSummary, { initialRecor
   const { lastSaved, load, reportError } = record;
   const [loadedPages, setPages] = useState<CmsRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [pagesFailed, setPagesFailed] = useState(false);
+  const [reload, setReload] = useState(0);
+  const [manifest, setManifest] = useState<PageRouteManifest | null>(null);
+  const [routeStatus, setRouteStatus] = useState<"checking" | "ready" | "failed" | "unconfigured">("checking");
+  const [refresh, setRefresh] = useState(0);
+  const [selectedPath, setSelectedPath] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [addError, setAddError] = useState(false);
+  const createRequest = useRef<symbol | null>(null);
   const [siteRecord, setSiteRecord] = useState<CmsRecord | null>(null);
   const [hasSiteSettings, setHasSiteSettings] = useState(false);
 
@@ -47,14 +56,15 @@ export function usePageSettings(collection: CmsCollectionSummary, { initialRecor
         }
 
         const sorted = sortPages(records);
+        setPagesFailed(false);
         setPages(sorted);
         const selected = initialRecordId ? sorted.find(({ id }) => id === initialRecordId) : sorted[0];
         load(selected ?? null);
         if (initialRecordId && !selected) reportError(new Error("Reopen Publish to see the latest changes."), "This page is no longer available");
       })
-      .catch((error: unknown) => {
+      .catch(() => {
         if (isMounted) {
-          reportError(error, "Couldn’t load pages");
+          setPagesFailed(true);
         }
       })
       .finally(() => {
@@ -65,8 +75,36 @@ export function usePageSettings(collection: CmsCollectionSummary, { initialRecor
 
     return () => {
       isMounted = false;
+      createRequest.current = null;
     };
-  }, [collection.id, data, initialRecordId, load, reportError]);
+  }, [collection.id, data, initialRecordId, load, reload, reportError]);
+
+  // A slow deployment must never delay existing records or replace an open draft.
+  useEffect(() => {
+    let active = true;
+    data.listRecords(collection.id, { pageRoutes: true, limit: 1 })
+      .then(({ pageRoutes }) => {
+        if (!active) return;
+        setManifest(pageRoutes ?? null);
+        setRouteStatus(pageRoutes ? "ready" : "unconfigured");
+      })
+      .catch(() => {
+        if (active) setRouteStatus("failed");
+      });
+    return () => { active = false; };
+  }, [collection.id, data, refresh]);
+
+  function refreshRoutes() {
+    setAddError(false);
+    setRouteStatus("checking");
+    setRefresh((counter) => counter + 1);
+  }
+
+  function retryPages() {
+    setIsLoading(true);
+    setPagesFailed(false);
+    setReload((counter) => counter + 1);
+  }
 
   // The list shows the selected page as last saved, so saves and reloads
   // (status pill, name, path) appear without refetching.
@@ -104,23 +142,56 @@ export function usePageSettings(collection: CmsCollectionSummary, { initialRecor
     };
   }, [data]);
 
-  const site: SiteDefaults = useMemo(() => readSiteDefaults(siteRecord), [siteRecord]);
+  const site: SiteDefaults = useMemo(() => {
+    const defaults = readSiteDefaults(siteRecord);
+    return manifest ? { ...defaults, titleTemplate: manifest.titleTemplate, canonicalOrigin: manifest.canonicalOrigin } : defaults;
+  }, [siteRecord, manifest]);
 
-  function selectPage(pageId: string | null) {
+  const missing = useMemo(() => {
+    if (isLoading || pagesFailed) return [];
+    const saved = new Set(pages.map((page) => text(page.values, "pagePath")));
+    return manifest?.routes.filter(({ path }) => !saved.has(path)) ?? [];
+  }, [isLoading, manifest, pages, pagesFailed]);
+  const selectedRoute = missing.find(({ path }) => path === selectedPath);
+
+  function selectPage(pageId: string | null, path: string | null = null) {
     // Commit the outgoing page's saved copy before `lastSaved` moves on.
     setPages(pages);
+    setSelectedPath(path);
+    setAddError(false);
     load(pageId ? (pages.find((page) => page.id === pageId) ?? null) : null);
   }
 
   async function createPage() {
+    if (!selectedRoute || addError || routeStatus !== "ready" || createRequest.current) return;
+    const request = Symbol();
+    createRequest.current = request;
+    setAdding(true);
+    setAddError(false);
+    const pagePath = selectedRoute.path;
     try {
-      const pagePath = suggestPagePath(pages.map((page) => text(page.values, "pagePath")));
-      const created = await data.createRecord(collection.id, { pageName: "New page", pagePath });
+      const created = await data.createRecord(collection.id, { pageName: selectedRoute.title, pagePath }).catch(async () => {
+        // Another editor may have added it, or our response may have been lost.
+        const { records } = await data.listRecords(collection.id);
+        return records.find((row) => row.values.pagePath === pagePath);
+      });
+      if (createRequest.current !== request) return;
+      if (!created) {
+        setAddError(true);
+        return;
+      }
       setPages([...pages, created]);
+      setSelectedPath(null);
       load(created);
       onSavedRef.current();
-    } catch (error) {
-      reportError(error, "Couldn’t add a page");
+      return created.id;
+    } catch {
+      if (createRequest.current === request) setAddError(true);
+    } finally {
+      if (createRequest.current === request) {
+        setAdding(false);
+        createRequest.current = null;
+      }
     }
   }
 
@@ -173,13 +244,23 @@ export function usePageSettings(collection: CmsCollectionSummary, { initialRecor
 
   return {
     ...record,
+    adding,
+    addError,
     createPage,
     deletePage,
     importPages,
     hasSiteSettings,
     isLoading,
+    manifest,
+    missing,
     pages,
+    pagesFailed,
+    refreshRoutes,
+    retryPages,
+    routeStatus,
     selectPage,
+    selectedPath,
+    selectedRoute,
     selectedId: record.draft?.id ?? null,
     site
   };

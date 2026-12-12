@@ -67,7 +67,7 @@ const field = "mb-0 w-140 max-w-full";
  */
 export function WorkspaceSettingsTab({ agency, failed: directoryFailed, navigate, onDelete, onLeaveGuard, onRetry, onSaved, workspace }: WorkspaceSettingsTabProps) {
   const formId = useId();
-  const { toast, settled, failure, failed } = useActionToasts();
+  const { toast, settled, failure, failed } = useActionToasts(String(workspace?.capabilities.editSettings));
   // Undefined until the first edit: the form shows what's saved.
   const [edited, setEdited] = useState<WorkspaceSettingsDraft>();
   const [errors, setErrors] = useState<WorkspaceSettingsErrors>({});
@@ -77,6 +77,7 @@ export function WorkspaceSettingsTab({ agency, failed: directoryFailed, navigate
   const [uploading, setUploading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const canEdit = Boolean(workspace?.capabilities.editSettings);
+  if (!canEdit && confirmAddress) setConfirmAddress(false);
 
   const draft = edited ?? (workspace ? workspaceSettingsDraft(workspace) : undefined);
   const changed = draft && workspace ? changedWorkspaceFields(draft, workspace) : [];
@@ -111,7 +112,7 @@ export function WorkspaceSettingsTab({ agency, failed: directoryFailed, navigate
 
   function submit(event?: FormEvent) {
     event?.preventDefault();
-    if (!draft) return;
+    if (!canEdit || !draft) return;
     const found = validateWorkspaceSettings(draft);
     setErrors(found);
     if (Object.keys(found).length) return;
@@ -120,7 +121,7 @@ export function WorkspaceSettingsTab({ agency, failed: directoryFailed, navigate
   }
 
   async function save() {
-    if (!workspace || !draft) return;
+    if (!canEdit || !workspace || !draft) return;
     const slugChanged = changed.includes("slug");
     setSaving(true);
     try {

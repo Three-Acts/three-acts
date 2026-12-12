@@ -1,5 +1,5 @@
 import type { MembersView, MemberView, PersonSummary, WorkspaceRole } from "@three-acts/authoring/agency";
-import { joinNames, plural } from "./team-text";
+import { invitationSummary, joinNames, plural } from "./team-text";
 
 /**
  * A client workspace's Members tab and invite dialog, in words: kept apart
@@ -32,10 +32,8 @@ export const workspaceRoleCopy: Record<WorkspaceRole, {
 /** "Cedar House · 4 members, 1 invitation pending", or "· No members yet" for a workspace only the agency opens. */
 export function membersSummary(workspaceName: string, view: Pick<MembersView, "members" | "invitations"> | undefined): string {
   if (!view) return workspaceName;
-  const pending = view.invitations?.length ?? 0;
-  if (!view.members.length && !pending) return `${workspaceName} · No members yet`;
-  const parts = [plural(view.members.length, "member", "members")];
-  if (pending) parts.push(`${plural(pending, "invitation", "invitations")} pending`);
+  if (!view.members.length && !view.invitations?.length) return `${workspaceName} · No members yet`;
+  const parts = [plural(view.members.length, "member", "members"), ...invitationSummary(view.invitations)];
   return `${workspaceName} · ${parts.join(", ")}`;
 }
 

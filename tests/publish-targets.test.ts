@@ -3,12 +3,13 @@ import { test } from "node:test";
 import { createRestCmsBackend } from "../src/cms/rest-backend.ts";
 import { publishTargets } from "../src/cms/publish-targets.ts";
 import { mockCmsBackend } from "../src/cms/mock-adapter.ts";
-import type { PublishTarget, SitePublishing } from "../src/cms/types.ts";
+import type { JournalRebuildFailure, PublishTarget, SitePublishing } from "../src/cms/types.ts";
 
 const destinations = { staging: "https://shop-stage.vercel.app", production: "https://shop.example.com" };
 const reviewed = [{ collectionId: "articles", id: "a-1", modifiedAt: "2026-12-12T06:15:02Z" }];
 
 function fixture(options: {
+  journalRebuildFailures?: JournalRebuildFailure[];
   fail?: PublishTarget;
   unavailable?: boolean;
   current?: SitePublishing["destinations"] | null;
@@ -25,7 +26,7 @@ function fixture(options: {
       if (path === "/cms/publish") {
         calls.push("publish " + body.target);
         assert.deepEqual(body.reviewed, reviewed);
-        return { published: 1, revision: body.target + "-snapshot" } as T;
+        return { published: 1, revision: body.target + "-snapshot", journalRebuildFailures: options.journalRebuildFailures } as T;
       }
       if (path === "/deploy") {
         calls.push("deploy " + body.target);
@@ -51,6 +52,7 @@ function fixture(options: {
     onProgress: () => {},
     beforePublish: async () => { calls.push("save"); return !options.blocked; },
     onPublished: () => calls.push("promoted"),
+    onJournalRebuildFailure: (sites) => calls.push("check " + sites.map(({ name }) => name).join(", ")),
     wait: async () => {}
   });
   return { calls, run };
@@ -63,6 +65,13 @@ test("both destinations require a confirmed staging build and separate productio
     "save", "publish staging", "deploy staging", "after staging", "status staging",
     "publish production", "promoted", "deploy production", "after production", "status production"
   ]);
+});
+
+test("reader rebuild failure names the site and leaves the source deployment independent", async () => {
+  const { calls, run } = fixture({ journalRebuildFailures: [{ name: "Regional news", slug: "regional" }] });
+  assert.equal((await run(["production"])).ok, true);
+  assert.ok(calls.includes("check Regional news"));
+  assert.equal(calls.filter((call) => call === "deploy production").length, 1);
 });
 
 test("production only and targeted retries never start a second deployment", async () => {

@@ -50,6 +50,21 @@ test("incomplete or duplicated rows cannot be confirmed as a complete review", a
   }
 });
 
+test("a changed slug stays with the reviewed article and distinguishes an opted-in redirect", async () => {
+  const records = ["old", "other"].map((slug, index) => ({
+    ...row(slug, 2 - index),
+    liveValues: { slug },
+    values: { title: slug, slug: slug + "-new", previousSlugs: index ? "" : JSON.stringify([slug]) }
+  }));
+  const changes = await loadQueuedChanges({
+    listCollections: async () => [articles], listRecords: async () => ({ records, total: 2 })
+  }, new AbortController().signal);
+  assert.deepEqual(changes.map(({ addressChange }) => addressChange), [
+    { from: "/blog/old", to: "/blog/old-new", redirect: true },
+    { from: "/blog/other", to: "/blog/other-new", redirect: false }
+  ]);
+});
+
 test("destination links accept secure site URLs and local playground addresses", () => {
   assert.equal(destinationUrl("https://shop.vercel.app"), "https://shop.vercel.app/");
   assert.equal(destinationUrl("http://127.0.0.1:4371"), "http://127.0.0.1:4371/");

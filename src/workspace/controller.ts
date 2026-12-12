@@ -5,6 +5,7 @@ import { subscribeReferenceUses } from "../lib/reference-uses";
 import type { CmsBackend, CmsCollectionSummary, CmsRecord } from "../cms/types";
 import { createCollections, createCollectionsRefresher, type CollectionsActions } from "./collections";
 import { createRecordList, createRecordListWriter, type RecordListActions } from "./record-list";
+import { createArticlePages, type ArticlePage } from "./article-pages";
 import { autosavesCollection, createRecordSession, type RecordSessionActions, type RecordSessionMeta } from "./record-session";
 import { createStore, memoizeOne, type Store } from "./store";
 import type { AutosaveSnapshot } from "./autosave-queue";
@@ -38,6 +39,7 @@ export type CollectionsView = {
 
 /** What the record table, toolbar and list pane read. */
 export type RecordListView = {
+  articlePage?: ArticlePage;
   collection: CmsCollectionSummary | undefined;
   records: CmsRecord[];
   filteredRecords: CmsRecord[];
@@ -65,7 +67,7 @@ export type RecordSessionView = {
   hasConflict: boolean;
   /** A refused status change (the content is saved). Never affects the save state. */
   statusIssue: StatusIssue | null;
-  saveIssueKind: "invalid" | "failed" | "conflict" | "missing" | null;
+  saveIssueKind: "invalid" | "failed" | "conflict" | "missing" | "session" | null;
   fieldErrors: readonly FieldError[];
   uploadingField: string | null;
   loadError: string | null;
@@ -105,7 +107,7 @@ export type WorkspaceController = {
 
 export const WorkspaceContext = createContext<WorkspaceController | null>(null);
 
-export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "storage">, workspaceSlug?: string): WorkspaceController {
+export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "storage">, workspaceSlug?: string, options?: { pagedArticles?: boolean }): WorkspaceController {
   const store = createStore(createInitialState());
   // Search matches references by the names the table shows (cached labels for this backend).
   const selectors = createSelectors((field, value) =>
@@ -116,9 +118,10 @@ export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "st
   const refreshCollections = createCollectionsRefresher(store, backend.data, setError);
   const deps = { store, data: backend.data, storage: backend.storage, selectors, setError, setNotice, refreshCollections };
 
-  const writer = createRecordListWriter(deps);
+  const pages = options?.pagedArticles ? createArticlePages(deps) : undefined;
+  const writer = createRecordListWriter(deps, pages);
   const session = createRecordSession(deps, writer, workspaceSlug);
-  const list = createRecordList(deps, session, writer);
+  const list = createRecordList(deps, session, writer, pages);
   const collections = createCollections({ store, data: backend.data, setError, refresh: refreshCollections }, session);
 
   // Hidden selections (records ticked, then filtered out by a search) must not
@@ -131,10 +134,10 @@ export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "st
       const visible = selectors.filteredRecords(state);
       if (visible === lastVisible) return;
       lastVisible = visible;
-      if (state.list.selectedIds.size === 0) return;
+      if (state.list.articlePage || state.list.selectedIds.size === 0) return;
       const visibleIds = new Set(visible.map((record) => record.id));
       const next = new Set([...state.list.selectedIds].filter((id) => visibleIds.has(id)));
-      if (next.size !== state.list.selectedIds.size) store.set((current) => ({ ...current, list: { ...current.list, selectedIds: next } }));
+      if (next.size !== state.list.selectedIds.size) store.set((current) => ({ ...current, list: { ...current.list, selectedIds: next, bulkIssue: null } }));
     });
     // Who points at the open record: re-read when its saved copy changes or an index settles.
     let savedSeen = store.get().session.lastSaved;
@@ -172,6 +175,7 @@ export function createWorkspaceController(backend: Pick<CmsBackend, "data" | "st
     (listState: WorkspaceState["list"], collection: CmsCollectionSummary | undefined, filteredRecords: CmsRecord[], selectedRecords: CmsRecord[]): RecordListView => ({
       collection,
       records: listState.records,
+      articlePage: listState.articlePage,
       filteredRecords,
       selectedRecords,
       selectedIds: listState.selectedIds,

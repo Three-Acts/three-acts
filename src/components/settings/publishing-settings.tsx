@@ -1,19 +1,20 @@
-import { Fragment, useState } from "react";
-import type { FormEvent, ReactNode } from "react";
+import { Fragment, useRef, useState } from "react";
+import type { FormEvent, ReactNode, RefObject } from "react";
 import { ArrowSquareOutIcon, ArrowsClockwiseIcon, CheckCircleIcon, ClockIcon, CopyIcon, PlusIcon, SpinnerGapIcon, StarIcon, TrashIcon, WarningIcon, XCircleIcon } from "@phosphor-icons/react";
 import { normalizeDomainName } from "@three-acts/authoring/cms";
 import { cn } from "../../lib/class-names";
-import { useCmsBackend } from "../../cms/backend-context";
+import { useCmsConnection } from "../../cms/backend-context";
 import { describeCmsError } from "../../cms/errors";
-import type { SiteDomain, SiteDomainAction } from "../../cms/types";
+import type { SiteDomain, SiteDomainAction, SitePublishing } from "../../cms/types";
 import { useSitePublishing } from "../../hooks/use-site-publishing";
-import { domainNote, lastPublishText } from "../../lib/publishing-copy";
+import { domainNote, lastPublishText, primaryImpact, removalImpact } from "../../lib/publishing-copy";
 import { destinationUrl } from "../workspace/publish-review-data";
 import { CardMenu, type CardMenuItem } from "../dashboard/card-menu";
 import { Button, ConfirmDialog, eyebrowClass, IconButton, Input, ScrollArea, Tooltip, useToast } from "../atoms";
 import { EditorSection } from "../editor";
 import { SettingsHeader } from "../editor/settings-header";
 import { Fact, FactList } from "./fact-list";
+import { BuildCheck, ProductionReadiness } from "./publishing-readiness";
 
 type Tone = "success" | "pending" | "warning" | "danger" | "muted";
 
@@ -35,19 +36,20 @@ const toneIcon: Record<Tone, ReactNode> = {
 
 function StatusText({ children, spinning = false, tone }: { children: ReactNode; spinning?: boolean; tone: Tone }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap", toneClass[tone])}>
+    <span className={cn("inline-flex items-center gap-1.5 text-ui whitespace-nowrap", toneClass[tone])}>
       {spinning ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={13} /> : toneIcon[tone]}
       {children}
     </span>
   );
 }
 
-function SiteAddress({ url }: { url: string }) {
+function SiteAddress({ url, addressRef }: { url: string; addressRef: RefObject<HTMLAnchorElement | null> }) {
   return (
     <Fact label="Address">
       <a
         className="flex h-6 w-full max-w-105 items-center gap-1.5 rounded-cms bg-cms-surface px-2 font-mono text-cms-muted hover:text-cms-text"
         href={url}
+        ref={addressRef}
         rel="noreferrer"
         target="_blank"
       >
@@ -73,17 +75,24 @@ const domainStatus: Record<SiteDomain["status"], { label: string; tone: Tone }> 
  */
 export function PublishingSettings() {
   const { info, infoState, rebuild, refresh, running, activeTarget, setInfo } = useSitePublishing();
-  const { publishing } = useCmsBackend();
+  const { backend: { publishing }, onSiteAddress } = useCmsConnection();
   const toast = useToast();
   const [newDomain, setNewDomain] = useState("");
   const [adding, setAdding] = useState(false);
-  const [busy, setBusy] = useState<{ name: string; action: SiteDomainAction | "remove" } | null>(null);
+  const [busy, setBusy] = useState<{ name: string; action: SiteDomainAction | "remove" | "reconcile" } | null>(null);
+  const [retiring, setRetiring] = useState<string | null>(null);
   const [removing, setRemoving] = useState<SiteDomain | null>(null);
+  const [promoting, setPromoting] = useState<SiteDomain | null>(null);
+  const domainList = useRef<HTMLUListElement>(null);
+  const removingIndex = useRef<number | null>(null);
+  const addForm = useRef<HTMLFormElement>(null);
+  const stagingAddress = useRef<HTMLAnchorElement>(null);
+  const productionAddress = useRef<HTMLAnchorElement>(null);
 
   const stageUrl = destinationUrl(info?.destinations?.staging ?? undefined);
   const productionUrl = destinationUrl(info?.destinations?.production ?? undefined);
   const hasDestination = Boolean(stageUrl || productionUrl);
-  const canRebuild = hasDestination && running === null;
+  const canRebuild = hasDestination && running === null && !busy && !adding;
   const header = (
     <SettingsHeader
       action={
@@ -121,6 +130,30 @@ export function PublishingSettings() {
     );
   }
 
+  function applyChange(next: SitePublishing) {
+    setInfo({ ...next, localSchedule: info?.localSchedule });
+    if (next.domainSettings?.directory === "agency" && !next.domainSettings.syncFailed) onSiteAddress?.(next.domainSettings.siteUrl);
+  }
+
+  async function clearRetiredAddress(name: string) {
+    if (!publishing?.reconcileAddress) return;
+    setBusy({ name, action: "reconcile" });
+    try {
+      const next = await publishing.reconcileAddress(name);
+      applyChange(next);
+      if (next.domainSettings?.siteUrl !== null) throw new Error("Try again after checking workspace access.");
+      toast.push({ tone: "success", title: "Workspace address cleared", duration: 5000 });
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) addForm.current?.querySelector("input")?.focus();
+      });
+    } catch (error) {
+      toast.push({ tone: "warning", title: "Couldn’t clear the address", description: describeCmsError(error) });
+      void refresh(true);
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function addDomain(event: FormEvent) {
     event.preventDefault();
     if (!publishing || adding) return;
@@ -135,7 +168,7 @@ export function PublishingSettings() {
     setAdding(true);
     try {
       const next = await publishing.addDomain(name);
-      setInfo(next);
+      applyChange(next);
       const added = next.domains.find((domain) => !info?.domains.some(({ name }) => name === domain.name));
       setNewDomain("");
       toast.push({
@@ -156,16 +189,24 @@ export function PublishingSettings() {
     setBusy({ name: domain.name, action });
     try {
       const next = action === "remove" ? await publishing.removeDomain(domain.name) : await publishing.domainAction(domain.name, action);
-      setInfo(next);
+      applyChange(next);
       const after = next.domains.find(({ name }) => name === domain.name);
-      if (action === "remove") toast.push({ tone: "success", title: `Removed ${domain.name}`, duration: 5000 });
+      if (next.domainSettings?.syncFailed) toast.push({ tone: "warning", title: "Hosting updated", description: "The workspace address couldn’t be updated. Check Publishing to try again." });
+      else if (action === "remove") toast.push({ tone: "success", title: `Removed ${domain.name}`, duration: 5000 });
       else if (action === "primary") {
-        const previous = info?.domains.find((entry) => entry.primary)?.name;
-        toast.push({ tone: "success", title: `${domain.name} is the primary domain`, description: previous ? `${previous} now redirects to it.` : undefined, duration: 6000 });
+        const available = next.destinations?.production;
+        toast.push({
+          tone: after?.primary && available ? "success" : "warning",
+          title: after?.primary ? `${domain.name} is the primary domain` : "Primary domain change unconfirmed",
+          description: available ? "Production publishing is connected." : "Check Production settings before publishing.",
+          duration: 6000
+        });
       }
       else if (after?.status === "valid") toast.push({ tone: "success", title: `${domain.name} is set up`, description: "It serves the site now.", duration: 6000 });
       else toast.push({ tone: "warning", title: `${domain.name} doesn’t point to Vercel yet`, description: "Check the record at your domain provider. It can take a few minutes to update.", duration: 8000 });
+      return next;
     } catch (error) {
+      void refresh(true);
       toast.push({
         tone: "error",
         emphasis: "tinted",
@@ -177,10 +218,29 @@ export function PublishingSettings() {
     }
   }
 
+  function nextControl(index: number) {
+    const rows = domainList.current?.children;
+    const row = rows?.item(index) ?? domainList.current?.lastElementChild;
+    return row?.querySelector("button") ?? addForm.current?.querySelector("input");
+  }
+
+  // A fast response can remove the trigger while the dialog is still closing.
+  // Otherwise let the dialog return focus first and move it only if the trigger disappears.
+  async function removeDomain(domain: SiteDomain) {
+    const index = info?.domains.indexOf(domain) ?? 0;
+    removingIndex.current = index;
+    const next = await runAction(domain, "remove");
+    if (next && !next.domains.some(({ name }) => name === domain.name)) {
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) nextControl(index)?.focus();
+      });
+    }
+  }
+
   function menuItems(domain: SiteDomain): CardMenuItem[] {
     const items: CardMenuItem[] = [];
     if (!domain.primary) {
-      items.push({ label: "Set as primary domain", icon: <StarIcon aria-hidden="true" size={13} />, disabled: domain.status !== "valid", onSelect: () => void runAction(domain, "primary") });
+      items.push({ label: "Set as primary domain", icon: <StarIcon aria-hidden="true" size={13} />, disabled: domain.status !== "valid", onSelect: () => setPromoting(domain) });
     }
     if (domain.status === "valid") {
       items.push({ label: "Open in a new tab", icon: <ArrowSquareOutIcon aria-hidden="true" size={13} />, onSelect: () => window.open(domain.primary && productionUrl ? productionUrl : `https://${domain.name}`, "_blank", "noopener") });
@@ -201,20 +261,23 @@ export function PublishingSettings() {
         <EditorSection title="Staging">
           <p className="m-0 mb-4 text-ui text-cms-muted">Publish to Staging to share changes for review. They stay in the queue until you publish to Production.</p>
           <FactList>
-            {stageUrl ? <SiteAddress url={stageUrl} /> : <Fact label="Address">Staging isn’t connected yet.</Fact>}
+            {stageUrl ? <SiteAddress addressRef={stagingAddress} url={stageUrl} /> : <Fact label="Address">Staging isn’t connected yet.</Fact>}
             {activeTarget === "staging" ? <Fact label="Status"><StatusText spinning tone="pending">Rebuilding</StatusText></Fact> : null}
           </FactList>
+          <BuildCheck target="staging" addressRef={stagingAddress} />
         </EditorSection>
 
         <EditorSection title="Production">
           {productionUrl ? (
             <FactList>
-              <SiteAddress url={productionUrl} />
+              <SiteAddress addressRef={productionAddress} url={productionUrl} />
               <Fact label="Status">
                 {productionStatus === "building" ? (
                   <StatusText tone="pending">Rebuilding</StatusText>
                 ) : productionStatus === "failed" ? (
                   <StatusText tone="warning">{info.lastPublish ? "Live · last rebuild failed" : "The last build failed"}</StatusText>
+                ) : info.rebuildCanonical ? (
+                  <StatusText tone="warning">Rebuild needed</StatusText>
                 ) : productionStatus === "live" ? (
                   <StatusText tone="success">Live</StatusText>
                 ) : (
@@ -225,9 +288,19 @@ export function PublishingSettings() {
                 <span className="tabular-nums">{info.connected && !info.lastPublish ? "Unconfirmed" : lastPublishText(info.lastPublish)}</span>
               </Fact>
             </FactList>
+          ) : info.domainSettings?.verificationOrigin !== undefined && info.domains.some((domain) => domain.primary && domain.status === "valid") ? (
+            <p className="m-0 text-ui font-medium text-cms-text">Production publishing unavailable</p>
           ) : (
             <p className="m-0 text-ui text-cms-muted">Verify a custom domain and connect publishing to enable Production.</p>
           )}
+          <ProductionReadiness
+            addressRef={productionAddress}
+            disabled={Boolean(busy || adding || running)}
+            info={info}
+            onRetire={publishing.reconcileAddress ? setRetiring : undefined}
+            onSync={(domain) => void runAction(domain, "verify")}
+          />
+          <BuildCheck target="production" addressRef={productionAddress} />
         </EditorSection>
 
         <EditorSection title="Custom domains">
@@ -240,7 +313,7 @@ export function PublishingSettings() {
               {info.domains.length === 0 ? (
                 <p className="m-0 text-ui text-cms-muted">No custom domain connected yet.</p>
               ) : (
-                <ul aria-label="Domains" className="m-0 list-none divide-y divide-cms-line overflow-hidden rounded-cms-lg border border-cms-line-strong p-0">
+                <ul aria-label="Domains" ref={domainList} className="m-0 list-none divide-y divide-cms-line overflow-hidden rounded-cms-lg border border-cms-line-strong p-0">
                   {info.domains.map((domain) => {
                     const checking = busy?.name === domain.name;
                     return (
@@ -256,7 +329,10 @@ export function PublishingSettings() {
                         ) : (
                           <StatusText tone={domainStatus[domain.status].tone}>{domainStatus[domain.status].label}</StatusText>
                         )}
-                        <CardMenu items={menuItems(domain).map((item) => ({ ...item, disabled: item.disabled || busy !== null }))} label={`${domain.name} actions`} />
+                        <CardMenu
+                          items={menuItems(domain).map((item) => ({ ...item, disabled: item.disabled || Boolean(busy || running || adding) }))}
+                          label={`${domain.name} actions`}
+                        />
                       </li>
                     );
                   })}
@@ -267,19 +343,19 @@ export function PublishingSettings() {
                 <DnsRecords domain={domain} key={domain.name} showName={needsDns.length > 1} />
               ))}
 
-              <form className="flex items-center gap-2" onSubmit={(event) => void addDomain(event)}>
+              <form className="flex items-center gap-2" ref={addForm} onSubmit={(event) => void addDomain(event)}>
                 <Input
                   aria-label="Domain to add"
                   autoCapitalize="none"
                   autoComplete="off"
                   className="w-80"
-                  disabled={adding}
+                  disabled={Boolean(adding || busy || running)}
                   onChange={(event) => setNewDomain(event.target.value)}
                   placeholder="example.com"
                   spellCheck={false}
                   value={newDomain}
                 />
-                <Button disabled={adding} type="submit">
+                <Button disabled={Boolean(adding || busy || running)} type="submit">
                   {adding ? <SpinnerGapIcon aria-hidden="true" className="animate-spin" size={13} /> : <PlusIcon aria-hidden="true" size={13} />}
                   {adding ? "Adding…" : "Add domain"}
                 </Button>
@@ -290,14 +366,37 @@ export function PublishingSettings() {
       </ScrollArea>
 
       <ConfirmDialog
+        confirmLabel="Clear address"
+        finalFocus={() => info.domainSettings?.siteUrl ? true : addForm.current?.querySelector("input") ?? true}
+        description={`Only continue if ${retiring ?? "this domain"} is retired. The workspace link and default checkout return address will be removed. Explicit payment settings and hosting will stay unchanged.`}
+        onConfirm={() => { if (retiring) void clearRetiredAddress(retiring); }}
+        onOpenChange={(open) => { if (!open) setRetiring(null); }}
+        open={retiring !== null}
+        title="Clear the workspace address?"
+      />
+      <ConfirmDialog
+        confirmLabel="Set as primary"
+        confirmVariant="primary"
+        description={promoting ? primaryImpact(info, promoting) : ""}
+        onConfirm={() => { if (promoting) void runAction(promoting, "primary"); }}
+        onOpenChange={(open) => { if (!open) setPromoting(null); }}
+        open={promoting !== null}
+        title={promoting ? `Make ${promoting.name} primary?` : "Change primary domain?"}
+      />
+      <ConfirmDialog
         confirmLabel="Remove"
+        finalFocus={() => {
+          const index = removingIndex.current;
+          removingIndex.current = null;
+          return index === null ? true : nextControl(index) ?? true;
+        }}
         description={
           removing
-            ? `Visitors at ${removing.name} will no longer reach the site${redirectsHere.length > 0 ? `, and ${redirectsHere.join(" and ")} will stop redirecting to it` : ""}. You can add it again later.`
+            ? `Visitors at ${removing.name} will no longer reach the site${redirectsHere.length > 0 ? `, and ${redirectsHere.join(" and ")} will stop redirecting to it` : ""}. ${removalImpact(info.domainSettings, removing.name)}`
             : ""
         }
         onConfirm={() => {
-          if (removing) void runAction(removing, "remove");
+          if (removing) void removeDomain(removing);
         }}
         onOpenChange={(open) => {
           if (!open) setRemoving(null);

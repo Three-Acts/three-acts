@@ -45,6 +45,7 @@ async page => {
     await current('CMS');
     await editor.waitForURL(url => url.hash === '');
     results.push('PASS a disabled commerce deep link is cleared');
+    await area('Forms').waitFor();
     check(await area('Forms').isVisible(), 'Forms stays available when enabled');
     check(await area('Ecommerce').count() === 0 && await area('People').count() === 0, 'the forms-only configuration hides Ecommerce and People');
     await area('Forms').focus();
@@ -95,6 +96,7 @@ async page => {
     response = { status: 200, json: formsOnly };
     await retry.click();
     await current('CMS');
+    await area('Forms').waitFor();
     check(await area('Forms').isVisible() && await area('People').count() === 0, 'retry loads the configured areas without reopening the disabled deep link');
   } finally {
     await context.close();
