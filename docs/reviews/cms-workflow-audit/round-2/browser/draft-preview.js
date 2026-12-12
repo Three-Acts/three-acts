@@ -65,10 +65,19 @@ async page => {
     await picker.click({ timeout: 5000 });
     const menu = p.getByRole('listbox');
     await menu.waitFor();
-    const geometry = await menu.evaluate(el => ({
-      width: el.offsetWidth, height: el.offsetHeight, scrolls: el.scrollHeight > el.clientHeight,
-      long: el.querySelectorAll('[role=option]').length > 16
-    }));
+    const geometry = await menu.evaluate(el => {
+      const viewport = el.querySelector('[data-scroll-viewport]');
+      const selected = el.querySelector('[role=option][aria-selected=true]');
+      return {
+        width: el.offsetWidth, height: el.offsetHeight, viewport: Boolean(viewport),
+        scrolls: viewport && viewport.scrollHeight > viewport.clientHeight,
+        long: el.querySelectorAll('[role=option]').length > 16,
+        selectedIcons: selected?.querySelectorAll('svg').length,
+        selectedBackground: selected && getComputedStyle(selected).backgroundColor
+      };
+    });
+    check(geometry.viewport && geometry.selectedIcons === 2 && geometry.selectedBackground &&
+      geometry.selectedBackground !== 'rgba(0, 0, 0, 0)', 'the scroll area highlights the selection with only the type and status icons');
     check(Math.abs(geometry.width - (await picker.boundingBox()).width) < 2 && geometry.height <= 288 &&
       (!geometry.long || geometry.scrolls), 'picker list matches the trigger and scrolls within 288px');
     check(!(await p.getByRole('option').allTextContents()).some(label => label.trim().startsWith('/')), 'no raw paths in the page list');
