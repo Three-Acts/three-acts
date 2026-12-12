@@ -4,7 +4,8 @@ import type { PublishStatus } from "../../cms/types";
 export type PreviewTarget = { collectionId: string; recordId: string };
 export type PreviewRequest = { target?: PreviewTarget; path?: string };
 export type PreviewItem = { path: string; label: string; kind: "page" | "cms"; publishStatus?: PublishStatus };
-export type PreviewPage = { html: string; path: string; paths: string[]; pages?: PreviewItem[]; assetOrigin: string; mediaOrigin?: string };
+type PreviewRuntime = { modules: Record<string, string>; scripts: string[] };
+export type PreviewPage = { runtime?: PreviewRuntime; html: string; path: string; paths: string[]; pages?: PreviewItem[]; assetOrigin: string; mediaOrigin?: string };
 
 // System routes (e.g. checkout) may have no editor record. Older renderers
 // also returned paths alone. Never expose a raw route or infer a status.
@@ -83,50 +84,27 @@ export async function requestPreview(apiFetch: ApiFetch, request: PreviewRequest
       throw new Error("Invalid preview pages.");
     }
   }
+  if (page.runtime !== undefined) {
+    const runtime = page.runtime;
+    if (!runtime || !runtime.modules || typeof runtime.modules !== "object" || Array.isArray(runtime.modules) ||
+        !Object.entries(runtime.modules).every(([path, source]) => /^\/_astro\/(?:[\w-]+\/)*[\w.-]+\.m?js$/.test(path) &&
+          !path.includes("..") && typeof source === "string" && /^[A-Za-z0-9+/]+={0,2}$/.test(source) && source.length % 4 === 0) ||
+        !Array.isArray(runtime.scripts) || !runtime.scripts.every(script => typeof script === "string" && !/<\/script/i.test(script))) {
+      throw new Error("Invalid preview runtime.");
+    }
+  }
   return page;
 }
 
-export function previewPolicy({ assetOrigin, mediaOrigin }: Pick<PreviewPage, "assetOrigin" | "mediaOrigin">) {
+export function previewPolicy({ assetOrigin, mediaOrigin }: Pick<PreviewPage, "assetOrigin" | "mediaOrigin">, nonce?: string) {
+  if (nonce && !/^[a-f0-9]{32}$/.test(nonce)) throw new Error("Invalid preview nonce.");
   const origin = safeOrigin(assetOrigin, true);
   const images = mediaOrigin ? origin + " " + safeOrigin(mediaOrigin) : origin;
   return [
-    "default-src 'none'", "script-src 'none'", "frame-src 'none'", "object-src 'none'", "connect-src 'none'",
+    "default-src 'none'", nonce ? "script-src 'nonce-" + nonce + "' blob:" : "script-src 'none'", "frame-src 'none'", "object-src 'none'", "connect-src 'none'",
     "form-action 'none'", "base-uri " + origin, "style-src 'unsafe-inline'", "font-src data: " + origin,
     "img-src data: " + images
   ].join("; ");
-}
-
-/** Parse off-document. Only inert HTML and inline styles enter the opaque, sandboxed frame. */
-export function previewDocument(page: PreviewPage): string {
-  const policy = previewPolicy(page);
-  const doc = document.implementation.createHTMLDocument("");
-  // This document has no browsing context and is never attached or adopted.
-  // Start inert before parsing and serialize only after active elements are gone.
-  const root = doc.documentElement;
-  root.setAttribute("inert", "");
-  root.innerHTML = page.html;
-  root.querySelectorAll("base,meta,script,noscript,link,iframe,frame,frameset,object,embed,template,portal,animate,animateMotion,animateTransform,set").forEach((node) => node.remove());
-  for (const node of root.querySelectorAll("a,area")) {
-    for (const attribute of ["href", "xlink:href", "ping", "download"]) node.removeAttribute(attribute);
-  }
-  for (const node of root.querySelectorAll("*")) {
-    for (const name of node.getAttributeNames()) {
-      if (/^(on|autofocus$|action$|formaction$)/i.test(name)) node.removeAttribute(name);
-    }
-  }
-  // These must precede every element from the renderer, including inline CSS.
-  const csp = doc.createElement("meta");
-  csp.httpEquiv = "Content-Security-Policy";
-  csp.content = policy;
-  const referrer = doc.createElement("meta");
-  referrer.name = "referrer";
-  referrer.content = "no-referrer";
-  const base = doc.createElement("base");
-  base.href = page.assetOrigin + "/";
-  const head = root.querySelector("head");
-  if (!head || !root.querySelector("body")) throw new Error("The preview needs a complete page.");
-  head.prepend(csp, referrer, base);
-  return "<!doctype html>" + root.outerHTML;
 }
 
 export function previewProblem(error: unknown) {

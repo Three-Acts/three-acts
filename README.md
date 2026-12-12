@@ -48,7 +48,7 @@ Use the platform API origin for REST mode. Source's environment contains public 
 
 ## Preview a draft
 
-Click the play icon while editing a record. Source waits for pending record saves. Save page or site settings first. The preview opens the selected record on the website, using the latest saved editorial data. Changing the device width reuses the render. Click the play icon again to resume editing.
+Click the play icon while editing a record. Source waits for pending record saves. Save page or site settings first. The preview opens the selected record on the website, using the latest saved editorial data. Internal links open the corresponding draft and update the page picker. In-page links and native controls work locally. A renderer with the optional client runtime also enables compiled website components, such as a product quantity stepper. Changing the device width reuses the render. Click the play icon again to resume editing.
 
 The page picker in the middle of the top bar uses **Page name** from Pages or the CMS record title. The meta title remains separate for search results and browser tabs. Purple identifies a CMS item. The pencil marks a draft, the clock a queued change, the check a published item and the slashed eye an unpublished item. Use the refresh button beside the picker to reload saved changes.
 
@@ -57,6 +57,8 @@ The page picker in the middle of the top bar uses **Page name** from Pages or th
 Open **Publish** to review the destinations for the current website. Staging is checked by default when available. The links open the most recent builds. Production becomes available once a verified custom domain and its deployment settings are connected. Expand **Queued changes** to open an item in its editor. Uncheck both destinations to disable the Publish button.
 
 A staging build includes the reviewed queue and keeps it available for production. Draft-only edits remain in Preview. Selecting both waits for staging to succeed before publishing the same reviewed queue to production. Use the API’s separate staging project configuration and site migration to enable this flow. Source disables unavailable destinations on older backends.
+
+The preview runs in an isolated iframe. It cannot use the editor's session or local storage. External navigation, live form submissions, sign-in and payments stay disabled. Changing pages or refreshing resets temporary component state. Older renderers without a runtime can still preview internal links and native controls.
 
 In REST mode, preview uses the authenticated API and a private renderer running the website's Web checkout. A missing renderer shows a setup message. The **Visit** action on a website card still opens the live address. Mock mode shows a labelled example wireframe.
 
