@@ -59,8 +59,21 @@ async page => {
     await p.screenshot({ path: env.out + '/draft-mobile.png' });
     await p.setViewportSize({ width: 1024, height: 800 });
     await checkBar();
-    await p.getByRole('combobox', { name: 'Preview page' }).click({ timeout: 5000 });
-    await p.getByRole('option', { name: '/blog', exact: true }).click({ timeout: 5000 });
+    check((await picker.innerText()).trim() === title, 'picker shows the working record title instead of the route');
+    check(await picker.getByRole('img', { name: 'CMS item' }).count() === 1 &&
+      await picker.getByRole('img', { name: 'Unpublished' }).count() === 1, 'the new CMS item and its unpublished state use separate accessible icons');
+    await picker.click({ timeout: 5000 });
+    const menu = p.getByRole('listbox');
+    await menu.waitFor();
+    const geometry = await menu.evaluate(el => ({
+      width: el.offsetWidth, height: el.offsetHeight, scrolls: el.scrollHeight > el.clientHeight,
+      long: el.querySelectorAll('[role=option]').length > 16
+    }));
+    check(Math.abs(geometry.width - (await picker.boundingBox()).width) < 2 && geometry.height <= 288 &&
+      (!geometry.long || geometry.scrolls), 'picker list matches the trigger and scrolls within 288px');
+    check(!(await p.getByRole('option').allTextContents()).some(label => label.trim().startsWith('/')), 'no raw paths in the page list');
+    await p.screenshot({ path: env.out + '/draft-menu.png', animations: 'disabled' });
+    await p.getByRole('option').filter({ hasText: /^Journal$/ }).click({ timeout: 5000 });
     await frame.locator('body').filter({ hasText: title }).waitFor({ timeout: 25000 });
     check(requests.at(-1).path === '/blog' && requests.at(-1).target?.recordId === requests[0].target.recordId,
       'the page picker shows the same unpublished article on the journal index');

@@ -7,6 +7,8 @@ import { inputVariants, popupClass } from "./styles";
 export type SelectOption = {
   label: string;
   value: string;
+  /** Optional label tone, shared between the trigger and its option. */
+  labelClassName?: string;
   /** Keep option identity registered while excluding it from visible choices. */
   hidden?: boolean;
   icon?: ReactNode;
@@ -30,6 +32,8 @@ type SelectProps = {
    */
   bare?: boolean;
   className?: string;
+  /** Keep long menus below the trigger, matching its width and scrolling within a short panel. */
+  compactPopup?: boolean;
   disabled?: boolean;
   onValueChange: (value: string) => void;
   options: SelectOption[];
@@ -59,7 +63,7 @@ function groupRuns(options: SelectOption[]) {
 }
 
 // Base UI Select associates itself with a surrounding Field label automatically.
-export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValueChange, options, popupHeader, renderValue, size = "md", value }: SelectProps) {
+export function Select({ ariaLabel, autoFocus, bare, className, compactPopup, disabled, onValueChange, options, popupHeader, renderValue, size = "md", value }: SelectProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const actionsRef = useRef<BaseSelect.Root.Actions>(null);
   const described = options.some((option) => option.description);
@@ -109,7 +113,7 @@ export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValu
 
             if (match && renderValue) return <span className="block min-w-0 truncate">{renderValue(match)}</span>;
             if (match) {
-              return <span className="flex min-w-0 items-center gap-1.5">{match.icon}<span className={cn("min-w-0 flex-1 truncate", match.placeholder && "text-cms-subtle")}>{match.label}</span>{match.trailing}</span>;
+              return <span className="flex min-w-0 items-center gap-1.5">{match.icon}<span title={compactPopup ? match.label : undefined} className={cn("min-w-0 flex-1 truncate", match.placeholder && "text-cms-subtle", match.labelClassName)}>{match.label}</span>{match.trailing}</span>;
             }
 
             // A value the option list doesn't know about (e.g. imported data)
@@ -118,17 +122,20 @@ export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValu
           }}
         </BaseSelect.Value>
         <BaseSelect.Icon className="shrink-0 text-cms-subtle">
-          <CaretUpDownIcon size={13} />
+          <CaretUpDownIcon aria-hidden="true" size={13} />
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
-        <BaseSelect.Positioner className="z-60 outline-none" sideOffset={4}>
+        <BaseSelect.Positioner alignItemWithTrigger={!compactPopup} className="z-60 outline-none" sideOffset={4}>
           <BaseSelect.Popup
             className={cn(
               popupClass,
               "max-h-(--available-height) min-w-(--anchor-width) overflow-auto p-1 text-field",
               // Described options need room for their second line.
-              described && "w-max max-w-[min(22rem,calc(100vw-2rem))]"
+              described && "w-max max-w-[min(22rem,calc(100vw-2rem))]",
+              // Ten 28px rows plus the border and vertical padding. Scroll padding
+              // leaves the highlighted row clear of the rounded menu edge.
+              compactPopup && "max-h-[min(18rem,var(--available-height))] w-(--anchor-width) overscroll-contain scroll-py-0.75 py-0.75"
             )}
           >
             {popupHeader ? <div className="sticky top-0 z-1 border-b border-cms-line bg-cms-surface px-2 py-1.5">{popupHeader}</div> : null}
@@ -137,7 +144,9 @@ export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValu
                 <BaseSelect.Item
                   className={cn(
                     "flex cursor-default justify-between gap-2 rounded-cms-sm px-2 outline-none data-highlighted:bg-cms-raised",
-                    option.description ? "items-start py-2" : "items-center py-1.5"
+                    option.description ? "items-start py-2" : "items-center py-1.5",
+                    compactPopup && "grid grid-cols-[minmax(0,1fr)_13px]",
+                    compactPopup && !option.description && "h-control-sm py-0"
                   )}
                   // Index-qualified: callers can't always guarantee unique, non-empty
                   // values (an ignore sentinel, a blank header), so `value` alone
@@ -151,13 +160,13 @@ export function Select({ ariaLabel, autoFocus, bare, className, disabled, onValu
                 >
                   <span className="flex min-w-0 flex-1 items-start justify-between gap-2">
                     <span className="grid min-w-0 gap-0.5">
-                      <BaseSelect.ItemText className="inline-flex min-w-0 items-center gap-1.5">{option.icon}<span className="truncate">{option.label}</span></BaseSelect.ItemText>
+                      <BaseSelect.ItemText className="inline-flex min-w-0 items-center gap-1.5">{option.icon}<span title={compactPopup ? option.label : undefined} className={cn("truncate", option.labelClassName)}>{option.label}</span></BaseSelect.ItemText>
                       {option.description ? <span className="text-ui text-cms-subtle">{option.description}</span> : null}
                     </span>
                     {option.trailing}
                   </span>
                   <BaseSelect.ItemIndicator className={cn("shrink-0 text-cms-accent", option.description && "mt-0.5")}>
-                    <CheckIcon size={13} />
+                    <CheckIcon aria-hidden="true" size={13} />
                   </BaseSelect.ItemIndicator>
                 </BaseSelect.Item>
               ));
